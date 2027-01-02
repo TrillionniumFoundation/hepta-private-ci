@@ -1,0 +1,58 @@
+{
+  "schema": "PFT_MULTI_NODE_EDIT_PRIMARY_SOURCE_READING_V1",
+  "use": "research source tracking, not automatic submission bibliography",
+  "sources": [
+    {
+      "id": "L1",
+      "authors": [
+        "R. Tyrrell Rockafellar",
+        "Stanislav Uryasev"
+      ],
+      "title": "Conditional Value-at-Risk for General Loss Distributions",
+      "formal_publication": {
+        "journal": "Journal of Banking & Finance",
+        "volume": "26",
+        "issue": "7",
+        "year": 2002,
+        "pages": "1443–1471",
+        "doi": "10.1016/S0378-4266(02)00271-6",
+        "metadata_verified_from": [
+          "https://uryasev.github.io/publications/",
+          "https://www.sciencedirect.com/science/article/pii/S0378426602002716"
+        ]
+      },
+      "actual_text_read": {
+        "url": "https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf",
+        "version_on_first_page": "Version of November 28, 2001",
+        "edition": "author-hosted prepublication manuscript",
+        "full_journal_text_obtained": false,
+        "full_paper_read_claim": false,
+        "sections_read": [
+          "Section 2: general/discrete tail definition and quantile endpoints",
+          "Section 3: equation (27), Theorem 10 and proof",
+          "Section 3: Corollaries 11–12"
+        ],
+        "pdf_images_inspected": [
+          {
+            "zero_based_page": 13,
+            "printed_page": 14,
+            "scope": "definition (27), Theorem 10 equations (28)–(30)"
+          },
+          {
+            "zero_based_page": 16,
+            "printed_page": 17,
+            "scope": "Corollary 11: convexity in the loss/decision argument, not a claim about distribution mixtures"
+          }
+        ]
+      },
+      "actual_use": "CVaR variational representation including atoms; original multiedit and mixture proofs are stated in full in the new manuscript.",
+      "access_limit": "Publisher landing metadata was retrieved; direct publisher article/PDF open did not return article text. The author PDF was read instead and is identified separately.",
+      "submission_rule": "Do not represent the author manuscript as the journal text; do not automatically use it in a submission that disallows preprints. Formal DOI metadata does not change which text was actually read.",
+      "third_party_full_text_included_in_package": false,
+      "copied_verbatim_text_in_report": "Only bibliographic title/version labels; no article passages or figures reproduced.",
+      "non_primary_search_results_relied_on": false
+    }
+  ],
+  "mathematical_attribution_scope": "L1 supports the stated CVaR representation. The multi-node bounds, parameter counterexamples, finite pooled counterexample, common-threshold mixture identity, and owner contract are self-contained arguments in this package; no claim that L1 establishes this complete engineering method.",
+  "no_model_or_new_numerical_execution": true
+}

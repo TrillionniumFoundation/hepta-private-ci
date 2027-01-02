@@ -1,0 +1,51 @@
+{
+  "schema": "PFT_MULTI_NODE_RESIDUAL_THRESHOLD_CLARIFICATION_V1_TO_R1",
+  "reason": "Root requested explicit distinction between absolute target margins in Section 1 and residual linear thresholds in Section 2.",
+  "old_main": {
+    "blob": "c0ebf80d931d07aa96b9d925e25e6d463d30e541",
+    "bytes": 22745,
+    "sha256": "0c99be3ae08369a2d6c6cbc9822e496ee6362fc9ac7e464e64812f11697314d3",
+    "full_utf8_readback": true
+  },
+  "new_main": {
+    "bytes": 22912,
+    "sha256": "05bca43d44725a1c8a30b8b07255845a90f3be8fe0d83e16b070cc54ef971bd9"
+  },
+  "main_exact_literal_replacements": [
+    {
+      "old": "设在整个许可域内 G(θ+s)−G(θ)=As；目标等式为 Bs=r，目标 margin 为 Ms≥b。令 V=[v_1 … v_n]。给定提案族能够按许可系数组合满足这些条件，当且仅当存在 α∈C，使",
+      "new": "设在整个许可域内 G(θ+s)−G(θ)=As；目标输出等式已经扣除父输出，写成 Bs=r。设 §1 的绝对目标阈值向量为 b_abs，父 margin 为 m(θ)，且 margin 在该域满足 m(θ+s)=m(θ)+Ms；定义残差阈值 b_res=b_abs−m(θ)。令 V=[v_1 … v_n]。给定提案族能够按许可系数组合满足这些条件，当且仅当存在 α∈C，使"
+    },
+    {
+      "old": "AVα=0，    BVα=r，    MVα≥b，    θ+Vα∈D，",
+      "new": "AVα=0，    BVα=r，    MVα≥b_res，    θ+Vα∈D，"
+    }
+  ],
+  "old_contract": {
+    "blob": "b860d39a69fa587c6005bc87b26e1532a255ca0e",
+    "bytes": 14499,
+    "sha256": "b1fb0f0239dce5d526013153388f7179ff8c8c90b785453943df17e6edb8d2d2",
+    "full_utf8_readback": true
+  },
+  "new_contract": {
+    "bytes": 14641,
+    "sha256": "dede7dd6ad4d0925e920193098e7fad6b4d6eba46ae73f0e23c27f10d14b202d"
+  },
+  "contract_exact_literal_replacements": [
+    {
+      "old": "MULTI_NODE_PROTECTED_EDIT_COMPOSITION_V1_ZH.md",
+      "new": "MULTI_NODE_PROTECTED_EDIT_COMPOSITION_V1R1_ZH.md"
+    },
+    {
+      "old": "输入 A、B、M_target、V、完整 α，以及共同结构/域/预算条件。核：",
+      "new": "输入 A、B、M_target、V、完整 α，以及共同结构/域/预算条件。目标等式 r 已扣除父输出；给定绝对 margin 阈值 b_abs 和父 margin 向量 m(θ)，明确先形成 b_res=b_abs−m(θ)。核："
+    },
+    {
+      "old": "M_target V α≥b；",
+      "new": "M_target V α≥b_res；"
+    }
+  ],
+  "mathematical_bound_or_counterexample_changed": false,
+  "source_or_scientific_execution": false,
+  "old_versions_retained": true
+}

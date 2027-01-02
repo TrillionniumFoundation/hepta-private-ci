@@ -2,7 +2,11 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
-## 最新推进：非线性保护编辑、完整有限前沿与运行恢复
+## 最新推进：多节点组合条件、非线性保护与运行恢复
+
+已完成并独立审阅[多节点受保护编辑组合证明](../multi_node_protected_edit_composition_v1/MULTI_NODE_PROTECTED_EDIT_COMPOSITION_V1R1_ZH.md)及[联合候选合同](../multi_node_protected_edit_composition_v1/MERGE_ALGORITHM_CONTRACT_V1R1_ZH.md)。在同一完整保护算子A下，Av_i=0的增量可以组合；给定系数还须核所有跨目标响应、预算Gram和真实rank/容量。非线性映射则有全混合区域上的交叉界LΣ_{i<j}||α_iv_i||||α_jv_j||，缩放局部端点另有L_iα_i(1−α_i)||v_i||²/2；不相交坐标和父点Hessian为零不能替代这些条件。
+
+共同风险口径也已给出精确条件：固定同一η时分片贡献可加，各片自行优化风险后取平均并非pooled目标。手推有理反例中，两片局部增益为7/40与1/80，完整混合却下降7/400。父完整分布的最优η和真实联合候选占用给出有效改进下界；合并后仍需完整输出、共同任务效用和权威generation提交。此项是证明与算法合同，没有新增模型/策略/云计算或生产CAS结果。Root[全文审阅与版本核验](../multi_node_protected_edit_composition_v1/ROOT_REVIEW_V1R1_ZH.md)随包保存。
 
 已完成并复核[非线性受保护边界编辑证明](../nonlinear_protected_boundary_edit_v1/NONLINEAR_PROTECTED_BOUNDARY_EDIT_V1R1_ZH.md)与[有界算法契约](../nonlinear_protected_boundary_edit_v1/ALGORITHM_CONTRACT_V1_ZH.md)。固定父模型和可编辑参数坐标，令保护映射为 G、目标映射为 F，A=DG、B=DF、P 为 ker A 的正交投影。线性化任务 Av=0、Bv=r 可解当且仅当 r∈range(BP)，最小范数步为 (BP)†r；这给行为约束的候选参数，不识别未知历史权重。
 
@@ -102,7 +106,7 @@ Actions V1 在 HIA 安装 roster 对资源文件的检查处失败，0 模型/EL
 | HIA可用性 | 既有indexed13、Variable24、Indexed152及88查询对照通过；新33例未运行，选中部署文件缺失 | 先恢复原运行环境；另需生产调用、全输入机器语义、多平台资格及真实body端到端成本比较 |
 | 完整F32输出持久保存 | F32 raw sidecar V2原锁offline构建、12父控制和4个受控SIGKILL恢复通过 | 真正checkpoint/lease/驻留tensor生产闭环、断电情形 |
 | Runtime接口 | 原接口控制、Indexed152与held152真实模型后端、持久Session及76参数恢复通过；held152摘要缺陷由原wire/done记录独立审定 | 外部checkpoint/lease、崩溃恢复与多运营商闭环；summary副本修复尚为SOURCE_ONLY |
-| 去中心化权重编辑 | 本地四分块精确合并通过；四台同一用户主机的保存分布精确归约已核验 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
+| 去中心化权重编辑 | 本地四分块精确合并通过；四台同一用户主机的保存分布精确归约已核验；多节点线性/非线性组合与共同风险验收条件已证明 | 真实联合候选和外部权威generation提交；四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
 | 高效训练与净效用 | 已有具体构造/执行成本，私有NDU逐代完整Actor验收及正负结果 | 匹配任务强基线、净效用转正、独立轨迹与跨来源收益 |
 
 ## 已完成理论及其范围

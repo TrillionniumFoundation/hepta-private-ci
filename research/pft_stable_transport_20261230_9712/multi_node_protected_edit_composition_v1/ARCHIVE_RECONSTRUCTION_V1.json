@@ -1,0 +1,25 @@
+{
+  "schema": "PFT_MULTI_NODE_EDIT_ARCHIVE_RECONSTRUCTION_V1",
+  "archive_filename": "PFT_Multi_Node_Protected_Edit_Composition_Source_Only_V1.zip",
+  "archive_bytes": 55753,
+  "archive_sha256": "37b6e3b600734dfeadcd5db83b541cca78cfb4abb1c4b7259b9524d4ea093d1d",
+  "encoding": "RFC4648 base64; remove exactly the single final LF before strict decoding",
+  "parts": [
+    {
+      "path": "ARCHIVE_BASE64.txt",
+      "bytes": 74341,
+      "sha256": "bbd9c43cdcfb1be7f94c3bfad931668d42e4fa390f9837ec27590a6bdd6eb803"
+    }
+  ],
+  "decoded_format": "ZIP",
+  "expected_member_count": 14,
+  "expected_member_total_bytes": 111209,
+  "member_manifest": "ARCHIVE_METADATA_V1.json",
+  "recovery_steps": [
+    "Fetch the full ARCHIVE_BASE64.txt Git blob; check its UTF-8 bytes/SHA.",
+    "Remove its single terminal LF and decode canonical base64.",
+    "Check decoded bytes and SHA256 against this record.",
+    "Check ZIP CRC for every member, then every member byte length/SHA256 and original Git blob in ARCHIVE_METADATA_V1.json."
+  ],
+  "scientific_execution_required": false
+}
