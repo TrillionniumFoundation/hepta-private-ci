@@ -1,0 +1,39 @@
+{
+  "schema": "fee-act.production.source-review-correction.r0",
+  "status": "static-correction-no-candidate-execution",
+  "canonical_source": {
+    "bytes": 697870,
+    "sha256": "29dedbf5ae6dda0900e2b29a1fb88ecdb0f5971f340ac382671a97fd6e695d78",
+    "git_blob": "095b02d7e6dd90dce74ed092c0882b721d0efab8",
+    "rows": 23,
+    "unique_paths": 23
+  },
+  "canonical_Gaussian_test": {
+    "path": "hia/tests/test_gaussian_forecast_registration.py",
+    "git_blob": "a4ae2f8644f2b1b10db842e9227ff3943b66eea6",
+    "bytes": 5397,
+    "sha256": "a2ed9744032922bef11d1d3c7c175eafadec69033d60f327dff378ae394c1d9c"
+  },
+  "old_parent_Gaussian_test": {
+    "git_blob": "9ed756a2775b8ddac7ba5e25ef34b9d2a50cbd31",
+    "scope": "Before-image only; not the canonical candidate test."
+  },
+  "rejected_draft": {
+    "git_blob": "ec90a700373b1e9a8511f1de6e5552d0ba13b171",
+    "bytes": 704527,
+    "sha256": "2ec5914fc0ceea5cf7e782ee5aed8920607f1ddf35fdea37e755e5c20b21c742",
+    "rows": 24,
+    "unique_paths": 23,
+    "duplicate_path": "hia/tests/test_gaussian_forecast_registration.py",
+    "candidate_executions": 0
+  },
+  "facts": [
+    "Canonical R0 already defines owned.GAUSSIAN_MODULES=(gaussian_pairwise_frame,gaussian_pairwise_forecast).",
+    "Canonical Gaussian setUp and loop use owned.GAUSSIAN_MODULES; owners declaration still lists complete owned.MODULES.",
+    "Canonical ACT test independently checks all three module features.",
+    "A mistaken review read the old parent rather than the actual candidate and appended a duplicate row. Both the claimed missing fix and proposed 24-row input are withdrawn.",
+    "No compiler, registration tests, Rust or native candidate were executed for either source draft."
+  ],
+  "guard": "Complete unique canonical paths must be checked before converting rows to dictionaries or writing any overlay.",
+  "final_binding": "UNBOUND pending actual production parent/merge/final source bytes."
+}

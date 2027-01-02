@@ -1,0 +1,33 @@
+--- root-check-r0.py
++++ root-check-r1.py
+@@ -98,8 +98,10 @@
+         'structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation'}
+     assert {r['name'] for r in plan['required_tests'][17:]} == expected_new
+     assert len(plan['commands']) == len(old_plan['commands']) == 13
+-    for old, new in zip(old_plan['commands'], plan['commands']):
+-        if old['label'] not in ('list_selected', 'selected_tests'):
++    assert list(old_plan['commands']) == list(plan['commands'])
++    for label, old in old_plan['commands'].items():
++        new = plan['commands'][label]
++        if label not in ('list_selected', 'selected_tests'):
+             assert old == new
+         else:
+             assert {k: v for k, v in old.items() if k != 'argv'} == {k: v for k, v in new.items() if k != 'argv'}
+@@ -118,7 +120,7 @@
+         unchanged[name] = sorted(n for n in left if left[n] == right[n])
+     assert len(unchanged['qualify_ci.py']) == 28 and len(unchanged['source_guard.py']) == 11
+     assert (SEL / 'launch_ci.py').read_bytes() == (OLDSEL / 'launch_ci.py').read_bytes()
+-    result = {'schema': 'hepta.cell.successor-control-root-review.r0', 'status': 'passed_source_and_saved_result_only',
++    result = {'schema': 'hepta.cell.successor-control-root-review.r1', 'status': 'passed_source_and_saved_result_only',
+               'act_preparation': {'original_payloads_read_from_original_failed_zip': 64, 'new_payloads': 77,
+                                   'original_payloads_byte_identical': 58, 'exact_changed_original_payloads': sorted(changed),
+                                   'four_repair_sources_exact_after_one_work_prefix_inverse': True,
+@@ -128,7 +130,7 @@
+                               'original17_preserved': True, 'exact_tests': 20, 'original_commands': 13,
+                               'resources_and_tools_unchanged': True, 'unchanged_helpers': unchanged,
+                               'new_Rust_fmt_Clippy_or_CI_executions': 0}}
+-    (ROOT / 'ROOT_SUCCESSOR_CONTROL_REVIEW_R0.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
++    (ROOT / 'ROOT_SUCCESSOR_CONTROL_REVIEW_R1.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+     print(json.dumps({'status': result['status'], 'ACT_payloads': 77, 'selection_sources': 5, 'selection_tests': 20, 'new_candidate_executions': 0}))
+ 
+ 

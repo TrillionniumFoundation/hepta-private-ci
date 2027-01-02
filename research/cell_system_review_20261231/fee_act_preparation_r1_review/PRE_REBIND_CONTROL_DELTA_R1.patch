@@ -1,0 +1,250 @@
+--- R0/controls/qualification_common.py
++++ R1/controls/qualification_common.py
+@@ -14,6 +14,112 @@
+ OFFICIAL="dc7c2d68440cc030426054e19665b6f20a85290a"
+ CORE={"bytes":79438,"sha256":"243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"}
+ BOOTSTRAP="515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
++SOURCE_REVISION="f9357e12607725ac29e957b7dc683a20b9009025"
++# The sole 120000 entry in the original complete f935 Git tree.  These are
++# the bytes of the link itself, never bytes read through its target.
++SOURCE_SYMLINKS={"codex-rs/vendor/bubblewrap/LICENSE":{
++    "literal_hex":"434f5059494e47","bytes":7,
++    "sha256":"400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22",
++    "git_blob":"d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91"}}
++
++def source_object_identity(st):
++    return {k:getattr(st,"st_"+k) for k in
++            ("dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns")}
++
++def source_symlink_pin(source,name):
++    """Linux O_PATH|O_NOFOLLOW reads only the held, explicitly allowed link."""
++    source=Path(source);relative=C.relative(name)
++    C.need(name in SOURCE_SYMLINKS,"explicit original tracked symlink")
++    C.need(source.is_absolute() and source.anchor=="/" and ".." not in source.parts,
++           "absolute original source root")
++    C.need(hasattr(os,"O_PATH"),"Linux held symlink descriptor support")
++    wanted=SOURCE_SYMLINKS[name]
++    flags=os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC
++    descriptors=[];chain=[]
++    try:
++        current=os.open("/",flags);descriptors.append(current)
++        for part in source.parts[1:]+relative.parts[:-1]:
++            before=os.stat(part,dir_fd=current,follow_symlinks=False)
++            C.need(stat.S_ISDIR(before.st_mode),"ordinary source-link ancestor")
++            child=os.open(part,flags,dir_fd=current);descriptors.append(child)
++            key=(before.st_dev,before.st_ino,before.st_mode)
++            held=os.fstat(child)
++            C.need((held.st_dev,held.st_ino,held.st_mode)==key,"held original source-link ancestor")
++            chain.append((current,part,child,key));current=child
++        leaf=relative.name
++        before=os.stat(leaf,dir_fd=current,follow_symlinks=False)
++        C.need(stat.S_ISLNK(before.st_mode) and 0<before.st_size<=4096,
++               "bounded original symlink object")
++        identity=source_object_identity(before)
++        fd=os.open(leaf,os.O_PATH|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=current)
++        descriptors.append(fd)
++        C.need(source_object_identity(os.fstat(fd))==identity,"opened original symlink object")
++        raw=os.readlink(b"",dir_fd=fd)
++        C.need(type(raw) is bytes and len(raw)==before.st_size,"exact held link literal length")
++        pin={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
++             "git_blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),
++             "literal_hex":raw.hex()}
++        C.need(pin==wanted,"exact original Git symlink literal")
++        C.need(source_object_identity(os.fstat(fd))==identity and
++               source_object_identity(os.stat(leaf,dir_fd=current,follow_symlinks=False))==identity,
++               "stable held and named symlink after read")
++        for parent,part,child,key in chain:
++            held=os.fstat(child);named=os.stat(part,dir_fd=parent,follow_symlinks=False)
++            C.need((held.st_dev,held.st_ino,held.st_mode)==key==
++                   (named.st_dev,named.st_ino,named.st_mode),"connected original source-link ancestors")
++        return {"mode":"120000",**pin,"symlink_identity":identity}
++    finally:
++        for fd in reversed(descriptors):os.close(fd)
++
++def source_member_pin(source,name):
++    """Ordinary source bytes keep their old guard; one link has its own guard."""
++    source=Path(source);path=source/C.relative(name);before=path.lstat()
++    if stat.S_ISLNK(before.st_mode):return source_symlink_pin(source,name)
++    C.need(stat.S_ISREG(before.st_mode),"ordinary tracked source or explicit original link")
++    pin=stream_pin(path,256*C.MiB,True)
++    C.need(source_object_identity(path.lstat())==source_object_identity(before),
++           "stable ordinary source object and mode")
++    return {"mode":"100755" if before.st_mode&0o111 else "100644",**pin}
++
++def source_namespace(source):
++    source=Path(source);C.need(stat.S_ISDIR(source.lstat().st_mode),"ordinary source root")
++    observed=set();links={}
++    for here,dirs,files in os.walk(source,followlinks=False):
++        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
++        for name in dirs:C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
++        for name in files:
++            p=Path(here)/name;relative=p.relative_to(source).as_posix();st=p.lstat()
++            if stat.S_ISLNK(st.st_mode):
++                links[relative]={"path":relative,**source_symlink_pin(source,relative)}
++            else:C.need(stat.S_ISREG(st.st_mode),"ordinary source member")
++            observed.add(relative);C.need(len(observed)<=75002,"complete source namespace count")
++    return observed,links
++
++def source_link_rows(inventory):
++    """Validate saved link literals without following or reopening any source."""
++    revision=inventory["revision"]
++    C.need(revision in (SOURCE_REVISION,OFFICIAL),"fixed source/compiler inventory revision")
++    rows=inventory["files"];C.need(len(rows)==len({r["path"] for r in rows}),"unique source inventory rows")
++    links={}
++    for row in rows:
++        name=row["path"];C.relative(name)
++        C.need(row["mode"] in ("100644","100755","120000"),"tracked Git blob mode; no gitlink")
++        if row["mode"]!="120000":continue
++        C.need(name in SOURCE_SYMLINKS and set(row)==
++               {"path","mode","bytes","sha256","git_blob","literal_hex","symlink_identity"},
++               "exact saved original source-link schema")
++        C.need({k:row[k] for k in SOURCE_SYMLINKS[name]}==SOURCE_SYMLINKS[name],
++               "complete saved source-link literal")
++        identity=row["symlink_identity"]
++        C.need(type(identity) is dict and set(identity)==
++               {"dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns"} and
++               all(type(v) is int for v in identity.values()) and
++               stat.S_ISLNK(identity["mode"]) and identity["size"]==row["bytes"] and
++               identity["nlink"]>0,"complete original nofollow link identity")
++        links[name]=row
++    wanted=set(SOURCE_SYMLINKS) if revision==SOURCE_REVISION else set()
++    C.need(set(links)==wanted,"exact one source symlink and no compiler symlink")
++    return links
+ 
+ def stream_pin(path,cap,git_blob=False,fsync=False):
+     path=Path(path); before=path.lstat()
+@@ -74,7 +180,7 @@
+     C.need(protocol.get("operation_mode") in ("qualification","preparation-only") and
+            binding.get("operation_mode")==protocol["operation_mode"],"exact separately reviewed operation")
+     prefixes={"qualification":"hepta-fee-act-production-r1",
+-              "preparation-only":"hepta-fee-act-production-preparation-r0"}
++              "preparation-only":"hepta-fee-act-production-preparation-r1"}
+     C.need(binding.get("work_prefix")==prefixes[protocol["operation_mode"]],"explicit independent work identity")
+     C.need(binding.get("artifact_prefix")==binding["work_prefix"].removeprefix("hepta-"),
+            "same artifact operation identity")
+@@ -115,40 +221,36 @@
+     C.need(label in ("source_base","compiler_base"),"only two frozen full-tree inventories")
+     listing,_=control([git,"-C",source,"ls-tree","-r","-z",revision],root,label+"_tree",
+                       cap=16*C.MiB,env=env)
++    C.need(revision==(SOURCE_REVISION if label=="source_base" else OFFICIAL),"fixed inventory source policy")
+     rows=[]; total=0
+     for part in listing.split(b"\0"):
+         if not part:continue
+         meta,name=part.split(b"\t",1);mode,kind,blob=meta.decode().split();name=name.decode()
+-        C.need(mode in ("100644","100755") and kind=="blob","ordinary complete tracked source")
+-        path=source/C.relative(name);p=stream_pin(path,256*C.MiB,True)
+-        C.need(p["git_blob"]==blob,"exact tracked Git blob "+name)
++        C.need(mode in ("100644","100755","120000") and kind=="blob","complete tracked blobs; no gitlink")
++        p=source_member_pin(source,name)
++        C.need(p["mode"]==mode and p["git_blob"]==blob,"exact tracked Git mode and blob "+name)
+         total+=p["bytes"];C.need(len(rows)<75000 and total<=2*C.GiB,"tracked source bound")
+-        rows.append({"path":name,"mode":mode,**p})
++        rows.append({"path":name,**p})
+     C.need(rows and len({r["path"] for r in rows})==len(rows),"unique full tracked inventory")
++    inventory={"revision":revision,"files":rows,"bytes":total};source_link_rows(inventory)
+     status,_=control([git,"-C",source,"status","--porcelain","--untracked-files=all"],root,
+         label+"_status",env=env)
+     C.need(status==b"","clean immutable checkout before control overlays")
+-    return {"revision":revision,"files":rows,"bytes":total}
++    return inventory
+ 
+ def recheck_inventory(source,inventory,overlays=None):
+-    source=Path(source); expected={r["path"] for r in inventory["files"]}
++    source=Path(source);expected_links=source_link_rows(inventory)
++    expected={r["path"] for r in inventory["files"]}
+     for r in inventory["files"]:
+-        C.need(("100755" if (source/r["path"]).lstat().st_mode&0o111 else "100644")==r["mode"],
+-               "tracked source execution mode before/after "+r["path"])
+-        C.need(stream_pin(source/r["path"],256*C.MiB,True)==
+-               {k:r[k] for k in ("bytes","sha256","git_blob")},"tracked source before/after "+r["path"])
++        C.need({"path":r["path"],**source_member_pin(source,r["path"])}==r,
++               "tracked source mode, full bytes and retained link identity before/after "+r["path"])
+     overlays=overlays or {}
+     for name,pin in overlays.items():
+         C.need(name not in expected and stream_pin(source/C.relative(name),C.MiB)==pin,
+                "declared qualification-only overlay")
+         expected.add(name)
+-    observed=set()
+-    for here,dirs,files in os.walk(source,followlinks=False):
+-        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
+-        for name in dirs:C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
+-        for name in files:
+-            p=Path(here)/name;C.need(stat.S_ISREG(p.lstat().st_mode),"ordinary source member")
+-            observed.add(p.relative_to(source).as_posix())
++    observed,observed_links=source_namespace(source)
++    C.need(observed_links==expected_links,"complete retained source-link objects")
+     C.need(observed==expected,"complete unchanged source namespace")
+     return {"files":len(expected),"inventory_sha256":C.pin(C.encode(inventory))["sha256"],
+             "qualification_overlays":overlays}
+--- R0/controls/preparation_common.py
++++ R1/controls/preparation_common.py
+@@ -7,16 +7,7 @@
+ import qualification_common as Q
+ 
+ def source_names(source):
+-    names=set()
+-    for here,dirs,files in os.walk(source,followlinks=False):
+-        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
+-        for name in dirs:
+-            C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
+-        for name in files:
+-            p=Path(here)/name
+-            C.need(stat.S_ISREG(p.lstat().st_mode),"ordinary source member")
+-            names.add(p.relative_to(source).as_posix())
+-            C.need(len(names)<=75002,"complete source namespace count")
++    names,_=Q.source_namespace(source)
+     return names
+ 
+ def mutable_start(source,overlay,harnesses):
+@@ -51,10 +42,12 @@
+     for name in sorted(expected):
+         C.need(time.monotonic()<deadline,"bounded original source snapshot deadline")
+         path=source/name
+-        p=Q.stream_pin(path,256*C.MiB,True);total+=p["bytes"]
++        p=Q.source_member_pin(source,name);total+=p["bytes"]
+         C.need(total<=2*C.GiB,"same complete source byte ceiling")
+-        row={"path":name,"mode":"100755" if path.stat().st_mode&0o111 else "100644",**p}
++        row={"path":name,**p}
+         rows.append(row);before=expected[name]
++        if row["mode"]=="120000" or before["mode"]=="120000":
++            C.need(row==before,"immutable tracked symlink literal and original object")
+         if any(row[k]!=before[k] for k in ("mode","bytes","sha256","git_blob")):
+             raw=C.read(path,16*C.MiB);changed_bytes+=len(raw)
+             C.need(changed_bytes<=64*C.MiB,"complete changed-source custody cap")
+--- R0/controls/read_preparation.py
++++ R1/controls/read_preparation.py
+@@ -23,6 +23,9 @@
+     initial=read("SOURCE_FINAL_INVENTORY.json")
+     base=read("SOURCE_BASE_INVENTORY.json")
+     final=read("preparation/FINAL_SOURCE_INVENTORY.json")
++    base_links=Q.source_link_rows(base)
++    C.need(Q.source_link_rows(initial)==Q.source_link_rows(final)==base_links,
++           "same complete original source symlink before overlay and after preparation")
+     mutable=read("preparation/MUTABLE_BEFORE.json",128*C.MiB)
+     harness_before=read("HARNESS_OVERLAYS.json")
+     harness_after=read("preparation/FINAL_HARNESS_PINS.json")
+@@ -111,6 +114,8 @@
+         C.need(revision["label"]==label and revision["base_revision"]==initial["revision"],
+                "original preparation stage revision")
+         rows=revision["files"];by_name={r["path"]:r for r in rows}
++        C.need(Q.source_link_rows({"revision":revision["base_revision"],"files":rows})==base_links,
++               "every intermediate source revision retains the original link object")
+         C.need(len(rows)==len(by_name) and set(by_name)==set(all_before) and
+                revision["bytes"]==sum(r["bytes"] for r in rows),"complete intermediate inventory")
+         observed_changes={n for n in by_name if any(by_name[n][k]!=all_before[n][k]
+--- R0/controls/verify_download.py
++++ R1/controls/verify_download.py
+@@ -63,6 +63,13 @@
+             ("PREPARED_INPUTS_BEFORE.json","PREPARED_INPUTS_AFTER.json")):
+         C.need(j(left)==j(right),"complete unchanged "+left)
+     initial=j("SOURCE_FINAL_INVENTORY.json");final=j("preparation/FINAL_SOURCE_INVENTORY.json")
++    base_links=Q.source_link_rows(j("SOURCE_BASE_INVENTORY.json"))
++    C.need(Q.source_link_rows(initial)==Q.source_link_rows(final)==base_links,
++           "saved source link literal and identity retained from original checkout")
++    for label in ("after_fix","after_fmt","after_locks"):
++        revision=j("preparation/"+label+".inventory.json")
++        C.need(Q.source_link_rows({"revision":revision["base_revision"],"files":revision["files"]})==base_links,
++               "every saved intermediate source link identity")
+     C.need(j("SOURCE_BEFORE.json")["inventory_sha256"]==C.pin(C.encode(initial))["sha256"] and
+            j("SOURCE_AFTER.json")["inventory_sha256"]==C.pin(C.encode(final))["sha256"],
+            "original before and formatted final source guards")

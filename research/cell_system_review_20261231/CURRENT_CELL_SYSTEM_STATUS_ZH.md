@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 的实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 原 run `53295324661` 与保存件 reader R1 已实际通过；本版发布 78 次 native 与 48 源／52 项结构测试的两份首次执行控制，提交时尚无这两项执行结果。artifact-selection17 原 run `53304223597` 已失败：Clippy exit0 后改动了清单外既有测试，源检查拒绝，目标测试运行数 0；完整 72 成员原件已保管，后继按五源／20 项新身份修复。ACT preparation 原 run `53298011884` 在源码盘点阶段失败，未进入 Rust/B3；链接盘点修复和 clock4 七项测试继续推进。历史小节保留当时事实，当前状态以本段与第4节为准。
+**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 与独立 reader R1 已通过；78 次 native 首次 run `53306869636` 已失败：汇编与 verifier 返回后，scalar-entrypoint 空集合断言拒绝；原计数为机器码编译、链接、native 调用均0。830成员原ZIP已回收并全量CRC/SHA核对。48 源／52 项首次 run `53306869735` 仍在排队。本版继续发布 artifact-selection 新五源／20 项 R1 与 ACT preparation R1；两份旧 R0 失败完整保留，新任务尚无资格结果。selection capture 的九场景机械回归通过，ACT 链接的40场景机械R2通过。近期 HCSN 恒定策略五场景原费用优化、PRED 原 crate／执行器修复及其193模块HIA feature后继分别有新的已发布结果，保留它们的限定范围。历史小节保留当时事实，当前状态以本段与第4节为准。
 
 ## 1. 三个核心判断
 
@@ -265,6 +265,20 @@ ACT准备包经根端完整66路径字节和Git身份核对，61文本远端逐�
 
 [artifact17 原失败](artifact_selection17_failure_r0/ORIGINAL_FAILURE_R0_ZH.md)明确保留：原七条命令均 exit0、进程组关闭，失败发生在 scoped fix 之后的源码范围检查；Clippy 报告既有 structural_comparison_tests.rs 两处修复。源守卫在该阶段捕获前抛错，所以缺失旧两处实际修复后字节，不能猜造。后继只纳入第五个既有文件、保留原17并补三项对应测试，以新身份验证并完整保管实际变化。
 
+### 3.30 原失败后继：selection20 与 ACT preparation R1
+
+[后继根审阅](successor_control_review_r67/ROOT_SUCCESSOR_CONTROL_REVIEW_ZH.md)直接核原 ACT 失败内层的64载荷与新77载荷，其中58原件逐字不变，四控只有已审的合法链接保管修复和独立操作身份。原23源、Core、数学输入、资源及阶段保持。发布时只重绑实际main父和完整同次提交路径，不把新主线生产代码覆盖进固定历史母本。
+
+selection R1直接使用原真实fmt_initial四源，再纳入固定基线第五源；保留原17并补三项原结构测试，共20。根端一次普通文件回归实际九场景／95检查通过，覆盖成功捕获、越界文本／二进制／链接、mode、8MiB、捕获期间改变及未跟踪源；被拒绝观察不更新EXPECTED。完整qualifier、Rust、formatter、模型均未在该机械检查运行。新两门的实际执行与保存件验收继续单列。
+
+### 3.31 新CTRL费用比较与PRED合同修复
+
+[最新并发增量全文审阅](ROOT_HCSN_INCREMENT_R4_ZH.md)记录：恒定策略优化的五个冻结场景达到预设全局gap目标，四个严格降原费用，高费用例保留唯一恒定最优+U。原风险投影的+0.464769增费负例保留，266个剩余前沿盒继续参与全局下界。实际科学搜索56.716秒，仅属恒定动作族；root读取原结果与证明，没有重跑。
+
+PRED的原default-feature crate和实际资格执行器已给出前像一通过／七失败、修复后28通过并拒绝同七个非法结构输入的对照。新适配器验证synthetic、outcome域、正count、唯一后继和精确Q32总质量；未验证count与概率的完整归一化来源，也未执行durable owner或HIA。原始R0测试import编译失败另存。
+
+[原Gaussian worker接线审计](gaussian_prior_worker_gap_r0/PRIOR_WORKER_CURRENT_USE_GAP_R0_ZH.md)核20完整源／192,035B：已有原进程与完成保管可复用；prior需要独立profile和21,072→17,648B协议、正式native注册、原迁移owner的一次见证派发。该实现候选与原Artifact/current-use只读输入连接正在分别编写；Unissued仍不授写入或采用权。
+
 ## 4. 当前尚在执行或待实测的具体项
 
 | 工作 | 可确认的当前状态 | 闭合条件 |
@@ -275,9 +289,9 @@ ACT准备包经根端完整66路径字节和Git身份核对，61文本远端逐�
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
 | 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | typed与source fence在19源组合中的首次Rust资格已通过；继续78-call数值资格、真实参数改动native接面、单目标genesis／route交接及新任务净收益 |
 | Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 六源及19源组合的固定结构资格均已接受；实际19源末态随本版纳入生产。公开DTO不授予采用权限 |
-| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；78-call 与48源／52项两套控制完成交叉和根审阅，本版发布各自首次任务 | 原 native 全缓冲与服务终态、48源实际格式末态／ELF／52项；可信 selection／clock、冷恢复与原 owner 交接分别闭合 |
-| 完整产物与选择绑定 | 原17项任务在 Clippy exit0 后因清单外既有测试变更而失败；目标测试0，72成员原件完整保管 | 新五源／20项任务保留原17并覆盖新增三项；先保管真实变更，再拒绝越界；实际末态、ELF、终态及不同任务消费者接入 |
-| ACT正式准备 | 原run53298011884在唯一合法链接盘点处失败，Rust/B3未进入；完整原件保留 | 最小修订独立接受后新执行；实际双B3/fmt/锁末态之后进入正式8676应用调用门 |
+| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；native78首次在scalar-entrypoint合同检查失败，机器码编译/链接/native均0；48源／52项首次任务排队 | 核固定编译器导出合同后做最小独立修复；原 native 全缓冲与服务终态、48源实际格式末态／ELF／52项；可信 selection／clock、冷恢复与原 owner 交接分别闭合 |
+| 完整产物与选择绑定 | 原17项任务在 Clippy exit0 后因清单外测试变更而失败；新五源／20项R1已全读与独立核对，新增capture九场景通过，本版首次发布 | 原13命令、20项实际测试、真实格式末态／ELF／终态；后继不同任务消费者接入。机械结果不替代Rust资格 |
+| ACT正式准备 | 原run53298011884在唯一合法链接盘点处失败；四控最小修复及单次40场景文件系统回归通过，本版按真实触发父发布独立R1 | 新实际双B3、fmt/fix、锁末态及原服务/完整原件验收；其后另门执行正式8676应用调用 |
 | Linux真实时钟域 | 四源/两父像、七测试已编写；独立源码审阅与文本合成检查通过，Rust0 | host feature构建、七测试、Bazel锁门；新起点同owner/witness绑定；跨boot显式epoch-cut |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
@@ -316,3 +330,11 @@ HIA 适合实现可独立审查的数值内核、状态 codec、原生 ABI 和�
 
 
 
+
+## R67 发布前补充事实
+
+ACT workflow 的三处 capsule 路径在派发前从旧 R0 目录更正到 R1；77 载荷、原 manifest、数学与控制源码均逐字不变。随后只将实际 main 父像和完整本次提交路径集合写入发布绑定；每一变化均单列 diff。
+
+PRED 的独立[HIA193后继报告](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/56d7be57950f247f11f6acd432ed72382296673b/tools/hcsn/predictor_contract_20270102/HIA193_REPORT.md)及完整公开结果已读取：原193模块＋2平台组件重建后，原28项crate测试全过，实际执行器7非法预测全拒绝。它使用同一PRED源、独立原执行身份；durable owner和业务结果仍0，完整二进制未托管。本文没有重新运行，也没有把此报告的440原件重新做独立保管验收。
+
+本地临时目录重置后的恢复范围和未恢复件见[恢复记录](successor_control_review_r67/RESET_RECOVERY_NOTE_R0_ZH.md)。已冻结源码和已生成结果按原Git字节身份恢复；没有重跑旧实验或补造缺失的fixture/工具原件。

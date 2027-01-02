@@ -1,0 +1,32 @@
+--- canonical-R0/codex-rs/hepta-neuron/src/lib.rs
++++ rebased-R1/codex-rs/hepta-neuron/src/lib.rs
+@@ -22,6 +22,7 @@
+ mod cell_evidence;
+ mod cell_fence;
+ mod cell_gaussian_checkpoint;
++mod cell_gaussian_failure_types;
+ mod cell_gaussian_journal_types;
+ mod cell_gaussian_kernel;
+ mod cell_head;
+@@ -150,6 +151,10 @@
+ pub use cell_fence::CellTemporalSplitFenceRequestV1;
+ pub use cell_gaussian_checkpoint::CellGaussianCheckpointV1;
+ pub use cell_gaussian_checkpoint::CellGaussianTransitionV1;
++pub use cell_gaussian_failure_types::CellGaussianChildTerminationV1;
++pub use cell_gaussian_failure_types::CellGaussianFailureReasonV1;
++pub use cell_gaussian_failure_types::CellGaussianFailureReceiptV1;
++pub use cell_gaussian_failure_types::CellGaussianWorkerFailureReadbackV1;
+ pub use cell_gaussian_journal_types::CellGaussianAdmissionV1;
+ pub use cell_gaussian_journal_types::CellGaussianDispatchV1;
+ pub use cell_gaussian_journal_types::CellGaussianDispositionV1;
+@@ -174,8 +179,10 @@
+ pub use cell_inference::infer_cell;
+ pub use cell_inference::infer_cell_with_clock;
+ pub use cell_inference::recover_cell_inference;
++pub use cell_journal::CellGaussianFailureSettlementV1;
+ pub use cell_journal::CellGaussianHostClockV1;
+ pub use cell_journal::CellGaussianSettlementV1;
++pub use cell_journal::CellGaussianTerminalSettlementV1;
+ pub use cell_journal::CellGaussianWorkerPortV1;
+ pub use cell_journal::CellGaussianWorkerReadbackV1;
+ pub use cell_journal::CellHistoricalCheckpointQueryV1;
