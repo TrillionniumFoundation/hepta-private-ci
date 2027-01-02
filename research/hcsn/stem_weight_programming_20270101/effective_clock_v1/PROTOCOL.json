@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.hcsn.effective-clock.protocol.v1",
+  "source_commit": "47054355a2590f50ec247c13a787afa886d7c58c",
+  "model_git_blob": "c3feaf2f06fb22f424b668a4c3076c7284ff2ba9",
+  "backend": "numpy",
+  "initial_states": "Two explicitly admitted states with common boundary/ready, cursor 0, physical_time 1, and constant memory 1/4 or 3/4. They are not claimed to be replayed task histories.",
+  "authored_parameters": "One layer, width 4, input_dim 32; every core parameter zero; rate and mixture weight 1; rows 4..7 read the four memory features; all other readout entries zero.",
+  "input": "All-zero numeric32 vector",
+  "cases": [
+    {
+      "name": "tiny_low",
+      "elapsed_hex": "0x1.0000000000000p-60",
+      "memory_hex": "0x1.0000000000000p-2"
+    },
+    {
+      "name": "tiny_high",
+      "elapsed_hex": "0x1.0000000000000p-60",
+      "memory_hex": "0x1.8000000000000p-1"
+    },
+    {
+      "name": "normal_low",
+      "elapsed_hex": "0x1.0000000000000p+0",
+      "memory_hex": "0x1.0000000000000p-2"
+    },
+    {
+      "name": "normal_high",
+      "elapsed_hex": "0x1.0000000000000p+0",
+      "memory_hex": "0x1.8000000000000p-1"
+    }
+  ],
+  "expected_step_attempts": 4,
+  "expected_step_returns": 4,
+  "tiny_expectation": "Positive elapsed and gain; actual stored decay exactly 1; returned memory bytes and physical_time unchanged, cursor incremented.",
+  "normal_expectation": "Both clocks become 2; same boundary and ready; memory separation agrees with exp(-1)/2 to absolute 2^-50 using a 100-decimal-digit independent oracle.",
+  "diagnostic_scope": "Four original Stem.step calls for local finite-precision behavior. No long trajectory, performance measurement or task-success inference.",
+  "native_calls": 0,
+  "gpu_calls": 0,
+  "owner_adoptions": 0,
+  "production_source_changes": 0,
+  "attempt_limit": 1,
+  "retry_limit": 0,
+  "preparation_recovery": "An earlier unexecuted local draft was lost when /tmp reset. This frozen version is stored in Git before any model execution; no historical execution record is reconstructed."
+}
