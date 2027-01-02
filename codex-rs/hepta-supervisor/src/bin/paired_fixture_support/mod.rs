@@ -15,7 +15,6 @@ use anyhow::Context;
 use anyhow::Result;
 use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
 use codex_hepta_agent_protocol::AgentdPayload;
-use codex_hepta_agent_protocol::AgentdRequest;
 use codex_hepta_agent_protocol::AgentdResponse;
 use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
@@ -31,6 +30,15 @@ use codex_hepta_matrix_protocol::MatrixdResponse;
 use codex_hepta_paths::HeptaFleetRoot;
 
 mod agent_fixture;
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FixtureAgentRequest {
+    schema_version: u32,
+    request_id: u64,
+    spawn_generation: u64,
+    method: serde_json::Value,
+}
 
 pub(crate) fn run() -> Result<()> {
     if std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").is_some() {
@@ -50,9 +58,42 @@ fn run_agent_child() -> Result<()> {
     let listener = UnixListener::bind(&socket)?;
     let mut admission_closed = false;
     for stream in listener.incoming() {
-        let Some((stream, request)) = read_fixture_request::<AgentdRequest>(stream?)? else {
+        let Some((stream, request)) = read_fixture_request::<FixtureAgentRequest>(stream?)? else {
             continue;
         };
+        let rejection = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
+            Some((
+                "unsupported_schema",
+                "unsupported agentd control schema".to_string(),
+            ))
+        } else if request.spawn_generation != spawn_generation {
+            Some((
+                "request_rejected",
+                format!(
+                    "agentd generation fenced: request spawn generation {} does not match {spawn_generation}",
+                    request.spawn_generation
+                ),
+            ))
+        } else {
+            None
+        };
+        if let Some((code, message)) = rejection {
+            let response = AgentdResponse {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: request.request_id,
+                agent_id: agent_id.clone(),
+                spawn_generation,
+                current_generation: request.spawn_generation,
+                payload: AgentdPayload::Error {
+                    code: code.to_string(),
+                    message,
+                },
+            };
+            // Keep the exact listening child after rejecting this connection.
+            // The shared writer also retains main's closed-probe behavior.
+            write_fixture_response(stream, &response)?;
+            continue;
+        }
         let run_root = PathBuf::from(
             std::env::var_os("HEPTA_AGENT_RUN_ROOT").context("HEPTA_AGENT_RUN_ROOT")?,
         );
@@ -66,7 +107,7 @@ fn run_agent_child() -> Result<()> {
             lifecycle.generation,
             HealthSnapshot {
                 promotion_ready: true,
-                ready: lifecycle.lifecycle == AgentLifecycle::Running && !admission_closed,
+                ready: lifecycle.lifecycle == AgentLifecycle::Running,
                 fenced: false,
                 lifecycle: lifecycle.lifecycle,
                 process_id: std::process::id(),
@@ -74,10 +115,8 @@ fn run_agent_child() -> Result<()> {
                 home_root,
                 run_root,
             },
+            &mut admission_closed,
         );
-        if let AgentdPayload::Drain(snapshot) = &payload {
-            admission_closed = snapshot.admission_closed;
-        }
         let response = AgentdResponse {
             schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
             request_id: request.request_id,

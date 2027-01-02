@@ -101,6 +101,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn production_build_has_no_environment_driven_failure() {
+        #[cfg(not(feature = "qualification"))]
+        {
+            // The current implementation has no environment-controlled fault or
+            // delay entry. Only an explicitly installed thread-local test fault
+            // can affect these real write and sync admission points.
+            assert!(check("state", "file_write").is_ok());
+            assert!(check("state", "file_sync").is_ok());
+        }
+    }
+
+    #[test]
     fn qualification_fault_is_one_shot_and_thread_local() {
         let dir = tempfile::tempdir().expect("temporary directory");
         let path = dir.path().join("probe");

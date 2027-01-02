@@ -1,4 +1,5 @@
 use super::*;
+use codex_hepta_agent_protocol::AgentdRequest;
 
 fn health(lifecycle: AgentLifecycle) -> HealthSnapshot {
     HealthSnapshot {
@@ -96,4 +97,27 @@ fn stale_unsupported_or_non_draining_requests_never_acknowledge() {
         ),
         AgentdPayload::Error { .. }
     ));
+}
+
+// Preserve the original typed-request regressions while invoking the same raw
+// envelope handler used by the child. These original cases each start open.
+fn payload(
+    request: &codex_hepta_agent_protocol::AgentdRequest,
+    spawn_generation: u64,
+    current_generation: u64,
+    health: HealthSnapshot,
+) -> AgentdPayload {
+    let request = super::FixtureAgentRequest {
+        schema_version: request.schema_version,
+        request_id: request.request_id,
+        spawn_generation: request.spawn_generation,
+        method: serde_json::to_value(&request.method).expect("original typed fixture request"),
+    };
+    super::payload(
+        &request,
+        spawn_generation,
+        current_generation,
+        health,
+        &mut false,
+    )
 }

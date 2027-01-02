@@ -53,6 +53,8 @@ impl ManagedProcess for UnixManagedProcess {
                 }
                 #[cfg(target_os = "linux")]
                 UnixProcessHandle::Adopted(reference) => reference.poll_exit()?,
+                #[cfg(target_os = "linux")]
+                UnixProcessHandle::Precreated(child) => child.poll()?,
                 #[cfg(not(target_os = "linux"))]
                 UnixProcessHandle::Adopted(reference) => {
                     reference.exited()?.then_some(ProcessExit {
@@ -140,6 +142,8 @@ impl UnixProcessHandle {
             #[cfg(target_os = "macos")]
             Self::OwnedChild(_) => None,
             Self::Adopted(reference) => Some(reference),
+            #[cfg(target_os = "linux")]
+            Self::Precreated(_) => None,
         }
     }
 
@@ -157,6 +161,8 @@ impl UnixProcessHandle {
             #[cfg(target_os = "macos")]
             Self::OwnedChild(child) => child.signal(signal),
             Self::Adopted(reference) => reference.signal(signal).map_err(Into::into),
+            #[cfg(target_os = "linux")]
+            Self::Precreated(child) => child.signal(signal),
         }
     }
 }

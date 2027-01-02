@@ -498,3 +498,7 @@ mod process_exit_tests;
 #[cfg(test)]
 #[path = "recovery_diagnostic_lease_tests.rs"]
 mod lease_tests;
+
+#[cfg(test)]
+#[path = "recovery_diagnostics_source_tests.rs"]
+mod source_tests;

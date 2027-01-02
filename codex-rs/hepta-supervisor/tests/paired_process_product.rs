@@ -668,3 +668,6 @@ fn paired_fixture_survives_a_closed_probe() -> Result<()> {
     assert_eq!(reply, "{\"ready\":true}\n");
     Ok(())
 }
+
+#[path = "paired_process_product/connection_tests.rs"]
+mod connection_tests;

@@ -24,6 +24,7 @@ use super::MAX_CONTROL_FRAME_BYTES;
 use super::control_io;
 use super::drain_io_error;
 use super::finish_control_request;
+use super::interpret_agent_drain_response;
 use super::parse_agent_drain_response;
 use super::query_agent_drain_once;
 use super::read_agent_drain_frame;
@@ -428,5 +429,53 @@ fn missing_drain_socket_retains_connect_context_without_acknowledging() -> TestR
     assert!(!query_agent_drain_once(
         &identity, /*reference*/ None, /*request_id*/ 17
     )?);
+    Ok(())
+}
+
+#[test]
+fn disconnected_drain_transport_does_not_abort_polling_or_acknowledge_drain() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    assert!(!interpret_agent_drain_response(
+        &identity,
+        /*request_id*/ 17,
+        Err(std::io::Error::from_raw_os_error(libc::ENOTCONN)),
+    )?);
+    let response = acknowledgement(&identity);
+    assert!(interpret_agent_drain_response(
+        &identity,
+        /*request_id*/ 17,
+        Ok(frame(&response)?),
+    )?);
+    Ok(())
+}
+
+#[test]
+fn drain_permission_failure_still_propagates() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    assert!(
+        interpret_agent_drain_response(
+            &identity,
+            /*request_id*/ 17,
+            Err(std::io::ErrorKind::PermissionDenied.into()),
+        )
+        .is_err()
+    );
+    Ok(())
+}
+
+#[test]
+fn source_malformed_or_wrong_generation_frames_reject_through_transport() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    assert!(exchange(&identity, b"not-json\n".to_vec())?.is_err());
+    assert!(exchange(&identity, b"{}".to_vec())?.is_err());
+    let mut response = acknowledgement(&identity);
+    response.current_generation = 8;
+    assert!(exchange(&identity, frame(&response)?)?.is_err());
+    response.current_generation = 9;
+    response.request_id = 16;
+    assert!(exchange(&identity, frame(&response)?)?.is_err());
     Ok(())
 }

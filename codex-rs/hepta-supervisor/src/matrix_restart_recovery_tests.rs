@@ -485,3 +485,6 @@ fn matrix_budget_restore_preserves_main_pending_claim() -> Result<(), Supervisor
     );
     Ok(())
 }
+
+#[path = "matrix_restart_recovery_source_tests.rs"]
+mod source_recovery_contract_tests;

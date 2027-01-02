@@ -402,6 +402,14 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
             .count(),
         1
     );
+    assert!(
+        supervisor
+            .snapshot(&agent_id)
+            .expect("queued snapshot")
+            .events
+            .iter()
+            .any(|event| matches!(&event.kind, SupervisorEventKind::RestartQueued))
+    );
     assert_eq!(
         supervisor.tick(now + Duration::from_millis(999)),
         TickReport::default()

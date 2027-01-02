@@ -12,7 +12,6 @@
 
 use std::fmt;
 use std::fs::File;
-use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -229,36 +228,9 @@ impl From<std::io::Error> for WriterHandoffErrorV1 {
     }
 }
 
-/// Keeps the advisory lock's lifetime tied to this journal owner. Closing one
-/// descriptor does not release a Unix flock while a fork or duplicate still
-/// retains the same open file description. Unlock before closing our owner,
-/// including on create/recovery errors, without touching another owner's lock.
-#[derive(Debug)]
-struct LockedHandoffFile(File);
-
-impl std::ops::Deref for LockedHandoffFile {
-    type Target = File;
-
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
-}
-
-impl std::ops::DerefMut for LockedHandoffFile {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
-}
-
-impl Drop for LockedHandoffFile {
-    fn drop(&mut self) {
-        let _ = self.0.unlock();
-    }
-}
-
 #[derive(Debug)]
 pub struct DurableWriterHandoffJournalV1 {
-    file: LockedHandoffFile,
+    file: journal_file::LockedHandoffFile,
     checkpoint: WriterHandoffCheckpointV1,
     durable_length: u64,
     poisoned: bool,
@@ -268,7 +240,7 @@ impl DurableWriterHandoffJournalV1 {
     /// Create a new journal on an explicitly supplied, exclusively owned file.
     pub fn create(file: File, plan: WriterHandoffPlanV1) -> Result<Self, WriterHandoffErrorV1> {
         plan.validate()?;
-        let mut file = acquire_handoff_lock(file)?;
+        let mut file = journal_file::LockedHandoffFile::acquire(file)?;
         if file.metadata()?.len() != 0 {
             return Err(WriterHandoffErrorV1::AlreadyInitialized);
         }
@@ -324,7 +296,7 @@ impl DurableWriterHandoffJournalV1 {
         file: File,
         minimum: Option<&WriterHandoffCheckpointV1>,
     ) -> Result<Self, WriterHandoffErrorV1> {
-        let mut file = acquire_handoff_lock(file)?;
+        let mut file = journal_file::LockedHandoffFile::acquire(file)?;
         if file.metadata()?.len() > MAX_JOURNAL_BYTES {
             return Err(WriterHandoffErrorV1::JournalTooLarge);
         }
@@ -488,19 +460,8 @@ impl DurableWriterHandoffJournalV1 {
     }
 }
 
-/// Only independently opened regular files are supported. Cloned/inherited
-/// descriptors and uncooperative writers are outside this advisory lock model;
-/// actual domain writers still require their own durable generation fence.
-fn acquire_handoff_lock(file: File) -> Result<LockedHandoffFile, WriterHandoffErrorV1> {
-    if !file.metadata()?.is_file() {
-        return Err(WriterHandoffErrorV1::NotRegular);
-    }
-    match file.try_lock() {
-        Ok(()) => Ok(LockedHandoffFile(file)),
-        Err(TryLockError::WouldBlock) => Err(WriterHandoffErrorV1::Busy),
-        Err(TryLockError::Error(error)) => Err(error.into()),
-    }
-}
+#[path = "writer_handoff_lock.rs"]
+mod journal_file;
 
 fn next_checkpoint(
     current: &WriterHandoffCheckpointV1,
