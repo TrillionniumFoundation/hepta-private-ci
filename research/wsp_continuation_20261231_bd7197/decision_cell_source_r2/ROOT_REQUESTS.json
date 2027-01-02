@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.train30.root-request-templates.v1",
+  "execution_id": "wsp-bd719729-train30-original379-decision-cells-v1",
+  "dispatch_authorized": false,
+  "Root_is_only_dispatcher": true,
+  "source_freeze_sha256": "d22f718ec30b2ea51be7de58f3d380c54f8d78934436b00f0cb52ed3e93c0a86",
+  "source_root_local_preparation": "/dev/shm/bd719729_wsp/train30_decision_cells_execution_r2",
+  "metadata": {
+    "argv": [
+      "ROOT_BOUND_ACTUAL_PYTHON",
+      "-I",
+      "-S",
+      "-B",
+      "ROOT_BOUND_SOURCE_ROOT/root_outer.py",
+      "metadata",
+      "ROOT_BOUND_CONFIG_JSON",
+      "d22f718ec30b2ea51be7de58f3d380c54f8d78934436b00f0cb52ed3e93c0a86"
+    ],
+    "timeout_seconds": 64,
+    "target_imports": 0
+  },
+  "science": {
+    "argv": [
+      "ROOT_BOUND_ACTUAL_PYTHON",
+      "-I",
+      "-S",
+      "-B",
+      "ROOT_BOUND_SOURCE_ROOT/root_outer.py",
+      "science",
+      "ROOT_BOUND_CONFIG_JSON",
+      "d22f718ec30b2ea51be7de58f3d380c54f8d78934436b00f0cb52ed3e93c0a86",
+      "ROOT_BOUND_ADMISSION_JSON"
+    ],
+    "timeout_seconds": 64,
+    "scientific_execution_admitted": false
+  },
+  "exact_input_archive": {
+    "bytes": 748086,
+    "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+  },
+  "normal_resource_plan": "RESOURCE_PLAN.json",
+  "no_automatic_retry": true,
+  "no_existing_UNKNOWN_identity_replay": true,
+  "external_outcome_binding_required": true,
+  "revision": "outer-finalization-r2",
+  "prior_source_tree": "ec036e720f2d52499739058aa8e18157763483c2"
+}

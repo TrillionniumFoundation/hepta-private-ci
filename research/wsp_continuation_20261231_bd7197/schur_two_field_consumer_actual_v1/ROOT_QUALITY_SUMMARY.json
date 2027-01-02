@@ -1,0 +1,955 @@
+{
+  "schema": "hepta.root.schur-two-field.actual-quality-summary.v1",
+  "result": {
+    "bytes": 113651,
+    "sha256": "cd0e4fce06497ad6d22f3589e7f021520e6be05011d4a7a28429939556b424dc"
+  },
+  "job": "1a2d6245d82-2493-1697",
+  "external_exit": {
+    "at_unix_ms": 1798889039461,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2d6245d82-2493-1697",
+    "launch_nonce": "0f5744dcd8005e8bf8408631b5727d8d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 324,
+        "stored": 324
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "calls": 1408,
+  "baseline_scores_reused": 2112,
+  "baseline_calls": 0,
+  "TRAIN": {
+    "hcsn_parent": 324,
+    "hcsn_nonnegative_residual": 346,
+    "hcsn_mixed_sign_control": 348,
+    "hcsn_schur_direct": 348,
+    "hcsn_schur_bp128": 348
+  },
+  "unprotected": {
+    "hcsn_parent": 0,
+    "hcsn_nonnegative_residual": 14,
+    "hcsn_mixed_sign_control": 16,
+    "hcsn_schur_direct": 16,
+    "hcsn_schur_bp128": 16
+  },
+  "protected_rows": 354,
+  "protected_correct": 332,
+  "protected_action_checks": 708,
+  "protected_violations": 0,
+  "Direct_vs_BP_TRAIN": {
+    "action_changes": 0,
+    "both_correct": 348,
+    "both_wrong": 36,
+    "current_raw_margin_comparison_is_not_probability_calibration": true,
+    "exact_correct_delta": 0,
+    "mean_accuracy_delta": {
+      "denominator": "1",
+      "numerator": "0"
+    },
+    "regressions": 0,
+    "repairs": 0,
+    "rows": 384
+  },
+  "exposed": [
+    {
+      "family": "markov_high_hazard",
+      "design": "ORIGINAL_JOINT",
+      "correct": {
+        "hcsn_parent": 24,
+        "hcsn_nonnegative_residual": 22,
+        "hcsn_mixed_sign_control": 24,
+        "hcsn_schur_direct": 22,
+        "hcsn_schur_bp128": 22
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_high_hazard",
+      "design": "ORIGINAL_INDEPENDENT",
+      "correct": {
+        "hcsn_parent": 24,
+        "hcsn_nonnegative_residual": 26,
+        "hcsn_mixed_sign_control": 22,
+        "hcsn_schur_direct": 26,
+        "hcsn_schur_bp128": 26
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_high_hazard",
+      "design": "GAUSSIAN_MARGINAL_ONLY",
+      "correct": {
+        "hcsn_parent": 24,
+        "hcsn_nonnegative_residual": 26,
+        "hcsn_mixed_sign_control": 16,
+        "hcsn_schur_direct": 26,
+        "hcsn_schur_bp128": 26
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_high_hazard",
+      "design": "GAUSSIAN_INDEPENDENT",
+      "correct": {
+        "hcsn_parent": 24,
+        "hcsn_nonnegative_residual": 26,
+        "hcsn_mixed_sign_control": 14,
+        "hcsn_schur_direct": 26,
+        "hcsn_schur_bp128": 26
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_high_hazard",
+      "design": "GAUSSIAN_JOINT_PUSHFORWARD",
+      "correct": {
+        "hcsn_parent": 24,
+        "hcsn_nonnegative_residual": 26,
+        "hcsn_mixed_sign_control": 22,
+        "hcsn_schur_direct": 26,
+        "hcsn_schur_bp128": 26
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 26,
+        "both_wrong": 6,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_iid",
+      "design": "ORIGINAL_JOINT",
+      "correct": {
+        "hcsn_parent": 20,
+        "hcsn_nonnegative_residual": 22,
+        "hcsn_mixed_sign_control": 22,
+        "hcsn_schur_direct": 22,
+        "hcsn_schur_bp128": 22
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_iid",
+      "design": "ORIGINAL_INDEPENDENT",
+      "correct": {
+        "hcsn_parent": 20,
+        "hcsn_nonnegative_residual": 22,
+        "hcsn_mixed_sign_control": 20,
+        "hcsn_schur_direct": 22,
+        "hcsn_schur_bp128": 22
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_iid",
+      "design": "GAUSSIAN_MARGINAL_ONLY",
+      "correct": {
+        "hcsn_parent": 20,
+        "hcsn_nonnegative_residual": 22,
+        "hcsn_mixed_sign_control": 20,
+        "hcsn_schur_direct": 22,
+        "hcsn_schur_bp128": 22
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_iid",
+      "design": "GAUSSIAN_INDEPENDENT",
+      "correct": {
+        "hcsn_parent": 20,
+        "hcsn_nonnegative_residual": 20,
+        "hcsn_mixed_sign_control": 20,
+        "hcsn_schur_direct": 22,
+        "hcsn_schur_bp128": 22
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 2,
+        "both_correct": 20,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 2,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "16",
+          "numerator": "1"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 2,
+        "rows": 32,
+        "significance_claim": false
+      }
+    },
+    {
+      "family": "markov_iid",
+      "design": "GAUSSIAN_JOINT_PUSHFORWARD",
+      "correct": {
+        "hcsn_parent": 20,
+        "hcsn_nonnegative_residual": 20,
+        "hcsn_mixed_sign_control": 20,
+        "hcsn_schur_direct": 22,
+        "hcsn_schur_bp128": 22
+      },
+      "direct_vs_bp": {
+        "action_changes": 0,
+        "both_correct": 22,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 0,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 0,
+        "rows": 32,
+        "significance_claim": false
+      },
+      "direct_vs_current": {
+        "action_changes": 2,
+        "both_correct": 20,
+        "both_wrong": 10,
+        "confidence_intervals_computed": false,
+        "current_raw_margin_comparison_is_not_probability_calibration": true,
+        "dependent_flows": 32,
+        "exact_correct_delta": 2,
+        "independent_seed_pairs": 16,
+        "mean_accuracy_delta": {
+          "denominator": "16",
+          "numerator": "1"
+        },
+        "pair_delta_denominator": 2,
+        "pair_delta_numerators": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "regressions": 0,
+        "repairs": 2,
+        "rows": 32,
+        "significance_claim": false
+      }
+    }
+  ],
+  "independent_pairs_per_family": 16,
+  "total_unique_existing_labels": 448,
+  "new_blind_rows": 0,
+  "NDU_or_financial_payoff_evaluated": false,
+  "production_adoption": false,
+  "worker_rusage": {
+    "linux_maxrss_units": "KiB",
+    "maxrss_native_units": 71480,
+    "scope": "only one direct worker; libraries may use threads constrained by env",
+    "system_seconds": 0.171946,
+    "user_seconds": 0.7997489999999999
+  },
+  "owner_exit_observation": {
+    "actual_external_exit_still_required": true,
+    "elapsed": 1.8891472979885293,
+    "evidence_bytes": 2913502,
+    "evidence_files": 47,
+    "execution_id": "wsp-bd719729-schur-two-field-original-consumer-once-v1",
+    "intended_exit": 0,
+    "schema": "hepta.schur-two-field-consumer.owner-exit-observation.v1",
+    "status": "completed_diagnostic"
+  },
+  "Direct_vs_BP_all_704_action_differences": 0
+}

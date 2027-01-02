@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.same12.batch-metadata-expected.v1",
+  "execution_id": "wsp-bd719729-same12-matched-execution-v5-batch-commit-r1",
+  "source_freeze": {
+    "bytes": 10403,
+    "sha256": "022e36a44b095a1e5438fdef3a4f0ab0a960f81fd07208cbfe5e1b14a9545d06"
+  },
+  "entry": {
+    "path": "source/entry.py",
+    "bytes": 6567,
+    "sha256": "065d842a0b76acaa77200366e449f4573b1a01576a25ad5d9719b5c3b07ba9bc",
+    "git_blob": "383966a7e03fe2c1443da156025e52c25a7e27f9"
+  },
+  "control": {
+    "path": "source/control.py",
+    "bytes": 20139,
+    "sha256": "bc8dc6b0de4f9167cd1e0d856bdbca8afe01f2bb5ea369164c5a95708cd7e47e",
+    "git_blob": "a4f5973765169dd21ba24dbd7ebef5a5f236784f"
+  },
+  "expected_result": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-batch-commit-bd719729-r1/package/metadata_once/RESULT.private.json",
+  "result_schema": "hepta.same12.metadata-result.v5",
+  "requires_true": [
+    "metadata_pass"
+  ],
+  "requires_zero": [
+    "target_imports",
+    "target_functions"
+  ],
+  "requires_false": [
+    "science_executed",
+    "scientific_execution_admitted"
+  ],
+  "source_files_bound": 67,
+  "source_runtime_before_after_equal_required": true,
+  "nominal_and_canonical_python": {
+    "path": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "bytes": 8020928,
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+  },
+  "python_version_prefix": "3.12.3",
+  "timeout": {
+    "path": "/usr/lib/cargo/bin/coreutils/timeout",
+    "bytes": 11807104,
+    "sha256": "5f38b5ed469e7b3c11ab75230de360651268d983260b5c9cea36f81a5a8ed842"
+  },
+  "old_runtime_is_not_reused": true,
+  "actual_external_exit0_complete_durable_required": true,
+  "actual_runtime_expected_must_come_from_fresh_result": true,
+  "actual_metadata_not_yet_observed": true
+}

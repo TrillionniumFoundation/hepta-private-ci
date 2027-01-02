@@ -1,0 +1,763 @@
+--- a/source/control.py
++++ b/source/control.py
+@@ -9,8 +9,8 @@
+ import sys
+ import time
+ 
+-KEY = "wsp-bd719729-same12-matched-execution-v5-record-flush-r1"
+-PERSISTENT_BASE = "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1"
++KEY = "wsp-bd719729-same12-matched-execution-v5-batch-commit-r1"
++PERSISTENT_BASE = "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-batch-commit-bd719729-r1"
+ PERSISTENT_PACKAGE = PERSISTENT_BASE + "/package"
+ PERSISTENT_INPUT_ROOT = PERSISTENT_BASE + "/private_inputs"
+ PERSISTENT_ARTIFACT_ROOT = PERSISTENT_BASE + "/artifacts"
+--- a/source/evidence_codec.py
++++ b/source/evidence_codec.py
+@@ -1,5 +1,6 @@
+ """Lossless canonical JSON string-token storage inside the original Evidence limits.
+-Every emitted reference rereads and compares its full previously-fsynced token.
++Every emitted reference rereads and compares its full completed token.
++Durability is established separately by a data-first batch commit marker.
+ Binary payloads and RESULT.private.json keep their original byte format.
+ """
+ import hashlib
+@@ -7,21 +8,38 @@
+ import re
+ import stat
+ from . import evidence_decode as D
++from . import durability_batch as B
+ 
+ TOKEN = re.compile(rb'"(?:[^"\\]|\\.)*"')
+ CHUNK_TARGET = 262144
+-MAX_CHECKPOINTS = 18
++MAX_CHECKPOINTS = 64
++MAX_PERFORMANCE_SNAPSHOTS = 18
++BATCH_LOGICAL_CALLS = 128
++BATCH_ATTEMPT_BYTES = 1 << 20
++BARRIER_LABELS = frozenset((
++    "fixtures_acceptance", "shared_acceptance", "DIRECT_acceptance", "BP_acceptance",
++))
+ 
+ class DurableTokenEvidence:
+     def __init__(self, control, root, encoder, observer=None):
+         self.C, self.encoder, self.metrics = control, encoder, observer
+-        self.base = control.Evidence(root, self._encode_value, observer)
++        self.base = B.JournalBatch(control, root, self._encode_value, observer)
+         self.index, self.locations = {}, []
+         self.object_fd = None
+         self.object_chunk = self.object_size = 0
+         self.object_name = None
+         self.object_dirty = False
+         self.fsynced_token_frontier = 0
++        self.committed_token_frontier = 0
++        self.committed_journal_frontier = 0
++        self.complete_logical_calls = self.committed_logical_calls = 0
++        self.committed_attempt_bytes = 0
++        self.performance_ordinal = 0
++        self.pending_objects = {}
++        self.object_hash = None
++        self.poisoned = False
++        self.poison_reason = None
++        self.abort_errors = []
+         self.checkpoint_ordinal = 0
+         self.previous_checkpoint = None
+         self.checkpointed = set()
+@@ -32,7 +50,9 @@
+             "object_raw_bytes","object_file_bytes","object_read_calls",
+             "object_read_bytes","references_attempted","references_verified",
+             "reconstructed_logical_records","checkpoint_attempts","checkpoint_returns",
+-            "object_flush_attempts","object_flush_returns","clean_flush_calls_skipped")}
++            "object_flush_attempts","object_flush_returns","clean_flush_calls_skipped",
++            "public_operations_returned","barrier_attempts","barrier_returns",
++            "empty_barriers_skipped")}
+ 
+     def _call(self, kind, operation, *args, **kwargs):
+         return self.C.observed_io(self.metrics, kind, operation, *args, **kwargs)
+@@ -42,41 +62,44 @@
+         return self._call("token_encode_restore", self._encode, raw)
+ 
+     def _flush_objects(self):
+-        if not self.object_dirty:
++        # All token files are closed and exact-byte checked before any commit.
++        self.C.need(self.object_fd is None, "BATCH_OBJECTS_CLOSED_BEFORE_SYNC")
++        if not self.pending_objects:
+             self.counts["clean_flush_calls_skipped"] += 1
+-            return
+-        self.C.need(self.object_fd is not None, "DIRTY_OBJECT_FD_PRESENT")
+-        self.counts["object_flush_attempts"] += 1
+-        self._call("token_fsync", os.fsync, self.object_fd)
+-        bound = os.fstat(self.object_fd)
+-        self.C.need(bound.st_size == self.object_size and stat.S_ISREG(bound.st_mode)
+-                    and bound.st_nlink == 1, "TOKEN_FSYNC_SIZE")
+-        if self.locations and self.locations[-1][1] == self.object_name:
+-            self.C.need((bound.st_dev,bound.st_ino) == self.locations[-1][-2:],
+-                        "TOKEN_FLUSH_FILE_IDENTITY")
+-        # Advance only after fsync and the same-file identity/size checks return.
+-        self.fsynced_token_frontier = len(self.locations)
+-        self.object_dirty = False
+-        self.counts["object_flush_returns"] += 1
++        for name, (expected, closed_identity) in self.pending_objects.items():
++            self.counts["object_flush_attempts"] += 1
++            B.sync_closed_file(self.C, self.base.root, name, expected,
++                              closed_identity, self.metrics, "token_fsync")
++            self.counts["object_flush_returns"] += 1
+ 
+     def _close_objects(self):
+-        if self.object_fd is not None:
+-            fd = self.object_fd
+-            try:
+-                self._flush_objects()
+-            finally:
+-                self.object_fd = None
+-                os.close(fd)
+-            self._call("token_dir_fsync", self.C.fsync_dir, self.base.root)
+-            raw = self._call("token_close_readback", self.C.read,
+-                            self.base.root/self.object_name,
+-                            maximum=self.C.RESOURCE["science_file_bytes"])
+-            self.base.written[self.object_name] = self.C.digest(raw)
++        if self.object_fd is None:
++            return
++        fd, self.object_fd = self.object_fd, None
++        try:
++            before = os.fstat(fd)
++            self.C.need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++                        and before.st_size == self.object_size,
++                        "TOKEN_COMPLETE_FILE_CLOSE_SIZE")
++            if self.locations and self.locations[-1][1] == self.object_name:
++                self.C.need((before.st_dev,before.st_ino) == self.locations[-1][-2:],
++                            "TOKEN_COMPLETE_FILE_CLOSE_IDENTITY")
++        finally:
++            os.close(fd)
++        expected = {"bytes":self.object_size,"sha256":self.object_hash.hexdigest()}
++        self._call("token_close_readback", self.C.read,
++                   self.base.root/self.object_name, expected,
++                   self.C.RESOURCE["science_file_bytes"])
++        named = (self.base.root/self.object_name).lstat()
++        self.C.need(B.identity(before) == B.identity(named), "TOKEN_CLOSED_STABLE")
++        self.base.written[self.object_name] = expected
++        self.pending_objects[self.object_name] = (expected,B.identity(named))
++        self.object_dirty = False
+ 
+     def _read_object(self, ordinal):
+         self.C.need(type(ordinal) is int
+-                    and 0 <= ordinal < self.fsynced_token_frontier <= len(self.locations),
+-                    "TOKEN_PREVIOUSLY_FSYNCED_ORDINAL")
++                    and 0 <= ordinal < len(self.locations),
++                    "TOKEN_PREVIOUSLY_COMPLETE_ORDINAL")
+         location = self.locations[ordinal]
+         identity, name, offset, size, record_sha, dev, ino = location
+         path = self.base.root/name
+@@ -88,7 +111,7 @@
+                  and before.st_nlink == 1 and (before.st_dev,before.st_ino) == (dev,ino)
+                  and offset >= 0 and offset+size <= before.st_size
+                  and before.st_size <= self.C.RESOURCE["science_file_bytes"],
+-                 "TOKEN_PREVIOUS_DURABLE_LOCATION")
++                 "TOKEN_COMPLETE_VISIBLE_LOCATION")
+             chunks, read_count = [], 0
+             while read_count < size:
+                 block = os.pread(fd, min(65536,size-read_count), offset+read_count)
+@@ -131,7 +154,7 @@
+             self.object_size = 0
+             self.object_fd = os.open(self.base.root/self.object_name,
+                 os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+-            self._call("token_dir_fsync", self.C.fsync_dir, self.base.root)
++            self.object_hash = hashlib.sha256()
+         offset = self.object_size
+         view = memoryview(record)
+         self.object_dirty = True
+@@ -144,6 +167,7 @@
+         bound = os.fstat(self.object_fd)
+         self.C.need(bound.st_size == self.object_size and stat.S_ISREG(bound.st_mode)
+                     and bound.st_nlink == 1, "TOKEN_STAGED_RECORD_SIZE")
++        self.object_hash.update(record)
+         self.locations.append((ordinal,self.object_name,offset,len(record),
+             hashlib.sha256(record).hexdigest(),bound.st_dev,bound.st_ino))
+         self.index[digest] = ordinal
+@@ -157,9 +181,7 @@
+         self.C.need(not self.closed and type(raw) is bytes
+                     and len(raw) <= self.C.RESOURCE["science_file_bytes"],
+                     "TOKEN_LOGICAL_RECORD_CAP")
+-        self.C.need(not self.object_dirty
+-                    and self.fsynced_token_frontier == len(self.locations),
+-                    "NO_UNFLUSHED_PREVIOUS_LOGICAL_CALL")
++        self.C.need(not self.poisoned, "NO_ENCODING_AFTER_BATCH_FAILURE")
+         self.counts["logical_encodes_attempted"] += 1
+         value = D.parse(raw)
+         self.C.need(D.canonical(value) == raw, "TOKEN_ORIGINAL_CANONICAL_BYTES")
+@@ -187,11 +209,9 @@
+                 "logical_sha256":hashlib.sha256(raw).hexdigest(),"segments":segments})
+             self.C.need(len(packed) <= self.C.RESOURCE["science_file_bytes"],
+                         "TOKEN_ENVELOPE_PHYSICAL_CAP")
+-            # All newly staged objects for this one canonical record are durable
+-            # before its first reference read. Rollover closes flushed prior files.
+-            self._flush_objects()
+-            self.C.need(self.fsynced_token_frontier == len(self.locations),
+-                        "COMPLETE_RECORD_TOKEN_FSYNC_BARRIER")
++            # These are complete, exact visible token bytes. They are NOT claimed
++            # durable until the separate data-first checkpoint commit returns.
++            # Every occurrence still invokes the original full-file segment reader.
+             next_reference = 0
+             def get_object(ordinal):
+                 nonlocal next_reference
+@@ -214,81 +234,225 @@
+         self.counts["encoded_bytes"] += len(packed)
+         return packed
+ 
++    def _abort_handles(self):
++        if self.object_fd is not None:
++            fd, self.object_fd = self.object_fd, None
++            try:
++                os.close(fd)
++            except BaseException as error:
++                self.abort_errors.append(type(error).__name__[:80])
++        try:
++            self.base.abort_close()
++        except BaseException as error:
++            self.abort_errors.append(type(error).__name__[:80])
++        self.abort_errors = self.abort_errors[:2]
++
++    def _public(self, operation, *args):
++        self.C.need(not self.closed and not self.poisoned, "BATCH_EVIDENCE_USABLE")
++        try:
++            result = operation(*args)
++            self.counts["public_operations_returned"] += 1
++            return result
++        except BaseException as error:
++            self.poisoned = True
++            self.poison_reason = {"type":type(error).__name__,
++                                  "message":str(error)[:512]}
++            self._abort_handles()
++            raise
++
++    def _complete(self, reason=None, step=None):
++        self.complete_logical_calls += 1
++        reasons = []
++        if reason is not None:
++            reasons.append(reason)
++        if self.complete_logical_calls-self.committed_logical_calls >= BATCH_LOGICAL_CALLS:
++            reasons.append("completed_logical_call_threshold")
++        if self.base.bytes-self.committed_attempt_bytes >= BATCH_ATTEMPT_BYTES:
++            reasons.append("precharged_byte_threshold")
++        if reasons:
++            self._checkpoint(reasons, step)
++
+     def save_bytes(self, name, raw):
+-        self.C.need(not self.closed and not name.startswith(("TOKENS_","CHECKPOINT_","PERFORMANCE_")),
++        return self._public(self._save_bytes, name, raw)
++
++    def _save_bytes(self, name, raw):
++        self.C.need(not name.startswith(("TOKENS_","CHECKPOINT_","PERFORMANCE_")),
+                     "TOKEN_RESERVED_MEMBER_PREFIX")
+-        return self.base.save_bytes(name,raw)
++        result = self.base.save_bytes(name,raw)
++        self._complete()
++        return result
+ 
+     def save(self, name, value):
+-        self.C.need(not self.closed and not name.startswith(("TOKENS_","CHECKPOINT_","PERFORMANCE_")),
++        return self._public(self._save, name, value)
++
++    def _save(self, name, value):
++        self.C.need(not name.startswith(("TOKENS_","CHECKPOINT_","PERFORMANCE_")),
+                     "TOKEN_RESERVED_MEMBER_PREFIX")
+         raw = self._call("token_serialize", self.encoder, value)
+         packed = self._call("token_encode_restore", self._encode, raw,
+                             preserve_raw=(name == "RESULT.private.json"))
+         result = self.base.save_bytes(name,packed)
+         match = re.fullmatch(r"BP_PROJECTION_([0-9]{3})\.private\.json",name)
++        step, reason = None, None
+         if match is not None:
+             step = int(match.group(1))
+             self.C.need(1 <= step <= 128, "TOKEN_FIXED_PROJECTION_NUMBER")
+             if step % 8 == 0:
+-                self._checkpoint(step)
++                reason = "projection_file_multiple_of_eight"
++        if name == "RESULT.private.json":
++            reason = "result_written"
++        self._complete(reason, step if reason == "projection_file_multiple_of_eight" else None)
+         return result
+ 
+     def emit(self, kind, payload):
+-        self.C.need(not self.closed, "TOKEN_EVIDENCE_NOT_CLOSED")
+-        return self.base.emit(kind,payload)
++        return self._public(self._emit, kind, payload)
+ 
+-    def _checkpoint(self, step):
++    def _emit(self, kind, payload):
++        result = self.base.emit(kind,payload)
++        self._complete("arm_resolution" if kind == "ARM_RESOLVED" else None)
++        return result
++
++    def commit_barrier(self, label):
++        return self._public(self._barrier, label)
++
++    def _barrier(self, label):
++        self.C.need(label in BARRIER_LABELS, "FIXED_ACCEPTANCE_BARRIER")
++        self.counts["barrier_attempts"] += 1
++        if self.complete_logical_calls == self.committed_logical_calls:
++            self.counts["empty_barriers_skipped"] += 1
++        else:
++            self._checkpoint([label], None)
++        self.counts["barrier_returns"] += 1
++
++    def _checkpoint(self, reasons, step, final=False):
++        self.C.need(not self.poisoned, "NO_COMMIT_AFTER_BATCH_FAILURE")
+         self.counts["checkpoint_attempts"] += 1
+         self.C.need(self.checkpoint_ordinal < MAX_CHECKPOINTS, "TOKEN_CHECKPOINT_CAP")
++        # Close both append streams even if a close/readback fails. Failure poisons
++        # the public call; no later finally path retries or promotes this batch.
+         try:
+             self._close_objects()
+         finally:
+             self.base._close_journal()
+-        if self.metrics is not None:
++        observed_members = {}
++        for path in self.base.root.iterdir():
++            bound = path.lstat()
++            self.C.need(stat.S_ISREG(bound.st_mode) and bound.st_nlink == 1,
++                        "BATCH_ONLY_KNOWN_REGULAR_MEMBERS")
++            observed_members[path.name] = True
++        self.C.need(set(observed_members) == set(self.base.written),
++                    "BATCH_NO_UNKNOWN_OR_UNREGISTERED_FILES")
++        take_performance = final or "projection_file_multiple_of_eight" in reasons
++        if take_performance and self.metrics is not None:
++            self.C.need(self.performance_ordinal < MAX_PERFORMANCE_SNAPSHOTS,
++                        "PERFORMANCE_SNAPSHOT_COUNT_CAP")
+             performance_raw = self.C.json_bytes(self.metrics.snapshot())
+             self.C.need(len(performance_raw) <= 65536, "PERFORMANCE_SNAPSHOT_CAP")
++            self.performance_ordinal += 1
+             self.base.save_bytes("PERFORMANCE_%03d.private.json" %
+-                                 (self.checkpoint_ordinal+1), performance_raw)
++                                 self.performance_ordinal, performance_raw)
+         members = {name:descriptor for name,descriptor in self.base.written.items()
+                    if name not in self.checkpointed}
+-        self.checkpoint_ordinal += 1
+-        name = "CHECKPOINT_%03d.private.json" % self.checkpoint_ordinal
+-        raw = self.C.json_bytes({"schema":"hepta.same12.durable-evidence-checkpoint.v1",
+-             "execution_id":self.C.KEY,"ordinal":self.checkpoint_ordinal,
+-             "after_projection_step":step,"previous":self.previous_checkpoint,
++        ordinal = self.checkpoint_ordinal+1
++        name = "CHECKPOINT_%03d.private.json" % ordinal
++        raw = self.C.json_bytes({
++             "schema":"hepta.same12.durable-evidence-checkpoint.v2",
++             "execution_id":self.C.KEY,"ordinal":ordinal,"reasons":list(reasons),
++             "after_projection_file_step":step,
++             "projection_file_is_not_full_BP_step_completion":True,
++             "previous":self.previous_checkpoint,
+              "immutable_closed_members":members,
+-             "logical_objects_created":len(self.locations),
+-             "logical_objects_fsynced":self.fsynced_token_frontier,
+-             "unflushed_token_references_permitted":False,
+-             "journal_records_fsynced":self.base.ordinal,
+-             "library_upload_performed_by_worker":False,
+-             "not_an_authoritative_success_terminal":True})
++             "complete_logical_calls":self.complete_logical_calls,
++             "complete_token_records":len(self.locations),
++             "complete_journal_records":self.base.ordinal,
++             "data_sync_operations_return_before_this_marker_write":True,
++             "named_files_use_original_eager_fsync_and_full_readback":True,
++             "token_reads_before_batch_commit_are_visible_not_durable":True,
++             "this_marker_presence_alone_is_not_an_external_success_terminal":True,
++             "library_upload_performed_by_worker":False})
+         self.C.need(len(raw) <= 65536, "TOKEN_CHECKPOINT_DESCRIPTOR_CAP")
++        # Fail before any expensive sync if the marker cannot fit. The write's
++        # full charge is still performed by the original named-file writer.
++        self.base._reserve(len(raw), True)
++        # Dependency order: all referenced token files, then journal files, then
++        # directory entries; only then the immutable marker and its own dir sync.
++        self._flush_objects()
++        self.base.sync_pending()
++        self._call("batch_directory_fsync", self.C.fsync_dir, self.base.root)
++        self.fsynced_token_frontier = len(self.locations)
+         descriptor = self.base.save_bytes(name,raw)
++        self.checkpoint_ordinal = ordinal
+         self.checkpointed.update(members)
+         self.checkpointed.add(name)
+         self.previous_checkpoint = {"name":name,**descriptor}
++        self.committed_token_frontier = len(self.locations)
++        self.committed_journal_frontier = self.base.ordinal
++        self.committed_logical_calls = self.complete_logical_calls
++        self.committed_attempt_bytes = self.base.bytes
++        self.pending_objects.clear()
++        self.base.acknowledge_commit()
+         self.counts["checkpoint_returns"] += 1
+ 
++    def failure_state(self):
++        """Read-only in-memory prefix report; performs no write, sync, or retry."""
++        return {"files":self.base.files,"bytes":self.base.bytes,
++                "journal_records_complete":self.base.ordinal,
++                "complete_logical_calls":self.complete_logical_calls,
++                "complete_token_records":len(self.locations),
++                "committed_logical_calls":self.committed_logical_calls,
++                "committed_token_frontier":self.committed_token_frontier,
++                "committed_journal_frontier":self.committed_journal_frontier,
++                "latest_returned_commit":self.previous_checkpoint,
++                "poisoned":self.poisoned,"poison_reason":self.poison_reason,
++                "abort_close_errors":list(self.abort_errors),
++                "all_complete_records_committed_before_success":False,
++                "authoritative_success":False,
++                "byte_file_counts":"PRECHARGED_ATTEMPT_BOUNDS_NOT_FINAL_INVENTORY",
++                "uncommitted_or_partial_tail_must_be_preserved":True,
++                "on_disk_marker_presence_does_not_override_this_failed_terminal":True}
++
+     def close(self):
+         self.C.need(not self.closed, "TOKEN_CLOSE_ONCE")
+         self.closed = True
+-        # All opened data files close before a final checkpoint can hit a size cap.
+-        self._checkpoint(None)
+-        summary = self.base.close()
++        if self.poisoned:
++            self._abort_handles()
++            raise RuntimeError("BATCH_POISONED_NO_FINAL_COMMIT")
++        try:
++            self._checkpoint(["final_close"], None, final=True)
++            self.C.need(self.committed_logical_calls == self.complete_logical_calls
++                        and self.committed_token_frontier == len(self.locations)
++                        and self.committed_journal_frontier == self.base.ordinal,
++                        "ALL_COMPLETE_RECORDS_COMMITTED_BEFORE_SUCCESS")
++            summary = self.base.close()
++        except BaseException as error:
++            self.poisoned = True
++            self.poison_reason = {"type":type(error).__name__,"message":str(error)[:512]}
++            self._abort_handles()
++            raise
+         return {**summary,"lossless_codec":{"schema":D.SCHEMA,
+             "minimum_token_bytes":D.MIN_TOKEN_BYTES,"maximum_unique_tokens":D.MAX_TOKENS,
+             "object_chunk_target_bytes":CHUNK_TARGET,
+             "unique_tokens":len(self.locations),"counts":dict(self.counts),
+-            "token_fsync_policy":"ONE_DIRTY_FLUSH_PER_LOGICAL_RECORD_AND_ROLLOVER",
++            "token_fsync_policy":"CLOSED_FILE_BATCH_DATA_FIRST_COMMIT",
++            "complete_logical_calls":self.complete_logical_calls,
++            "committed_logical_calls":self.committed_logical_calls,
++            "complete_token_frontier":len(self.locations),
+             "fsynced_token_frontier":self.fsynced_token_frontier,
++            "committed_token_frontier":self.committed_token_frontier,
++            "committed_journal_frontier":self.committed_journal_frontier,
+             "object_records_returned_mean_complete_staged_records":True,
+-            "every_completed_logical_call_passed_fsync_frontier":True,
++            "every_completed_logical_call_passed_fsync_frontier":False,
++            "all_complete_records_committed_before_success":True,
++            "maximum_checkpoint_count":MAX_CHECKPOINTS,
++            "completed_call_commit_threshold":BATCH_LOGICAL_CALLS,
++            "precharged_byte_commit_threshold":BATCH_ATTEMPT_BYTES,
++            "threshold_checked_after_complete_call_not_during_partial_write":True,
++            "performance_snapshot_count":self.performance_ordinal,
+             "performance_snapshots_charged_to_same_science_limits":True,
+             "counts_cover_successful_calls_and_recorded_prefixes":True,
+             "object_read_bytes_scope":"per-reference record reads, excludes close/final inventories",
+             "all_completed_envelopes_reconstructed_before_write":True,
++            "uncommitted_tail_never_an_authoritative_scientific_result":True,
+             "a_partial_final_physical_record_may_be_incomplete_after_IO_failure":True,
+             "final_result_and_binary_formats_unchanged":True,
+             "references_include_numeric_source_tokens_without_rounding":True,
+--- a/source/evidence_decode.py
++++ b/source/evidence_decode.py
+@@ -49,7 +49,10 @@
+     return token
+ 
+ def restore(raw, get_object):
+-    """get_object(id) must return the previously fsynced complete token bytes."""
++    """get_object(id) must return exact complete token bytes.
++    Visibility/readback and durable-commit qualification belong to the caller.
++    This decoder performs no fsync and makes no durability claim itself.
++    """
+     value = parse(raw)
+     if type(value) is not dict or value.get("schema") != SCHEMA:
+         return raw
+--- a/source/phase_metrics.py
++++ b/source/phase_metrics.py
+@@ -19,7 +19,8 @@
+     "token_encode_restore", "named_write", "named_fsync",
+     "named_dir_fsync", "named_readback", "journal_write",
+     "journal_fsync", "journal_close_fsync", "journal_dir_fsync",
+-    "journal_readback",
++    "journal_readback", "journal_record_readback",
++    "batch_commit_readback", "batch_directory_fsync",
+ )
+ COUNTER_KEYS = ("voluntary_context_switches", "involuntary_context_switches",
+                 "block_input_operations", "block_output_operations")
+@@ -35,14 +36,17 @@
+ def _sample():
+     wall = time.monotonic_ns()
+     cpu = time.process_time_ns()
++    wall_after_cpu = time.monotonic_ns()
+     used = resource.getrusage(resource.RUSAGE_SELF)
+     counters = (int(used.ru_nvcsw), int(used.ru_nivcsw),
+                 int(used.ru_inblock), int(used.ru_oublock))
+-    return wall, cpu, counters
++    return wall, cpu, counters, wall_after_cpu
+ 
+ def _blank():
+     return {"attempts": 0, "returns": 0, "exceptions": 0,
+             "wall_ns": 0, "cpu_ns": 0, "max_wall_ns": 0, "max_cpu_ns": 0,
++            "cpu_sample_wall_lower_ns": 0, "cpu_sample_wall_upper_ns": 0,
++            "cpu_exceeds_nominal_wall_count": 0,
+             **{key: 0 for key in COUNTER_KEYS}}
+ 
+ class _Span:
+@@ -97,12 +101,17 @@
+ 
+     def _finish(self, stats, start, stop, returned):
+         wall, cpu = stop[0]-start[0], stop[1]-start[1]
++        lower, upper = max(0, stop[0]-start[3]), stop[3]-start[0]
++        _need(start[0] <= start[3] <= stop[0] <= stop[3], "ORDERED_CPU_WALL_BRACKETS")
+         deltas = tuple(b-a for a, b in zip(start[2], stop[2]))
+         _need(wall >= 0 and cpu >= 0 and all(v >= 0 for v in deltas),
+               "MONOTONE_OBSERVATION_COUNTERS")
+         stats["returns" if returned else "exceptions"] += 1
+         stats["wall_ns"] += wall
+         stats["cpu_ns"] += cpu
++        stats["cpu_sample_wall_lower_ns"] += lower
++        stats["cpu_sample_wall_upper_ns"] += upper
++        stats["cpu_exceeds_nominal_wall_count"] += int(cpu > wall)
+         stats["max_wall_ns"] = max(stats["max_wall_ns"], wall)
+         stats["max_cpu_ns"] = max(stats["max_cpu_ns"], cpu)
+         for key, value in zip(COUNTER_KEYS, deltas):
+@@ -110,6 +119,7 @@
+         _need(all(type(value) is int and 0 <= value < (1 << 63)
+                   for value in stats.values()), "OBSERVATION_COUNTER_INTEGER_CAP")
+         return {"wall_ns": wall, "cpu_ns": cpu,
++                "cpu_sample_wall_lower_ns": lower, "cpu_sample_wall_upper_ns": upper,
+                 **dict(zip(COUNTER_KEYS, deltas))}
+ 
+     def run_io(self, name, operation, *args, **kwargs):
+@@ -130,10 +140,16 @@
+     def snapshot(self):
+         stopped = _sample()
+         return {
+-            "schema": "hepta.same12.phase-io-observation.v1",
++            "schema": "hepta.same12.phase-io-observation.v2",
+             "phase_attempts": self.phase_calls, "io_attempts": self.io_calls,
+             "wall_since_observer_creation_ns": stopped[0]-self.started[0],
+             "cpu_since_observer_creation_ns": stopped[1]-self.started[1],
++            "creation_cpu_sample_wall_lower_ns": max(0, stopped[0]-self.started[3]),
++            "creation_cpu_sample_wall_upper_ns": stopped[3]-self.started[0],
++            "clock_sample_order": ["wall_before_cpu", "process_cpu", "wall_after_cpu", "rusage"],
++            "cpu_is_process_wide_not_single_thread_wall_time": True,
++            "nominal_wall_and_cpu_are_not_simultaneously_sampled": True,
++            "cpu_sample_wall_brackets_do_not_assert_cpu_less_than_wall": True,
+             "rusage_since_creation": dict(zip(
+                 COUNTER_KEYS, (b-a for a, b in zip(self.started[2], stopped[2])))),
+             "phase_intervals": {key: dict(value) for key, value in self.phases.items()},
+--- a/source/run_worker.py
++++ b/source/run_worker.py
+@@ -149,6 +149,15 @@
+                 evidence_summary = evidence.close()
+         except Exception as exc:
+             status = "FAILED"; error = error or {"type": type(exc).__name__, "message": str(exc)[:4096]}
++            # No IO/retry in this prefix report. The failed final commit cannot
++            # erase the last acknowledged checkpoint or promote a partial tail.
++            if evidence is not None:
++                try:
++                    evidence_summary = evidence.failure_state()
++                except Exception as prefix_error:
++                    evidence_summary = {"authoritative_success": False,
++                        "prefix_report_unavailable": type(prefix_error).__name__[:80],
++                        "complete_and_durable_frontiers_unknown": True}
+         if metrics is not None:
+             try:
+                 performance_raw = C.json_bytes(metrics.snapshot())
+--- a/source/science.py
++++ b/source/science.py
+@@ -32,6 +32,7 @@
+     a.arm_deadline = min(deadline, start_wall + FIXTURE_SECONDS)
+     with phase(metrics, "fixtures"):
+         fixtures = AD.run(a, evidence.emit, evidence.save)
++    evidence.commit_barrier("fixtures_acceptance")
+     a.due()
+     evidence.save("AD_FIXTURE_SUMMARY.public.json", fixtures)
+     fixture_cost = {"wall_prefix_seconds": time.monotonic()-start_wall,
+@@ -49,6 +50,7 @@
+     evidence.save("ANCHOR_OBJECTIVE.private.json", anchor_objective)
+     evidence.save_bytes("ORIGINAL_CURRENT.f32le", problem["data"]["current_raw"])
+     evidence.save_bytes("ORIGINAL_PARENT.f32le", problem["data"]["parent_raw"])
++    evidence.commit_barrier("shared_acceptance")
+     a.due()
+     shared = {"wall_prefix_seconds": time.monotonic()-start_wall,
+               "cpu_prefix_seconds": time.process_time()-start_cpu, "counts": dict(counts),
+@@ -98,6 +100,7 @@
+                                                         evidence.emit, label+"_F32_FINAL")
+                 final_objective["new_objective_call_performed"] = True
+             evidence.save(label+"_F32_OBJECTIVE.private.json", final_objective)
++            evidence.commit_barrier(label+"_acceptance")
+             a.due()
+             completed = True
+             raw = realization["raw"]
+--- /dev/null
++++ b/source/durability_batch.py
+@@ -0,0 +1,175 @@
++"""Byte-only journal batching. No solver, rational arithmetic, or task inputs.
++Complete visible records are reread before use. Commit markers separately bind
++the prefix whose data fsync operations and directory sync have returned.
++"""
++import hashlib
++import os
++import stat
++import time
++
++STAT_KEYS = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns",
++             "st_mode", "st_nlink")
++
++def identity(value):
++    return tuple(getattr(value, key) for key in STAT_KEYS)
++
++def checked_segment(C, path, offset, size, file_identity, total_size):
++    """Read the actual completed segment; never substitute a memory token."""
++    path = C.safe_path(path)
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++    try:
++        before = os.fstat(fd)
++        C.need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++               and (before.st_dev, before.st_ino) == file_identity
++               and before.st_size == total_size
++               and 0 <= offset <= total_size and 0 <= size <= total_size-offset
++               and total_size <= C.RESOURCE["science_file_bytes"],
++               "BATCH_VISIBLE_SEGMENT_BOUNDS")
++        blocks, count = [], 0
++        while count < size:
++            block = os.pread(fd, min(65536, size-count), offset+count)
++            C.need(bool(block), "BATCH_VISIBLE_READ_PROGRESS")
++            blocks.append(block)
++            count += len(block)
++        C.need(identity(before) == identity(os.fstat(fd)) == identity(path.lstat()),
++               "BATCH_VISIBLE_SEGMENT_STABLE")
++        return b"".join(blocks)
++    finally:
++        os.close(fd)
++
++def sync_closed_file(C, root, name, expected, closed_identity, observer, kind):
++    """Fsync an exact immutable file, then independently reread its full bytes."""
++    C.relative(name)
++    C.need("/" not in name, "BATCH_FLAT_MEMBER")
++    path = C.safe_path(root/name)
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++    try:
++        before = os.fstat(fd)
++        C.need(identity(before) == closed_identity and stat.S_ISREG(before.st_mode)
++               and before.st_nlink == 1 and before.st_size == expected["bytes"],
++               "BATCH_CLOSED_FILE_IDENTITY")
++        C.observed_io(observer, kind, os.fsync, fd)
++        raw = C.observed_io(observer, "batch_commit_readback", C.read, path,
++                           expected, C.RESOURCE["science_file_bytes"])
++        C.need(identity(before) == identity(os.fstat(fd)) == identity(path.lstat())
++               and C.digest(raw) == expected, "BATCH_SYNCED_FULL_READBACK")
++        return expected
++    finally:
++        os.close(fd)
++
++class JournalBatch:
++    """Same precharged limits and named-file writer as control.Evidence.
++    Only journal fsync is deferred. Named files still use eager exact fsync,
++    directory fsync, and full readback. A named envelope may reference staged
++    tokens, so a named-file return alone is not a complete durable transaction.
++    """
++    FORWARDED = frozenset((
++        "root", "written", "bytes", "files", "ordinal", "_reserve", "_charge",
++    ))
++
++    def __init__(self, control, root, encoder, observer):
++        self.C = control
++        self.inner = control.Evidence(root, encoder, observer)
++        self.pending_journals = {}
++        self.journal_hash = None
++        self.journal_identity = None
++        self.record_readbacks = 0
++        self.journal_sync_returns = 0
++
++    def __getattr__(self, name):
++        if name in self.FORWARDED:
++            return getattr(self.inner, name)
++        raise AttributeError(name)
++
++    def save_bytes(self, name, raw):
++        return self.inner.save_bytes(name, raw)
++
++    def _close_journal(self):
++        C, b = self.C, self.inner
++        if b.fd is None:
++            return
++        fd, b.fd = b.fd, None
++        try:
++            before = os.fstat(fd)
++            C.need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++                   and before.st_size == b.journal_bytes
++                   and (before.st_dev, before.st_ino) == self.journal_identity,
++                   "BATCH_JOURNAL_CLOSE_IDENTITY")
++        finally:
++            os.close(fd)
++        name = "JOURNAL_%03d.private.jsonl" % b.chunk
++        expected = {"bytes": b.journal_bytes, "sha256": self.journal_hash.hexdigest()}
++        C.observed_io(b.observer, "journal_readback", C.read, b.root/name,
++                      expected, C.RESOURCE["science_file_bytes"])
++        bound = (b.root/name).lstat()
++        C.need(identity(bound) == identity(before), "BATCH_JOURNAL_CLOSED_STABLE")
++        b.written[name] = expected
++        self.pending_journals[name] = (expected, identity(bound))
++
++    def emit(self, kind, payload):
++        C, b = self.C, self.inner
++        if b.ordinal >= C.RESOURCE["journal_records"]:
++            raise C.EvidenceLimit("JOURNAL_RECORD_LIMIT")
++        C.need(type(kind) is str and type(payload) is dict, "JOURNAL_EVENT_SCHEMA")
++        raw = b.encoder({"ordinal": b.ordinal+1, "kind": kind,
++                         "at_monotonic_ns": time.monotonic_ns(), "payload": payload})
++        C.need(len(raw) <= C.RESOURCE["science_file_bytes"], "ONE_JOURNAL_RECORD_SIZE")
++        new_chunk = b.fd is None or b.journal_bytes+len(raw) > C.RESOURCE["science_file_bytes"]
++        b._reserve(len(raw), new_chunk)
++        if new_chunk:
++            self._close_journal()
++        b._charge(len(raw), new_chunk)
++        if new_chunk:
++            b.chunk += 1
++            b.journal_bytes = 0
++            name = "JOURNAL_%03d.private.jsonl" % b.chunk
++            b.fd = os.open(b.root/name,
++                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++            bound = os.fstat(b.fd)
++            C.need(stat.S_ISREG(bound.st_mode) and bound.st_nlink == 1
++                   and bound.st_size == 0, "BATCH_JOURNAL_CREATE_IDENTITY")
++            self.journal_identity = (bound.st_dev, bound.st_ino)
++            self.journal_hash = hashlib.sha256()
++        name = "JOURNAL_%03d.private.jsonl" % b.chunk
++        offset, view = b.journal_bytes, memoryview(raw)
++        while view:
++            count = C.observed_io(b.observer, "journal_write", os.write, b.fd, view)
++            C.need(count > 0, "JOURNAL_WRITE_PROGRESS")
++            view = view[count:]
++        reread = C.observed_io(b.observer, "journal_record_readback", checked_segment,
++                              C, b.root/name, offset, len(raw),
++                              self.journal_identity, offset+len(raw))
++        C.need(reread == raw, "BATCH_JOURNAL_RECORD_EXACT_BYTES")
++        self.journal_hash.update(raw)
++        b.ordinal += 1
++        b.journal_bytes += len(raw)
++        self.record_readbacks += 1
++
++    def sync_pending(self):
++        C, b = self.C, self.inner
++        C.need(b.fd is None, "BATCH_JOURNAL_CLOSED_BEFORE_COMMIT")
++        for name, (expected, closed_identity) in self.pending_journals.items():
++            sync_closed_file(C, b.root, name, expected, closed_identity,
++                             b.observer, "journal_close_fsync")
++            self.journal_sync_returns += 1
++
++    def acknowledge_commit(self):
++        self.C.need(self.inner.fd is None, "BATCH_NO_ACTIVE_JOURNAL_AT_COMMIT")
++        self.pending_journals.clear()
++
++    def abort_close(self):
++        """Close handles only. Never retries a write/fsync or promotes a prefix."""
++        if self.inner.fd is not None:
++            fd, self.inner.fd = self.inner.fd, None
++            os.close(fd)
++
++    def close(self):
++        b = self.inner
++        self.C.need(b.fd is None and not self.pending_journals,
++                    "BATCH_FINAL_JOURNAL_COMMIT_REQUIRED")
++        return {"files": b.files, "bytes": b.bytes, "journal_records": b.ordinal,
++                "members": dict(b.written),
++                "byte_file_counts": "PRECHARGED_ATTEMPT_BOUNDS; EXACT_ON_ALL_SUCCESS",
++                "physical_tail_authority": "FINAL_BOUNDED_TREE_INVENTORY",
++                "journal_record_exact_readbacks": self.record_readbacks,
++                "journal_file_fsync_returns": self.journal_sync_returns}

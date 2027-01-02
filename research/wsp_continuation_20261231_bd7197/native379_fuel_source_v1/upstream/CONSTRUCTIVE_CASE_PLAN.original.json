@@ -1,0 +1,441 @@
+{
+  "schema": "hepta.original379.constructive-fixed-case-plan.v1",
+  "status": "HAND_PROOF_SOURCE_PLAN_NOT_MATERIALIZED_OR_EXECUTED",
+  "synthetic_boundary_cases_not_real_TRAIN": true,
+  "case_count": 21,
+  "complete_returns": 10,
+  "unsupported_discard": 6,
+  "format_unchanged": 2,
+  "complete_all379_pass": 3,
+  "complete_all379_fail": 7,
+  "construction": "Default current=candidate canonical two-row paired field; parent is all +0; all unspecified weights/features are +0. RMS word replicated48. Feature/margin/sign pattern replicated354 with ordinal i, reserved0. Explicit mutations override only stated bytes. Signed-zero case uses candidate/current identical alternating +/-0 old words, parent may use opposite zero signs; no nonzero value changes.",
+  "specs": [
+    {
+      "id": "budget_equal_four",
+      "field": {
+        "primary_half_word": "3f800000",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "3ff0000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 354,
+        "budget_pass": true,
+        "all379": true
+      },
+      "hand_proof": "I=V=2; margin=0; guard=2(1-99/D)-196/2^1074>0. C=4 exactly."
+    },
+    {
+      "id": "budget_one_ulp_above_four",
+      "field": {
+        "primary_half_word": "3f800001",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "3ff0000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 354,
+        "budget_pass": false,
+        "all379": false
+      },
+      "hand_proof": "x=1+2^-23. I=V=2x; C=4x>4."
+    },
+    {
+      "id": "deep_grid_positive",
+      "field": {
+        "primary_half_word": "00000001",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "0690000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 354,
+        "budget_pass": true,
+        "all379": true
+      },
+      "hand_proof": "h=2^-918, x=2^-149. guard=[256(1-99/D)-196]*2^-1074>0; C=4*2^-149."
+    },
+    {
+      "id": "tiny_strict_rejection",
+      "field": {
+        "primary_half_word": "00000001",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "0610000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 0,
+        "budget_pass": true,
+        "all379": false
+      },
+      "hand_proof": "h=2^-926. I=V=2^-1074; guard=[1-99/D-196]*2^-1074<0."
+    },
+    {
+      "id": "both_min_subnormal",
+      "field": {
+        "primary_half_word": "00000001",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "0000000000000001"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 0,
+        "budget_pass": true,
+        "all379": false
+      },
+      "hand_proof": "At gridK P=2,Q=0,V=2; left2D < 198+196D*2^149. No FPU subnormal operation."
+    },
+    {
+      "id": "signed_zero_raw_custody",
+      "field": {
+        "primary_half_word": "00000000",
+        "coordinates": [],
+        "signed_zero_layout": true
+      },
+      "h": {
+        "all_f64_word": "8000000000000000"
+      },
+      "margin": "8000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 0,
+        "budget_pass": true,
+        "all379": false
+      },
+      "hand_proof": "All numeric words zero; old48 raw identity preserved. left0,rightTINY_INTEGER>0; cost0."
+    },
+    {
+      "id": "full_finite_weight_and_RMS",
+      "field": {
+        "primary_half_word": "7f7fffff",
+        "coordinates": "all12"
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "3ff0000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "7fefffffffffffff",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 354,
+        "budget_pass": false,
+        "all379": false
+      },
+      "hand_proof": "x=maxF32,R=maxF64. C=48Rx>4; scaled C=48*(2^24-1)*(2^53-1)*2^2298<2^2381, no overflow."
+    },
+    {
+      "id": "maximum_finite_required_margin",
+      "field": {
+        "primary_half_word": "3f800000",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "3ff0000000000000"
+      },
+      "margin": "7fefffffffffffff",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 0,
+        "budget_pass": true,
+        "all379": false
+      },
+      "hand_proof": "mu=maxF64 dwarfs I=2. All arithmetic remains below2^2302."
+    },
+    {
+      "id": "negative_original_sign",
+      "field": {
+        "primary_half_word": "3f800000",
+        "coordinates": [
+          0
+        ]
+      },
+      "h": {
+        "column": 24,
+        "f64_word": "3ff0000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": -1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 0,
+        "budget_pass": true,
+        "all379": false
+      },
+      "hand_proof": "sI=-2,V=2; strict negative guard. Budget4."
+    },
+    {
+      "id": "original_parent_old_cost_not_rebased",
+      "field": {
+        "primary_half_word": "00000000",
+        "coordinates": [],
+        "old_column0_half_word": "3f800000"
+      },
+      "h": {
+        "column": 0,
+        "f64_word": "3ff0000000000000"
+      },
+      "margin": "0000000000000000",
+      "rms": "3ff0000000000000",
+      "sign": 1,
+      "expected": {
+        "status": 0,
+        "protected_passes": 354,
+        "budget_pass": true,
+        "all379": true
+      },
+      "hand_proof": "Candidate/current old0[-1,+1], original parent old0 zero. I=V=2; original-parent C=2, not0."
+    },
+    {
+      "id": "changed_frozen_old48",
+      "base": "budget_equal_four",
+      "mutation": "candidate only old column0 becomes centered[-1,+1]",
+      "expected": {
+        "status": 2,
+        "output": "discard"
+      }
+    },
+    {
+      "id": "negative_primary_type",
+      "base": "budget_equal_four",
+      "mutation": "candidate and current coordinate0 half becomes-1 with centered four-word pattern",
+      "expected": {
+        "status": 2,
+        "output": "discard"
+      }
+    },
+    {
+      "id": "nonfinite_F32",
+      "base": "budget_equal_four",
+      "mutation": "candidate word0=7fc00000",
+      "expected": {
+        "status": 2,
+        "output": "discard"
+      }
+    },
+    {
+      "id": "nonfinite_original_feature",
+      "base": "budget_equal_four",
+      "mutation": "first protected row h[0]=7ff0000000000000",
+      "expected": {
+        "status": 2,
+        "output": "discard"
+      }
+    },
+    {
+      "id": "negative_stored_q",
+      "base": "budget_equal_four",
+      "mutation": "first protected row h[24]=bff0000000000000",
+      "expected": {
+        "status": 2,
+        "output": "discard"
+      }
+    },
+    {
+      "id": "zero_RMS",
+      "base": "budget_equal_four",
+      "mutation": "RMS[0]=0000000000000000",
+      "expected": {
+        "status": 2,
+        "output": "discard"
+      },
+      "work_note": "Native processes354 protection rows before rejecting RMS in budget; not zero work."
+    },
+    {
+      "id": "bad_header",
+      "base": "budget_equal_four",
+      "mutation": "magic bit0 toggled",
+      "expected": {
+        "status": 1,
+        "output": "unchanged"
+      }
+    },
+    {
+      "id": "truncated_input",
+      "base": "budget_equal_four",
+      "mutation": "remove final8 bytes",
+      "expected": {
+        "status": 1,
+        "output": "unchanged"
+      }
+    }
+  ],
+  "oracle_rule": "Freeze complete bytes before SDK.10 complete field references,2 unchanged sentinels,6 unsupported discards,3 helper full-buffer hand oracles. Discard never waives official baseline/candidate/VM/native observation equality.",
+  "planned_normal_SDK": {
+    "subjects": 1,
+    "cases": 21,
+    "compile": 2,
+    "VM_batches": 2,
+    "VM_case_calls": 42,
+    "native_batches": 2,
+    "native_case_calls": 42,
+    "reference_complete_calls": 10,
+    "automatic_case_drop": false,
+    "admitted": false,
+    "resource_budget": "UNSET_PENDING_CORE_COST_AND_ORIGINAL_PROFILE_ARTIFACT_LIMIT_CHECK",
+    "handwritten_helper_output_cases": 3
+  },
+  "overflow_scope": "No supported whole-field packet overflows.3 separate helper-only exports test terminal carry/shift rejection. Later actual-field workload exposes onlyguard379.",
+  "not_covered": [
+    "actual original354 identities",
+    "actual two F32 candidate provenance",
+    "all arbitrary rational379 domains",
+    "actual F64 NumPy/Torch consumer",
+    "owner adoption"
+  ],
+  "scientific_execution_admitted": false,
+  "field_case_count": 18,
+  "helper_overflow_case_count": 3,
+  "helper_overflow_cases": [
+    {
+      "id": "wide_mul_overflow",
+      "entry": "mul2432_u64",
+      "buffer_bytes": 304,
+      "initial": "2^2432-1",
+      "arguments": [
+        0,
+        2
+      ],
+      "expected": {
+        "status": 3,
+        "output": "2^2432-2",
+        "consume": false
+      }
+    },
+    {
+      "id": "wide_add_overflow",
+      "entry": "add2432",
+      "buffer_bytes": 608,
+      "initial": [
+        "2^2432-1",
+        "1"
+      ],
+      "arguments": [
+        0,
+        304
+      ],
+      "expected": {
+        "status": 3,
+        "destination": "0",
+        "source": "1",
+        "consume": false
+      }
+    },
+    {
+      "id": "wide_shift_overflow",
+      "entry": "shl2432",
+      "buffer_bytes": 4096,
+      "initial": {
+        "offset": 1344,
+        "integer": "2^2431",
+        "other_bytes": 0
+      },
+      "arguments": [
+        1344,
+        1
+      ],
+      "expected": {
+        "status": 3,
+        "full_buffer": "unchanged",
+        "consume": false
+      }
+    }
+  ],
+  "qualification_only_exports": [
+    {
+      "entry": "guard379_field_u2432_v1",
+      "parameters": [
+        "readbuf",
+        "mutbuf"
+      ],
+      "extent": 231296,
+      "cases": 18
+    },
+    {
+      "entry": "mul2432_u64",
+      "parameters": [
+        "mutbuf",
+        "usize",
+        "u64"
+      ],
+      "extent": 304,
+      "cases": 1
+    },
+    {
+      "entry": "add2432",
+      "parameters": [
+        "mutbuf",
+        "usize",
+        "usize"
+      ],
+      "extent": 608,
+      "cases": 1
+    },
+    {
+      "entry": "shl2432",
+      "parameters": [
+        "mutbuf",
+        "usize",
+        "u64"
+      ],
+      "extent": 4096,
+      "cases": 1
+    }
+  ],
+  "official_abi_binding": {
+    "commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+    "blob": "1c5e935b9544f824b1f589c36d34c8bf8a3aadce",
+    "path": "hepta/hia_byte_abi.py",
+    "basis": "Borrowed buffers plus scalar arguments andu32 return;4 foreign_buffer_exports; no nominal Core exports."
+  },
+  "output_initialization": "Whole-field output initially all0xa5.10 full independent complete oracles,2 unchanged sentinels,6 discard rules. VM/native standard observation parity remains mandatory."
+}

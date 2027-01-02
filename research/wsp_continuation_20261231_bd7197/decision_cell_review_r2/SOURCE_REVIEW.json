@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.train30.source-review.v1",
+  "review_pass": true,
+  "source_eligible": true,
+  "owner_source_eligible": true,
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "review_scope": "Independent source/math/control review; r2 finalization delta; no target execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "cbd33d5010cf452735493b87269c9e2ef979ddb0",
+  "source_freeze_git_blob": "6dd3276cab6fb25f02363f34e76c8e9215dceec2",
+  "source_freeze_bytes": 9089,
+  "source_freeze_sha256": "d22f718ec30b2ea51be7de58f3d380c54f8d78934436b00f0cb52ed3e93c0a86",
+  "entry_source_git_blob": "3e981ddd4408ae3b54d4510755d9261a3dc2918f",
+  "entry_source_bytes": 9356,
+  "entry_source_sha256": "15e7905f8f6ff845a17c6137d5b6c9def08853fa43bb7b86482589810a7a7732",
+  "worker_source_git_blob": "c897aaff38a0548cb5175b66cf2f7a9a0404cb3f",
+  "worker_source_sha256": "50720022d0c7b54e6270a7ee71e6deeefec9bc21df2327094198f83f3e2c2c34",
+  "readback": {
+    "files": 42,
+    "bytes": 255540,
+    "freeze_bindings": 39,
+    "active_python": 15,
+    "unchanged_python_vs_r1": 14,
+    "unchanged_target_and_input_python": 12,
+    "all_freeze_hashes_and_blobs_match": true
+  },
+  "r1_preserved": {
+    "source_tree": "ec036e720f2d52499739058aa8e18157763483c2",
+    "source_freeze_sha256": "fd8b0c726c322c1368d50fb25a542b0e1aadabcd42a475679ce0557d1eb9d56c",
+    "old_outer_verbatim_in_history": true,
+    "source_blocker": "Success/signal/CPU sampled before final output IO",
+    "r2_resolution": "Sample after final fsync and after stdout; external actual exit remains required"
+  },
+  "mathematical_scope": {
+    "original_domain_rows": 379,
+    "parameters": 12,
+    "original_TRAIN": 384,
+    "protected": 354,
+    "unprotected": 30,
+    "LP_models": 3,
+    "LP_rows": 409,
+    "LP_variables": 13,
+    "max_iterations_each": 128,
+    "max_iterations_total": 384,
+    "independent_checks_max": 3,
+    "zero_threshold_distinction_preserved": true,
+    "all_original_parent_cost_retained": true,
+    "actual_backend_qualified": false,
+    "actual_joint_correctness_impossible": null,
+    "F32_realizability_proved": false,
+    "full_trajectory_NDU": false
+  },
+  "required_actual_gates": [
+    "Root exact materialization and current runtime/input metadata",
+    "Root independently verifies metadata external exit0",
+    "Root explicit one-use science admission",
+    "Real 64-second outer boundary and complete existing-prefix collection",
+    "Real external exit plus postchecks; all_three_exact_optima_verified separate"
+  ],
+  "no_new_work": {
+    "target_imports": 0,
+    "LP_or_reference_calls": 0,
+    "private_array_decodes": 0,
+    "models_or_C_score": 0,
+    "H_processes": 0,
+    "native_or_VM": 0,
+    "Git_ref_changes": 0
+  },
+  "report_file": "REVIEW_ZH.md",
+  "report_bytes": 9062,
+  "report_sha256": "0d41024a3ab33401876770a2548982b3efe87fc6cbd270cd87098d2726febd82"
+}

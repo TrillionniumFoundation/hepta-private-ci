@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.train30.outer-finalization-revision.v2",
+  "prior_tree": "ec036e720f2d52499739058aa8e18157763483c2",
+  "prior_source_freeze_sha256": "fd8b0c726c322c1368d50fb25a542b0e1aadabcd42a475679ce0557d1eb9d56c",
+  "source_only": true,
+  "scientific_execution_admitted": false,
+  "reason": "Independent review found final output IO occurred after the sole signal/CPU success sample.",
+  "changed_active_python": [
+    "root_outer.py"
+  ],
+  "other14_python_whole_byte_equal": true,
+  "all12_target_input_python_whole_byte_equal": true,
+  "resource_limits_changed": false,
+  "execution_id_unchanged_unexecuted_source_revision": true,
+  "previous_version_immutable_and_locally_preserved": "history/root_outer.v1.py.txt",
+  "original_OBSERVATION_not_overwritten": true,
+  "new_metadata_or_science_executions": 0,
+  "target_imports": 0,
+  "solver_calls": 0,
+  "scope": "final signal/CPU checks after final fsync and again after stdout; late external exit still authoritative"
+}
