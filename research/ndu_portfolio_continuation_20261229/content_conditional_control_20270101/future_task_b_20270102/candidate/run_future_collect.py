@@ -31,16 +31,18 @@ def main():
     output = args.output.resolve()
     output.mkdir(mode=0o700, parents=False, exist_ok=False)
     seconds = 180 if args.phase == 'qualification' else 540
+    wall_seconds = 900 if args.phase == 'qualification' else 3600
     impose(seconds)
-    deadline = time.monotonic()+seconds+20
+    deadline = time.monotonic()+wall_seconds
     began = time.perf_counter()
     signal.signal(signal.SIGALRM, lambda signum, frame: (_ for _ in ()).throw(
         TimeoutError('fixed active Task B collection deadline')))
-    signal.alarm(seconds+20)
+    signal.alarm(wall_seconds)
     report = dict(schema='hepta.future-owner-collection-stage.v1', phase=args.phase,
         source_generation=args.freeze_sha256, passed=False, complete=False, completed=[],
         model_training_updates=0, native_calls=0, future_values_read=False,
-        optimality_claim=False, automatic_retry=False, process_id=os.getpid())
+        optimality_claim=False, automatic_retry=False, process_id=os.getpid(),
+        configured_cpu_seconds=seconds, configured_wall_seconds=wall_seconds)
     effects, before, bank, pool, live = Effects(output), None, None, None, dict(stage='source')
     try:
         before = snapshot(HERE, args.freeze_sha256)

@@ -24,13 +24,14 @@ def main():
     output, stage_path = args.output.resolve(), args.stage_result.resolve(strict=True)
     output.mkdir(mode=0o700, parents=False, exist_ok=False)
     impose(180)
-    began, deadline = time.perf_counter(), time.monotonic()+200
+    began, deadline = time.perf_counter(), time.monotonic()+900
     signal.signal(signal.SIGALRM, lambda signum, frame: (_ for _ in ()).throw(
         TimeoutError('fixed separate cold readback deadline')))
-    signal.alarm(200)
+    signal.alarm(900)
     result = dict(schema='hepta.future-collection-cold-authentication.v1', passed=False,
         source_generation=args.freeze_sha256, neural_calls=0, raw_returns=0,
-        future_values_read=False, process_id=os.getpid(), entries=[], automatic_retry=False)
+        future_values_read=False, process_id=os.getpid(), entries=[], automatic_retry=False,
+        configured_cpu_seconds=180, configured_wall_seconds=900)
     before, bank, pool, meter = None, None, None, None
     effects = Effects(output)
     try:

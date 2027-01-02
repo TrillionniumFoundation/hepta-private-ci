@@ -18,12 +18,14 @@ SOURCE_FREEZE 包含全部 original 源码与原合同、candidate 15 模块、�
 
 ## 四个顺序阶段
 
-1. qualification：第一个 capture 的 full learned 与 full persistence 真实采集；另做收费后的错误 raw 输入拒绝控制，以及用于独立恢复的 active persistence checkpoint。CPU 180/185 秒、程序墙钟 200 秒、H 250 秒。
-2. qualification cold readback：新进程复制 active checkpoint 后恢复，确认四成员 epoch 增长、无新 raw/神经调用，再完成余下动作；另外只读两个已经关闭的真实采集 owner，逐项核验原 committed outbox 与输出字节。原关闭 owner 不执行 restore。CPU 180/185 秒、墙钟 200 秒、H 250 秒。
-3. train_remainder：只有前两阶段实际成功且同一源码身份才继续余下 20 个 capture。复用首个已完成 pair；不重新计算。CPU 540/545 秒、程序墙钟 560 秒、H 600 秒。
-4. remainder cold readback：新进程只读余下 40 个已关闭 owner，执行与首 pair 相同的输出认证。CPU 180/185 秒、墙钟 200 秒、H 250 秒。
+1. qualification：第一个 capture 的 full learned 与 full persistence 真实采集；另做收费后的错误 raw 输入拒绝控制，以及用于独立恢复的 active persistence checkpoint。CPU 180/185 秒、程序墙钟 900 秒、H 950 秒。
+2. qualification cold readback：新进程复制 active checkpoint 后恢复，确认四成员 epoch 增长、无新 raw/神经调用，再完成余下动作；另外只读两个已经关闭的真实采集 owner，逐项核验原 committed outbox 与输出字节。原关闭 owner 不执行 restore。CPU 180/185 秒、墙钟 900 秒、H 950 秒。
+3. train_remainder：只有前两阶段实际成功且同一源码身份才继续余下 20 个 capture。复用首个已完成 pair；不重新计算。CPU 540/545 秒、程序墙钟 3600 秒、H 3650 秒。
+4. remainder cold readback：新进程只读余下 40 个已关闭 owner，执行与首 pair 相同的输出认证。CPU 180/185 秒、墙钟 900 秒、H 950 秒。
 
 每个阶段使用新的 create-only 输出目录、单独 RESULT、前后源码/输入身份、真实资源和 CPU/墙钟记录。中途失败保全已完成行、原异常、剩余未知工作及完整 owner；不宣称失败处未计数的计算为零。
+
+本版本在首次科学执行之前将墙钟与 CPU 上界分开：原部署 45 秒时限只落下 49 个完整文件；独立补齐剩余 160 个文件实测墙钟 85.225668 秒、CPU 0.129792 秒。原始超时与补齐记录均保留。上述较长墙钟只容纳当前主机的同步 I/O 等待，CPU、单核/内存、42 条轨迹、210 次神经调用、样本和目标读取范围均不增加。旧 080588f8 源包只部署过，未执行采集；新完整 source generation 不沿用旧值。
 
 ## 真实 owner 与配对行的证据
 
