@@ -1,0 +1,173 @@
+{
+  "additional_recovery_cost": {
+    "child_cpu_seconds": 4.060115,
+    "child_system_cpu_seconds": 1.040383,
+    "child_user_cpu_seconds": 3.019732,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/workspace/scratch/05110bb45cdf/pft_continuation/recovery/replay_frozen_holdout_v1.py",
+      "--run-dir",
+      "/tmp/pft_continuation_05110_results/digits_v1",
+      "--output",
+      "/workspace/scratch/05110bb45cdf/pft_continuation/recovery/heldout_replay",
+      "--original-observation",
+      "/workspace/scratch/05110bb45cdf/pft_continuation/recovery/ORIGINAL_TEST_TOOL_OBSERVATION.json"
+    ],
+    "error": null,
+    "exit_code": 0,
+    "independent_experiments": 1,
+    "model_fits": 0,
+    "original_raw_artifacts_recovered": false,
+    "peak_child_rss_bytes": 208867328,
+    "physical_holdout_prediction_passes": 2,
+    "schema": "hepta.pft.digits.recovery-replay-driver-receipt.v1",
+    "scope": "whole recovery subprocess including interpreter startup and exit; additional cost, not original test cost",
+    "wall_seconds": 4.159153971995693,
+    "watchdog_seconds": 270
+  },
+  "aggregate_comparison": {
+    "absolute_float_tolerance": 1e-12,
+    "integer_comparisons_all_equal": true,
+    "maximum_absolute_float_difference": 0.0,
+    "passed": true
+  },
+  "archive": {
+    "bytes": 332578,
+    "filename": "PFT_Digits_V1_Recovery_Replay_20270102.zip",
+    "sha256": "2b32fc406ea7854cbc33db3ffcd43b2482858f0b2e3e39ae27c9789b2c2ce672"
+  },
+  "artifact_manifest": {
+    "RECOVERY_REPLAY_RESULT.json": {
+      "bytes": 19411,
+      "sha256": "1df6ba2d8f3c1a97dc3122625568e629e011d753fb0a7b453cdd770256a56713"
+    },
+    "reconstructed_driver_receipt.json": {
+      "bytes": 1074,
+      "sha256": "64d65a0c00786000453f017a83b3666cec4f8ec9b9536488106a22087be69393"
+    },
+    "reconstructed_original_tool_observation.json": {
+      "bytes": 3306,
+      "sha256": "ab7f3657e5f37b1889b5bfe27f927c65d7265d0451c65767d708db839aa1c95d"
+    },
+    "reconstructed_paired_bootstrap_deltas.npy": {
+      "bytes": 40128,
+      "sha256": "0b01e23a67bef9a3624a9c99903048735c964a1039cf777cff004b976636c037"
+    },
+    "reconstructed_source_identities.json": {
+      "bytes": 3241,
+      "sha256": "a0460371b86677d48f7514e36dfb363cd7ccbc07fe707ec2ca771bfe27937f3a"
+    },
+    "reconstructed_start.json": {
+      "bytes": 1252,
+      "sha256": "011f721891acce34caae19bc60e38a9a098f61326f2b654cafd178fc0dace51f"
+    },
+    "reconstructed_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reconstructed_stdout.log": {
+      "bytes": 580,
+      "sha256": "388569981105d9b975f10a3f80225441802c971915fe270b7e10a39f807aacb1"
+    },
+    "reconstructed_test_arrays.npz": {
+      "bytes": 310876,
+      "sha256": "6cb43aa2afb115ca0f02f7b89d798008a821a44529044294fb5e05561a37b02f"
+    },
+    "reconstructed_test_predictions.csv": {
+      "bytes": 7712,
+      "sha256": "f9dd3c61e755a64d3811a7ffd274896c1235050e60b333a32e3983a3d945627d"
+    }
+  },
+  "candidate_manifest": {
+    "bytes": 14974,
+    "sha256": "383f616232cc0a668f7ff9bf8a569d244c1657531e0a56dc12cc2d74bf710089"
+  },
+  "counts": {
+    "encoder_refits": 0,
+    "hyperparameter_selections": 0,
+    "independent_experiments": 1,
+    "model_fits": 0,
+    "physical_holdout_prediction_passes": 2,
+    "replay_labels_parsed": 497,
+    "temperature_selections": 0,
+    "this_replay_model_prediction_calls": 4,
+    "this_replay_prediction_passes": 1,
+    "train_labels_parsed": 0,
+    "validation_labels_parsed": 0
+  },
+  "metrics": {
+    "linear_ridge": {
+      "accuracy": 0.9496981891348089,
+      "brier_sum": 0.07816626424018254,
+      "correct": 472,
+      "nll": 0.19716977429387325,
+      "rows": 497
+    },
+    "rbf_svc": {
+      "accuracy": 0.9959758551307847,
+      "brier_sum": 0.008926408207746806,
+      "correct": 495,
+      "nll": 0.026701380867873676,
+      "rows": 497
+    },
+    "shared_field": {
+      "accuracy": 0.9899396378269618,
+      "brier_sum": 0.024323952555590955,
+      "correct": 492,
+      "nll": 0.060093497519175317,
+      "rows": 497
+    },
+    "unnormalized_rbf": {
+      "accuracy": 0.9859154929577465,
+      "brier_sum": 0.023969374255046628,
+      "correct": 490,
+      "nll": 0.056368015490895054,
+      "rows": 497
+    }
+  },
+  "new_independent_quality_evidence": false,
+  "new_training_or_selection": false,
+  "original_per_sample_byte_identity_verified": false,
+  "original_raw_artifacts_recovered": false,
+  "original_tool_observation": {
+    "bytes": 3307,
+    "sha256": "289208d6247152119a0d333a984a31994e4ca4745e15b76afba0a14ebc8b4029"
+  },
+  "paired_accuracy": {
+    "accuracy_delta_candidate_minus_baseline": -0.006036217303822937,
+    "baseline_only_correct": 4,
+    "baseline_selected_using_validation_only": "rbf_svc",
+    "both_correct": 491,
+    "both_incorrect": 1,
+    "candidate_only_correct": 1,
+    "noninferiority_gate_passed": true,
+    "noninferiority_margin_accuracy": 0.02,
+    "options": {
+      "bit_generator": "PCG64",
+      "interval": "percentile95",
+      "quantile_method": "linear",
+      "replicates": 5000,
+      "seed": 2027010107,
+      "status": "approximate descriptive paired interval"
+    },
+    "percentile95_lower": -0.01609657947686117,
+    "percentile95_upper": 0.002012072434607646
+  },
+  "pretest_github_commit": "230edfb1d57710c279d0c2196425d57ca0e1ecbf",
+  "protocol": {
+    "bytes": 8885,
+    "sha256": "991d2f5535951f6c6eee5bdd48fcf567c57751b0ebeaa25b7968b93b79e217e4"
+  },
+  "replay_result": {
+    "bytes": 19411,
+    "sha256": "1df6ba2d8f3c1a97dc3122625568e629e011d753fb0a7b453cdd770256a56713"
+  },
+  "replay_script": {
+    "bytes": 14211,
+    "sha256": "c2f731f1a615b4c7fa8fc2406b45bd687e83a98a1cd3be1c7a3ed34ac21949ad"
+  },
+  "schema": "hepta.pft.digits.recovery-replay-delivery.v1",
+  "scope": "reconstructed outputs from a second physical pass of the same frozen holdout experiment",
+  "status": "saved-locally-ready-for-Library"
+}

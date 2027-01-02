@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.pft.original-test-tool-observation.v1",
+  "recovery_event": "exec-server executor key changed; ephemeral /tmp contents lost",
+  "source": "completed root tool observation, preserved independently of the executor",
+  "original_observation": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "595ae2",
+      "wall_time_seconds": 0.000019489,
+      "exit_code": 0,
+      "original_token_count": 553,
+      "output": "{\"child_cpu_seconds\": 7.8078, \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"-B\", \"/tmp/pft_continuation_05110_results/digits_v1/sources/digits_runner.py\", \"evaluate_test\", \"--run-dir\", \"/tmp/pft_continuation_05110_results/digits_v1\", \"--expected-candidate-sha256\", \"383f616232cc0a668f7ff9bf8a569d244c1657531e0a56dc12cc2d74bf710089\", \"--expected-protocol-sha256\", \"991d2f5535951f6c6eee5bdd48fcf567c57751b0ebeaa25b7968b93b79e217e4\"], \"exit_code\": 0, \"peak_child_rss_bytes\": 208302080, \"pretest_github_commit\": \"230edfb1d57710c279d0c2196425d57ca0e1ecbf\", \"scope\": \"whole single test subprocess including interpreter startup and exit; no new fitting or selection\", \"wall_seconds\": 7.860418156997184, \"watchdog_seconds\": 270}\n{\"bounded_test_acceptance_passed\": true, \"counts\": {\"model_fits\": 0, \"model_prediction_calls\": 4, \"temperature_selection_calls\": 0, \"test_evaluation_invocations\": 1, \"test_guided_parameter_changes\": 0, \"test_labels_parsed\": 497, \"test_rows\": 497}, \"metrics\": {\"linear_ridge\": {\"accuracy\": 0.9496981891348089, \"brier_sum\": 0.07816626424018254, \"correct\": 472, \"nll\": 0.19716977429387325, \"rows\": 497}, \"rbf_svc\": {\"accuracy\": 0.9959758551307847, \"brier_sum\": 0.008926408207746806, \"correct\": 495, \"nll\": 0.026701380867873676, \"rows\": 497}, \"shared_field\": {\"accuracy\": 0.9899396378269618, \"brier_sum\": 0.024323952555590955, \"correct\": 492, \"nll\": 0.060093497519175317, \"rows\": 497}, \"unnormalized_rbf\": {\"accuracy\": 0.9859154929577465, \"brier_sum\": 0.023969374255046628, \"correct\": 490, \"nll\": 0.056368015490895054, \"rows\": 497}}, \"paired_accuracy\": {\"accuracy_delta_candidate_minus_baseline\": -0.006036217303822937, \"baseline_only_correct\": 4, \"baseline_selected_using_validation_only\": \"rbf_svc\", \"both_correct\": 491, \"both_incorrect\": 1, \"candidate_only_correct\": 1, \"noninferiority_gate_passed\": true, \"noninferiority_margin_accuracy\": 0.02, \"options\": {\"bit_generator\": \"PCG64\", \"interval\": \"percentile95\", \"quantile_method\": \"linear\", \"replicates\": 5000, \"seed\": 2027010107, \"status\": \"approximate descriptive paired interval\"}, \"percentile95_lower\": -0.01609657947686117, \"percentile95_upper\": 0.002012072434607646}, \"status\": \"complete\"}\n"
+    }
+  },
+  "original_test_result_sha256": "30484c5a9c6fc3ba97b8920b9329006de76eb1b1721ee4402b7930ca6f84d686",
+  "original_heldout_archive_sha256": "543ef0d62fc6d0582d2b7822d387a1d8223b263d3e2d7689d9bc49fbff3f4b4d",
+  "original_raw_artifacts_recovered": false,
+  "pretest_github_commit": "230edfb1d57710c279d0c2196425d57ca0e1ecbf",
+  "candidate_manifest_sha256": "383f616232cc0a668f7ff9bf8a569d244c1657531e0a56dc12cc2d74bf710089",
+  "any_future_replay_is_new_physical_execution": true
+}
