@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-LEDGER_DIGEST = "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
+LEDGER_DIGEST = "498f40fd21f20086980ef9a321a3d52c7e171a3e751b7cc2cfaf5b93b55b7d2e"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
@@ -36,7 +36,7 @@ HISTORICAL_REPLAY = {
             HISTORICAL_REPLAY_PREFIX + "/19fca2fe7e490e1f214404d8c849fb681f1ee210/"
             "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
         ),
-        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "current_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     },
     "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md": {
         "source": (
@@ -79,10 +79,10 @@ HISTORICAL_REPLAY = {
 REVIEWED_CURRENT_HISTORICAL_SOURCES = {
     "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md": {
         "ledger_digest": (
-            "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
+            "498f40fd21f20086980ef9a321a3d52c7e171a3e751b7cc2cfaf5b93b55b7d2e"
         ),
         "prior_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
-        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "current_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     }
 }
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
