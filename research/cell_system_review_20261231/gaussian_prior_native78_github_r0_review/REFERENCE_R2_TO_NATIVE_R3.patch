@@ -1,0 +1,529 @@
+--- reference_R2/CONTROL_MANIFEST_R1.json
++++ native_R3/CONTROL_MANIFEST_R1.json
+@@ -1,6 +1,4 @@
+ {
+-  "schema": "hepta.gaussian-prior-native.control.r1",
+-  "repository": "TrillionniumFoundation/hepta-private-ci",
+   "files": {
+     "CONTROL_PLAN_R1.json": {
+       "bytes": 2556,
+@@ -18,29 +16,41 @@
+       "bytes": 7174,
+       "sha256": "399510b166200aa3d17553fda18ab89cda197c0b9c431871b38adf4a18ca4b0e"
+     },
++    "NATIVE78_CONTINUATION_R3_ZH.md": {
++      "bytes": 7451,
++      "sha256": "3128be5beafdf1b4b7335cca1262f91e2e3772c0812aaf9d90c271710bf08a69"
++    },
++    "NATIVE78_PROTOCOL_R3.json": {
++      "bytes": 6511,
++      "sha256": "a9e6873bec061a8b0d55ebc4d160fd950bf064823d7caf9855ef376b38a9a165"
++    },
++    "NATIVE78_SOURCE_ORIGIN_R3.json": {
++      "bytes": 2898,
++      "sha256": "37dc2dbb3a1c26649b38c876c8caa307af5e8aa38457b4ef0ebcd1433ebd7b98"
++    },
+     "RECOVERY_R2_ZH.md": {
+       "bytes": 1701,
+       "sha256": "5d7b675a5caa4e0cb895d18ace78c0ed10e3344d750c4c1277ffd6c063e882de"
+     },
+     "REFERENCE_ACCEPTANCE_TEMPLATE_R1.json": {
+-      "bytes": 513,
+-      "sha256": "032f6107eccf8f623284861f02f404f50f7fad44b7b940718ad493168cd47b4b"
++      "bytes": 1706,
++      "sha256": "1402e60229ea2e6e8a73a069d57fdc608ea2c8ccf13b3be0dc9b7fb2386c4d40"
+     },
+     "SUPERVISOR_REUSE_R1.json": {
+       "bytes": 6668,
+       "sha256": "e6487576bb5c764edd2d58965a93322e903f046bd2604d7aef204e24a048995f"
+     },
+     "check_control_source.py": {
+-      "bytes": 3745,
+-      "sha256": "b7e4b7bae64d4c59a2e34ec336ee1274e0f7c79da7b95aa8387cd04e5f7dfc08"
++      "bytes": 5096,
++      "sha256": "f75e856fb94fd99a21a0f3b875c71042d432d60852ff5dfaf4d2c4ac44087b83"
+     },
+     "ci/ci_common.py": {
+-      "bytes": 12447,
+-      "sha256": "23594b46670b4c00e6b66e1b36ed9db0986326d3ef5c97e84eb3a08981135b40"
++      "bytes": 12388,
++      "sha256": "56cc6296055e78b123a48ddf898670a53c607106b4470138828eda55dbdf3d76"
+     },
+     "ci/collect_artifact.py": {
+-      "bytes": 5499,
+-      "sha256": "9d5ceb197e8396ac37b6e7c90b573a4e5617931d15e4fbcb33fdacd095253988"
++      "bytes": 5535,
++      "sha256": "5977b0348b309e0108a57845bf1f3819d156a873e14fa428519f0730208b7505"
+     },
+     "ci/held_service.py": {
+       "bytes": 22683,
+@@ -51,8 +61,12 @@
+       "sha256": "60ab89dea2d9a815ee84b442c1562217cb15c002c41fed950240603644985dcf"
+     },
+     "ci/prepare_actions.py": {
+-      "bytes": 9258,
+-      "sha256": "28d85f41fb22d8d71b3d992c646a02ce8a5b3faaf1a12860e566c5dff983419e"
++      "bytes": 13868,
++      "sha256": "feec1ed23665fce77eb5e9c68b48a4d6246018d7052a5bbcba6f946c92afc538"
++    },
++    "inputs/ACCEPTED_REFERENCE_ARTIFACT_FILES_R0.json": {
++      "bytes": 102737,
++      "sha256": "df090df5ff9c716ff4cad6d884533cbabc9c80ee65f1c950661f4c2964039572"
+     },
+     "inputs/CALL_INVENTORY_R1.json": {
+       "bytes": 14022,
+@@ -62,6 +76,10 @@
+       "bytes": 57248,
+       "sha256": "295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"
+     },
++    "inputs/REFERENCE_SAVED_REVIEW_R1.json": {
++      "bytes": 4352,
++      "sha256": "88a30a045e598bd0869dfd91ccf7ff512c46ebd5ca17d07683eda0f7149e10b1"
++    },
+     "prototype/CONTRACT_ZH.md": {
+       "bytes": 9933,
+       "sha256": "35f26e7de7c18f90195a46ab8026f68a6a4a9686f57e2b1ab24d63b9f8f5e518"
+@@ -175,12 +193,14 @@
+       "sha256": "ab4ab4cd80a960159be3725c75d0681d1101bfb630fe9b03ed869ae767585493"
+     },
+     "source/review_saved.py": {
+-      "bytes": 9825,
+-      "sha256": "4b12149085e831afc23f61191c216d6f940c059d5a722aa1a7bd388a40cacc89"
++      "bytes": 9852,
++      "sha256": "c86d94e6fa52e454d9e9ee4ba8fc8b67696e1f4131b84740a8ac8635d56b6433"
+     },
+     "source/stage_runtime.py": {
+       "bytes": 5946,
+       "sha256": "9e0e410416e46dfb32070b44da2b7f5e410288ff69b842555e020f7b7cf10d7f"
+     }
+-  }
++  },
++  "repository": "TrillionniumFoundation/hepta-private-ci",
++  "schema": "hepta.gaussian-prior-native.control.r1"
+ }
+--- reference_R2/REFERENCE_ACCEPTANCE_TEMPLATE_R1.json
++++ native_R3/REFERENCE_ACCEPTANCE_TEMPLATE_R1.json
+@@ -1,14 +1,45 @@
+ {
+-  "schema": "hepta.prior-migration.reviewed-reference.r1",
+-  "accepted": false,
+-  "archive": null,
+-  "result": null,
+-  "binding": null,
+-  "original_execution_identity": null,
+-  "original_final_job_exit_zero": null,
+-  "complete_original_artifact_readback": null,
++  "accepted": true,
++  "actual_planned_native_calls": 78,
+   "actual_reference_native_calls": 0,
+   "actual_reference_standard_cases": 51,
+-  "actual_planned_native_calls": 78,
+-  "blocker": "No reference materialization executed; exact acceptance must be separately frozen after original saved-byte review."
++  "archive": {
++    "bytes": 9002077,
++    "sha256": "8f3c808950bc463b85822795880208beec1f29e8fe06e721b57977dc96938590"
++  },
++  "binding": {
++    "bytes": 749,
++    "sha256": "64566f13b8abb234a2f8e0353e42b74dbb1ccae5855a013cb22b9ca4a80d8e67"
++  },
++  "blocker": "Accepted original reference only. Native continuation requires this new complete source/workflow review and one separately identified first attempt; no native execution has occurred.",
++  "complete_original_artifact_readback": true,
++  "independent_reader_actual_result": {
++    "bytes": 3478,
++    "sha256": "6b2941b596e423535ed8778349be0ab5702f7aabb9d1ee40c3e575ef0e79e604"
++  },
++  "independent_reader_source_git_blob": "79d9e1943ad76567fce91463940fb05771eda769",
++  "independent_reader_whole_exit_code": 0,
++  "independent_saved_review": {
++    "bytes": 4352,
++    "sha256": "88a30a045e598bd0869dfd91ccf7ff512c46ebd5ca17d07683eda0f7149e10b1"
++  },
++  "native_execution_already_performed": false,
++  "original_execution_identity": {
++    "artifact_id": 18464952305,
++    "commit": "0294711298298ee0b8916fffa9efc39633e600d2",
++    "job_id": 165048725609,
++    "repository": "TrillionniumFoundation/hepta-private-ci",
++    "run_attempt": 1,
++    "run_id": 53295324661
++  },
++  "original_final_job_exit_zero": true,
++  "original_outer_archive": {
++    "bytes": 15523206,
++    "sha256": "22c16a3f79bfe423191abd162e06d667c58d18dbb813438347119cfcad26888d"
++  },
++  "result": {
++    "bytes": 681,
++    "sha256": "25fe145a99738e7d82fadf08c09a262f1622523297ac8eb3590f66dbf6d6606c"
++  },
++  "schema": "hepta.prior-migration.reviewed-reference.r1"
+ }
+--- reference_R2/check_control_source.py
++++ native_R3/check_control_source.py
+@@ -60,8 +60,27 @@
+     need(cases["success"] + cases["core_refusal"] + cases["abi_refusal"] == 78,
+          "independent outcome partition total")
+     acceptance = json.loads((root / "REFERENCE_ACCEPTANCE_TEMPLATE_R1.json").read_bytes())
+-    need(acceptance["accepted"] is False and acceptance["archive"] is None,
+-         "source draft must not invent reference results")
++    need(acceptance["accepted"] is True and acceptance["archive"] == {
++        "bytes": 9002077, "sha256": "8f3c808950bc463b85822795880208beec1f29e8fe06e721b57977dc96938590"}
++        and acceptance["result"] == {"bytes": 681,
++        "sha256": "25fe145a99738e7d82fadf08c09a262f1622523297ac8eb3590f66dbf6d6606c"}
++        and acceptance["binding"] == {"bytes": 749,
++        "sha256": "64566f13b8abb234a2f8e0353e42b74dbb1ccae5855a013cb22b9ca4a80d8e67"},
++        "only the accepted original reference corpus")
++    proof_raw = (root / "inputs/REFERENCE_SAVED_REVIEW_R1.json").read_bytes()
++    proof = json.loads(proof_raw)
++    need({"bytes": len(proof_raw), "sha256": digest(proof_raw)} ==
++         acceptance["independent_saved_review"] and proof["status"] == "passed" and
++         proof["outer_exit_code"] == 0 and proof["whole_stdout_checks"] == 68339 and
++         acceptance["native_execution_already_performed"] is False,
++         "completed saved-byte reader is not native execution")
++    transport = json.loads((root / "inputs/ACCEPTED_REFERENCE_ARTIFACT_FILES_R0.json").read_bytes())
++    need(transport["member_count"] == len(transport["files"]) == 406 and
++         sum(r["bytes"] for r in transport["files"].values()) ==
++         transport["expanded_bytes"] == 15401880 and
++         transport["original_archive"] == acceptance["original_outer_archive"] and
++         transport["reference_archive"] == acceptance["archive"],
++         "complete reviewed original transport inventory")
+     report = {"schema": "hepta.prior-migration.control-source-checks.r1",
+               "status": "AST_text_and_case_identity_only",
+               "source_manifest_sha256": digest(manifest_raw),
+--- reference_R2/ci/ci_common.py
++++ native_R3/ci/ci_common.py
+@@ -18,9 +18,8 @@
+ MiB = 1 << 20
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ OFFICIAL_REVISION = "dc7c2d68440cc030426054e19665b6f20a85290a"
+-WORKFLOWS = {phase: ".github/workflows/hepta-gaussian-prior-" + phase + "-r2.yml"
+-             for phase in ("reference", "native")}
+-CAPSULE = "research/cell_system_review_20261231/gaussian_prior_native_qualification_r2"
++WORKFLOWS = {"native": ".github/workflows/hepta-gaussian-prior-native-r3.yml"}
++CAPSULE = "research/cell_system_review_20261231/gaussian_prior_native78_github_r0"
+ INDEX_PIN = {"bytes": 57248, "sha256":
+              "295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"}
+ 
+@@ -184,7 +183,7 @@
+     root = Path(os.environ["RUNNER_TEMP"])
+     need(root.is_absolute() and root.resolve() == root and
+          stat.S_ISDIR(root.lstat().st_mode), "ordinary runner temporary root")
+-    return root / ("hepta-gaussian-prior-" + value["phase"] + "-r2-" +
++    return root / ("hepta-gaussian-prior-" + value["phase"] + "-r3-" +
+                    value["run_id"] + "-" + value["run_attempt"])
+ 
+ 
+--- reference_R2/ci/collect_artifact.py
++++ native_R3/ci/collect_artifact.py
+@@ -74,7 +74,8 @@
+     for name in ("PREPARATION_FAILURE.json", "CONTROLLER_FAILURE.json"):
+         if (work / name).exists():
+             copy_one(work / name, name)
+-    for name in ("control", "services", "probe", "saved_reader", "frozen", "official_compiler"):
++    for name in ("control", "services", "probe", "saved_reader", "frozen", "official_compiler",
++                 "reference_input"):
+         copy_tree(work / name, name)
+     copy_tree(capsule, "published_capsule")
+     copy_one(Path(os.environ["GITHUB_WORKSPACE"]) / C.WORKFLOWS[actions["phase"]],
+--- reference_R2/ci/prepare_actions.py
++++ native_R3/ci/prepare_actions.py
+@@ -26,6 +26,76 @@
+     sys.path.insert(0, str(capsule / "ci"))
+     import ci_common
+     return capsule, ci_common
++
++
++def stage_accepted_reference(capsule, source, acceptance, actions):
++    """Copy only the exact, previously reviewed 406 original artifact members."""
++    import zlib
++    expected_root = WORK.parent / (WORK.name + "-input")
++    source = Path(source)
++    C.need(source.is_absolute() and source == expected_root and source.resolve() == source,
++           "exact ordinary single-artifact download directory")
++    index_raw = C.read(capsule / "inputs/ACCEPTED_REFERENCE_ARTIFACT_FILES_R0.json")
++    index = C.strict(index_raw)
++    rows = index["files"]
++    C.need(index["schema"] == "hepta.prior-native78.accepted-artifact-files.r0" and
++           index["repository"] == C.REPOSITORY and index["member_count"] == 406 and
++           type(rows) is dict and len(rows) == 406 and
++           index["expanded_bytes"] == 15401880 <= 32 << 20 and
++           sum(row["bytes"] for row in rows.values()) == 15401880 and
++           index["original_archive"] == acceptance["original_outer_archive"] and
++           index["reference_archive"] == acceptance["archive"],
++           "fixed full original artifact, not action digest-warning acceptance")
++    review_raw = C.read(capsule / "inputs/REFERENCE_SAVED_REVIEW_R1.json")
++    review = C.strict(review_raw)
++    C.need(C.pin(review_raw) == acceptance["independent_saved_review"] and
++           review["status"] == "passed" and review["outer_exit_code"] == 0 and
++           review["whole_stdout_checks"] == 68339 and
++           review["original_reference_archive"] == index["original_archive"] and
++           review["original_reference_inner_archive"] == acceptance["archive"] and
++           review["original_reference_result"] == acceptance["result"] and
++           review["complete_original_CRC_and_member_hashes"] is True,
++           "already completed independent saved-reference review")
++    destination = WORK / "reference_input"
++    destination.mkdir(mode=0o700)
++    C.save(WORK / "control/REFERENCE_TRANSPORT_INTENT.private.json", {
++        "actions": actions, "index": C.pin(index_raw), "source": str(source),
++        "member_count": 406, "expanded_cap_bytes": 32 << 20,
++        "original_outer_archive": index["original_archive"],
++        "new_reference_evaluations": 0, "new_native_calls": 0})
++    C.check_namespace(source, rows)
++    observed = {}
++    for name, wanted in sorted(rows.items()):
++        C.relative(name)
++        C.need(set(wanted) == {"bytes", "sha256", "crc32"} and
++               type(wanted["bytes"]) is int and 0 <= wanted["bytes"] <= 32 << 20 and
++               type(wanted["crc32"]) is int and 0 <= wanted["crc32"] < 1 << 32,
++               "exact per-member transport shape")
++        raw = C.read(source / name, 32 << 20)
++        actual = {**C.pin(raw), "crc32": zlib.crc32(raw) & 0xffffffff}
++        C.need(actual == wanted, "full original member bytes/SHA/CRC: " + name)
++        C.write_new(destination / name, raw, 32 << 20)
++        observed[name] = actual
++    C.check_namespace(source, rows)
++    C.check_namespace(destination, rows)
++    for name, wanted in sorted(rows.items()):
++        raw = C.read(source / name, 32 << 20)
++        copied = C.read(destination / name, 32 << 20)
++        C.need(raw == copied and {**C.pin(raw), "crc32": zlib.crc32(raw) & 0xffffffff}
++               == wanted, "original and copied full bytes after transport")
++    reference = C.read(destination / C.relative(index["reference_member"]), 32 << 20)
++    C.need(C.pin(reference) == acceptance["archive"] and len(reference) == 9002077,
++           "entire accepted inner ZIP, no reconstruction")
++    receipt = C.save(WORK / "control/REFERENCE_TRANSPORT_RESULT.private.json", {
++        "schema": "hepta.prior-native78.original-reference-transport.r0",
++        "status": "passed", "actions": actions, "index": C.pin(index_raw),
++        "members": observed, "expanded_bytes": 15401880,
++        "inner_archive": C.pin(reference), "independent_review": C.pin(review_raw),
++        "outer_ZIP_header_bytes_downloaded_by_this_control": False,
++        "all_member_bytes_original_length_SHA256_CRC32_checked": True,
++        "new_reference_evaluations": 0, "new_native_calls": 0})
++    C.fsync_dir(destination)
++    return reference, receipt
+ 
+ 
+ def main():
+@@ -52,9 +122,11 @@
+                acceptance["original_final_job_exit_zero"] is True and
+                acceptance["complete_original_artifact_readback"] is True and
+                type(acceptance["archive"]) is dict and type(acceptance["result"]) is dict and
+-               type(acceptance["binding"]) is dict and
+-               (capsule / "inputs/REFERENCE_ACCEPTED.zip").is_file(),
++               type(acceptance["binding"]) is dict,
+                "no native preparation before actual reference independent acceptance")
++    C.need(phase == "native" and len(sys.argv) == 5, "native-only continuation argv")
++    reference_raw, transport_pin = stage_accepted_reference(
++        capsule, sys.argv[4], acceptance, actions)
+     upstream = Path(sys.argv[3]).resolve()
+     C.need(Path(sys.argv[3]).is_absolute(), "fixed official checkout")
+     C.need(not any(k.startswith("HEPTA_HIA_") and k.endswith("_MANIFEST")
+@@ -87,6 +159,9 @@
+         raw = C.read(capsule / C.relative(name), 66 << 20)
+         C.need(C.pin(raw) == wanted, "full source before copying")
+         C.write_new(frozen / name, raw, 66 << 20)
++    C.need("inputs/REFERENCE_ACCEPTED.zip" not in files, "external reference is not public source")
++    files["inputs/REFERENCE_ACCEPTED.zip"] = acceptance["archive"]
++    C.write_new(frozen / "inputs/REFERENCE_ACCEPTED.zip", reference_raw, 66 << 20)
+     C.check_namespace(frozen, files)
+     inventory_raw = C.read(frozen / "inputs/COMPILER_SOURCE_INVENTORY.json")
+     C.need(C.pin(inventory_raw) == C.INDEX_PIN, "original exact 250 source inventory")
+@@ -130,7 +205,7 @@
+     protocol = {"schema": "hepta.prior-migration.runtime.r1",
+                 "execution_identity": actions, "actions": actions,
+                 "work": str(WORK), "frozen_root": str(frozen),
+-                "operation_key": "hepta-prior-" + phase + "-r2-" + actions["run_id"] + "-1",
++                "operation_key": "hepta-prior-" + phase + "-r3-" + actions["run_id"] + "-1",
+                 "files": files, "environment": C.pin(env_raw),
+                 "compiler_source_root": str(compiler), "linker": environment["linker"],
+                 "timeout": tools["timeout"], "stages": plan["stages"],
+@@ -149,6 +224,7 @@
+                "actions": actions, "source_manifest": C.pin(manifest_raw),
+                "protocol": protocol_pin, "environment": C.pin(env_raw),
+                "control_tools": tools, "native_process_environment": env,
++               "accepted_reference_transport": transport_pin,
+                "official_calls_so_far": 0, "reference_calls_so_far": 0,
+                "native_calls_so_far": 0, "environment_python_path": python}
+     pin = C.save(control / "PREEXECUTION_BINDING.private.json", binding)
+--- reference_R2/source/review_saved.py
++++ native_R3/source/review_saved.py
+@@ -72,7 +72,6 @@
+     C = native_common
+     from case_io import read_reference
+     from call_layout import layout
+-    import oracle_lift
+     OUT = Path(request["output"])
+     OUT.mkdir(mode=0o700)
+     work = Path(request["work"])
+@@ -121,7 +120,7 @@
+     expected_capture = {f"calls/{i:03d}.{suffix}" for i in range(78)
+                         for suffix in ("intent.private.json", "return.json")}
+     C.need(actual_capture == expected_capture, "156 unique complete original call records")
+-    positive, groups, numeric_checks, native_ns = {}, {}, 0, 0
++    positive, groups, accepted_positive_comparisons, native_ns = {}, {}, 0, 0
+     for call in calls:
+         ordinal = call["ordinal"]
+         standard = standards[call["standard_index"]]
+@@ -143,23 +142,23 @@
+             output = wanted[r["allocation"]][r["offset"]:r["offset"] + r["length"]]
+             C.need(output.hex() == standard["output_after_hex"], "all output bytes")
+             if call["group"] == "standard":
+-                oracle_lift.check(bytes.fromhex(standard["source_hex"]), output)
+-                numeric_checks += 1
++                accepted_positive_comparisons += 1
+                 positive[call["standard_index"]] = output
+             elif call["group"] == "repeat":
+                 C.need(positive[call["standard_index"]] == output, "original deterministic repeat")
+         groups[call["group"]] = groups.get(call["group"], 0) + 1
+     C.need(groups == {"standard": 51, "repeat": 13, "abi": 12, "adjacency": 2} and
+-           numeric_checks == 13 and native_ns == result["native_elapsed_ns_sum"], "complete totals")
++           accepted_positive_comparisons == 13 and native_ns == result["native_elapsed_ns_sum"], "complete totals")
+     C.need(before == C.guard_inputs(root, protocol, request["protocol"]), "frozen inputs unchanged")
+     C.need(not any(name.startswith("hepta.") for name in sys.modules), "reader imported no Hepta")
+     report = {"schema": "hepta.prior-migration.saved-review.r1", "status": "passed",
+               "original_native_calls": 78, "actual_new_native_calls": 0,
+               "original_compile_controls": controls, "original_native_closed": request["native_closed"],
+-              "standard_numeric_saved_checks": numeric_checks, "saved_records_checked": 156,
++              "accepted_reference_positive_comparisons": accepted_positive_comparisons, "saved_records_checked": 156,
+               "full_backing_and_redzones": True, "fresh_history_bit_replay": False,
+               "shared_layout_checker_not_independent_of_child": True,
+-              "independent_raw_Fraction_and_binary64_path": True,
++              "original_independent_reference_previously_reviewed": True,
++              "actual_new_reference_evaluations": 0,
+               "owner_operations": 0, "new_statistical_samples": 0}
+     C.save(OUT / "RESULT.json", report)
+     pin = C.file_pin(OUT / "RESULT.json")
+--- reference_R2/workflow.yml
++++ native_R3/workflow.yml
+@@ -1,28 +1,29 @@
+-name: Gaussian prior one-edit reference R2
++name: Gaussian prior one-edit native78 R3
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/hepta-gaussian-prior-reference-r2.yml"
+-      - "research/cell_system_review_20261231/gaussian_prior_native_qualification_r2/**"
++      - ".github/workflows/hepta-gaussian-prior-native-r3.yml"
++      - "research/cell_system_review_20261231/gaussian_prior_native78_github_r0/**"
+ 
+ permissions:
+   contents: read
++  actions: read
+ 
+ concurrency:
+-  group: hepta-gaussian-prior-reference-r2
++  group: hepta-gaussian-prior-native-r3
+   cancel-in-progress: false
+ 
+ jobs:
+   qualification:
+-    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[PRIOR-REFERENCE-R2-ONCE]')
++    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[PRIOR-NATIVE-R3-ONCE]')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+     env:
+-      QUALIFICATION_PHASE: "reference"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_prior_native_qualification_r2
+-      CAPSULE_SHA256: "81f950d5b3d93a7097747437878ec6924f1f199e72581fb2274ee07b79feafe6"
++      QUALIFICATION_PHASE: "native"
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_prior_native78_github_r0
++      CAPSULE_SHA256: "d0cc3b5d476de6a682d431bb6940feb52e12339af28e9ff8975de7e285dce911"
+       PYTHONDONTWRITEBYTECODE: "1"
+     steps:
+       - name: Record original Actions identity
+@@ -30,7 +31,7 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/hepta-gaussian-prior-reference-r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
++          evidence="$RUNNER_TEMP/hepta-gaussian-prior-native-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
+           mkdir -m 700 "$evidence"
+           printf '{"repository":"%s","sha":"%s","run_id":"%s","run_attempt":"%s","event_name":"%s","native_calls":0}\n' \
+             "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_EVENT_NAME" > "$evidence/START.json"
+@@ -45,8 +46,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_prior_native_qualification_r2/
+-            /.github/workflows/hepta-gaussian-prior-reference-r2.yml
++            /research/cell_system_review_20261231/gaussian_prior_native78_github_r0/
++            /.github/workflows/hepta-gaussian-prior-native-r3.yml
+ 
+       - name: Checkout only fixed official compiler inputs
+         id: official
+@@ -77,6 +78,17 @@
+           check-latest: false
+           allow-prereleases: false
+ 
++      - name: Download the one independently accepted original reference artifact
++        id: reference_input
++        timeout-minutes: 2
++        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
++        with:
++          repository: TrillionniumFoundation/hepta-private-ci
++          run-id: 53295324661
++          name: gaussian-prior-reference-r2-0294711298298ee0b8916fffa9efc39633e600d2-53295324661-1
++          path: ${{ runner.temp }}/hepta-gaussian-prior-native-r3-${{ github.run_id }}-1-input
++          github-token: ${{ github.token }}
++
+       - name: Freeze actual environment and exact single-run request
+         id: prepare
+         timeout-minutes: 2
+@@ -86,11 +98,12 @@
+           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+           python -I -S -B -c 'import ast,sys; from pathlib import Path; root=Path(sys.argv[1]); names=sorted(root.rglob("*.py")); assert len(names)==26; [ast.parse(p.read_bytes(), filename=str(p)) for p in names]' "$GITHUB_WORKSPACE/$CAPSULE_REL"
+           python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/prepare_actions.py" \
+-            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256" "$GITHUB_WORKSPACE/official"
++            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256" "$GITHUB_WORKSPACE/official" \
++            "$RUNNER_TEMP/hepta-gaussian-prior-native-r3-$GITHUB_RUN_ID-1-input"
+ 
+-      - name: Materialize the fixed reference once and stop before native
++      - name: Compile once and execute the frozen 78 native calls once
+         id: native
+-        timeout-minutes: 6
++        timeout-minutes: 11
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -117,7 +130,7 @@
+           python3 -I -S -B - <<'PY'
+           import json, os
+           from pathlib import Path
+-          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-gaussian-prior-reference-r2-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
++          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-gaussian-prior-native-r3-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
+           path.mkdir(mode=0o700, exist_ok=True)
+           with (path / "STATUS_BEFORE_UPLOAD.json").open("x") as stream:
+               json.dump({"status_before_upload": os.environ["OBSERVED_JOB_STATUS"],
+@@ -135,10 +148,10 @@
+         timeout-minutes: 3
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: gaussian-prior-reference-r2-${{ github.sha }}-${{ github.run_id }}-1
++          name: gaussian-prior-native-r3-${{ github.sha }}-${{ github.run_id }}-1
+           path: |
+-            ${{ runner.temp }}/hepta-gaussian-prior-reference-r2-${{ github.run_id }}-1-bootstrap/
+-            ${{ runner.temp }}/hepta-gaussian-prior-reference-r2-${{ github.run_id }}-1-artifact/
++            ${{ runner.temp }}/hepta-gaussian-prior-native-r3-${{ github.run_id }}-1-bootstrap/
++            ${{ runner.temp }}/hepta-gaussian-prior-native-r3-${{ github.run_id }}-1-artifact/
+           overwrite: false
+           compression-level: 0
+           include-hidden-files: false
+@@ -149,6 +162,7 @@
+         if: always()
+         shell: bash
+         env:
++          REFERENCE_TRANSPORT_OUTCOME: ${{ steps.reference_input.outcome }}
+           PREPARATION_OUTCOME: ${{ steps.prepare.outcome }}
+           NATIVE_OUTCOME: ${{ steps.native.outcome }}
+           CUSTODY_OUTCOME: ${{ steps.custody.outcome }}
+@@ -157,6 +171,7 @@
+           ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+         run: |
+           set -euo pipefail
++          test "$REFERENCE_TRANSPORT_OUTCOME" = success
+           test "$PREPARATION_OUTCOME" = success
+           test "$NATIVE_OUTCOME" = success
+           test "$CUSTODY_OUTCOME" = success

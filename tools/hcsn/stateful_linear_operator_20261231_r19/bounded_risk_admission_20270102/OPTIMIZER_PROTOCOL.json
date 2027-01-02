@@ -1,0 +1,332 @@
+{
+  "schema": "hcsn_constant_policy_optimizer_v1",
+  "precision": 100,
+  "reference_digits": 200,
+  "maximum_scaled_interval_width": "1e-24",
+  "baseline_science_freeze_sha256": "5bd76ce427160656d2081345ed1ab095b7bde1acfd96ea9918959e166006a8fe",
+  "cases": [
+    {
+      "id": "single_moderate_fee",
+      "problem": {
+        "cells": [
+          {
+            "beta": 0.2,
+            "diffusion": 0.5,
+            "reset": 0.4,
+            "refractory": 1,
+            "kind": "active",
+            "coordinate": 0.6
+          }
+        ],
+        "duration": 0.75,
+        "resource_weights": [
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 0
+      },
+      "caps": [
+        1
+      ],
+      "actions": [
+        0
+      ],
+      "fees": {
+        "hit_costs": [
+          0.1
+        ],
+        "pair_costs": [],
+        "prior_counts": [
+          0
+        ],
+        "temperature": 1
+      },
+      "epsilon": 0.35,
+      "objective_gap_exact": "1/10000",
+      "max_boxes": 256,
+      "max_depth": 64,
+      "source_kind": "original_hold_comparison"
+    },
+    {
+      "id": "single_high_fee_tradeoff",
+      "problem": {
+        "cells": [
+          {
+            "beta": 0.2,
+            "diffusion": 0.5,
+            "reset": 0.4,
+            "refractory": 1,
+            "kind": "active",
+            "coordinate": 0.6
+          }
+        ],
+        "duration": 0.75,
+        "resource_weights": [
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 0
+      },
+      "caps": [
+        1
+      ],
+      "actions": [
+        0
+      ],
+      "fees": {
+        "hit_costs": [
+          100
+        ],
+        "pair_costs": [],
+        "prior_counts": [
+          0
+        ],
+        "temperature": 1
+      },
+      "epsilon": 0.35,
+      "objective_gap_exact": "1/10000",
+      "max_boxes": 256,
+      "max_depth": 64,
+      "source_kind": "original_hold_comparison"
+    },
+    {
+      "id": "pair_shared_event",
+      "problem": {
+        "cells": [
+          {
+            "beta": 0.2,
+            "diffusion": 0.5,
+            "reset": 0.4,
+            "refractory": 1,
+            "kind": "active",
+            "coordinate": 0.6
+          },
+          {
+            "beta": 0.2,
+            "diffusion": 0.5,
+            "reset": 0.4,
+            "refractory": 1,
+            "kind": "active",
+            "coordinate": 0.6
+          }
+        ],
+        "duration": 0.75,
+        "resource_weights": [
+          1,
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 1
+      },
+      "caps": [
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        0
+      ],
+      "fees": {
+        "hit_costs": [
+          0.1,
+          0.1
+        ],
+        "pair_costs": [
+          [
+            0,
+            1,
+            0.2
+          ]
+        ],
+        "prior_counts": [
+          0,
+          0
+        ],
+        "temperature": 1
+      },
+      "epsilon": 0.1,
+      "objective_gap_exact": "1/200",
+      "max_boxes": 512,
+      "max_depth": 64,
+      "source_kind": "original_hold_comparison"
+    },
+    {
+      "id": "multireset_shared_event",
+      "problem": {
+        "cells": [
+          {
+            "beta": 0.2,
+            "diffusion": 0.5,
+            "reset": 0.4,
+            "refractory": 0.4,
+            "kind": "active",
+            "coordinate": 0.6
+          },
+          {
+            "beta": 0.2,
+            "diffusion": 0.5,
+            "reset": 0.4,
+            "refractory": 0.4,
+            "kind": "active",
+            "coordinate": 0.6
+          }
+        ],
+        "duration": 1.2,
+        "resource_weights": [
+          1,
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 2
+      },
+      "caps": [
+        1,
+        1
+      ],
+      "actions": [
+        0,
+        0
+      ],
+      "fees": {
+        "hit_costs": [
+          0.1,
+          0.1
+        ],
+        "pair_costs": [
+          [
+            0,
+            1,
+            0.15
+          ]
+        ],
+        "prior_counts": [
+          0,
+          0
+        ],
+        "temperature": 1
+      },
+      "epsilon": 0.8,
+      "objective_gap_exact": "1/200",
+      "max_boxes": 512,
+      "max_depth": 64,
+      "source_kind": "original_hold_comparison"
+    },
+    {
+      "id": "pair_active_age",
+      "problem": {
+        "cells": [
+          {
+            "beta": 0.3,
+            "diffusion": 0.4,
+            "reset": 0.4,
+            "refractory": 0.3,
+            "kind": "active",
+            "coordinate": 0.6
+          },
+          {
+            "beta": 0.5,
+            "diffusion": 0.6,
+            "reset": 0.7,
+            "refractory": 0.45,
+            "kind": "refractory",
+            "coordinate": 0.125
+          }
+        ],
+        "duration": 1.1,
+        "resource_weights": [
+          1,
+          2
+        ],
+        "resource_initial": 1,
+        "resource_budget": 3
+      },
+      "caps": [
+        0.75,
+        1
+      ],
+      "actions": [
+        0.125,
+        -0.25
+      ],
+      "fees": {
+        "hit_costs": [
+          0.3,
+          -0.1
+        ],
+        "pair_costs": [
+          [
+            0,
+            1,
+            -0.05
+          ]
+        ],
+        "prior_counts": [
+          2,
+          4
+        ],
+        "temperature": 1
+      },
+      "epsilon": 0.8,
+      "objective_gap_exact": "1/100",
+      "max_boxes": 512,
+      "max_depth": 64,
+      "source_kind": "original_signed_fee_case"
+    }
+  ],
+  "structural_checks": [
+    "one_box_budget_retains_frontier",
+    "known_two_cell_infeasible",
+    "minimum_risk_interval_midpoint_unresolved",
+    "zero_caps",
+    "zero_horizon",
+    "lower_endpoint_domain_unresolved"
+  ],
+  "parameter_rejections": [
+    "negative_epsilon",
+    "epsilon_above_one",
+    "zero_objective_gap",
+    "negative_objective_gap",
+    "zero_box_budget",
+    "excess_box_budget",
+    "boolean_box_budget",
+    "zero_depth",
+    "excess_depth",
+    "boolean_depth",
+    "negative_cap",
+    "nonrepresentable_cap",
+    "nonfinite_cap",
+    "wrong_cap_dimension",
+    "invalid_prior",
+    "zero_temperature",
+    "changed_problem_field"
+  ],
+  "semantics": {
+    "original_problem_caps_fees_history_epsilon_fixed": true,
+    "original_nominal_actions_are_provenance_only": true,
+    "constant_action_domain": "full original real box; actual incumbent must be exactly binary64",
+    "risk_threshold_slack": 0,
+    "objective_gain_not_required": true,
+    "unresolved_cases_are_retained": true,
+    "gap_pass_only_if_proved": true,
+    "independent_checker_does_not_call_optimizer_bound": true,
+    "independent_reference_points": "each main case: selected, +U, -U",
+    "all_original_count_support_retained": true,
+    "owner_writes": 0,
+    "sampled_paths": 0,
+    "time_steps": 0,
+    "all_adapted_optimality": false,
+    "point_primitives_are_trust_boundary": true,
+    "jointly_forged_all_point_primitives_detection_claim": false,
+    "exact_audit_scope": "Input identity; saved point cost arithmetic; every signed box bound; full parent/child cover; all leaves; heap visit order and budgets; incumbent updates; final lower/upper/gap. Density references only selected/+U/-U of each main case."
+  },
+  "domain_guard": {
+    "beta": 100,
+    "cap": 100,
+    "diffusion": 0.5,
+    "coordinate": 0.6,
+    "duration": 0.75,
+    "refractory": 1,
+    "epsilon": 0.9
+  },
+  "synthetic_guard_scope": "Derived midpoint epsilon and modified guard inputs apply only to declared synthetic checks; none changes a main-case original epsilon or physics."
+}

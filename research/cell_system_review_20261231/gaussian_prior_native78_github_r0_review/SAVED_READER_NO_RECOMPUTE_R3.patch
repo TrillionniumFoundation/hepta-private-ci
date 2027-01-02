@@ -1,0 +1,48 @@
+--- reference_R2/source/review_saved.py
++++ native_R3/source/review_saved.py
+@@ -72,7 +72,6 @@
+     C = native_common
+     from case_io import read_reference
+     from call_layout import layout
+-    import oracle_lift
+     OUT = Path(request["output"])
+     OUT.mkdir(mode=0o700)
+     work = Path(request["work"])
+@@ -121,7 +120,7 @@
+     expected_capture = {f"calls/{i:03d}.{suffix}" for i in range(78)
+                         for suffix in ("intent.private.json", "return.json")}
+     C.need(actual_capture == expected_capture, "156 unique complete original call records")
+-    positive, groups, numeric_checks, native_ns = {}, {}, 0, 0
++    positive, groups, accepted_positive_comparisons, native_ns = {}, {}, 0, 0
+     for call in calls:
+         ordinal = call["ordinal"]
+         standard = standards[call["standard_index"]]
+@@ -143,23 +142,23 @@
+             output = wanted[r["allocation"]][r["offset"]:r["offset"] + r["length"]]
+             C.need(output.hex() == standard["output_after_hex"], "all output bytes")
+             if call["group"] == "standard":
+-                oracle_lift.check(bytes.fromhex(standard["source_hex"]), output)
+-                numeric_checks += 1
++                accepted_positive_comparisons += 1
+                 positive[call["standard_index"]] = output
+             elif call["group"] == "repeat":
+                 C.need(positive[call["standard_index"]] == output, "original deterministic repeat")
+         groups[call["group"]] = groups.get(call["group"], 0) + 1
+     C.need(groups == {"standard": 51, "repeat": 13, "abi": 12, "adjacency": 2} and
+-           numeric_checks == 13 and native_ns == result["native_elapsed_ns_sum"], "complete totals")
++           accepted_positive_comparisons == 13 and native_ns == result["native_elapsed_ns_sum"], "complete totals")
+     C.need(before == C.guard_inputs(root, protocol, request["protocol"]), "frozen inputs unchanged")
+     C.need(not any(name.startswith("hepta.") for name in sys.modules), "reader imported no Hepta")
+     report = {"schema": "hepta.prior-migration.saved-review.r1", "status": "passed",
+               "original_native_calls": 78, "actual_new_native_calls": 0,
+               "original_compile_controls": controls, "original_native_closed": request["native_closed"],
+-              "standard_numeric_saved_checks": numeric_checks, "saved_records_checked": 156,
++              "accepted_reference_positive_comparisons": accepted_positive_comparisons, "saved_records_checked": 156,
+               "full_backing_and_redzones": True, "fresh_history_bit_replay": False,
+               "shared_layout_checker_not_independent_of_child": True,
+-              "independent_raw_Fraction_and_binary64_path": True,
++              "original_independent_reference_previously_reviewed": True,
++              "actual_new_reference_evaluations": 0,
+               "owner_operations": 0, "new_statistical_samples": 0}
+     C.save(OUT / "RESULT.json", report)
+     pin = C.file_pin(OUT / "RESULT.json")
