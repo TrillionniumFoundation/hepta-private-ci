@@ -1537,7 +1537,14 @@ class ResearchMaterialReviewTests(unittest.TestCase):
         self.assertEqual(
             Counter({k: warnings[k] for k in self.prior[2]}), self.prior[2]
         )
-        gate.verify_files(Path(__file__).resolve().parents[1], self.review[0])
+        current = gate.apply_research_source_followup(
+            self.review,
+            Path(__file__).with_name(
+                Path(gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH).name
+            ).read_bytes(),
+            gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
+        )
+        gate.verify_files(Path(__file__).resolve().parents[1], current[0])
 
     def test_material_review_seal_and_source_chain_reject_edits(self):
         with self.assertRaises(ValueError):
@@ -1651,6 +1658,149 @@ class ResearchMaterialReviewTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 gate.combine_current_reviews(self.prior, altered)
+
+
+
+class ResearchSourceFollowupTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.data = (self.root / gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH).read_bytes()
+        self.document = json.loads(self.data)
+        self.material_data = (self.root / gate.CURRENT_RESEARCH_MATERIAL_PATH).read_bytes()
+        self.material = gate.load_research_material_review(
+            self.material_data, gate.CURRENT_RESEARCH_MATERIAL_DIGEST
+        )
+        self.current = gate.apply_research_source_followup(
+            self.material, self.data, gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+        )
+        self.path = self.document["transition"]["path"]
+
+    def changed(self, edit):
+        document = json.loads(self.data)
+        edit(document)
+        data = json.dumps(document, sort_keys=True).encode()
+        return data, hashlib.sha256(data).hexdigest()
+
+    def test_only_one_source_and_coordinate_change_without_mutating_prior_review(self):
+        before = (dict(self.material[0]), Counter(self.material[1]), Counter(self.material[2]))
+        current = gate.apply_research_source_followup(
+            self.material, self.data, gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+        )
+        self.assertEqual(self.material, before)
+        self.assertEqual(
+            {p: blob for p, blob in current[0].items() if p != self.path},
+            {p: blob for p, blob in before[0].items() if p != self.path},
+        )
+        self.assertEqual(
+            Counter({k: n for k, n in current[1].items() if k[0] != self.path}),
+            Counter({k: n for k, n in before[1].items() if k[0] != self.path}),
+        )
+        self.assertEqual(current[2], before[2])
+        self.assertEqual(sum(current[1].values()), sum(before[1].values()))
+        self.assertEqual(
+            (self.root / gate.CURRENT_RESEARCH_MATERIAL_PATH).read_bytes(),
+            self.material_data,
+        )
+
+    def test_current_source_is_verified_and_original_binding_still_rejects_it(self):
+        with self.assertRaises(ValueError):
+            gate.verify_files(self.root, {self.path: self.material[0][self.path]})
+        gate.verify_files(self.root, self.current[0])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+            target = root / self.path
+            target.parent.mkdir(parents=True)
+            target.write_bytes((self.root / self.path).read_bytes())
+            subprocess.run(["git", "add", "--", self.path], cwd=root, check=True)
+            bound = {self.path: self.current[0][self.path]}
+            gate.verify_files(root, bound)
+            target.write_bytes(target.read_bytes() + b"\n")
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, bound)
+            subprocess.run(["git", "add", "--", self.path], cwd=root, check=True)
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, bound)
+
+    def test_only_current_single_finding_is_accepted(self):
+        expected = Counter({k: n for k, n in self.current[1].items() if k[0] == self.path})
+        finding = (self.path, 46, "b" + "u", "by, be, but, bug, bun, bud, buy, bum")
+        gate.verify_findings([finding], expected)
+        for actual in (
+            [],
+            [finding, finding],
+            [(self.path, 41, finding[2], finding[3])],
+            [("elsewhere.md", *finding[1:])],
+            [(self.path, 46, "changed", finding[3])],
+            [(self.path, 46, finding[2], "different suggestion")],
+        ):
+            with self.subTest(actual=actual), self.assertRaises(ValueError):
+                gate.verify_findings(actual, expected)
+
+    def test_followup_rejects_reapplication_missing_prior_or_added_scope(self):
+        files, findings, warnings = self.material
+        selected = [key for key in findings if key[0] == self.path]
+        changed_key = (self.path, 42, selected[0][2])
+        for altered in (
+            self.current,
+            ({p: blob for p, blob in files.items() if p != self.path}, findings, warnings),
+            ({**files, self.path: "0" * 40}, findings, warnings),
+            (files, Counter({k: n for k, n in findings.items() if k[0] != self.path}), warnings),
+            (files, findings + Counter({changed_key: 1}), warnings),
+            (files, findings + Counter({selected[0]: 1}), warnings),
+            (files, findings, warnings + Counter({self.path: 1})),
+        ):
+            with self.subTest(altered=altered), self.assertRaises(ValueError):
+                gate.apply_research_source_followup(
+                    altered, self.data, gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+                )
+
+    def test_followup_seal_and_source_identity_reject_edits(self):
+        with self.assertRaises(ValueError):
+            gate.apply_research_source_followup(
+                self.material, self.data + b"\n", gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+            )
+        edits = [
+            lambda d: d.update(schema=True),
+            lambda d: d.update(source_commit="0" * 40),
+            lambda d: d.update(source_tree="0" * 40),
+            lambda d: d.update(prior_review_sha256="0" * 64),
+            lambda d: d.update(scanner_version="0.0.0"),
+            lambda d: d.update(review_state="unreviewed"),
+            lambda d: d.update(review_note=" "),
+            lambda d: d.update(qualification_granted=True),
+            lambda d: d.update(extra_path="other.md"),
+            lambda d: d["scan_arguments"].append("--quiet-level=3"),
+            lambda d: d["configuration"].update({".codespellrc": "0" * 40}),
+            lambda d: d["configuration_sha256"].update({".codespellrc": "0" * 64}),
+        ]
+        for side in self.document["observed_scans"]:
+            for field in ("source_commit", "source_sha256", "stdout_sha256", "stderr_sha256"):
+                edits.append(lambda d, side=side, field=field:
+                             d["observed_scans"][side].update({field: "changed"}))
+            edits.append(lambda d, side=side:
+                         d["observed_scans"][side].update(diagnostics=True))
+            edits.append(lambda d, side=side:
+                         d["observed_scans"][side].update(warnings=1))
+        for edit in edits:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                gate.apply_research_source_followup(self.material, *self.changed(edit))
+
+    def test_followup_rejects_different_path_blob_coordinate_or_count(self):
+        edits = [
+            lambda d: d["transition"].update(path="../outside.md"),
+            lambda d: d["transition"].update(old_blob="0" * 40),
+            lambda d: d["transition"].update(new_blob="0" * 40),
+            lambda d: d["transition"].update(old_line=42),
+            lambda d: d["transition"].update(new_line=47),
+            lambda d: d["transition"].update(count=2),
+            lambda d: d["transition"].update(count=True),
+            lambda d: d["transition"].update(diagnostic_sha256="0" * 64),
+            lambda d: d["transition"].update(extra_path="other.md"),
+        ]
+        for edit in edits:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                gate.apply_research_source_followup(self.material, *self.changed(edit))
 
 
 if __name__ == "__main__":

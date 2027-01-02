@@ -124,6 +124,12 @@ CURRENT_RESEARCH_MATERIAL_DIGEST = (
 )
 CURRENT_RESEARCH_MATERIAL_COMMIT = "e34e5450409b619517357aac60f146b11001a20c"
 CURRENT_RESEARCH_MATERIAL_TREE = "363d90582fe6cdd17d8a5d3fd8406ad75ecb30be"
+CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH = (
+    "scripts/codespell_research_source_followup_review.json"
+)
+CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST = (
+    "ec18fd629e3ea86dc3b5760b53533a856b74b4114088e777385193ad58bf88e9"
+)
 CURRENT_RESEARCH_FROZEN_COMMENT_PATH = "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py"
 CURRENT_RESEARCH_FROZEN_COMMENT_DIAGNOSTICS = [
     {
@@ -835,6 +841,97 @@ def load_research_material_review(data, expected_digest):
     )
 
 
+
+def apply_research_source_followup(material, data, expected_digest):
+    """Move one reviewed finding to the exact separately reviewed current source."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("research source followup changed")
+    review = json.loads(data)
+    files, findings, warnings = material
+    path = "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md"
+    diagnostic = "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2"
+    transition = {
+        "path": path,
+        "old_blob": "155ab3cefab3106cb9c53409e729bbb65d4144f6",
+        "new_blob": "3b3a9daf5657ac6feec13655e239fcb7c28bd8e6",
+        "old_line": 41,
+        "new_line": 46,
+        "diagnostic_sha256": diagnostic,
+        "count": 1,
+    }
+    if (
+        set(review) != {
+            "schema", "review_state", "prior_review_sha256", "source_commit",
+            "source_tree", "scanner_version", "scan_arguments", "configuration",
+            "configuration_sha256", "observed_scans", "transition", "review_note",
+            "qualification_granted",
+        }
+        or type(review.get("schema")) is not int
+        or review.get("schema") != 1
+        or review.get("review_state") != "task-authorized-research-source-followup"
+        or review.get("prior_review_sha256") != CURRENT_RESEARCH_MATERIAL_DIGEST
+        or review.get("source_commit") != "2606acfd6b0a7e99e33a888316bd999efaf89c85"
+        or review.get("source_tree") != "7cf4bb1f9652cab5feb16f4a47c236df9d8600a5"
+        or review.get("scanner_version") != SCANNER_VERSION
+        or review.get("scan_arguments") != [
+            "-I", "-B", "-m", "codespell_lib", "--count", "--ignore-words",
+            ".codespellignore", "--skip", SKIP, path,
+        ]
+        or review.get("configuration") != {
+            key: files.get(key) for key in CURRENT_CONFIG_PATHS
+        }
+        or review.get("configuration_sha256") != {
+            ".codespellrc": "cf106408c226153db5c848949e8be1989e7f9a62dc1a3f9a7cfb752f8c0f418e",
+            ".codespellignore": "f9f6383f6f15cfb48c2b230afbcec3126f3dae48baf4b04977b981282431187b",
+            ".codespell-exclude-lines": "05fb8cafd7cba1b9d8b19111b81dd4a0f1a4eeeaa2eef01cceea59a53b4520b5",
+        }
+        or review.get("transition") != transition
+        or any(type(review["transition"][key]) is not int
+               for key in ("old_line", "new_line", "count"))
+        or not isinstance(review.get("review_note"), str)
+        or not review["review_note"].strip()
+        or review.get("qualification_granted") is not False
+    ):
+        raise ValueError("research source followup identity or scope changed")
+    if review.get("observed_scans") != {
+        "reviewed": {
+            "source_commit": CURRENT_RESEARCH_MATERIAL_COMMIT,
+            "source_sha256": "ed063f2ae4520647f077cf158582648860ff92fc6deb2ed82e3c23e34a8be0d5",
+            "stdout_sha256": "18cd1addf3c87021187bb32091a8b58c98ca95f0df5e98a97ecc8d7a0cb94127",
+            "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "exit_code": 65,
+            "diagnostics": 1,
+            "warnings": 0,
+        },
+        "integration": {
+            "source_commit": "5975c961b735f0afa367419cdc89da46b8eb79b9",
+            "source_sha256": "ad8256715569a0b2e28f7012d2c662ddb365860586a644ac4c31ead36e382f63",
+            "stdout_sha256": "b44a56c56e7a8c7c3d59154fd3eb8e0e8bf56edd48b674eec225cece07642776",
+            "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "exit_code": 65,
+            "diagnostics": 1,
+            "warnings": 0,
+        },
+    } or any(type(row[key]) is not int for row in review["observed_scans"].values()
+             for key in ("exit_code", "diagnostics", "warnings")):
+        raise ValueError("research source followup observed scan changed")
+    old_key = (path, transition["old_line"], diagnostic)
+    new_key = (path, transition["new_line"], diagnostic)
+    if (
+        files.get(path) != transition["old_blob"]
+        or Counter({key: count for key, count in findings.items() if key[0] == path})
+        != Counter({old_key: 1})
+        or path in warnings
+    ):
+        raise ValueError("research source followup does not match its prior review")
+    current_files = dict(files)
+    current_findings = Counter(findings)
+    current_files[path] = transition["new_blob"]
+    del current_findings[old_key]
+    current_findings[new_key] = 1
+    return current_files, current_findings, Counter(warnings)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -904,6 +1001,11 @@ def main():
             material_path.read_bytes(), CURRENT_RESEARCH_MATERIAL_DIGEST
         )
         material_blob = actual_blob(root, CURRENT_RESEARCH_MATERIAL_PATH)
+        followup_path = root / CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH
+        material = apply_research_source_followup(
+            material, followup_path.read_bytes(), CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+        )
+        followup_blob = actual_blob(root, CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH)
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), material
         )
@@ -996,6 +1098,8 @@ def main():
             raise ValueError("fixed source capsule review changed during scan")
         if actual_blob(root, CURRENT_RESEARCH_MATERIAL_PATH) != material_blob:
             raise ValueError("research material review changed during scan")
+        if actual_blob(root, CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH) != followup_blob:
+            raise ValueError("research source followup changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -1012,8 +1116,12 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
-        load_research_material_review(
-            material_path.read_bytes(), CURRENT_RESEARCH_MATERIAL_DIGEST
+        apply_research_source_followup(
+            load_research_material_review(
+                material_path.read_bytes(), CURRENT_RESEARCH_MATERIAL_DIGEST
+            ),
+            followup_path.read_bytes(),
+            CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
         )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
@@ -1032,6 +1140,8 @@ def main():
             "and no encoding warnings. "
             "The separate research material review adds exactly 473 diagnostics "
             "and 1 encoding warning in 28 exact source files. "
+            "A separate source followup moves one unchanged diagnostic to its "
+            "exact reviewed current line without adding any findings. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
