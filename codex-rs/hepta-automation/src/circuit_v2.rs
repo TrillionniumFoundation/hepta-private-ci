@@ -1230,6 +1230,9 @@ impl AutomationStore {
                 "terminal Circuit V2 run cannot be claimed".into(),
             ));
         }
+        if now_ms < run.updated_at_ms {
+            return Err(TaskFlowError::StaleFence);
+        }
         run.fleet_lease.validate_at(now_ms)?;
 
         let active_lease = run.lease_expires_at_ms.is_some_and(|value| value > now_ms);
@@ -1269,6 +1272,9 @@ impl AutomationStore {
             return Ok(None);
         };
         let mut activation = circuit_activation_from_row(&activation_row)?;
+        if now_ms < activation.updated_at_ms {
+            return Err(TaskFlowError::StaleFence);
+        }
         sqlx::query(
             "UPDATE circuit_v2_activations
              SET state = 'claimed', updated_at_ms = ?
@@ -1362,8 +1368,12 @@ impl AutomationStore {
             ));
         }
         // An exact durable completion is a read-only replay. New writes still
-        // require a live run and both leases after the replay check above.
-        if run.state.terminal() || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
+        // require nondecreasing owner time, a live run and both leases.
+        if now_ms < run.updated_at_ms
+            || now_ms < activation.updated_at_ms
+            || run.state.terminal()
+            || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms)
+        {
             return Err(TaskFlowError::StaleFence);
         }
         run.fleet_lease.validate_at(now_ms)?;

@@ -1,0 +1,485 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/Users/qianqi/hepta-cell-rsi-d053ce4c7cc7-validation/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: patch `imbl v6.1.0 (/Users/qianqi/hepta-cell-rsi-d053ce4c7cc7-validation/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: constant `HIA_FD_LINK_RECEIPT_CAPACITY` is never used
+ --> execpolicy/../../hia/cargo_native_fd_link_receipt.rs:4:7
+  |
+4 | const HIA_FD_LINK_RECEIPT_CAPACITY: usize = 65536;
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `hia_admit_fd_link_receipt` is never used
+  --> execpolicy/../../hia/cargo_native_fd_link_receipt.rs:23:4
+   |
+23 | fn hia_admit_fd_link_receipt(
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `hia_shared_fd_call` is never used
+ --> execpolicy/../../hia/cargo_native_elf_shared_fd.rs:2:4
+  |
+2 | fn hia_shared_fd_call(
+  |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `hia_admit_elf_shared_fd` is never used
+   --> execpolicy/../../hia/cargo_native_elf_shared_fd.rs:186:4
+    |
+186 | fn hia_admit_elf_shared_fd(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-execpolicy` (build script) generated 4 warnings
+warning: constant `HIA_FD_LINK_RECEIPT_CAPACITY` is never used
+ --> utils/string/../../../hia/cargo_native_fd_link_receipt.rs:4:7
+  |
+4 | const HIA_FD_LINK_RECEIPT_CAPACITY: usize = 65536;
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `hia_admit_fd_link_receipt` is never used
+  --> utils/string/../../../hia/cargo_native_fd_link_receipt.rs:23:4
+   |
+23 | fn hia_admit_fd_link_receipt(
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `hia_shared_fd_call` is never used
+ --> utils/string/../../../hia/cargo_native_elf_shared_fd.rs:2:4
+  |
+2 | fn hia_shared_fd_call(
+  |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `hia_admit_elf_shared_fd` is never used
+   --> utils/string/../../../hia/cargo_native_elf_shared_fd.rs:186:4
+    |
+186 | fn hia_admit_elf_shared_fd(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-utils-string` (build script) generated 4 warnings
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+   Compiling codex-hepta-automation v0.0.0 (/Users/qianqi/hepta-cell-rsi-d053ce4c7cc7-validation/codex-rs/hepta-automation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.48s
+────────────
+ Nextest run ID 84ca8cc3-8b5c-421a-8f91-20994b0f2dc8 with nextest profile: local
+    Starting 169 tests across 16 binaries
+        PASS [   0.037s] (  1/169) codex-hepta-automation effect_executor::tests::current_fence_executes_once
+        PASS [   0.038s] (  2/169) codex-hepta-automation circuit_v2::tests::delayed_feedback_is_separate_from_same_round_dag
+        PASS [   0.039s] (  3/169) codex-hepta-automation effect_executor::tests::stale_fence_and_unknown_effect_fail_closed
+        PASS [   0.039s] (  4/169) codex-hepta-automation authorized_effect::intent_tests::canonical_effect_intent_binds_every_execution_dimension
+        PASS [   0.039s] (  5/169) codex-hepta-automation authorized_effect::recovery_result_keeps_receipts_out_of_line
+        PASS [   0.040s] (  6/169) codex-hepta-automation authorized_effect::intent_tests::canonical_effect_intent_rejects_noncanonical_dependencies
+        PASS [   0.042s] (  7/169) codex-hepta-automation hcsn_job::tests::cancellation_is_a_distinct_dispatch_and_status_carries_no_start_payload
+        PASS [   0.042s] (  8/169) codex-hepta-automation hcsn_job::tests::completion_requires_matching_dispatch_process_and_all_output_hashes
+        PASS [   0.044s] (  9/169) codex-hepta-automation circuit_v2::tests::compatibility_compiler_preserves_v1_source_identity
+        PASS [   0.022s] ( 10/169) codex-hepta-automation hcsn_job::tests::legacy_taskflow_key_separator_cannot_alias_two_jobs
+        PASS [   0.020s] ( 11/169) codex-hepta-automation hcsn_taskflow::tests::partial_failure_and_cancellation_are_terminal_effects_not_absence
+        PASS [   0.023s] ( 12/169) codex-hepta-automation hcsn_job::tests::deserialized_identity_and_digest_tampering_are_rejected
+        PASS [   0.022s] ( 13/169) codex-hepta-automation hcsn_taskflow::tests::lost_or_foreign_receipt_stays_unknown_and_recovery_only_queries
+        PASS [   0.022s] ( 14/169) codex-hepta-automation hcsn_job::tests::terminal_failure_or_cancel_needs_a_durable_receipt
+        PASS [   0.023s] ( 15/169) codex-hepta-automation hcsn_job::tests::reserved_and_unknown_never_accept_terminal_evidence
+        PASS [   0.020s] ( 16/169) codex-hepta-automation hcsn_taskflow::tests::payload_scope_and_binding_mismatches_never_contact_supervisor
+        PASS [   0.019s] ( 17/169) codex-hepta-automation hcsn_taskflow::tests::separately_authorized_cancel_keeps_both_dispatch_identities
+        PASS [   0.033s] ( 18/169) codex-hepta-automation hcsn_job::tests::immutable_identity_uses_existing_taskflow_key_and_binds_exact_bytes
+        PASS [   0.012s] ( 19/169) codex-hepta-automation interval_math::tests::initial_catch_up_preserves_u16_cap_and_saturating_remaining
+        PASS [   0.012s] ( 20/169) codex-hepta-automation interval_math::tests::borrowed_reply_requires_exact_identity_and_protocol_status
+        PASS [   0.016s] ( 21/169) codex-hepta-automation interval_math::tests::checked_arithmetic_preserves_full_u64_boundaries
+        PASS [   0.019s] ( 22/169) codex-hepta-automation lifecycle::tests::missed_run_math_is_bounded_and_deterministic
+        PASS [   0.022s] ( 23/169) codex-hepta-automation lifecycle::tests::deterministic_occurrence_identity_binds_revision_and_instant
+        PASS [   0.024s] ( 24/169) codex-hepta-automation interval_math::tests::private_zero_division_is_distinct_from_checked_catch_up_error
+        PASS [   0.030s] ( 25/169) codex-hepta-automation neural_circuit::tests::circuit_reuses_taskflow_cycle_and_terminal_rejection
+        PASS [   0.018s] ( 26/169) codex-hepta-automation neural_circuit::tests::successor_binds_exact_predecessor_and_can_change_route_and_parameters
+        PASS [   0.015s] ( 27/169) codex-hepta-automation runtime_policy::tests::default_policy_is_bounded_and_dispatch_fits_inside_the_lease
+        PASS [   0.019s] ( 28/169) codex-hepta-automation neural_circuit::tests::structural_successor_cannot_rebind_predecessor_or_widen_capabilities
+        PASS [   0.031s] ( 29/169) codex-hepta-automation neural_circuit::tests::circuit_compiles_to_existing_taskflow_without_authority
+        PASS [   0.012s] ( 30/169) codex-hepta-automation runtime_policy::tests::failure_classes_preserve_unknown_and_fencing_boundaries
+        PASS [   0.024s] ( 31/169) codex-hepta-automation neural_circuit::tests::final_representable_circuit_version_is_terminal
+        PASS [   0.013s] ( 32/169) codex-hepta-automation runtime_policy::tests::retry_backoff_is_exponential_and_capped
+        PASS [   0.011s] ( 33/169) codex-hepta-automation schedule_v2::tests::calendar_stride_last_u64_day_retains_overflow_order
+        PASS [   0.014s] ( 34/169) codex-hepta-automation schedule_v2::tests::calendar_stride_uses_local_day_across_utc_midnight
+        PASS [   0.014s] ( 35/169) codex-hepta-automation schedule_v2::tests::calendar_stride_validation_precedes_range_short_circuits
+        PASS [   0.014s] ( 36/169) codex-hepta-automation schedule_v2::tests::dst_gap_policy_is_explicit_and_deterministic
+        PASS [   0.015s] ( 37/169) codex-hepta-automation schedule_v2::tests::calendar_stride_rounding_preserves_direction_and_inclusion
+        PASS [   0.016s] ( 38/169) codex-hepta-automation schedule_v2::tests::calendar_stride_preserves_maximum_day_interval
+        PASS [   0.014s] ( 39/169) codex-hepta-automation schedule_v2::tests::dst_overlap_selects_first_or_second_utc_instant
+        PASS [   0.012s] ( 40/169) codex-hepta-automation schedule_v2::tests::tzdb_identity_changes_schedule_digest
+        PASS [   0.162s] ( 41/169) codex-hepta-automation schedule_v2::tests::calendar_policy_revision_preserves_authoritative_schedule_bytes
+        PASS [   0.155s] ( 42/169) codex-hepta-automation schedule_v2::tests::missed_run_catch_up_is_bounded_then_skips_the_remaining_backlog
+        PASS [   0.260s] ( 43/169) codex-hepta-automation effect_dispatch_ledger::tests::indeterminate_provider_evidence_reconciles_after_reopen_without_redispatch
+        PASS [   0.173s] ( 44/169) codex-hepta-automation schedule_v2::tests::missed_run_coalesce_materializes_only_the_latest_past_instant
+        PASS [   0.172s] ( 45/169) codex-hepta-automation schedule_v2::tests::missed_run_skip_jumps_past_the_observation_frontier
+        PASS [   0.179s] ( 46/169) codex-hepta-automation store::migration_convergence_tests::canonical_cut_after_rebind_reopens
+        PASS [   0.172s] ( 47/169) codex-hepta-automation store::migration_convergence_tests::displaced_cut_after_rebind_reopens
+        PASS [   0.184s] ( 48/169) codex-hepta-automation store::migration_convergence_tests::canonical_cut_before_rebind_reopens
+        PASS [   0.193s] ( 49/169) codex-hepta-automation store::migration_convergence_tests::circuit_v20_owner_reopens_without_rewriting_either_checksum
+        PASS [   0.027s] ( 50/169) codex-hepta-automation store::migration_convergence_tests::occupied_relocation_rolls_back_all_history_rebinding
+        PASS [   0.038s] ( 51/169) codex-hepta-automation store::migration_convergence_tests::historical_sqlite_shim_keeps_parallel_owner_fixtures_isolated
+        PASS [   0.036s] ( 52/169) codex-hepta-automation store::migration_convergence_tests::unknown_or_dirty_history_is_not_relabelled
+        PASS [   0.221s] ( 53/169) codex-hepta-automation store::migration_convergence_tests::both_historical_branches_converge_without_rewriting_checksums
+        PASS [   0.091s] ( 54/169) codex-hepta-automation store::migration_convergence_tests::displaced_cut_before_rebind_reopens
+        PASS [   0.147s] ( 55/169) codex-hepta-automation store::migration_convergence_tests::historical_owner_migration_only_persists_on_success
+        PASS [   0.126s] ( 56/169) codex-hepta-automation store::owner_preflight_tests::competing_fresh_owners_cannot_both_initialize
+        PASS [   0.285s] ( 57/169) codex-hepta-automation store::migration_convergence_tests::fresh_and_empty_owner_metadata_preflight_initializes_and_reopens
+        PASS [   0.294s] ( 58/169) codex-hepta-automation store::owner_preflight_tests::foreign_canonical_v5_owner_rejection_preserves_database
+        PASS [   0.262s] ( 59/169) codex-hepta-automation store::owner_preflight_tests::wal_backed_owner_is_qualified_without_rejecting_live_reopens
+        PASS [   0.310s] ( 60/169) codex-hepta-automation store::owner_preflight_tests::foreign_v3_owner_rejection_preserves_database
+        PASS [   0.317s] ( 61/169) codex-hepta-automation store::owner_preflight_tests::foreign_displaced_v5_owner_rejection_preserves_database
+        PASS [   0.308s] ( 62/169) codex-hepta-automation store::owner_preflight_tests::fresh_and_empty_database_initialization_still_succeeds
+        PASS [   0.462s] ( 63/169) codex-hepta-automation::authorized_effect async_provider_effect_binds_exact_wire_bytes_before_burning_grant
+        PASS [   0.658s] ( 64/169) codex-hepta-automation::authorized_effect async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_absent
+        PASS [   0.515s] ( 65/169) codex-hepta-automation::authorized_effect final_use_binding_drift_rejects_before_dispatch_and_does_not_burn_grant
+        PASS [   0.638s] ( 66/169) codex-hepta-automation::authorized_effect compensation_crash_preserves_intent_identity_and_requires_reconciliation
+        PASS [   0.606s] ( 67/169) codex-hepta-automation::authorized_effect crash_after_provider_contact_before_observation_requires_recovery_without_redispatch
+        PASS [   0.665s] ( 68/169) codex-hepta-automation::authorized_effect indeterminate_effect_reopens_without_redispatch_then_reconciles_terminally
+        PASS [   0.990s] ( 69/169) codex-hepta-automation store::owner_preflight_tests::unknown_owner_metadata_is_not_adopted_or_overwritten
+        PASS [   0.705s] ( 70/169) codex-hepta-automation::authorized_effect indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_open
+        PASS [   0.545s] ( 71/169) codex-hepta-automation::authorized_effect proven_pre_contact_failure_never_blindly_redispatches_same_attempt
+        PASS [   0.428s] ( 72/169) codex-hepta-automation::authorized_effect successful_effect_is_at_most_once_for_one_durable_step_attempt
+        PASS [   0.497s] ( 73/169) codex-hepta-automation::authorized_effect revocation_race_is_fenced_across_the_physical_provider_call
+        PASS [   0.426s] ( 74/169) codex-hepta-automation::automation copied_database_cannot_cross_agent_owner_boundary
+        PASS [   0.491s] ( 75/169) codex-hepta-automation::authorized_effect wire_payload_drift_rejects_before_dispatch_and_does_not_burn_grant
+        PASS [   0.375s] ( 76/169) codex-hepta-automation::automation drain_blockers_require_classification_but_allow_durable_uncertainty
+        PASS [   0.409s] ( 77/169) codex-hepta-automation::automation disabling_an_inflight_lease_never_resurrects_the_task
+        PASS [   0.442s] ( 78/169) codex-hepta-automation::automation crash_after_external_acceptance_keeps_unknown_intent_across_reopen
+        PASS [   1.164s] ( 79/169) codex-hepta-automation::authorized_effect pon_reference::staged_pon_references_survive_reopen_without_a_second_delivery
+        PASS [   0.536s] ( 80/169) codex-hepta-automation::automation duplicate_provider_receipt_is_rejected_by_local_outcome_fence
+        PASS [   0.329s] ( 81/169) codex-hepta-automation::automation owner_or_generation_fence_is_not_downgraded_to_a_dispatch_retry
+        PASS [   0.415s] ( 82/169) codex-hepta-automation::automation in_flight_unknown_intent_fences_stale_generation_and_second_claim
+        PASS [   0.567s] ( 83/169) codex-hepta-automation::automation explicit_dispatch_failure_retries_same_occurrence_and_client_id
+        PASS [   0.420s] ( 84/169) codex-hepta-automation::automation legacy_unknown_without_frozen_revision_requires_absence_proof_before_new_claim
+        PASS [   0.509s] ( 85/169) codex-hepta-automation::automation pre_admission_dispatch_error_clears_intent_and_allows_next_generation_retry
+        PASS [   0.311s] ( 86/169) codex-hepta-automation::automation stale_generation_recovery_is_owner_fenced
+        PASS [   0.674s] ( 87/169) codex-hepta-automation::automation one_shot_periodic_disable_and_cancel_are_durable
+        PASS [   0.355s] ( 88/169) codex-hepta-automation::automation successful_dispatch_upgrades_pre_admission_intent_atomically
+        PASS [   0.423s] ( 89/169) codex-hepta-automation::automation uncertain_dispatch_requires_explicit_negative_provider_proof_before_retry
+        PASS [   0.489s] ( 90/169) codex-hepta-automation::automation unknown_provider_outcome_is_quarantined_across_store_recovery_until_reconciled
+        PASS [   0.379s] ( 91/169) codex-hepta-automation::automation v1_store_migrates_atomically_to_dispatch_outcome_schema
+        PASS [   0.249s] ( 92/169) codex-hepta-automation::circuit_v2 recovery_boundary_tests::concurrent_recovery_connections_choose_one_fence_without_dispatch
+        PASS [   0.257s] ( 93/169) codex-hepta-automation::circuit_v2 recovery_boundary_tests::initial_and_recovery_leases_stop_at_fleet_expiry
+        PASS [   0.468s] ( 94/169) codex-hepta-automation::circuit_v2 circuit_v2_persists_choice_before_effect_and_recovers_mid_run
+        PASS [   0.918s] ( 95/169) codex-hepta-automation::automation restart_reclaims_same_occurrence_with_same_core_client_id_and_fences_old_lease
+        PASS [   0.507s] ( 96/169) codex-hepta-automation::circuit_v2 circuit_v2_expired_authority_cannot_record_a_new_completion
+        PASS [   0.324s] ( 97/169) codex-hepta-automation::circuit_v2 recovery_boundary_tests::new_claim_and_completion_reject_clock_regression_without_mutation
+        PASS [   0.289s] ( 98/169) codex-hepta-automation::circuit_v2 recovery_boundary_tests::new_completion_cannot_precede_the_reconciled_run
+        PASS [   0.301s] ( 99/169) codex-hepta-automation::circuit_v2 recovery_tests::recovery_refusals_preserve_run_and_activation
+        PASS [   0.343s] (100/169) codex-hepta-automation::circuit_v2 recovery_tests::expired_claim_reopens_for_original_readback_without_another_ready_activation
+        PASS [   2.872s] (101/169) codex-hepta-automation taskflow::history::tests::paged_history_keeps_one_verified_snapshot
+        PASS [   0.302s] (102/169) codex-hepta-automation::durable_causal_chain claim_freezes_schedule_revision_before_occurrence_materialization
+        PASS [   1.762s] (103/169) codex-hepta-automation::automation fixed_interval_missed_run_policies_preserve_schedule_across_reopen
+        PASS [   1.814s] (104/169) codex-hepta-automation::automation five_real_agent_identities_are_isolated_and_one_blocked_backlog_cannot_starve_peers
+        PASS [   0.516s] (105/169) codex-hepta-automation::durable_causal_chain allow_overlap_advances_recurrence_without_terminalizing_prior_occurrence
+        PASS [   0.393s] (106/169) codex-hepta-automation::durable_causal_chain forbid_overlap_parks_recurrence_until_terminal_observation
+        PASS [   0.461s] (107/169) codex-hepta-automation::durable_causal_chain proven_absent_unknown_dispatch_reuses_same_occurrence_identity
+        PASS [   0.370s] (108/169) codex-hepta-automation::durable_causal_chain queue_submission_is_not_occurrence_or_taskflow_success
+        PASS [   0.568s] (109/169) codex-hepta-automation::durable_causal_chain observation_rotates_pending_occurrences_without_changing_execution_state
+        PASS [   0.391s] (110/169) codex-hepta-automation::durable_causal_chain retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurrence
+        PASS [   0.513s] (111/169) codex-hepta-automation::durable_causal_chain retired_stale_generation_before_uncertainty_closes_without_provider_contact
+        PASS [   0.228s] (112/169) codex-hepta-automation::kernel_operations_destination exact_operation_replay_returns_one_task_and_one_destination_receipt
+        PASS [   0.125s] (113/169) codex-hepta-automation::kernel_operations_destination mismatched_destination_or_scope_is_denied_before_domain_mutation
+        PASS [   0.251s] (114/169) codex-hepta-automation::kernel_operations_destination destination_dedupe_and_task_survive_store_reopen
+        PASS [   0.525s] (115/169) codex-hepta-automation::durable_causal_chain stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_occurrence
+        PASS [   1.075s] (116/169) codex-hepta-automation::durable_causal_chain expired_encoded_generation_recovers_after_cold_open
+        PASS [   1.279s] (117/169) codex-hepta-automation::circuit_v2 recovery_replay_tests::recovered_fence_replays_terminal_completion_after_both_leases_expire
+        PASS [   0.589s] (118/169) codex-hepta-automation::durable_causal_chain terminal_observer_cursor_is_durable_bounded_progress
+        PASS [   0.293s] (119/169) codex-hepta-automation::kernel_operations_destination same_operation_identity_with_changed_task_payload_conflicts
+        PASS [   0.725s] (120/169) codex-hepta-automation::hcsn_taskflow signed_dispatch_reopens_without_relaunch_and_distinct_cancel_reconciles
+        PASS [   0.405s] (121/169) codex-hepta-automation::operation_timer_fence draining_operation_rejection_releases_writer_before_returning
+        PASS [   0.415s] (122/169) codex-hepta-automation::operation_timer_fence created_timestamp_rejection_releases_writer_before_returning
+        PASS [   0.370s] (123/169) codex-hepta-automation::operation_timer_fence fenced_operation_rejection_releases_writer_before_returning
+        PASS [   0.466s] (124/169) codex-hepta-automation::operation_timer_fence first_run_timestamp_rejection_releases_writer_before_returning
+        PASS [   0.467s] (125/169) codex-hepta-automation::operation_timer_fence kernel_destination_rejects_new_schedule_while_timer_is_draining
+        PASS [   0.349s] (126/169) codex-hepta-automation::operation_timer_fence predecessor_kernel_destination_cannot_write_after_timer_handoff
+        PASS [   0.408s] (127/169) codex-hepta-automation::operation_timer_fence task_insert_conflict_releases_writer_without_new_receipt
+        PASS [   0.534s] (128/169) codex-hepta-automation::operation_timer_fence retirement_blocks_new_effects_after_restart_but_preserves_old_receipts
+        PASS [   0.430s] (129/169) codex-hepta-automation::retirement_recovery unknown_dispatch_cannot_be_released_as_a_pre_dispatch_retry
+        PASS [   0.249s] (130/169) codex-hepta-automation::taskflow automation_opener_rejects_foreign_taskflow_rows
+        PASS [   0.624s] (131/169) codex-hepta-automation::retirement_recovery receipt_replay_retains_later_control_decisions_and_rejects_substitution
+        PASS [   0.466s] (132/169) codex-hepta-automation::scheduler_batch unknown_dispatch_stops_the_batch_before_a_second_identity_is_contacted
+        PASS [   2.770s] (133/169) codex-hepta-automation::circuit_v2 circuit_v2_terminal_completion_replays_after_reopen_without_mutation
+        PASS [   0.381s] (134/169) codex-hepta-automation::taskflow automation_opener_rejects_hash_valid_taskflow_event_fence_tamper
+        PASS [   0.334s] (135/169) codex-hepta-automation::taskflow automation_opener_rejects_tampered_taskflow_event_history
+        PASS [   0.011s] (136/169) codex-hepta-automation::taskflow invalid_graph_and_effect_contract_fail_closed
+        PASS [   0.327s] (137/169) codex-hepta-automation::taskflow automation_opener_rejects_taskflow_event_generation_drift
+        PASS [   0.312s] (138/169) codex-hepta-automation::taskflow command_writer_enforces_graph_resume_target_and_advances_current_node
+        PASS [   0.357s] (139/169) codex-hepta-automation::taskflow automation_opener_rejects_uncomputed_persisted_definition_digest
+        PASS [   0.265s] (140/169) codex-hepta-automation::taskflow definition_registration_is_idempotent_and_generation_scoped
+        PASS [   0.286s] (141/169) codex-hepta-automation::taskflow indeterminate_requires_explicit_receipt_reconcile
+        PASS [   1.028s] (142/169) codex-hepta-automation::scheduler_batch bounded_batch_drains_only_its_admission_budget
+        PASS [   0.319s] (143/169) codex-hepta-automation::taskflow invalid_transition_does_not_advance_projection_or_event_tail
+        PASS [   0.311s] (144/169) codex-hepta-automation::taskflow taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append
+        PASS [   0.282s] (145/169) codex-hepta-automation::taskflow taskflow_read_rejects_tampered_event_history
+        PASS [   0.017s] (146/169) codex-hepta-automation::taskflow_execution_boundary callers_cannot_add_verified_use_approval_or_graph_completeness_claims
+        PASS [   0.015s] (147/169) codex-hepta-automation::taskflow_execution_boundary canonical_digest_has_independent_golden_values
+        PASS [   0.014s] (148/169) codex-hepta-automation::taskflow_execution_boundary every_digest_is_nonzero_lowercase_and_bound
+        PASS [   0.009s] (149/169) codex-hepta-automation::taskflow_execution_boundary every_proposed_terminal_state_requires_a_trusted_external_observer
+        PASS [   0.341s] (150/169) codex-hepta-automation::taskflow run_lifecycle_is_fenced_and_command_deduplicated
+        PASS [   0.009s] (151/169) codex-hepta-automation::taskflow_execution_boundary json_shape_version_and_enums_are_exact
+        PASS [   0.008s] (152/169) codex-hepta-automation::taskflow_execution_boundary numeric_and_identifier_bounds_fail_closed
+        PASS [   0.008s] (153/169) codex-hepta-automation::taskflow_execution_boundary rejected_requests_are_failure_atomic_and_do_not_poison_later_results
+        PASS [   0.009s] (154/169) codex-hepta-automation::taskflow_execution_boundary predecessor_count_identity_and_order_are_strictly_bounded
+        PASS [   0.008s] (155/169) codex-hepta-automation::taskflow_execution_boundary request_digest_binds_identity_count_and_action_shape
+        PASS [   0.011s] (156/169) codex-hepta-automation::taskflow_execution_boundary valid_effect_request_is_deterministically_unavailable_and_deny_all
+        PASS [   0.010s] (157/169) codex-hepta-automation::taskflow_execution_boundary validation_errors_do_not_reflect_untrusted_values
+        PASS [   1.439s] (158/169) codex-hepta-automation::retirement_recovery reopen_rejects_mismatched_durable_receipt_copies
+        PASS [   0.350s] (159/169) codex-hepta-automation::taskflow_step step_outbox_failed_commands_leave_no_partial_event_and_expiry_is_fenced
+        PASS [   0.367s] (160/169) codex-hepta-automation::taskflow_step reconciled_step_remains_readable_after_run_projection_refence
+        PASS [   0.392s] (161/169) codex-hepta-automation::taskflow_step step_outbox_lifecycle_is_durable_fenced_and_idempotent
+        PASS [   0.246s] (162/169) codex-hepta-automation::taskflow_step step_outbox_rejects_wrong_order_and_append_only_tamper
+        PASS [   0.432s] (163/169) codex-hepta-automation::taskflow_step run_write_waits_for_reservation_while_ordinary_reads_remain_available
+        PASS [   1.883s] (164/169) codex-hepta-automation::retirement_recovery all_release_paths_preserve_disable_and_cancel_across_restart
+        PASS [   0.289s] (165/169) codex-hepta-automation::taskflow_step step_write_waits_for_reservation_while_ordinary_reads_remain_available
+        PASS [   0.908s] (166/169) codex-hepta-automation::taskflow_bounded_startup corruption_after_first_definition_page_fails_reopen
+        PASS [   0.776s] (167/169) codex-hepta-automation::taskflow_bounded_startup corruption_after_first_run_page_fails_reopen
+        PASS [   1.255s] (168/169) codex-hepta-automation::taskflow_bounded_startup corruption_after_first_event_page_fails_reopen
+        PASS [   4.583s] (169/169) codex-hepta-automation::durable_causal_chain reopen_rejects_tampered_canonical_occurrence_identity_after_first_page
+────────────
+     Summary [   7.969s] 169 tests run: 169 passed, 0 skipped

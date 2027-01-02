@@ -270,7 +270,7 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
                 .await
                 .expect("reopen terminal run");
 
-            let mut replay_times = [104, 102 + lease_duration_ms, lease.expires_at_ms];
+            let mut replay_times = [0, 103, 104, 102 + lease_duration_ms, lease.expires_at_ms];
             replay_times.sort();
             for now_ms in replay_times {
                 let replay = reopened
