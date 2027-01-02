@@ -60,3 +60,22 @@ Both pre-registered uniform gain checks failed: A = -1.3927949456519045e-9 and B
 The lucas result is stronger than a nonpositive lower bound: a separately reviewed concavity argument gives an exact strictly negative actual-gain upper bound, approximately -5.6045261037507323e-11, for the fixed pure-lucas development law and every allowed unchanged image law. Exact fractions and the distinction between exact bounds and decimal displays are retained.
 
 The fresh-sample theorem and Gram construction are conditional derivations. They contain no new samples, Gram solve, model run, or production qualification. A future construction must retain the failed candidate and independently verify its actual endpoint outputs. Existing validation/test metadata explicitly reports prior exposure. All six macro blockers remain open.
+
+## One Gram–FW shared F32 head: actual positive result
+
+A separate frozen common-direction construction has now been executed once. It uses the same 64 development rows and one saved/read-back F32 head. All four sources have positive actual F lower bounds. At speech mass 1/2, the uniform lower bound after both endpoint quality errors is approximately **5.0427169288629585e-6**. The original scalar pipeline's mean reconstruction MSE decreases by approximately **0.7530794254791124%**.
+
+- [Actual result and complete all-speech-mass proof](common_head_fw08/ACTUAL_POSITIVE_AND_ALL_MASS_PROOF_ZH.md)
+- [Saved exact aggregates and independent algebra](common_head_fw08/SAVED_ACTUAL_ALL_MASS_ALGEBRA.json)
+- [Frozen worker](common_head_fw08/run_common_direction_fw_once.py), [launcher](common_head_fw08/launch_common_direction_fw_once.py), [freeze](common_head_fw08/FW_FREEZE.json), and [one execution request](common_head_fw08/EXECUTION_REQUEST_R1.json)
+- [Actual result summary and complete-original custody](common_head_fw08/ACTUAL_RESULT_SUMMARY.json)
+- [Original outer execution result](common_head_fw08/OUTER_RESULT.json)
+- [Independent worker source review](common_head_fw08/STATIC_SOURCE_REVIEW_ZH.md)
+- [Variance-adaptive one-sided fresh-sample theorem](variance_adaptive09/THEOREM_ZH.md) and [required inputs](variance_adaptive09/ACCEPTANCE_QUANTITIES.json)
+- [Independent statistical and all-mass review](variance_adaptive09/INDEPENDENT_REVIEW_ZH.md)
+
+The same saved actual outputs give a further exact lower bound of **m * B_s**, with B_s approximately **5.881726360236286e-6**, simultaneously for every speech mass m in [0,1], every mixture of the same four empirical source laws, and every allowed unchanged image law. At m=0 the gain is zero. The displayed decimals are not acceptance thresholds; exact fractions are retained.
+
+The 4096 Frank–Wolfe iterations construct one candidate. Gram/assembly/evaluation error bounds remain unknown, so this does not certify exact convex-hull optimality or the whole tanh parameter path. The actual positive gate is the endpoint output-space bound, not the construction diagnostics. There was one worker invocation and no automatic retry: worker 5.716920924009173 seconds, outer 6.056531982991146 seconds.
+
+The prior gelsd candidate and its strict lucas loss remain unchanged. The fresh-sample theorem includes the reviewed zero-width deterministic branch, five one-sided events per source, joint Hoeffding/Bernstein budget allocation, and explicit finite-precision moment control. It contains no new samples or accepted population gain. Complete Torch forward replay, genuinely new data, uniform deployment error, actual cost conversion, and production qualification remain open. All six macro blockers remain open.

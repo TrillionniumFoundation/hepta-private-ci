@@ -1,0 +1,74 @@
+{
+  "schema": "chain446d.m02.fresh-variance-adaptive-one-sided.v1",
+  "status": "independently_reviewed_mathematical_derivation_zero_width_branch_added",
+  "scientific_executions": 0,
+  "fresh_samples_observed": 0,
+  "old_development_relabelled_as_fresh": false,
+  "per_source_directions": [
+    "S lower",
+    "S upper",
+    "A lower",
+    "B upper",
+    "Q upper"
+  ],
+  "event_count": "5*G*J",
+  "Hoeffding_log": "log(5*G*J/delta_H)",
+  "empirical_Bernstein_log": "log(10*G*J/delta_E)",
+  "confidence": "1-delta_H-delta_E",
+  "primary_theorem": "Maurer-Pontil COLT 2009 Theorem 4, single-sided",
+  "primary_url": "https://www.learningtheory.org/colt2009/papers/012.pdf",
+  "sample_variance_denominator": "n_g-1",
+  "coordinate_ranges": {
+    "S": [
+      "-3/4",
+      "-1/4"
+    ],
+    "A": [
+      "-rho",
+      "rho"
+    ],
+    "B": [
+      "-3*rho/4",
+      "3*rho/4"
+    ],
+    "Q": [
+      "0",
+      "rho^2"
+    ]
+  },
+  "required_inputs": {
+    "candidate_sha256": null,
+    "source_population_ids": null,
+    "independent_unit_definition": null,
+    "n_g": null,
+    "J": null,
+    "delta_H": null,
+    "delta_E": null,
+    "rho_global": null,
+    "exact_or_validated_means": null,
+    "sample_variance_upper": null,
+    "mean_numeric_errors": null,
+    "outward_arithmetic_method": null,
+    "D_old": null,
+    "D_new": null,
+    "C_quality_cost": null
+  },
+  "L_stat": null,
+  "L_net": null,
+  "accepted": false,
+  "product_qualification": false,
+  "review": {
+    "original_review_library_id": "libfile_fde3_f-a3f00222ec18819184c2a0a2283b6489_8da960a3c0b48191a74898256d846263",
+    "original_review_sha256": "1a9b89e82ce6150ba95add138e42174ce9d42c68e7ba1515f60b638e58f537b8",
+    "original_theorem_sha256": "5f79930e2afe1eaae8e5862bdc7557874945b5d130134b7b7c6c92fb858bd9eb",
+    "revised_theorem_sha256": "3cc2387334c3f0f5141c3af065ec67c62365c7f74abad0fb47c7c446c9f1351d"
+  },
+  "zero_width_branch": {
+    "condition": "R_Z=0",
+    "known_mean": "constant endpoint",
+    "true_sample_variance": 0,
+    "statistical_radius": 0,
+    "normalization_by_zero": false,
+    "rho_zero": "A=B=Q=0; no strictly positive speech gain"
+  }
+}

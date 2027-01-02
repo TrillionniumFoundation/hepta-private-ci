@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.m02.gram-fw-single-candidate-execution-request.v1",
+  "status": "PREPARED_FOR_ROOT_AND_PEER_SOURCE_REVIEW",
+  "owner": "/root",
+  "freeze": {
+    "path": "/tmp/chain446d-m02-common-direction-fw-v1/FW_FREEZE.json",
+    "bytes": 14260,
+    "sha256": "3c137bec334f25d9b00b909481e4acd9a8025f76b2bcec4f810ecebf621c12da"
+  },
+  "worker": {
+    "path": "/tmp/chain446d-m02-common-direction-fw-v1/run_common_direction_fw_once.py",
+    "bytes": 49629,
+    "sha256": "4c26fc831739f6ec7204de7b7e8bebed1c7d470b6113d0a2ef7ec25a1b166fbd"
+  },
+  "launcher": {
+    "path": "/tmp/chain446d-m02-common-direction-fw-v1/launch_common_direction_fw_once.py",
+    "bytes": 7787,
+    "sha256": "2dfe9c7fbfb65165794a86d93f8004e2a9a312e59489f69788e3687f5c1a0f8e"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/tmp/chain446d-m02-common-direction-fw-v1/launch_common_direction_fw_once.py",
+    "--freeze-sha256",
+    "3c137bec334f25d9b00b909481e4acd9a8025f76b2bcec4f810ecebf621c12da"
+  ],
+  "cwd": "/tmp/chain446d-m02-common-direction-fw-v1",
+  "stdin": "DEVNULL",
+  "max_invocations": 1,
+  "automatic_retry": false,
+  "resources": {
+    "scientific_worker_processes": 1,
+    "independent_outer_launcher_processes": 1,
+    "cpu_affinity_count": 1,
+    "numeric_threads": 1,
+    "cpu_hard_seconds": 40,
+    "body_wall_seconds": 60,
+    "outer_wall_seconds": 80,
+    "address_space_bytes": 536870912,
+    "per_file_or_stream_bytes": 16777216,
+    "total_new_artifact_bytes": 67108864,
+    "validation_test_numeric_reads": 0,
+    "image_numeric_reads": 0,
+    "H_or_Cloud_jobs": 0,
+    "new_original_full_model_forward_calls": 0
+  },
+  "scientific_execution_started": false,
+  "FW_or_numeric_data_executed_in_preparation": false,
+  "required_before_dispatch": [
+    "final source/freeze review",
+    "single root owner",
+    "no existing or running same request",
+    "both execution dirs absent"
+  ],
+  "gain_gate": "only exact actual-output B > 0; protocol completion independent",
+  "uncertified_parameters": [
+    "Gram error epsilon",
+    "assembly tau",
+    "probe xi",
+    "true gamma",
+    "L upper",
+    "costs",
+    "full-model transfer"
+  ]
+}
