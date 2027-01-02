@@ -18,7 +18,10 @@ async fn native_and_os_canonical_roots_share_store_identity_and_source_replay() 
         .expect("native canonical directory")
         .join("fleet")
         .into_path_buf();
+    #[cfg(not(windows))]
     std::fs::create_dir(&native).expect("create fleet");
+    #[cfg(windows)]
+    crate::cognitive_test_support::fleet_root(&native);
     let canonical = native.canonicalize().expect("OS canonical fleet");
     #[cfg(windows)]
     assert_ne!(native, canonical, "exercise ordinary and verbatim prefixes");

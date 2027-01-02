@@ -2,13 +2,13 @@
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 use super::observed;
 use super::original;
 use crate::CognitiveStore;
+use crate::cognitive_test_support::layout;
 use crate::local_lease_outbox::EventInsert;
 use crate::local_lease_outbox::EventRow;
 use crate::local_lease_outbox::GENESIS_EVENT_SHA256;
@@ -57,10 +57,8 @@ impl EventSpec {
 }
 
 async fn open_store(temp: &TempDir) -> CognitiveStore {
-    let fleet =
-        HeptaFleetRoot::parse(temp.path().canonicalize().expect("canonical root")).expect("fleet");
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner");
-    CognitiveStore::open(&fleet.layout().agent(&owner))
+    CognitiveStore::open(&layout(temp, &owner))
         .await
         .expect("real migrated SQLite store")
 }
@@ -356,10 +354,8 @@ async fn real_reopen_keeps_native_boundary_without_repairing_the_store() {
     use crate::local_lease_outbox::outcome_native::with_rejected_native_replies;
 
     let temp = TempDir::new().expect("reopen fixture directory");
-    let fleet =
-        HeptaFleetRoot::parse(temp.path().canonicalize().expect("canonical root")).expect("fleet");
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner");
-    let layout = fleet.layout().agent(&owner);
+    let layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&layout).await.expect("initial open");
     let lease_id = "native-outcome-reopen";
     let lease = match store

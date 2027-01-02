@@ -1,6 +1,7 @@
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_paths::HeptaFleetRoot;
+use std::path::Path;
 use tempfile::TempDir;
 
 use crate::CognitiveScope;
@@ -19,13 +20,20 @@ pub(crate) fn workspace(value: &str) -> Sha256Digest {
 }
 
 pub(crate) fn layout(temp: &TempDir, agent_id: &AgentId) -> codex_hepta_paths::HeptaAgentLayout {
-    let fleet = temp.path().join("fleet");
-    std::fs::create_dir_all(&fleet).expect("create fleet root");
-    let fleet = fleet.canonicalize().expect("canonical fleet root");
-    HeptaFleetRoot::parse(fleet)
-        .expect("fleet root")
+    fleet_root(&temp.path().join("fleet"))
         .layout()
         .agent(agent_id)
+}
+
+pub(crate) fn fleet_root(root: &Path) -> HeptaFleetRoot {
+    #[cfg(not(windows))]
+    std::fs::create_dir_all(root).expect("create fleet root");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(root)
+            .expect("create or open private fleet root"),
+    );
+    HeptaFleetRoot::parse(root.canonicalize().expect("canonical fleet root")).expect("fleet root")
 }
 
 pub(crate) fn source(scope: CognitiveScope, event_key: &str, content: &str) -> SourceDraft {

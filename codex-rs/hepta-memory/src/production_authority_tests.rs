@@ -6,7 +6,6 @@ use super::super::ProductionAuthorityVerifier;
 use super::super::ProductionDurableWriter;
 use super::super::Sha256Digest;
 use super::*;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use std::cell::Cell;
 use std::sync::Arc;
@@ -240,8 +239,7 @@ async fn authority_native_real_factory_and_live_writer_keep_opposite_verifier_or
     crate::cognitive_test_support::with_lease_test_unix_seconds(/*seconds*/ 100, async {
         let temp = TempDir::new().unwrap();
         let fleet_path = temp.path().join("fleet");
-        std::fs::create_dir_all(&fleet_path).unwrap();
-        let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize().unwrap()).unwrap();
+        let fleet = crate::cognitive_test_support::fleet_root(&fleet_path);
         let store = CognitiveStore::open(&fleet.layout().agent(&owner()))
             .await
             .unwrap();

@@ -18,7 +18,6 @@ use crate::MemoryDraft;
 use crate::MemoryRevisionDraft;
 use crate::SourceDraft;
 use codex_hepta_contracts::AgentId;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use std::cell::Cell;
 use std::cell::RefCell;
@@ -37,8 +36,7 @@ struct Fixture {
 async fn fixture() -> Fixture {
     let temp = TempDir::new().unwrap();
     let root = temp.path().join("fleet");
-    std::fs::create_dir_all(&root).unwrap();
-    let fleet = HeptaFleetRoot::parse(root.canonicalize().unwrap()).unwrap();
+    let fleet = crate::cognitive_test_support::fleet_root(&root);
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000001").unwrap();
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
