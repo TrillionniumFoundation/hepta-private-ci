@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.strict-saved-convex-bound.protocol.v1",
+  "declared_before_execution": true,
+  "actual_gradient_evaluations_before_freeze": 0,
+  "new_fits": 0,
+  "source_files": [
+    "core.py",
+    "run.py",
+    "tiny_test.py",
+    "prepare_inputs.py",
+    "PROOF_ZH.md",
+    "PROTOCOL.json",
+    "INPUT_EXTRACTION.json"
+  ],
+  "inputs": [
+    "input/train_only.npz",
+    "input/central_B.npy",
+    "input/logical_shards_B.npy"
+  ],
+  "actual_execution": {
+    "paths": [
+      "central",
+      "logical_shards"
+    ],
+    "rows": 1347,
+    "features": 8,
+    "classes": 10,
+    "integer_gate_scale": 16777216,
+    "coefficient_domain": "exact dyadic values of already saved binary64 B",
+    "objective": "mean cross-entropy + ||B||^2/(2*1347)",
+    "probability_domain": "all 10 classes",
+    "soft_wall_seconds": 180,
+    "execution_count": 1,
+    "scientific_retries": 0,
+    "fit_calls": 0
+  },
+  "arithmetic": {
+    "interval_bits": 160,
+    "taylor_degree": 32,
+    "small_positive_argument_max": "1/8",
+    "negative_exp_input_domain": [
+      0,
+      1024
+    ],
+    "logit_dot": "exact Python integers with common dyadic coefficient denominator",
+    "partial_sums": "directed integer floor/ceiling",
+    "tail": "t33/(1-x/34)",
+    "probability": "full denominator interval",
+    "authoritative_output": "integer numerator and denominator; directed decimal display"
+  },
+  "tiny": {
+    "actual_data_access": false,
+    "executions": 1,
+    "groups": [
+      "10 rational exponential cases against 120-digit Decimal",
+      "6 gradient coordinates against independent Decimal full softmax",
+      "exact balanced stationary fixture",
+      "3 invalid exponential domains"
+    ],
+    "checks": 20,
+    "optimizer_calls": 0
+  },
+  "acceptance": "Report exact rational upper bounds; no result-dependent threshold, parameter selection or new optimizer. Any domain/identity/timeout failure is retained.",
+  "resource": "Existing HeptaRuntime Colab CPU preferred; NumPy loads .npy/.npz only, standard-library integer arithmetic; no installs.",
+  "scope": "Strict mathematical finite-objective error only; no new task quality or throughput claim."
+}
