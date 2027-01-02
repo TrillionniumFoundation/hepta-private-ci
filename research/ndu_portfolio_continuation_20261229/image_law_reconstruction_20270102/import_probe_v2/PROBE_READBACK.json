@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "original artifact IMAGE_ENVIRONMENT_PROBE.json",
+    "original artifact PROBE_STARTED.json",
+    "original artifact hepta-input-attestation.json",
+    "original artifact hepta-process-resources.json",
+    "original artifact stderr.log",
+    "original artifact stdout.log",
+    "actual probe source",
+    "probe terminal",
+    "zero model scope",
+    "22 exact parameter identities",
+    "68592 cast words",
+    "four inputs before and after",
+    "independent input attestation",
+    "actual new tuple",
+    "CPU one core and one thread",
+    "actual limits and no cgroup",
+    "root no NPROC qualification",
+    "collected and released",
+    "single execution and stopped",
+    "router source and inputs bound",
+    "artifact roster",
+    "empty stderr",
+    "ten original sources"
+  ],
+  "failed": 0,
+  "method": "Original byte hashes, exact input/source/tensor metadata and normal router terminal identity only. No model import/forward/root.",
+  "model_forwards": 0,
+  "ndu_roots": 0,
+  "passed": 23,
+  "probe_original": {
+    "bytes": 11860,
+    "sha256": "9dbcd955ab87182c0f291d49760495f1e15feb1f8c5597903540829cc59f0034"
+  },
+  "schema": "hepta.image-probe-local-readback.v1"
+}

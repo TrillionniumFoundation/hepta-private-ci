@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.image-probe-resources-public-projection.v1",
+  "original": {
+    "bytes": 1080,
+    "sha256": "984763650c60a70639395d7d4af4091f534fbf0727ae829736d9cfda330cdbf6"
+  },
+  "profile": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-600-as16g-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 600
+  },
+  "actual_rlimits": {
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      550,
+      560
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "affinity": [
+    0
+  ],
+  "cgroup_enforced": false,
+  "nice": 15,
+  "source_imports_before_limits": false,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "code_sha256": "bf0152aacb857070601833e2b717a5d35823a1765d300660e0b34faeefb357e6",
+  "uid": 0,
+  "euid": 0,
+  "CapEff": "00000000a82c25fb",
+  "DATA": [
+    -1,
+    -1
+  ],
+  "NPROC": [
+    -1,
+    -1
+  ],
+  "nonprivileged_NPROC_qualification_claimed": false,
+  "aggregate_memory_hard_limit_claimed": false,
+  "private_endpoint_paths_omitted": true
+}

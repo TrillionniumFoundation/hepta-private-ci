@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.image-import-cloud-run-public-projection.v1",
+  "request_id": "ndu-image-law-import-probe-288d085a-20270102-v2",
+  "provider": "colab",
+  "source": {
+    "bytes": 118360,
+    "sha256": "bf0152aacb857070601833e2b717a5d35823a1765d300660e0b34faeefb357e6",
+    "git_blob": "a106562d2168fa29c50def758d205628efb272a0"
+  },
+  "plan_digest": "f30b85a1b6c59c3f20262b77bf30a7ad01c5cc749a069623ff8c14b41090999d",
+  "private_input_manifest_sha256": "549c336453cd7590f1edf25778f182920c7fb5ea7dc97ada63031e603c35a788",
+  "input_archive": {
+    "bytes": 426616,
+    "sha256": "07915bb7cebbbd95e0d596d3909a5793bb880fd5ba79fcdc7544019e5da53f11"
+  },
+  "input_files": [
+    {
+      "bytes": 90792,
+      "name": "INPUT_MANIFEST.json",
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    {
+      "bytes": 1267,
+      "name": "image.config.json",
+      "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+    },
+    {
+      "bytes": 282357,
+      "name": "image.pt",
+      "sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185"
+    },
+    {
+      "bytes": 50176,
+      "name": "image.train.u8",
+      "sha256": "d247b7888d2ec3e48dc395f27ac4ee6427e13dbf5bd98e29d7e22c308b198248"
+    }
+  ],
+  "h_jobs": {
+    "stage": "1a2d6cf5a7f-2493-2377",
+    "plan": "1a2d6cfcc97-2493-237e",
+    "execute": "1a2d6d811bb-2493-2405",
+    "collect": "1a2d6dab80d-2493-2433"
+  },
+  "stage_plan_execute_collect_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "execute_reused": false,
+  "adapter_job_id": "c24db6f8-4677-470c-aa6d-32889f9c8395",
+  "state": "COLLECTED",
+  "remote_state": "succeeded",
+  "submit_attempts": 1,
+  "cloud_execution_stopped": true,
+  "runtime_release_phase": "released",
+  "release_submit_attempts": 1,
+  "events": [
+    {
+      "at": "2027-01-02T14:31:35.473035+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2027-01-02T14:40:14.892893+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2027-01-02T14:40:22.616517+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-02T14:40:53.806722+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-02T14:40:53.813014+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-02T14:41:11.062998+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-02T14:41:11.069879+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-02T14:41:12.331817+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-02T14:41:12.338831+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2027-01-02T14:41:12.342602+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-02T14:42:17.658390+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-02T14:42:27.535264+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T14:43:09.661455+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T14:43:15.012286+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2027-01-02T14:43:15.016712+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-02T14:43:24.118988+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-02T14:43:24.123444+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "process_profile": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-600-as16g-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 600
+  },
+  "probe": {
+    "success": true,
+    "phase": "complete",
+    "elapsed_seconds": 3.719210890999875,
+    "model_constructions": 0,
+    "model_forwards": 0,
+    "loss_evaluations": 0,
+    "ndu_roots": 0,
+    "speech_checkpoint_reads": 0,
+    "words_cast": 68592,
+    "parameter_count": 22,
+    "original_tuple_equal": false
+  },
+  "original_artifacts": {
+    "IMAGE_ENVIRONMENT_PROBE.json": {
+      "bytes": 11860,
+      "sha256": "9dbcd955ab87182c0f291d49760495f1e15feb1f8c5597903540829cc59f0034"
+    },
+    "PROBE_STARTED.json": {
+      "bytes": 433,
+      "sha256": "683457d8b8bcd3f8fb610fac794f0f1b69f252dd65cbddc1a358a0521aa38d78"
+    },
+    "hepta-input-attestation.json": {
+      "bytes": 1336,
+      "sha256": "41afa2ba06eda74b39c0f8d709a82ca16debb137afd62ebfcbf5fc103f162b94"
+    },
+    "hepta-process-resources.json": {
+      "bytes": 1080,
+      "sha256": "984763650c60a70639395d7d4af4091f534fbf0727ae829736d9cfda330cdbf6"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 246,
+      "sha256": "d570cfa94e67889917c89b8861f2bea8957d3238466c2e28325696dac198d2f4"
+    }
+  },
+  "private_account_endpoint_paths_omitted": true,
+  "private_originals_retained": true,
+  "cross_environment_bitwise_prediction_claimed": false,
+  "historical_e470_arrays_recovered": false,
+  "actual_64_image_forward_started": false,
+  "production_activation_authorized": false
+}
