@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.growth.original_byte_reconstruction.v1",
+  "reason": "executor tmpfs was cleared on reconnect",
+  "input_execution": "actual_003; independently recorded, same32scenarios",
+  "reconstruction": "canonical002 reproduced exactly; inverse of the recorded two counterexample/request-binding changes recovers canonical001; Python3.12 gzip OS byte3 restored from Python3.14 byte255; all four prior hashes matched",
+  "rows": [
+    {
+      "label": "actual_002",
+      "canonical_bytes": 430517,
+      "canonical_sha256": "86948f05387580a366f1681289757310e8f7db59d1938320e537a8e2eb142e5d",
+      "archive_bytes": 176682,
+      "archive_sha256": "458db6f4498645e8274443e4fff2264c4900a05bc479f6d43d7e8c3610eaa0f4",
+      "gzip_header_os_from": 255,
+      "gzip_header_os_to": 3,
+      "status": "reconstructed bytes exactly match the previously observed original SHA256; not a replay of the original execution"
+    },
+    {
+      "label": "actual_001",
+      "canonical_bytes": 430128,
+      "canonical_sha256": "f2865b37a045f2316c2dac7144d159449a1175e81d4440cc3a96614967423ad8",
+      "archive_bytes": 176630,
+      "archive_sha256": "af4fee3922ef85478a02174fe0169e02b0e69d6f16f4df529020ca337b65100a",
+      "gzip_header_os_from": 255,
+      "gzip_header_os_to": 3,
+      "status": "reconstructed bytes exactly match the previously observed original SHA256; not a replay of the original execution"
+    }
+  ],
+  "checked_at_utc": "2027-01-02T12:31:59.603648+00:00"
+}

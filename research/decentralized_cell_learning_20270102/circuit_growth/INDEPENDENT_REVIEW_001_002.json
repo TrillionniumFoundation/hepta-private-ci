@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.circuit_growth.independent_review.chain.v2",
+  "client_date": "2027-01-02",
+  "reviewer": "chain_resume",
+  "original": {
+    "proof_sha256": "4d3f5660bb1dcf4027e1d395bdd0ec79b7773f8fadbd5325a0d0071456be12a9",
+    "source_sha256": "86bbca202756c826adf92e21d434210153ff586adc7dfbc52c6ecb518949ed11",
+    "durable_directory": "/home/qian-qi/work/chain-cell-resume-a705/growth-original-readbacks-001",
+    "execution_receipt_sha256": "c6f50fe36123b2fbda4b80af55ab799e8129825aca8d2184f10d013bf781be0c",
+    "receipt_reconstruction_hash_matches": true,
+    "raw_trial_archive_recovered": false
+  },
+  "revision002": {
+    "proof_sha256": "e1ba1cd86ed6a9557afa284bc1a50bc3a5aa9bb5ec5611108f1de62e6ccdbcc6",
+    "source_sha256": "541848f10ab3a9b0a894fc5dc1dcf3044c259013512734c10ed9d038e7290494",
+    "method": "Full unified diff against actually read original texts; no source execution or repeated scenarios by reviewer",
+    "two_material_findings_closed": true,
+    "actual002_receipt_independently_read": false,
+    "raw_trial_archive_independently_read": false
+  },
+  "validated": [
+    "For finite nonnegative gains, finite positive old w, 0<q<1, Aw<=qw and d<q, the positive feasible set is exactly [L,U] intersect (0,infinity). Existence iff U>0 and L<=U.",
+    "L=U=0 is correctly refused; L=U>0 is admissible; empty outgoing support gives U=infinity. The d=q case is explicitly outside scope.",
+    "The displayed combined matrix maps (1,3/4,3/4) to itself. Choosing this matrix as the actual linear map proves the concurrent overspend counterexample.",
+    "The signed affine reference matrices satisfy the absolute-gain row bound; radius4 boxes contain their exact fixed points and the lifted old point. 32 times24 gives768 convergence checks."
+  ],
+  "original_findings": [
+    {
+      "id": "GROWTH-001",
+      "severity": "material missing premise",
+      "issue": "The original fixed-point residual proof applied domain-only contraction to a reference point (p,0) not required to belong to X.",
+      "counterexample": "X=[-1,1]x[1,2], G|X=(0,2), q=1/2, K=0; extend G(0,0)=(0,0). Then r=0 but the unit-weight displacement to the legal fixed point is2.",
+      "revision002": "Closed: explicitly requires (p,0) in X, offers an admissible y0 alternative with recomputed residual, and adds the exact outside-domain reference counterexample."
+    },
+    {
+      "id": "GROWTH-002",
+      "severity": "reference identity-contract gap",
+      "issue": "Original reserve() stored amount only. Same ID and amount with a different expected_revision returned replay, despite the broad changed-content refusal claim.",
+      "revision002": "Closed for the declared two-field reference payload: it stores and compares {expected_revision,amount}; exact replay is tested before current revision, either field change conflicts, and conservation sums stored payload amounts. Both arrival orders now include the changed-revision refusal. Production complete request identity remains explicitly separate."
+    }
+  ],
+  "remaining_clarifications": [
+    {
+      "id": "GROWTH-003",
+      "location": "proof section3",
+      "recommendation": "Explicitly state the actual counterexample map G(z)=K_combined z with zero bias. Since K was defined as only a gain upper bound, an eigenvalue of K alone does not prove a different nonlinear map loses uniqueness. The reference already uses this exact linear map."
+    },
+    {
+      "id": "GROWTH-004",
+      "location": "proof section2",
+      "recommendation": "State that O(nnz(b)+nnz(c)) counts scalar arithmetic operations with certified current slacks for candidate A,w,q, sparse adjacency and direct indexed access. It excludes arbitrary-precision bit cost. The supplied dense admission() recomputes A w in O(n^2) and does not implement or benchmark the cached sparse path."
+    }
+  ],
+  "scope": [
+    "Nonempty complete invariant domain, common positive metric, correct mixed inputs, bounded staleness/fairness and valid retired-version handling remain required.",
+    "Two serial reservation histories establish only the finite reference behavior; no distributed atomicity, crash recovery or production authority is claimed.",
+    "Admission failure for a chosen upper bound/metric/q does not prove actual nonlinear instability, and repeated finite expansion does not establish an infinite-growth limit.",
+    "No novelty, model-training advantage, foundation-model convergence, or BP-replacement result is inferred."
+  ],
+  "additional_experiments_run_by_reviewer": 0,
+  "model_calls": 0
+}
