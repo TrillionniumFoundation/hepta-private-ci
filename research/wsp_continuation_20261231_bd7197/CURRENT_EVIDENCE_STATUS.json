@@ -1,6 +1,6 @@
 {
-  "schema": "hepta.wsp.current-evidence-status.r38",
-  "revision": "R38",
+  "schema": "hepta.wsp.current-evidence-status.r39",
+  "revision": "R39",
   "timezone_for_user": "America/New_York",
   "historical_status": {
     "commit": "b16cf4f034fb422453d6751b27ba4113c2708f7d",
@@ -83,7 +83,7 @@
     "schur_tokens_r1": {
       "source_tree": "cfc30219012f4ad04cb6e524bc454becfbf354ab",
       "source_review_pass": true,
-      "actual_execution_completed": false,
+      "actual_execution_completed": true,
       "science_budget_bytes": 20971520,
       "per_arm_seconds": 240,
       "required_backwards": 128,
@@ -98,16 +98,104 @@
       "actual_preparation_job": "1a2d5587beb-2493-896",
       "science_started": true,
       "science_job": "1a2d55b00ea-2493-8c8",
-      "state": "ACTUAL_DISPATCHED_NOT_YET_COMPLETE"
+      "state": "OUTER_COMPLETE_BP60_OF128_INCOMPLETE",
+      "external_exit_code": 0,
+      "complete_output": true,
+      "durable_output": true,
+      "worker_reaped": true,
+      "direct_cpu_seconds": 6.888824011,
+      "direct_wall_seconds": 24.854586121,
+      "bp_cpu_seconds": 28.412691,
+      "bp_wall_seconds": 240.384312799,
+      "bp_projected_updates_completed": 60,
+      "bp_backwards_completed": 61,
+      "owner_wall_seconds": 285.6773302359943,
+      "full_KKT_completed": 61,
+      "bp_rational_operations": 3508486,
+      "factor_builds": 15,
+      "factor_reuses": 122,
+      "directions": 137,
+      "result_sha256": "a31120e096ad10e5a147c45fa45cc363e1e2c3b6d62de7df69f6558c30bc50b5",
+      "method_quality_ranking_admitted": false,
+      "complete_raw_archive": {
+        "host": "rog",
+        "bytes": 3489574,
+        "sha256": "225b1a125da04b95ba84b900b3ecc68d5284b0c0bc5f17e3e0c55c4c607f8db3",
+        "original_files": 159,
+        "library_received": false
+      }
     },
     "finite_f32_162": {
-      "source_tree": "647df46e842f86c8e6272718fde99cb4e7e88d60",
-      "candidate_count_maximum": 162,
-      "independent_source_review_pass": true,
-      "review_tree": "64fee843e36ebe0b9d49b7d2a8b915eb09051a96",
-      "executed": false,
+      "status": "COMPLETED_SAME_ORIGINAL_TRAIN_OBJECTIVE",
+      "source_tree": "2639ec15c5c7e902364357d809ec07ee5bb9c803",
+      "independent_review_tree": "f4794c2fa6fe4986149a0aa84319fff53dd0a1c3",
+      "executed": true,
+      "candidates_completed": 162,
+      "original_row_checks": 61398,
+      "feasible_candidates": 18,
+      "neighbor_corners_feasible": 0,
+      "neighbor_corners_checked": 128,
+      "ray_candidates_feasible": 16,
+      "ray_candidates_checked": 32,
+      "old48_words_unchanged": true,
+      "parent_budget_pass": true,
+      "parent_budget_display": 1.4330654563445069,
+      "selected_id": 148,
+      "selected_k": 20,
+      "selected_tau": "1-2^-20",
+      "selected_payload_bytes": 384,
+      "selected_payload_sha256": "7bf6f2e60462b968fec60f287e8fa0006353f5cf2fa8647264ea6d676afc588b",
+      "original379_independently_verified": true,
+      "physical96_words_verified": true,
+      "current_J_display": 0.4469026213282898,
+      "old_incumbent_J_display": 0.37267369680333695,
+      "selected_J_display": 0.34637733169356194,
+      "improvement_vs_incumbent_percent_display": 7.0561365976,
+      "scalar_displays_not_exact_values": true,
       "selection_uses_original_TRAIN_objective": true,
-      "same_budget_as_old_label_free_realization_claimed": false
+      "stage_gradient_calls": 0,
+      "stage_solver_calls": 0,
+      "stage_model_calls": 0,
+      "worker_cpu_seconds": 4.348201614,
+      "elapsed_after_fsync_seconds": 4.515993225,
+      "external_exit0": true,
+      "full_custody": {
+        "library_file_id": "libfile_fde3_f-b08b36e026a48191ae9a9c51d0e409f9_8da960a3c0b48191a74898256d846263",
+        "bytes": 1087995,
+        "sha256": "2363ce278ca72062ca0773f941d5ba8634f73b9f0262f25443b197849c5e9808",
+        "original_files": 114,
+        "zip_members": 115
+      },
+      "finite_F32_optimality_gap": {
+        "status": "EXACT_SAVED_RATIONAL_BOUND_VERIFIED",
+        "continuous_KKT_lower_bound_display": 0.34637732719789405,
+        "gap_display": 4.495667848141598e-9,
+        "strict_upper_bound": "9/2000000000",
+        "all_F32_in_same_fixed_family": true,
+        "exact_discrete_optimum_claimed": false,
+        "actual_consumer_improvement_claimed": false,
+        "recovery_identity": "wsp-bd719729-saved-f32-gap-recovery-r2",
+        "original_result_bytes_lost": true,
+        "recovery_result_sha256": "11e5d7b09230da6ff7572a74980f22e7d622494a85d8b53ef47ca2d2a3079a36",
+        "recovery_library_file_id": "libfile_fde3_f-266fe2b58db08191a9c9696f94709d48_8da960a3c0b48191a74898256d846263"
+      },
+      "actual_consumer_calls": 0,
+      "fresh_holdout_rows": 0,
+      "production_adoption": false
+    },
+    "record_flush_r1": {
+      "source_tree": "5b971b63b1f610cfc0b59117f18ec9c8b75f267f",
+      "independent_review_tree": "f14b455371be72650d1edf8b34bf0b42ba68d96b",
+      "source_review_pass": true,
+      "scientific_execution_admitted": false,
+      "science_executed": false,
+      "source_stage_job": "1a2d5b1cdff-2493-eee",
+      "source_stage_exit_code": 124,
+      "source_stage_result_saved": false,
+      "source_stage_partial_intent_saved": true,
+      "source_stage_stdout_bytes": 0,
+      "source_stage_stderr_bytes": 0,
+      "original_science_budget_unchanged": true
     }
   },
   "interval_consumer": {
@@ -158,7 +246,7 @@
     "replayed": 0
   },
   "pocket": {
-    "latest_observation_historical_not_current": true,
+    "latest_observation_historical_not_current": false,
     "r5": {
       "train_rows": 32,
       "ACT_protected_rows": 40,
@@ -195,43 +283,80 @@
       "actual_Pocket_backend_qualified": false,
       "new_numeric_calls": 0,
       "independent_review_tree": "9cd3294e39e889da93d7a26e72b91f2d25c3f8e5"
+    },
+    "current_readonly_metadata": {
+      "job": "1a2d55ee101-2493-90d",
+      "external_exit0": true,
+      "source_tree": "078d766d70313cc5618239034424012beef107a5",
+      "controller_before_after_equal": true,
+      "controller_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+      "counts": {
+        "RUNNING": 0,
+        "COMPLETED": 114,
+        "FAILED": 2,
+        "ADMITTED": 0
+      },
+      "mature_rows": null,
+      "new_mature_rows": null,
+      "blockers": [
+        "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+        "HOST_FULL_MEMORY_PSI_PRESSURE",
+        "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+      ],
+      "automatic_trading": false,
+      "canonical_agentd_owner_connected": false,
+      "registered_child_adapter_bytes": 9988,
+      "registered_child_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "action_head_trained": true,
+      "actual_serving_identity_confirmed": false,
+      "feed_reported_running": true,
+      "feed_socket_connect_failed": 7,
+      "feed_quote_events": 0,
+      "process_scan_complete": false,
+      "library_file_id": "libfile_fde3_f-e45c4476f6e881918adf6db5dd10abe7_8da960a3c0b48191a74898256d846263",
+      "weight_decode_calls": 0,
+      "training_mutations": 0,
+      "orders": 0
     }
   },
   "ongoing": [
     {
-      "id": "SAME12_SCHUR_TOKENS",
-      "state": "SCIENCE_DISPATCHED_RESULT_PENDING"
+      "id": "SELECTED_F32_ACTUAL_CONSUMER",
+      "state": "SOURCE_FROZEN_CONTROL_REVIEW_PASS_ACTUAL_NOT_STARTED"
     },
     {
-      "id": "FINITE_F32_162",
-      "state": "SOURCE_REVIEWED_ACTUAL_PENDING"
+      "id": "SAME12_RECORD_FLUSH",
+      "state": "SOURCE_REVIEWED_STAGE_FAILED124_BEFORE_SCIENCE"
     },
     {
       "id": "POCKET_BACKEND_ERRORS",
-      "state": "CONDITIONAL_PROOF_ACTUAL_IDENTITY_PENDING"
+      "state": "CURRENT_METADATA_COMPLETE_MACHINE_ERROR_BINDING_PENDING"
     },
     {
       "id": "ORIGINAL_NUMPY1408",
-      "state": "TIMED_OUT_90_TRAIN_RECORDS_NO_COMPLETE_QUALITY_RESULT"
+      "state": "TIMED_OUT_RAW_ROG_CUSTODY_COMPLETE_LIBRARY_DOWNLOAD_PARTIAL"
     },
     {
       "id": "GLOBAL_NDU_DAG",
-      "state": "PROOF_AND_INTERFACE_INDEPENDENT_REVIEW_PASS_ACTUAL_LAW_PENDING"
+      "state": "PROOF_REVIEW_PASS_ACTUAL_JOINT_LAW_PENDING"
+    },
+    {
+      "id": "NATIVE_ORIGINAL379",
+      "state": "SOURCE_REVIEW_PASS_GENERATION_FAILED124_FULL_CORE_RECOVERED"
     },
     {
       "id": "REPO_CI",
-      "state": "FORMAT_CANDIDATES_VERIFIED_SPECIFIC_138_DIAGNOSTICS_IN_PROGRESS"
+      "state": "NARROW_FIXES_AND_MAIN_INTEGRATION_PREPARED_CI_NOT_CLOSED"
     }
   ],
   "remaining_blockers": [
-    "Complete fixed128 DIRECT/BP comparison and actual consumer comparison",
-    "Finite F32 repair actual result and independent validation",
+    "Complete fixed128 DIRECT/BP comparison and selected F32 actual consumer comparison",
     "Actual Pocket backend full-domain machine-error binding",
     "New blind samples and actual execution cost / financial payoff",
     "Global multi-time NDU improvement with joint successor/fee law and reset semantics",
     "Native HIA general parameter edit, verification and stateful rollback",
     "Unknown original Colab jobs and Kaggle authentication",
-    "CI remaining exact diagnostics and canonical document path"
+    "Integrate reviewed main-compatible CI fixes and pass actual CI"
   ],
   "organization": {
     "historical_files": 4015,
@@ -240,12 +365,24 @@
     "clone_history_size_reduction_claimed": false,
     "CI_rules_changed": false,
     "review_tree": "8aff6490f15bdad153a6aea9fec69840c55471be",
-    "actual_final_CI": "ae40d99 has real Codespell, format and document-contract failures; fixes under review"
+    "actual_final_CI": "a507 has actual NDU bridge and native owner failures; prepared narrow fixes plus fixed-main integration not yet applied in R39",
+    "r39_source_only_repairs": true,
+    "local_candidate_checks": {
+      "codespell_unit_discovery_exit0": true,
+      "ndu_metadata_12_tests_exit0": true,
+      "just_fmt_exit0": true,
+      "docs_verify_development_exit0_after_index_stage": true,
+      "ruff_two_scripts_exit0": true,
+      "full_codespell_exit_code": 1,
+      "remaining_reason": "merge-only temporal_secant check absent on a507; exact file present in main and in existing review",
+      "new_main_owned_module_requirement": "frame and forecast",
+      "complete_CI_green": false
+    }
   },
   "user_date": "2027-01-01",
   "previous_status": {
-    "commit": "ae40d9945b37e907a894d39ce4db3cb89e0c78a4",
-    "schema": "hepta.wsp.current-evidence-status.r33"
+    "commit": "a5078eea979cd1de7a67044d495a855c4f8968af",
+    "schema": "hepta.wsp.current-evidence-status.r38"
   },
   "latest_scoped_repository_read": {
     "commit": "554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1",
@@ -388,7 +525,12 @@
       "manifest_task_bytes": 6862200,
       "complete_original_task_directory_observed": true,
       "complete_Library_custody": false,
-      "revised_byte_only_partition_collector": "SOURCE_PREPARATION"
+      "revised_byte_only_partition_collector": "COMPLETE_ON_ROG_LIBRARY_DOWNLOAD_PARTIAL",
+      "v2_job": "1a2d565b77c-2493-9a4",
+      "v2_exit_code": 0,
+      "v2_parts": 7,
+      "v2_bytes": 8702544,
+      "partial_library_file_id": "libfile_fde3_f-8cc36bb492888191ae18fc8b4b5dafd1_8da960a3c0b48191a74898256d846263"
     }
   },
   "global_ndu_dag": {
@@ -402,5 +544,48 @@
     "actual_Pocket_joint_law_qualified": false,
     "global_nonconvex_optimum_proved": false,
     "model_numeric_calls": 0
+  },
+  "native_guard379": {
+    "source_tree": "e6725d427d435f5ee91964e8372a912ed9015052",
+    "independent_review_tree": "d5a5c34ec5c7caaf8a6933d0fec79df6a7fdb31f",
+    "source_review_pass": true,
+    "integer_bits": 2432,
+    "common_scale": "2^-1223",
+    "protected_intermediate_strict_upper_bits": 2302,
+    "parent_budget_intermediate_strict_upper_bits": 2383,
+    "parent_may_differ_current": true,
+    "input_bytes": 148864,
+    "output_bytes": 231296,
+    "generation_job": "1a2d5a1f23b-2493-d93",
+    "generation_exit_code": 124,
+    "generation_qualified": false,
+    "whole_Core_saved": true,
+    "Core_bytes": 449248,
+    "Core_sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8",
+    "generation_result_absent": true,
+    "compiler_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "failed_generation_tree": "b2e22c733e7d518b4ed1a14bc2918e991b131241"
+  },
+  "selected704": {
+    "source_tree": "7ec5b4bc33bd5f3683e7fbbece4bead28a49b3d5",
+    "scientific_review_tree": "f8a7537a7a067b67e045a89af9dd8eef32e69519",
+    "control_review_tree": "9e75415b98693b59748f4f8a2bcb68d429787914",
+    "source_review_pass": true,
+    "planned_new_scores": 704,
+    "reused_baseline_scores": 2112,
+    "field_sha256": "7bf6f2e60462b968fec60f287e8fa0006353f5cf2fa8647264ea6d676afc588b",
+    "payload_create_only_published_exact": true,
+    "source_stage_job": "1a2d5b6f60e-2493-f5c",
+    "source_stage_exit_code": 1,
+    "source_stage_failure": "TimeoutError during final fsync_dir",
+    "source_stage_receipt_present": true,
+    "source_stage_receipt_sha256": "c19f962a666e14b76786a929a5bb06395b7380cfde93f5ab3de27aee7c64da5f",
+    "input_freeze_actual_sha256": "2dbd9f36811d2797003de5c6f6009cda26a5c6907d9a25cf3b48f08acfe75adb",
+    "metadata_executed": false,
+    "scientific_execution_admitted": false,
+    "actual_new_scores": 0,
+    "quality_result": false
   }
 }

@@ -1,0 +1,5 @@
+# original379首次生成的真实失败
+
+原任务1a2d5a1f23b-2493-d93在20秒外限下timed_out/124，完整stdio为空。Core449248字节已完整回读，但GENERATION_RESULT不存在。本目录不授予生成、编译、VM或native通过；Core只可继续静态审查。原source-stage请求以完整stdin及其它字段分开保存。
+
+实际Node约125MB，控制器前后将完整executable读入Buffer。流式完整身份核验可以减少内存峰值；尚不能由此认定它是全部超时原因。原任务不重放。

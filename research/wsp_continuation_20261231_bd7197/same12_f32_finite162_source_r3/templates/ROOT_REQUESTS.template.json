@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.root-requests.v1",
+  "execution_id": "wsp-bd719729-same12-f32-finite162-parent-r3",
+  "scientific_execution_admitted": false,
+  "template_not_executable": true,
+  "automatic_retry": false,
+  "byte_stage": {
+    "argv": [
+      "__ACTUAL_GNU_TIMEOUT__",
+      "--signal=TERM",
+      "--kill-after=1s",
+      "20s",
+      "__ACTUAL_PYTHON__",
+      "-I",
+      "-B",
+      "__PACKAGE__/source/stage_saved_members.py",
+      "--archive",
+      "__ORIGINAL_COLD_R1_LIBRARY_ZIP__",
+      "--binding",
+      "__PACKAGE__/INPUT_BINDINGS.json",
+      "--binding-sha",
+      "af84a73352ef8f35372168e9db001263108ca655e024238a4de65fe90eca9b27",
+      "--output",
+      "__NEW_INPUT_ROOT__"
+    ],
+    "semantic_data_decoding": 0
+  },
+  "metadata": {
+    "argv": [
+      "__ACTUAL_GNU_TIMEOUT__",
+      "--signal=TERM",
+      "--kill-after=1s",
+      "20s",
+      "__ACTUAL_PYTHON__",
+      "-I",
+      "-B",
+      "__PACKAGE__/source/run_once.py",
+      "--mode",
+      "metadata",
+      "--package",
+      "__PACKAGE__",
+      "--input-root",
+      "__NEW_INPUT_ROOT__",
+      "--output",
+      "__CASE__/metadata_once",
+      "--freeze-sha",
+      "__FINAL_FREEZE_SHA256__"
+    ],
+    "target_imports": 0
+  },
+  "science": {
+    "argv": [
+      "__ACTUAL_GNU_TIMEOUT__",
+      "--signal=TERM",
+      "--kill-after=1s",
+      "55s",
+      "__ACTUAL_PYTHON__",
+      "-I",
+      "-B",
+      "__PACKAGE__/source/run_once.py",
+      "--mode",
+      "science",
+      "--package",
+      "__PACKAGE__",
+      "--input-root",
+      "__NEW_INPUT_ROOT__",
+      "--output",
+      "__CASE__/actual_once",
+      "--freeze-sha",
+      "__FINAL_FREEZE_SHA256__",
+      "--runtime",
+      "__SUCCESSFUL_METADATA_RESULT__",
+      "--runtime-sha",
+      "__METADATA_SHA256__",
+      "--review",
+      "__FINAL_REVIEW__",
+      "--review-sha",
+      "__REVIEW_SHA256__",
+      "--admission",
+      "__ROOT_ADMISSION__",
+      "--admission-sha",
+      "__ROOT_ADMISSION_SHA256__"
+    ],
+    "external_output_required": [
+      "exact actual exit",
+      "elapsed until child reaped",
+      "stdout and stderr complete bytes",
+      "timed_out/cancelled flags",
+      "all raw actual_once even without ZIP",
+      "partial ZIP retained as partial, never complete"
+    ]
+  },
+  "normal_cloud": {
+    "status": "NOT_YET_BOUND_NO_ALLOCATION_OR_PLAN_CALL",
+    "private_transport": "Official private manifest: ten data + source ZIP + runtime + review + admission =14 files; no private data embedded into public code.",
+    "outer": "A reviewed equivalent actual 55s success/1s cleanup owner is required. A nominal 60s provider limit alone is not silently renamed 55s.",
+    "source_cap_bytes": 262144,
+    "profile_changes_allowed": false,
+    "account_rotation_allowed": false,
+    "new_key_retry_allowed": false,
+    "collection": "All raw output members and both streams must be normally collectible if the complete ZIP is absent; otherwise this route is blocked."
+  }
+}

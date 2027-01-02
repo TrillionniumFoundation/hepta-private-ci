@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.source-review.v1",
+  "review_pass": true,
+  "owner_source_eligible": true,
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "reviewer": "/root/hia_resume",
+  "author": "/root/pocket_resume; R2 correction prepared by /root",
+  "execution_id": "wsp-bd719729-same12-f32-finite162-parent-r2",
+  "source_tree": "73a2a67e429c302bdac245a35ba7c52c2ca61b4b",
+  "source_freeze_sha256": "fad76f1f48a65bf274559c39f46ebf60e40f357b19b290b22a3502510a6c4f98",
+  "source_freeze": {
+    "git_blob": "89177a25d955ad49c4738dc8b4d62d40d7fde41c",
+    "bytes": 3084
+  },
+  "source_manifest": {
+    "git_blob": "de848b54263301c5688ca9920648170b757d1790",
+    "bytes": 3203,
+    "sha256": "6b1cf05a23b762a6ae991de4e6a952c5f112870d0bb8fa977eabb79ed5010862"
+  },
+  "kernel": {
+    "path": "source/finite_repair.py",
+    "git_blob": "6e01e8846ed008c591a38b5bc27bd772af1e5927",
+    "bytes": 22948,
+    "sha256": "7f3ad671a10225277249525f8e8f14270b348a385c0ea7ef088b3149d379eba5"
+  },
+  "owner": {
+    "path": "source/run_once.py",
+    "git_blob": "ce1f84005eb0d312d1c730cd340ff3fafe058990",
+    "bytes": 21927,
+    "sha256": "c673fb15b5b5c4719bb1e8ff535972447e3fde11db6d1927e2f6294bd44b0802"
+  },
+  "scope": "Independent incremental source and algebra review of exact R2 bytes, against the previously fully read R1 closure. This corrects an actual source-review omission. It is not a new numerical experiment or an assertion that the R2 science has run.",
+  "closure": {
+    "actual_git_blobs_read": 21,
+    "readback_length_checks_passed": 21,
+    "freeze_entries": 19,
+    "freeze_entries_verified": 19,
+    "manifest_entries_excluding_self": 20,
+    "manifest_entries_verified": 20,
+    "exact_tree_path_set": true,
+    "old_bound_files": 17,
+    "unchanged_old_bound_files": 11,
+    "changed_old_bound_files": 6,
+    "new_explanatory_files": 2,
+    "mathematical_and_candidate_functions_other_than_removed_precondition_byte_unchanged": true,
+    "saved_input_adapter_and_byte_stager_byte_unchanged": true,
+    "old_source_identity": "647df46e842f86c8e6272718fde99cb4e7e88d60",
+    "old_freeze_sha256": "fed78d1067d4dcfe64d99202357078568fc68f1eff938995c9bfb1a5a1712a1a"
+  },
+  "changes_verified": {
+    "kernel": "Exactly one source block changes: remove parent.old48 from current==parent==incumbent==domain equality, and add two comments explaining the original parent cost. All other kernel text is byte-identical.",
+    "owner": "Exactly one execution KEY literal changes from the v1 identity to the new parent-r2 identity; lifecycle, imports, resource limits and failure custody are identical.",
+    "metadata": "INPUT_BINDINGS, PROTOCOL and ROOT_ADMISSION change only execution_id. ROOT_REQUESTS changes only execution_id and the SHA of that same INPUT_BINDINGS file. Ten scientific input paths/member descriptors/bytes/SHA, all limits and accounting are unchanged.",
+    "new_files": [
+      "R2_ACTUAL_PARENT_GUARD_FIX_ZH.md",
+      "REVISION_R2.json"
+    ],
+    "automatic_retry_or_old_identity_reentry_added": false,
+    "reference_source_modified": false
+  },
+  "mathematical_findings": {
+    "original_contract_source": {
+      "path": "source_reference/primary12_algebra.py.txt",
+      "git_blob": "4e4436e3fc6d43cd90cf13d5e58c44da827592e9",
+      "sha256": "a6d8c6ddd3b943aec1bad860436d2b3ad350c3dd4edd2ff307e2d74b4a3a908c",
+      "relevant_functions": [
+        "derive_primary12"
+      ]
+    },
+    "distinct_roles": "Current fixes the 48 old physical words and protected-action constants. The original zero-posterior parent fixes the weighted L1 budget origin. Those roles do not imply equality of their old blocks.",
+    "full_original_cost": "For old j<24 let delta_j=current_row1_j-current_row0_j-parent_row1_j+parent_row0_j. old_cost=sum(RMS_j*abs(delta_j)). For posterior coordinate a_k>=0, the original zero-posterior parent and paired form give cost_k=(RMS_24+2k+RMS_25+2k), and total parent cost=old_cost+sum(cost_k*a_k).",
+    "original_budget_row": "Row 12 is exactly 4-old_cost-sum(cost_k*a_k)>=0. prepare still checks old_cost>=0, all cost_k>0, row constant==4-old_cost and row coefficients==-cost.",
+    "old_words_preserved": "R2 still requires current.old48==incumbent.old48==domain.original_old24_words. materialize starts from current bytes; the final independent decoder requires all 48 old words bit-equal to current.",
+    "parent_checks_preserved": "The original parent is still a finite centered physical field and its entire posterior block must be exactly zero. Its raw bytes remain a frozen input; no rebase or substituted parent is permitted.",
+    "all379_preserved": "The same 12 nonnegative, 1 original-parent budget, 354 protected TRAIN and 12 finite-F32-hull rows are loaded, lifted and checked. Final Fraction slacks check all379, and the original parent budget is independently re-summed from the frozen old_cost and cost.",
+    "why_removal_is_necessary": "R1 required old_cost to arise from identical old words even though the original domain expressly permits and charges nonzero old_delta. That extra input restriction excluded valid saved domains; its deletion restores the original contract without removing a candidate constraint.",
+    "sufficiency_scope": "This proves algebraic preservation conditional on the frozen domain having the original audited construction. The finite repair does not receive original RMS and protected feature arrays as separate inputs and therefore does not newly derive old_cost from RMS. Original archive/input provenance and successful domain/KKT audit remain required.",
+    "inherited_completed_result_guarantee": "Only after all fixed candidates complete and both baselines and final independent checks pass: selected exact J is no larger than the saved incumbent and current J. No strict improvement, full F32 optimum, new-label quality, consumer result, ACT, financial return or full NDU is claimed."
+  },
+  "preserved_counts_and_bounds": {
+    "dimension": 12,
+    "physical_words": 96,
+    "old_words_fixed": 48,
+    "original_constraints": 379,
+    "protected_TRAIN_rows": 354,
+    "parent_weighted_L1_budget": 4,
+    "proposals": 162,
+    "composition": {
+      "saved_baselines": 2,
+      "endpoint_corners": 128,
+      "predeclared_rays": 32
+    },
+    "ray_k": [
+      2,
+      33
+    ],
+    "all379_candidate_checks_max": 61398,
+    "independent_final_rows": 379,
+    "new_solver_calls": 0,
+    "new_model_or_C_score_calls": 0,
+    "new_RNG_calls": 0,
+    "cpu_threads": 1,
+    "AS_bytes": 536870912,
+    "CPU_soft_seconds": 40,
+    "CPU_hard_seconds": 42,
+    "work_seconds": 50,
+    "CPython_alarm_trigger_seconds": 52,
+    "external_success_seconds": 55,
+    "external_cleanup_seconds": 1,
+    "max_journal_records": 400,
+    "max_run_bytes": 16777216,
+    "max_complete_zip_bytes": 4194304,
+    "no_best_so_far_on_incomplete": true
+  },
+  "prior_review_erratum": {
+    "previous_review_tree": "64fee843e36ebe0b9d49b7d2a8b915eb09051a96",
+    "previous_review_blob": "33f7ec85ee31e4042c42b5767aa7beaffaf26a82",
+    "previous_review_sha256": "9bb675f69c29602734185f02ae12af971e2eedd444f0a159aa41d8fbe72251e5",
+    "omission_acknowledged": "My R1 no-blocker source review missed the unjustified parent.old48 equality. Preserve that original review and its source identity; this document corrects the omission rather than rewriting the earlier claim.",
+    "prior_failure": {
+      "reported_by": "Root actual evidence and R2 preserved history; original private archive not reread by this incremental review",
+      "external_chunk": "79e8da",
+      "exit_code": 1,
+      "reason": "ORIGINAL_OLD48_WORDS",
+      "candidate_proposals": 0,
+      "library_file_id": "libfile_fde3_f-9dca79408a8881918cc280ea3f72bb77_8da960a3c0b48191a74898256d846263",
+      "archive_bytes": 496570,
+      "archive_sha256": "0b48cfb4b25ccc8713ea94001e57cb88f50975291cd1655dc408296f6ea3f58c"
+    },
+    "prior_run_upgraded": false,
+    "prior_run_replayed": false
+  },
+  "new_metadata_observation_scope": "Root reported R2 metadata chunk611eb8 exit0. This source review does not independently authenticate that actual metadata carrier and does not replace Root's runtime/admission gate.",
+  "reviewer_execution": {
+    "git_text_and_byte_hashes": true,
+    "JSON_metadata_parsing": true,
+    "source_literal_comparisons": true,
+    "Python_AST_or_compile": 0,
+    "target_import": 0,
+    "private_input_decode": 0,
+    "Fraction_or_RNE_calls": 0,
+    "candidate_or_objective_calls": 0,
+    "H_processes": 0,
+    "SDK_VM_native": 0,
+    "Git_ref_mutation": 0
+  },
+  "blocking_findings": [],
+  "actual_admission_still_required": [
+    "Exact new source/ten-input/runtime hashes and successful new metadata",
+    "This exact independent review and Root fresh admission bound by SHA",
+    "Actual independent 55-second external owner, exit status, both complete streams and failure-prefix custody",
+    "No reuse or upgrade of the failed R1 identity; all actual candidate costs charged"
+  ]
+}

@@ -1,0 +1,44 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-hepta-ndu"
+version.workspace = true
+publish = false
+
+[lib]
+name = "codex_hepta_ndu"
+path = "src/lib.rs"
+doctest = false
+
+[features]
+default = []
+hia-native = [
+    "codex-hepta-bellman-operator/hia-native",
+    "codex-hepta-neuron/hia-native",
+    "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/ndu-pareto",
+    "codex-utils-hia-native/ndu-scalarization",
+    "codex-utils-hia-native/ndu-preference",
+    "codex-utils-hia-native/ndu-aggregation",
+    "codex-utils-hia-native/ndu-candidate-admission",
+    "codex-utils-hia-native/ndu-coefficient-profile",
+    "codex-utils-hia-native/ndu-recursive",
+    "codex-utils-hia-native/types-fixed",
+]
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
+codex-hepta-contracts = { path = "../hepta-contracts" }
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-types = { path = "../hepta-types" }
+
+codex-utils-hia-native = { workspace = true, optional = true }
+
+[dev-dependencies]
+ed25519-dalek = { workspace = true }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }

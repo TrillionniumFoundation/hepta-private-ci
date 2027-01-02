@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.parent-guard-fix.v2",
+  "execution_id": "wsp-bd719729-same12-f32-finite162-parent-r2",
+  "predecessor_source_tree": "647df46e842f86c8e6272718fde99cb4e7e88d60",
+  "predecessor_freeze_sha256": "fed78d1067d4dcfe64d99202357078568fc68f1eff938995c9bfb1a5a1712a1a",
+  "predecessor_actual": {
+    "external_chunk": "79e8da",
+    "external_exit": 1,
+    "failure": "ORIGINAL_OLD48_WORDS",
+    "candidate_proposals": 0,
+    "original_library_file_id": "libfile_fde3_f-9dca79408a8881918cc280ea3f72bb77_8da960a3c0b48191a74898256d846263"
+  },
+  "changed_prior_source_members": [
+    {
+      "path": "INPUT_BINDINGS.json",
+      "old_git_blob_sha1": "244e296060c6d3fb4687d4feb32324cac8819620",
+      "old": {
+        "bytes": 4068,
+        "sha256": "305a7806bf9a7b28f604c7a572b25739708bed9b42f78d038463315737ff7b81"
+      },
+      "new": {
+        "bytes": 4075,
+        "sha256": "482ca5ba3908805eb29d62897884e6c9ba5694bd71a39d861494d7f05645a275"
+      }
+    },
+    {
+      "path": "PROTOCOL.json",
+      "old_git_blob_sha1": "fce29a0407121f8cf5abe9ac7a5c4045ef7fd7e9",
+      "old": {
+        "bytes": 5175,
+        "sha256": "2d22f50cb5c06f8c85f0bcdcf39bdfb15c376a7f0ae48f0a27f7c65b079c9377"
+      },
+      "new": {
+        "bytes": 5182,
+        "sha256": "650e9ed3bafcdd3fb54b102923217e65c4f419567d51d65c1ad0e53a83dbccf6"
+      }
+    },
+    {
+      "path": "source/finite_repair.py",
+      "old_git_blob_sha1": "ba8bea0e63cf6220ff8f4044d3e39e2a181803fb",
+      "old": {
+        "bytes": 22809,
+        "sha256": "32b2de576f6013ca7ff3ac1f8f396f4b55a675df7f9c3686a5887980d76900f3"
+      },
+      "new": {
+        "bytes": 22948,
+        "sha256": "7f3ad671a10225277249525f8e8f14270b348a385c0ea7ef088b3149d379eba5"
+      }
+    },
+    {
+      "path": "source/run_once.py",
+      "old_git_blob_sha1": "2aaaf560be8b45c827377a665bc830398263a731",
+      "old": {
+        "bytes": 21920,
+        "sha256": "f57dac7d9d796d45e7ef03e4c406824854dec3b3fdb6592ac5c4637860497052"
+      },
+      "new": {
+        "bytes": 21927,
+        "sha256": "c673fb15b5b5c4719bb1e8ff535972447e3fde11db6d1927e2f6294bd44b0802"
+      }
+    },
+    {
+      "path": "templates/ROOT_ADMISSION.template.json",
+      "old_git_blob_sha1": "d747f6f0394d0fe2e6de3dfecb457b1c2c82fa2b",
+      "old": {
+        "bytes": 686,
+        "sha256": "d4f6a23a27e99e8c5b14df3053252df2167e644cf3ad7868e0b8794a02602cef"
+      },
+      "new": {
+        "bytes": 693,
+        "sha256": "b2008fc34d15d6c3db3ec09d53e03cfe62c4bfc0d1e1ecb64d303f13f07dd1ff"
+      }
+    },
+    {
+      "path": "templates/ROOT_REQUESTS.template.json",
+      "old_git_blob_sha1": "6728ee740ecbbfc94a3ce7d596821364331e5a19",
+      "old": {
+        "bytes": 2980,
+        "sha256": "d7a7eb6bed328921524b6298198554a40d140bb94029e6ec9bf95ad1db15ad20"
+      },
+      "new": {
+        "bytes": 2987,
+        "sha256": "3313922f52205bbae61211143098226b500deeb398e18aba9e0220dcdd4909df"
+      }
+    }
+  ],
+  "scientific_delta": "Remove only the incorrect parent old48 equality; retain exact current/incumbent/domain old48, original parent cost and all379 candidate conditions.",
+  "new_source_revision_numeric_calls": 0,
+  "execution_admitted": false,
+  "old_identity_replayed": false
+}

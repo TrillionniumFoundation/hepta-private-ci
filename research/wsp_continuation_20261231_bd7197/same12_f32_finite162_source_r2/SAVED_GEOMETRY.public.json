@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.saved-structure-projection.v1",
+  "method": "Existing JSON strings, IDs, zero and active-set fields only; no Fraction/rank/solver/RNE computation.",
+  "source_archive": {
+    "file_name": "Same12_v5_Typing_Alias_r1_Actual_Complete.private.zip",
+    "bytes": 7043918,
+    "sha256": "8590fcf06014c23167b5ef4b9518a96b062040b51c06a860a35679f03b8c683d",
+    "library_file_id": "libfile_fde3_f-92daacee3b7c8191a9f3309a09e5adb9_8da960a3c0b48191a74898256d846263"
+  },
+  "four_rows": [
+    {
+      "index": 27,
+      "name": "protected_24020014",
+      "role": "selected_static_truth",
+      "sign": "1",
+      "original_index": "14",
+      "saved_slack_sign": "zero",
+      "listed_active": true
+    },
+    {
+      "index": 28,
+      "name": "protected_24020015",
+      "role": "selected_static_truth",
+      "sign": "-1",
+      "original_index": "15",
+      "saved_slack_sign": "positive",
+      "listed_active": false
+    },
+    {
+      "index": 233,
+      "name": "protected_24220122",
+      "role": "dynamic_old_sign",
+      "sign": "-1",
+      "original_index": "250",
+      "saved_slack_sign": "zero",
+      "listed_active": true
+    },
+    {
+      "index": 234,
+      "name": "protected_24220123",
+      "role": "dynamic_old_sign",
+      "sign": "1",
+      "original_index": "251",
+      "saved_slack_sign": "positive",
+      "listed_active": false
+    }
+  ],
+  "all_saved_active_rows": [
+    {
+      "index": "1",
+      "name": "a_nonnegative_1",
+      "origin": {
+        "coordinate": "1",
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      }
+    },
+    {
+      "index": "2",
+      "name": "a_nonnegative_2",
+      "origin": {
+        "coordinate": "2",
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      }
+    },
+    {
+      "index": "3",
+      "name": "a_nonnegative_3",
+      "origin": {
+        "coordinate": "3",
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      }
+    },
+    {
+      "index": "4",
+      "name": "a_nonnegative_4",
+      "origin": {
+        "coordinate": "4",
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      }
+    },
+    {
+      "index": "11",
+      "name": "a_nonnegative_11",
+      "origin": {
+        "coordinate": "11",
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      }
+    },
+    {
+      "index": "27",
+      "name": "protected_24020014",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": "14",
+        "role": "selected_static_truth",
+        "row_id": "24020014",
+        "sign": "1"
+      }
+    },
+    {
+      "index": "173",
+      "name": "protected_24220062",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": "190",
+        "role": "dynamic_old_sign",
+        "row_id": "24220062",
+        "sign": "-1"
+      }
+    },
+    {
+      "index": "189",
+      "name": "protected_24220078",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": "206",
+        "role": "dynamic_old_sign",
+        "row_id": "24220078",
+        "sign": "-1"
+      }
+    },
+    {
+      "index": "215",
+      "name": "protected_24220104",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": "232",
+        "role": "dynamic_old_sign",
+        "row_id": "24220104",
+        "sign": "-1"
+      }
+    },
+    {
+      "index": "233",
+      "name": "protected_24220122",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": "250",
+        "role": "dynamic_old_sign",
+        "row_id": "24220122",
+        "sign": "-1"
+      }
+    },
+    {
+      "index": "274",
+      "name": "protected_24420035",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": "291",
+        "role": "dynamic_old_sign",
+        "row_id": "24420035",
+        "sign": "1"
+      }
+    }
+  ],
+  "zero_endpoint_coordinates": [
+    1,
+    2,
+    3,
+    4,
+    11
+  ],
+  "pair_equalities": [
+    {
+      "coefficients_equal": false,
+      "constant_equal": true,
+      "indices": [
+        27,
+        28
+      ]
+    },
+    {
+      "coefficients_equal": false,
+      "constant_equal": true,
+      "indices": [
+        233,
+        234
+      ]
+    }
+  ],
+  "private_structural_observation": {
+    "bytes": 62868,
+    "sha256": "76bd513972c6d37268cdbee092fbc45b7e5a0ed55d8b34d4a0384986f7ae7926"
+  },
+  "independent_numeric_recount_performed": false,
+  "new_candidates_evaluated": 0,
+  "limitations": [
+    "Positive slacks in paired rows are retained; not all four are active.",
+    "Same constants do not make coefficient vectors equal.",
+    "No new F32 feasibility or quality result is inferred."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.ci-postmerge.remediation-application.v1",
+  "source_actual_scan_commit": "1a4d833e4c2b29b48a47e41c5da4038f69772814",
+  "source_actual_scan_tree": "71574146ddb4a61a66bcfb08150b3a352527166d",
+  "source_actual_scan_parents": [
+    "7793fef9df928a396c66a1069e90c6e85d68b4f3",
+    "ae40d9945b37e907a894d39ce4db3cb89e0c78a4"
+  ],
+  "branch_head_requested": "ae40d9945b37e907a894d39ce4db3cb89e0c78a4",
+  "apply_by_root_only": true,
+  "upserts": [
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "git_blob": "f8e756f19c64fd6676f429d8fd8a1daa208143f0",
+      "bytes": 53066,
+      "sha256": "b937390ed5598bdcaeab341257bf4947b1a3c37ff23ba8874ac1c709f008624d"
+    },
+    {
+      "path": "scripts/test_codespell_evidence.py",
+      "git_blob": "94ea402fc8956c49c7f9eacf4e373b2d5e0c26b2",
+      "bytes": 84951,
+      "sha256": "5185b1d3e2fa9533aa0262d7755f0993178c7f0f4951b8df43639baea51b3a27"
+    },
+    {
+      "path": "scripts/codespell_postmerge_scan_review.json",
+      "git_blob": "0154c4a427d3b52e8e6517a0c8e92b5d0ef345b5",
+      "bytes": 32805,
+      "sha256": "36304a57ff64630526f40f91c0261167596489e20920ea04769cda88cfb0df15"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_RSI_SOURCE_AUDIT_ZH.md",
+      "git_blob": "173d7cc03c9878b80b4d781a4098626c159a3898",
+      "bytes": 2787,
+      "sha256": "370ecf46cfb133091b0ce417f8845da0a4270f77029bdd1a745c7148e05b0a25"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+      "git_blob": "22e7384f552dfbd7248dfa007638362eac94e75e",
+      "bytes": 79606,
+      "sha256": "e9391cc13dc5f3603f68fa6fd2e70e01afe5509f7908f5b51e0141b165bb6997"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md",
+      "git_blob": "9ce25d8ec8434737b2fd74c447729bb3a53f0306",
+      "bytes": 35916,
+      "sha256": "1c5740cf2030600da44a68c8275853135e41307b35cedb5b6fe79bee27ef70c6"
+    }
+  ],
+  "deletions": [
+    {
+      "path": "research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md",
+      "git_blob": "e093d66d3f93c4b463dbcaa075f3e8022b1f4f71",
+      "bytes": 45673,
+      "sha256": "744a3013653390f5553fc60121748572d6484ad750a0c4bfe4c6aefbd2754c3b",
+      "operation": "remove_from_current_tree_only",
+      "history_preserved": true
+    }
+  ],
+  "code_diff_basis": [
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "git_blob": "0f289514a48806496ab5ba0abb955f4c9b8b0329",
+      "bytes": 48402,
+      "sha256": "b623353667d98bfd78557c9cd268b76a02334314bd96bf4363b7ac71e0d33057"
+    },
+    {
+      "path": "scripts/test_codespell_evidence.py",
+      "git_blob": "89421b0ae66091dd5b556eb6574b9cdfba70a3f0",
+      "bytes": 77103,
+      "sha256": "80d04fe05833f829312ab2910b39042d601a8b1972f9a771143cfbbc2bf0b33b"
+    }
+  ],
+  "historical_control_objects_unchanged": [
+    {
+      "index": 0,
+      "git_blob": "cef87556721f9cc71cd129957dbb6676d80bf11a",
+      "bytes": 69389,
+      "sha256": "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
+    },
+    {
+      "index": 1,
+      "git_blob": "0cd3d25345f74116fcfef0e48195315431113fda",
+      "bytes": 2909,
+      "sha256": "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
+    },
+    {
+      "index": 2,
+      "git_blob": "727a5e3bb4d48a28da9a383568b62ecfcbdad3af",
+      "bytes": 2039,
+      "sha256": "672fc6d1f8ef62aab23fbf8ae4198fa12b357485d627fc0eff959dc29b58ec14"
+    }
+  ],
+  "scanner_config_skip_policy_changed": false,
+  "requires_fresh_exact_checkout_consumer_reference_scan": true,
+  "requires_fresh_full_codespell_ruff_and_docs_gates": true,
+  "blind_apply_if_inputs_or_policy_drift": false,
+  "ref_mutations_performed": 0,
+  "application_base_commit": "a5078eea979cd1de7a67044d495a855c4f8968af",
+  "application_base_five_existing_paths": [
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "git_blob": "0f289514a48806496ab5ba0abb955f4c9b8b0329",
+      "bytes": 48402,
+      "sha256": "b623353667d98bfd78557c9cd268b76a02334314bd96bf4363b7ac71e0d33057"
+    },
+    {
+      "path": "scripts/test_codespell_evidence.py",
+      "git_blob": "89421b0ae66091dd5b556eb6574b9cdfba70a3f0",
+      "bytes": 77103,
+      "sha256": "80d04fe05833f829312ab2910b39042d601a8b1972f9a771143cfbbc2bf0b33b"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md",
+      "git_blob": "e093d66d3f93c4b463dbcaa075f3e8022b1f4f71",
+      "bytes": 45673,
+      "sha256": "744a3013653390f5553fc60121748572d6484ad750a0c4bfe4c6aefbd2754c3b"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+      "git_blob": "97d5ca159704b53520f08e09413f30e5335eba09",
+      "bytes": 79638,
+      "sha256": "fe475bc76f197ab51b12958972da3369a652bb7a873973d33dc0649bf27581d8"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md",
+      "git_blob": "5515dc03a673220dc4dce2e69e34764d8b839ab1",
+      "bytes": 35932,
+      "sha256": "fca9ea165746aa69a56fc0cf3196096341d471c278bd6f6185358414278cdbb8"
+    }
+  ]
+}

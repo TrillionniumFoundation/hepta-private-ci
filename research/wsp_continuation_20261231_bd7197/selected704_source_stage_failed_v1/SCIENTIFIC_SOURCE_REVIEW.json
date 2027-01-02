@@ -1,0 +1,413 @@
+{
+  "schema": "hepta.selected-f32-consumer.independent-source-review.v1",
+  "review_pass": true,
+  "source_review_pass": true,
+  "metadata_source_eligible": true,
+  "owner_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "reviewer": "hia_resume",
+  "author": "pocket_resume",
+  "execution_id": "wsp-bd719729-selected-f32-original-consumer-once-v1",
+  "source_tree": "7ec5b4bc33bd5f3683e7fbbece4bead28a49b3d5",
+  "source_freeze_sha256": "7c3691bebaaa9251e1c83357b802949e543a3c096b74968a951eb76e45696798",
+  "entry_source_sha256": "335d4d54f20e9f53561e89de3ce63b708a5f4f7e42a072064570bd7a58dd813d",
+  "worker_source_sha256": "9bc8c5436bf9c2a44522afaaa8c3b7433edecadab3a1fe1183dcbd841d52d46f",
+  "core_source_sha256": "b8b4143911cef6c0ef8ea57ff6231f2badae4e34df48ebd2a9c977deae386bed",
+  "label_gate_source_sha256": "c8f806429cc23340965884064a5a8ac467bf0b082d716cfa7400e520a4cd7afb",
+  "scope": "Read-only full current active scientific and control source; one fixed selected payload, original score/data identity, prediction seal and cached-baseline boundary, counts, bounded owner/metadata/custody. No scientific target or runtime execution.",
+  "byte_binding": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "delivery_manifest_blob": "fdc44c7973f4916b3cc74adb9471412a96d92aa4",
+    "complete_files_readback": 31,
+    "complete_bytes": 189933,
+    "frozen_members": [
+      {
+        "path": "BASELINE_REQUIREMENTS.json",
+        "bytes": 1605,
+        "sha256": "666dd588671e6c363eb9b73c295230e4308674b8ac048c3ceaed4a14247add32"
+      },
+      {
+        "path": "INPUT_REQUIREMENTS.json",
+        "bytes": 767,
+        "sha256": "8f7381e2e017633fadc84ccbcb5cda9346cde629aad4d0bb996353defeebfdb6"
+      },
+      {
+        "path": "PROTOCOL.json",
+        "bytes": 8761,
+        "sha256": "6e9b08bce3108b7de6a7b7f291b0fc9c56d845a8bdb31f632a95acde8dda43db"
+      },
+      {
+        "path": "reference/SELECTED_FIELD_PROVENANCE.json",
+        "bytes": 834,
+        "sha256": "7da4172de996b236c49202670f8fd4982845b23b0dba0bfa965f3c89b18a6c69"
+      },
+      {
+        "path": "source/collect_shards_once.py",
+        "bytes": 9102,
+        "sha256": "3e3f1bacd4a5a73f90460e1fa1786d3679d2892c8a6c0e5648c3cd7da6a29839"
+      },
+      {
+        "path": "source/consumer_io.py",
+        "bytes": 4353,
+        "sha256": "0373b71594946c6e16e0a7eba169c994aad4806b8aa5978e14f024881f05bfb1"
+      },
+      {
+        "path": "source/label_gate.py",
+        "bytes": 3293,
+        "sha256": "c8f806429cc23340965884064a5a8ac467bf0b082d716cfa7400e520a4cd7afb"
+      },
+      {
+        "path": "source/metric_helpers.py",
+        "bytes": 3057,
+        "sha256": "f7e9634eed15eb50a46b41cb7e90406294f8fbbf6a0115e23e94afa8976a886f"
+      },
+      {
+        "path": "source/once_common.py",
+        "bytes": 16036,
+        "sha256": "cbf34abeab74e93c499d5bcdf4aa6949ffbc80e7b99656a39712121af57bc865"
+      },
+      {
+        "path": "source/original_score.py",
+        "bytes": 310,
+        "sha256": "c622d4a235d88cbe28d86366063076ec5183e4ad1d126eccfd74b9c8a48129a0"
+      },
+      {
+        "path": "source/pred_runtime_helpers.py",
+        "bytes": 9375,
+        "sha256": "7d2101ea9fafed19a03d42f1d5f4b8b137b1401f9b5e9076f11ad51406410e26"
+      },
+      {
+        "path": "source/run_owner.py",
+        "bytes": 10373,
+        "sha256": "335d4d54f20e9f53561e89de3ce63b708a5f4f7e42a072064570bd7a58dd813d"
+      },
+      {
+        "path": "source/run_worker.py",
+        "bytes": 11356,
+        "sha256": "9bc8c5436bf9c2a44522afaaa8c3b7433edecadab3a1fe1183dcbd841d52d46f"
+      },
+      {
+        "path": "source/runtime_probe.py",
+        "bytes": 7691,
+        "sha256": "3af9d1c01847b311498f342dca49951cc0601bd2d740a4fba54b70368d3ac653"
+      },
+      {
+        "path": "source/selected_consumer.py",
+        "bytes": 20667,
+        "sha256": "b8b4143911cef6c0ef8ea57ff6231f2badae4e34df48ebd2a9c977deae386bed"
+      },
+      {
+        "path": "source/stage_package_once.py",
+        "bytes": 7205,
+        "sha256": "77aa033e5f1778e03cfd2702d3b1dd826c797c646930e3f9bb0adcb3a37f7b35"
+      }
+    ],
+    "freeze_members_all_exact": true,
+    "active_Python_files": 12,
+    "active_package_zip_members": 17,
+    "author_reported_static_AST": 11,
+    "author_static_AST_does_not_cover_added_collector_claimed": true,
+    "independent_AST_or_compile_run": 0
+  },
+  "original_consumer": {
+    "original_contract_blob": "28db3748d48f2669de7ad006f31d31dd0965be20",
+    "original_contract_bytes": 5636,
+    "original_contract_sha256": "8f1f2d82189f17eac31d831b81a181625e508ea362840795a584d5c32e9d3fc5",
+    "literal_score_body_identical": true,
+    "body": "def score(field, h):\n    values = np.asarray(h, dtype=np.float64) @ field.astype(np.float64).T\n    return float(values[1]-values[0])\n",
+    "isolated_source": {
+      "git_blob": "81c9e37872b6c35c30c14aeee74765163efffb63",
+      "bytes": 310,
+      "sha256": "c622d4a235d88cbe28d86366063076ec5183e4ad1d126eccfd74b9c8a48129a0"
+    },
+    "unchanged_five_modules": [
+      {
+        "path": "source/original_score.py",
+        "prior_blob": "81c9e37872b6c35c30c14aeee74765163efffb63",
+        "current_blob": "81c9e37872b6c35c30c14aeee74765163efffb63",
+        "identical_git_object": true
+      },
+      {
+        "path": "source/metric_helpers.py",
+        "prior_blob": "5b93df62602a33d3656992e4906b8c74d5554785",
+        "current_blob": "5b93df62602a33d3656992e4906b8c74d5554785",
+        "identical_git_object": true
+      },
+      {
+        "path": "source/consumer_io.py",
+        "prior_blob": "d35a8c213bfc5af8f5bffda439903d139296ca1d",
+        "current_blob": "d35a8c213bfc5af8f5bffda439903d139296ca1d",
+        "identical_git_object": true
+      },
+      {
+        "path": "source/label_gate.py",
+        "prior_blob": "09e2639a828d537a0d440b7e7a4c3951353002ea",
+        "current_blob": "09e2639a828d537a0d440b7e7a4c3951353002ea",
+        "identical_git_object": true
+      },
+      {
+        "path": "source/pred_runtime_helpers.py",
+        "prior_blob": "66bed3095378c761e4178a076212c12f1fbbab6c",
+        "current_blob": "66bed3095378c761e4178a076212c12f1fbbab6c",
+        "identical_git_object": true
+      }
+    ],
+    "formula": "values=np.asarray(h,dtype=np.float64) @ field.astype(np.float64).T; float(values[1]-values[0])",
+    "input_dtype": "binary64",
+    "stored_field_dtype": "little-endian F32 widened by the original field.astype(np.float64) at each call",
+    "action": "strict score>0 gives +1; other finite values, including either signed zero, give -1",
+    "probability_calibration": false,
+    "baseline_C_score_reexecution": false,
+    "no_Brier_NLL_NDU_ACT_substitution": true
+  },
+  "inputs": {
+    "fixed_four": {
+      "baseline_cache": {
+        "bytes": 192163,
+        "sha256": "0039b9f8f1bc565dda3344f061a97cd4db73c77a201e4a0d3bd4dfcb54cae2d0"
+      },
+      "exposed64": {
+        "bytes": 2618199,
+        "sha256": "2ca2d20286aec256cd675d6f01577b477de5d5dfe03f850033d267adf83236dc"
+      },
+      "selected": {
+        "bytes": 384,
+        "sha256": "7bf6f2e60462b968fec60f287e8fa0006353f5cf2fa8647264ea6d676afc588b"
+      },
+      "stage_a": {
+        "bytes": 748086,
+        "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+      }
+    },
+    "total_private_bytes": 3558832,
+    "new_field_count": 1,
+    "selected_fixed_before_quality": true,
+    "selected_prior_result": {
+      "bytes": 237368,
+      "sha256": "559d48f7a7e2fa6b72aecba5dfe6786fa87a60eff5105852db9e1c144c25d559"
+    },
+    "selected_prior_projection_is_not_raw_evidence": true,
+    "root_must_independently_verify_prior_external_success": true,
+    "old48_compared_to_current_only": true,
+    "parent_anchor_not_required_to_equal_current_old48": true,
+    "parent_budget_and_full379_not_reexecuted_here": true,
+    "original_nine_StageA_subinputs_hashed": true,
+    "stored_q_not_renormalized": true,
+    "original_guard_and_fit_metadata_cross_checked": true
+  },
+  "information_order": {
+    "before_seal": [
+      "Opaque input ZIPs and all members CRC/hash checked; mixed JSON bytes read and UTF8/token grammar scanned",
+      "TRAIN JSON semantically projects features,row_id,split; label and latent value tokens skipped",
+      "Stored Q/features and fixed field words decoded; fixed original guard/fit metadata parsed",
+      "Exposed prediction rows project schema/flow/label_access/old_features/designs",
+      "Baseline prediction rows project only schema/index/row_id or flow/design hashes; raw scores/payoffs remain unmaterialized",
+      "All 704 constructed design byte hashes must match original cached design identities"
+    ],
+    "seal": "core.predict completes 384 TRAIN +64 exposed table rows and 704 C.score returns; both tables complete() fsync/readback; create/readback PREDICTION_SEAL; only then ledger.prediction_sealed=true",
+    "after_seal": [
+      "All original TRAIN rows fully decoded, including unused latent JSON values",
+      "Original exposed64 evaluation rows decoded",
+      "Complete old prediction/evaluation JSON rows decoded, including unselected entries",
+      "Only three named HCSN baseline scores per design selected for reuse; stored bits/action/payoff and label joins rechecked"
+    ],
+    "does_not_claim_no_mixed_label_bytes_read": true,
+    "does_not_claim_inputs_are_new_blind_data": true,
+    "labels_used_for_evaluation": 448,
+    "original_guard_metadata_is_prior_TRAIN_information": true,
+    "seal_is_not_retroactive_holdout_status": true
+  },
+  "counts": {
+    "original_C_score_entered": 704,
+    "original_C_score_returned": 704,
+    "original_C_score_raised": 0,
+    "new_TRAIN_scores": 384,
+    "new_exposed_scores": 320,
+    "logical_F64_row_dots": 1408,
+    "baseline_C_score_calls": 0,
+    "selected_saved_baseline_scores_reused": 2112,
+    "saved_baseline_payoffs_checked": 2112,
+    "unique_labels": 448,
+    "new_payoffs": 704,
+    "total_new_and_reused_payoffs": 2816,
+    "baseline_design_hash_equalities": 704,
+    "protected_action_observations": 354,
+    "exposed_family_method_summaries": 40,
+    "exposed_family_paired_comparisons": 30,
+    "pair_delta_entries_across30comparisons": 480,
+    "train_group_summaries": "4G, where G=3 plus original protection role count",
+    "train_group_comparisons": "3G",
+    "train_prediction_rows": 384,
+    "exposed_prediction_rows": 64,
+    "train_evaluation_rows": 384,
+    "exposed_evaluation_rows": 64,
+    "completed_table_checkpoints": 28,
+    "old1920_parity_reexecuted": 0,
+    "candidate_generation": 0,
+    "parameter_mutation": 0,
+    "RNE": 0,
+    "solver": 0,
+    "encoder": 0,
+    "filter": 0,
+    "training": 0,
+    "backward": 0,
+    "algorithmic_RNG": 0,
+    "C_summarize": 0,
+    "logical_F64_row_dot_terms": 67584,
+    "logical_terms_are_not_exhaustive_machine_operation_count": true,
+    "TRAIN_reused_baseline_scores": 1152,
+    "exposed_reused_baseline_scores": 960,
+    "new_scoring_definition": "384 + 64*5 = 704; one fixed payload",
+    "stored_reuse_definition": "3*(384+64*5)=2112",
+    "exposed_family_summary_definition": "4 methods *5 designs *2 families=40",
+    "exposed_comparison_definition": "1 selected *3 baselines *5 designs *2 families=30",
+    "statistically_independent_seed_pairs_total": 32,
+    "per_family_independent_pairs": 16,
+    "old_1408_partial_scores_reused_as_new_predictions": 0
+  },
+  "baseline_provenance": {
+    "archive": {
+      "bytes": 192163,
+      "sha256": "0039b9f8f1bc565dda3344f061a97cd4db73c77a201e4a0d3bd4dfcb54cae2d0"
+    },
+    "original_result": {
+      "bytes": 172596,
+      "sha256": "6afce08fa1c4c3f644559c1078a73d573e9798abd9a241f562d4b525a4f7ebc3"
+    },
+    "requirements_blob": "cf6a5baf5f40e2db6890334998ec5beb48698d03",
+    "exact_eight_members_required": true,
+    "original_5632_call_prediction_seal_checked_after_new_seal": true,
+    "old_seal_table_bytes_rows_hash_checked": true,
+    "baseline_labels_match_original_source": true,
+    "baseline_hex_bits_strict_actions_and_saved_payoffs_rechecked": true,
+    "three_methods": [
+      "hcsn_parent",
+      "hcsn_nonnegative_residual",
+      "hcsn_mixed_sign_control"
+    ],
+    "old1920_parity_is_provenance_only": true,
+    "new_baseline_backend_parity": false,
+    "root_external_success_required": true,
+    "private_originals_not_read_by_this_reviewer": true
+  },
+  "protection": {
+    "observations": 354,
+    "expected_original_metadata": 354,
+    "unprotected_TRAIN": 30,
+    "action_anchor": "hcsn_nonnegative_residual",
+    "budget_anchor": "original zero-posterior parent",
+    "action_check": "new action == cached current action == original sign",
+    "wrong_original_sign_not_counted_as_repair": true,
+    "full379_constraint_reverification": false,
+    "actual_protection_pass_not_presumed": true,
+    "negative_action_observations_retained": true,
+    "diagnostic_can_complete_with_recorded_protection_violations": true,
+    "required_margin_values_recorded_but_not_revalidated_as_new_exact_constraints": true
+  },
+  "runtime": {
+    "required_python": "copied CPython3.12.3 Linux x86_64 little endian nominal venv",
+    "required_numpy": "2.3.5",
+    "nominal_executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "exact_nominal_prefix_cfg_import_route_identity_required": true,
+    "new_metadata_observation_required": true,
+    "old_runtime_admission_only_a_pinned_source_for_new_observation": true,
+    "before_after_expected_file_manifest_checked": true,
+    "loaded_numpy_module_paths_must_be_runtime_bound": true,
+    "actual_numpy_build_config_saved": true,
+    "thread_env_each_one": true,
+    "complete_OS_FENV_or_late_kernel_identity_claimed": false,
+    "no_ROG_version_substitution_for_Pocket_backend": true
+  },
+  "resources": {
+    "worker_work_seconds": 240,
+    "worker_total_seconds": 250,
+    "worker_cpu_soft_seconds": 120,
+    "worker_cpu_hard_seconds": 122,
+    "worker_address_space_bytes": 536870912,
+    "owner_success_seconds": 290,
+    "owner_hard_seconds": 295,
+    "owner_cpu_soft_seconds": 20,
+    "owner_cpu_hard_seconds": 22,
+    "owner_address_space_bytes": 268435456,
+    "provider_seconds": 300,
+    "evidence_bytes": 16777216,
+    "file_bytes": 4194304,
+    "row_bytes": 65536,
+    "log_bytes": 1048576,
+    "evidence_file_count": 256
+  },
+  "lifecycle": {
+    "one_worker_submission": true,
+    "spawn_signals_blocked": [
+      "SIGALRM",
+      "SIGXCPU",
+      "SIGTERM"
+    ],
+    "worker_installs_limits_handlers_before_unblocking": true,
+    "exit_observation": "WNOWAIT retained leader -> kill owned PGID -> reap",
+    "first_observed_termination_inside_worker250_required": true,
+    "post_reap_log_limits_checked": true,
+    "parent290_success_gate_checked_after_cleanup_and_final_inventory": true,
+    "external300_authoritative_exit_still_required": true,
+    "Python_signal_is_not_independent_OS_deadline": true,
+    "create_only_case_and_actual_namespace": true,
+    "no_automatic_retry_or_other_job_mutation": true
+  },
+  "failure_custody": {
+    "new_row_writer": "unbuffered complete os.write loop; reserve full row extent before write; fsync+immutable checkpoint every32 complete rows and on clean close",
+    "complete_checkpoint_count": 28,
+    "written_returned_and_durable_counts_separate": true,
+    "hard_failure_partial_or_uncheckpointed_tail_preserved": true,
+    "poisoned_writer_does_not_publish_new_checkpoint": true,
+    "runtime_after_and_diff_saved_before_comparison": true,
+    "source_input_after_saved_before_comparison": true,
+    "actual_source_entry_in_inventory": true,
+    "complete_result_file_alone_insufficient": true,
+    "owner_final_inventory_includes_manifest_and_terminal": true,
+    "all_partial_file_handles_explicitly_closed_claimed": false,
+    "partial_RowWriter_initialization_may_rely_on_process_exit_for_handle_close": true,
+    "custody_after_authoritative_terminal_requires_Root": true,
+    "collector_is_byte_only": true,
+    "collector_original_namespace_cap_bytes": 20971520,
+    "collector_output_cap_bytes": 25165824,
+    "collector_shard_cap_bytes": 2097152,
+    "collector_max_shards": 16,
+    "collector_complete_two_read_and_saved_reconstruction_checks": true,
+    "custody_success_never_upgrades_science_failure": true,
+    "global_evidence_limit_is_final_acceptance_not_an_OS_total_write_quota": true
+  },
+  "prior_failure": {
+    "job": "1a2d54ad89f-2493-749",
+    "status_source": "author protocol and Root history",
+    "old_timeout_identity_and_180_saved_scores_remain_failed_partial": true,
+    "no_original_identity_replay": true,
+    "new_300_seconds_is_an_explicit_separate_proposal": true,
+    "lower_IO_frequency_not_a_measured_speed_claim": true
+  },
+  "remaining_actual_gates": [
+    "Root exact source/input byte staging; 17-member active package ZIP, not all31 delivery documents",
+    "Fresh metadata on actual copied Python/NumPy source identity and complete external terminal",
+    "Root independently verifies selected original result and completed baseline external success",
+    "Root creates typed true final review/admission with actual input/runtime hashes; this source-only review is not that admission",
+    "Single new scientific execution only by Root; future complete704 result and all output bytes must be independently collected"
+  ],
+  "limitations": [
+    "TRAIN384 and all64 exposed streams remain previously seen; 32 independent mirror-pair units, not64 independent samples",
+    "No matched BP, new holdout, candidate generation, RNE, optimizer, training, encoder/filter, or scientific RNG requested",
+    "Import-time RNG behavior is explicitly not exhaustively instrumented",
+    "No quality improvement, F32 global optimum, production action, ACT/ESCALATE, calibration, financial payoff, or NDU conclusion certified",
+    "This review checks source and byte identities; no private arrays, labels, saved scores, metadata target, or C.score evaluated"
+  ],
+  "review_activity": {
+    "Git_full_byte_reads": 31,
+    "original_contract_read": true,
+    "prior_source_tree_read": true,
+    "private_data_reads": 0,
+    "source_target_imports": 0,
+    "source_AST_runs": 0,
+    "Fraction_or_numPy_target_calls": 0,
+    "H_calls": 0,
+    "VM_native_SDK_calls": 0,
+    "ref_updates": 0
+  }
+}

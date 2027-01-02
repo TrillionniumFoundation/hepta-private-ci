@@ -1,0 +1,320 @@
+{
+  "actual_ACT_excluded": null,
+  "actual_backend_uniform_error_proven": false,
+  "authoritative_outer_saved_by_root": {
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2d55ee101-2493-90d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 43209,
+        "stored": 43209
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "controller": {
+    "controller_after": {
+      "current_blockers": {
+        "codes": [
+          "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+          "HOST_FULL_MEMORY_PSI_PRESSURE",
+          "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+        ],
+        "count": 3,
+        "truncated": false
+      },
+      "current_serving_identity_claimed": false,
+      "job_counts_as_reported_by_controller": {
+        "ADMITTED": 0,
+        "COMPLETED": 114,
+        "FAILED": 2,
+        "RUNNING": 0
+      },
+      "mature_rows": null,
+      "maturity_fields_present": {
+        "mature_rows": false,
+        "new_mature_rows": false
+      },
+      "new_mature_rows": null,
+      "published_resource_blockers": {
+        "codes": [
+          "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+          "HOST_FULL_MEMORY_PSI_PRESSURE"
+        ],
+        "count": 2,
+        "truncated": false
+      },
+      "selected": {
+        "at_ms": 1798876071152,
+        "automatic_trading": false,
+        "canonical_agentd_owner_connected": false,
+        "current_blockers_checked_at_ms": 1798876070990,
+        "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+        "next_calendar_eligible_at_ms": 1799014500000,
+        "next_training_at_ms": 1799014500000,
+        "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+        "rows_reserved": false,
+        "schema": "heptatrader.laya-resident-status.v1",
+        "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+        "training_cadence_seconds": 900,
+        "training_data_refresh_performed": false,
+        "waiting_stage": "NEW_TRAINING_FORWARD_WINDOW_PREFLIGHT"
+      }
+    },
+    "controller_before": {
+      "current_blockers": {
+        "codes": [
+          "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+          "HOST_FULL_MEMORY_PSI_PRESSURE",
+          "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+        ],
+        "count": 3,
+        "truncated": false
+      },
+      "current_serving_identity_claimed": false,
+      "job_counts_as_reported_by_controller": {
+        "ADMITTED": 0,
+        "COMPLETED": 114,
+        "FAILED": 2,
+        "RUNNING": 0
+      },
+      "mature_rows": null,
+      "maturity_fields_present": {
+        "mature_rows": false,
+        "new_mature_rows": false
+      },
+      "new_mature_rows": null,
+      "published_resource_blockers": {
+        "codes": [
+          "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+          "HOST_FULL_MEMORY_PSI_PRESSURE"
+        ],
+        "count": 2,
+        "truncated": false
+      },
+      "selected": {
+        "at_ms": 1798876071152,
+        "automatic_trading": false,
+        "canonical_agentd_owner_connected": false,
+        "current_blockers_checked_at_ms": 1798876070990,
+        "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+        "next_calendar_eligible_at_ms": 1799014500000,
+        "next_training_at_ms": 1799014500000,
+        "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+        "rows_reserved": false,
+        "schema": "heptatrader.laya-resident-status.v1",
+        "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+        "training_cadence_seconds": 900,
+        "training_data_refresh_performed": false,
+        "waiting_stage": "NEW_TRAINING_FORWARD_WINDOW_PREFLIGHT"
+      }
+    }
+  },
+  "controller_changed_during_observation": false,
+  "current_capture_backend_identity_proven": false,
+  "execution_id": "wsp-bd719729-pocket-current-training-backend-metadata-v1",
+  "feed": {
+    "counts": {
+      "FAILURE": 7,
+      "QUOTE": 0
+    },
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 7
+    },
+    "file_mtime_is_not_quote_time": true,
+    "no_quote_payload_opened": true,
+    "selected": {
+      "at_ms": 1798876091453,
+      "child_exit": null,
+      "child_pid": 224975,
+      "process_state": "RUNNING",
+      "schema": "heptatrader.laya-feed-status.v1"
+    }
+  },
+  "limits": [
+    "Controller job counts are registry observations, not proof of a complete OS process census.",
+    "Missing mature/new_mature fields remain null/unknown.",
+    "Registered child/parent identities are not a live serving attestation.",
+    "File mtime does not replace business quote time or label maturity.",
+    "Current Pocket metadata alone does not qualify the historical captured72 backend."
+  ],
+  "metadata_only": true,
+  "no_atomic_multifile_snapshot": true,
+  "observation_status": "COMPLETED_METADATA_OBSERVATION_WITH_EXPLICIT_UNKNOWNS",
+  "observed_finished_unix_ns_decimal": "1798876095182987103",
+  "observed_started_unix_ns_decimal": "1798876095148807441",
+  "observer_counts": {
+    "data_refresh": 0,
+    "directory_entries_seen": 232,
+    "file_bytes_read": 8740712,
+    "file_writes": 0,
+    "forward": 0,
+    "model_loads": 0,
+    "opaque_binary_bytes_hashed": 7516696,
+    "open_attempts": 161,
+    "open_returns": 161,
+    "proc_bytes_read": 121172,
+    "proc_cmdlines_read": 129,
+    "proc_entries_seen": 513,
+    "service_changes": 0,
+    "subprocesses": 0,
+    "target_imports": 0,
+    "tensor_decodes": 0,
+    "training": 0
+  },
+  "original_outer": {
+    "bytes": 29214,
+    "sha256": "3cd4a73c15511f0cb1d8c3e263d385b9083ee5c15eb6118bdba1eb1953929d6c"
+  },
+  "original_stdout": {
+    "bytes": 43209,
+    "sha256": "7e95961007de686bdc779bb948bfd17b82ba9a87fe543fad34dc3ded72b88b7a"
+  },
+  "outer_origin": "Root-retained complete tool reply objects serialized as JSON; not transport wire bytes, and not a new H query by reviewer",
+  "process_scan_complete_within_cap": false,
+  "process_scan_scope": "Own-UID proc scan with exact known guard/runtime argument matches, plus bounded direct children; not service ownership or serving attestation",
+  "production_or_trading_admission": false,
+  "registered_and_observed_checkpoint_metadata": [
+    {
+      "adapter": {
+        "bytes": 9572,
+        "full_file": true,
+        "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+        "stable_fd_read": true,
+        "tensor_values_decoded": false
+      },
+      "declared_adapter_sha_matches": true,
+      "not_claimed_live_serving": true,
+      "role": "controller_declared_configured_parent",
+      "selected": {
+        "action_head_trained": false,
+        "adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+        "candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+        "created_at_ms": 1791339102127,
+        "parent_id": "8e3ba4f7899367d9dd392d2fb61643d72d31d4d3ee0d019635d538025ea1b3d6",
+        "schema": "heptatrader.laya-cell-candidate.v1"
+      }
+    },
+    {
+      "adapter": {
+        "bytes": 9988,
+        "full_file": true,
+        "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+        "stable_fd_read": true,
+        "tensor_values_decoded": false
+      },
+      "declared_adapter_sha_matches": true,
+      "not_claimed_live_serving": true,
+      "role": "controller_current_registered_child",
+      "selected": {
+        "action_head_trained": true,
+        "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+        "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+        "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+        "created_at_ms": 1793830627075,
+        "generation": 3,
+        "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+        "price_output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3",
+        "schema": "heptatrader.laya-resident-candidate.v1",
+        "trained_until_ms": 1793830500959
+      }
+    },
+    {
+      "adapter": {
+        "bytes": 9988,
+        "full_file": true,
+        "sha256": "f8f71a43303e13208411ecfe340ee1f5e4b87c4fef33545b6deb5b530c452032",
+        "stable_fd_read": true,
+        "tensor_values_decoded": false
+      },
+      "declared_adapter_sha_matches": true,
+      "not_claimed_live_serving": true,
+      "role": "newest_observed_by_file_mtime",
+      "selected": {
+        "action_head_trained": true,
+        "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+        "adapter_sha256": "f8f71a43303e13208411ecfe340ee1f5e4b87c4fef33545b6deb5b530c452032",
+        "candidate_id": "7ed3624ddb532fa185e0685b48f6c36b23bf9d811d191543a0a8a6b07aabfcdc",
+        "created_at_ms": 1793768273644,
+        "generation": 3,
+        "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+        "price_output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3",
+        "schema": "heptatrader.laya-resident-candidate.v1",
+        "trained_until_ms": 1793768158529
+      }
+    },
+    {
+      "adapter": {
+        "bytes": 9988,
+        "full_file": true,
+        "sha256": "a990d7ba0184cf263b2670b87a98d9328cd13f9c6d00e83bc99abf5aaaba469b",
+        "stable_fd_read": true,
+        "tensor_values_decoded": false
+      },
+      "declared_adapter_sha_matches": true,
+      "not_claimed_live_serving": true,
+      "role": "newest_observed_by_file_mtime",
+      "selected": {
+        "action_head_trained": true,
+        "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+        "adapter_sha256": "a990d7ba0184cf263b2670b87a98d9328cd13f9c6d00e83bc99abf5aaaba469b",
+        "candidate_id": "a51a67fc5c4a3b31e6d57b2af27d898aabdbe19ff0cfb5460a83c7c5134dfa9a",
+        "created_at_ms": 1793767364669,
+        "generation": 3,
+        "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+        "price_output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3",
+        "schema": "heptatrader.laya-resident-candidate.v1",
+        "trained_until_ms": 1793767242938
+      }
+    }
+  ],
+  "schema": "hepta.pocket20.actual-public-custody.v1",
+  "science_calls": 0,
+  "source_health": {
+    "not_a_new_label_census": true,
+    "reasons": {
+      "codes": [
+        "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+        "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+        "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+      ],
+      "count": 3,
+      "truncated": false
+    },
+    "selected": {
+      "at_ms": 1798876081337,
+      "latest_quote_age_ms": 5107728347,
+      "latest_source_quote_ms": 1793768352990,
+      "published_at_ms": 1798876081369,
+      "schema": "heptatrader.quote-readiness-status.v1",
+      "source_asof_ms": 1798876021337,
+      "source_assessed_at_ms": 1798876021337,
+      "source_revalidation_pending": true,
+      "state": "HOLD_NEW_FUSION_WINDOW"
+    }
+  },
+  "source_sha256": "9ce349745412b0075d275a30a8ce2dc778518fce24107660ff0862c695762641",
+  "source_tree": "6a39acb2fc0d87444d32bf5690ca4c758a92e8ff"
+}

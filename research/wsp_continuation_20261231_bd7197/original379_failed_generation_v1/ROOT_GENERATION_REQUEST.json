@@ -1,0 +1,19 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys,hashlib,resource,json,stat\nfrom pathlib import Path\nresource.setrlimit(resource.RLIMIT_CPU,(15,16))\nresource.setrlimit(resource.RLIMIT_FSIZE,(2097152,2097152))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\ndef bound(path,size,digest):\n if str(Path(path).resolve())!=path:raise ValueError(\"CANONICAL_INPUT\")\n fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  st=os.fstat(fd)\n  if not stat.S_ISREG(st.st_mode) or st.st_size!=size:raise ValueError(\"INPUT_SIZE\")\n  h=hashlib.sha256();total=0\n  while True:\n   b=os.read(fd,65536)\n   if not b:break\n   total+=len(b);h.update(b)\n  if total!=size or h.hexdigest()!=digest:raise ValueError(\"INPUT_SHA\")\n finally:os.close(fd)\nbound(sys.executable,8020928,\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\")\nbound(\"/usr/bin/node\",124827920,\"fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48\")\nbound(\"/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v1/source/generate_core_once.mjs\",10008,\"c474300332201bb54ffce1b51efdb73b6c7a2e4a268d56dccd542b04fdd38167\")\nbound(\"/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v1/GENERATION_ADMISSION.json\",1326,\"46f6cca9a545fcf741e905aa1b048beae58eb7f37291d6421f639e22e15abe6f\")\nargv=[\"/usr/bin/node\",\"--max-old-space-size=128\",\"/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v1/source/generate_core_once.mjs\",\"/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v1/GENERATION_ADMISSION.json\",\"1326\",\"46f6cca9a545fcf741e905aa1b048beae58eb7f37291d6421f639e22e15abe6f\"]\nenv=dict(os.environ);env.pop(\"NODE_OPTIONS\",None);env.pop(\"NODE_PATH\",None)\np=Path(\"/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v1/ROOT_GENERATION_LAUNCH_INTENT.json\")\nwith p.open(\"x\") as f:\n json.dump({\"node_argv\":argv,\"RLIMIT_CPU\":[15,16],\"RLIMIT_FSIZE\":2097152,\"generation_only\":True,\"scientific_execution_admitted\":False,\"automatic_retry\":False},f,sort_keys=True,indent=2);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\nos.execve(argv[0],argv,env)\n"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v1",
+  "idempotency_key": "wsp-bd719729-original379-u2432-generate-v1",
+  "timeout_seconds": 20,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "nice": 15,
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

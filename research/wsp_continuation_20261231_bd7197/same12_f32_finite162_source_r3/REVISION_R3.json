@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.root-request-correction.v1",
+  "execution_id": "wsp-bd719729-same12-f32-finite162-parent-r3",
+  "previous_execution_id": "wsp-bd719729-same12-f32-finite162-parent-r2",
+  "previous_source_tree": "73a2a67e429c302bdac245a35ba7c52c2ca61b4b",
+  "previous_source_freeze_sha256": "fad76f1f48a65bf274559c39f46ebf60e40f357b19b290b22a3502510a6c4f98",
+  "previous_review_blob": "34414f2c8de6b52fab959e81aa75097b12f62313",
+  "failure": {
+    "external_chunk": "3a8403",
+    "exit_code": 1,
+    "reason": "FIXED_PHASE_OUTPUT_NAME",
+    "incorrect_root_output_basename": "science_once",
+    "required_source_output_basename": "actual_once",
+    "root_cause": "Root assembled an incorrect external output path; frozen R2 owner correctly refused before its source, authorization and input gates or target imports.",
+    "source_entry_line": 322,
+    "output_namespace_created": false,
+    "target_imports": 0,
+    "scientific_input_decodes": 0,
+    "candidates": 0
+  },
+  "change_scope": "Only execution identity and the resulting INPUT_BINDINGS SHA change. R2 numerical kernel, adapter, stager, all 10 scientific bytes, 162 candidates, original 379 constraints, budget and resources remain byte-identical.",
+  "correction": "Root must use output actual_once exactly as both protocol and request template already require.",
+  "old_attempt_preserved": true,
+  "old_identity_reentered": false,
+  "source_only_unexecuted": true
+}

@@ -1,0 +1,1569 @@
+diff --git a/scripts/check_codespell_evidence.py b/scripts/check_codespell_evidence.py
+--- a/scripts/check_codespell_evidence.py
++++ b/scripts/check_codespell_evidence.py
+@@ -122,6 +122,33 @@
+     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
+ )
+ CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
++CURRENT_POSTMERGE_PATH = "scripts/codespell_postmerge_scan_review.json"
++CURRENT_POSTMERGE_DIGEST = (
++    "36304a57ff64630526f40f91c0261167596489e20920ea04769cda88cfb0df15"
++)
++CURRENT_POSTMERGE_COMMIT = "1a4d833e4c2b29b48a47e41c5da4038f69772814"
++CURRENT_POSTMERGE_TREE = "71574146ddb4a61a66bcfb08150b3a352527166d"
++POSTMERGE_FROZEN_PREFIX = (
++    "research/ndu_portfolio_continuation_20261229/"
++    "content_conditional_control_20270101/implementation_r5/"
++    "rog_first_execution_wrapper_20270101/"
++)
++POSTMERGE_RETAINED_COMMENT = {
++    "path": POSTMERGE_FROZEN_PREFIX + "WRAPPER_FREEZE.json",
++    "blob": "d6ce935a4820894c30e78119450ff293106b1907",
++    "bytes": 1583,
++    "sha256": "eb555f4fb3ba4db360e806962089861d645b0cbb44942eed3293b99e68a53298",
++    "member": "collect_evidence.py",
++    "member_bytes": 7881,
++    "member_sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
++    "member_path": POSTMERGE_FROZEN_PREFIX + "collect_evidence.py",
++    "member_blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
++    "line": 111,
++    "diagnostic_sha256": (
++        "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19"
++    ),
++    "count": 1,
++}
+ CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
+ CURRENT_REVIEW_BASES = {
+     "preserved binary evidence",
+@@ -601,6 +628,72 @@
+         (1, 1, 0),
+         {"encoded source payload"},
+     )
++
++
++def load_postmerge_review(data, expected_digest):
++    """Bind eighteen reviewed files and one preserved source-comment spelling."""
++    if hashlib.sha256(data).hexdigest() != expected_digest:
++        raise ValueError("post-merge scan review changed")
++    review = json.loads(data)
++    prior = {
++        "original": CURRENT_REVIEW_DIGEST,
++        "supplement": CURRENT_SUPPLEMENT_DIGEST,
++        "integration": CURRENT_INTEGRATION_DIGEST,
++        "main_sync": CURRENT_MAIN_SYNC_DIGEST,
++        "main_continuation": CURRENT_MAIN_CONTINUATION_DIGEST,
++        "fixed_capsule": CURRENT_SOURCE_CAPSULE_DIGEST,
++    }
++    if (
++        type(review) is not dict
++        or review.get("source_commit") != CURRENT_POSTMERGE_COMMIT
++        or review.get("source_tree") != CURRENT_POSTMERGE_TREE
++        or review.get("source_parents")
++        != [
++            "7793fef9df928a396c66a1069e90c6e85d68b4f3",
++            "ae40d9945b37e907a894d39ce4db3cb89e0c78a4",
++        ]
++        or review.get("prior_review_sha256") != prior
++        or review.get("retained_comment") != POSTMERGE_RETAINED_COMMENT
++        or type(review.get("entries")) is not list
++        or any(
++            type(entry) is not dict
++            or not isinstance(entry.get("review_note"), str)
++            or not entry["review_note"].strip()
++            for entry in review["entries"]
++        )
++    ):
++        raise ValueError("post-merge source, prior reviews or preservation changed")
++    retained = [
++        entry
++        for entry in review["entries"]
++        if entry.get("review_basis") == "immutable source comment"
++    ]
++    pin = POSTMERGE_RETAINED_COMMENT
++    diagnostic = {
++        "line": pin["line"],
++        "diagnostic_sha256": pin["diagnostic_sha256"],
++        "count": pin["count"],
++    }
++    if (
++        len(retained) != 1
++        or retained[0].get("path") != pin["member_path"]
++        or retained[0].get("blob") != pin["member_blob"]
++        or retained[0].get("bytes") != pin["member_bytes"]
++        or retained[0].get("sha256") != pin["member_sha256"]
++        or retained[0].get("diagnostics") != [diagnostic]
++    ):
++        raise ValueError("preserved comment is outside its exact single scope")
++    files, expected, warnings = _load_current_scan_review(
++        data,
++        expected_digest,
++        "task-authorized-postmerge-scan-review",
++        (18, 138, 0),
++        CURRENT_REVIEW_BASES | {"program identifier", "immutable source comment"},
++    )
++    if pin["path"] in files:
++        raise ValueError("preservation source conflicts with diagnostic inputs")
++    files[pin["path"]] = pin["blob"]
++    return files, expected, warnings
+ 
+ 
+ def combine_main_sync_review(current, main_review):
+@@ -980,6 +1073,14 @@
+         current_files, current_expected, current_warnings = combine_current_reviews(
+             (current_files, current_expected, current_warnings), capsule
+         )
++        postmerge_path = root / CURRENT_POSTMERGE_PATH
++        postmerge = load_postmerge_review(
++            postmerge_path.read_bytes(), CURRENT_POSTMERGE_DIGEST
++        )
++        postmerge_blob = actual_blob(root, CURRENT_POSTMERGE_PATH)
++        current_files, current_expected, current_warnings = combine_current_reviews(
++            (current_files, current_expected, current_warnings), postmerge
++        )
+         if sys.version_info < (3, 11):
+             raise ValueError("the scanner requires Python with built-in TOML support")
+         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
+@@ -1070,6 +1171,8 @@
+             raise ValueError("main continuation review changed during scan")
+         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
+             raise ValueError("fixed source capsule review changed during scan")
++        if actual_blob(root, CURRENT_POSTMERGE_PATH) != postmerge_blob:
++            raise ValueError("post-merge review changed during scan")
+         verify_files(root, files)
+         verify_files(root, current_files)
+         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
+@@ -1086,6 +1189,7 @@
+         load_source_capsule_review(
+             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
+         )
++        load_postmerge_review(postmerge_path.read_bytes(), CURRENT_POSTMERGE_DIGEST)
+         load_historical_transition(
+             transition_path.read_bytes(), HISTORICAL_TRANSITION_DIGEST
+         )
+@@ -1105,6 +1209,9 @@
+             "diagnostics in the explicitly bound shared source are counted once. "
+             "The separate fixed source capsule review adds exactly 1 diagnostic "
+             "and no encoding warnings. "
++            "The post-merge review adds exactly 138 diagnostics in 18 files "
++            "and no encoding warnings, including one explicitly acknowledged "
++            "comment spelling retained with its original source freeze. "
+             "All configuration, exact-line "
+             "exclusions and evidence remain bound to their reviewed bytes. "
+             "The appended source transition retains the complete historical replay "
+diff --git a/scripts/test_codespell_evidence.py b/scripts/test_codespell_evidence.py
+--- a/scripts/test_codespell_evidence.py
++++ b/scripts/test_codespell_evidence.py
+@@ -1680,5 +1680,184 @@
+             )
+ 
+ 
++class PostmergeReviewTests(unittest.TestCase):
++    def data(self):
++        name = Path(gate.CURRENT_POSTMERGE_PATH).name
++        return Path(__file__).with_name(name).read_bytes()
++
++    def fixture(self):
++        return json.loads(self.data())
++
++    def load_changed(self, value):
++        data = json.dumps(value).encode()
++        return gate.load_postmerge_review(data, hashlib.sha256(data).hexdigest())
++
++    def test_exact_scope_and_preservation(self):
++        files, expected, warnings = gate.load_postmerge_review(
++            self.data(), gate.CURRENT_POSTMERGE_DIGEST
++        )
++        self.assertEqual(len(files), 22)
++        self.assertEqual(len({key[0] for key in expected}), 18)
++        self.assertEqual(sum(expected.values()), 138)
++        self.assertEqual(warnings, Counter())
++        pin = gate.POSTMERGE_RETAINED_COMMENT
++        self.assertEqual(files[pin["path"]], pin["blob"])
++        self.assertEqual(files[pin["member_path"]], pin["member_blob"])
++        key = (pin["member_path"], pin["line"], pin["diagnostic_sha256"])
++        self.assertEqual(expected[key], 1)
++
++    def test_original_six_review_scopes_stay_disjoint(self):
++        names = [
++            ("CURRENT_REVIEW", gate.load_current_review),
++            ("CURRENT_SUPPLEMENT", gate.load_current_supplement),
++            ("CURRENT_INTEGRATION", gate.load_integration_review),
++            ("CURRENT_MAIN_SYNC", gate.load_main_sync_review),
++            ("CURRENT_MAIN_CONTINUATION", gate.load_main_continuation_review),
++            ("CURRENT_SOURCE_CAPSULE", gate.load_source_capsule_review),
++        ]
++        loaded = []
++        for name, loader in names:
++            path = getattr(gate, name + "_PATH")
++            digest = getattr(gate, name + "_DIGEST")
++            data = Path(__file__).with_name(Path(path).name).read_bytes()
++            loaded.append(loader(data, digest))
++        current = gate.combine_current_reviews(loaded[0], loaded[1])
++        current = gate.combine_current_reviews(current, loaded[2])
++        current = gate.combine_main_sync_review(current, loaded[3])
++        current = gate.combine_current_reviews(current, loaded[4])
++        current = gate.combine_current_reviews(current, loaded[5])
++        self.assertEqual(sum(current[1].values()), 875)
++        saved = (dict(current[0]), Counter(current[1]), Counter(current[2]))
++        extra = gate.load_postmerge_review(self.data(), gate.CURRENT_POSTMERGE_DIGEST)
++        combined = gate.combine_current_reviews(current, extra)
++        self.assertEqual(sum(combined[1].values()), 1013)
++        self.assertEqual(current, saved)
++        self.assertEqual(combined[2], current[2])
++        with self.assertRaises(ValueError):
++            gate.combine_current_reviews(combined, extra)
++
++    def test_digest_and_source_identity(self):
++        with self.assertRaises(ValueError):
++            gate.load_postmerge_review(
++                self.data() + b" ", gate.CURRENT_POSTMERGE_DIGEST
++            )
++        fields = {
++            "source_commit": "0" * 40,
++            "source_tree": "0" * 40,
++            "source_parents": list(reversed(self.fixture()["source_parents"])),
++            "review_state": "proposal",
++            "scanner_version": "0.0.0",
++        }
++        for key, replacement in fields.items():
++            changed = self.fixture()
++            changed[key] = replacement
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                self.load_changed(changed)
++
++    def test_each_prior_review_identity(self):
++        for key in self.fixture()["prior_review_sha256"]:
++            changed = self.fixture()
++            changed["prior_review_sha256"][key] = "0" * 64
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                self.load_changed(changed)
++
++    def test_original_comment_freeze_and_exact_diagnostic(self):
++        for key in ("member_path", "member_blob", "member_sha256", "path", "blob"):
++            changed = self.fixture()
++            changed["retained_comment"][key] += "changed"
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                self.load_changed(changed)
++        changes = [
++            ("line", 112),
++            ("line", True),
++            ("count", 2),
++            ("diagnostic_sha256", "0" * 64),
++        ]
++        for field, value in changes:
++            changed = self.fixture()
++            entry = next(
++                row
++                for row in changed["entries"]
++                if row["review_basis"] == "immutable source comment"
++            )
++            entry["diagnostics"][0][field] = value
++            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
++                self.load_changed(changed)
++
++    def test_comment_not_reclassified_or_extended(self):
++        for mode in ("remove", "second", "reclassify", "changed_blob"):
++            changed = self.fixture()
++            retained = next(
++                row
++                for row in changed["entries"]
++                if row["review_basis"] == "immutable source comment"
++            )
++            if mode == "remove":
++                changed["entries"].remove(retained)
++            elif mode == "second":
++                changed["entries"][0]["review_basis"] = "immutable source comment"
++            elif mode == "reclassify":
++                retained["review_basis"] = "program identifier"
++            else:
++                retained["blob"] = "0" * 40
++            with self.subTest(mode=mode), self.assertRaises(ValueError):
++                self.load_changed(changed)
++
++    def test_context_and_closed_review_basis(self):
++        fields = [
++            ("review_note", ""),
++            ("review_note", " "),
++            ("review_note", None),
++            ("review_basis", "any source spelling"),
++        ]
++        for key, value in fields:
++            changed = self.fixture()
++            changed["entries"][0][key] = value
++            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
++                self.load_changed(changed)
++
++    def test_count_line_duplicate_and_warning_scope(self):
++        for mode in ("remove", "duplicate", "count", "boolean_line", "warning"):
++            changed = self.fixture()
++            if mode == "remove":
++                changed["entries"].pop(0)
++            elif mode == "duplicate":
++                changed["entries"].append(changed["entries"][0])
++            elif mode == "count":
++                changed["entries"][0]["diagnostics"][0]["count"] += 1
++            elif mode == "boolean_line":
++                changed["entries"][0]["diagnostics"][0]["line"] = True
++            else:
++                changed["existing_encoding_warnings"].append(
++                    {
++                        "path": "new.bin",
++                        "blob": "0" * 40,
++                        "count": 1,
++                        "from_encoding": "utf-8",
++                        "to_encoding": "iso-8859-1",
++                    }
++                )
++            with self.subTest(mode=mode), self.assertRaises(ValueError):
++                self.load_changed(changed)
++
++    def test_other_or_duplicate_comment_diagnostic(self):
++        pin = gate.POSTMERGE_RETAINED_COMMENT
++        word = "un" + "parseable"
++        finding = (pin["member_path"], pin["line"], word, "unparsable")
++        expected = Counter(
++            {(pin["member_path"], pin["line"], pin["diagnostic_sha256"]): 1}
++        )
++        gate.verify_findings([finding], expected)
++        observations = [
++            [],
++            [finding, finding],
++            [(pin["member_path"], pin["line"] + 1, word, "unparsable")],
++            [(pin["member_path"], pin["line"], word, "different")],
++        ]
++        for observed in observations:
++            with self.subTest(observed=observed), self.assertRaises(ValueError):
++                gate.verify_findings(observed, expected)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/scripts/codespell_postmerge_scan_review.json b/scripts/codespell_postmerge_scan_review.json
+new file mode 100644
+--- /dev/null
++++ b/scripts/codespell_postmerge_scan_review.json
+@@ -0,0 +1,864 @@
++{
++  "schema": 1,
++  "review_state": "task-authorized-postmerge-scan-review",
++  "source_commit": "1a4d833e4c2b29b48a47e41c5da4038f69772814",
++  "source_tree": "71574146ddb4a61a66bcfb08150b3a352527166d",
++  "source_parents": [
++    "7793fef9df928a396c66a1069e90c6e85d68b4f3",
++    "ae40d9945b37e907a894d39ce4db3cb89e0c78a4"
++  ],
++  "prior_review_sha256": {
++    "original": "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a",
++    "supplement": "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565",
++    "integration": "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed",
++    "main_sync": "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81",
++    "main_continuation": "3a21fe7404b12bba54ef82ef115d61d27c48484d1cf70bbf68e5288dcd5e1626",
++    "fixed_capsule": "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
++  },
++  "scanner_version": "2.4.3",
++  "configuration": {
++    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac",
++    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
++    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff"
++  },
++  "review_method": "All 138 excess diagnostics from the actual merge scan were individually located in their exact source context. 117 occurrences are encoded carrier contents, 19 are mathematical or program identifiers, one is a published author-host address, and one acknowledged spelling error is retained in an immutable historical source comment. The latter is admitted only with the original wrapper freeze and exact single diagnostic. No source evidence, historical ledger, ignore list, skip list, scanner version or line exclusion is changed.",
++  "actual_scan": {
++    "job_id": 164934016876,
++    "log_bytes": 256444,
++    "log_sha256": "1027ec8eb56e302c1313be6b99c05e17bd41c705cb6427603fe66c7fc9ea6b74",
++    "old_expected": 875,
++    "observed_current": 1013,
++    "excess": 138,
++    "stale": 0,
++    "historical": 224
++  },
++  "payload_byte_validation": {
++    "git_blob": "ecf69ab284926cfc208395f22fde46586c3d11b1",
++    "sha256": "c07bdf0ae393fbe79add8f29ee14c0c28772b06f32eb08ae94acbe3c1f53d59b",
++    "checks": 55,
++    "targets": 0,
++    "decompression": 0
++  },
++  "retained_comment": {
++    "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/WRAPPER_FREEZE.json",
++    "blob": "d6ce935a4820894c30e78119450ff293106b1907",
++    "bytes": 1583,
++    "sha256": "eb555f4fb3ba4db360e806962089861d645b0cbb44942eed3293b99e68a53298",
++    "member": "collect_evidence.py",
++    "member_bytes": 7881,
++    "member_sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
++    "member_path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
++    "member_blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
++    "line": 111,
++    "diagnostic_sha256": "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19",
++    "count": 1
++  },
++  "entries": [
++    {
++      "path": "tools/hcsn/retention_projection_r0/PROOF_ZH.md",
++      "blob": "eebbc6f90c632f50379d92d656d445fc1e80f9db",
++      "bytes": 8902,
++      "sha256": "be7e69747fd6337e684fb1b77a3eaedda18657aa20bed4162f38ddc70a36e4f7",
++      "review_basis": "mathematical identifier or published author address",
++      "review_note": "Upper binary64 endpoint word in the exact lower/upper interval notation; both occurrences denote the same mathematical quantity.",
++      "diagnostics": [
++        {
++          "line": 46,
++          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
++          "count": 2
++        }
++      ]
++    },
++    {
++      "path": "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/evidence.py",
++      "blob": "a54554ce029325312889740d96c7459cbc092e31",
++      "bytes": 8886,
++      "sha256": "69bfdcb8af8964499c4398f33b67bc4e02af921388504675474b85948412e7f0",
++      "review_basis": "program identifier",
++      "review_note": "Local integer identifying the dispatch record in the original trace: assignment and later ordering/readout uses are consistent.",
++      "diagnostics": [
++        {
++          "line": 81,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 85,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 134,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/retention_projection_r0/PUBLIC_INPUTS_AND_RECORDS_TRANSPORT_R0.json",
++      "blob": "351c1d82de66fd0702f6fb1d46c5c607b9660cae",
++      "bytes": 583891,
++      "sha256": "881168daeaade7ec5cb396e2988d64681dcf0f792d58f3ec503947de6b8a1608",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostics occur only inside the archive_base64 JSON string for the original public input and record archive.",
++      "diagnostics": [
++        {
++          "line": 1,
++          "diagnostic_sha256": "1a8850869add6a572a6f8ec2e6e4cf87eba86178b623fb8891062bb08fb31604",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 2
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "1a1ba211b2871f4e9a72a76844a043810686c4e8809065f2212f33cc82d3b808",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "06f2bcca4b0a966010e46e9ecc702da3f91fb04a3e61ab23e1a090dc1eab22f2",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "afbc138cf308bd45d3f2d897ece60f9fc83f48d5c2f8a5627949fe3ad37ae7a9",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/fee_aware_act_wide_r1_math_r2/PUBLIC_DELIVERY_TRANSPORT_R2.json",
++      "blob": "97cb6931bad59dc4b5c5da5fb465d08279aa902b",
++      "bytes": 1664391,
++      "sha256": "9b2e85785c2043bbcb31092af2c54e48d7a0ffe29ac42f1c4d618779e023db68",
++      "review_basis": "encoded source payload",
++      "review_note": "All diagnostics occur inside files[4].content, whose encoding is base64 and whose path is the original mathematical expectation archive.",
++      "diagnostics": [
++        {
++          "line": 38,
++          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "9b3a0ad30f8404287c407d023e4c534c2ed812a7dca7d52e1e3f26ecfa60b314",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "343a28d225e4d08ddadf14ff4625da3178e7eceb7fa10d12643e58f66d7f8f6e",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "1a1ba2ec39ed809432bbf56c8c9fbfff8d37d740e7017c8edf8519ce00ea4365",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "c02bce85c9bf6cf4e39b93bb04e4dc733a4dfa2325b0de76d4dda8b8dd0c1bfa",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "976bc5688a0871d2f3d99b683fa64f357d5213283d80659eb0bc0c8a1b2211be",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "13f596a5ecb582ac25c9f1e64b9ebb1cd8ab391c78e5a97c4a7d24ce2f737e8e",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "19fc14ca978c68047a52246a15d8da4dc14af26e5e97c06acb3491940c00780b",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "26b76b136b435472631527d0a50a10d303e5ff0af676d9f98ed758d1da53d866",
++          "count": 1
++        },
++        {
++          "line": 38,
++          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/temporal_secant_hia_q61_r1/proof/check_finite_edit.py",
++      "blob": "d89a3353c6fba4d5eb281cfb5e1aab916a73a1e3",
++      "bytes": 5399,
++      "sha256": "8b32aa79202f2ff8e7f4edb19be7afb64fbab460df2f06d91bee2d63d8025373",
++      "review_basis": "mathematical identifier or published author address",
++      "review_note": "The symbol names the second rational filter error bound and is used by the fixed two-time-constant recurrence and its assertions.",
++      "diagnostics": [
++        {
++          "line": 46,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 1
++        },
++        {
++          "line": 58,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 2
++        },
++        {
++          "line": 63,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 1
++        },
++        {
++          "line": 67,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/SOURCE_PACKET_R1.original.json",
++      "blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
++      "bytes": 437863,
++      "sha256": "1a6131afd70c990d3ccbde84c16b2c078415f9ce6d8ae6736b345c78d33cfa38",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostic occurs inside a base64 content field of the frozen Gaussian input packet, not in the decoded source prose.",
++      "diagnostics": [
++        {
++          "line": 270,
++          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/actual_native_r0/SCIENTIFIC_CAPTURE_TRANSPORT_R0.json",
++      "blob": "83ae43269a7e09e5062e12959fde70ddafc1e969",
++      "bytes": 1004139,
++      "sha256": "794fb227d2508ba30e96d1364de05191fcab87da31d2a8ddba7d9bfcb6ed1a00",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostics occur only in payload_base64, the original compressed scientific capture carrier.",
++      "diagnostics": [
++        {
++          "line": 12,
++          "diagnostic_sha256": "56df5e0f149fdc9656ba47c0dd35b8d9c470f87799f5ef8bab78b0007b15d3f6",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "c73fb826b46df9f550c91125d6149a65abcb78ddd5407c8514701cb6e122eb8d",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "6dee06945fa513fe6fd638854f1604c3605ecf112c971e6571bf003ddbc1acbc",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "00e5114a02b7523a86403b988546f485c75040389a8e72caf090234ea3e330e2",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
++          "count": 2
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "2577604b3aacad6be5c93445e2ac1031d73f858a15861f2b8ab132952877a3e0",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "e2d0d34d0e55486d2a0296024b1c72987a83ce6292f7df0d2e97a54a52853506",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "6beb821c77617577b4ad18a67be7a6d914063122ccf87cb0eb27f5e5488ff520",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
++          "count": 2
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "cf3ea64088d4d339c723573572137357a32d87e42bddd362f60ce68eebe83699",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "656c63b8b7d57ea866abd3af148775f3540ee6fec143cff41fb82d938d89c803",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "587f207b3d3096cace4ea6e09bc52f6e0c91fc34bb7bf3938df772e5d1a1d355",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "6a5216e197c75ce9f82fe757f8239ea27d38d07194c9594a59244e6a082f7dd9",
++          "count": 1
++        },
++        {
++          "line": 12,
++          "diagnostic_sha256": "e3abd296ded0c7d75e8c43c34bd9d05c535180afd80bfaa26c2e72c34e37e4d9",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/PUBLIC_OUTPUTS_TRANSPORT_R0.json",
++      "blob": "92d8c72464a45538773c6236feace43750df4988",
++      "bytes": 1755328,
++      "sha256": "ca20bc244ea4e2f284495fa880f467df1d7adf1063769371455be93e44f087cb",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostics occur in the four gzip_base64 carrier strings for the preserved public outputs.",
++      "diagnostics": [
++        {
++          "line": 9,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 9,
++          "diagnostic_sha256": "8037804cdd8d5593000839906de3c2ea45bb8be8757fc70cd4f3b95de17492a0",
++          "count": 1
++        },
++        {
++          "line": 21,
++          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
++          "count": 1
++        },
++        {
++          "line": 21,
++          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
++          "count": 1
++        },
++        {
++          "line": 21,
++          "diagnostic_sha256": "7baf59183730d2a37f02d223c62f3c608a1f9b1e73b961eb5f7984182021d6d6",
++          "count": 1
++        },
++        {
++          "line": 21,
++          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
++          "count": 1
++        },
++        {
++          "line": 33,
++          "diagnostic_sha256": "d0bf1c888c1d858225f4c8d82ef1818feec6c90b0e5b0ae8e29454208c96ae5f",
++          "count": 1
++        },
++        {
++          "line": 33,
++          "diagnostic_sha256": "f056c53f5eed0754fae4218a7581e3b27233cc0cdb6886ea257df70729e1c664",
++          "count": 1
++        },
++        {
++          "line": 33,
++          "diagnostic_sha256": "b7012fbbe8e8be9849241df3a0eaa95b954564e6a6e0f4dc459c85c621950c18",
++          "count": 1
++        },
++        {
++          "line": 33,
++          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
++          "count": 1
++        },
++        {
++          "line": 33,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 1
++        },
++        {
++          "line": 33,
++          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
++          "count": 1
++        },
++        {
++          "line": 45,
++          "diagnostic_sha256": "4cba72d94cdf811fb8f971361d8f97ce40d2a6b4374de776c954632055ab6a64",
++          "count": 1
++        },
++        {
++          "line": 45,
++          "diagnostic_sha256": "993179bc8778ac362b8a8d136eda58dbad4460cfb90fc70da16860996d08f68d",
++          "count": 2
++        },
++        {
++          "line": 45,
++          "diagnostic_sha256": "01c5e1bc57efb8f5b3c7f9c241d30e194e19c89d0141380a9b2649e9a4361f83",
++          "count": 1
++        },
++        {
++          "line": 45,
++          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
++          "count": 1
++        },
++        {
++          "line": 45,
++          "diagnostic_sha256": "de1af272c6754c48a966bb625a6e09796f3686f9b565b2eb5547335f901fb734",
++          "count": 1
++        },
++        {
++          "line": 45,
++          "diagnostic_sha256": "652cf8293b19dd569b1d0285483ba965c713a4aab03b237dbe3c7b92e9e2bd8a",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/SOURCE_PACKET_R0.json",
++      "blob": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
++      "bytes": 81331,
++      "sha256": "e8506dcdb3f5b0237be7e9d87d0795b801305ed482440563033cd46b1365123d",
++      "review_basis": "encoded source payload",
++      "review_note": "The escaped UTF-8 content is the original source/review_saved.py, including its local outer-terminal record variable.",
++      "diagnostics": [
++        {
++          "line": 17,
++          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
++          "count": 3
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/source/review_saved.py",
++      "blob": "64caa786358018000569619549cae37b0d7f0904",
++      "bytes": 33332,
++      "sha256": "6c48434825d90cec539e94524d5b0e362cfca87057a004f83c8c152179958939",
++      "review_basis": "program identifier",
++      "review_note": "Local outer-terminal record variable in the frozen saved review; its assignment and exit-code/group checks use the same identifier.",
++      "diagnostics": [
++        {
++          "line": 206,
++          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
++          "count": 1
++        },
++        {
++          "line": 208,
++          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
++          "count": 2
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/SOURCE_CONSTRUCTION_R0.json",
++      "blob": "47c0c44e341dcb54858ef8da4ee79981986d4189",
++      "bytes": 198607,
++      "sha256": "a131e590e79f8463f6a27bad333e2a12fd13d50fc24517556f7ee97ca64dc701",
++      "review_basis": "program identifier",
++      "review_note": "The JSON value is the generated Core variable naming the updated division count, paired with the u64 type.",
++      "diagnostics": [
++        {
++          "line": 4803,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py",
++      "blob": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
++      "bytes": 17715,
++      "sha256": "8df5096457d352a03388d2d86c5cdc9734e13a2aaf2ce079d9c876b28a1c9b44",
++      "review_basis": "program identifier",
++      "review_note": "The local identifier is the updated division count; the generated environment and bounded count guard use the same variable.",
++      "diagnostics": [
++        {
++          "line": 137,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 139,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 2
++        },
++        {
++          "line": 140,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/cell_system_review_20261231/retention_native_r0/COMPLETE_RECORDS_TRANSPORT_R0.json",
++      "blob": "f3e108fc33f0e2c6f48246fbf4a1194c69c83685",
++      "bytes": 773491,
++      "sha256": "74ed9fe2dbd6de294830401d56dbe305ca866383314033234c03af28b9f2399d",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostics occur only in archive_base64 for the complete original native records archive.",
++      "diagnostics": [
++        {
++          "line": 1,
++          "diagnostic_sha256": "215c22be3fbf4e3a12b59cf9af80944236a22eb6712e3e87f98d285252c88844",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "2b4de469f007e71e5c233c2e66b29f3e6ae99cfb09957823743f70d30d4d96ea",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "76cb3324b35ecc4bcdb617e41bf3abf1dce46498e159a4c858055f4f63e1538c",
++          "count": 2
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "b7ba3bc5de2e405a56711977613eaa549262d718ad6dfef4463addab3f7d0f03",
++          "count": 2
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "4c82da94416d0e4acd6d6cd64ab6b9fd3626fc51f1d58edad0e6edfdefa2faba",
++          "count": 1
++        },
++        {
++          "line": 1,
++          "diagnostic_sha256": "4644f6bdcc4e6f188eccf760a0140db4c2a1c5e90e5e9039d0c0702ca7da3326",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/wsp_continuation_20261231_bd7197/same12_actual_r1/ROOT_SAVED_CHECK.py",
++      "blob": "208886c7ff8617033c29271a820bfefba93a491a",
++      "bytes": 4318,
++      "sha256": "d34b2b41b265bf51c48a88667d12973a25b3d7102d3512e9d44a12f139d10d01",
++      "review_basis": "program identifier",
++      "review_note": "Local owner-terminal record in the saved-byte checker; the original source is retained unchanged.",
++      "diagnostics": [
++        {
++          "line": 20,
++          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
++      "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
++      "bytes": 7881,
++      "sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
++      "review_basis": "immutable source comment",
++      "review_note": "One spelling error in a comment is acknowledged and retained because the exact collector is already bound by its original wrapper freeze. This is not classified as correct prose, and no other typo or future version is admitted.",
++      "diagnostics": [
++        {
++          "line": 111,
++          "diagnostic_sha256": "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/ndu_portfolio_continuation_20261229/hia_owner_window_python23_actual_v1/ZIP_BYTE_CARRIER_V1.json",
++      "blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
++      "bytes": 1108818,
++      "sha256": "b54f1751aee31c142f74ba330450b5b81a0c388742a05e642c8db37d391eabe0",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostics occur in data_base64 strings of the original thirteen-chunk archive carrier.",
++      "diagnostics": [
++        {
++          "line": 17,
++          "diagnostic_sha256": "e84aaffb0dc7dffd26d5f743440890020d349590836a70df27934e0b20dd4687",
++          "count": 1
++        },
++        {
++          "line": 17,
++          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
++          "count": 1
++        },
++        {
++          "line": 23,
++          "diagnostic_sha256": "44d154aefc800d57324bd4e715cf3b9dc0c4487fd7bc7b7a8580c894255b44d9",
++          "count": 1
++        },
++        {
++          "line": 23,
++          "diagnostic_sha256": "acf0f864b92496975875596c243ee689f437f2484a2f0955db6c740a5cdcd442",
++          "count": 1
++        },
++        {
++          "line": 29,
++          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
++          "count": 1
++        },
++        {
++          "line": 41,
++          "diagnostic_sha256": "2d4ec9af34fff435991e469086dbc2cbd796512b812a0898b57ce74b8138d325",
++          "count": 1
++        },
++        {
++          "line": 41,
++          "diagnostic_sha256": "5f42951550dea518753bb8d1a5cdca8acf860501fbc0d0d70ff93b21087c2aa9",
++          "count": 1
++        },
++        {
++          "line": 41,
++          "diagnostic_sha256": "bc18fbe4155ea0d03f7c6177e8124ddf6a664e4ecbdda78d437d3e6883b199a4",
++          "count": 1
++        },
++        {
++          "line": 53,
++          "diagnostic_sha256": "a7f7c87f4160ccf3845e22de9e0eba95ff96381d66b56f5e149350198f5c703e",
++          "count": 1
++        },
++        {
++          "line": 59,
++          "diagnostic_sha256": "8db92b45d19ddb8825ac25e320f3e2a45b90c8bb0268d3319506ea1fbdcf7ba5",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/ndu_portfolio_continuation_20261229/gamma_history_control_v1/actual_rog_v1/ZIP_BYTE_CARRIER_V1.json",
++      "blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
++      "bytes": 2299215,
++      "sha256": "eb80efe08ac0f818dbd1c23f342abdb43999aac96d15c03139edc15a9090c0ea",
++      "review_basis": "encoded source payload",
++      "review_note": "The diagnostics occur in data_base64 strings of the original twenty-seven-chunk archive carrier.",
++      "diagnostics": [
++        {
++          "line": 29,
++          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
++          "count": 1
++        },
++        {
++          "line": 36,
++          "diagnostic_sha256": "0e76cf62883b9692fbdc107124e05720d880b717aed48ec051dff0efbbc3b3cc",
++          "count": 1
++        },
++        {
++          "line": 36,
++          "diagnostic_sha256": "e24c6599de9f3341e073a19c3d9bece6a56e285cbfce6d9ebfe328d9e0303ea7",
++          "count": 1
++        },
++        {
++          "line": 36,
++          "diagnostic_sha256": "4a7a500854887c4473ad3a67d33910ec5cfa0a8d7bdcf2e04407d6eee21effcf",
++          "count": 1
++        },
++        {
++          "line": 50,
++          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
++          "count": 1
++        },
++        {
++          "line": 64,
++          "diagnostic_sha256": "bc1a2e3a4a7ea6258c5bad9550fe7349cda6e2ac14f04aedb9284fcc2105f2bc",
++          "count": 1
++        },
++        {
++          "line": 64,
++          "diagnostic_sha256": "a9c66806b45b85bc7881d79d810e44b2ecf0badcd2a5fbee15405fb6b390e2b4",
++          "count": 1
++        },
++        {
++          "line": 71,
++          "diagnostic_sha256": "1136fdee98a565ef83fb25af2379038000e89099007eabcea37c534aa7817237",
++          "count": 1
++        },
++        {
++          "line": 78,
++          "diagnostic_sha256": "4d174e47ba51ca3eebc67f4c1f445ce066d607b4cfeb17abd6819adc410203cb",
++          "count": 1
++        },
++        {
++          "line": 78,
++          "diagnostic_sha256": "d13b602f26c2172e174da0ac842bd5c972f3e8e4e70a9c0d5c3dc2b6df4be18d",
++          "count": 1
++        },
++        {
++          "line": 78,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 85,
++          "diagnostic_sha256": "daaca6894569a03e3f8d1a91d37b2bf80644225ddb3b5c6bacf05c2e1b8d6851",
++          "count": 1
++        },
++        {
++          "line": 85,
++          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
++          "count": 1
++        },
++        {
++          "line": 85,
++          "diagnostic_sha256": "570ad7c411bee44ab13fe06b5a68de9ab3915d9a452ceb3a91cbe334e7135e3d",
++          "count": 1
++        },
++        {
++          "line": 92,
++          "diagnostic_sha256": "2c81bdf07150d1f365de96db061a542b6c7b6aebc3580b1c46b480133e284a43",
++          "count": 1
++        },
++        {
++          "line": 99,
++          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
++          "count": 1
++        },
++        {
++          "line": 106,
++          "diagnostic_sha256": "fa288876268b34ef2993d063a5c5311a43db4f5a1704752a814b7dea90a49f3f",
++          "count": 1
++        },
++        {
++          "line": 113,
++          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
++          "count": 2
++        },
++        {
++          "line": 113,
++          "diagnostic_sha256": "564eaf3890d466e5a6119292178272408ac9c6449a4b2d00a09374545fe896f8",
++          "count": 1
++        },
++        {
++          "line": 120,
++          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
++          "count": 1
++        },
++        {
++          "line": 120,
++          "diagnostic_sha256": "43e3d0b4d0f7b3a87f2614a42c70d1df8143c87469c78d1db258aa3e6f963199",
++          "count": 1
++        },
++        {
++          "line": 127,
++          "diagnostic_sha256": "8f42715c689d7a7281f8a7a6fe182f3eb92db31aceb74440074ed7210580acaa",
++          "count": 1
++        },
++        {
++          "line": 127,
++          "diagnostic_sha256": "b2f4aac7c52cf4704c68d4155259464c3349e3a22aac0195de897d60d4a6419b",
++          "count": 1
++        },
++        {
++          "line": 134,
++          "diagnostic_sha256": "0153ce12a0f498aaa50d6350451365d60b48142c10f49be6af40562d262d0955",
++          "count": 1
++        },
++        {
++          "line": 134,
++          "diagnostic_sha256": "527f28268b4700e38154f139d0f7aac3e57a9cf119c091cceee1f1599b360df7",
++          "count": 1
++        },
++        {
++          "line": 148,
++          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
++          "count": 1
++        },
++        {
++          "line": 148,
++          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
++          "count": 1
++        },
++        {
++          "line": 155,
++          "diagnostic_sha256": "dafce97d8c91410e49c71f6112d51008304d6ae6dbaf593eae5c2c90e71b785d",
++          "count": 1
++        },
++        {
++          "line": 169,
++          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
++          "count": 1
++        },
++        {
++          "line": 169,
++          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
++          "count": 1
++        },
++        {
++          "line": 190,
++          "diagnostic_sha256": "7d7e8f17f0dddac287ff8257cb34027462995f864093f4f73bda9938c449186b",
++          "count": 1
++        },
++        {
++          "line": 197,
++          "diagnostic_sha256": "17e91a47a8df6bd313be889c8cc5a1610366667b32b521029940ad902494c3a2",
++          "count": 1
++        }
++      ]
++    },
++    {
++      "path": "research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/README_ZH.md",
++      "blob": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
++      "bytes": 17502,
++      "sha256": "f569c3727955d2ef9143438fd30f450012db1cfaa3e17b64d32cfc71ffb9e94c",
++      "review_basis": "mathematical identifier or published author address",
++      "review_note": "The occurrence is a component of the published author-host address in the bibliography, not prose to be corrected.",
++      "diagnostics": [
++        {
++          "line": 144,
++          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
++          "count": 1
++        }
++      ]
++    }
++  ],
++  "existing_encoding_warnings": []
++}
+diff --git a/research/cell_system_review_20261231/CELL_RSI_SOURCE_AUDIT_ZH.md b/research/cell_system_review_20261231/CELL_RSI_SOURCE_AUDIT_ZH.md
+new file mode 100644
+--- /dev/null
++++ b/research/cell_system_review_20261231/CELL_RSI_SOURCE_AUDIT_ZH.md
+@@ -0,0 +1,32 @@
++# Cell 系统固定研究审计索引
++
++## 范围与原文保留
++
++本页只导航已发布的研究证据。原综合报告把固定版本审计、实际结果与后续工程提案放在同一篇带日期的路线文档中；该形式与仓库的单一开发文档权威冲突。原报告从当前工作树退役，全部原文保留在不可变历史提交中。
++
++[读取原综合报告的完整历史原文](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ae40d9945b37e907a894d39ce4db3cb89e0c78a4/research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)
++
++| 原件身份 | 值 |
++|---|---|
++| 提交 | `ae40d9945b37e907a894d39ce4db3cb89e0c78a4` |
++| Git blob | `e093d66d3f93c4b463dbcaa075f3e8022b1f4f71` |
++| UTF-8 字节数 | 45673 |
++| SHA-256 | `744a3013653390f5553fc60121748572d6484ad750a0c4bfe4c6aefbd2754c3b` |
++
++原报告的源码审计基线为 `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`，其声明的后继审计截止为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`；这是历史范围，不表示当前主分支或运行状态。
++
++旧第 8–11 节的研究建议、优先级和下一轮约束只保留为历史提案。本页没有换名重发它们，没有隐式创建、激活或完成任何工作包。采用其中的建议，仍须另行经过现有规范文档及工作包流程。原报告的负结果、未知成本和未闭合项不因整理而改变。
++
++## 已发布证据的入口
++
++- [固定 framework 源码审查](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)：保留原源码基线及未执行范围。
++- [并发主分支增量的历史审阅](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)：各段使用各自固定来源。
++- [文献证据范围](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)：论文观察与工程外推仍分别表述。
++- [完整成本与风险门](full_cost_risk_gate_r0/README_ZH.md)、[费用感知动作](fee_aware_action_r0/README_ZH.md)、[风险到新行为的确定性桥](fee_aware_risk_bridge_r0/README_ZH.md)：读取各自冻结源码、原始结果和独立复核。
++- [研究目录索引](README.md)：不同实验的资格不合并为系统能力。
++
++这次整理不运行实验、不改变科学源码、冻结清单、结果或失败记录，也不新增生产采用或递归改进结论。两份既有人工索引仅更新三处链接；它们的原字版本同样由历史提交保留。
++
++## 现行文档权威
++
++全局开发政策只有 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)；机器事实由 [DOCUMENT_SYSTEM.json](../../docs/governance/DOCUMENT_SYSTEM.json) 指定的规范注册表拥有。本页不替代[工作包注册表](../../docs/delivery/WORK_PACKAGES.json)，不指定执行次序、预算、权限或资格，不授予模型、外部动作、合并或发布权。
+diff --git a/research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md b/research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md
+--- a/research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md
++++ b/research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md
+@@ -1,6 +1,6 @@
+ # Hepta Cell 系统：当前结论、分化路线与实际开发终点
+ 
+-**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
++**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [固定审计记录与完整历史原文](CELL_RSI_SOURCE_AUDIT_ZH.md)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
+ 
+ 日期按用户时区记为 2026-12-31，原执行 UTC 时间戳保留。研究封存基线为 `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`；实际发布父提交为 `4021a52bcfa2f9f2a42f2bfbbcd4eec2c2ccef73`，保留期间并发加入的三个 NDU 研究文件。第 1—10 节逐字保留前次发布的历史判断和当时状态；第 11 节追加风险边界门 R2、D5—Gaussian 映射与 Q16 条件格点稳定性、独立拒绝切片和 current134 分层资格的实际结果。各结果仍绑定自己的固定源码与执行；尚未把真实动作前 forecast、转换、成本和原 owner 下一任务采用连成完整闭环，不据分开通过或运行时长宣称自主 RSI。
+ 
+@@ -363,7 +363,7 @@
+ 
+ 下一终点是：在普通任务中冻结真实Cell/模型/目标，沿原worker与effect owner提交真实结果；由原历史形成候选，独立选择后在不同新run冷加载并实际使用；计入搜索、失败、评价、迁移、恢复和推理全部成本后，检验独立未来净收益。随后再检验改进器自身在新任务和同总预算下是否更能产生有效改进。外部助手提交代码、内部数值通过或持续运行时长不能替代这条链。
+ 
+-完整职责、每族HIA切片和文献机制见 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
++完整职责、每族HIA切片和文献机制见 [固定审计记录与完整历史原文](CELL_RSI_SOURCE_AUDIT_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
+ 
+ ## 13. 已发布的 worker、待执行的因果 forecast 与主线并发更新
+ 
+diff --git a/research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md b/research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md
+--- a/research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md
++++ b/research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md
+@@ -2,7 +2,7 @@
+ 
+ 日期：2027-01-01。固定源码：[`8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1)。
+ 
+-本文件固定原源码判断；后续Circuit修复、Gaussian worker合入和PhasePair复合核见 [CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md) 与 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)。
++本文件固定原源码判断；后续Circuit修复、Gaussian worker合入和PhasePair复合核见 [CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md) 与 [固定审计记录与完整历史原文](CELL_RSI_SOURCE_AUDIT_ZH.md)。
+ 
+ 本文件是固定版本的源码审查，不是新的全局开发计划，也不是新实验成绩。下列生产源码相对路径均指该提交；后续分支同名文件发生变化时，应使用 `git show 8403ecd72bcc57559ac3b1a6cea24184d46dd1c1:<仓库路径>` 复核。测试文件作为行为规格和覆盖位置引用，本次未执行Rust测试或科学实验。历史研究分支、旧TECHNICAL中的待办、新工作区补丁均不自动计入这个固定版本。
+ 
+diff --git a/research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md b/research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md
+deleted file mode 100644
+--- a/research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md
++++ /dev/null
+@@ -1,286 +0,0 @@
+-# Hepta Cell 系统与 RSI：源码审计、方法修复及可执行路线
+-
+-日期：2027-01-01。生产源码审计基线：[8403ecd72bcc57559ac3b1a6cea24184d46dd1c1](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1)。本文件综合固定源码、新研究产物与明确标注的工程提案；运行结果不跨版本、分支或资格范围累加。后继增量分段审阅，明确计入新Gaussian worker与PhasePair复合核；发布前审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。各段源码与证据范围见并发增量，不把后续main自动纳入本次结论。
+-
+-## 1. 对三个问题的直接回答
+-
+-**第一，Hepta 可以沿着 Cell 基本单位发展成持续学习、可分化、可重组的仿生 agent system；当前证据尚未建立真正的递归自改进，也未证明全面超越现存 agent 范式。** 可行性依据是已有类型化状态、持久执行、真实学习 owner、参数选择和下一次使用合同。需要验证的优势是同预算下的持续适应、长期记忆、稀疏计算、恢复能力和改进效率。
+-
+-“全面超越”需要变成可检验目标：在冻结的未来任务分布、风险限制、资源预算和强基线下，取得持续净效用优势，并解释贡献来源。动态细胞系统可能在长期在线任务中有价值，也可能在短任务中因通信、状态和验证成本失去优势；架构选择不能预先消除这些结果。
+-
+-**第二，基本干细胞应是共同执行与学习协议，数值核采用受约束的多内核家族。** 保留现有七个 family，使用既有十一个 role、十七种合法绑定，先完成少数真正采用的纵向切片。Sparse 与 Temporal V2 可作为初始执行/时间迹基础，PhaseBelief 服务明确的预测问题，Program 保存离散控制状态；它们不必共用一种状态向量或学习规则。
+-
+-最新PhasePair已把快/慢相关belief与持久目标位合成一个真实CellKernel配置，可作为多时标干细胞的实验候选。当前是五种基础核版本加一个复合核，共六种具体配置；Mixed仍支持原五种。Pair发生率和传感器law是已知参数，尚不等于已学得通用语义或自然语言任务目标。
+-
+-七个 family 是工程责任分解，不能解释为生物学证明的最优细胞种数。今后只有在独立状态、学习规则或端口语义无法由现有合同表达，并且新增类型在同预算实验中产生可重复净收益时，才新增类型。实例数由任务、稀疏激活和预算决定，不能由 family 数推导，也不要求每个实例占一个进程。
+-
+-**第三，现有 framework 值得保留并定向重构。** Cell owner、journal、witness、冻结参数表、artifact selection、学习阶段和 split ledger 已有实现；主要缺口是普通任务接线、混合核的学习与迁移、并行调度、统一成本、真实采用和改进器自身的因果评价。在原权威边界上补适配器及真实 owner 连接，比另建相互矛盾的状态/采用系统更可控。
+-
+-以下路线中的“完成”均要求代码、真实执行及对应 owner 消费证据；只有 DTO、测试夹具、编译通过或研究候选发布时，不标为生产完成。
+-
+-## 2. 覆盖范围、版本边界与并发增量
+-
+-本轮全树清单覆盖 **55,836 个路径**，远端清单为 **6,092 个分支**，其中 **347 个名称包含 hia**。这些数量说明检索范围，不说明全部文件已逐行证明、全部分支已合并或所有运行配置已测试。本轮未合并或删除这些历史分支。
+-
+-[CELL_RSI_AUDIT_SNAPSHOT_20270101.json](CELL_RSI_AUDIT_SNAPSHOT_20270101.json)保存基线根树、分类计数、逐引用源码Git对象、后继增量及五批实际发布身份；[BRANCH_INVENTORY_20270101.tsv.gz](BRANCH_INVENTORY_20270101.tsv.gz)无损保存本次实际6092条远端分支清单。重复Git对象本身不证明相关路径可以删除；全树由固定Git根树重建，不在研究目录另复制一份全仓。
+-
+-语义审查重点为 hepta-neuron、hepta-types、hepta-learning-artifacts、hepta-agentd、hepta-automation、hepta-infer-worker-host、hepta-intelligence，以及 Cell/HCSN、Gaussian、D5/Q16、控制和可塑性研究。调用链与负搜索的边界见 [CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)。下列生产源码链接均按顶部固定基线理解。
+-
+-发布前主线四个并发提交前进至 `d6a28d316177555db8bf2d26beece3d20b622997`，未改生产 codex-rs/hia/docs 树，但增加了实质研究证据。增量独立记录见 [CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)，不能将本轮旧面板的缺口推广为“整个项目没有独立风险证据”。
+-
+-其中 risk_boundary R2 有 **1,449,984 条 fresh 完整 D5 episode** 和 **754 次 native ABI**。按原报告三族顺序，统计接受数为 23/0/23；在 κ=1/200 时，统计接受且有保守费用正下界的联合数为 0/0/23。其统计门将适用域收窄为 `[Q/4,d]` 或 `[d,3Q/4]`，与本轮原完整 `[Q/4,3Q/4]` 的 270 个 HOLD 不矛盾；正确有限 D5 law 下的新面板仍不证明真实业务条件律、全成本或 owner 采用。
+-
+-D5→Gaussian R3 保存七份完整模型及量化映射核验，尚未建立这些模型的真实 native/filter/采用；current134 为同一冻结投影的分层资格，R1 有 12 个失败、R2 对原 12 个通过，不能写成一次全绿或覆盖当前补丁；marked-event 新结果闭合有限联合后继/费用 law 接口，不等于实测成本或质量收益。后文据此区分可复用证据与仍待接线的责任。
+-
+-之后并发提交 `7dfdddd` 已将经过原 current19 资格的十四文件 Gaussian worker 桥合入生产树。它提供 Linux x86_64 GNU、显式 feature 下的有界传输、固定 binary、单个实际子进程和完成结果回收，已超出仅有研究夹具的状态；它仍是纯数值计算边界，没有业务 journal、模型权限或采用 ACK。`5b068d1` 的固定根时域/固定 dual 反馈、`e35ba2e` 的逐模态保留训练源码、`7bd0250` 的受保护编辑数值拒绝也已按源审阅。它们各自的原运行范围与本会话新执行分开，见[并发增量第7节](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md#7-发布前第二段生产与研究增量)。
+-
+-证据至少分为源码机制、指定版本资格、真实 owner 接线、真实采用/下一任务使用、独立未来净收益五层。高层结论不能只凭低层结果递推：比较器的全输入 refinement 不证明其风险假设真实，也不证明候选生成方法提高任务能力。
+-
+-## 3. 当前细胞类型与 framework 能力
+-
+-权威定义见 [cell_role.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/cell_role.rs)、[types/cell_role.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-types/src/cell_role.rs) 与 [cell_mixed.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/cell_mixed.rs)。七 family、十一 role、十七绑定与五种数值核版本是不同维度。
+-
+-| Family | 固定归属 role | 当前核心实现 | 能力限制 |
+-|---|---|---|---|
+-| Perception | Representation | shared encoder 单次驱动/共享不可变 feature、learned-role state owner | 尚不证明通用自然模态能力和普通任务采用 |
+-| Memory | MemoryRead | HMCELL3 两层 int16 hard-tanh/readout、真实加载、shared-terminal 生命周期/历史恢复 | 检索模型不等于预测模型；HMCELL3 明确 prediction=0 |
+-| Prediction | Predictor | Temporal V1/V2、双传感器四相 PhaseBelief、Gaussian 原生研究 | Gaussian 数值 frame 不自动等同 Cell checkpoint 或生产采用 |
+-| Control | Value、Decision、Planner、Router | typed role、native router、置信度/间隔 abstain、选中 child 路由 | Planner 名称不证明已有合格规划模型；局部预算不等于总成本 |
+-| Action | ActionProposal | proposal 与原 effect owner 的权限边界、持久决策合同 | proposal 不授予执行权限，也不证明外部动作完成 |
+-| Verification | Evaluator | 独立 evidence owner、评价 profile、artifact/阶段核验 | 身份或摘要一致不能替代风险校准与客观结果 |
+-| Learning | Plasticity | three-factor、受保护编辑面、row-QR、真实 producer 与 Cell-history source | 当前 action eligibility 有 Sparse 类型边界；多核信用与真实采用另验 |
+-
+-每个 family 还允许同一个 Communication role，因此是十个固定归属 role 加一个 Communication，共十七种组合。Communication 进入 definition 身份，不是回放中可改变 family 的通配符；role/capability 本身不授予外部权限。
+-
+-五个具体核为 Sparse、TemporalTrace V1、TemporalTrace V2、Program、PhaseBelief。Temporal V2 保存 Q61 i128 权威状态，Q24 是读出；它实现指定离散积分，不是精确连续世界模型。Program 是有界整数阈值矩阵，不执行任意程序文本。PhaseBelief 保存观察时刻 posterior，forecast 不推进该 posterior，Rust/HIA 后端身份不同。Mixed 枚举与 role wrapper 均不是额外数值核。
+-
+-上述五核对应固定基线。后继 `a6131f1` 已导出 `PhasePairProgramConfigV1`：两个C4轴的完整4×4联合posterior与一位fast/slow目标原子持久化，传播不把joint换成两个边际乘积，目标位不随物理时间衰减。它直接实现CellKernel，已有真实文件journal API的测试接线；当前未加入Mixed、默认worker或普通Agentd。后端明确为Rust P32，参数f32编码、joint主要计算为f64，开启hia-native不自动替换后端。七项既有测试在本轮仅作源码规格审阅，没有计作新执行；详见[并发增量第8节](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md#8-phasepair生产增量新增复合核七family不变)。
+-
+-已有机制相当具体：[CellPopulationRun](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/cell_population.rs) 冻结定义表并持有 journal；原推理 intent、真实队列测量、策略与 checkpoint 提交可恢复；[DurableLearnedRoleOwner](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-learning-artifacts/src/learned_owner.rs) 有状态持久化；[LearningIterationCoordinator](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs) 已定义 Experience 至 NextUse 七阶段。
+-
+-**纠正旧结论：固定基线已存在 Cell-history → plasticity 的真实 process bootstrap。** [plasticity_cell_bootstrap.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-agentd/src/plasticity_cell_bootstrap.rs) 恢复原 Cell owner，[plasticity_cell_source.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-agentd/src/plasticity_cell_source.rs) 在提案准入时重读原动作 eligibility、权重和 generation；不能再概括为“只能读取当前旧 SparseJournal”。它仍只接纳真实 Sparse checkpoint/typed wrapper，其他核的信用来源需要独立实现。
+-
+-**Shared-terminal owner 也已进入真实 daemon 生命周期，publication history 恢复已实现。** [shared_terminal_runtime.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs) 与 [历史恢复模块](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs) 是实际机制。普通任务自动触发、当前权限重验、changed adoption、不同 next-use 和独立效果，仍需分别提供证据。
+-
+-## 4. 共同干细胞协议与多时标状态
+-
+-下表是工程提案，复用 CellDefinition、CellKernel、owner 和 artifact 合同；不是声明仓库已存在完整 StemV2 实现。
+-
+-| 协议面 | 必须冻结或持久化的内容 | 目的 |
+-|---|---|---|
+-| 身份与谱系 | Cell、family/role、generation、parent、scope、kernel/runtime、bundle、schema | 可追溯版本；拒绝同标签不同内容 |
+-| 快状态 | 稀疏活动、连续迹、队列、指定 clock epoch | 事件驱动计算和实际延迟回放 |
+-| 中速状态 | posterior、context、工作记忆、typed eligibility | 区分观察更新、forecast 和信用计算 |
+-| 慢状态 | 不可变权重、局部 adapter、学习规则/超参数版本 | 经独立评价、选择和新 run 切换实现跨任务学习 |
+-| 任务状态 | 持久目标选择、离散步骤、约束与原目标版本 | 不随物理时间自动衰减；局部goal位不替代用户目标和完整NDU契约 |
+-| 精确事实 | 原事件、动作、工具结果、来源、撤销/删除事实 | 保真与因果追溯，不用衰减状态替代事实 |
+-| 端口与权限 | typed observation/proposal/measurement、source admission、原 effect owner | 分别核验计算结果与执行授权 |
+-| 资源与目标 | 原 objective、预算预留、真实费用、风险域、未来使用计划 | 检验局部改进是否提高系统净收益 |
+-| 生命周期 | checkpoint、migration、shadow、selection、fence、cutover、rollback floor | 分化/结构变化可恢复 |
+-
+-时钟区分任务事件时刻、宿主到达/执行测量、数值核 clock epoch 与逻辑提交顺序。迟到事件、同刻观察、重开 run 和重启，不能通过重置 deadline 或改写原时间消除。连续核分别建模时间步误差与时钟漂移；离散 facts/program 保留原语义。
+-
+-分化改变可审查的参数、接口或 kernel 版本，并产生新 lineage。相同 shape 不足以支持迁移：Q61 到 Q24 有信息损失；phase posterior 到 Gaussian frame 需要概率解释；把另一动力系统读出投影成 Sparse eligibility，不构成合法信用映射。
+-
+-每种 typed migration 给出源/目标 schema、完整映射、保持的不变量、丢失信息、时钟对应和恢复策略。无法保持时可声明冷启动并计入代价。现有 Temporal V2 split 和受限 Phase clone 可作为首批模板，不能外推为任意核可互换。
+-
+-共享 encoder 应作为 organ 提供版本化、不可变 feature artifact；各 Cell 保存局部状态与小 adapter。目标是复用表示、减少重复推理和通信；单独评价跨任务干扰、表示漂移、旧任务保持、来源隔离和 adapter 成本。共享 feature 不授权多个 Cell 修改同一权威状态。
+-
+-“胶质样”慢调节、homeostasis、抑制与 replay 配额先作为跨 family 的调度/巩固机制。若确需独立 Cell，应由不同持久状态、可测功能和同预算收益支持，不能仅凭生物名称扩容。
+-
+-## 5. framework 的定向重构
+-
+-保留三类骨架：数值 Cell 与原 journal；artifact/selection/学习七阶段；原 Agentd runtime、effect owner、Supervisor/CNS。每个任务明确谁持有权威状态、谁决定采用、谁观察结果，避免 signed state owner 与数值 journal 双重确认同一状态。
+-
+-优先补一个普通入口纵向切片：从已接纳任务的 RunStart/Objective 构造冻结 Cell 表，消费原 reservation/source admission，使用原 inference control/worker 回执，提交真实 action/outcome，生成候选与独立选择，再由新 run 冷加载并实际使用。任何阶段 UNKNOWN 均查询原 operation。
+-
+-[cell_sequence_bridge_v1.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs) 已有真实 worker 桥，但具体签名使用默认 Sparse 的 CellPopulation；应逐 typed 配置扩展并保留取消/恢复语义。通用 Cell 支持五核，不自动使每个宿主桥支持五核。
+-
+-[Circuit V2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-automation/src/circuit_v2.rs) 已有 SQLite 持久 run/activation、typed ports、lease、claim/complete。每次完成最多建立一个后继 activation；Join 检查输入 receipt，不等于任意并行 frontier 的 all/any/quorum 调度。先声明有限并行语义、资源预留和 join 完成条件，再增加并发。
+-
+-全 Circuit 共享 reserve → charge → reconcile 账，覆盖派发、等待、失败、重试、验证、迁移、恢复及发布。沿用既有 provider permit 和 deadline：调用者超时不代表实际 worker 已释放容量；子任务不能重开预算，失败搜索不能漏记。
+-
+-[cell_split_owner.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-agentd/src/cell_split_owner.rs) 已实现七步 ledger：ArtifactCas、StateMigration、ShadowChild、IndependentSelection、FinalUseReady、SupervisorFence、CnsRouteCutover。源码明确生产 ports 未在启动时安装。先接一组真实外部 owner，证明 parent writer fence、route CAS 和 child 冷使用；mock 编排只关闭编排层问题。
+-
+-Circuit V2 写入时间倒退边界已通过三文件小修复处理，并发布为 [`1d0ab17`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1d0ab179fb1bf779363993dfde863677f4263a10)。固定基线加这三个文件在真实 Mac arm64 / Rust 1.96.0 环境中，目标10项和包级169项均通过，随后 `just fmt` 未改变源码；10项目标覆盖包含在169项包级覆盖内。原两次稀疏源码准备失败、成功日志与最终字节身份见 [完整验证](circuit_clock_regression_r0/README_ZH.md)。exact completed replay 保持只读，新写入拒绝时间回退；普通任务调度与累计成本仍按各自边界验收。
+-
+-## 6. 近期科学证据与工程外推
+-
+-下表提取已核对原文的有限结论；“Hepta 方向”均为工程假设，论文没有证明 Hepta 的整体性能或 RSI。更完整的机制/外推边界见 [CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。
+-
+-| 原始研究 | 原文支持的有限结论 | Hepta 方向与必要对照 |
+-|---|---|---|
+-| [连续细胞分化，Nature 2025](https://www.nature.com/articles/s41586-025-09644-1) | 小鼠视觉皮层精细类型在发育不同阶段继续出现 | 版本化分化/谱系；固定类型库对照任务分化，不能照搬生物类型数量 |
+-| [共享神经子空间，Nature](https://www.nature.com/articles/s41586-025-09805-2) | 猴组合任务复用感觉/运动子空间，并按任务 belief 调用 | shared encoder + adapter/router；对照独立编码器、固定路由和等参数预算 |
+-| [BrainTrace，Nature Communications 2026](https://www.nature.com/articles/s41467-026-68453-w) | 结构化 SNN 动力学、在线 eligibility 与编译工具降低在线学习内存 | 为指定核推导 typed eligibility；比较梯度误差、峰值内存和延迟，不宣称任意核自动适用 |
+-| [GLE，Nature Communications](https://www.nature.com/articles/s41467-025-66666-z) | 局部能量导出连续动力学与时空信用在线近似，区分回顾/前瞻算子 | 测多时标状态、局部误差与离散化偏差；预测信号不能成为未来事实 |
+-| [可塑性损失，Nature 2024](https://www.nature.com/articles/s41586-024-07711-7) | 所研究持续学习设置中会出现学习能力衰退；少量低使用单元更新是其方法之一 | 长期适应/保持评价；对照冻结、随机重置和受保护更新，不只看早期 loss |
+-| [树突向量教学信号，Nature 2026](https://www.nature.com/articles/s41586-026-10190-7) | BCI 中观察到与细胞任务作用相关的带符号树突信号及学习关联，机制仍有开放问题 | 角色特异信号对照标量广播；置乱/错时/无反馈对照，不宣称证明完整反向传播 |
+-| [星形胶质调节，Nature Neuroscience 2025](https://www.nature.com/articles/s41593-025-02072-4) | 小鼠运动学习中，星形胶质 Ca²⁺ 限制重复树突活动并保护特定突触增强 | 慢速更新配额/重复经验抑制；测遗忘、恢复与新技能速度，不直接复制生物变量 |
+-| [抑制可塑性与 replay，Nature Neuroscience 2024](https://www.nature.com/articles/s41593-024-01745-w) | 模型与实验支持抑制机制参与 replay 选择和泛化 | 对照原样/随机/优先/抑制重复 replay，同时保留原经验来源 |
+-| [PLATE，ICML 2026](https://proceedings.mlr.press/v306/cosentino26a.html) | 从预训练权重构造受保护低秩更新族，权衡可塑性与保持 | protected edit/row-QR 对照固定 B、Q 的低秩 adapter；保护性质须与实际表示/分布绑定 |
+-| [Experience faithfulness，ICML 2026](https://proceedings.mlr.press/v306/zhao26aw.html) | 受控干预发现所测 agent 对原始/压缩经验依赖不同，压缩经验可能被忽略或误读 | 删除/替换/置乱经验，验证 artifact 是否因果改变行动；写日志或摘要不等于学习 |
+-
+-这些结果支持多时标、局部信用、复用表示、受保护更新、选择性 replay 作为候选机制。它们来自不同物种、模型和任务，不能拼成已经证明正确的统一 AI 理论。每轮只改一个主要机制或使用预先声明的因子设计，保留强非仿生基线。
+-
+-## 7. 本轮已完成的方法修复与真实执行
+-
+-### 7.1 完整风险域与全成本参考
+-
+-[full_cost_risk_gate_r0](full_cost_risk_gate_r0/README_ZH.md) 固定旧 D5 32 路径目录和原动作源码，使用有向有理数对数界覆盖整个声明连续风险区间。两端点足够，是因为策略/费率固定后完整路径期望对混合参数仿射；它不适用于任意逐时刻对抗切换产生的其他联合路径律。
+-
+-候选发现、失败搜索、评价、部署、迁移、恢复、存储、维护、额外推理九类成本均必填，区分一次性/每次使用上界，统一为可加自然对数财富效用。缺失、负值、布尔冒充整数、来源不绑定和越界均拒绝；美元/时间到效用的转换需外部依据，显式零仍只是条件假设。
+-
+-若每次条件期望改进至少 L、固定成本至多 C₀、每次新增成本至多 c，且确有声明的 N 次使用，充分条件为 `N L − C₀ − N c > 0`。N 必须显式、有范围且与未来使用绑定，不能任选巨大 N 抹掉搜索成本。成本上界导致 HOLD，**不证明未知实际成本也高或真实净收益必负**。
+-
+-实际数据见 [EXECUTION_R0.json](full_cost_risk_gate_r0/EXECUTION_R0.json)、[RESULT_R0.json](full_cost_risk_gate_r0/RESULT_R0.json) 和 [独立复核](full_cost_risk_gate_r0/INDEPENDENT_REVIEW_ZH.md)。旧 480 条映射完整保留，本轮仍 HOLD；270 个不重复对象均有负的最坏期望上界，**但每个对象也都有正收益端点**。这说明全域稳健正收益未成立，不能写成区间内处处亏损。
+-
+-### 7.2 Bayes 锚点、量化缺口与有费最优动作
+-
+-[PROOF_ZH.md](full_cost_risk_gate_r0/PROOF_ZH.md) 给出有限树恒等式。相同信息、相同期长、正外生路径律、相同动作类与无费条件下，策略 q=(1+z)/2 诱导路径律 Q，`W=2^T Q`；精确 Bayes 基线满足 `E_P log(W_c/W_P)=−KL(P‖Q_c)≤0`。
+-
+-若风险集合包含一个使**实际基线**在同一目标/费用/动作类中最优的律，就不可能取得该集合上的统一严格正改进。这是带条件的锚点结论，不能由 270 个负实验推出通用 RSI 不可能，也不等同项目所有 NDU 目标。
+-
+-Q16 基线可能有量化 regret；恒等式变为 `E_P log(W_c/W_b)=KL(P‖Q_b)−KL(P‖Q_c)`，微小改进未被排除。最近偶数舍入并不总是离散 log 效用最优。手续费也改变最优动作；无费最优后扣费，不能直接当成有费最优基线。反例、界与有限核验见 [OPTIMALITY_RESULT_R0.json](full_cost_risk_gate_r0/OPTIMALITY_RESULT_R0.json)。
+-
+-项目并发 marked-event NDU 研究保留后继价值与费用的联合 law；方差依赖费用二阶矩及后继—费用相关性。它与此处期望 log 财富目标不同，不能用单一平均费用、保守标量预算或比较器返回值替换原 NDU。有限模型费用定理也未改变已有四臂内容训练中 NDU 臂略输 mean 臂的负结果，见 [并发增量](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)。
+-
+-[当前训练目标审阅](../ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/TRAINING_OBJECTIVE_ANALYSIS_ZH.md)进一步给出重要诊断：固定 profile 下若 `U=H⁻¹(Fβ)` 且 H 严格递增，则同可行集的 `argmax U=argmax Fβ`；原实现又用 `D∇U=∇Fβ` 构造方向并在 F 上回溯。单层求根不能据此解释为独立的多时段递归控制机制，beta 对风险项及梯度的影响仍然存在。真正动态 NDU 需要同一动作前条件信息、动作改变的联合后继/费用 law、逐时段继续价值及其跨路径信用。并发的新逐模态保留代码明确改变可行域，不能事后宣称原负实验已经满足这些新约束；已暴露的 test 也不会重新成为未见未来数据。
+-
+-截至最后固定版本，新训练README进一步报告四臂各六个候选全部被语音保留门拒绝、0接受、原权重保持及质量门失败；同一版本中所链接的两份实际读报/JSON尚不存在，本次按commit读取均为404。因此这里承认新的负结果陈述，并保留完整原件交付缺口，不将其写成已经独立回读的训练资格。固定dual反馈方向已另发布本地和HeptaRuntime Colab的完整有限数值记录，双方各2,129检查且自有云runtime释放确认；它仍未执行受控路径、HIA或owner采用。两个研究方向的范围见[并发增量第9节](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md#9-最后固定截止的研究与执行记录)。
+-
+-### 7.3 费用感知 Q16：修复方法，保留负结果
+-
+-[fee_aware_action_r0](fee_aware_action_r0/README_ZH.md) 使用相同 55 参数、31 因果前缀、预定五费率，没有新增或重选数据。每步独立结算乘子 `1+zy−κ|z|` 在 `0≤κ<1` 时的连续最优为 `z*=sign(2p−1)(|2p−1|−κ)₊/(1−κ²)`；κ=1 时为零。此式不适用于换仓费用或动作改变未来转移律。
+-
+-实现严格比较连续最优点相邻可行 Q16 格点的真实期望 log 效用；有向有理数区间无法分开时返回 ambiguous 并保留基线，不将 RNE 当成普遍最优。再以全部路径财富核验同一声明模型律下的 episode 改进。
+-
+-实际面板为 8,525 个局部决策、275 个策略—费率组合：6,600 个局部严格改善、1,925 个基线已为离散最优；220 个正费率策略均有同模型 episode 正改进。原完整风险区间上三组预定比较的统一正下界仍均为零个；对费用一致的全局基线，270 个不同策略对象的最坏上界为负。见 [RESULT_SUMMARY_ZH.md](fee_aware_action_r0/RESULT_SUMMARY_ZH.md)、[EXECUTION_R0.json](fee_aware_action_r0/EXECUTION_R0.json)。
+-
+-这关闭“有费动作仍沿用无费最优且未检查离散最优”的方法缺口，没有关闭真实条件律、全成本或 owner 采用。该批新增样本、独立风险证据、owner adoption 均为零；九类非交易成本未实测。并发风险研究有新样本，但费用感知动作改变了 31 前缀行为，必须重新绑定和计算路径/端点，不能直接继承旧动作收益或 native 资格。
+-
+-### 7.4 HIA 比较内核的实际资格
+-
+-[accept_net_gain.hepta](full_cost_risk_gate_r0/accept_net_gain.hepta) 输入六个 u64：非负 gain 标记、gain 高/低字、cost 高/低字、数值证据完整标记。两标记必须严格为 1，u128 gain 严格大于 cost 才接受。Host 将 gain 下取、cost 上取为 Q64；128 位越界拒绝，不能 wrap。
+-
+-本轮已真实完成 direct ELF 发射、Core admission、encoding check、独立 SafeCore 模型 all-input refinement；单函数/无环/无符号标量 profile 及 caller/loader/solver 假设见 [HIA_NATIVEVERIFY_ARTIFACT_R0.json](full_cost_risk_gate_r0/HIA_NATIVEVERIFY_ARTIFACT_R0.json)。资格只覆盖确切比较程序/产物，不覆盖完整 Python 风险计算、所有 HIA 程序或完整硬件行为。
+-
+-[HIA_PROTOCOL_R0.json](full_cost_risk_gate_r0/HIA_PROTOCOL_R0.json) 冻结 295 个去重用例；[实际评价回执](full_cost_risk_gate_r0/HIA_EVALUATE_WORKER_REPORT_R0.json) 中 baseline/candidate 为同一 artifact，工作负载完成、termination confirmed、outcome unchanged、adopted=false。外部成本未知，不提出性能或净收益优势；evidence_complete 标记不授予 owner 采用权限。
+-
+-完整原 measurement 已按17页取回且整件SHA一致。[保存件逐项审阅](full_cost_risk_gate_r0/HIA_QUALIFICATION_R0_ZH.md)核对 baseline native、candidate native、baseline VM、candidate VM 四条流，每条均295个返回、295个符合workload、0 mismatch；实际native合计590次，VM/reference合计590项，重复视图没有加算。425个输入word超过JavaScript安全整数上界，使用Python整数保真。原执行与只读核验已发布为 [`fa08798`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fa087980c0ea385d060dc6bc61687fdcbe4a598a)。
+-
+-### 7.5 原风险域到新费用行为的确定性桥
+-
+-[fee_aware_risk_bridge_r0](fee_aware_risk_bridge_r0/README_ZH.md)已在原j=0记录上完成一次冻结后执行及独立审阅，发布为 [`11ea42b`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/11ea42b10514a57e75357cbe83a58c5cd8bd6260)。8项护栏测试通过，主执行exit 0。原96个候选、五费率、275套31前缀行为、32条财富路径和全部480条映射被重新绑定；接受者使用原单侧域，未接受者保持完整域。
+-
+-原实验控制96候选中“接受且错误排除”的联合事件，概率上界为1/40。在对应同时覆盖事件上，对所有合法因果行为表，完整路径期望均可由两端点确定性包围；这一后处理没有新增统计检验或预算，也没有新增样本、拟合、native运行。未来完整episode还须在给定验证历史、策略选择和此前信息后遵守同一条件law；结论不是 `P(failure | accepted)≤1/40`。
+-
+-| 全部480条映射的比较 | 有正的有效域最坏下界 | 有负的有效域最坏上界 | 零值 |
+-|---|---:|---:|---:|
+-| 新策略 vs 同参数旧RNE | 8 | 376 | 96 |
+-| 新策略 vs 旧全局中点 | 230 | 250 | 0 |
+-| 新策略 vs 费用一致全局中点 | 230 | 250 | 0 |
+-
+-对两个全局中点基线，五档费率的原接受且正下界计数均为quarter/half/three_quarters的23/0/23；最高κ=1/200时，quarter由旧规则的0个正下界变为23个。此处比较的是同一原风险域上的新旧行为，不是多出23次统计接受。对同参数旧策略仅8个正下界，另外376个负最坏上界保持，不能宣称统一支配旧策略。
+-
+-九类非合约成本、真实N、实际forecast/有费行为机器资格及owner下一任务receipt仍为null；480条全部HOLD。已计入路径财富的合约费不能在后续总账重复扣除。完整结果以无损gzip保存，数学与数据审阅见 [INDEPENDENT_REVIEW_ZH.md](fee_aware_risk_bridge_r0/INDEPENDENT_REVIEW_ZH.md)。这关闭了“旧风险事件如何用于新行为”的具体方法缺口，仍需完成真实条件law、成本、因果使用和采用。
+-
+-### 7.6 对象任务细胞：继承编辑与真实HIA会话的有限进展
+-
+-截至固定截止，`object_tasks` 增量已连接直接构权、四项继承编辑、专用整数HIA后端和Python Session。11条手写生命周期规则生成264个整数参数，另有4个初态位；10个F32参数构成宿主执行的几何头。输入仍是调用者提供的语义对象、标签、边界框和明确Goal，对象筛选、版本、预算、反馈真值及设备动作没有因此变成HIA模型能力。
+-
+-继承编辑只改变 `(1,1,0,0)` 状态下 `no_effect` 的一次转移，允许重新观察；其余143个完整单步映射与父代point字节保持。这是明确指定的程序修补，尚未自动选择编辑位置或目标。生成的HIA机器代码执行整数guard、first-match、状态/输出/trace，Session显式接入对应NativeIntegerCell且错误不静默回退。
+-
+-原并发提交报告16个kernel、4,156次完整Step对照、8,192次序列转移，以及192对dense/HIA投影轨迹。六个固定脚本各16个变体，父/子完成48/96→64/96，提案96→128；新增16次完成全部来自首次确认无效果后第二次成功，另16次新增提案发生于最终失败场景。它说明有限脚本中的恢复行为及后端一致性，不能作为自然多模态、真实设备或全成本净收益。原九文件增量未随附生成模型/native库/完整资格与trace原件；本次只读源码及提交说明，没有重新执行或完成这些原件的独立保管复核。
+-
+-该路径没有修改Rust生产树，也未产生原CellOwnerJournal、七阶段协调器、独立Selection和不同NextUse的真实采用receipt。下一切片须绑定真实观察及后置条件来源、原effect owner和全部尝试成本。完整逐项边界见[并发增量第9.3节](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md#93-对象任务细胞构权继承修补与整数hia会话)。
+-
+-## 8. 七类分化细胞的下一研究与 HIA 开发
+-
+-### Perception：共享表示的真实价值
+-
+-[shared_encoder.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/shared_encoder.rs) 可共享一次编码的不可变 feature。下一切片固定一个实际输入任务、encoder artifact 和输出 schema，比较共享 encoder + adapter、独立编码器、冻结编码器；记录表示漂移、旧任务保持、总调用和缓存成本。
+-
+-HIA 先实现有界投影/归一化/小 adapter 的精确 ABI 与原模型对照；模型加载、来源、输入权限及 feature 身份由原 host owner 负责。达到自然输入成功率与复用门后再增模态，不把整套大模型原生重写作为前置条件。
+-
+-### Memory：事实保真、因果经验与 replay
+-
+-[memory_model.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/memory_model.rs) 的检索 readout 和 shared-terminal 已有基础。下一步让真实任务消费确切 publication，在删除、冲突、迟到 outcome、重启后保持原事实/provenance；对照原始检索、压缩摘要和无记忆行为，测经验干预是否改变行动。
+-
+-HIA 可覆盖有界 scoring/top-k、小 readout 数值核；事实冲突、删除/撤销仍由 Memory owner 裁决。选择性 replay 报告节省训练成本、稀有任务遗忘与旧事实可追溯性，不能用重放次数充当学习效果。
+-
+-### Prediction：校准条件律优先
+-
+-已有 Temporal V2、PhaseBelief、Gaussian 研究。下一轮冻结观测时钟、先验、训练/校准/未来评价边界，评价多时距 log score、校准、尾部风险、迟到/缺失观测及分布变化；保留适用的强 Bayes、EWMA、GRU/状态空间模型对照。
+-
+-PhasePair补充了保留跨时标后验相关性的具体研究路线。对照完整joint、每步边际乘积投影与单时标核，检查目标保持、相关性损失和实际预测效用。其HIA顺序为16格joint传播、观测更新、只读forecast、持久goal/checkpoint组合；先绑定Rust P32既定近似profile及独立16×16参考，再做对应机器资格。原四相资格不能代替这个复合状态的验证。
+-
+-[gaussian_pairwise_frame.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs) 使用 model label 绑定；host 须共同认证完整不可变模型 bytes、schema、runtime、frame 来源，拒绝“同标签换数值内容”。先补身份负例和 typed checkpoint，再验 HIA 误差、同 binary replay、冷恢复与 model-port 采用。并发新增 Gaussian 动作前 forecast 面板当前仍缺官方解析/编译/VM/native 资格，不能由已有观察滤波资格代替。
+-
+-### Control：适用风险域与真实成本下的行动
+-
+-现有 router 会 abstain 并只调用选中 child；本轮有费动作已修复局部目标。下一轮冻结条件律/风险集合及费用类别，使用费用一致强基线，比较固定/随机/学习路由；计入通信、排队、失败搜索和额外验证，排除多调用本身解释全部收益。
+-
+-HIA 顺序为已验证整数准入核 → 冻结动作比较核 → 有界 router/价值读出，每步保留独立 oracle。Planner 从有界候选序列和可回放预测成本开始；各 role 输出供原 owner 使用，不通过数值返回值自行触发 effect。
+-
+-### Action：一次可恢复的真实动作
+-
+-选择可观察结果且支持幂等键或原结果查询的任务，贯穿 proposal、原 effect admission、dispatch、外部 ACK、Outcome。测试取消、ACK 丢失、UNKNOWN 和重启；未知结果须按原 operation 消歧，不能把重发成功伪称原动作 exactly-once。
+-
+-HIA 实现有界动作编码、约束检查和小数值转换；外部调用、凭据、授权及结果真实性仍由既有 effect owner 管理。以不同动作造成的任务结果评价改善，不仅比较 proposal 文本或内部 loss。
+-
+-### Verification：数值条件与独立未来证据
+-
+-复用 evaluator、selection、metric profile 与全成本门。预先固定适用风险域、成本单位、N、失败处理和独立评价 owner；所有候选/失败搜索入账，保留子组失败和 HOLD。已有 D5 单侧统计域是可用条件证据，不是通用业务认证。
+-
+-HIA 逐步接入前提清楚的区间、整数和有限域核验。分别记录数值证明、外部前提认证、生产采用授权；拒绝错模型、错时钟、错 source、重复或撤销证据。给出误采纳率和有效不确定性范围，不由非零摘要推断可靠性。
+-
+-### Learning：不同 next-use，再改进改进器
+-
+-保留现有 Sparse Cell-history → eligibility → credit → candidate producer。使其在普通任务中消费真实 Outcome，经过独立 Evaluation/Selection，从新 run 冷加载改变后的 bundle；NoUpdate 同样完成 retained next-use。没有改变后的实际使用，不能宣称参数更新改善了 agent。
+-
+-随后为 Temporal/Phase 推导独立 typed eligibility/学习状态，以 BrainTrace/GLE 启发规则对照完整或截断梯度；比较受保护低秩编辑、row-QR、冻结和随机反馈。HIA 从有界更新算子/checkpoint 编解码开始，验证舍入、溢出、来源、replay 后接真实 owner，不能借用 Sparse 轨迹资格。
+-
+-针对新增保留训练的零接受，先核对原方向、各模态方向导数与步长范围，不预判失败原因。一个可检验的后继方法是在固定目标下求受约束局部方向：最大化 `∇Fᵀd−||d||²_M/(2η)`，同时对活跃质量约束要求 `∇L_mᵀd≤0`、保持保护编辑子空间并限制步幅。此为工程研究提案；线性化可行不保证真实非线性质量保持，仍须原完整law、实际候选前向、冻结保留门和付费回滚。若没有有益可行方向，保留原参数是合法结果，不能通过放松质量阈值冒充方法成功。
+-
+-## 9. 真正 RSI 的验收链
+-
+-第一层是 **changed artifact → 独立选择 → changed adoption → 不同下一任务实际使用**。保存旧/新内容身份、原 selector receipt、新 run 冷加载、实际 step 与 cutover/任务 publication；同一 artifact 的重新评价、retained model、资格驱动不能冒充 changed adoption。
+-
+-第二层是 **不同使用 → 独立未来结果改善**。在匹配预算和任务条件下比较旧/新版本，加入冻结学习、置乱/错时反馈、删除经验和强基线；计入发现、失败、训练、评价、部署、迁移、恢复及推理成本。允许且完整记录退步、无可接纳候选和回滚。
+-
+-第三层是 **改进器本身的改进**。θ 表示执行模型，φ 表示候选生成/训练/编辑策略；改变 φ 后，旧/新 φ 从相同起点、相同新任务、相同完整预算产生后代。至少比较 `(旧φ,旧θ起点)` 与 `(新φ,旧θ起点)`，再跨不同 θ 起点复核，排除起始模型、额外计算或人工修复解释结果。
+-
+-评价改进器在未见任务上产生可采用净收益的概率、幅度、成本、回退率及多代保持。新 φ 只在用于选择它的任务上更好，只能视为选择结果；不能由同一次评价证明递归能力。本会话外部助手写代码、证明、提交 GitHub 属于研发工作，不等于 Hepta 自己完成这个过程。
+-
+-有限多代正结果只能支持指定分布/预算下的递归改进能力，不能证明无界自我提升或全任务支配。采用门仍需允许继续取证、风险约束下回退或明确停止无效搜索。
+-
+-## 10. 优先级、阻塞项与闭合证据
+-
+-| 顺序 | 实际缺口 | 最小闭合产物 | 当前状态 |
+-|---|---|---|---|
+-| P0 | 完整风险域/全成本/有费动作条件方法 | 冻结输入、严格区间、负例、原始执行、独立复核 | 本轮条件参考与方法修复完成；真实成本/采用未闭合 |
+-| P0 | HIA u128 准入比较核 | 源/ELF 绑定、Core/encoding/refinement、真实向量运行 | 指定 profile 完成；host 风险认证/owner 采用另验 |
+-| P0 | Circuit V2 写入时间倒退 | 三文件真实 Rust diff、Mac 编译/测试、只读 replay 不回归 | 已修复并推送；目标10/10、包级169/169、fmt字节不变；不外推全workspace |
+-| P1 | 普通任务 Cell/worker/effect 接线 | 原 reservation、固定调用链、实际 receipt、取消/冷恢复 | 待纵向验收；已有 opt-in owner 不能一概记为未实现 |
+-| P1 | Gaussian 完整模型身份/typed state | 同 label 异内容负例、确切模型/frame、持久读取/恢复 | 数值与映射研究已有；host/owner 边界待闭合 |
+-| P1 | 本轮候选绑定适用风险证据/成本 | 原覆盖事件到新行为的端点、费用账、明确 N、强基线/未来评价 | 确定性桥已完成；真实条件law、成本/forecast/采用仍开放 |
+-| P1 | 七阶段学习到 changed next-use | 真实阶段 owner、独立选择、新 run 冷加载/任务结果 | coordinator/历史来源已有；普通闭环与改善待实证 |
+-| P2 | 非 Sparse 信用与状态迁移 | 每核真实 eligibility、数值资格、typed migration、lineage | 不能用 Sparse readout 替代 |
+-| P2 | 有界并行与统一资源账 | 多 activation/Join、claim 竞争、总账/未知结果恢复 | V2 已有持久单后继基础 |
+-| P2 | split ports/路由切换 | 七步真实 owner receipt、parent fence、Final-use、route CAS/回退 | ledger/部分迁移已有；启动 ports 未安装 |
+-| P3 | 表示复用、长期可塑性、真正 RSI | 同预算未来任务、因果干预、跨代改进器、完整负结果 | 开放研究，不由本轮数学/native 资格自动关闭 |
+-
+-先建立可核验任务与费用，证明一次真实采用，再扩大内核/并行/结构塑性，最后评价改进器。研究、数值核、宿主接线可并发；相互依赖的采用步骤必须消费前一步真实产物。
+-
+-## 11. 下一轮的具体执行约束
+-
+-本轮已核对并复用并发 risk_boundary、Gaussian/current134、marked-event NDU 产物，并完成费用感知行为的绑定和端点重算。已有风险方案 j=0 的 1/40 预算已用，新增统计验证须从 j=1 开始；已完成的确定性后处理不再领取预算。新有费行为的真实机器资格仍须独立核验，不能把旧无费 RNE 同格证明搬到有费效用差。
+-
+-针对下一候选，预先冻结校准后的完整条件律/可信集合、费用模型、Q16 行为和比较对象，再收集未参与选择的未来数据。若保留包含最优锚点的全风险域，应接受统一严格正改进可能不可达；可研究有独立证据的较小适用域、风险受限平均收益或不同任务目标，但不能事后改域冒充原目标已通过。
+-
+-每个工作单元限定为“明确假设 → 推导 → 可运行实现 → 正负对照 → 真实结果 → 下一修订”。一次长实验只回答其预定问题；时长不能代替方法修复与独立验收。新统计证据也不能替代真实成本或下一任务使用。
+-
+-计算资源优先通过 HeptaRuntime 使用 Colab/Kaggle；几秒级精确检查可本地执行。GPU/长时训练绑定 runner、源码、输入、预算和恢复位置；状态 UNKNOWN 的作业按原 operation 查询。只有实际分配、运行及结果回收后才写 completed，外部成本 unknown 时保留 unknown。
+-
+-本报告没有创建定时续研任务，没有用一次 40 小时作业代替方法论工作，也没有宣称已连续完成 40 小时或全部 blocker 闭合。发布绑定本文件、代码、冻结协议、实际原始产物和开放的 owner/风险/成本项；后续以新版本证据更新对应闭合状态。

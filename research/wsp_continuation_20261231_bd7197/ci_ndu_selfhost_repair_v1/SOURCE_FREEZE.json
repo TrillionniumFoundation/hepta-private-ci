@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.ndu-ci-default-selfhost-route.source-freeze.v1",
+  "base_commit": "a5078eea979cd1de7a67044d495a855c4f8968af",
+  "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "source_eligibility_only": true,
+  "scientific_execution_admitted": false,
+  "profile_gate_modified": false,
+  "ci_budget_modified": false,
+  "files": [
+    {
+      "path": "APPLY.patch",
+      "bytes": 30271,
+      "sha256": "e8c97fcf7d569f961c99b10e327df88df9aaf0737a7e764aae2d4372d38066a1"
+    },
+    {
+      "path": "BASE_BINDINGS.json",
+      "bytes": 7230,
+      "sha256": "73e4566f8f0998c96457041e639628468a1a81368e387bab6fb47c10db6cb3b2"
+    },
+    {
+      "path": "basis/Hepta/tools/qualify_hia_selfhost.py",
+      "bytes": 63776,
+      "sha256": "09160d19c49d537af90df8f22e9649699e5b40f8bcade96556c4ed5cc62c800d"
+    },
+    {
+      "path": "basis/private-ci/.github/workflows/hia-ndu-bridge.yml",
+      "bytes": 15270,
+      "sha256": "8091822d68435279de14c3280ce7e565afc6a7ab27defe5a28a2903a08e231b0"
+    },
+    {
+      "path": "basis/private-ci/AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "path": "basis/private-ci/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "bytes": 898,
+      "sha256": "71ad698e4842e31eb73ca822f9049a9d6d9c9036248e750e53d1a5e6adad1678"
+    },
+    {
+      "path": "basis/private-ci/codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 1224,
+      "sha256": "2120eafdbcc6ffd08e5da3de0834b6db99d26e0290d677b7c5479888490e3874"
+    },
+    {
+      "path": "basis/private-ci/codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 2138,
+      "sha256": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8"
+    },
+    {
+      "path": "basis/private-ci/codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 6076,
+      "sha256": "7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4"
+    },
+    {
+      "path": "basis/private-ci/hia/build.py",
+      "bytes": 47510,
+      "sha256": "ec6e355a7ae419e85950e8782e389fa522b68cf453eb23bedeaf6a3011a4af9a"
+    },
+    {
+      "path": "basis/private-ci/hia/cargo_owned_build.rs",
+      "bytes": 6925,
+      "sha256": "e672b826587b2e61eddfd6a903809fb09cb7a36be3d04455e16b1bd7fcb769bb"
+    },
+    {
+      "path": "basis/private-ci/hia/cargo_owned_object.rs",
+      "bytes": 8295,
+      "sha256": "439e013779cb242ed7071756bfef8173a24a5785ddf651e6ef4c9365f637c728"
+    },
+    {
+      "path": "basis/private-ci/hia/fd_build.py",
+      "bytes": 11010,
+      "sha256": "95cfe947b9ec72518a5050833af7fe3af70d9606b804106e9688af8f7e124f13"
+    },
+    {
+      "path": "basis/private-ci/hia/native_archive_backend.py",
+      "bytes": 14260,
+      "sha256": "4dcfdcc6eca4ab387195d785c6476d7c161f215ff270fffd9c481e1d2a40e609"
+    },
+    {
+      "path": "basis/private-ci/hia/native_elf_naming_backend.py",
+      "bytes": 14908,
+      "sha256": "c3ce48d830d0d8e4adaea374d7d891015c3ca93701d8f85b4e5760e7e5738823"
+    },
+    {
+      "path": "basis/private-ci/hia/native_elf_shared_backend.py",
+      "bytes": 17413,
+      "sha256": "edf41843ccb1e731575f174b365063cb60375be2cdb9e4711ba0300994dabd80"
+    },
+    {
+      "path": "basis/private-ci/hia/native_source_preparation.py",
+      "bytes": 25390,
+      "sha256": "4006ec35c1a67097ec3dbb8d5e60986727666668cc3806bfa701b53a9e5460ee"
+    },
+    {
+      "path": "basis/private-ci/hia/owned_allocator_backend.py",
+      "bytes": 8642,
+      "sha256": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab"
+    },
+    {
+      "path": "basis/private-ci/hia/qualification_custody.py",
+      "bytes": 14838,
+      "sha256": "ea5861b42b006b7e84fef345018aedbedee8d6e2b6b351a9658ce31d7c5cb4af"
+    },
+    {
+      "path": "basis/private-ci/hia/tests/test_current_build_admission.py",
+      "bytes": 8029,
+      "sha256": "8f0bbd9696ac7301019a41c730d8e096f0859d66b6d5af0c21ddd44f33840210"
+    },
+    {
+      "path": "basis/private-ci/hia/toolchain.json",
+      "bytes": 6638,
+      "sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6"
+    },
+    {
+      "path": "basis/private-ci/tools/hia-ndu-bridge/Cargo.toml",
+      "bytes": 755,
+      "sha256": "2510f72755bbfa3717c2b4a8628c619eede7aefe4369bbcd82c21f95137965a0"
+    },
+    {
+      "path": "history/FAILED_ROUTE_LIMITATION.json",
+      "bytes": 850,
+      "sha256": "760e93920276bf7009fe9c1c489411e7e42fe1c844da933129f379b8424c425c"
+    },
+    {
+      "path": "history/WORKFLOW_RUN.original.json",
+      "bytes": 16848,
+      "sha256": "cacb005d40a611c2d84ecd558610e4c6c5ec54d142b74b700c1e2395e207aac4"
+    },
+    {
+      "path": "PATCH_SCOPE.json",
+      "bytes": 1349,
+      "sha256": "557e3ce943debf2a3f5b3c684f231968622dcd60424aa79d92b67f139fa006c8"
+    },
+    {
+      "path": "patched/.github/workflows/hia-ndu-bridge.yml",
+      "bytes": 14573,
+      "sha256": "168fca23866ca8a81a4d4aa4b5a33ccaa8ab7a6a9a5ae3e7f6e3771ea690bc17"
+    },
+    {
+      "path": "patched/hia/ndu_bridge_selfhost_custody.py",
+      "bytes": 13630,
+      "sha256": "a842a5fa390627bc85b1f3a38e5d0054d69b45e4d8e36ee171aa5657b6b396e9"
+    },
+    {
+      "path": "patched/hia/tests/test_ndu_bridge_selfhost_custody.py",
+      "bytes": 12260,
+      "sha256": "ce52261ee476b244dc1dd9369bd7ee5bfe1165c8b288646e338ab675c33a33ca"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 3348,
+      "sha256": "a88b78f6bf6f1223245e2832ea032626501e44c442b6e226c8fedecf4257b97d"
+    },
+    {
+      "path": "SOURCE_REVIEW.json",
+      "bytes": 795,
+      "sha256": "a95c439a0589217226563801c9f571afc8ba25ed1d447d7718e61f185d7cc43f"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 4134,
+      "sha256": "a35ea852c8a1ba4b4e702af1c98d242fdc1fe46147488f4ba9de4bacce242046"
+    }
+  ],
+  "files_count": 31,
+  "total_bound_bytes": 401802
+}

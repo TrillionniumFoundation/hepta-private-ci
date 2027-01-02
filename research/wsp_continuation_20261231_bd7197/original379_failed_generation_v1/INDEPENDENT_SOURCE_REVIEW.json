@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.original379.raw-ieee-u2432.independent-source-review.v1",
+  "review_pass": true,
+  "source_eligible": true,
+  "source_freeze_sha256": "909754884d25d0484c2da5cabe689bd8a900a401b35e6ac1c7f5a75614c0fff3",
+  "source_tree": "e6725d427d435f5ee91964e8372a912ed9015052",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE.json",
+    "git_blob": "5ac0cfb59de4abf81cb46948b33bc28e489288f7",
+    "bytes": 8717
+  },
+  "scope": "Static author, original integer helpers, full integer proof, raw IEEE ABI, original379 binder/extractor, independent reference, fixed21 plan, and generation-only lifecycle.",
+  "generation_only_source_eligible": true,
+  "actual_source_generation_admitted": false,
+  "scientific_execution_admitted": false,
+  "actual_input_qualified": false,
+  "actual_generated_Core_reviewed": false,
+  "compiler_VM_native_qualified": false,
+  "production_adoption_admitted": false,
+  "reviewer": "shadow_resume",
+  "independent_readback": {
+    "tree_leaves": 31,
+    "total_bytes": 492540,
+    "freeze_bindings": 29,
+    "freeze_bound_bytes": 476591,
+    "manifest_members": 30,
+    "manifest_bound_bytes": 485308,
+    "all_file_size_sha256_git_blob_matches": true
+  },
+  "execution_this_review": {
+    "author_calls": 0,
+    "Core_generation_calls": 0,
+    "reference_calls": 0,
+    "packet_algebra_calls": 0,
+    "private_input_decodes": 0,
+    "Python_source_imports": 0,
+    "Python_AST_or_compile": 0,
+    "Node_source_parse_or_check": 0,
+    "SDK_calls": 0,
+    "H_process_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "model_or_solver_calls": 0,
+    "fixture_calls": 0,
+    "git_ref_mutations": 0,
+    "method": "Read frozen Git text; parse manifest and existing Core JSON as data; independent byte hashes; manual mathematical and control review."
+  },
+  "findings": [
+    {
+      "id": "IEEE_SCALE",
+      "status": "PASS_SOURCE",
+      "detail": "Finite F32 is signed n*2^(q-149), n<2^24,q<=253; finite F64 is signed m*2^(r-1074), m<2^53,r<=2045. K=1223 makes every product and margin integral. Subnormals and signed zero are handled without FPU operations; NaN/Inf and negative nonzero margins/posterior features are rejected. Strict-positive RMS rejects either zero sign. Input bytes are never rewritten."
+    },
+    {
+      "id": "ORIGINAL_PROTECTION",
+      "status": "PASS_SOURCE",
+      "detail": "P-Q=2^1223*sI and P+Q=2^1223*V. Test D*P >= D*(Q+M)+99*(P+Q)+196*D*2^149 is exactly the original gamma99/TINY inequality with D=2^53-99. TINY is neither dropped nor replaced with one. The F64 absolute-word limit at exponent1023/fraction9007 is exactly the IEEE subset within 1+2/10^12."
+    },
+    {
+      "id": "WIDTH",
+      "status": "PASS_SOURCE",
+      "detail": "Protected RHS and all its nonnegative partial sums <2^2302. Full centered original-parent cost scaled by2^1223 <2^2383. Both fit2432 bits; these are type-domain bounds, not measured private-array maxima. Mantissa product and absolute-difference paths remain below their final nonnegative term bounds."
+    },
+    {
+      "id": "HELPERS",
+      "status": "PASS_SOURCE",
+      "detail": "Nine pinned old helpers were read in full as IR data. zero_words/get32/put32 remain unchanged; set/copy/add/sub/cmp loop constants8->38 and mul digit16->76 are the only planned numeric edits, with exact function/call renames. Carry/borrow detection and terminal nonzero-carry rejection are preserved. Generated helper identity remains an actual-generation check."
+    },
+    {
+      "id": "SHIFT",
+      "status": "PASS_SOURCE",
+      "detail": "76 base2^32 digits, low shifts0..31 and high shifts1..32; OR combines disjoint portions. Nonzero destination outside0..75 returns3 before that write. Source copy-back only after complete scan. The disjoint source/register10 invariant holds for all authored call sites and the fixed helper case; this is not a general arbitrary-base shift API."
+    },
+    {
+      "id": "PARENT_AND_STRUCTURE",
+      "status": "PASS_SOURCE",
+      "detail": "Candidate old48 words equal current bit-for-bit, including negative zero. Parent may have different old48 and has zero posterior values; all three fields are numerically centered. Candidate/current posterior pairs enforce a=2*x>=0 and finite-word upper bound. Budget is2*sum R*abs(candidate_row1-parent_row1), preserving original old_cost. Parent!=current constructive positive case has cost2, not0."
+    },
+    {
+      "id": "COMPLETE_OUTPUT",
+      "status": "PASS_SOURCE",
+      "detail": "Exact148864B input and231296B output. Shape/header rejection precedes every output write. Initial zero covers28912u64 words. All354 rows are processed even when math false; output has355 complete comparisons. Success clears496u64 words from128 through4095 and zeros header scratch-pass104. Header112/120 remain zero. Domain failure/overflow/trap/ABI/unknown requires whole-output discard, not partial379 acceptance."
+    },
+    {
+      "id": "ABI",
+      "status": "PASS_SOURCE",
+      "detail": "Pinned329f borrowed-byte source supports loans plus scalars withu32 return and distinct mutable ranges;231296<1MiB. Core document has no nominal exports. Four future qualification-only foreign_buffer_exports are separate from the single field business entry. Live buffers, real compiler/verifier/ABI checks and full packed ABI status remain future gates."
+    },
+    {
+      "id": "BINDER",
+      "status": "PASS_SOURCE",
+      "detail": "Independent raw-F64/F32 and rational binder reconstructs original379 names/origins/constants/12 coefficients, a0/cost/Hessian/old_cost and current old48 words. All354 row IDs/order/roles/signs/margins and48 RMS values are tied to raw words. Domain equality does not authenticate provenance; actual archive/domain/candidate SHA admission is still required. Candidate selection is not performed."
+    },
+    {
+      "id": "EXTRACTION",
+      "status": "PASS_SOURCE",
+      "detail": "Unchanged Stage A adapter pins all30 archive members and9 data inputs, full current and original-parent identities. Stored posterior NPY bytes are copied; old features/RMS/margins use the original JSON->binary64 path then exact rational equality. Whole384 mixed TRAIN carrier, including lexical labels/latent fields, is parsed but no score/filter/fit is called. This is future paid decoding, not zero work."
+    },
+    {
+      "id": "REFERENCE_AND_CASES",
+      "status": "PASS_SOURCE_PLAN",
+      "detail": "Independent reference uses exact scaled integers, reconstructs P/Q from net and absolute sums, and returns deterministic full expected bytes. Fixed plan18 field cases has10 complete (3pass7mathfalse),6 unsupported discard,2 shape-unchanged, plus3 full-buffer helper overflow cases. No case or oracle has been materialized or executed by this review."
+    },
+    {
+      "id": "GENERATION",
+      "status": "PASS_SOURCE_ELIGIBLE_ONLY",
+      "detail": "Fixed create-only root, actual Node path/version/hash before/after, no NODE_OPTIONS/NODE_PATH, actual cgroup<=1CPU/256MiB andnice>=15, exact freeze/review/admission, one fixed author attempt. V8 context timeout<=8s within10s work-trigger; Root20s external bound andCPU15/16 are required separately. Core<=1MiB withfsync/directoryfsync/readback, source andNode posthash. Expected20 functions (9+11), no exports, three exact old helper objects and six mechanical widened objects. No HIA VM/compiler is run in generation."
+    }
+  ],
+  "generation_conditions": [
+    "Root creates exact new source root and verifies all31 original bytes; no reuse of an old UNKNOWN or output namespace.",
+    "Bind actual Node realpath, executable bytes/SHA/version, external20s andCPU15/16, oneCPU/256MiB/nice15, actual source-review and admission bytes.",
+    "Use the exact frozen generator/author/upstream Core. Admission generation=true and science=false; one attempt only.",
+    "Keep whole generated_once, admission, both full streams and authoritative external terminal even on failure. A result JSON without exit0 is insufficient.",
+    "Independently read actual generated Core, all20 functions, CFG/types/ISA/ABI and9 helper derivation before any qualification."
+  ],
+  "future_scientific_gates": [
+    "Actual finite21 fixture byte/oracle freeze and new owner/normal profile/fuel/native resource limits. Planned2compile/42VM/42native are not executed counts.",
+    "Separate exact original Stage A/domain/private raw inputs and at most2 predeclared candidate descriptors; no sample, label or field selection by this module.",
+    "All379 packet algebra and independent reference costs counted separately; no arbitrary rational-domain or changed protection/budget substitution.",
+    "Official baseline-VM _value_observation projection and candidate/native parity follow Guard48 R2; unsupported discard does not waive full VM/native observation equality.",
+    "Reference expected bytes, standard buffer hashes/observations and actually read native raw output are distinct custody claims.",
+    "Any owner integration retains typed-head/epoch/generation/CAS and original AlwaysRestore; no acceptance/adoption authority is added."
+  ],
+  "limitations": [
+    "No generated Core has yet been verified, compiled or run; static source PASS does not establish target ISA/type/CFG/borrow acceptance.",
+    "The10970457 loop-body upper bound is a source counting bound, not total Core instructions, measured cost or a guarantee of fitting future SDK fuel/time.",
+    "Generator10s due checks are work checkpoints, not asynchronous hard termination; the actual external20s cap must be bound.",
+    "Fixed original byte pins and repeated hashes are custody checks, not atomic protection against arbitrary concurrent filesystem mutation or an OS sandbox.",
+    "Numeric origin equality in the binder does not supersede exact original raw artifact provenance. No caller boolean authenticates a saved source.",
+    "Actual NumPy/Torch rounding/backend assumptions, ACT/NDU/financial value and production checkpoint changes remain outside this source qualification."
+  ],
+  "blockers": [],
+  "history_preserved": [
+    "Original incomplete author2fed3d014f23a9e330cbc3d395a7088ca02f545e",
+    "Unexecuted extra-parent-equality draftfd7d51184285932d22e3f9aad59d76097e5134fb",
+    "Old Guard48 results and failures remain separate"
+  ],
+  "supporting_files": [
+    "SOURCE_CLOSURE.json",
+    "REVIEW_ZH.md",
+    "GENERATION_ONLY_GATE.json"
+  ]
+}
