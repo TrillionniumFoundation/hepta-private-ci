@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.hcsn.forced-stability-independent-review.v1",
+  "reviewed_theory_sha256": "dbe20ee0de8362126ac43ede7fdf030f97f120f1e3674ada802338d2bbfbcbd2",
+  "reviewed_source_commit": "2004907ad3f061f9613e60d1edf00ca3111845e4",
+  "checked_sources": [
+    {
+      "path": "tools/hcsn/leased_stem_20261230/model.py",
+      "bytes": 15886,
+      "sha256": "886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1",
+      "git_blob": "c3feaf2f06fb22f424b668a4c3076c7284ff2ba9"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892"
+    },
+    {
+      "path": "tools/hcsn/theta_memory_20261229/memory.py",
+      "bytes": 13747,
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+      "git_blob": "b65e4ad9439284301ed2e1b6d898b758874d5517"
+    }
+  ],
+  "core_theorem_confirmed_error": false,
+  "review_scope": [
+    "Exact real-arithmetic triangular flow and unit-box invariance",
+    "Complete infinity-norm contraction including ready-to-boundary coupling",
+    "Uniform finite-layer old-state Lipschitz cascade and nilpotent matrix bound",
+    "Physical elapsed-time necessity and sufficiency for universal full-memory initial-condition forgetting",
+    "Conditional parameter disturbances and finite precision / feedback restrictions"
+  ],
+  "required_wording_change": {
+    "section": 4,
+    "text": "fixed finite readout outputs converge",
+    "issue": "Only the difference of the two same-input output sequences converges to zero; an arbitrary bounded external forcing may have no limit.",
+    "counterexample": "Set each residual output weight and bias to zero, retain an input projection that copies x[0], and let one readout select that hidden coordinate. The admissible common forcing x_n[0]=(-1)^n yields outputs (-1)^n, while the difference between two runs is identically zero. No model execution is used.",
+    "replacement": "For fixed finite readout, the difference of the two output sequences tends to zero, subject to equal or unread differing receipt features; neither individual output sequence is asserted to have a limit."
+  },
+  "minor_explicit_conditions": [
+    "State Q_0 in [0,1]^(4K) when claiming the memory unit box is invariant. The forgetting formula itself holds for any finite memory initial values.",
+    "The receipt-conditioned readout caveat should cover both the receipt value and the separate exact_receipt-and-receipt-zero indicator feature."
+  ],
+  "no_claims_added": [
+    "No numerical roundoff certificate",
+    "No global closed-loop stability certificate",
+    "No source qualification transferred to changed weights or native kernels"
+  ],
+  "new_model_imports": 0,
+  "new_forward_steps": 0,
+  "new_native_calls": 0,
+  "new_qualification_tests": 0,
+  "existing_source_lock_sha256": "a36d95fe9c4dd1b9b424cdc198f64d4ff94aeda6b235df8697b3e2844cc001bc"
+}
