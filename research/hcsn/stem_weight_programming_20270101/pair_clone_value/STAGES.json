@@ -1,0 +1,401 @@
+{
+  "actual_verification": "Sequential git apply --check + apply; all 22 exact final tested files matched.",
+  "base_commit": "5d7cd63d0b8b4fa4c33e41bc99dfe81def5be0a2",
+  "intermediate_build_claim": "No separate intermediate compilation; new modules/fixtures and registrations arrive together.",
+  "order": [
+    "A_program_clone_support",
+    "B_pair_clone_genesis",
+    "C_owner_genesis_binding",
+    "D_pair_clone_continuity_tests",
+    "E_pair_clone_source_refusal_tests",
+    "F_pair_clone_cold_recovery_tests",
+    "V1_pair_value_production",
+    "V2_pair_value_tests",
+    "G_clone_value_interaction_test"
+  ],
+  "publication_rule": "A-F, V1, V2, G in this order; after-images preserve earlier stages.",
+  "rust_tests_rerun": false,
+  "scope": "Two same-model shadow children share one past; no cutover, duplicated resource budgets or authority.",
+  "stages": [
+    {
+      "added_lines": 317,
+      "changed_lines": 317,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/A_program_clone_support/codex-rs/hepta-neuron/src/program_cell.rs",
+          "after_git_blob": "c94d7e219df4ca5354c9f0808a54210c4f51f746",
+          "after_sha256": "a18bdc3f0584d4f025ca37c8875746695009bf2abd3bca9b07a99e64bf8415c6",
+          "before_git_blob": "3c3c3cf0653fd7c3d0e165f13efb1d80911f7de9",
+          "before_sha256": "9c5a891ef8904d57baacecbb1d91d9c8291bf28f547b44c0ea3f08fc93ebf4db",
+          "bytes": 12177,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/program_cell.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/A_program_clone_support/codex-rs/hepta-neuron/src/program_cell_clone.rs",
+          "after_git_blob": "b2986e5dbd0a83910781109521d4f8a20a6560ff",
+          "after_sha256": "22a25e840c70992e5ce40b8049d08b62dd4d8f5b7f898fa54d69fd1ac1575b63",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 4527,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/program_cell_clone.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/A_program_clone_support/codex-rs/hepta-neuron/src/program_cell_clone_tests.rs",
+          "after_git_blob": "0f72b5e7e75a01d0c751f76c5fc430139891317c",
+          "after_sha256": "e2843c2e1a18a98485a5b56d46c4e375a73a2a084b0906bedef58aa883c3fd01",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 6143,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/program_cell_clone_tests.rs"
+        }
+      ],
+      "name": "A_program_clone_support",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/A_program_clone_support.diff",
+      "patch_sha256": "cfb8788a0897d8c5ed0aa2a99f9c1f42e15be6dd0c006094fa9497c5da7430c6",
+      "purpose": "Private exact Program codec/rebinding and tests; no value API dependency.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 378,
+      "changed_lines": 378,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/B_pair_clone_genesis/codex-rs/hepta-neuron/src/phase_pair_program.rs",
+          "after_git_blob": "4b920de95f6792d9e81d2e585b1f6c20e284e519",
+          "after_sha256": "25c635fb3c12d8cab57fe8829b49b155aae0734f2518e5873279c72440b34b30",
+          "before_git_blob": "d13b2421c20eef040d7111f41107e420d69d7138",
+          "before_sha256": "7cd5871abea06743d2e740216fdf534514f393d05d8db0b7bde46d530c0da771",
+          "bytes": 12399,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/B_pair_clone_genesis/codex-rs/hepta-neuron/src/phase_pair_clone.rs",
+          "after_git_blob": "740ad0261190ff81bf949ce58007546943a8c3b2",
+          "after_sha256": "0a00460638d8304e6e489aab43dcf2a844386a47dca1fe6304fbc503a3be0343",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 15128,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/phase_pair_clone.rs"
+        }
+      ],
+      "name": "B_pair_clone_genesis",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/B_pair_clone_genesis.diff",
+      "patch_sha256": "6f01861b2afec6e3b0dc7fb2da974938865837baacbf1520fbb7ac1c452fb825",
+      "purpose": "Full Pair clone payload and strict target compatibility; original Pair math unchanged.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 157,
+      "changed_lines": 161,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/lib.rs",
+          "after_git_blob": "9ebbe29751c4df8779887219be384c239b2716a8",
+          "after_sha256": "74ad4bffabfc27a95cfb8b44c7b33570413979ae35bdc1757e2399103997930e",
+          "before_git_blob": "1e997429026dc8515a19e9207bcfdab31871a5fe",
+          "before_sha256": "407393a0834a90674b3e51bdac0a11d2821225a1a83c1b3238d544d2369081ab",
+          "bytes": 22211,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/lib.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/cell_journal.rs",
+          "after_git_blob": "c3fe51fdf0ef271f8a496b84064a15fcf1bd737f",
+          "after_sha256": "8020c865b1ddf5f193dcb04a59205c13f65e17eaa7e23bcacf9ebedd46ea8f71",
+          "before_git_blob": "b1ce54332cfcccf8b5de474eb38bd4469cd26faa",
+          "before_sha256": "c2e8df2b7baefde05a3fd149c8ae64b9c82d597c0dec6c7d57b1458265064dab",
+          "bytes": 21503,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+          "after_git_blob": "accca6f6e2add8628b596ddaa3c2ae194e339c4f",
+          "after_sha256": "ae6d9e97c0ba5459dbe78f263cda4332962631a9a45b4df38a5096822a89ef47",
+          "before_git_blob": "33987623a3ea57c68602a0f3c08f225e8d2fd2bc",
+          "before_sha256": "9f377c31394574d42e596cc44ee8b0a70c347fc33ded7f2a59e7a79f1c23c274",
+          "bytes": 9986,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_genesis.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs",
+          "after_git_blob": "54e6b00c06fe4cb429e32df2e17c8a59a3f1f2ca",
+          "after_sha256": "2db4cd96a420c7a7472b625010f38fe88f88c167d16baca3a24c861f7af2f5af",
+          "before_git_blob": "e58d189ddf58ee9d680991ceda21f8a97cd97cfc",
+          "before_sha256": "5a36ee9fa1c92b4eaf16855fca383b31bc897b959af78cbef0939a31410725bd",
+          "bytes": 5270,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs",
+          "after_git_blob": "159aaad8011e5569914bb0c9fcc2ed9d88db9f54",
+          "after_sha256": "ec962d92d6808a8b3c95830f80b66440ca8e7cb59aa70820ce6895db86e739b0",
+          "before_git_blob": "6a24d3d448cd62c8c475e788137120177ed2f635",
+          "before_sha256": "cc2595ed22aeeaf919bc278b0dbdb66ebb3e508f6e2792a22950fe3c0f21fbe1",
+          "bytes": 5554,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+          "after_git_blob": "8ea991aa7b7efda8f443e53888866faa3dda8435",
+          "after_sha256": "f3363b19cea630f6ef9ec74795c500ad38a1cc20d53c8ffdc568437cb13ab91f",
+          "before_git_blob": "effca5ccb9950f7a23cd77f58164dd7003e8c7ca",
+          "before_sha256": "baefcbc894e6e32ae0349775bcab64409f9cbb80fa5fa27d7e6b1215a396c8a4",
+          "bytes": 6811,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/C_owner_genesis_binding/codex-rs/hepta-neuron/src/cell_journal_pair_clone.rs",
+          "after_git_blob": "94e0f1f59adce2bdcc0eae8137768a63cce3a9ee",
+          "after_sha256": "8d0ac401a845e5760be40b1806f5cb9f9eb7f49af8174eda5e9a2c3dc92d5738",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 5562,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_journal_pair_clone.rs"
+        }
+      ],
+      "name": "C_owner_genesis_binding",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/C_owner_genesis_binding.diff",
+      "patch_sha256": "069b69cc8c2a2d59cce2dfb990b6262ec7c537a62213a6d4f27668dce1e9fb62",
+      "purpose": "Owner/witness prepare/open/reopen and receipt dispatch; shadow clone only.",
+      "removed_lines": 4
+    },
+    {
+      "added_lines": 423,
+      "changed_lines": 423,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/D_pair_clone_continuity_tests/codex-rs/hepta-neuron/src/cell_phase_pair_journal_tests.rs",
+          "after_git_blob": "70449c37f92549d3c0e95431f95c98ce5e19dafa",
+          "after_sha256": "00db64c561228762c53be55fb97b51038478d78b0c581d3f26290f7d7006c43c",
+          "before_git_blob": "66bc6d2cb7c539fb9234ec4fa5bd19640149d546",
+          "before_sha256": "c51919b9bd1c91ddbd3329e545e6f9651afd07a005e5c6f6f437ab85c86930b6",
+          "bytes": 21434,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_journal_tests.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/D_pair_clone_continuity_tests/codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "after_git_blob": "49aa2f37eb495e127f88e8fce1695743895b31c6",
+          "after_sha256": "dc21a5e3a7c053f20235f56625ac8de50ca5d9ed2717e777bf017c50c3308e82",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 13218,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs"
+        }
+      ],
+      "name": "D_pair_clone_continuity_tests",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/D_pair_clone_continuity_tests.diff",
+      "patch_sha256": "f22e3b8e6a94ff927e0ee88c0fc0d158d35fe5dea001d154c4e701b041a8d5f3",
+      "purpose": "Real owner continuation and cold replay; registrations arrive with their source.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 319,
+      "changed_lines": 319,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/E_pair_clone_source_refusal_tests/codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "after_git_blob": "881f5c2399997e3a88be2b822b27246bc081dbb9",
+          "after_sha256": "4007ff91bd81271e56a509631d52377092aec6109fc53c5e6e193c0808e89392",
+          "before_git_blob": "49aa2f37eb495e127f88e8fce1695743895b31c6",
+          "before_sha256": "dc21a5e3a7c053f20235f56625ac8de50ca5d9ed2717e777bf017c50c3308e82",
+          "bytes": 13287,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/E_pair_clone_source_refusal_tests/codex-rs/hepta-neuron/src/cell_phase_pair_clone_rejection_tests.rs",
+          "after_git_blob": "b478c1aa149c31f8127b90d995900ab688e3e179",
+          "after_sha256": "0f07c266b96fd712c5f25ede94039d773fe29b9c03940b1f4e4769d208d9a337",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 10570,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_rejection_tests.rs"
+        }
+      ],
+      "name": "E_pair_clone_source_refusal_tests",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/E_pair_clone_source_refusal_tests.diff",
+      "patch_sha256": "d71c52349bcd90c933af7e39f26a5d81d398b680b2753787eae1696964cab864",
+      "purpose": "Target, old/live receipt, pending and witness refusals.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 288,
+      "changed_lines": 288,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/F_pair_clone_cold_recovery_tests/codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "after_git_blob": "445c67a4487d4ec087abbc07e4e814c0dd2a18ce",
+          "after_sha256": "985a8d90eee53382976820c7ead09e2efec13e2e14c4d9b0b899fbf5ad1b09bd",
+          "before_git_blob": "881f5c2399997e3a88be2b822b27246bc081dbb9",
+          "before_sha256": "4007ff91bd81271e56a509631d52377092aec6109fc53c5e6e193c0808e89392",
+          "bytes": 13354,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/F_pair_clone_cold_recovery_tests/codex-rs/hepta-neuron/src/cell_phase_pair_clone_recovery_tests.rs",
+          "after_git_blob": "c97d55bbdd6d1860225860c91e33b9ded625708f",
+          "after_sha256": "ac69fd27e93d7387b9af20429031c3fb53a26ee08888c6f7f7283694ed4fe0ce",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 9802,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_recovery_tests.rs"
+        }
+      ],
+      "name": "F_pair_clone_cold_recovery_tests",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/F_pair_clone_cold_recovery_tests.diff",
+      "patch_sha256": "5983c9faa83c7a6cf8db92e928f93ac63a3069950639269e7a8f2fbf083ff7d7",
+      "purpose": "Cold retained binding and complete nested payload refusals; A-F clone-only.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 315,
+      "changed_lines": 315,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V1_pair_value_production/codex-rs/hepta-neuron/BUILD.bazel",
+          "after_git_blob": "d7331578c19b4d3ab8a5d646b5a4309987f256ed",
+          "after_sha256": "965c4fba28ec8ae07a5130bb6d7725ff661b14c8ccc2b2d2715ada3c5235eb70",
+          "before_git_blob": "697f14b40be8d0c039a29d7c96350979e0bbcab3",
+          "before_sha256": "9cc9bbc7c6e46f636cd57187ea3772ff91ec438832b78b2fc90540199f17b419",
+          "bytes": 2197,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/BUILD.bazel"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V1_pair_value_production/codex-rs/hepta-neuron/fixtures/phase_pair_gate_value_v1.json",
+          "after_git_blob": "003454b8dc4298f4a67587026b5bb47a48387666",
+          "after_sha256": "699a52148e0f3e400e001d30307b07c33a610b6c44fbdc38f2717f689ac769b6",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 389,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/fixtures/phase_pair_gate_value_v1.json"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V1_pair_value_production/codex-rs/hepta-neuron/src/phase_pair_program.rs",
+          "after_git_blob": "9f9f462637ab8276817445d548f665b25d2a80be",
+          "after_sha256": "1c97b237ff180ff611fc6e15d2b9f63aab6a824b0e32f0b4a8fe89d7890d38d6",
+          "before_git_blob": "4b920de95f6792d9e81d2e585b1f6c20e284e519",
+          "before_sha256": "25c635fb3c12d8cab57fe8829b49b155aae0734f2518e5873279c72440b34b30",
+          "bytes": 12690,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V1_pair_value_production/codex-rs/hepta-neuron/src/lib.rs",
+          "after_git_blob": "01d7637a528aa268484d70d1714c9035c9690a9c",
+          "after_sha256": "76a52daf8ac9d600c9dc422479bb2d610ed811ac00a6f51e58c58a9993d5442d",
+          "before_git_blob": "9ebbe29751c4df8779887219be384c239b2716a8",
+          "before_sha256": "74ad4bffabfc27a95cfb8b44c7b33570413979ae35bdc1757e2399103997930e",
+          "bytes": 22403,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/lib.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V1_pair_value_production/research/hcsn/stem_weight_programming_20270101/PAIR_GATE_VALUE_ZH.md",
+          "after_git_blob": "c499c1b42c1fc6c3ad3de7ebcc569f1ebefd7f58",
+          "after_sha256": "dd1f983ceaa049116dbcda18214c8ea7e38713478d1a36564f3f65a8ca8bbc82",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 6842,
+          "mode": "100644",
+          "path": "research/hcsn/stem_weight_programming_20270101/PAIR_GATE_VALUE_ZH.md"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V1_pair_value_production/codex-rs/hepta-neuron/src/phase_pair_gate_value.rs",
+          "after_git_blob": "cdb059d19749735240289e4a5d6d9c62ce72342d",
+          "after_sha256": "9939c12db7b7c232a95233e19f8abfe5547e6879b01a381c2bd8d334a33ead21",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 7221,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value.rs"
+        }
+      ],
+      "name": "V1_pair_value_production",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/V1_pair_value_production.diff",
+      "patch_sha256": "5bd9542a3ec351ea281abb9b9162548d9a2ff3e271c923422ba9e0b25b0ccb84",
+      "purpose": "Value head/getters/fixture preserving clone API; no dangling test registration.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 350,
+      "changed_lines": 350,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V2_pair_value_tests/codex-rs/hepta-neuron/src/phase_pair_gate_value.rs",
+          "after_git_blob": "0798099f8af04f84009fb0b89400de5ca8808b86",
+          "after_sha256": "660d1b6dfd33cf196ecf696fdac5eb2ca98b392aa2332cb79fa2115fb98c1897",
+          "before_git_blob": "cdb059d19749735240289e4a5d6d9c62ce72342d",
+          "before_sha256": "9939c12db7b7c232a95233e19f8abfe5547e6879b01a381c2bd8d334a33ead21",
+          "bytes": 7289,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/V2_pair_value_tests/codex-rs/hepta-neuron/src/phase_pair_gate_value_tests.rs",
+          "after_git_blob": "f243d5456352699577f88f7dbfa5f50eb05e06e4",
+          "after_sha256": "1beb2c1ea974a80c74c4f3c25035a9256e4a854ad37b822d7b1d4d6f2d9375e5",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 13903,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value_tests.rs"
+        }
+      ],
+      "name": "V2_pair_value_tests",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/V2_pair_value_tests.diff",
+      "patch_sha256": "aa59a2da78abfc8d4552f57774bb29bc0f7526c8ae5ff7bb26d800a3b7fabc56",
+      "purpose": "Value tests and registration together.",
+      "removed_lines": 0
+    },
+    {
+      "added_lines": 179,
+      "changed_lines": 179,
+      "files": [
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/G_clone_value_interaction_test/codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "after_git_blob": "67b96ea89648d43667879c5d22274f0f89d7c41b",
+          "after_sha256": "3761250f9f4b80aa28f8da1489977fab82f261c4beb5f02af786abef3c376ee0",
+          "before_git_blob": "445c67a4487d4ec087abbc07e4e814c0dd2a18ce",
+          "before_sha256": "985a8d90eee53382976820c7ead09e2efec13e2e14c4d9b0b899fbf5ad1b09bd",
+          "bytes": 13415,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs"
+        },
+        {
+          "after_file": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/after/G_clone_value_interaction_test/codex-rs/hepta-neuron/src/cell_phase_pair_clone_value_tests.rs",
+          "after_git_blob": "0a6501e05955bfaa2785afd864fe2ff2e74c9c24",
+          "after_sha256": "9e64ef3574fd2339daa94e2109870654d9949387667748102f7d7377f1d23e4b",
+          "before_git_blob": null,
+          "before_sha256": null,
+          "bytes": 6475,
+          "mode": "100644",
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_value_tests.rs"
+        }
+      ],
+      "name": "G_clone_value_interaction_test",
+      "patch": "/home/qian-qi/work/hcsn-rsi-20270101-26aed7e827ca/pair-clone-value-current-v1/publication_stages_v1/G_clone_value_interaction_test.diff",
+      "patch_sha256": "b3fa2b88571c59a6d288f9c82df099a181567144fa7e3f862c5505640a17ae48",
+      "purpose": "Real owner clone-to-value interaction; requires A-F and V1-V2.",
+      "removed_lines": 0
+    }
+  ],
+  "tested_source_identity": "7601852ffaa19250863856a5d1fe7617b9b66fe9201d6aeec4d107455b089f5c"
+}
