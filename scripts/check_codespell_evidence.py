@@ -1388,6 +1388,131 @@ def load_main_research_review(data, expected_digest):
     )
 
 
+CURRENT_MAIN_CUSTODY_PATH = "scripts/codespell_main_source_custody_review.json"
+CURRENT_MAIN_CUSTODY_DIGEST = (
+    "6a2bf1a4a277e00531cc90a1482e719c29fbe6ed74e290b2d9cd0c15adf63f90"
+)
+CURRENT_MAIN_CUSTODY_COMMIT = "96e54c8797b4f4979d07402698993a0d210c58d2"
+CURRENT_MAIN_CUSTODY_TREE = "5adde511104f81107c84bca62fa324855ebde131"
+CURRENT_MAIN_CUSTODY_BINARY_PATH = (
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part02"
+)
+CURRENT_MAIN_CUSTODY_SOURCES = {
+    "research/cell_system_review_20261231/fee_act_native_actions_r1_review/SOURCE_TRANSPORT_R1.json": "e12bedb52b518cb206f7fcac27faf185f99dcb63",
+    "research/cell_system_review_20261231/fee_act_native_actions_r2_review/COMPLETE_SOURCE_TRANSPORT_R2.json": "f18e613a4437e166f7c1bef5978d10125f720cc4",
+    "research/cell_system_review_20261231/fee_act_native_actions_r3_actual/COMPLETE_PUBLIC_TRANSPORT_R3.json": "85c8014432e3517a4aa798f34bfbd2c5272d7cf1",
+    "research/cell_system_review_20261231/fee_act_native_actions_r3_review/COMPLETE_SOURCE_TRANSPORT_R3.json": "de48aee5ead891d68a65bc16026cba7a0331d8c0",
+    "research/cell_system_review_20261231/gaussian_prior_native_qualification_r1/prototype/FIXTURE_SOURCE_R0.json": "33d17feadcbfdf93a11709294c05bc6ae0fa18c4",
+    "research/cell_system_review_20261231/gaussian_prior_native_qualification_review_r1/CONTROL_CAPSULE_R1.json": "3dd9821c4fc6aa8b3aecac6d3498a088c43460af",
+    "research/hcsn_fbsde_review_20261231/path_edit_admission_20270102/THEORY_ZH.md": "08425b6d533c0e1ec14936b1bf3a61fd64bf56d7",
+    "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md": "155ab3cefab3106cb9c53409e729bbb65d4144f6",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part02": "8138afde21ac5f48606859338f29a93ba14dda98",
+}
+CURRENT_MAIN_CUSTODY_BINDINGS = {
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part00": "d2e38c03410a5c55531e9a6445926c0af79e5729",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part01": "1bd34b332760018c79e8cb06bd1c603094c57150",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part02": "8138afde21ac5f48606859338f29a93ba14dda98",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part03": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part04": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part05": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part06": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part07": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part08": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part09": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part10": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part11": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part12": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part13": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part14": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part15": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part16": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part17": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part18": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part19": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/INDEX.json": "82e19e69d0f327c7141512359393b4b7a66294c6",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/LOGGED_EXPORT_INDEX.json": "7721b2a47ad94e6a2a1df500281c276894d2d662",
+    "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/STATUS.json": "74e795da4292c1f13cdbb844631a0ab8a5588504",
+}
+CURRENT_MAIN_CUSTODY_PRIOR_REVIEWS = (
+    (
+        "scripts/codespell_current_scan_review.json",
+        "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a",
+    ),
+    (
+        "scripts/codespell_current_scan_supplement.json",
+        "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565",
+    ),
+    (
+        "scripts/codespell_integration_scan_review.json",
+        "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed",
+    ),
+    (
+        "scripts/codespell_main_sync_scan_review.json",
+        "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81",
+    ),
+    (
+        "scripts/codespell_main_continuation_review.json",
+        "3a21fe7404b12bba54ef82ef115d61d27c48484d1cf70bbf68e5288dcd5e1626",
+    ),
+    (
+        "scripts/codespell_fixed_source_capsule_review.json",
+        "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02",
+    ),
+    (
+        "scripts/codespell_rust_consolidation_review.json",
+        "0e7a970ab3eb544764d0207a229ec8150e07e388c7680cfcb0cdd161dda7ebd3",
+    ),
+    (
+        "scripts/codespell_research_continuation_review.json",
+        "96ffa01c7e406229a52039b8cc30728cf0fd07f8adbd3fa5b09df0a4dcf92f2f",
+    ),
+    (
+        "scripts/codespell_main_transport_review.json",
+        "b416fa3dfdc0acfa1f124227735df4d0e9bcd93129c8364306607277b3b936e4",
+    ),
+    (
+        "scripts/codespell_main_research_scan_review.json",
+        "8f3f966831e072f7610189a4aeabe733ad4503535cff0a43af884dca8284b78e",
+    ),
+    (
+        "scripts/codespell_main_research_followup_review.json",
+        "c685de26bbb3df2f9995b446594560e754493bde8e94c5a9d736fedaa7cf026f",
+    ),
+    (
+        "scripts/codespell_ndu_evolution_review.json",
+        "72731ec51e6c3e07398117f706174fa58ba0527402cb6c64f8254ca476a3a41a",
+    ),
+    (
+        "scripts/codespell_historical_source_evolution.json",
+        "d7c2692e4df955a3bfdfa8f11800da9e16575d882cdca6ed95b2dcf305c6958a",
+    ),
+    (
+        "scripts/codespell_frozen_evidence_addendum.json",
+        "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183",
+    ),
+    (
+        "scripts/codespell_evidence_ledger.json",
+        "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59",
+    ),
+)
+CURRENT_MAIN_CUSTODY_EVIDENCE = {
+    "binary_carrier_findings": 212,
+    "binary_whole_bytes": 10159569,
+    "binary_whole_sha256": "ce662ae15b7c949381bbb657d31186ccb088ce91dc7f5b861f32930d083c33d2",
+    "classification_sha256": "774d66d7f4eaa714d7b43a949835eb1aa03243f473eb3b7ed8f78a4e2d8b24aa",
+    "encoded_field_attribution_sha256": "7f2b012e65ec7040e1781dbf60951d6d24badb7bc371264d3e00546dabe8adbd",
+    "encoded_payload_findings": 57,
+    "formula_and_url_findings": 3,
+    "independent_lexical_review_sha256": "47294f349f186c725b015bcd0791fab40a176d70901cd73b963a7688882f04b7",
+    "original_scan_result_sha256": "2a1150e05a9357f34ebdda682e25ae663929ed77316687156774435274e8cd09",
+    "original_scan_stderr_sha256": "8d788cbe7f1a51e1a6acfca76bf0dc56fbf5a8052f60dd686cbd994b94bd16b4",
+    "original_scan_stdout_sha256": "a9e6ba3e45014edfd61fdf7bc713617c79549c57f0285f87ccbee4a0cf5a1e95",
+    "qualification_executed": False,
+    "scientific_claims_evaluated": False,
+    "untracked_tool_environment_findings_excluded": 3,
+}
+
+
 def load_main_research_followup_review(data, expected_digest):
     """Bind the later three files without changing any earlier reviewed scope."""
     if hashlib.sha256(data).hexdigest() != expected_digest:
@@ -1535,6 +1660,85 @@ def verify_historical_source_evolution(root, entry):
         raise ValueError("historical source evolution changes the reviewed document")
 
 
+def load_main_custody_review(data, expected_digest):
+    """Bind the nine reviewed sources without changing earlier scan partitions."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main source custody review changed")
+    review = json.loads(data)
+    fields = {
+        "schema",
+        "review_state",
+        "scanner_version",
+        "source_commit",
+        "source_tree",
+        "prior_review_sha256",
+        "configuration",
+        "entries",
+        "existing_encoding_warnings",
+        "source_bindings",
+        "review_evidence",
+    }
+    prior = dict(CURRENT_MAIN_CUSTODY_PRIOR_REVIEWS)
+    if (
+        not isinstance(review, dict)
+        or set(review) != fields
+        or review.get("source_commit") != CURRENT_MAIN_CUSTODY_COMMIT
+        or review.get("source_tree") != CURRENT_MAIN_CUSTODY_TREE
+        or review.get("prior_review_sha256") != prior
+        or review.get("source_bindings") != CURRENT_MAIN_CUSTODY_BINDINGS
+        or review.get("review_evidence") != CURRENT_MAIN_CUSTODY_EVIDENCE
+        or not isinstance(review.get("entries"), list)
+        or len(review["entries"]) != len(CURRENT_MAIN_CUSTODY_SOURCES)
+    ):
+        raise ValueError("main source custody source or review basis changed")
+    seen = set()
+    for entry in review["entries"]:
+        if (
+            not isinstance(entry, dict)
+            or set(entry)
+            != {"path", "blob", "review_basis", "review_note", "diagnostics"}
+            or not isinstance(entry.get("path"), str)
+            or entry.get("path") in seen
+            or entry.get("path") not in CURRENT_MAIN_CUSTODY_SOURCES
+            or entry.get("blob") != CURRENT_MAIN_CUSTODY_SOURCES.get(entry.get("path"))
+            or not isinstance(entry.get("diagnostics"), list)
+            or not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+        ):
+            raise ValueError("main source custody entry changed")
+        for finding in entry["diagnostics"]:
+            if not isinstance(finding, dict) or set(finding) != {
+                "line",
+                "diagnostic_sha256",
+                "count",
+            }:
+                raise ValueError("main source custody diagnostic shape changed")
+        seen.add(entry["path"])
+    if seen != set(CURRENT_MAIN_CUSTODY_SOURCES):
+        raise ValueError("main source custody source scope changed")
+    expected_warning = {
+        "path": CURRENT_MAIN_CUSTODY_BINARY_PATH,
+        "blob": CURRENT_MAIN_CUSTODY_SOURCES[CURRENT_MAIN_CUSTODY_BINARY_PATH],
+        "from_encoding": "utf-8",
+        "to_encoding": "iso-8859-1",
+        "count": 1,
+    }
+    if review["existing_encoding_warnings"] != [expected_warning]:
+        raise ValueError("main source custody encoding scope changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-main-source-custody-review",
+        (9, 272, 1),
+        {
+            "encoded source payload",
+            "frozen binary carrier",
+            "mathematical identifier",
+            "citation URL hostname",
+        },
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -1662,12 +1866,21 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), followup
         )
+        custody_path = root / CURRENT_MAIN_CUSTODY_PATH
+        custody = load_main_custody_review(
+            custody_path.read_bytes(), CURRENT_MAIN_CUSTODY_DIGEST
+        )
+        custody_blob = actual_blob(root, CURRENT_MAIN_CUSTODY_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), custody
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
         verify_files(root, files)
         verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
+        verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
@@ -1763,6 +1976,8 @@ def main():
             raise ValueError("Rust consolidation review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_PATH) != research_blob:
             raise ValueError("main research scan review changed during scan")
+        if actual_blob(root, CURRENT_MAIN_CUSTODY_PATH) != custody_blob:
+            raise ValueError("main source custody review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH) != followup_blob:
             raise ValueError("main research followup review changed during scan")
         if actual_blob(root, HISTORICAL_EVOLUTION_PATH) != evolution_blob:
@@ -1773,6 +1988,7 @@ def main():
         verify_files(root, files)
         verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
+        verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
         load_main_transport_review(
             main_transport_path.read_bytes(), CURRENT_MAIN_TRANSPORT_DIGEST
         )
@@ -1806,6 +2022,7 @@ def main():
         load_main_research_followup_review(
             followup_path.read_bytes(), CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST
         )
+        load_main_custody_review(custody_path.read_bytes(), CURRENT_MAIN_CUSTODY_DIGEST)
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -1844,6 +2061,13 @@ def main():
             "exactly 29 diagnostics in 3 files. The combined current review "
             "contains 1045 diagnostics and 16 encoding warnings, without changing "
             "earlier source or warning partitions."
+        )
+        print(
+            "The separate main source custody review matches exactly 272 findings "
+            "in 9 preserved files and 1 binary encoding warning. The prior "
+            "1045 findings and 16 warnings remain unchanged; the combined current "
+            "scan is exactly 1317 findings and 17 warnings. Untracked tool "
+            "environment files are not reviewed evidence."
         )
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as error:
