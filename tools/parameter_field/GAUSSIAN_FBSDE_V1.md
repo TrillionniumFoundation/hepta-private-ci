@@ -71,3 +71,19 @@ and variance directly. No Euler steps are used. The sampled terminal state
 is random; the deployed semantic field at time zero is its conditional
 expected terminal semantic score. The module does not claim to reconstruct
 a strong path from an externally supplied Brownian trajectory.
+
+## Matched semantic feedback extension
+
+`gaussian_feedback_fbsde.py` declares a separate artifact family. For a fixed
+matrix H, its drift is `-nu * Y_control + H * Y_semantic` and its BSDE driver
+is `-Z * H * Y_semantic / sigma`. This matched generator keeps the same
+analytic decoupling field while the learned semantic readout changes the
+forward process. The bounded-semantic solution class has a direct linear
+BSDE uniqueness argument. Direct readout fitting remains applicable.
+
+H is part of the declared model. Input/output pairs alone cannot identify
+it: different H values share the same initial semantic predictions. This
+extension provides an explicit feedback construction, without asserting a
+prediction gain, an arbitrary-generator solution, or the base model's
+zero-driver martingale, control-optimality and exact-mixture transition
+properties for nonzero H. It must not be loaded under the base namespace.
