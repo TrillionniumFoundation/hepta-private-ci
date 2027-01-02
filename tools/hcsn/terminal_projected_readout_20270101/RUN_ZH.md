@@ -59,4 +59,4 @@ RESULT 的 961 次 readout attempt 指重放单条查询；另有有限阶段一
 
 科学阶段耗时 21.943685674999983 秒；原生产者计时 14.47658206201811 秒、重放 readout 计时 0.056160391000844356 秒。它们不是端侧时延、能耗或完整费用，也不代表已经研究满 20 小时。
 
-原件：`runs/github_v1/`；源码身份：`SOURCE_BINDING.json`；输入预注册：`NEW192_PREREGISTRATION.json`；协议：`PROTOCOL.json`；证明：`THEORY_ZH.md`；独立精确审查：`reviews/INDEPENDENT_EXACT_REVIEW.json`。
+原件：`runs/github_v1/`；源码身份：`SOURCE_BINDING.json`；输入预注册：`INPUT_PRE_REGISTRATION.json`；协议：`PROTOCOL.json`；证明：`THEORY_ZH.md`；独立精确审查：`reviews/INDEPENDENT_EXACT_REVIEW.json`。
