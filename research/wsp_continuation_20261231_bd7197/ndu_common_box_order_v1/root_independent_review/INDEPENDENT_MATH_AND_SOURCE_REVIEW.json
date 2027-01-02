@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.ndu.common-box.root-independent-math-source-review.v1",
+  "scope": "Mathematical proof and source inspection only; no target import, fixture evaluation, or actual payoff-law authentication.",
+  "reviewed_source_tree": "8f629bc8bf3f294e4927e2f9f5362a5ce5de8e34",
+  "reviewed_files": [
+    {
+      "bytes": 12089,
+      "path": "PROOF_ZH.md",
+      "sha256": "1f15be11967b99fa4da68dbf18e7d7a5361f85144fa06c906a8dae5a7f6ac46f"
+    },
+    {
+      "bytes": 1051,
+      "path": "OUTPUT_QUANTIFIERS_ZH.md",
+      "sha256": "9f3dffb59575047c2e9c291ac711dd4daccb693cf6da56c83a104fad2de20a27"
+    },
+    {
+      "bytes": 4267,
+      "path": "CONTRACT.json",
+      "sha256": "ca029e205d91f7f7f99320bc181bcd30e31856e188a142cbadb077ad77e090b0"
+    },
+    {
+      "bytes": 19875,
+      "path": "FIXED_CASES.json",
+      "sha256": "3edcf92fff0a021ca7d95c8236210272d9c52fff0b43a81316f46783e8b8bbb3"
+    },
+    {
+      "bytes": 1186,
+      "path": "SOURCE_FREEZE.json",
+      "sha256": "afdb2c607e39e3526c5b7497ab9912bbff2cbbcd041d5d5540f0f8598daa9149"
+    },
+    {
+      "bytes": 10642,
+      "path": "source/exact_box_monotonicity.py",
+      "sha256": "616352e3078e506c4400cf29b515b10ba905413338c59eb24df796dc1e0830f2"
+    }
+  ],
+  "review_pass": true,
+  "findings": [
+    {
+      "id": "M1",
+      "status": "PASS",
+      "claim": "For fixed p_i in (0,1), coordinate monotonicity of J_p on the whole common box [a,b]^n is equivalent to beta*L(p_i)<=1, where L(p)=R*(1-p)/sqrt(1+R^2*p*(1-p)/Delta).",
+      "evidence": "The coordinate derivative is p_i*[1-beta*(g_i-mu)/sqrt(1+v/Delta)]. Conditional on the other coordinates, v=p_i*(1-p_i)*d^2+(1-p_i)*w with d=g_i-m_rest and w>=0. The maximal positive standardized deviation is attained at g_i=b and all other payoffs=a. A strict violation gives a negative derivative at that corner and on a one-sided interior neighborhood."
+    },
+    {
+      "id": "M2",
+      "status": "PASS",
+      "claim": "The squared rational sign S(p)=1+R^2*p*(1-p)/Delta-beta^2*R^2*(1-p)^2 is equivalent to the preceding condition.",
+      "evidence": "Both sides before squaring are nonnegative for beta>=0, Delta>0 and R>=0. Coordinates with p_i=0 are irrelevant, p_i=1 are linear, and R=0 is a singleton box."
+    },
+    {
+      "id": "M3",
+      "status": "PASS",
+      "claim": "The worst supported probability is the infimum of strictly positive coordinate probabilities, with zero-only coordinates ignored.",
+      "evidence": "For R>0, L'(p)=-R*[1+(R^2/Delta)*(1-p)/2]/[1+(R^2/Delta)*p*(1-p)]^(3/2)<0. This proves monotonicity of L, not of S itself. Nonconvex probability sets can have positive-support infimum above zero even when zero is also present."
+    },
+    {
+      "id": "M4",
+      "status": "PASS",
+      "claim": "For a compact convex law set, coordinate projections [l,u] suffice to test the all-laws common-box order property.",
+      "evidence": "u=0 is ignored; l>0 uses L(l); l=0<u requires beta*R<=1 through continuity. A finite hull's vertex coordinate extrema identify these projection intervals, without implying a vertex optimizer for robust NDU."
+    },
+    {
+      "id": "M5",
+      "status": "PASS",
+      "claim": "All-laws order on a common box does not justify minimizing NDU only at ambiguity-set vertices.",
+      "evidence": "For g=(-1,0,1), beta=2/5, Delta=1, p0=(0,1,0), p1=(17/40,0,23/40), beta*R=4/5<1. Along the mixture, f'(0)=-1/20 and f'(1)=3/20-191/(50*sqrt(791))>0; hence its worst law is interior."
+    },
+    {
+      "id": "M6",
+      "status": "PASS",
+      "claim": "The hypograph bridge is uniform and exact under the stated coordinate-order condition when y is a pure auxiliary payoff vector and replacing y by g(x) preserves all other constraints.",
+      "evidence": "The necessity is for all payoffs in the full common box and a fixed law. A smaller reachable payoff image can satisfy the bridge under weaker conditions. Order of every individual law is sufficient, but not established necessary, for order of their pointwise infimum."
+    },
+    {
+      "id": "M7",
+      "status": "PASS",
+      "claim": "Fixed-law SOC and positive-wealth logarithmic hypograph constructions have the stated restricted scope.",
+      "evidence": "The SOC uses B_p^T B_p=diag(p)-p p^T and the norm of (sqrt(Delta),B_p g). Logarithmic wealth requires a positive affine wealth expression, compatible units, and the stated convex feasible domain. An infinite ambiguity set remains an infinite constraint family unless an additional exact reduction is proved."
+    },
+    {
+      "id": "M8",
+      "status": "PASS_SOURCE_ONLY",
+      "claim": "The reference analyzer implements the reviewed sign criterion with explicit strict input checks and finite operation-size bounds.",
+      "evidence": "Only the public analyze entry validates full specifications. Fixed, finite-hull and coordinate-interval modes preserve zero-support and deterministic boundaries. The explicit Fraction post-operation cap does not measure every temporary allocation; the implementation is not an authenticated actual-model consumer."
+    }
+  ],
+  "nonblocking_execution_notes": [
+    "A future owner should call analyze once and durably save the complete actual return or rejection before comparing expectations. verify_hand_case can otherwise assert after computation without retaining an unexpected actual object.",
+    "The source-only twenty-two-case fixture remains unexecuted. A new separately reviewed bounded owner and actual metadata are required before numerical qualification."
+  ],
+  "unit_covariance_corollary": {
+    "status": "PROVED_BY_ALGEBRA_AND_SEPARATE_PEER_CHECK",
+    "conditions": "alpha>0; the same probability law(s); c is one constant shared by all states and candidate policies; g'=alpha*g+c; beta'=beta/alpha; Delta'=alpha^2*Delta; the box endpoints transform identically.",
+    "identities": [
+      "mu'=alpha*mu+c",
+      "v'=alpha^2*v",
+      "J'_p(g')=alpha*J_p(g)+c",
+      "L'(p)=alpha*L(p)",
+      "beta'*L'(p)=beta*L(p)",
+      "S'(p)=S(p)"
+    ],
+    "scope": "The same ambiguity-set infimum and policy argmax transform accordingly for alpha>0. State-dependent or policy-dependent shifts and nonlinear log-wealth/PnL conversions are outside this corollary.",
+    "peer": "/root/pocket_resume independently checked the algebra and boundaries in a source-only message; its separate mathematical appendix will retain its own artifact identity."
+  },
+  "target_imports": 0,
+  "target_calls": 0,
+  "numerical_fixture_execution": false,
+  "actual_complete_payoff_authenticated": false,
+  "actual_beta_delta_and_law_bound": false,
+  "actual_task_covered": false,
+  "actual_conic_program_admitted": false,
+  "production_or_trade_adoption": false
+}

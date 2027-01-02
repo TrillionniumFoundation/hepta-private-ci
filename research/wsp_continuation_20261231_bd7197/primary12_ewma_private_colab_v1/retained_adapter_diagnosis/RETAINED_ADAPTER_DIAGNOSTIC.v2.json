@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.primary12-ewma.retained-adapter-source-diagnostic.v2",
+  "status": "HISTORICAL_EXECUTION_REMAINS_UNKNOWN",
+  "reviewer": "hia_resume",
+  "old_request": "wsp-bd719729-primary12-ewma-private-colab-v1",
+  "original_adapter_job_id": "9d599ea5-e960-48d2-8b46-53256978143f",
+  "source_identities": [
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/hepta_colab.py",
+      "bytes": 66082,
+      "sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+      "identity_source": "Read-only H file_info result; no full file payload claimed"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/remote_runner.py",
+      "bytes": 42920,
+      "sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
+      "identity_source": "Read-only H file_info result; no full file payload claimed"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/stage_phase_receipts.py",
+      "bytes": 14626,
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+      "identity_source": "Read-only H file_info result; no full file payload claimed"
+    }
+  ],
+  "source_scope": "Read only the installed retained v24-r2 adapter/provider/phase-recorder source and regular-file identities. This does not by itself prove that the historical job used these current bytes; compare original runner/capture hashes from its immutable submission before treating them as the exact historical branch.",
+  "root_reported_observations": {
+    "independently_retrieved_by_this_review": false,
+    "normal_inspect_job": "1a2d3e713ec-5600-319f",
+    "normal_state": "RECONCILIATION_REQUIRED",
+    "observed_original_binding_time": "00:57:52.957Z (date not supplied in this message)",
+    "adapter_local_job": "1a2d3ea3e5f-5600-31e4",
+    "adapter_state": "unknown",
+    "error_code": "RuntimeError",
+    "cloud_execution_stopped": false,
+    "submit_attempts": 1,
+    "cloud_receipt": null,
+    "local_worker_pid": 189858,
+    "local_worker_start_ticks": "8579960",
+    "read_stderr_job": "1a2d3ec5b04-5600-3213",
+    "read_stderr_exit_code": 2,
+    "read_stderr_error": "FileNotFoundError",
+    "collect_complete_stdout": {
+      "bytes": 20683,
+      "sha256": "39702cb7bffbcf4391556ff2be6f7e6a69650547d4178bfe0a601de5adde5aad"
+    }
+  },
+  "findings": [
+    {
+      "topic": "Meaning of submit_attempts and worker_pid",
+      "source": "hepta_colab.py Ledger.claim, lines295-311",
+      "conclusion": "The durable CAS writes submit_attempts=1 and the local adapter process os.getpid()/proc start ticks before private staging or science_wrapper_execute. These fields identify the local claim; they are not proof of remote wrapper submission, scientific child creation, execution completion or zero execution."
+    },
+    {
+      "topic": "RuntimeError is a retained exception class, not a target traceback",
+      "source": "Engine.run lines574-580; Engine._refresh lines726-729; Engine.status lines739-747; Ledger.problem lines313-324",
+      "conclusion": "The adapter records type(exc).__name__. run catches errors across private preparation/upload and science wrapper execution; refresh/provider-open failures can also call problem. Ledger.problem uses COALESCE(error_code, new), deliberately preserving the first error. A later FileNotFoundError therefore need not replace the earlier RuntimeError. The string alone cannot identify which layer failed."
+    },
+    {
+      "topic": "Private-stage and science submission are different phases",
+      "source": "Engine._stage_private lines584-621 and Engine.run lines575-577",
+      "conclusion": "After one durable local claim, the adapter checks the remote private claim, runs a preparation wrapper, disconnects without interrupt/release, verifies the claim, verifies/uploads the private archive, and only then executes the science wrapper. RuntimeError may be raised before or after the science_wrapper_execute call; no phase completion can be inferred solely from submit_attempts=1."
+    },
+    {
+      "topic": "Official provider exception boundary",
+      "source": "OfficialSDKProvider.execute lines1130-1139; close lines1209-1212",
+      "conclusion": "execute constructs ColabRuntime for the fixed kernel/session and calls execute_code(...,allow_stdin=False,timeout=wall_seconds+90). An upstream RuntimeError from construction/connect/execute/output callback is propagated as a class-only diagnostic. close requests runtime.stop(shutdown_kernel=False), a disconnect path, not proof that a cloud scientific process stopped. The upstream SDK implementation was not newly read here; an exact RuntimeError origin is still unknown."
+    },
+    {
+      "topic": "Meaning of the failed stderr read",
+      "source": "Engine.read lines860-890; OfficialSDKProvider._bounded_contents lines1105-1127 and read_bytes lines1141-1147; main lines1279-1284",
+      "conclusion": "Without a terminal receipt, read refreshes then reads remote_dir/stderr.bin directly, with verified=false if it can return bytes. HTTP404 is explicitly converted to FileNotFoundError(remote_file_missing). The temporary download target can also produce a local FileNotFoundError. CLI deliberately emits only exception type and a null code for non-AdapterError exceptions, exit2. The reported42-byte error cannot distinguish those possibilities or establish that a remote process never started."
+    },
+    {
+      "topic": "Terminal evidence remains required",
+      "source": "Engine._refresh lines631-642,647-674,712-733",
+      "conclusion": "A terminal state needs matching identity, stopped=true and process_group_alive=false; success additionally needs integer exit0 and complete artifact manifest/private attestations. With cloud_receipt=null and stopped=false these gates remain unsatisfied. Missing logs cannot manufacture terminal evidence."
+    },
+    {
+      "topic": "Smallest existing observational evidence that may localize the phase",
+      "source": "stage_phase_receipts.py policy/_binding/for_job, Journal.path, Recorder.call",
+      "conclusion": "Only if the original immutable private submission already contains phase_capture matching the actual adapter/sink hashes, the existing local journal is STATE_DIR/<original-job-id>.stage-receipts-v1.jsonl, where STATE_DIR is the original --state-dir argument. It records bounded hash-linked ENTER/RETURN/RAISE and sanitized exception module/class for provider_open, prepare_execute, claim_verify, upload and science_wrapper_execute. Read and verify that existing file with the original binding; never add a marker, backfill, retry or infer absence as nonexecution. The source permits silent capture disablement, so a missing/broken prefix is UNKNOWN."
+    }
+  ],
+  "precise_next_read_only_scope": [
+    "Root may obtain the exact original --state-dir and phase_capture identity from preserved original request/ledger, then read only that existing job's stage-receipts file, if present.",
+    "An unmatched ENTER is not proof of whether a remote effect happened. A verified RAISE localizes the wrapper phase but not remote side-effect completion.",
+    "Keep original job/request, local error, cloud receipt absence and missing-log observation unchanged. No execute/re-submit/account rotation/profile mutation/cancel/release is proposed."
+  ],
+  "reviewer_actions": {
+    "H_source_view_calls_this_diagnostic": 8,
+    "H_source_file_info_calls": 3,
+    "H_process_starts": 0,
+    "job_status_or_read_calls": 0,
+    "credential_values_read": 0,
+    "SDK_calls": 0,
+    "target_execution": 0,
+    "Git_ref_mutations": 0
+  }
+}

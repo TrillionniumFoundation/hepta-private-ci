@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.fixed-field-consumer.actual-recovery-input-binding.v1",
+  "consumer_execution_id": "wsp-bd719729-fixed-field-consumer-once-v1",
+  "consumer_source_tree": "6b858c1481cd27520bc3060c6df3aa58f72cc387",
+  "consumer_source_freeze_sha256": "874d1f15a072d21e07568f92303e430154b20b7f792cc547d698b14f8bc25dfe",
+  "source_modified": false,
+  "scientific_execution_performed": 0,
+  "scientific_execution_admitted": false,
+  "binding_scope": "Read original saved recovery RESULT/external observation JSON and hash the two already saved 384-byte payloads; no payload decode, rounding, guard evaluation or scoring.",
+  "recovery_execution_id": "wsp-bd719729-real-two-field-fixed-recovery-v1",
+  "recovery_files": {
+    "actual_once/RESULT.private.json": {
+      "path": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/RESULT.private.json",
+      "bytes": 7405,
+      "sha256": "2bc3c008270469e5dda66cf933d9a47884bf97e933228358f1e620aae1bcfd65"
+    },
+    "science_outer/OBSERVATION.json": {
+      "path": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/science_outer/OBSERVATION.json",
+      "bytes": 876,
+      "sha256": "17ed3ef8c7bac9b0146f77f09c627a7ec2c1f39eab875b1de933fb40fb0dd63a"
+    },
+    "actual_once/HCSN_RECOVERED.f32le": {
+      "path": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/HCSN_RECOVERED.f32le",
+      "bytes": 384,
+      "sha256": "aa6ef9e4ed5975f8f222aa82d575832a8351c21052f8eece2768fdcefce87408"
+    },
+    "actual_once/EWMA_RECOVERED.f32le": {
+      "path": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/EWMA_RECOVERED.f32le",
+      "bytes": 384,
+      "sha256": "65f53cbe9292e7a56702a1597acb13f2c26c9acd62dea0f861e22f5f64f2ed22"
+    }
+  },
+  "compatibility": {
+    "recovery_result_schema": "hepta.real-anchor-fixed-recovery.owner-result.v1",
+    "recovery_status": "TWO_FIXED_RECOVERIES_COMPLETED_PENDING_EXTERNAL_EXIT",
+    "actual_external_observation_schema": "hepta.root.direct-bounded-observation.v1",
+    "actual_external_fields": {
+      "mode": "science",
+      "child_exit_code": 0,
+      "child_reaped": true,
+      "timed_out": false,
+      "automatic_retry": false
+    },
+    "actual_outer_wall_limit_seconds": 40,
+    "actual_outer_observed_seconds": 1.7416633630055003,
+    "source_reader": "source/once_common.py:load_config",
+    "source_behavior": "Binds exact recovery RESULT and exact external observation bytes through INPUT_FREEZE and Root FINAL_SOURCE_REVIEW; checks new recovery schema/identity/status. The source intentionally does not reinterpret this local parent receipt as H/provider status.",
+    "final_root_gate": "fixed_recovery_result_sha256 and fixed_recovery_external_observation_sha256 equal actual input descriptors, plus fixed_recovery_external_exit_verified_by_root is true.",
+    "schema_change_required": false,
+    "root_final_review_still_required": true
+  },
+  "retained_history": {
+    "old_run_success_unchanged": true,
+    "old_26_actual_files_and_ENV_bytes_missing_unchanged": true,
+    "new_recovery_does_not_recreate_old_runtime_records": true
+  },
+  "custody": {
+    "Root_reported_complete_new_archive": {
+      "bytes": 1260818,
+      "sha256": "5231eb815d3ad679d9e576adca26812ffa1c75f19679dfc3dc9664ff4feae5b4",
+      "members": 57,
+      "Library_saved": true
+    },
+    "archive_and_Library_not_reuploaded_in_this_binding_step": true
+  },
+  "no_quality_claim": {
+    "C_score_called": false,
+    "protected_vs_unprotected_evaluated": false,
+    "old_saved_1920_parity_evaluated": false,
+    "actual_financial_or_ACT_quality_claimed": false
+  },
+  "next_steps": [
+    "Root create-only transports the exact four local recovery files to ROG, then substitutes actual ROG paths in the unchanged six-input staging template.",
+    "Root stages the existing source package and exact input bytes, obtains fresh metadata/runtime identity, binds independent source review and actual recovery external success.",
+    "Only Root may dispatch the existing fixed consumer once. No candidate, tau or tolerance may be selected from evaluation."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.primary12-hcsn.f32-path-prereg-draft.v1",
+  "status": "SOURCE_AND_SAVED_STRUCTURE_ONLY",
+  "proposed_execution_id": "wsp-bd719729-primary12-hcsn-fixed-kkt-f32-path-v1",
+  "targets": [
+    "MIN_ORIGINAL_POSTERIOR_L1",
+    "MIN_PARENT_POSTERIOR_WEIGHTED_L2"
+  ],
+  "fixed_target_count": 2,
+  "target_source": {
+    "original_journal_sha256": "e8390d6b8192a60e0c33a113d63d2370ba1774b6171f930bf911ca2e9f0226da",
+    "domain_ordinal": 53,
+    "L1_terminal_ordinal": 115,
+    "L1_summary_ordinal": 118,
+    "L2_terminal_ordinal": 213,
+    "L2_summary_ordinal": 216,
+    "original_failure_ordinal": 223,
+    "original_failure_retained": true
+  },
+  "saved_audit": {
+    "execution_id": "wsp-bd719729-primary12-hcsn-saved-kkt-local-once-v2",
+    "records_sha256": "8df04ae088824115cd63dd66f28a86194ace81f7f63f0d78c77775832c6b643a",
+    "private_result_sha256": "86e023c152f5e5ea7c991a3ef380e877c65a9b25fe05180d5fe5052d7631dd8c",
+    "external_observation_sha256": "979f4c38d8f19ab95d4e9a6bdbb4beacd82d6aafe1d808af2ae6f0afff8f1ed4"
+  },
+  "anchor": {
+    "role": "Fixed original stored current a0 for interpolation; not a new parent budget baseline",
+    "current_payload_sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+    "parent_budget_payload_sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+    "old_physical_words_fixed": 48,
+    "old_bytes_ranges_half_open": [
+      [
+        0,
+        96
+      ],
+      [
+        192,
+        288
+      ]
+    ]
+  },
+  "domain": {
+    "rows": 379,
+    "nonnegative": 12,
+    "parent_budget": 1,
+    "protected_TRAIN": 354,
+    "finite_hull": 12,
+    "parent_weighted_L1_budget": 4,
+    "finite_effective_coefficient_upper": "(2^24-1)*2^105, the saved bound; not twice that number",
+    "stored_rows_cannot_be_dropped_or_replaced": true,
+    "no_constraint_reconstruction_from_TRAIN": true
+  },
+  "preflight": [
+    "Read original journal through bounded custody, bind exact domain and terminal/summary objects; no proposer or independent-KKT rerun.",
+    "Decode only original current/parent physical fields needed for storage identity; nested TRAIN/features/labels remain opaque bytes.",
+    "Verify original current finite centered four-word effective template and saved a0; preserve exact old48 words.",
+    "Verify saved379 row identities and signs/roles, parent-budget row and finite-hull constants; source chain must match the completed saved-only audit.",
+    "Compute one full379 anchor check and two full379 fixed continuous target checks, exact rational; these are new checks and counted.",
+    "If any input/anchor/target/source mismatch occurs, preserve failure and stop; no replacement point or constraint relaxation."
+  ],
+  "trial_schedule": {
+    "max_trials_per_target": 64,
+    "positive_trials": 63,
+    "positive_tau": "2^(-k), k=0,...,62",
+    "last_trial": "tau=0, exact original physical bytes",
+    "selection": "First passing trial in this fixed order for each target separately; no quality comparison between targets",
+    "early_no_edit": "When the selected half-word vector equals the original, preserve the complete original bytes and return NO_EDIT, including original zero signs.",
+    "duplicate_trial_policy": "No cross-trial or cross-target arithmetic-result caching; report actually completed calls. Stopping at first pass remains fixed."
+  },
+  "rounding": {
+    "space": "half values t=a/2",
+    "semantic": "Exact rational nearest-even over finite nonnegative F32 words; no host float cast",
+    "proposed_reuse": "nonnegative_f32_value and nearest_even_half_word from pinned exact_affine_planner.py",
+    "changed_coordinate_encoding": "row0[-w,+w], row1[+w,-w] with negative sign-bit OR 0x80000000",
+    "unchanged_coordinate_encoding": "copy all four original words, including +/-0 signs; no zero-only canonicalization",
+    "nonfinite_rejected": true
+  },
+  "acceptance": [
+    "Every trial checks all379 saved affine rows using effective coefficients decoded from the proposed half words.",
+    "No omission of failed rows and no early mathematical success based only on354 guards or budget.",
+    "On first passing trial, materialize only a new isolated384-byte field; copy old48 words exactly.",
+    "An independent selected-payload checker decodes all96 words, verifies coordinate edit mask and four-word effective layout, and recomputes all379 rows from the materialized payload.",
+    "Persist both target outcomes even if one returns the original; never choose a target based on score or labels."
+  ],
+  "required_outputs": [
+    "Source/input/runtime identities before and after",
+    "Original target and domain identity references",
+    "One attempt and one completed-or-failed record per trial",
+    "Nominal tau, exact12 half words, effective-coefficient change count and physical changed-word count",
+    "379-row pass bitset and exact-slack digest for each completed trial; failing-row names and selected full exact slacks",
+    "Separate L1/L2 terminal outcomes; new384B payloads and fixed NPY/NPZ wrappers if completed",
+    "Complete actual prefix, stderr/stdout, archive manifest and authoritative outer exit"
+  ],
+  "result_statuses": [
+    "F32_FIXED_PATH_FEASIBLE_CHANGED",
+    "ORIGINAL_WORDS_NO_EDIT",
+    "FAILED_INPUT_OR_SOURCE_BINDING",
+    "NOT_COMPLETED_RESOURCE_LIMIT",
+    "FAILED_INDEPENDENT_PAYLOAD_CHECK"
+  ],
+  "prohibited": [
+    "Proposer/solver/domain builder rerun",
+    "Recompute KKT or20/42 historical fixtures",
+    "New sampling/filter/forward/score/consumer/bootstrap/RNG",
+    "Decode TRAIN labels for decision or quality selection",
+    "Alter protected rows, old48 words, parent budget, target point or target order",
+    "Call continuous optimum a discrete optimum or quality win",
+    "Retry an unknown/failed scientific execution automatically"
+  ],
+  "objective_reporting": {
+    "L1": "Original posterior weighted L1 target label only; no new optimization",
+    "L2": "Original objective_value is HALF_PHYSICAL_POSTERIOR_WEIGHTED_L2_SQUARED; physical squared quantity is2*objective_value",
+    "path_selection_is_quality_optimization": false,
+    "new_objective_values_optional_deferred": true
+  },
+  "current_execution": {
+    "Fraction_calls": 0,
+    "RNE_calls": 0,
+    "domain_builder": 0,
+    "proposer": 0,
+    "solver": 0,
+    "consumer": 0,
+    "model": 0,
+    "new_candidate": 0,
+    "H_process": 0
+  },
+  "scientific_execution_admitted": false,
+  "owner_and_runtime_binding_pending": true
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.paired-mixture-curvature.source-contract.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "input_proof": {
+    "bytes": 4661,
+    "sha256": "7b9483d22a5e607e9c8a1efd03f782d7f653faec8018abb718cca05b2df810f4"
+  },
+  "entrypoint": "source/paired_curvature.py:analyze",
+  "mathematical_scope": "Fixed two finite probability laws, fixed paired complete payoffs, shared beta>=0 and Delta>0, common closed theta interval inside[0,1]. The reference accepts exact moment triples only; it cannot authenticate the laws or costs.",
+  "input_fields": {
+    "beta": "exact integer numerator/positive integer denominator; nonnegative",
+    "delta": "same format; strictly positive",
+    "interval": "two exact rational endpoints 0<=lower<=upper<=1",
+    "theta": "exact rational point inside the closed interval",
+    "moments0": "exact b,c,d with c>=0 and c+d-b^2>=0",
+    "moments1": "same format; b is endpoint mean difference, c first-law variance, d=second-law variance-c+b^2"
+  },
+  "exact_type_rules": "No bool or float components. Exact top-level and moment-dictionary keys; a caller cannot add an authority flag.",
+  "resource_domain": {
+    "input_rational_bits": 256,
+    "intermediate_rational_bits": 32768,
+    "encoded_output_rational_bits": 2048,
+    "formal_polynomial_coefficients": 7,
+    "polynomial_multiplication_term_limit": 7,
+    "arithmetic_value_error_is_a_bounded_rejection": true,
+    "all_256_bit_inputs_promised_to_return": false,
+    "reason": "Intermediate/output caps may reject a well-formed mathematical input. Such rejection is not infeasibility, nonmonotonicity or a real-task decision.",
+    "external_json_decoder_and_owner": "Not implemented or admitted; a future owner must impose bounded input/output and time limits."
+  },
+  "computed_outputs": [
+    "Exact P0(theta),P1(theta),kappa0,kappa1",
+    "Seven ascending rational coefficients of Z=kappa1^2*P0^3-kappa0^2*P1^3",
+    "Exact Z(theta) sign and curvature sign, including beta=0 override",
+    "Degenerate/strictly convex/strictly concave/general nonaffine branch",
+    "Structural upper bounds on distinct interior roots and sufficient minimum-location count"
+  ],
+  "meanings": {
+    "null_root_bound": "Infinitely many interior roots on a nondegenerate interval; singleton interiors use zero.",
+    "candidate_count": "Theorem-level sufficient location count; no location has been isolated or evaluated.",
+    "affine_constant": "Infinitely many minimizers; endpoints suffice but are not the complete minimizer set.",
+    "singleton": "One point suffices even if the polynomial extension is nonaffine.",
+    "point_zero_curvature": "Not asserted to be a stationary point, minimum or profitable candidate.",
+    "paired_gain": "J(candidate)-J(parent) at the same mixture parameter, not J(candidate-parent).",
+    "positive_radicands": "Endpoint variance constraints imply P>=Delta on the entire[0,1]."
+  },
+  "deliberately_not_computed": [
+    "G(theta) or NDU values",
+    "Derivative roots, curvature-root isolation or multiplicities",
+    "Stationary locations or algebraic value comparisons",
+    "Global minimum or actual payoff lower bound",
+    "Any new model, payoff, sample, candidate or optimizer result"
+  ],
+  "fixed_cases": {
+    "file": "FIXED_CASES.json",
+    "planned_calls": 16,
+    "planned_returns": 10,
+    "planned_ValueError": 6,
+    "executed_calls": 0,
+    "handwritten_expectations": true,
+    "reference_generated_expectations": false
+  },
+  "future_fixture_acceptance": {
+    "freeze_before_calls": true,
+    "one_call_per_fixed_case": true,
+    "save_full_actual_before_expected_comparison": true,
+    "type_aware_recursive_expected_comparison": true,
+    "bool_is_not_integer": true,
+    "record_attempt_before_call_and_return_or_exception_after": true,
+    "unexpected_exception_or_subset_mismatch": "Fail; preserve output and prior records. Do not retry.",
+    "successful_execution_not_yet_admitted": true
+  },
+  "execution": {
+    "reference_calls": 0,
+    "fixtures": 0,
+    "Fraction_or_isqrt_calls": 0,
+    "root_isolation": 0,
+    "model": 0,
+    "RNG": 0,
+    "solver": 0,
+    "H_process": 0,
+    "SDK": 0,
+    "VM": 0,
+    "native": 0
+  },
+  "actual_task_covered": false,
+  "scientific_execution_admitted": false,
+  "proof_of_current_market_or_checkpoint_quality": false
+}

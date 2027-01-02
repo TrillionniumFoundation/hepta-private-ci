@@ -1,0 +1,421 @@
+{
+  "schema": "hepta.box22.author-static-case-check.v1",
+  "reviewer": "pocket_resume",
+  "independent_peer_review_pending": true,
+  "cases": [
+    {
+      "id": "F01_EXACT_THRESHOLD_EQUALITY",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "R=2, p=1/2, Delta=1/3: S=1+3-4=0 for both coordinates; equality is admitted."
+    },
+    {
+      "id": "F02_ABOVE_THRESHOLD",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-5",
+            "1"
+          ],
+          [
+            "-5",
+            "1"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Same box and law: S=4-9=-5."
+    },
+    {
+      "id": "F03_BELOW_THRESHOLD",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Same box and law: S=4-1=3."
+    },
+    {
+      "id": "F04_RARE_COORDINATE_ONLY_FAILS",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-23",
+            "4"
+          ],
+          [
+            "9",
+            "4"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Common variance term is 9/4. Risk terms are 9 and 1. The signs are 13/4-9=-23/4 and 13/4-1=9/4."
+    },
+    {
+      "id": "F05_ZERO_AND_DETERMINISTIC",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "1"
+          ],
+          null
+        ],
+        "branches": [
+          "DETERMINISTIC_COORDINATE",
+          "IDENTICALLY_ZERO_PROBABILITY"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "One supported coordinate gives J=y0 regardless of beta; zero-probability coordinate imposes no beta*R condition."
+    },
+    {
+      "id": "F06_BETA_ZERO",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "13",
+            "4"
+          ],
+          [
+            "13",
+            "4"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Risk term vanishes. Both S=1+9/4=13/4."
+    },
+    {
+      "id": "F07_SINGLETON_BOX",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "branches": [
+          "DEGENERATE_COMMON_BOX",
+          "DEGENERATE_COMMON_BOX"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "R=0 leaves only one payoff vector and both criteria equal1."
+    },
+    {
+      "id": "F08_NEGATIVE_TRANSLATED_BOX",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "R=1 despite negative endpoints; S=1+1/4-1=1/4."
+    },
+    {
+      "id": "F09_DETERMINISTIC_VERTEX_TRAP",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-3",
+            "1"
+          ],
+          [
+            "-3",
+            "1"
+          ]
+        ],
+        "branches": [
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY",
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Each vertex alone is deterministic, but positive probabilities approach0 in the convex hull. Limiting S=1-4=-3."
+    },
+    {
+      "id": "F10_UNIFORM_LIMIT_EQUALITY",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "branches": [
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY",
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "beta*R=1 gives limiting S=0, so every actual positive probability is admissible."
+    },
+    {
+      "id": "F11_IDENTICALLY_ZERO_IS_NOT_LIMIT",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          null
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "IDENTICALLY_ZERO_PROBABILITY"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "The third coordinate is zero in every law. It must not impose the limiting rare-support condition."
+    },
+    {
+      "id": "F12_POSITIVE_SUPPORT_HULL_PASS",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "91",
+            "256"
+          ],
+          [
+            "91",
+            "256"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Each positive infimum is3/8. S=1+15/64-(9/4)(25/64)=91/256."
+    },
+    {
+      "id": "F13_POSITIVE_SUPPORT_HULL_FAIL",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-21",
+            "64"
+          ],
+          [
+            "-21",
+            "64"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "At3/8, S=1+15/64-4(25/64)=-21/64."
+    },
+    {
+      "id": "F14_TRUNCATED_MIXTURE_FAIL",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-17",
+            "16"
+          ],
+          [
+            "-17",
+            "16"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Both coordinate minima equal1/4. S=1+3/16-4(9/16)=-17/16."
+    },
+    {
+      "id": "F15_TRUNCATED_MIXTURE_PASS",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "5",
+            "8"
+          ],
+          [
+            "5",
+            "8"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Same minima, beta1: S=1+3/16-9/16=5/8."
+    },
+    {
+      "id": "F16_COLLAPSED_MIXTURE_INTERVAL",
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "1"
+          ],
+          null
+        ],
+        "branches": [
+          "DETERMINISTIC_COORDINATE",
+          "IDENTICALLY_ZERO_PROBABILITY"
+        ]
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "The interval has one deterministic law, so no near-zero positive probabilities are present."
+    },
+    {
+      "id": "F17_REJECT_NEGATIVE_BETA",
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "The theorem requires beta>=0; rejection is not a nonmonotonicity verdict."
+    },
+    {
+      "id": "F18_REJECT_ZERO_DELTA",
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Delta must be strictly positive; no Delta=0 limiting interpretation is admitted."
+    },
+    {
+      "id": "F19_REJECT_UNNORMALIZED_LAW",
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "The exact sum is5/6 rather than1."
+    },
+    {
+      "id": "F20_REJECT_REVERSED_BOX",
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "a>b does not define the required common interval."
+    },
+    {
+      "id": "F21_REJECT_BOOLEAN_NUMERATOR",
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Python bool must not pass the exact-int input check."
+    },
+    {
+      "id": "F22_REJECT_FLOAT_NUMERATOR",
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "static_result": "PASS_BY_SOURCE_AND_SYMBOLIC_SUBSTITUTION",
+      "explanation": "Only explicit integer rational pairs are accepted; decimal floats cannot silently become exact inputs."
+    }
+  ],
+  "target_execution": 0,
+  "Fraction_evaluation": 0
+}

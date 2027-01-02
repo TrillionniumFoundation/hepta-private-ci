@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.primary12-hcsn.f32-path.resource-estimate.v1",
+  "status": "PLANNED_UPPER_COUNTS_NOT_EXECUTED",
+  "fixed_counts": {
+    "targets": 2,
+    "coordinates": 12,
+    "rows": 379,
+    "maximum_trials": 128,
+    "maximum_positive_rounding_trials": 126,
+    "maximum_RNE_calls": 1512,
+    "RNE_binary_search_comparisons_at_most": 46872,
+    "RNE_internal_F32_value_decodes_at_most": 52920,
+    "preflight_row_checks": 1137,
+    "maximum_trial_row_checks": 48512,
+    "independent_final_payload_row_checks_at_most": 758,
+    "all_row_checks_at_most": 50407,
+    "dense_12_term_row_products_at_most": 604884,
+    "dense_row_additions_including_constant_at_most": 655291,
+    "final_selected_payloads_at_most": 2,
+    "bytes_per_payload": 384,
+    "fixed_old_words_per_payload": 48
+  },
+  "count_scope": "Dense row-product/addition bounds cover only379-row evaluations. They do not include rational parsing/gcd, interpolation, RNE-distance comparisons, type checks, identity/hash/ZIP work or other bookkeeping. Every real implementation must count attempts/completions separately.",
+  "arithmetic_caps_proposed": {
+    "input_rational_bits": 4096,
+    "input_decimal_chars": 1234,
+    "derived_half_value_bits": 4097,
+    "working_rational_bits": 131072,
+    "limit_result": "NOT_COMPLETED_RESOURCE_LIMIT, never mathematical infeasibility"
+  },
+  "runtime_proposed": {
+    "CPU_count": 1,
+    "CPU_soft_seconds": 40,
+    "CPU_hard_seconds": 42,
+    "address_space_MiB": 512,
+    "cooperative_work_deadline_seconds": 50,
+    "direct_alarm_seconds": 52,
+    "external_child_success_deadline_seconds": 55,
+    "external_cleanup_seconds_at_most": 1,
+    "normal_provider_timeout_seconds": 60
+  },
+  "resource_status": "Proposed for separate owner/source review. No current provider allocation/readiness or whole-process OS wall guarantee established by this file.",
+  "compatibility": "Within the previously used normal private60 recipe CPU45/46,1GiB and60s only if the actual normal route accepts these unchanged task bindings. Root must validate; no profile change or embedded private data.",
+  "artifact_caps_proposed": {
+    "total_new_output_bytes": 3145728,
+    "single_output_file_bytes": 2097152,
+    "trial_journal_bytes": 1048576,
+    "files": 64,
+    "private_input_total_bytes_at_most": 8388608,
+    "private_input_files_at_most": 16
+  },
+  "runtime_estimate": "The prior saved-only KKT audit reported2.272154 CPU seconds/1186 mathematical records, but it is a different workload. Up to50407 new row checks have no measured wall/CPU guarantee. Exceeding the frozen caps keeps partial evidence and fails; no budget extension.",
+  "failures": {
+    "hard_exit": "Use durable prefix/authoritative outer state; unreturned current-trial operations are unknown, not zero.",
+    "ordinary_error": "Persist actual completed counters under the remaining deadline.",
+    "no_retry": true,
+    "no_success_from_partial_target": true
+  },
+  "original_raw_training_numerical_reads": 0,
+  "quality_calls": 0
+}

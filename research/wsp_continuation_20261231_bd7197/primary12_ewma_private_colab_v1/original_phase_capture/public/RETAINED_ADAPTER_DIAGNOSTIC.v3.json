@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.primary12-ewma.retained-adapter-source-diagnostic.v3",
+  "reviewer": "hia_resume",
+  "status": "PHASE_CAPTURE_CONFIRMED_PREPARATION_RAISE_REMOTE_STOP_UNCONFIRMED",
+  "supersedes_only_unknown_local_phase_from_v2": true,
+  "prior_report": {
+    "tree": "061d7be8b2e12c6565def59579aec290859076df",
+    "blob": "79f3d06179061d6fcf13f1c691767d102929e36b",
+    "historical_status_not_rewritten": true
+  },
+  "original_request": "wsp-bd719729-primary12-ewma-private-colab-v1",
+  "original_adapter_job_id": "9d599ea5-e960-48d2-8b46-53256978143f",
+  "source_identities": [
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/hepta_colab.py",
+      "bytes": 66082,
+      "sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+      "identity_source": "Read-only H file_info result; no full file payload claimed"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/remote_runner.py",
+      "bytes": 42920,
+      "sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
+      "identity_source": "Read-only H file_info result; no full file payload claimed"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/stage_phase_receipts.py",
+      "bytes": 14626,
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+      "identity_source": "Read-only H file_info result; no full file payload claimed"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/account_launcher.py",
+      "bytes": 10561,
+      "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/scoped-science-dispatch-daaea271-v1/release_dispatcher.py",
+      "bytes": 37996,
+      "sha256": "daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/colab_private_protocol.py",
+      "bytes": 15695,
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+    }
+  ],
+  "actual_phase_custody": {
+    "path": "/home/qian-qi/.local/state/hepta-colab/accounts/tomas/jobs/9d599ea5-e960-48d2-8b46-53256978143f.stage-receipts-v1.jsonl",
+    "bytes": 36126,
+    "sha256": "8e4397f042aff916d450a6e3c4b28ff67023d52a3d9961317aeee6ae7f69bf04"
+  },
+  "findings": [
+    {
+      "id": "original_capture_enabled",
+      "conclusion": "CONFIRMED by the existing 26-record exact journal, not merely by present source. Capture adapter/sink and runner hashes equal the retained source file identities independently observed. The recorder's _binding reconstructs the original complete submission including phase_capture and checks payload_sha256 before recording. The private ledger itself was not newly queried in this review.",
+      "source": "hepta_colab.py:228-282; stage_phase_receipts.py:64-91,for_job; exact journal"
+    },
+    {
+      "id": "precise_local_failure_boundary",
+      "conclusion": "Sequence 6 prepare_execute ENTER, sequence 7 RAISE builtins.RuntimeError, sequence 8 refresh_error_observed builtins.FileNotFoundError, then provider_disconnect RETURN. No prepare_disconnect, claim_verify, archive_upload, science_wrapper_execute, child_process_created_observed or terminal_receipt_verified appears. This is a contiguous complete 26-record file at both byte observations.",
+      "source": "Exact original journal"
+    },
+    {
+      "id": "local_science_call_not_reached",
+      "conclusion": "The captured RAISE, combined with the matching adapter source, proves that this local run's _stage_private call raised out at prepare_execute and the following science_wrapper_execute statement was not reached. This is control-flow evidence, not a claim based only on an absent log. It does not create a terminal provider receipt or prove that the remote preparation kernel call had no side effects.",
+      "source": "hepta_colab.py:575-580,601-603"
+    },
+    {
+      "id": "preparation_scope",
+      "conclusion": "The submitted preparation text is the frozen private protocol plus prepare_remote(payload). Its reachable preparation function validates the original contract, checks symlink ancestors, creates the sibling private stage directory and claim.json, then prints a no-scientific-child marker. It does not call the task's science source or spawn its scientific child. The payload contains source text as data; that is not execution. Whether this preparation actually executed remotely or stopped remains unconfirmed.",
+      "source": "hepta_colab.py:601-602; colab_private_protocol.py:180-208"
+    },
+    {
+      "id": "phase_capture_does_not_add_authority",
+      "conclusion": "The recorder can disable itself after capture errors and never changes execution authority. The present valid RAISE establishes the local exception boundary; it does not backfill cloud status, authorize retry, establish runtime ownership release or retire the historical unknown.",
+      "source": "stage_phase_receipts.py Recorder/for_job"
+    },
+    {
+      "id": "normal_router_cancel_surface",
+      "conclusion": "The reviewed hepta-compute parser has no general cancel command. Its cleanup_unstarted cancellation is only for a verified local queued zero-submit job with no run effect, so it is not applicable to this submit_attempts=1 case. CPU600/stage-absence and other retirement routes were not reviewed for admission and are not proposed here.",
+      "source": "normal router base ec78af931218877be94cad23dfe62d6d4b09f9c2:1817-1865,2329-2395"
+    },
+    {
+      "id": "same_identity_adapter_cancel_surface",
+      "conclusion": "The retained account launcher and dispatcher do support run cancel --job-id under the original account and provision key. The dispatcher selects a historical job by its recorded runner hash; the launcher loads the existing task-scoped profile and checks account, journal, endpoint/kernel/session and resource contract. It rejects overrides. Engine._job additionally checks profile hash. This is a normal existing interface, not a new script that kills a process or releases a runtime.",
+      "source": "release_dispatcher.py:_parse,_ledger_runner,dispatch_plan; account_launcher.py:34-113,146-202; hepta_colab.py:498-505,753-791"
+    },
+    {
+      "id": "cancel_is_intent_not_stop",
+      "conclusion": "For an already dispatched/unknown job, Ledger.request_cancel durably changes local state to cancel_requested first. Engine.cancel then tries to open the original provider, refresh, write an exact identity-bound cancel.request.json, and refresh again. Provider-open/write/read failure can leave requested or unknown with stopped=false. A successful local intent write, CLI exit or Contents upload is not a remote-stop proof. For this attempt1 job the local_only_cancel branch cannot apply.",
+      "source": "hepta_colab.py:354-374,389-400,753-791"
+    },
+    {
+      "id": "remote_cancel_requires_live_bound_runner",
+      "conclusion": "The normal scientific runner polls cancel.request.json only after its scientific subprocess is created, requires all job/payload/endpoint/kernel/session identity fields, and uses its own bound PGID stop_group. Only after stop/group checks and manifest publication does it publish stopped=true and group_alive=false. The earlier prepare_remote function has no such cancellation loop. Therefore the available cancel API is not a demonstrated way to terminate an unknown in-flight preparation call; absence of a running science wrapper can leave it unable to produce the desired terminal receipt.",
+      "source": "remote_runner.py:200-203,245-286,317-449; colab_private_protocol.py:200-208"
+    },
+    {
+      "id": "accepted_stop_observation",
+      "conclusion": "Only the original adapter status/normal inspect path accepting an identity-bound terminal receipt with cloud_execution_stopped=true and cloud_process_group_alive=false can close this status. Every terminal receipt also requires a byte/hash-bound artifacts manifest with stdout/stderr and valid entry identities. Success additionally requires zero exit, every requested artifact, no manifest errors and the private attestations; cancellation/failure do not require success-only completeness. Current missing stdout/stderr and elapsed wall time do not meet the terminal gate. Disconnect uses shutdown_kernel=False and is not remote stop or resource release.",
+      "source": "hepta_colab.py:_refresh,OfficialSDKProvider.close; normal router observe_locked"
+    }
+  ],
+  "root_only_nonexecuted_candidate": {
+    "classification": "Documented existing mutating cancel interface; no approval or dispatch implied.",
+    "derived_key": "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+    "key_derivation": "normal Router.plan: hc- + SHA256(original request id UTF8)[:40]; Root must compare the existing original record.provision_key before any action.",
+    "argv": [
+      "/home/qian-qi/.local/bin/hepta-colab-account",
+      "tomas",
+      "--provision-key",
+      "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+      "run",
+      "cancel",
+      "--job-id",
+      "9d599ea5-e960-48d2-8b46-53256978143f"
+    ],
+    "required_decision": "Root alone decides whether to invoke the normal interface once. Do not execute this report as a request. No blind retries, new key, new account, forced release or unrelated PID/kernel kill.",
+    "expected_nonterminal_outcome": "cancel_requested/unknown with stopped=false is possible and must remain unconfirmed."
+  },
+  "reported_latest_root_observations": {
+    "independently_retrieved_by_this_review": false,
+    "normal_inspect_job": "1a2d3e713ec-5600-319f",
+    "normal_state": "RECONCILIATION_REQUIRED",
+    "observed_original_binding_time": "00:57:52.957Z (date not supplied in this message)",
+    "adapter_local_job": "1a2d3ea3e5f-5600-31e4",
+    "adapter_state": "unknown",
+    "error_code": "RuntimeError",
+    "cloud_execution_stopped": false,
+    "submit_attempts": 1,
+    "cloud_receipt": null,
+    "local_worker_pid": 189858,
+    "local_worker_start_ticks": "8579960",
+    "read_stderr_job": "1a2d3ec5b04-5600-3213",
+    "read_stderr_exit_code": 2,
+    "read_stderr_error": "FileNotFoundError",
+    "collect_complete_stdout": {
+      "bytes": 20683,
+      "sha256": "39702cb7bffbcf4391556ff2be6f7e6a69650547d4178bfe0a601de5adde5aad"
+    },
+    "read_stdout_job": "1a2d3f76a50-5600-32f1",
+    "read_stdout_exit_code": 2,
+    "read_stdout_error": "FileNotFoundError"
+  },
+  "actions": {
+    "new_H_processes": 0,
+    "new_adapter_or_router_commands": 0,
+    "cancellations": 0,
+    "profile_or_route_changes": 0,
+    "remote_writes": 0,
+    "science_or_SDK_or_model_calls": 0,
+    "Git_refs_changed": 0,
+    "credential_values_read": 0,
+    "H_views": 16,
+    "H_file_info": 5,
+    "metadata_only_V8_JSON_and_hash_checks": true
+  },
+  "remaining_boundary": "The historical remote preparation result, current remote runtime state, and stopped/released authority remain UNKNOWN. Original job/source/state are untouched."
+}

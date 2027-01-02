@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.box22.local-fixed-source-protocol.v1",
+  "execution_id": "wsp-bd719729-ndu-common-box-fixed22-once-v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "component": {
+    "tree": "8f629bc8bf3f294e4927e2f9f5362a5ce5de8e34",
+    "source_blob": "8d49b0eeada239b3b054735dd788722790a54d70",
+    "source_sha256": "616352e3078e506c4400cf29b515b10ba905413338c59eb24df796dc1e0830f2",
+    "fixture_blob": "7f89d77a088be6d995140d787bc11c0b58e50994",
+    "fixture_sha256": "3edcf92fff0a021ca7d95c8236210272d9c52fff0b43a81316f46783e8b8bbb3",
+    "original_ten_files_unchanged": true
+  },
+  "execution": {
+    "calls": 22,
+    "expected_returns": 16,
+    "expected_ValueErrors": 6,
+    "case_order": "Original FIXED_CASES.json order",
+    "direct_entry": "component.analyze",
+    "original_verify_hand_case_calls": 0,
+    "fixture_entry_calls": 1,
+    "target_source_loads": 2,
+    "intermediate_arithmetic_calls": "NOT_INSTRUMENTED",
+    "RNG_model_solver_HIA_calls": 0
+  },
+  "resources": {
+    "CPU_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "address_space_bytes": 134217728,
+    "cpu_affinity_cores": 1,
+    "work_stop_seconds": 7,
+    "direct_exit_alarm_seconds": 8,
+    "outer_child_success_seconds": 10,
+    "timeout_cleanup_reap_seconds": 3,
+    "outer_full_finalization_hard_bound_claimed": false,
+    "per_record_bytes": 16384,
+    "per_file_bytes": 98304,
+    "whole_actual_bytes": 131072,
+    "maximum_regular_files": 32,
+    "stdout_stderr_each_bytes": 65536,
+    "runtime_regular_read_file_cap_bytes": 33554432,
+    "runtime_key_total_bytes": 67108864,
+    "total_read_cap_bytes": 201326592,
+    "network": false,
+    "subprocess_in_target": false,
+    "retry": false
+  },
+  "budget_relation": "AS128MiB and total output128KiB retain the original reference's proposed limits. CPU5/6 and child-success10s are unchanged; successful mixed18 controller is adapted to these tighter AS/output caps.",
+  "flow": [
+    "Root reviews immutable source and independent peer review.",
+    "Root runs new metadata identity once; no component import or case calls.",
+    "Root binds ENVIRONMENT, actual metadata terminal, peer/source/outer hashes in create-only admission.",
+    "Root dispatches one frozen outer run with fresh actual_once/run_outer namespaces.",
+    "Each actual return or caught Exception is fsynced before mismatch assertion. Failure/timeout prefix is never replayed.",
+    "Original input/expected table never changes. Observe real external exit; internal intended_exit is insufficient."
+  ],
+  "semantic_limits": [
+    "The predicate is necessary/sufficient for each mathematical law on the full common box, not for an arbitrary smaller reachable payoff image.",
+    "The hull/interval field universal_box_hypograph_value_equivalence has the all-laws quantifier recorded in original OUTPUT_QUANTIFIERS.",
+    "A false uniform all-laws predicate does not prove robust-inf hypograph inexactness or actual policy impossibility.",
+    "No evaluation of NDU values, robust minimizer, exp/log/policy/model, private arrays, samples or candidate weights.",
+    "Six rejection cases include one intentional bool and one intentional float input. These are input-domain failures, not nonmonotonicity results.",
+    "Finite22 case success would not prove all256-bit inputs, actual semantic authority, backend conic correctness or deployment."
+  ],
+  "input_scope": "Public exact handwritten synthetic specifications only; no private input route or raw business data.",
+  "control_provenance": {
+    "owner_basis_sha256": "4f50b04c31266d101372e465d0ad339b472e327f447f998dda19599fb0fcd545",
+    "outer_basis_sha256": "696826fc2828685e92b9a322d10e6eeaa2ed71994bac0c5dc7af1ce7eb04519e",
+    "prior_actual_result_sha256": "89670c0370b3354f745e0a5f02774744dd173db6157c67d3c9e45a14bc355649",
+    "prior_actual_review_blob": "83391a05fa2d9f423175e22b93e3ba1de9bca430",
+    "new_namespace_required": true,
+    "prior_admission_not_reused": true
+  },
+  "root_dispatch_only": true,
+  "scientific_execution_admitted": false,
+  "actual_task_covered": false,
+  "production_adoption_admitted": false
+}

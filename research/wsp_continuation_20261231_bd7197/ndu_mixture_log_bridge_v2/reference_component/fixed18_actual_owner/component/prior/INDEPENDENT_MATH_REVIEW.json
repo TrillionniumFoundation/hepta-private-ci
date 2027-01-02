@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.ndu-mixture-log-bridge.independent-math-review.v1",
+  "reviewer": "/root/shadow_resume",
+  "review_pass": true,
+  "mathematical_review_pass": true,
+  "source_only": true,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "reviewed_revision": 2,
+  "theorem_bytes": 7501,
+  "theorem_sha256": "07a14c6a84e26c45159941f6ce1d86b30102af4888ce21fb7d103e16db564b32",
+  "source_path": "/dev/shm/bd719729_wsp/ndu_mixture_log_bridge_v2/THEOREM_ZH.md",
+  "history": {
+    "r1_bytes": 7471,
+    "r1_sha256": "e9f445d010d1a9b374a49aa7b8a1fd646a41648c283b5c087152ee65b46ee171",
+    "patch_bytes": 737,
+    "patch_sha256": "b2179412d3475212a832f20ed048c0094eb740391491c6bb6172a48256227697",
+    "finding": "Fee nonnegativity was implicit in the prior fee grid but absent from the new general statement.",
+    "resolution": "R2 explicitly fixes kappa>=0. Exact text comparison confirms only this addition and the title R1->R2.",
+    "resolved": true
+  },
+  "fixed_assumptions": [
+    "Finite complete trajectory support; normalized nonnegative A and B; frozen closed theta interval inside [0,1].",
+    "Complete G and H are fixed functions on the common support, independent of true theta; relevant costs, reset, terminal and execution conventions are included.",
+    "beta>=0 and Delta>0, return units and statistical risk domain are fixed before evaluation.",
+    "For weight planning, p is fixed and normalized; the feasible weight domain is convex and shared-prefix decisions are causal.",
+    "The entire allowed weight domain has a common bound a<=G_s(w)<=b; beta(b-a)<=1 when invoking the stated sufficient monotonicity condition.",
+    "Each z_s,t(w) is affine, kappa>=0 is fixed, all multipliers remain strictly positive over the whole domain, and C_s(w) is convex in compatible payoff units.",
+    "The finite-cone formulation needs exact finite cone representations of the original protection domain and cost epigraph. An approximate relaxation needs its own error bound."
+  ],
+  "claims": [
+    {
+      "id": "MIXTURE_VARIANCE",
+      "pass": true,
+      "statement": "m=m0+d theta and q=q0+e theta imply v=v0+v1 theta-d^2 theta^2. Nonnegative variance follows from a genuine normalized mixture, not arbitrary moment coefficients."
+    },
+    {
+      "id": "MIXTURE_CONVEXITY",
+      "pass": true,
+      "statement": "J'=d-beta v'/(2 sqrt(s)); J''=beta d^2/sqrt(s)+beta(v')^2/(4 Delta s^(3/2))>=0. Endpoints attain a maximum; an interval minimum can be interior."
+    },
+    {
+      "id": "POSITIVE_ENDPOINT_NEGATIVE_INTERIOR",
+      "pass": true,
+      "statement": "The stated G=(4/5,14/5), H=0, beta=4, Delta=1 example has the displayed endpoint values, theta*=(1-sqrt(2/17))/2 and J(theta*)=29/5-sqrt(34)<0. These follow symbolically; no numeric fixture was executed."
+    },
+    {
+      "id": "EXACT_FIXED_G_MINIMUM",
+      "pass": true,
+      "statement": "The beta=0 and d=0 cases are separate. For beta>0,d!=0, R2=q0-e m0/d+a^2>=0, K=Delta+R2>0, v=R2-(m-a)^2 and the valid radicand is at least Delta. Strict convexity gives m*=a-sqrt(K/(1+beta^2 Delta)); clipping to the ordered mean interval handles either sign of d. The displayed interior value is correct."
+    },
+    {
+      "id": "GAIN_IS_A_DISTINCT_OBJECT",
+      "pass": true,
+      "statement": "J(G)-J(H) is neither generally convex in theta nor equal to J(G-H). min J(G)-max{J_l(H),J_u(H)} is a valid possibly conservative lower bound."
+    },
+    {
+      "id": "INTERVAL_LOWER_UPPER",
+      "pass": true,
+      "statement": "L_G bounds |J'_G| because s>=1 and v' is affine; L_G+L_H bounds the gain derivative. Reliable center intervals give L_c-Lr on each covered cell. The minimum over a full cover is a global lower bound; a point upper endpoint bounds the global minimum from above. Exhausting a search budget is not an optimality claim."
+    },
+    {
+      "id": "FIXED_LAW_PAYOFF_CONCAVITY",
+      "pass": true,
+      "statement": "P=diag(p)-pp^T is PSD. J(g) is linear minus beta sqrt(Delta) times the norm of (sqrt(Delta),P^(1/2)g), hence concave. This alone does not imply concavity after nonlinear payoff composition."
+    },
+    {
+      "id": "COMMON_BOX_MONOTONICITY",
+      "pass": true,
+      "statement": "The derivative is p_s[1-beta(g_s-Eg)/sqrt(1+Var/Delta)]. The whole box gives g_s-Eg<=b-a and a denominator at least one. Thus beta(b-a)<=1 is a sufficient condition for coordinate monotonicity. Concave G_s on the common convex domain then yields concave J(G(w))."
+    },
+    {
+      "id": "FEE_LOG_COMPOSITION",
+      "pass": true,
+      "statement": "With fixed kappa>=0, affine z and strict positivity, 1+Yz-kappa|z| is concave and log is increasing and concave. Subtracting convex C_s preserves concavity. The explicit kappa domain resolves the R1 gap."
+    },
+    {
+      "id": "CONE_LIFT_EQUAL_VALUE",
+      "pass": true,
+      "statement": "u>=|z| and kappa>=0 imply exp(h)<=1+Yz-kappa u<=the true multiplier, hence lifted g<=G(w). Both are in the common box, so monotonicity gives J(g)<=J(G). Conversely choose u=|z|, h=log true multiplier, g=G and tight cost/norm epigraph values. The suprema agree under exact representability; no optimum attainment is assumed."
+    },
+    {
+      "id": "PRIOR_EXPECTATION_SCOPE",
+      "pass": true,
+      "statement": "The prior expected-log-value endpoint rule remains valid because the fixed payoff expectation is affine in theta. Prior VALUE results and the integer-log implementation are source evidence; their actual experiments are not rerun or newly qualified here."
+    }
+  ],
+  "prior_sources": [
+    {
+      "path": "prior_sources/PRED_TO_VALUE_LOG_WEALTH_BRIDGE_R0_ZH.md",
+      "blob": "4077d36602587d7c1045602448afd30149b1b873",
+      "bytes": 6225,
+      "sha256": "a2553589e4b78068a255312527f9c9e4e8d4dc8936a52437f4afdcde7d89112f"
+    },
+    {
+      "path": "prior_sources/VALUE_DIAGNOSTIC_R0_ZH.md",
+      "blob": "dbfe2f73ca4d4a0908fc432133eda12a7919e894",
+      "bytes": 3018,
+      "sha256": "f67579f7f72f40d9d977defd783698fe0cc87e61e7a514b6201f879ae44fcde9"
+    },
+    {
+      "path": "prior_sources/LOG_INTERVAL_PROOF_R0_ZH.md",
+      "blob": "747731bb3950304dc74d2f85b8aac9a260e7dca7",
+      "bytes": 3333,
+      "sha256": "788b573180f6f4783ee3c200f27ee9d3c95d0bb8b0d3be33702413d115f9c68e"
+    }
+  ],
+  "units": {
+    "Delta": "square of the complete payoff unit",
+    "beta": "inverse complete payoff unit",
+    "beta_sqrt_Delta": "dimensionless",
+    "beta_times_box_width": "dimensionless",
+    "log_payoff_costs": "C_s and externally deducted costs must use the declared payoff/utility unit"
+  },
+  "implementation_boundaries": [
+    "Unknown actual beta, Delta, complete payoff, risk-set coverage and fee conventions are not filled in.",
+    "Log-payoff branch predicates, Lipschitz constants and point evaluations need outward enclosures; floating midpoints alone do not qualify.",
+    "Numerical search, bit widths, log arithmetic, F32 consumers and HIA/native ABI need independent qualification.",
+    "Changing policy with theta or allowing the trajectory law to depend on w requires a newly bound full-law model.",
+    "Observed samples do not establish the required full-domain box, positivity or causality.",
+    "A statistical rejection or unknown risk-domain inclusion remains rejected or unknown; mathematical positivity does not repair it."
+  ],
+  "review_activity": {
+    "local_text_read_and_hash": true,
+    "three_primary_git_sources_read": true,
+    "exact_r1_to_r2_text_comparison": true,
+    "target_source_imports": 0,
+    "AST_compile_calls": 0,
+    "Fraction_or_numeric_test_calls": 0,
+    "solver_calls": 0,
+    "model_calls": 0,
+    "new_sampling_RNG_calls": 0,
+    "H_SDK_VM_native_calls": 0,
+    "git_ref_mutations": 0
+  },
+  "decision": "PASS_THEOREM_R2_WITH_ITS_EXPLICIT_CONDITIONS"
+}

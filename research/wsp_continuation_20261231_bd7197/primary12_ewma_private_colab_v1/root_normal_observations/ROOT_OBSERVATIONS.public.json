@@ -1,0 +1,337 @@
+{
+  "schema": "wsp.original-ewma-observation-custody.v1",
+  "original_request_id": "wsp-bd719729-primary12-ewma-private-colab-v1",
+  "provider": "colab",
+  "account": "tomas",
+  "provision_key": "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+  "adapter_job_id": "9d599ea5-e960-48d2-8b46-53256978143f",
+  "status": "PREPARATION_RAISE_LOCAL_SCIENCE_NOT_REACHED_REMOTE_STOP_UNKNOWN",
+  "original_input_source_tree": "379275de0c575d4774ecd70e095d3e205709b3fc",
+  "original_phase_capture": {
+    "bytes": 36126,
+    "sha256": "8e4397f042aff916d450a6e3c4b28ff67023d52a3d9961317aeee6ae7f69bf04",
+    "records": 26,
+    "tree": "aad52466bca97b2c42c01542f815b4c7bf205d8b",
+    "library_file_id": "libfile_fde3_f-fb6154e32af8819188f646870352e089_8da960a3c0b48191a74898256d846263"
+  },
+  "cancel_observation": {
+    "H_job_id": "1a2d409a02e-5600-343a",
+    "exit_code": 0,
+    "stdout_bytes": 3610,
+    "stderr_bytes": 0,
+    "state": "unknown",
+    "submit_attempts": 1,
+    "local_only_cancel": false,
+    "cloud_execution_stopped": false,
+    "cloud_receipt": null,
+    "cancel_requested_at": 1798853731.9469247,
+    "first_error_code": "RuntimeError",
+    "latest_refresh_error": "IntegrityError",
+    "cancel_intent_is_not_remote_stop": true
+  },
+  "postcancel_normal_inspect": {
+    "H_job_id": "1a2d40ac030-5600-3455",
+    "exit_code": 0,
+    "stdout_bytes": 20781,
+    "state": "RECONCILIATION_REQUIRED",
+    "same_original_identity": true
+  },
+  "observations": [
+    {
+      "observation": "r30_ewma_metadata",
+      "start": {
+        "id": "1a2d3ca683d-5600-2f6a",
+        "host": "rog",
+        "reused": false
+      }
+    },
+    {
+      "observation": "r30_ewma_plan",
+      "stdout": {
+        "bytes": 5025,
+        "sha256": "a0cdd57dc82026d1f00769067d88e2a5cfc322aabee5d82da32ccb3ed2e2b18e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "start": {
+        "id": "1a2d3cbf94e-5600-2f88",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3cbf94e-5600-2f88",
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 5025,
+            "stored": 5025
+          }
+        }
+      }
+    },
+    {
+      "observation": "r30_ewma_execute",
+      "stdout": {
+        "bytes": 20469,
+        "sha256": "08c474c22d123d8f69dc797394b778526d51335dd57e3d1f50c044dcb2aa3aa5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "start": {
+        "id": "1a2d3cce8e7-5600-2f9e",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3cce8e7-5600-2f9e",
+        "state": "running"
+      }
+    },
+    {
+      "observation": "r30_ewma_inspect",
+      "stdout": {
+        "bytes": 20546,
+        "sha256": "64afbee06076687fed69265823b044a1af3849a2250ebc9d4570111636ffee73"
+      },
+      "start": {
+        "id": "1a2d3cf381a-5600-2fca",
+        "host": "rog",
+        "reused": false
+      }
+    },
+    {
+      "observation": "r30_ewma_collect",
+      "stdout": {
+        "bytes": 20683,
+        "sha256": "39702cb7bffbcf4391556ff2be6f7e6a69650547d4178bfe0a601de5adde5aad"
+      },
+      "start": {
+        "id": "1a2d3d0692c-5600-2fe3",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3d0692c-5600-2fe3",
+        "state": "failed",
+        "exit_code": 2,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 20683,
+            "stored": 20683
+          }
+        }
+      }
+    },
+    {
+      "observation": "r31_ewma_reconcile_inspect",
+      "stdout": {
+        "bytes": 20703,
+        "sha256": "3fae9a71e95214930f906b47f0b364d5cf11f579b6332a19c3789ba03773c70e"
+      },
+      "start": {
+        "id": "1a2d3e713ec-5600-319f",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3e713ec-5600-319f",
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 20703,
+            "stored": 20703
+          }
+        }
+      }
+    },
+    {
+      "observation": "r31_ewma_adapter_local",
+      "stdout": {
+        "bytes": 3530,
+        "sha256": "210a9246e1918a4006800ee73a192b84497557937157ff18c62288f7c84322b8"
+      },
+      "start": {
+        "id": "1a2d3ea3e5f-5600-31e4",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3ea3e5f-5600-31e4",
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3530,
+            "stored": 3530
+          }
+        }
+      }
+    },
+    {
+      "observation": "r31_ewma_adapter_stderr",
+      "stdout": {
+        "bytes": 42,
+        "sha256": "483e43c967510029e5b8e6399d51a0dad3defe28cf52638f7c0faf4eba3b30f1"
+      },
+      "start": {
+        "id": "1a2d3ec5b04-5600-3213",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3ec5b04-5600-3213",
+        "state": "failed",
+        "exit_code": 2,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 42,
+            "stored": 42
+          }
+        }
+      }
+    },
+    {
+      "observation": "r31_ewma_adapter_stdout",
+      "stdout": {
+        "bytes": 42,
+        "sha256": "483e43c967510029e5b8e6399d51a0dad3defe28cf52638f7c0faf4eba3b30f1"
+      },
+      "start": {
+        "id": "1a2d3f76a50-5600-32f1",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d3f76a50-5600-32f1",
+        "state": "failed",
+        "exit_code": 2,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 42,
+            "stored": 42
+          }
+        }
+      }
+    },
+    {
+      "observation": "r31_ewma_cancel",
+      "stdout": {
+        "bytes": 3610,
+        "sha256": "03e4c749671b2a2c238af7c06e8d86f4332cc03c53d33c027b0ee124d17aef33"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "start": {
+        "id": "1a2d409a02e-5600-343a",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d409a02e-5600-343a",
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3610,
+            "stored": 3610
+          }
+        }
+      }
+    },
+    {
+      "observation": "r31_ewma_postcancel_inspect",
+      "stdout": {
+        "bytes": 20781,
+        "sha256": "e0d8088670093bd90ffb6008c6fe86dcbb8b8a6986051e67eb638af8bf28ffb5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "start": {
+        "id": "1a2d40ac030-5600-3455",
+        "host": "rog",
+        "reused": false
+      },
+      "status": {
+        "job_id": "1a2d40ac030-5600-3455",
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 20781,
+            "stored": 20781
+          }
+        }
+      }
+    }
+  ],
+  "scope": {
+    "all_original_cloud_science_outputs_recovered": false,
+    "complete_original_phase_bytes": true,
+    "available_control_observation_bytes": true,
+    "private_payload_inputs_not_reconstructed": true,
+    "missing_observations_not_fabricated": true,
+    "launch_nonce_not_archived": true,
+    "new_scientific_execution": 0,
+    "forced_release": false,
+    "remote_stop_confirmed": false,
+    "all_blockers_closed": false
+  }
+}

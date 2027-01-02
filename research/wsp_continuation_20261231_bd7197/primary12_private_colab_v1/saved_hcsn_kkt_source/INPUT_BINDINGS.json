@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.primary12-hcsn.saved-audit-input-bindings.v1",
+  "outer_archive": {
+    "filename": "Primary12_First_Run_Complete_Failure_v1.private.zip",
+    "bytes": 1592042,
+    "sha256": "d91afbe430736aefd9d98c46ded79d2717832da2e1e4884a200edc813b292f93",
+    "local_path": "/workspace/scratch/bd719729a748/wsp_active_20270101/recovered_r29/Primary12_First_Run_Complete_Failure_v1.private.zip",
+    "library_file_id": "libfile_fde3_f-2706ec578a1c8191b7f11653dae3f7fd_8da960a3c0b48191a74898256d846263",
+    "library_custody_by": "Root; no replacement or duplication in this package"
+  },
+  "outer_index": {
+    "path": "COMPLETE_INDEX.json",
+    "bytes": 5087,
+    "sha256": "6210692474221027bbcb026eeff5bbb31d4da72b78ed9721ff82f8bcacba3961",
+    "listed_files": 28
+  },
+  "inner_archive": {
+    "path": "normal_outputs/PRIMARY12_COMPLETE.private.zip",
+    "bytes": 1158040,
+    "sha256": "b8fec41052bb0912e865ea48bf764624f435158ae336734f48ce0c7f149cb855",
+    "members": 20
+  },
+  "inner_manifest": {
+    "path": "COMPLETE_MANIFEST.private.json",
+    "bytes": 3000,
+    "sha256": "c1a1ab3688d5f85c87a418702dee13e15d28a5dc11d9a4a93bc8a601830d71cf",
+    "listed_files": 19
+  },
+  "records": {
+    "outer_path": "normal_outputs/PRIMARY12_RECORDS.private.jsonl",
+    "inner_path": "actual/PRIMARY12_RECORDS.private.jsonl",
+    "bytes": 1834843,
+    "sha256": "e8390d6b8192a60e0c33a113d63d2370ba1774b6171f930bf911ca2e9f0226da",
+    "records": 223,
+    "final_chain": "3b8347dc420ace11b2e08e9cdf7947244cd4b6aece12ed8e48b34df2ea310769"
+  },
+  "opaque_original_training": {
+    "inner_path": "inputs/ORIGINAL_STAGE_A.private.zip",
+    "bytes": 748086,
+    "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e",
+    "decode_or_reconstruction_admitted": false
+  },
+  "original_source_tree": "3a8224d09a8a574661a40962c74d0448ba41264c",
+  "original_sources": [
+    {
+      "path": "inputs/primary12_algebra.py",
+      "bytes": 7464,
+      "sha256": "a6d8c6ddd3b943aec1bad860436d2b3ad350c3dd4edd2ff307e2d74b4a3a908c"
+    },
+    {
+      "path": "inputs/independent_kkt_check.py",
+      "bytes": 5771,
+      "sha256": "8e783139578f29797bc6e40f10fe84a0f52e16c3fcb62addd28f94a554967ba1"
+    },
+    {
+      "path": "inputs/input_adapter.py",
+      "bytes": 7196,
+      "sha256": "93fa487f0b6179d9c5f6cb280942f8c5857b980f494c23e8aca8071742f51259"
+    },
+    {
+      "path": "source/primary12_colab.py",
+      "bytes": 33476,
+      "sha256": "f13994cf1760bf0b4ec3b9a1d3e7d31172e8c725e6309beece522bde1ff3defe"
+    },
+    {
+      "path": "inputs/SOURCE_FREEZE.json",
+      "bytes": 2130,
+      "sha256": "27330b60f855400fccd0df2bf9b835ab25aa89e47534d4b367531e23e96af6bf"
+    }
+  ],
+  "selected_record_schema_facts": {
+    "source": "original text/schema inspection; no new mathematical checking",
+    "domain": 53,
+    "terminal_L1": 115,
+    "summary_L1": 118,
+    "terminal_L2": 213,
+    "summary_L2": 216,
+    "final_failure": 223,
+    "domain_rows": 379,
+    "support_sizes": [
+      12,
+      11
+    ],
+    "largest_observed_rational_decimal_string_characters": 1192
+  },
+  "new_audit_actual": false,
+  "raw_training_to_saved_domain_newly_verified": false,
+  "source_review_basis": "basis/ copies are unmodified and never added to execution import paths."
+}

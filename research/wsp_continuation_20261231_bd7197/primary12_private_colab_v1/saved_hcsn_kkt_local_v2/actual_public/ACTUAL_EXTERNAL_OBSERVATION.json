@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.primary12-hcsn.root-actual-external-observation.v1",
+  "execution_id": "wsp-bd719729-primary12-hcsn-saved-kkt-local-once-v2",
+  "actual_request": {
+    "cmd": "umask 077\nset -C\nexec /usr/bin/timeout --signal=KILL 35s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -B /dev/shm/bd719729_wsp/primary12_saved_kkt_local_v2/source/run_saved_audit_once.py --admission /dev/shm/bd719729_wsp/primary12_saved_kkt_local_v2/ROOT_ADMISSION.json --admission-sha256 5d001f67ee49f1a5e7adf9356a2586aaba0a5b3cb9d0b079138b0fa63bd13e43 > /dev/shm/bd719729_wsp/primary12_saved_kkt_local_v2/science_capture/stdout.log 2> /dev/shm/bd719729_wsp/primary12_saved_kkt_local_v2/science_capture/stderr.log",
+    "workdir": "/dev/shm/bd719729_wsp/primary12_saved_kkt_local_v2",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 1500
+  },
+  "actual_start": {
+    "chunk_id": "b74827",
+    "wall_time_seconds": 1.001154965,
+    "session_id": 72529,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "actual_terminal": {
+    "chunk_id": "52afda",
+    "wall_time_seconds": 0.000017326,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "tool_exit_code": 0,
+  "external_terminal_observed": true,
+  "stdout": {
+    "bytes": 431,
+    "path": "science_capture/stdout.log",
+    "sha256": "062f9d0c600e5fe20527908513bea2c728184c91e979ab3e223ab785971b6cf2",
+    "text": "{\"CPU_since_process_birth\":2.272154,\"audit_completed\":true,\"durable_mathematical_records\":1186,\"elapsed_after_final_fsync\":3.304477315992699,\"evidence_bytes\":1633281,\"evidence_files\":9,\"execution_id\":\"wsp-bd719729-primary12-hcsn-saved-kkt-local-once-v2\",\"input_read_bytes\":73951724,\"intended_exit_code\":0,\"original_execution_status\":\"failed\",\"outside_exit_required\":true,\"schema\":\"hepta.primary12-hcsn.saved-domain-local-exit.v1\"}\n"
+  },
+  "stderr": {
+    "bytes": 0,
+    "path": "science_capture/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "result_public": {
+    "path": "actual_once/RESULT.public.json",
+    "bytes": 2201,
+    "sha256": "3542fce6a0b9e3d96ad8964c94872c07e44e5ac282a22a08b195086caa5a17c3"
+  },
+  "saved_only_audit_completed": true,
+  "original_execution_status": "failed",
+  "automatic_retry": false,
+  "production_adoption": false,
+  "observation_scope": "The original GNU-timeout parent command completed with exit 0. Local tool receipts and exact captured stdout/stderr are retained; saved scientific prefix timing is not total packaging time."
+}

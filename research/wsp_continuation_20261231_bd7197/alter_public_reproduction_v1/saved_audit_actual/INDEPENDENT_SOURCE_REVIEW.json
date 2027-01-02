@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.alter.saved-auditor.independent-source-review.v1",
+  "review_pass": true,
+  "source_review_pass": true,
+  "metadata_source_eligible": true,
+  "saved_only_audit_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "actual_audit_pass_claimed": false,
+  "reviewer": "hia_resume",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "f673ccef7c59723ab0b1dac8e8b623f63e529786",
+  "source_freeze_sha256": "ecab1cebf088763425d3c1bc8d4ea9b2b2c6be353bd4119f5dbfe05837bb98c4",
+  "audit_source_sha256": "61a6d7fe9379d8a2c3964d0265e0c1034ce0f31f18c24375c3ddd42550047c10",
+  "audit_source": {
+    "path": "audit_saved_once.py",
+    "blob": "f7e83cb88cc216cd20c2a0a0190f6efb8e57e69d",
+    "bytes": 38442
+  },
+  "binding": {
+    "index_bytes": 13610,
+    "index_sha256": "ca0980a49da843c25f616b63c9cbd38ce9fe94faa33689c1e57c35e60082183e",
+    "indexed_originals": 79,
+    "originals_including_index": 80,
+    "declared_original_bytes": 609245,
+    "input_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-alter-public90-bd719729-v1/saved_custody_v1",
+    "output_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-alter-saved-audit-bd719729-v1/actual_once"
+  },
+  "reviewed_material": {
+    "all13_delivery_files_remote_bytes_read_and_hashed": true,
+    "total_bytes": 245181,
+    "full_auditor_and_stager_source_read": true,
+    "protocol_binding_templates_manifest_read": true,
+    "actual_80_original_files_not_read_by_this_reviewer": true,
+    "source_only_reference_to_author_preparation": true
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "pass": true,
+      "title": "Immutable source and transport closure",
+      "finding": "All 13 delivery files were read from their Git blobs and checked against the manifest. The four SOURCE_FREEZE entries exactly match full source/protocol/binding/index bytes. All five STAGE_PAYLOAD base64 values exactly equal independently re-encoded reviewed text. STAGE_REQUEST args[3] is the exact stager; stdin is the exact 82159-byte payload and its argument digest matches."
+    },
+    {
+      "id": "C02",
+      "pass": true,
+      "title": "Metadata-only stage",
+      "finding": "The stager checks payload digest and exact five paths before create-only root creation, validates all four source-bound bytes, then AST/compile-only checks the auditor without execution. No scientific input, author import, array decode, admission or target function is consumed. -I -B keeps assertions active under the supplied request; CPU5/6, AS256MiB, 8s direct-exit trigger and H10s remain separate."
+    },
+    {
+      "id": "C03",
+      "pass": true,
+      "title": "Input-only fixed custody",
+      "finding": "The reviewed 79 unique index entries plus the 13610-byte index sum to 609245 bytes. Selected input descriptors match the index. Runtime checks exact namespace, each SHA before/after, 25 inner ZIP members/CRC and extracted equality, dual author-source copies and the six actual artifact members. No source/data/store writes are present."
+    },
+    {
+      "id": "C04",
+      "pass": true,
+      "title": "Finite array decoding",
+      "finding": "Exactly the 19 named arrays are accepted; fixed shapes contain 3917 finite little-endian binary64 words. NPY v1/v2/v3 length, keys, dtype, shape, payload size and Fortran/C order are handled explicitly. Original payload SHA and negative-zero word counts remain separate from Fraction arithmetic's zero representation."
+    },
+    {
+      "id": "C05",
+      "pass": true,
+      "title": "Independent saved endpoint arithmetic",
+      "finding": "The reference uses stdlib Fraction values obtained from original F64 payloads. It forms B*A, B*A1 and B*A_final, then four endpoint metrics using saved Cn/Cg/mu. It performs no solver, gradient, author code or model forward. Mu recipe and all comparisons have frozen tolerances; exact dyadic composition is not claimed bit-identical to the producer's floating matmul."
+    },
+    {
+      "id": "C06",
+      "pass": true,
+      "title": "Static arithmetic counts",
+      "finding": "Three 16x4 by4x24 products give1152 dot calls/4608 scalar products. Eight quadratic contractions give3200 calls/76800 products. Four norms and four distances add8 calls/3072 products. Thus4360/84480, with8 quadratic evaluations and4 endpoint sets. Comparisons are1mu+16metrics+4distances+34history identities+2steps+2s endpoints+41P2=100. These are planned source counts, not observed completed work."
+    },
+    {
+      "id": "C07",
+      "pass": true,
+      "title": "Saved history scope",
+      "finding": "Two17-row histories at0,16,...,256 are compared only at saved points. Their sampled metric identities, trends, final/initial equality and saved step-size formula are checked without reconstructing unsaved weights. The41-point s path is checked against the original binary64 1e-12 convention. Original512 updates, rank/eigen/perturbation/finite-difference claims remain producer observations."
+    },
+    {
+      "id": "C08",
+      "pass": true,
+      "title": "Runtime and failure lifecycle",
+      "finding": "The single-process auditor installs direct-exit ALRM/XCPU/XFSZ handling, applies20/21CPU,512MiB AS,4MiB FSIZE and one CPU affinity. The task forbids network/child processes and numerical/producer imports. Records fsync individually. Exceptions preserve the output prefix; create-only FAILURE is best effort. Successful output stat includes manifest/terminal, followed by<29s wall/<19s CPU checks and real process exit."
+    },
+    {
+      "id": "C09",
+      "pass": true,
+      "title": "Actual execution boundary",
+      "finding": "The future audit checks child exit/reap, four normal CLI returns/log identities, provider stopped/succeeded, matching owned release key/effect and whitelisted H exit0/durable/complete status. It does not require a nonexistent outcome.resource_released field. This is a conditional source path, not this reviewer's actual observation."
+    }
+  ],
+  "nonblocking_boundaries": [
+    "RESULT.public.json and intended-success TERMINAL are written before final size/time gates. An actual external exit0 is mandatory; existing internal success files alone cannot override a late failure.",
+    "The 512MiB limit is RLIMIT_AS. The supplied H memory_max_bytes is805306368 (768MiB), not a claimed512MiB physical cgroup. CPU100% and H35s are Root's separate provider binding.",
+    "The old80 private originals were not fetched or decoded during this review. The reviewed index binds their expected bytes; only the later admitted audit can establish current custody and arithmetic outcomes.",
+    "Rational MAX_BITS measures explicit values, not every Fraction-library temporary; overall CPU/AS/direct-exit/provider gates remain necessary. Finite dimensions are not a measured runtime.",
+    "File fd stat/hash and before/after namespace checks are not an atomic defense against hostile concurrent replacement; the original report already disclaims this.",
+    "Fixed B*A1 exact composition and F64 producer metrics are compared with1e-9 absolute plus1e-9 relative tolerance. No all-backend rounding theorem, exact optimization theorem or real-checkpoint improvement follows.",
+    "Startup/stdlib randomness is not exhaustively instrumented. The reviewed task code performs no RNG calls or data regeneration.",
+    "An early failure before output-root creation may leave only external logs. A hard signal can leave a partial last JSONL line; Root must retain the raw prefix and external termination.",
+    "Original nested author/worker/cloud/CLI clocks have different origins and must not be added as independent total cost.",
+    "The existing source checks do not reconstruct missing intermediate weights or replay the author's rank, eigenvalue, GE, O4, RegMean, random perturbation or finite-difference computations."
+  ],
+  "required_actual_gates": [
+    "Root validates source-stage external exit0 and the five complete output identities; no automatic restage on UNKNOWN.",
+    "Root creates a new true admission binding this exact source freeze and audit source; the provided admission and run templates remain false/unready.",
+    "Root alone dispatches the supplied isolated executable/request once, with actual H35s, CPU100%,768MiB,nice15 and source20/21CPU/512MiB AS.",
+    "Claim audit PASS only after original-input/source postchecks, all fixed counts, final output stat, exit0 and durable complete external publication agree.",
+    "Collect the entire actual_once directory, raw partial records, stdout/stderr and external status on both success and failure. Do not rerun the original science or retire/replay an uncertain identity."
+  ],
+  "reviewer_execution": {
+    "Python_AST": 0,
+    "Python_compile": 0,
+    "target_imports": 0,
+    "author_imports": 0,
+    "saved_array_reads": 0,
+    "Fraction_arithmetic_runs": 0,
+    "RNG": 0,
+    "gradient_or_optimizer": 0,
+    "model_forward": 0,
+    "SDK_VM_native": 0,
+    "H_file_or_process_calls": 0,
+    "Git_ref_mutations": 0
+  },
+  "decision": "Source-only PASS for Root's separate create-only materialization and single admitted saved-output arithmetic audit. No actual audit outcome or scientific replay is authorized by this review."
+}

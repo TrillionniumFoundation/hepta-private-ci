@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.ndu-common-box22.independent-owner-source-review.v1",
+  "reviewer": "hia_resume",
+  "review_pass": true,
+  "owner_source_eligible": true,
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "source_freeze_sha256": "49e9462d07c431fc7afa3ee2bb79942407d82844501799a59f1337b8f650efbd",
+  "owner_source_sha256": "122fc0c6c4d48bc405633f3cace4abc212dd9a1b3038975838f7f2ba2266e678",
+  "execution_id": "wsp-bd719729-ndu-common-box-fixed22-once-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "5fb7e55a132f8d023b664af6e302c5559479aa37",
+  "bindings": {
+    "SOURCE_FREEZE.json": {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 3427,
+      "sha256": "49e9462d07c431fc7afa3ee2bb79942407d82844501799a59f1337b8f650efbd",
+      "blob": "bdd180c9d4cbfd257c72e288485a908225da7180"
+    },
+    "run_once.py": {
+      "path": "run_once.py",
+      "bytes": 12008,
+      "sha256": "122fc0c6c4d48bc405633f3cace4abc212dd9a1b3038975838f7f2ba2266e678",
+      "blob": "603dfa32579df67da15da1b64a2db24773492f6a"
+    },
+    "root_outer.py": {
+      "path": "root_outer.py",
+      "bytes": 2053,
+      "sha256": "c90598ac54b1095309c2928212c916d0048ce8f39d6b947457cadab635ec221f",
+      "blob": "b91b7cbc8032c24ce9b046e72c48607b7dac901f"
+    },
+    "fixture_runner.py": {
+      "path": "fixture_runner.py",
+      "bytes": 6610,
+      "sha256": "30bc33336cef8fbfa8d6ebd2392749a08a09c36f0fc7550b4836770ab34209f8",
+      "blob": "7ddcc8f193e17dd90f7f37a19beb235a1977f740"
+    },
+    "component/source/exact_box_monotonicity.py": {
+      "path": "component/source/exact_box_monotonicity.py",
+      "bytes": 10642,
+      "sha256": "616352e3078e506c4400cf29b515b10ba905413338c59eb24df796dc1e0830f2",
+      "blob": "8d49b0eeada239b3b054735dd788722790a54d70"
+    },
+    "component/FIXED_CASES.json": {
+      "path": "component/FIXED_CASES.json",
+      "bytes": 19875,
+      "sha256": "3edcf92fff0a021ca7d95c8236210272d9c52fff0b43a81316f46783e8b8bbb3",
+      "blob": "7f89d77a088be6d995140d787bc11c0b58e50994"
+    },
+    "PROTOCOL.json": {
+      "path": "PROTOCOL.json",
+      "bytes": 4103,
+      "sha256": "8c08fa8a3981ae8ed6d01957ac5d5890020b046746c12216865470a8184d578f",
+      "blob": "8f7de5bf2e738dbc90f1673b25f2351571065682"
+    }
+  },
+  "prior_pure_math_review": {
+    "tree": "02b2b4400571d1333c4a838b81da50c2f77d9303",
+    "blob": "7011d32d1de9a43c1d03e3b35265d27aac9a7f1e",
+    "bytes": 5079,
+    "sha256": "8d1e4b4f262a60adc5aa48dc19babdadd802d4a964468ef7e833ad95f42c74f9"
+  },
+  "review_scope": [
+    "All 25 delivery-manifest leaves plus the manifest were read as exact immutable Git text. Every listed byte length/SHA matched; all 20 SOURCE_FREEZE members matched.",
+    "Read the complete reference, 22 handwritten cases, three control sources, protocol, request/admission templates and control adaptation/original snapshots.",
+    "Applied only the declared replacement table to the preserved mixed18 owner/outer texts. Both whole resulting texts exactly matched the new files. No target code was executed.",
+    "The prior pure-math review remains separate. This review newly covers exact interface, handwritten cases, fixture persistence and finite control."
+  ],
+  "conclusions": [
+    {
+      "topic": "Exact predicate and support quantifiers",
+      "status": "PASS",
+      "detail": "The source computes 1+R^2*p*(1-p)/Delta-beta^2*R^2*(1-p)^2 with Fraction. A fixed law checks supported probabilities. A complete convex hull uses coordinate min/max: max=0 skips an identically zero coordinate; min=0<max uses the positive-support limit. Affine interval extrema are the two supplied endpoints. These are the reviewed all-laws full-box conditions."
+    },
+    {
+      "topic": "Handwritten expectations",
+      "status": "PASS",
+      "detail": "All 16 return criteria, booleans and ordered branches, and all six ValueError causes agree with independent symbolic substitution and type/support reasoning. F01/F10 include equality; F05/F11/F16 distinguish zero support from small positive support; F21/F22 reject bool/float. No reference was run to obtain this conclusion. See the separate 22-row review."
+    },
+    {
+      "topic": "Fixture accounting",
+      "status": "PASS",
+      "detail": "One fixture entry has a module-level no-reentry gate. It resolves only the bound original analyze function and calls it once per immutable case. verify_hand_case is never called. Completed totals must be 22 analyze entries, 16 returns, six exact-type ValueError rejections, 22 records and two explicit source loads. Internal rational operations are explicitly uninstrumented."
+    },
+    {
+      "topic": "Outcome before assertion",
+      "status": "PASS",
+      "detail": "Every actual return or caught Exception is serialized with full frozen input/expected/actual/counters, emitted and fsynced before the mismatch assertion. Unexpected exceptions become persisted mismatching outcomes. Signals before emission may leave only the prior prefix; entered/unreturned work is not declared a completed rejection."
+    },
+    {
+      "topic": "Identity and admission",
+      "status": "PASS",
+      "detail": "Sources are checked before consumption and after cases; load_target checks exact frozen text before compile/exec. Metadata imports the declared stdlib runtime only, without target loads. Execution binds fresh environment, peer and outer hashes plus exact Root admission. Runtime identity/keys are rechecked and the available selected CPU is used for one-CPU affinity. Actual metadata/outer success remains a Root gate; templates are false."
+    },
+    {
+      "topic": "Persistence and effects",
+      "status": "PASS",
+      "detail": "Fresh directories and O_EXCL/O_NOFOLLOW writes prevent overwrite/re-entry. Canonical regular reads compare before/after stat and enforce caps. The audit hook blocks network, subprocess, ctypes, model/numerical imports and writes outside OUT. Complete records/files are fsynced; readbacks and final inventory cover terminal/manifest as well."
+    },
+    {
+      "topic": "Resource control",
+      "status": "PASS",
+      "detail": "CPU5/6s, AS128MiB, file98304B, total131072B, at most32 files, record16384B. Work stop7s, direct os._exit alarm8s. Outer allows the remainder of a10s child gate, then one process-group kill and up to3s reap. Success additionally requires runtime/source postchecks, final CPU<5, final inventory and real external exit."
+    },
+    {
+      "topic": "Semantic boundary",
+      "status": "PASS",
+      "detail": "A false all-laws predicate is not a conclusion that aggregate robust-inf hypograph is inexact or actual policy impossible. Actual-task/conic/production/optimization flags stay false. No NDU-value evaluation, optimizer, law authentication, model, score, private array/sample, RNG or HIA computation is added."
+    }
+  ],
+  "precise_limitations": [
+    "This is source/metadata eligibility only, not observed metadata success or case-execution admission.",
+    "The outer retains schema hepta.root.mixed18.external-observation.v1 while using the new exact execution_id/argv. Acceptance must bind execution_id and file hashes rather than infer task identity from that legacy schema alone.",
+    "The10s contract is a child-success gate, not a hard bound on every outer log/observation fsync. Protocol explicitly excludes full outer-finalization hard-bound claims. elapsed_to_reaped_exit is sampled after log fsync and includes that conservative prefix.",
+    "The selected runtime list is not a full OS/libc/loader closure; ENVIRONMENT declares complete_OS_libc_closure=false.",
+    "Failure records_complete_lower_bound counts only durable completed records. Source-load counters increment after exec; zero does not exclude partial initialization. Direct alarm/CPU exit may omit FAILURE.json; preserve the entire raw prefix and external observation.",
+    "The audit hook restricts these reviewed fixed sources; it is not a general adversarial Python sandbox or proof over every256-bit input.",
+    "Resource caps may reject execution. This review does not promise a successful run or authorize retries/limit increases."
+  ],
+  "required_actual_acceptance": [
+    "Root verifies fresh actual metadata outer exit and durable environment/source identity.",
+    "Create-only admission/contract binds this review, source freeze, owner and outer hashes.",
+    "Root alone dispatches the fresh run, preserving complete raw logs/output prefixes on failure/timeout.",
+    "Success requires actual external exit0, no outer timeout,22 complete records,16/6 counts, postchecks and final bounded inventory.",
+    "No replay of old mixed18/Box22 identities and no production/semantic authority promotion."
+  ],
+  "blockers": [],
+  "reviewer_actions": {
+    "Git_blob_reads": true,
+    "byte_SHA_checks": true,
+    "metadata_JSON_parse": true,
+    "mechanical_text_diff": true,
+    "target_Python_imports": 0,
+    "target_Python_AST_or_compile": 0,
+    "target_functions": 0,
+    "Fraction_or_fixture_calls": 0,
+    "RNG": 0,
+    "models": 0,
+    "H_calls": 0,
+    "SDK_VM_native": 0,
+    "Git_ref_mutations": 0
+  }
+}

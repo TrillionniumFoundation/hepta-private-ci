@@ -1,0 +1,1968 @@
+{
+  "schema": "hepta.mixed-law-ndu.handwritten-fixed18.v1",
+  "component_sha256": "9291e989391e79b022414284030b48062e6627d79a8ffd002057fd7a901eae44",
+  "expected_outcomes_origin": "HAND_DERIVED_BEFORE_EXECUTION",
+  "case_count": 18,
+  "expected_return_count": 13,
+  "expected_rejection_count": 5,
+  "execution_performed": false,
+  "observed_results": null,
+  "cases": [
+    {
+      "id": "M01_POSITIVE_D_INTERIOR",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "4",
+                "5"
+              ]
+            },
+            {
+              "q": [
+                "14",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "4",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "4"
+          ]
+        },
+        {
+          "q": [
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "29",
+                "5"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "34",
+                "1"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "rational": {
+              "q": [
+                "1",
+                "2"
+              ]
+            },
+            "sqrt_coefficient": {
+              "q": [
+                "-1",
+                "2"
+              ]
+            },
+            "sqrt_radicand": {
+              "q": [
+                "2",
+                "17"
+              ]
+            }
+          },
+          "minimum_reason": "INTERIOR_GLOBAL_MINIMUM_OF_CONVEX_LAW_OBJECTIVE",
+          "maximum": {
+            "rational": {
+              "q": [
+                "63",
+                "10"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "28",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "3",
+              "4"
+            ]
+          },
+          "stationary": {
+            "mean_rational": {
+              "q": [
+                "9",
+                "5"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2",
+                "17"
+              ]
+            },
+            "variance": {
+              "q": [
+                "15",
+                "17"
+              ]
+            }
+          },
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "M02_NEGATIVE_D_INTERIOR",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "4",
+                "5"
+              ]
+            },
+            {
+              "q": [
+                "14",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "4",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "4"
+          ]
+        },
+        {
+          "q": [
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "29",
+                "5"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "34",
+                "1"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "rational": {
+              "q": [
+                "1",
+                "2"
+              ]
+            },
+            "sqrt_coefficient": {
+              "q": [
+                "1",
+                "2"
+              ]
+            },
+            "sqrt_radicand": {
+              "q": [
+                "2",
+                "17"
+              ]
+            }
+          },
+          "minimum_reason": "INTERIOR_GLOBAL_MINIMUM_OF_CONVEX_LAW_OBJECTIVE",
+          "maximum": {
+            "rational": {
+              "q": [
+                "63",
+                "10"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "28",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "1",
+              "4"
+            ]
+          },
+          "stationary": {
+            "mean_rational": {
+              "q": [
+                "9",
+                "5"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2",
+                "17"
+              ]
+            },
+            "variance": {
+              "q": [
+                "15",
+                "17"
+              ]
+            }
+          },
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "M03_STATIONARY_EQUALS_HIGH_MEAN",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "7",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "2",
+            "5"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "39",
+                "5"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2401",
+                "25"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "q": [
+              "2",
+              "5"
+            ]
+          },
+          "minimum_reason": "CLAMP_STATIONARY_TO_HIGH_MEAN",
+          "maximum": {
+            "rational": {
+              "q": [
+                "7",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "49",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "0",
+              "1"
+            ]
+          },
+          "stationary": null,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "M04_STATIONARY_EQUALS_LOW_MEAN",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "7",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "2",
+            "5"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "39",
+                "5"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2401",
+                "25"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "q": [
+              "2",
+              "5"
+            ]
+          },
+          "minimum_reason": "CLAMP_STATIONARY_TO_LOW_MEAN",
+          "maximum": {
+            "rational": {
+              "q": [
+                "9",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "49",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "1",
+              "1"
+            ]
+          },
+          "stationary": null,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "M05_BETA_ZERO_NEGATIVE_D",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "4"
+          ]
+        },
+        {
+          "q": [
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "1",
+                "2"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "q": [
+              "3",
+              "4"
+            ]
+          },
+          "minimum_reason": "LINEAR_MEAN_ENDPOINT",
+          "maximum": {
+            "rational": {
+              "q": [
+                "3",
+                "2"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "1",
+              "4"
+            ]
+          },
+          "stationary": null,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "M06_ZERO_D_INCREASING_VARIANCE",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "2"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "-1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "q": [
+              "1",
+              "1"
+            ]
+          },
+          "minimum_reason": "CONSTANT_MEAN_MAXIMUM_VARIANCE_ENDPOINT",
+          "maximum": {
+            "rational": {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "0",
+              "1"
+            ]
+          },
+          "stationary": null,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "M07_SINGLETON_INTERVAL",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "minimum": {
+            "rational": {
+              "q": [
+                "2",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          },
+          "minimum_theta": {
+            "q": [
+              "1",
+              "2"
+            ]
+          },
+          "minimum_reason": "SINGLETON_DOMAIN",
+          "maximum": {
+            "rational": {
+              "q": [
+                "2",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          },
+          "maximum_theta": {
+            "q": [
+              "1",
+              "2"
+            ]
+          },
+          "stationary": null,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "G01_SEPARATE_LOWER_NOT_EXACT_MINIMUM",
+      "api": "separate_extrema_gain_lower",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "gain_lower": {
+            "rational": {
+              "q": [
+                "-1",
+                "1"
+              ]
+            },
+            "positive_sqrt_radicand": {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            "negative_sqrt_radicand": {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          },
+          "gain_lower_sign": -1,
+          "exact_minimum_gain_claimed": false,
+          "actual_policy_adoption_admitted": false
+        }
+      },
+      "hand_derived_note": "The true gain is identically +1. The separate lower is -1 and does not claim the exact minimum."
+    },
+    {
+      "id": "G02_POSITIVE_ENDPOINTS_NEGATIVE_INTERIOR",
+      "api": "complete_gain_cover",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "2"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "20"
+              ]
+            },
+            {
+              "q": [
+                "-39",
+                "20"
+              ]
+            },
+            {
+              "q": [
+                "-39",
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "-3",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        1,
+        8
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "records": {
+            "tuple": [
+              {
+                "index": 0,
+                "center": {
+                  "q": [
+                    "1",
+                    "2"
+                  ]
+                },
+                "radius": {
+                  "q": [
+                    "1",
+                    "2"
+                  ]
+                },
+                "center_lower": {
+                  "q": [
+                    "-31",
+                    "1280"
+                  ]
+                },
+                "center_upper": {
+                  "q": [
+                    "-21",
+                    "1280"
+                  ]
+                },
+                "cell_global_lower": {
+                  "q": [
+                    "-5471",
+                    "1280"
+                  ]
+                }
+              }
+            ]
+          },
+          "global_minimum_gain_lower": {
+            "q": [
+              "-5471",
+              "1280"
+            ]
+          },
+          "global_minimum_gain_upper": {
+            "q": [
+              "-21",
+              "1280"
+            ]
+          },
+          "remaining_gap": {
+            "q": [
+              "545",
+              "128"
+            ]
+          },
+          "lipschitz": {
+            "q": [
+              "17",
+              "2"
+            ]
+          },
+          "cells": 1,
+          "sqrt_bits": 8,
+          "whole_frozen_interval_covered": true,
+          "strict_positive_gain_proved_for_supplied_law": false,
+          "new_model_gradient_RNG_or_HIA_calls": 0,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      },
+      "hand_derived_note": "Both endpoint gains are positive, but the center is negative. The returned upper bounds the minimum, not the whole gain function pointwise."
+    },
+    {
+      "id": "G03_ZERO_RADICANDS_SINGLETON_COVER",
+      "api": "complete_gain_cover",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "3"
+          ]
+        },
+        2,
+        1
+      ],
+      "expected": {
+        "kind": "return",
+        "subset": {
+          "records": {
+            "tuple": [
+              {
+                "index": 0,
+                "center": {
+                  "q": [
+                    "1",
+                    "3"
+                  ]
+                },
+                "radius": {
+                  "q": [
+                    "0",
+                    "1"
+                  ]
+                },
+                "center_lower": {
+                  "q": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "center_upper": {
+                  "q": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "cell_global_lower": {
+                  "q": [
+                    "1",
+                    "1"
+                  ]
+                }
+              },
+              {
+                "index": 1,
+                "center": {
+                  "q": [
+                    "1",
+                    "3"
+                  ]
+                },
+                "radius": {
+                  "q": [
+                    "0",
+                    "1"
+                  ]
+                },
+                "center_lower": {
+                  "q": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "center_upper": {
+                  "q": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "cell_global_lower": {
+                  "q": [
+                    "1",
+                    "1"
+                  ]
+                }
+              }
+            ]
+          },
+          "global_minimum_gain_lower": {
+            "q": [
+              "1",
+              "1"
+            ]
+          },
+          "global_minimum_gain_upper": {
+            "q": [
+              "1",
+              "1"
+            ]
+          },
+          "remaining_gap": {
+            "q": [
+              "0",
+              "1"
+            ]
+          },
+          "lipschitz": {
+            "q": [
+              "4",
+              "1"
+            ]
+          },
+          "cells": 2,
+          "sqrt_bits": 1,
+          "whole_frozen_interval_covered": true,
+          "strict_positive_gain_proved_for_supplied_law": true,
+          "new_model_gradient_RNG_or_HIA_calls": 0,
+          "complete_payoff_law_authenticated": false,
+          "actual_policy_adoption_admitted": false
+        }
+      }
+    },
+    {
+      "id": "R01_ZERO_FIRST_RADICAND_TIE",
+      "api": "radical_sign",
+      "args": [
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "exact": 0
+      }
+    },
+    {
+      "id": "R02_NEGATIVE_D_ZERO_RADICAND_TIE",
+      "api": "radical_sign",
+      "args": [
+        {
+          "q": [
+            "-1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "return",
+        "exact": 0
+      }
+    },
+    {
+      "id": "S01_OUTWARD_SQRT_TWO_BITS_THREE",
+      "api": "sqrt_interval",
+      "args": [
+        {
+          "q": [
+            "2",
+            "1"
+          ]
+        },
+        3
+      ],
+      "expected": {
+        "kind": "return",
+        "exact": {
+          "tuple": [
+            {
+              "q": [
+                "11",
+                "8"
+              ]
+            },
+            {
+              "q": [
+                "3",
+                "2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "E01_UNNORMALIZED_LAW",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "raise",
+        "exception_type": "ValueError",
+        "message": "NORMALIZED_PROBABILITY_LAWS"
+      }
+    },
+    {
+      "id": "E02_REVERSED_INTERVAL",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "raise",
+        "exception_type": "ValueError",
+        "message": "NDU_AND_MIXTURE_DOMAIN"
+      }
+    },
+    {
+      "id": "E03_FLOAT_IN_EXACT_PAYOFF",
+      "api": "extrema_fixed_payoff",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "invalid_float_literal": "0.0"
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "raise",
+        "exception_type": "ValueError",
+        "message": "BOUNDED_EXACT_INPUTS"
+      }
+    },
+    {
+      "id": "E04_BOOL_CELLS",
+      "api": "complete_gain_cover",
+      "args": [
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "1",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "3",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "tuple": [
+            {
+              "q": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "q": [
+                "2",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "1",
+            "1"
+          ]
+        },
+        true,
+        8
+      ],
+      "expected": {
+        "kind": "raise",
+        "exception_type": "ValueError",
+        "message": "FIXED_COMPLETE_COVER_SIZE"
+      }
+    },
+    {
+      "id": "E05_NEGATIVE_RADICAND",
+      "api": "radical_sign",
+      "args": [
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "-1",
+            "1"
+          ]
+        },
+        {
+          "q": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "kind": "raise",
+        "exception_type": "ValueError",
+        "message": "EXACT_NONNEGATIVE_RADICALS"
+      }
+    }
+  ]
+}

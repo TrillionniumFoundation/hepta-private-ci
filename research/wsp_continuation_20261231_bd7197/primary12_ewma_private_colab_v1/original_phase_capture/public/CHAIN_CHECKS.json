@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.primary12-ewma.phase-chain-check.v1",
+  "checks": {
+    "count": 26,
+    "all_record_hashes": true,
+    "canonical": true,
+    "chain_contiguous": true,
+    "bindings_all_equal": true,
+    "open_enter_count": 0,
+    "public_events": [
+      {
+        "sequence": 1,
+        "phase": "provider_open",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 2,
+        "phase": "provider_open",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 3,
+        "phase": "local_dispatch_claimed",
+        "transition": "OBSERVED",
+        "error": null,
+        "details": {
+          "submit_attempts": 1
+        }
+      },
+      {
+        "sequence": 4,
+        "phase": "claim_absence_check",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 5,
+        "phase": "claim_absence_check",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 6,
+        "phase": "prepare_execute",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 7,
+        "phase": "prepare_execute",
+        "transition": "RAISE",
+        "error": {
+          "class": "RuntimeError",
+          "module": "builtins"
+        }
+      },
+      {
+        "sequence": 8,
+        "phase": "refresh_error_observed",
+        "transition": "OBSERVED",
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      },
+      {
+        "sequence": 9,
+        "phase": "provider_disconnect",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 10,
+        "phase": "provider_disconnect",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 11,
+        "phase": "provider_open",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 12,
+        "phase": "provider_open",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 13,
+        "phase": "provider_disconnect",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 14,
+        "phase": "provider_disconnect",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 15,
+        "phase": "provider_open",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 16,
+        "phase": "provider_open",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 17,
+        "phase": "provider_disconnect",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 18,
+        "phase": "provider_disconnect",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 19,
+        "phase": "provider_open",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 20,
+        "phase": "provider_open",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 21,
+        "phase": "provider_disconnect",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 22,
+        "phase": "provider_disconnect",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 23,
+        "phase": "provider_open",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 24,
+        "phase": "provider_open",
+        "transition": "RETURN",
+        "error": null
+      },
+      {
+        "sequence": 25,
+        "phase": "provider_disconnect",
+        "transition": "ENTER",
+        "error": null
+      },
+      {
+        "sequence": 26,
+        "phase": "provider_disconnect",
+        "transition": "RETURN",
+        "error": null
+      }
+    ],
+    "last_record_sha256": "8294b5b66b270147395cefe4de1b153c5a10c3e116233b4f749a183506e68bfe",
+    "capture_policy": {
+      "adapter_source_sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+      "schema": "hepta-colab-stage-receipts-v1",
+      "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+    },
+    "code_sha256": "24a8f0ed747a078256af18a4f1e219578b668a23324fa66d55c869b75c1a48b0",
+    "runner_sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
+    "payload_sha256": "424775d714051251bdfdbdc25b32500df7859143138a6378ce1ca234b4c2a6ef",
+    "private_contract_sha256": "fe95f477481fcce06f8159a4e11a6e71688043566356b5fd40425e0eed5f83c1",
+    "private_protocol_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "profile_sha256": "256f100ad98ab36a6d240a494daf6998bbed7f2cc986aa2adf7b294dd73ca61b",
+    "job_id": "9d599ea5-e960-48d2-8b46-53256978143f"
+  },
+  "method": "The full 26-line text reconstructed from H view exactly matched both original H file_info size/SHA/version observations. Original integer timestamp tokens retained for canonicalization; none rounded through binary64 in the hash computation. SHA256 on canonical unsigned record; full canonical line equality; sequence and previous link and ENTER linkage checked independently.",
+  "private_identity_fields_omitted": true
+}

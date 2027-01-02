@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.primary12-hcsn.f32-path.required-bindings.v1",
+  "private_inputs_are_references_only": true,
+  "original_archive": {
+    "filename": "Primary12_First_Run_Complete_Failure_v1.private.zip",
+    "bytes": 1592042,
+    "sha256": "d91afbe430736aefd9d98c46ded79d2717832da2e1e4884a200edc813b292f93"
+  },
+  "original_journal": {
+    "bytes": 1834843,
+    "sha256": "e8390d6b8192a60e0c33a113d63d2370ba1774b6171f930bf911ca2e9f0226da",
+    "records": 223,
+    "outer_member": "normal_outputs/PRIMARY12_RECORDS.private.jsonl",
+    "inner_member": "actual/PRIMARY12_RECORDS.private.jsonl"
+  },
+  "saved_audit": {
+    "root": "/dev/shm/bd719729_wsp/primary12_saved_kkt_local_v2",
+    "source_freeze_sha256": "4ca704109b57c343313c08b4a778f7cf40090af3f3d804617472cf10e6353291",
+    "public_result": {
+      "bytes": 2201,
+      "sha256": "3542fce6a0b9e3d96ad8964c94872c07e44e5ac282a22a08b195086caa5a17c3"
+    },
+    "private_result": {
+      "bytes": 9246,
+      "sha256": "86e023c152f5e5ea7c991a3ef380e877c65a9b25fe05180d5fe5052d7631dd8c"
+    },
+    "record_journal": {
+      "bytes": 1615294,
+      "sha256": "8df04ae088824115cd63dd66f28a86194ace81f7f63f0d78c77775832c6b643a"
+    },
+    "external_observation": {
+      "bytes": 2585,
+      "sha256": "979f4c38d8f19ab95d4e9a6bdbb4beacd82d6aafe1d808af2ae6f0afff8f1ed4"
+    }
+  },
+  "scientific_source_pins": [
+    {
+      "role": "Original379-row construction",
+      "filename": "primary12_algebra.py",
+      "bytes": 7464,
+      "sha256": "a6d8c6ddd3b943aec1bad860436d2b3ad350c3dd4edd2ff307e2d74b4a3a908c"
+    },
+    {
+      "role": "Original TRAIN/source/field identities",
+      "filename": "input_adapter.py",
+      "bytes": 7196,
+      "sha256": "93fa487f0b6179d9c5f6cb280942f8c5857b980f494c23e8aca8071742f51259"
+    },
+    {
+      "role": "Existing completed saved KKT audit",
+      "filename": "saved_kkt_core.py",
+      "bytes": 17093,
+      "sha256": "babb8afb36bf36c6321421836b39c453f92ac8b79278f233d41d7732b44af5b2"
+    },
+    {
+      "role": "Exact finite word value and nearest-even functions",
+      "filename": "exact_affine_planner.py",
+      "bytes": 9505,
+      "sha256": "102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e"
+    },
+    {
+      "role": "Prior354-guard path; source reference only, not directly adequate for379 rows",
+      "filename": "quantized_anchor_path.py",
+      "bytes": 6733,
+      "sha256": "e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431"
+    },
+    {
+      "role": "Prior exact no-edit/unchanged-zero sign preservation",
+      "filename": "fixed_field_recovery.py",
+      "bytes": 19435,
+      "sha256": "02fa2213959daedfacdd7b0cbb620cc4bfc05dc438af630207d38f378f072660"
+    },
+    {
+      "role": "Original gamma99/underflow/centered physical identity",
+      "filename": "two_parameter_contract.py",
+      "bytes": 7754,
+      "sha256": "0b8d7ed76c9058d05486be83d9ae9fece2192b161bf111c222d79023b0516cf7"
+    }
+  ],
+  "field_pins": {
+    "hcsn_current_payload_sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+    "original_parent_payload_sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+    "each_payload_bytes": 384,
+    "nested_STAGE_A_archive_sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+  },
+  "no_private_arrays_or_point_coordinates_published": true,
+  "current_original_payload_newly_read": false,
+  "new_scientific_execution": false
+}

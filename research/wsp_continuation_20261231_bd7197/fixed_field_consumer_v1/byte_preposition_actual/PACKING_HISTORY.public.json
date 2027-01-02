@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.fixed-field-consumer.packaging-history-public.v1",
+  "original_transport_success_unchanged": true,
+  "attempts": [
+    {
+      "revision": 1,
+      "status": "FAILED_RECEIPT_WRAPPER_PARSER_BEFORE_ARCHIVE",
+      "actual_tool_result": {
+        "chunk_id": "784976",
+        "wall_time_seconds": 1.976941288,
+        "exit_code": 1,
+        "original_token_count": 312,
+        "output": "Traceback (most recent call last):\n  File \"/dev/shm/bd719729_wsp/fixed_field_consumer_transport_seal_v1/PACK_PRIVATE.py\", line 49, in <module>\n    p=parsed(r);a=q['arguments'];assert a['host']=='rog' and q['H_process_calls']==0\n      ^^^^^^^^^\n  File \"/dev/shm/bd719729_wsp/fixed_field_consumer_transport_seal_v1/PACK_PRIVATE.py\", line 35, in parsed\n    return json.loads('\\n'.join(x['text'] for x in raw.get('content',[]) if x.get('type')=='text'))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+      }
+    },
+    {
+      "revision": 2,
+      "status": "SUCCESS_SAVED_BYTES_AND_ARCHIVE",
+      "actual_tool_result": {
+        "chunk_id": "e37c59",
+        "wall_time_seconds": 3.379979201,
+        "exit_code": 0,
+        "original_token_count": 346,
+        "output": "{\"H_process_calls\": 0, \"cost\": {\"coverage\": \"This local saved-byte check and packaging only; transfer end-to-end time not reconstructed.\", \"cpu_process_prefix_s\": 1.800692897, \"wall_from_first_monotonic_prefix_s\": 2.040821701011737}, \"final_versions_match_publication\": true, \"full_chunk_payload_sha_verified\": true, \"manifest\": {\"bytes\": 32639, \"sha256\": \"4e57873dac12af06dd2b36d905e21eb57a713692545be5e991901bf4de99a42c\"}, \"model_consumer_solver_SDK_native_calls\": 0, \"new_H_calls\": 0, \"original_actual_files\": 165, \"original_request_return_pairs\": 56, \"packaging_failure_records\": 1, \"previous_packaging_attempt\": {\"exit_code\": 1, \"scope\": \"Receipt envelope parser failed before archive creation; H calls and target calls zero\"}, \"private_archive\": {\"all_member_bytes_verified\": true, \"bytes\": 3944366, \"crc_verified\": true, \"filename\": \"Consumer_Byte_Preposition_Complete_v2.private.zip\", \"members\": 178, \"sha256\": \"4c3b7ba05fb3ac997ac02f5cf9cb0771671cba7e354846d964ad5fa47b76a4f9\"}, \"published_bytes\": 3443517, \"published_file_count\": 8, \"review_pass\": true, \"schema\": \"hepta.fixed-field-consumer.saved-transport-byte-review.v1\", \"scope\": \"Saved structured requests/returns and archive bytes only; no remote calls or target execution\", \"source_or_array_imports\": 0, \"transport_counts\": {\"binary_upload_chunk\": 40, \"binary_upload_commit\": 1, \"binary_write\": 7, \"file_info\": 8}}\n"
+      }
+    }
+  ],
+  "each_attempt_new_H_calls": 0,
+  "each_attempt_target_calls": 0,
+  "scope": "Metadata-only receipt format handling and packing, not replay of transfer or consumer."
+}

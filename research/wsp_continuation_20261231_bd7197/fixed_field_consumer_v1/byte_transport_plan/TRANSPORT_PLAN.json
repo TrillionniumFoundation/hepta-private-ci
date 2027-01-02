@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.fixed-field-consumer.byte-preposition-plan.v1",
+  "status": "PREPARED_ONLY_REQUIRES_ROOT_CONFIRMATION",
+  "source_protocol_unchanged": true,
+  "consumer_source_tree": "6b858c1481cd27520bc3060c6df3aa58f72cc387",
+  "consumer_source_freeze": {
+    "bytes": 4315,
+    "sha256": "874d1f15a072d21e07568f92303e430154b20b7f792cc547d698b14f8bc25dfe"
+  },
+  "control_review_tree": "eb3e6803a68c03a66cd580ea91332e80da46e4b1",
+  "science_peer_review_tree": "4526d8423c7966d047c059f1a4f533f8caaf34e7",
+  "transport_admitted": false,
+  "H_calls_performed": 0,
+  "process_start_admitted": false,
+  "metadata_entry_admitted": false,
+  "consumer_entry_admitted": false,
+  "source_namespace": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1",
+  "namespace_rule": "Do not create CASE or CASE/package during preposition. Existing stager requires CASE absent. Use only these eight create-only sibling leaves under the already existing HeptaRuntimeTasks parent.",
+  "items": [
+    {
+      "role": "stage_a",
+      "local_source": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/ORIGINAL_STAGE_A.private.zip",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.inputs.stage_a.zip",
+      "bytes": 748086,
+      "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e",
+      "private": true,
+      "method": "h.binary_write",
+      "expected_version": "absent",
+      "archive_or_words_decoded": false
+    },
+    {
+      "role": "exposed64",
+      "local_source": "/dev/shm/bd719729_wsp/field_consumer_inputs_v1/Representation48_Actual_Complete.private.zip",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.inputs.exposed64.zip",
+      "bytes": 2618199,
+      "sha256": "2ca2d20286aec256cd675d6f01577b477de5d5dfe03f850033d267adf83236dc",
+      "private": true,
+      "method": "h.binary_upload",
+      "expected_version": "absent",
+      "archive_or_words_decoded": false
+    },
+    {
+      "role": "hcsn_recovered",
+      "local_source": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/HCSN_RECOVERED.f32le",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.inputs.hcsn_recovered.f32le",
+      "bytes": 384,
+      "sha256": "aa6ef9e4ed5975f8f222aa82d575832a8351c21052f8eece2768fdcefce87408",
+      "private": true,
+      "method": "h.binary_write",
+      "expected_version": "absent",
+      "archive_or_words_decoded": false
+    },
+    {
+      "role": "ewma_recovered",
+      "local_source": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/EWMA_RECOVERED.f32le",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.inputs.ewma_recovered.f32le",
+      "bytes": 384,
+      "sha256": "65f53cbe9292e7a56702a1597acb13f2c26c9acd62dea0f861e22f5f64f2ed22",
+      "private": true,
+      "method": "h.binary_write",
+      "expected_version": "absent",
+      "archive_or_words_decoded": false
+    },
+    {
+      "role": "recovery_result",
+      "local_source": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/actual_once/RESULT.private.json",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.inputs.recovery_result.json",
+      "bytes": 7405,
+      "sha256": "2bc3c008270469e5dda66cf933d9a47884bf97e933228358f1e620aae1bcfd65",
+      "private": true,
+      "method": "h.binary_write",
+      "expected_version": "absent",
+      "archive_or_words_decoded": false
+    },
+    {
+      "role": "recovery_external",
+      "local_source": "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/science_outer/OBSERVATION.json",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.inputs.recovery_external.json",
+      "bytes": 876,
+      "sha256": "17ed3ef8c7bac9b0146f77f09c627a7ec2c1f39eab875b1de933fb40fb0dd63a",
+      "private": true,
+      "method": "h.binary_write",
+      "expected_version": "absent",
+      "archive_or_words_decoded": false
+    },
+    {
+      "role": "source_zip",
+      "local_source": "/dev/shm/bd719729_wsp/fixed_field_consumer_transport_plan_v1/SOURCE_PACKAGE.zip",
+      "git_origin": "8728d57012dbecc26146234f9972ee058aac2780",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.source.zip",
+      "bytes": 60907,
+      "sha256": "84561bb727212071f6cd54eaa50831183935f45c8381d3fffee12fc6fd09f86c",
+      "private": false,
+      "method": "h.binary_write",
+      "expected_version": "absent"
+    },
+    {
+      "role": "stage_source",
+      "local_source": "/dev/shm/bd719729_wsp/fixed_field_consumer_transport_plan_v1/stage_package_once.py",
+      "git_origin": "31dccb88bf4feab95a7c17447147c84e3e9ba382",
+      "destination": "/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1.stage_package_once.py",
+      "bytes": 7276,
+      "sha256": "7d02bec015d6a83b7d49533dd62670344a8d2622a621f796d78ceff2960d75bc",
+      "private": false,
+      "method": "h.binary_write",
+      "expected_version": "absent"
+    }
+  ],
+  "total_published_bytes": 3443517,
+  "large_file": {
+    "role": "exposed64",
+    "upload_id": "wsp-bd719729-fixed-field-consumer-exposed64-byte-prestage-v1",
+    "chunk_bytes": 65536,
+    "chunks": 40,
+    "commit_calls": 1,
+    "first_offset": 0,
+    "final_total_bytes": 2618199,
+    "final_sha256": "2ca2d20286aec256cd675d6f01577b477de5d5dfe03f850033d267adf83236dc",
+    "expected_version": "absent"
+  },
+  "maximum_filesystem_calls": {
+    "binary_write": 7,
+    "binary_upload_chunk": 40,
+    "binary_upload_commit": 1,
+    "file_info_after_commit": 8,
+    "total": 56
+  },
+  "failure_policy": "No blind retry and no new upload identity. On timeout/unknown stop, preserve the exact upload ID/offset/request and observations, ask Root to reconcile the existing operation; never run a process to bypass transport.",
+  "post_write_validation": "For all eight exact leaves require file_info regular identity, exact bytes/SHA and returned version. No private content is published in Git.",
+  "next_stage_separate": {
+    "request_file": "STAGING_REQUEST.root-only.json",
+    "stdin_file": "STAGING_STDIN.json",
+    "stdin_bytes": 83064,
+    "stdin_sha256": "f311f5923b2c6429f92b1650fb444147820f10bb1ac11d27a1b34c8101c3d1f7",
+    "not_called": true,
+    "root_only": true,
+    "requires_all_transport_outcomes_confirmed": true,
+    "creates_input_freeze": "CASE/package/INPUT_FREEZE.json",
+    "requires_new_actual_runtime_afterwards": true
+  },
+  "original_input_alias_note": "stage_a uses the exact byte-identical saved ORIGINAL_STAGE_A.private.zip from the already completed recovery. It is not regenerated and its pinned 6c747e… identity is unchanged."
+}

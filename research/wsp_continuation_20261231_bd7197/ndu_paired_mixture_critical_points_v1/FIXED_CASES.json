@@ -1,0 +1,1676 @@
+{
+  "schema": "hepta.paired-mixture-curvature.hand-cases.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "cases": [
+    {
+      "id": "C01_DIFFERENT_CONSTANT_RADICANDS",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            3,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "0",
+            "1"
+          ],
+          "Z_sign": 0,
+          "curvature_sign": 0,
+          "branch": "BOTH_RADICANDS_CONSTANT",
+          "algebraically_affine_curve": true,
+          "affine_slope": [
+            "0",
+            "1"
+          ],
+          "Z_coefficients_ascending": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": null,
+          "distinct_interior_stationary_root_count_bound": null,
+          "sufficient_minimum_candidate_location_count_bound": 2,
+          "Z_identically_zero": true,
+          "stationary_description": "EVERY_INTERIOR_POINT"
+        }
+      },
+      "hand_check": "Both kappas are zero. Both mean slopes are zero, so the gain is constant. Every interior point is stationary; the two endpoints suffice to attain its minimum, but are not all minimizers."
+    },
+    {
+      "id": "C02_ONLY_KAPPA1_POSITIVE",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "1",
+            "1"
+          ],
+          "Z_sign": 1,
+          "curvature_sign": 1,
+          "branch": "STRICTLY_CONVEX_ONE_NONCONSTANT_RADICAND",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 0,
+          "distinct_interior_stationary_root_count_bound": 1,
+          "sufficient_minimum_candidate_location_count_bound": 3
+        }
+      },
+      "hand_check": "P0=1, P1=1+theta. Kappa1=1, Z=1, so curvature is positive. The structural one-stationary-point bound is conservative; no stationary point is computed."
+    },
+    {
+      "id": "C03_ONLY_KAPPA0_POSITIVE_QUADRATIC",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          1,
+          2
+        ],
+        "moments0": {
+          "b": [
+            1,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "5",
+              "4"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "5",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "-25",
+            "1"
+          ],
+          "Z_sign": -1,
+          "curvature_sign": -1,
+          "branch": "STRICTLY_CONCAVE_ONE_NONCONSTANT_RADICAND",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "-25",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 0,
+          "distinct_interior_stationary_root_count_bound": 1,
+          "sufficient_minimum_candidate_location_count_bound": 2
+        }
+      },
+      "hand_check": "P0=1+theta-theta^2 and kappa0=1+4=5; P1=1. Thus Z=-25. Strict concavity permits endpoint minimization, although a stationary maximum could exist."
+    },
+    {
+      "id": "C04_IDENTICAL_P_OPPOSITE_MEAN_SLOPES",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          1,
+          2
+        ],
+        "moments0": {
+          "b": [
+            1,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            -1,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "5",
+              "4"
+            ],
+            [
+              "5",
+              "4"
+            ]
+          ],
+          "kappa": [
+            [
+              "5",
+              "1"
+            ],
+            [
+              "5",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "0",
+            "1"
+          ],
+          "Z_sign": 0,
+          "curvature_sign": 0,
+          "branch": "IDENTICAL_RADICAND_POLYNOMIALS",
+          "algebraically_affine_curve": true,
+          "affine_slope": [
+            "-2",
+            "1"
+          ],
+          "Z_coefficients_ascending": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": null,
+          "distinct_interior_stationary_root_count_bound": 0,
+          "sufficient_minimum_candidate_location_count_bound": 2,
+          "Z_identically_zero": true,
+          "stationary_description": "NO_STATIONARY_POINT"
+        }
+      },
+      "hand_check": "Squared mean slopes agree so P0=P1=1+theta-theta^2. Risks cancel, but b1-b0=-2; the gain is affine with no stationary point, not necessarily constant."
+    },
+    {
+      "id": "C05_ZERO_CURVATURE_NOT_STATIONARITY",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          1,
+          2
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            1,
+            1
+          ],
+          "d": [
+            -1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "3",
+              "2"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ],
+          "kappa": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "0",
+            "1"
+          ],
+          "Z_sign": 0,
+          "curvature_sign": 0,
+          "branch": "NONAFFINE_TWO_NONCONSTANT_RADICANDS",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "-7",
+              "1"
+            ],
+            [
+              "15",
+              "1"
+            ],
+            [
+              "-3",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 2,
+          "distinct_interior_stationary_root_count_bound": 3,
+          "sufficient_minimum_candidate_location_count_bound": 5,
+          "Z_identically_zero": false
+        }
+      },
+      "hand_check": "P0=1+theta, P1=2-theta and kappas1. Z=(1+theta)^3-(2-theta)^3=-7+15theta-3theta^2+2theta^3, zero at1/2. The actual symbolic derivative of the risk difference there is positive, so this is not a stationary-point assertion."
+    },
+    {
+      "id": "C06_CURVATURE_NEGATIVE_LEFT_BOUNDARY",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            1,
+            1
+          ],
+          "d": [
+            -1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "-7",
+            "1"
+          ],
+          "Z_sign": -1,
+          "curvature_sign": -1,
+          "branch": "NONAFFINE_TWO_NONCONSTANT_RADICANDS",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "-7",
+              "1"
+            ],
+            [
+              "15",
+              "1"
+            ],
+            [
+              "-3",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 2,
+          "distinct_interior_stationary_root_count_bound": 3,
+          "sufficient_minimum_candidate_location_count_bound": 5
+        }
+      },
+      "hand_check": "The same Z has value1-8=-7 at the left boundary. A point sign does not classify the entire interval."
+    },
+    {
+      "id": "C07_CURVATURE_POSITIVE_RIGHT_BOUNDARY",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          1,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            1,
+            1
+          ],
+          "d": [
+            -1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "7",
+            "1"
+          ],
+          "Z_sign": 1,
+          "curvature_sign": 1,
+          "branch": "NONAFFINE_TWO_NONCONSTANT_RADICANDS",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "-7",
+              "1"
+            ],
+            [
+              "15",
+              "1"
+            ],
+            [
+              "-3",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 2,
+          "distinct_interior_stationary_root_count_bound": 3,
+          "sufficient_minimum_candidate_location_count_bound": 5
+        }
+      },
+      "hand_check": "The same Z has value8-1=7 at the right boundary, with identical structural bounds."
+    },
+    {
+      "id": "C08_PROPORTIONAL_IS_NOT_IDENTICAL",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            3,
+            1
+          ],
+          "d": [
+            4,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "16",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "192",
+            "1"
+          ],
+          "Z_sign": 1,
+          "curvature_sign": 1,
+          "branch": "NONAFFINE_TWO_NONCONSTANT_RADICANDS",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "192",
+              "1"
+            ],
+            [
+              "576",
+              "1"
+            ],
+            [
+              "576",
+              "1"
+            ],
+            [
+              "192",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 2,
+          "distinct_interior_stationary_root_count_bound": 3,
+          "sufficient_minimum_candidate_location_count_bound": 5,
+          "Z_identically_zero": false
+        }
+      },
+      "hand_check": "P1=4P0, kappa1=16kappa0; Z=(256-64)(1+theta)^3=192(1+theta)^3. Proportional positive radicands alone do not imply zero curvature or an affine gain."
+    },
+    {
+      "id": "C09_BETA_ZERO_OVERRIDES_NONZERO_Z",
+      "input": {
+        "beta": [
+          0,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          1,
+          2
+        ],
+        "moments0": {
+          "b": [
+            1,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "5",
+              "4"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "kappa": [
+            [
+              "5",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "-25",
+            "1"
+          ],
+          "Z_sign": -1,
+          "curvature_sign": 0,
+          "branch": "BETA_ZERO_AFFINE",
+          "algebraically_affine_curve": true,
+          "affine_slope": [
+            "-1",
+            "1"
+          ],
+          "Z_coefficients_ascending": [
+            [
+              "-25",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": null,
+          "distinct_interior_stationary_root_count_bound": 0,
+          "sufficient_minimum_candidate_location_count_bound": 2,
+          "Z_identically_zero": false
+        }
+      },
+      "hand_check": "Beta0 removes the risk difference. Z remains-25 as a diagnostic polynomial, but actual curvature is0 and the gain's affine slope is b1-b0=-1."
+    },
+    {
+      "id": "C10_SINGLETON_WITH_NONAFFINE_EXTENSION",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "theta": [
+          1,
+          2
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            1,
+            1
+          ],
+          "d": [
+            -1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "RETURN",
+        "subset": {
+          "root_isolation_performed": false,
+          "NDU_function_values_computed": false,
+          "global_minimum_computed": false,
+          "actual_task_covered": false,
+          "point_curvature_zero_claimed_stationary": false,
+          "P_at_theta": [
+            [
+              "3",
+              "2"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ],
+          "kappa": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "Z_at_theta": [
+            "0",
+            "1"
+          ],
+          "Z_sign": 0,
+          "curvature_sign": 0,
+          "branch": "NONAFFINE_TWO_NONCONSTANT_RADICANDS",
+          "algebraically_affine_curve": false,
+          "affine_slope": null,
+          "Z_coefficients_ascending": [
+            [
+              "-7",
+              "1"
+            ],
+            [
+              "15",
+              "1"
+            ],
+            [
+              "-3",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "distinct_interior_curvature_root_count_bound": 0,
+          "distinct_interior_stationary_root_count_bound": 0,
+          "sufficient_minimum_candidate_location_count_bound": 1,
+          "singleton_interval": true,
+          "stationary_description": "EMPTY_INTERVAL_INTERIOR"
+        }
+      },
+      "hand_check": "The algebraic extension is nonaffine, but the declared singleton interval has no interior and needs only its one point. It is not an empty feasible interval."
+    },
+    {
+      "id": "E01_NEGATIVE_BETA",
+      "input": {
+        "beta": [
+          -1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "VALUE_ERROR",
+        "exception_type": "ValueError",
+        "message": "SHARED_RISK_DOMAIN"
+      },
+      "hand_check": "Negative beta is outside the shared-risk theorem."
+    },
+    {
+      "id": "E02_ZERO_DELTA",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          0,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "VALUE_ERROR",
+        "exception_type": "ValueError",
+        "message": "SHARED_RISK_DOMAIN"
+      },
+      "hand_check": "Delta0 is rejected before radicand or curvature construction."
+    },
+    {
+      "id": "E03_NEGATIVE_ENDPOINT_VARIANCE",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            1,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "VALUE_ERROR",
+        "exception_type": "ValueError",
+        "message": "NONNEGATIVE_ENDPOINT_VARIANCES"
+      },
+      "hand_check": "The implied law-B variance is0+0-1=-1; a positive radicand at theta0 alone cannot authenticate valid endpoint moments."
+    },
+    {
+      "id": "E04_POINT_OUTSIDE_INTERVAL",
+      "input": {
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          3,
+          2
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "VALUE_ERROR",
+        "exception_type": "ValueError",
+        "message": "CLOSED_MIXTURE_POINT_DOMAIN"
+      },
+      "hand_check": "The requested point3/2 is outside the frozen interval[0,1]."
+    },
+    {
+      "id": "E05_BOOLEAN_NUMERATOR",
+      "input": {
+        "beta": [
+          true,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "VALUE_ERROR",
+        "exception_type": "ValueError",
+        "message": "EXACT_INTEGER_PAIR_NO_BOOL_FLOAT"
+      },
+      "hand_check": "Python bool is not admitted as an exact integer rational component."
+    },
+    {
+      "id": "E06_FLOAT_NUMERATOR",
+      "input": {
+        "beta": [
+          0.5,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ],
+        "interval": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "theta": [
+          0,
+          1
+        ],
+        "moments0": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            0,
+            1
+          ]
+        },
+        "moments1": {
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0,
+            1
+          ],
+          "d": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "kind": "VALUE_ERROR",
+        "exception_type": "ValueError",
+        "message": "EXACT_INTEGER_PAIR_NO_BOOL_FLOAT"
+      },
+      "hand_check": "A decimal float is not silently coerced to an exact rational."
+    }
+  ],
+  "planned_calls": 16,
+  "planned_returns": 10,
+  "planned_rejections": 6,
+  "expected_values_hand_derived": true,
+  "expected_values_generated_by_reference": false,
+  "target_execution": 0
+}

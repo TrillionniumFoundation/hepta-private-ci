@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.primary12-ewma-private.source-review.v1",
+  "review_pass": true,
+  "execution_id": "wsp-bd719729-primary12-ewma-private-colab-v1",
+  "source_freeze_sha256": "eaeba1eb47f2a22bacb6a31c7499d04a883a9e11dac57b752c5b88e29ea11f18",
+  "entry_source_sha256": "24a8f0ed747a078256af18a4f1e219578b668a23324fa66d55c869b75c1a48b0",
+  "metadata_source_sha256": "0f278bf1e6d011ca8d0389c6f533df2580e730ddf5c1b438be8f128ef9110ba4",
+  "control_source_freeze_sha256": "56c722f5d6eaea20b1bc51fa73f55cbe52d38d5e9d603356c140fb01e885975a",
+  "reviewer": "pocket_resume; independent of this EWMA-only control revision",
+  "conclusion": "PASS_STATIC_SOURCE_AND_METADATA_ELIGIBILITY_ONLY",
+  "source_review_scope": "Complete new entry and materializer text, protocol, request/admission templates, failure history, exact mechanical delta against preserved prior entry/materializer, original nine-module byte equality, scientific/control source closure. Prior original mathematics qualifications are referenced; no fresh arithmetic test was run.",
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "scientific_execution_performed": 0,
+  "production_adoption": false,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_tree": "379275de0c575d4774ecd70e095d3e205709b3fc",
+  "manifest": {
+    "blob": "15129acbb7c54f6230b1072872067ebafa6f8819",
+    "bytes": 9468,
+    "sha256": "e965b6f27e6e65deed7f5549c4d831588cdfab593039d7455b2024f59e596020"
+  },
+  "previous_source": {
+    "tree": "3a8224d09a8a574661a40962c74d0448ba41264c",
+    "source_freeze_sha256": "27330b60f855400fccd0df2bf9b835ab25aa89e47534d4b367531e23e96af6bf",
+    "source_review_tree": "1ffe9e915c3cc7d0142ab766cd0d18fe5a1ff01e"
+  },
+  "mechanical_checks": {
+    "source_string_replay": [
+      {
+        "path": "source/primary12_colab.py",
+        "exact": true,
+        "operations": 23
+      },
+      {
+        "path": "source/materialize_once.py",
+        "exact": true,
+        "operations": 6
+      }
+    ],
+    "original_modules": [
+      {
+        "path": "private_source/primary12_init.py",
+        "bytes": 81,
+        "sha256": "7c36cd9a9b283cab881ffa0585d7325805156f8ba210226a516541caf7081b76"
+      },
+      {
+        "path": "private_source/two_parameter_contract.py",
+        "bytes": 7754,
+        "sha256": "0b8d7ed76c9058d05486be83d9ae9fece2192b161bf111c222d79023b0516cf7"
+      },
+      {
+        "path": "private_source/primary12_algebra.py",
+        "bytes": 7464,
+        "sha256": "a6d8c6ddd3b943aec1bad860436d2b3ad350c3dd4edd2ff307e2d74b4a3a908c"
+      },
+      {
+        "path": "private_source/exact_active_set.py",
+        "bytes": 7982,
+        "sha256": "e01485df4aa2cf44af19c79e6016f2e1991963d5c2d84b1947c64397c2446a4a"
+      },
+      {
+        "path": "private_source/independent_kkt_check.py",
+        "bytes": 5771,
+        "sha256": "8e783139578f29797bc6e40f10fe84a0f52e16c3fcb62addd28f94a554967ba1"
+      },
+      {
+        "path": "private_source/independent_input_check.py",
+        "bytes": 6902,
+        "sha256": "02d482ae106a4b23fc5f1fbe397c112f6b976643cbceccef8c97039c3448e8ad"
+      },
+      {
+        "path": "private_source/fixed_checker_cases.py",
+        "bytes": 5785,
+        "sha256": "afbc01fabfa2ff3253aa0d68fcdd6bc051a5b7e832bc2f131150e572d2a04788"
+      },
+      {
+        "path": "private_source/bounded_io.py",
+        "bytes": 9707,
+        "sha256": "fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170"
+      },
+      {
+        "path": "private_source/input_adapter.py",
+        "bytes": 7196,
+        "sha256": "93fa487f0b6179d9c5f6cb280942f8c5857b980f494c23e8aca8071742f51259"
+      }
+    ],
+    "control_bindings_verified": 38,
+    "scope": "UTF8 source comparisons, no AST/import/target arithmetic"
+  },
+  "readback": {
+    "manifest_members": 39,
+    "exact_utf8_bytes_and_SHA_matches": 39,
+    "control_freeze_bindings": 38,
+    "scientific_entry_bound": true,
+    "scientific_private_members_bound": 12,
+    "manifest_itself_read": true,
+    "full_scientific_private_data_read": false
+  },
+  "findings": [
+    {
+      "id": "NEW_IDENTITY_AND_REMAINING_SCOPE",
+      "pass": true,
+      "detail": "A new execution ID, exclusive source/provider namespace, journal schema and artifacts are used. Local plan ordinals 1/2 are EWMA L1/L2 and explicitly map to original ordinals 3/4. HCSN is not iterated. The fixed checker definition remains one of nine loaded modules but run_events is no longer invoked. Both admission paths require fixed_checker_execution_admitted=false and hcsn_execution_admitted=false."
+    },
+    {
+      "id": "ORIGINAL_MATHEMATICS_AND_INPUT_ROLE",
+      "pass": true,
+      "detail": "All nine original modules, including input_adapter, are byte identical to the preserved prior package. The original Stage A whole archive hash and all nine data-member identities remain. Mixed 384 TRAIN JSON is fully parsed; label/latent values are lexically decoded but not used for objectives. The old exposed64 is not read. Original 354 protection rows, fixed old24, original zero-q parent budget, nonnegative coefficients and finite-halfword hull remain; continuous domain still has 379 rows."
+    },
+    {
+      "id": "NO_REPLAY_CLAIM",
+      "pass": true,
+      "detail": "FAILURE_HISTORY and protocol explicitly record prior EWMA representation adapter, domain builder and independent construction returned before the failed durable DOMAIN write, while proposal generator entries remained zero. This task reconstructs that EWMA domain again and accounts for it. It does not call all prior EWMA arithmetic unexecuted, and does not change prior overall failure."
+    },
+    {
+      "id": "BOUNDED_TWO_PROPOSALS",
+      "pass": true,
+      "detail": "The exact proposer loop and independent KKT call body are unchanged. Maximum two generator entries, 64 iterations each, 24-dimensional square system cap, 12 working rows, fixed rational bit caps. Nonoptimal/limited/degenerate states remain unproved rather than infeasible. A continuous optimum claim requires the independent KKT return. No new physical field or F32 word is written."
+    },
+    {
+      "id": "SUCCESS_COUNTS",
+      "pass": true,
+      "detail": "Complete successful new scope expects one archive parse, one EWMA adapter/domain/independent construction/constant-axis return, two proposal terminals and zero fixed fixtures. Parser counts are 384 mixed rows, 9216 stored q F64 values, 354 protected rows, 8496 protected old24 F64 values, 48 RMS F64 values, 354 margins and six NPY headers (one q plus five representation headers). Builder and independent constructor each decode 192 F32 words on successful return. These are named successful-boundary counts, not an exhaustive scalar operation ledger."
+    },
+    {
+      "id": "OBJECTIVE_UNITS",
+      "pass": true,
+      "detail": "QP objective is HALF_PHYSICAL_POSTERIOR_WEIGHTED_L2_SQUARED; result emits 2*objective_value for posterior weighted physical squared L2. Whole-field squared L2 still adds an uncomputed constant from fixed old24. LP adds original fixed old24 cost. Neither objective is a quality/NDU claim."
+    },
+    {
+      "id": "FAILURE_LEDGER_AND_DURABILITY",
+      "pass": true,
+      "detail": "Intent, calls and generator events are hash-chained, fsynced and read back before continuation. Attempt/return counters and all two plan states survive ordinary failures when the final reserve permits. Unreturned internal work remains UNKNOWN. 2.5 MiB journal cap, 64 KiB final reserve and 4 MiB combined raw/ZIP/summary cap are unchanged. Capacity failure may recur and is not converted to success or retried; reduced scope is not a guarantee of convergence or output fit."
+    },
+    {
+      "id": "DEADLINES_AND_RESOURCES",
+      "pass": true,
+      "detail": "Original normal private60 process profile remains; task lowers itself to CPU38/40 s, AS256 MiB, FSIZE4 MiB, work-stop40 s and CPython alarm45 s with immediate os._exit for ALRM/XCPU. It does not claim Python alarms are an OS hard watchdog. Normal provider's separately bound 60 s deadline remains required. Fresh metadata stays CPU10/12 s, AS256 MiB, alarm25 s, H30 s."
+    },
+    {
+      "id": "NORMAL_ROUTE_AND_METADATA",
+      "pass": true,
+      "detail": "Materializer retains strict regular/single-link/nonsymlink stable reads, create-only/fsync/readback, current installed route byte pins and original archive before/after identity. It stages 15 normal private inputs and a separate 33376-byte entry; no private archive is embedded in public source. Plan uses advertised --colab-private-inputs-v1, timeout60 and an explicitly Root-selected ready account before first plan. Templates remain false; no allocation, rebinding, account rotation or profile mutation was performed."
+    },
+    {
+      "id": "SOURCE_FREEZE_AND_REVIEW_GATE",
+      "pass": true,
+      "detail": "Entry and metadata gate require this exact science freeze, entry/protocol/review digests, explicit Root two-call permission and forbidden scopes false. Forty-file delivery consists of 39 manifest members plus manifest. Thirty-eight control-freeze members and twelve fixed private scientific members are hash bound. The statement here is source eligibility; actual metadata, private attestation, normal plan, before/after runtime, outer terminal, normal collect and owned release are still later Root obligations."
+    }
+  ],
+  "limits": [
+    "No prior private failure ZIP/journal was decoded for this source review; their hashes/status are Root-reported history, clearly identified as such.",
+    "The source review does not assert that EWMA fits in unchanged wall, journal or artifact caps.",
+    "No KKT arithmetic, Fraction, matrix routine, fixture, parser data decode, model, score, filter, RNG, H job, native or cloud operation was executed.",
+    "Original fixed checker success is neither repeated nor reissued. Actual proposal and output counts remain zero for this source review.",
+    "No F32 feasibility, original F64 readout parity, holdout quality, financial payoff, NDU improvement or production authorization follows from a future continuous optimum."
+  ],
+  "blockers": [],
+  "remaining_actual_gates": [
+    "Root-bound final admission using this exact review",
+    "Fresh metadata original archive/source/route readback",
+    "Normal provider eligibility and task-owned placement",
+    "Actual private before attestation and exact Python identity",
+    "True outer completion and full raw-prefix/ZIP/stdio collection",
+    "Actual owned resource release after collection"
+  ],
+  "review_cost": {
+    "Git_source_reads_and_source_string_hashes": true,
+    "metadata_JSON_parsing": true,
+    "source_AST_or_compile": 0,
+    "target_imports": 0,
+    "private_arrays_decoded": 0,
+    "fixture_calls": 0,
+    "Fraction_calls": 0,
+    "proposal_calls": 0,
+    "KKT_calls": 0,
+    "model_calls": 0,
+    "score_calls": 0,
+    "filter_calls": 0,
+    "RNG_calls": 0,
+    "H_calls": 0,
+    "cloud_plan_execute": 0,
+    "refs_changed": 0
+  }
+}

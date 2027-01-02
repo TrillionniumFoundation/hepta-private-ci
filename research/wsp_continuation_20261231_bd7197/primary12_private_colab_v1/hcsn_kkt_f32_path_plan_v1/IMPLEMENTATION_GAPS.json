@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.primary12-hcsn.f32-path.implementation-gaps.v1",
+  "proposal_only": true,
+  "gaps": [
+    {
+      "id": "FULL_379_ROWS",
+      "detail": "Existing bounded_anchor_path validates at most354 guards plus a separate budget. It cannot be relabeled as a379-row implementation. A new source-bound wrapper/kernel must test all saved379 without modifying the old helper."
+    },
+    {
+      "id": "HALF_AND_INTERPOLATION_BIT_WIDTH",
+      "detail": "Saved audit accepts4096-bit input rationals, but dividing a saved target by2 can require4097 denominator bits; dyadic interpolation and sums also need separately bounded working space. The old4096-bit target check must not be silently reused or loosened in its original source."
+    },
+    {
+      "id": "ORIGINAL_SIGNED_ZERO",
+      "detail": "Canonical decoded symmetry does not authenticate signed-zero bytes. Reuse the pinned unchanged-coordinate copy rule; changed coordinates have explicit new sign bits. No-edit must equal all384 original bytes."
+    },
+    {
+      "id": "NO_F32_EXISTENCE_RESULT_YET",
+      "detail": "Two continuous optimal points and their zero-slack sets do not establish any changed feasible RNE candidate. This proposed run can return original words for either or both targets."
+    },
+    {
+      "id": "NEW_OWNER_AND_SOURCE_FREEZE",
+      "detail": "No new arithmetic code, owner or actual runtime/profile admission exists in this package. Root must review a later concrete implementation and frozen inputs before one dispatch."
+    },
+    {
+      "id": "NO_CONSUMER_OR_QUALITY",
+      "detail": "All379 formal rows remain separate from real F64 consumer behavior and quality. No score, sigmoid, Brier, NDU, label selection or new holdout follows."
+    },
+    {
+      "id": "PREFIX_AND_COST",
+      "detail": "Maximum counts are success-control-flow upper bounds. Abrupt failure during a trial can leave its internal operations unknown; preserve durable intent/return and external terminal. Do not extend the budget or retry."
+    }
+  ],
+  "unrelated_existing_sources_unchanged": true
+}

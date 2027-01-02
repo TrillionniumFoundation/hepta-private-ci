@@ -1,0 +1,1149 @@
+{
+  "schema": "hepta.ndu-common-box.hand-cases.v1",
+  "status": "UNEXECUTED_HAND_EXPECTATIONS",
+  "cases": [
+    {
+      "id": "F01_EXACT_THRESHOLD_EQUALITY",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          2,
+          1
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          3
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "R=2, p=1/2, Delta=1/3: S=1+3-4=0 for both coordinates; equality is admitted."
+    },
+    {
+      "id": "F02_ABOVE_THRESHOLD",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          2,
+          1
+        ],
+        "beta": [
+          3,
+          1
+        ],
+        "delta": [
+          1,
+          3
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-5",
+            "1"
+          ],
+          [
+            "-5",
+            "1"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Same box and law: S=4-9=-5."
+    },
+    {
+      "id": "F03_BELOW_THRESHOLD",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          2,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          3
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Same box and law: S=4-1=3."
+    },
+    {
+      "id": "F04_RARE_COORDINATE_ONLY_FAILS",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          2,
+          1
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          3
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-23",
+            "4"
+          ],
+          [
+            "9",
+            "4"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Common variance term is 9/4. Risk terms are 9 and 1. The signs are 13/4-9=-23/4 and 13/4-1=9/4."
+    },
+    {
+      "id": "F05_ZERO_AND_DETERMINISTIC",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          100,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "1"
+          ],
+          null
+        ],
+        "branches": [
+          "DETERMINISTIC_COORDINATE",
+          "IDENTICALLY_ZERO_PROBABILITY"
+        ]
+      },
+      "hand_check": "One supported coordinate gives J=y0 regardless of beta; zero-probability coordinate imposes no beta*R condition."
+    },
+    {
+      "id": "F06_BETA_ZERO",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          2,
+          1
+        ],
+        "beta": [
+          0,
+          1
+        ],
+        "delta": [
+          1,
+          3
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "13",
+            "4"
+          ],
+          [
+            "13",
+            "4"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Risk term vanishes. Both S=1+9/4=13/4."
+    },
+    {
+      "id": "F07_SINGLETON_BOX",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "a": [
+          7,
+          1
+        ],
+        "b": [
+          7,
+          1
+        ],
+        "beta": [
+          100,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "branches": [
+          "DEGENERATE_COMMON_BOX",
+          "DEGENERATE_COMMON_BOX"
+        ]
+      },
+      "hand_check": "R=0 leaves only one payoff vector and both criteria equal1."
+    },
+    {
+      "id": "F08_NEGATIVE_TRANSLATED_BOX",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          -3,
+          2
+        ],
+        "b": [
+          -1,
+          2
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "R=1 despite negative endpoints; S=1+1/4-1=1/4."
+    },
+    {
+      "id": "F09_DETERMINISTIC_VERTEX_TRAP",
+      "input": {
+        "mode": "hull",
+        "vertices": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-3",
+            "1"
+          ],
+          [
+            "-3",
+            "1"
+          ]
+        ],
+        "branches": [
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY",
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY"
+        ]
+      },
+      "hand_check": "Each vertex alone is deterministic, but positive probabilities approach0 in the convex hull. Limiting S=1-4=-3."
+    },
+    {
+      "id": "F10_UNIFORM_LIMIT_EQUALITY",
+      "input": {
+        "mode": "hull",
+        "vertices": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "branches": [
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY",
+          "ARBITRARILY_SMALL_POSITIVE_PROBABILITY"
+        ]
+      },
+      "hand_check": "beta*R=1 gives limiting S=0, so every actual positive probability is admissible."
+    },
+    {
+      "id": "F11_IDENTICALLY_ZERO_IS_NOT_LIMIT",
+      "input": {
+        "mode": "hull",
+        "vertices": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          null
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "IDENTICALLY_ZERO_PROBABILITY"
+        ]
+      },
+      "hand_check": "The third coordinate is zero in every law. It must not impose the limiting rare-support condition."
+    },
+    {
+      "id": "F12_POSITIVE_SUPPORT_HULL_PASS",
+      "input": {
+        "mode": "hull",
+        "vertices": [
+          [
+            [
+              3,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          [
+            [
+              5,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          3,
+          2
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "91",
+            "256"
+          ],
+          [
+            "91",
+            "256"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Each positive infimum is3/8. S=1+15/64-(9/4)(25/64)=91/256."
+    },
+    {
+      "id": "F13_POSITIVE_SUPPORT_HULL_FAIL",
+      "input": {
+        "mode": "hull",
+        "vertices": [
+          [
+            [
+              3,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          [
+            [
+              5,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-21",
+            "64"
+          ],
+          [
+            "-21",
+            "64"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "At3/8, S=1+15/64-4(25/64)=-21/64."
+    },
+    {
+      "id": "F14_TRUNCATED_MIXTURE_FAIL",
+      "input": {
+        "mode": "interval",
+        "law0": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "law1": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "t_lower": [
+          1,
+          4
+        ],
+        "t_upper": [
+          3,
+          4
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          2,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": false,
+        "criteria": [
+          [
+            "-17",
+            "16"
+          ],
+          [
+            "-17",
+            "16"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Both coordinate minima equal1/4. S=1+3/16-4(9/16)=-17/16."
+    },
+    {
+      "id": "F15_TRUNCATED_MIXTURE_PASS",
+      "input": {
+        "mode": "interval",
+        "law0": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "law1": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "t_lower": [
+          1,
+          4
+        ],
+        "t_upper": [
+          3,
+          4
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "5",
+            "8"
+          ],
+          [
+            "5",
+            "8"
+          ]
+        ],
+        "branches": [
+          "POSITIVE_PROBABILITY_MINIMUM",
+          "POSITIVE_PROBABILITY_MINIMUM"
+        ]
+      },
+      "hand_check": "Same minima, beta1: S=1+3/16-9/16=5/8."
+    },
+    {
+      "id": "F16_COLLAPSED_MIXTURE_INTERVAL",
+      "input": {
+        "mode": "interval",
+        "law0": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "law1": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "t_lower": [
+          0,
+          1
+        ],
+        "t_upper": [
+          0,
+          1
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          100,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "RETURN",
+        "monotone": true,
+        "criteria": [
+          [
+            "1",
+            "1"
+          ],
+          null
+        ],
+        "branches": [
+          "DETERMINISTIC_COORDINATE",
+          "IDENTICALLY_ZERO_PROBABILITY"
+        ]
+      },
+      "hand_check": "The interval has one deterministic law, so no near-zero positive probabilities are present."
+    },
+    {
+      "id": "F17_REJECT_NEGATIVE_BETA",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          -1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "hand_check": "The theorem requires beta>=0; rejection is not a nonmonotonicity verdict."
+    },
+    {
+      "id": "F18_REJECT_ZERO_DELTA",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "hand_check": "Delta must be strictly positive; no Delta=0 limiting interpretation is admitted."
+    },
+    {
+      "id": "F19_REJECT_UNNORMALIZED_LAW",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "hand_check": "The exact sum is5/6 rather than1."
+    },
+    {
+      "id": "F20_REJECT_REVERSED_BOX",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          2,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "hand_check": "a>b does not define the required common interval."
+    },
+    {
+      "id": "F21_REJECT_BOOLEAN_NUMERATOR",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          true,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "hand_check": "Python bool must not pass the exact-int input check."
+    },
+    {
+      "id": "F22_REJECT_FLOAT_NUMERATOR",
+      "input": {
+        "mode": "fixed",
+        "law": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "a": [
+          0,
+          1
+        ],
+        "b": [
+          1,
+          1
+        ],
+        "beta": [
+          0.5,
+          1
+        ],
+        "delta": [
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "kind": "VALUE_ERROR"
+      },
+      "hand_check": "Only explicit integer rational pairs are accepted; decimal floats cannot silently become exact inputs."
+    }
+  ],
+  "planned_reference_calls": 22,
+  "planned_returns": 16,
+  "planned_ValueError_rejections": 6,
+  "expected_outputs_computed_by_reference": false,
+  "generated_data_or_parameter_search": false,
+  "hand_oracles_scope": "Independent substitution into the proved rational sign expression and support classification; no samples or NDU-value evaluation.",
+  "actual_test_execution": 0
+}

@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.mixed18.handwritten-fixture-independent-review.v1",
+  "reviewer": "pocket_resume",
+  "review_pass": true,
+  "review_kind": "STATIC_TEXT_AND_SYMBOLIC_REASONING_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "06b53726c9cf7dff2bf925adbfab3fabd856ad7f",
+  "source_binding": [
+    {
+      "path": "source/mixed_law_ndu.py",
+      "bytes": 8544,
+      "sha256": "9291e989391e79b022414284030b48062e6627d79a8ffd002057fd7a901eae44",
+      "blob": "6ca525c372a4d0ee562387263055dbc0097abf84"
+    },
+    {
+      "path": "FIXED_CASES.json",
+      "bytes": 36376,
+      "sha256": "5c4a0c488ff57e9ae1d5b7c36e4bd6f8b0c662a21a4a3e4175f8a1dd3f5767ab",
+      "blob": "c2c075c4cf27eaea98a58034aa80540e61ed98bb"
+    },
+    {
+      "path": "fixed_cases.py",
+      "bytes": 8759,
+      "sha256": "d9949896876a02bdf9e26faf9d97626cabb501f2dc09d86166a72b6f703b375d",
+      "blob": "1b38a6dbd8ab78d3f6f06e17bbf33ca56715a8ed"
+    },
+    {
+      "path": "ORACLE_DERIVATIONS_ZH.md",
+      "bytes": 5629,
+      "sha256": "6c3811fb6babd15b03f343dcf5ca79b3359187ea377ff67cda4c32c60625d8be",
+      "blob": "88fd09ffc2d9767e1b69e87c6d962a242f06611e"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 3809,
+      "sha256": "928fe4882884c9de647b183dc1f17c9ef2f00c76201545cbfaca09e207647ede",
+      "blob": "7857e9b1b40d09f06ccdd7410d29938bee5feb9e"
+    },
+    {
+      "path": "review/INDEPENDENT_SOURCE_REVIEW.json",
+      "bytes": 4548,
+      "sha256": "16b1f5ce9eedb0d6515662980e3540abb1658b41a90bf5323234b25400db3647",
+      "blob": "e1378ffe1377f7697561f584ae9f2b9fe27b76b1"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 2412,
+      "sha256": "36eecb88bf61c363daf149546a046aeb475b736bb230edcad2cff585c2226ff5",
+      "blob": "fe7fa7309a1b2049a112c2061b89aaf933c9af7a"
+    }
+  ],
+  "full_fixture_text_read": true,
+  "case_reviews": [
+    {
+      "id": "M01_POSITIVE_D_INTERIOR",
+      "status": "PASS",
+      "verification": "m0=4/5,d=2,e=36/5,a=9/5,R^2=1,K=2,t=2/17. The interior minimum is 29/5-sqrt(34), theta=1/2-sqrt(2/17)/2; variance=15/17. Endpoint variance is 3/4 at both ends, so the larger mean selects theta=3/4 and maximum 63/10-sqrt(28)."
+    },
+    {
+      "id": "M02_NEGATIVE_D_INTERIOR",
+      "status": "PASS",
+      "verification": "Interchanging A and B reverses theta while preserving attainable moments: theta_min=1/2+sqrt(2/17)/2 and theta_max=1/4. The minimum, maximum and stationary variance are unchanged."
+    },
+    {
+      "id": "M03_STATIONARY_EQUALS_HIGH_MEAN",
+      "status": "PASS",
+      "verification": "With a=1,R^2=1,K=2,beta=7, t=1/25 and stationary mean=4/5, the interval [0,2/5] includes the stationary point at its high-mean endpoint. The exact stored representation 39/5-sqrt(2401/25) is -2; maximum is 7-sqrt(49)=0 at theta=0. stationary=null is correct for the clamped branch."
+    },
+    {
+      "id": "M04_STATIONARY_EQUALS_LOW_MEAN",
+      "status": "PASS",
+      "verification": "For [2/5,1], the same stationary point equals the low-mean endpoint and selects the LOW_MEAN branch. Maximum is 9-sqrt(49)=2 at theta=1. The expected minimum and null stationary metadata are consistent with the endpoint branch."
+    },
+    {
+      "id": "M05_BETA_ZERO_NEGATIVE_D",
+      "status": "PASS",
+      "verification": "The mean is 2-2theta and risk radicands are exactly zero. Minimum 1/2 is at 3/4 and maximum 3/2 at 1/4."
+    },
+    {
+      "id": "M06_ZERO_D_INCREASING_VARIANCE",
+      "status": "PASS",
+      "verification": "The mean is zero and variance=theta. For beta=delta=1 the value is 1-sqrt(1+theta), giving minimum 1-sqrt(2) at 1 and maximum 1-sqrt(1)=0 at 0."
+    },
+    {
+      "id": "M07_SINGLETON_INTERVAL",
+      "status": "PASS",
+      "verification": "At theta=1/2, mean=1 and variance=1, so both extrema equal 2-sqrt(2) at 1/2. SINGLETON_DOMAIN is taken before other branches."
+    },
+    {
+      "id": "G01_SEPARATE_LOWER_NOT_EXACT_MINIMUM",
+      "status": "PASS",
+      "verification": "The candidate payoff is baseline+1, so the true paired gain is identically +1. Candidate minimum is 1 and baseline maximum is 2. The separate-extrema lower bound is the stored -1+sqrt(1)-sqrt(1)=-1; it must not be called the exact minimum gain."
+    },
+    {
+      "id": "G02_POSITIVE_ENDPOINTS_NEGATIVE_INTERIOR",
+      "status": "PASS",
+      "verification": "The frozen gain is 1/20-2theta+sqrt(1+9theta)-sqrt(1+4theta(1-theta)). Endpoints are positive, while the center is negative. At 8 dyadic bits sqrt(11/2) lies in [600,601]/256 and sqrt(2) in [362,363]/256. The center interval is [-31,-21]/1280, L=17/2, radius=1/2, and the complete minimum bound is [-5471,-21]/1280 with gap=545/128. The upper bound is an upper bound on the minimum only, not a pointwise upper bound on all gains."
+    },
+    {
+      "id": "G03_ZERO_RADICANDS_SINGLETON_COVER",
+      "status": "PASS",
+      "verification": "With beta=0, both value radicands are zero and the gain is exactly 1. The two requested cells are repeated singleton centers 1/3 with radius zero. Conservative L=|2|+|2|=4 is valid; both records and the global interval are [1,1], gap=0. Supplied-law positivity does not authenticate an actual policy."
+    },
+    {
+      "id": "R01_ZERO_FIRST_RADICAND_TIE",
+      "status": "PASS",
+      "verification": "1+sqrt(0)-sqrt(1)=0, including the a=0 branch."
+    },
+    {
+      "id": "R02_NEGATIVE_D_ZERO_RADICAND_TIE",
+      "status": "PASS",
+      "verification": "-1+sqrt(1)-sqrt(0)=0, including antisymmetric negative-d recursion."
+    },
+    {
+      "id": "S01_OUTWARD_SQRT_TWO_BITS_THREE",
+      "status": "PASS",
+      "verification": "At scale 8, 11^2<=2*8^2<12^2; the outward interval is exactly [11/8,3/2]."
+    },
+    {
+      "id": "E01_UNNORMALIZED_LAW",
+      "status": "PASS",
+      "verification": "All values are exact and lengths agree, but A sums to 2. NORMALIZED_PROBABILITY_LAWS is the first failing guard."
+    },
+    {
+      "id": "E02_REVERSED_INTERVAL",
+      "status": "PASS",
+      "verification": "Normalized exact laws pass earlier guards; low=1>high=0 fails NDU_AND_MIXTURE_DOMAIN."
+    },
+    {
+      "id": "E03_FLOAT_IN_EXACT_PAYOFF",
+      "status": "PASS",
+      "verification": "The deliberate Python float 0.0 is not an exact Fraction and fails BOUNDED_EXACT_INPUTS before moment construction."
+    },
+    {
+      "id": "E04_BOOL_CELLS",
+      "status": "PASS",
+      "verification": "type(True) is bool, not int. The first complete-cover guard rejects FIXED_COMPLETE_COVER_SIZE before law evaluation."
+    },
+    {
+      "id": "E05_NEGATIVE_RADICAND",
+      "status": "PASS",
+      "verification": "The negative radicand fails EXACT_NONNEGATIVE_RADICALS before recursive/sign arithmetic."
+    }
+  ],
+  "planned_counts": {
+    "fixed_cases": 18,
+    "direct_API_calls": 18,
+    "expected_returns": 13,
+    "expected_ValueErrors": 5,
+    "return_top_level_subset_checks": 10,
+    "return_exact_checks": 3,
+    "internal_arithmetic_calls": "NOT_INSTRUMENTED"
+  },
+  "emission_findings": [
+    "The frozen fixture validates its complete byte digest, unique JSON keys, case inventory and exact component function identities. The independent owner remains responsible for actual component-byte and runtime authentication.",
+    "The non-reentry flag is set before input validation, so a partially failed call cannot be re-entered in the same module.",
+    "Each returned value or caught Exception is encoded into the record, serialized and passed to emit before FIXED_CASE_MISMATCH is asserted. The record carries api_calls_started/returns/exceptions at that point; records_emitted/cases_completed are completion counters, not universal attempt counts.",
+    "The writer must fsync emit before it returns. A serialization error, OS failure, hard deadline, or BaseException outside the caught Exception branch can leave only the previous durable prefix; this review does not assert an outcome record exists in those cases.",
+    "strict_match enforces exact Python types. The ten top-level subset comparisons do not independently specify every returned metadata field; their specified nested objects are compared in full, and the actual full output is retained for later inspection.",
+    "All 18 handwritten expectations agree with the pinned reference semantics. The arbitrary-input 64-state/512-bit/256-cell limits have not been executed or qualified by these cases."
+  ],
+  "scope_limits": [
+    "Only synthetic supplied finite-law component behavior is covered.",
+    "complete_payoff_law_authenticated and actual_policy_adoption_admitted remain false.",
+    "Positive supplied-law gain does not establish actual reward, complete costs, generalization, HIA qualification or production adoption.",
+    "No fixture execution or arithmetic evaluation was performed for this review."
+  ],
+  "activity": {
+    "target_imports": 0,
+    "target_function_calls": 0,
+    "fixture_calls": 0,
+    "Fraction_or_isqrt_execution": 0,
+    "AST_parse": 0,
+    "model": 0,
+    "gradient": 0,
+    "RNG": 0,
+    "H_process": 0,
+    "SDK": 0,
+    "VM": 0,
+    "native": 0,
+    "Git_ref_updates": 0
+  },
+  "scientific_execution_admitted": false,
+  "owner_execution_admission": "SEPARATE_OWNER_REVIEW_AND_ROOT_ADMISSION_REQUIRED"
+}

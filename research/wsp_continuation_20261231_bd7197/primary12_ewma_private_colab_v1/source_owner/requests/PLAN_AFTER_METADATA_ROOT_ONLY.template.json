@@ -1,0 +1,33 @@
+{
+  "host": "rog",
+  "cwd": "/home/qian-qi",
+  "nice": 15,
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--request-id",
+    "wsp-bd719729-primary12-ewma-private-colab-v1",
+    "--provider",
+    "colab",
+    "--account",
+    "ROOT_SELECTED_READY_ACCOUNT_BEFORE_FIRST_PLAN",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-primary12-ewma-private-colab-bd719729-v1/primary12_colab.py",
+    "--private-input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-primary12-ewma-private-colab-bd719729-v1/PRIVATE_INPUT_MANIFEST.json",
+    "--colab-private-inputs-v1",
+    "--artifact",
+    "PRIMARY12_EWMA_RECORDS.private.jsonl",
+    "--artifact",
+    "PRIMARY12_EWMA_SUMMARY.json",
+    "--artifact",
+    "PRIMARY12_EWMA_COMPLETE.private.zip",
+    "--json"
+  ],
+  "idempotency_key": "wsp-bd719729-primary12-ewma-private-colab-v1-normal-plan",
+  "timeout_seconds": 90
+}
