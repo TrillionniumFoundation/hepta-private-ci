@@ -70,7 +70,7 @@ def dependency_edge(repo, workspace, source, target, target_feature, *, bridge,
 
 DIRECT_UTILITY_ROUTE = "direct-utility-owner-v1"
 OPTIONAL_BRIDGE_ROUTE = "optional-domain-bridge-v1"
-DIRECT_UTILITY_BUILDER_SHA256 = "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+DIRECT_UTILITY_BUILDER_SHA256 = "9274ddce52dbb7fc72d70f374cc0c8a93c37b25f423b44cc83b6d32d2e17d2f7"
 
 
 def direct_utility_route(repo, workspace, consumer, owner, row):
