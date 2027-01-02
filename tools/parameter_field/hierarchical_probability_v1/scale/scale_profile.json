@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.hierarchical-probability.scale-reference.v1",
+  "protocol_id": "fixed-50000-token-2-component-256-sample-20270102-v1",
+  "declared_before_input_preparation_and_execution": true,
+  "declaration_time_utc": "2027-01-02T12:45:26Z",
+  "scope": "One CPU reference execution for finite hierarchical probability statistics and one exact rational proxy update. This is not an LLM, multi-machine speedup, Gaussian gate validation, or model-quality experiment.",
+  "tree": {
+    "vocabulary": 50000,
+    "max_branch": 32,
+    "max_depth": 4,
+    "construction": "Build a complete 32-ary tree through depth 3 in breadth-first node order. Expand its first 555 depth-3 leaves into 32 children each; expand the next leaf into 28 children. Append new children in node order. Map the final leaves, in increasing node index, to token IDs 0..49999.",
+    "leaf_count_identity": "32768 + 555 * 31 + 27 = 50000",
+    "expected_internal_nodes": 1613,
+    "expected_total_nodes": 51613,
+    "floor": "1/64"
+  },
+  "model": {
+    "components": 2,
+    "components_identical_at_parent": true,
+    "32_child_row": "32 entries of 1/32",
+    "28_child_row": "first 4 entries 2/32, remaining 24 entries 1/32",
+    "expected_scalar_parameters": 103224,
+    "expected_independent_simplex_coordinates": 99998
+  },
+  "dataset": {
+    "samples": 256,
+    "seed": 20270102,
+    "random_generator": "Python random.Random(20270102)",
+    "draw_order_per_sample": ["token = rng.randrange(50000)", "weight = rng.randrange(1, 10)", "gate_units = rng.randrange(257)"],
+    "gates": "(gate_units/256, (256-gate_units)/256)",
+    "weights": "integer 1..9",
+    "freeze": "Write all 256 concrete rows to samples_input.json and hash them in frozen_manifest.json before running any production Budget operation. No seed, row, or parameter selection based on the result."
+  },
+  "arithmetic": {
+    "one_budget_for_entire_run": true,
+    "operation_limit": 2000000,
+    "count_precision_bits": 64,
+    "gap_precision_bits": 64,
+    "reset_after_refusal": false,
+    "core_input_value_temporary_bit_limits": "Use the frozen arithmetic.py profile without modification."
+  },
+  "stages": [
+    "decode_frozen_inputs",
+    "admit_full_tree",
+    "admit_full_model",
+    "admit_dataset",
+    "sparse_interval_counts",
+    "known_identical_component_count_check",
+    "bounded_sparse_global_gap",
+    "one_exact_proxy_step",
+    "candidate_exact_proxy_gap_check"
+  ],
+  "step": {
+    "attempt_once_if_previous_stages_succeed": true,
+    "retention_c": "1/2",
+    "kappa": "0",
+    "candidate_semantics": "Exact rational candidate serialized as rational JSON. No binary64 quantization, saved-model adoption, epsilon-stop, or deployment claim."
+  },
+  "validation": {
+    "full_dimensions": true,
+    "count_oracle": "Identical components imply each exact responsibility equals its fixed gate. Independently aggregate weight*gate with the same Budget; compare to lower, producer and upper counts. Integer weights and /256 gates are exactly representable on the chosen grid.",
+    "expected_count_error": "0",
+    "candidate_proxy_gap": "Require the exact proxy inner gap to be 0 after a successful exact step.",
+    "additional_optional_tests_or_parameter_sweeps": false
+  },
+  "measurements": {
+    "wall": "Raw time.perf_counter_ns difference per stage and whole execution.",
+    "cpu": "Raw time.process_time_ns difference per stage and whole execution.",
+    "rss": "resource.getrusage(RUSAGE_SELF).ru_maxrss normalized to bytes; Linux /proc/self/status VmRSS and VmHWM at stage boundaries. Peak values are process high-water marks, not isolated stage allocation sizes.",
+    "bytes": "Exact UTF-8 canonical JSON artifact sizes and their SHA-256 identities, listed separately from elapsed time. They are not Python heap estimates or network traffic. OS block IO counters are also retained.",
+    "timing_boundary": "Stage timers include the named computation and its validation. Payload serialization/writes and intermediate checkpoints are outside individual stage timers and inside total execution time. Total time ends before final result/checkpoint self-serialization and final source recheck. Input read/parse time is a separate stage.",
+    "sparsity": "Report observed tokens, active internal nodes, active child slots, full tree nodes, admitted parameter rows and scalar parameters. Full admission is not omitted from total execution cost."
+  },
+  "failure_policy": "Any refusal or unexpected error stops later arithmetic stages. Preserve the failed stage, complete traceback, cumulative Budget, available outputs and frozen sources. Never reset Budget or shrink the dataset to obtain a success.",
+  "replication": "A separate machine may execute the same frozen bundle as an explicitly separate replication. It must keep the same protocol, input identities and budget; no cloud speedup claim is predeclared."
+}
