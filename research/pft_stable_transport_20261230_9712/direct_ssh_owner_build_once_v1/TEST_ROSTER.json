@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.direct-ssh-observer.test-roster.v1",
+  "namespace": "pft971240-direct-ssh-observer-build-v1",
+  "source_inventory_only": true,
+  "actual_nextest_list_required": true,
+  "registered_cases": 30,
+  "retries": 0,
+  "test_threads": 1,
+  "groups": {
+    "metadata": {
+      "names": [
+        "mcp::runtime::ssh::direct::observation::tests::busy_locks_are_unknown_and_never_waited_on_or_repaired",
+        "mcp::runtime::ssh::direct::observation::tests::completed_failed_join_is_retained_and_redacted_without_rejoin",
+        "mcp::runtime::ssh::direct::observation::tests::failed_startup_is_redacted_without_reinitialization",
+        "mcp::runtime::ssh::direct::observation::tests::first_stop_path_survives_later_shutdown_observation",
+        "mcp::runtime::ssh::direct::observation::tests::poisoned_lock_is_reported_without_clearing_or_stopping_owner",
+        "mcp::runtime::ssh::direct::observation::tests::request_schema_rejects_host_target_and_recovery_parameters",
+        "mcp::runtime::ssh::direct::observation::tests::unpublished_and_frozen_metadata_never_initialize_a_registry"
+      ],
+      "count": 7,
+      "filter": "test(mcp::runtime::ssh::direct::observation::tests::)"
+    },
+    "original": {
+      "names": [
+        "mcp::runtime::ssh::direct::tests::caller_runtime_shutdown_does_not_retire_the_original_child_owner",
+        "mcp::runtime::ssh::direct::tests::cancellation_that_wins_before_commit_prevents_the_original_spawn",
+        "mcp::runtime::ssh::direct::tests::cancelled_shutdown_waiter_cannot_replace_pending_join_with_success",
+        "mcp::runtime::ssh::direct::tests::committed_then_cancelled_attempt_keeps_original_attempt_through_actual_reap",
+        "mcp::runtime::ssh::direct::tests::controller_sigkill_terminates_the_original_direct_transport_child",
+        "mcp::runtime::ssh::direct::tests::entry_tests::cancelled_caller_cannot_release_entry_guard_before_original_child_reap",
+        "mcp::runtime::ssh::direct::tests::entry_tests::denied_entry_never_spawns_and_failed_spawn_releases_its_guard",
+        "mcp::runtime::ssh::direct::tests::entry_tests::queued_cancellation_and_expiry_never_consume_final_entry",
+        "mcp::runtime::ssh::direct::tests::freeze_refuses_uncommitted_work_and_joins_all_original_children",
+        "mcp::runtime::ssh::direct::tests::independent_same_target_calls_exceed_all_previous_caps_and_finish_once",
+        "mcp::runtime::ssh::direct::tests::linux_parent_death_helper",
+        "mcp::runtime::ssh::direct::tests::original_nonzero_exit_and_both_streams_are_preserved_without_retry",
+        "mcp::runtime::ssh::direct::tests::owner_unwind_reaps_registered_child_and_failed_shutdown_is_persistent",
+        "mcp::runtime::ssh::direct::tests::queued_cancel_and_expired_deadline_are_refused_at_the_submission_boundary",
+        "mcp::runtime::ssh::direct::tests::response_capture_limit_error_reaps_the_original_child_before_reply",
+        "mcp::runtime::ssh::direct::tests::running_caller_cancellation_retains_original_child_until_reap",
+        "mcp::runtime::ssh::direct::tests::running_deadline_keeps_original_child_cleanup_outside_the_expired_caller",
+        "mcp::runtime::ssh::direct::tests::shutdown_tests::accepted_request_queued_before_freeze_is_discarded_before_owner_join",
+        "mcp::runtime::ssh::direct::tests::shutdown_tests::concurrent_freeze_settles_every_queued_reply_before_owner_join",
+        "mcp::runtime::ssh::direct::tests::shutdown_tests::receiver_closed_before_send_returns_and_releases_the_unsubmitted_request",
+        "mcp::runtime::ssh::direct::tests::slow_target_does_not_block_other_targets_or_new_same_target_work",
+        "mcp::runtime::ssh::direct::tests::spawn_and_pipe_preparation_errors_never_leave_an_unowned_original_child",
+        "mcp::runtime::ssh::direct::tests::unconfirmed_wait_quarantines_original_child_and_never_reports_shutdown_success"
+      ],
+      "count": 23,
+      "filter": "test(mcp::runtime::ssh::direct::tests::)"
+    }
+  },
+  "original_helper_note": "linux_parent_death_helper is a registered top-level no-op when its private test environment is absent; controller_sigkill_terminates_the_original_direct_transport_child drives the actual nested helper path. It is not an independent second parent-death experiment."
+}

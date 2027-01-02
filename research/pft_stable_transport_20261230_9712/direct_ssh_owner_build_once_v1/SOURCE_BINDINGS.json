@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.direct-ssh-observer.build-bindings.v1",
+  "namespace": "pft971240-direct-ssh-observer-build-v1",
+  "runtime_repository": "TrillionniumFoundation/hepta-runtime",
+  "runtime_commit": "837d0b1b78c1230b6953dcc6a35a738799961df7",
+  "runtime_tree": "3a5ff200118b2af16435ffd8f1ca271b90c91894",
+  "rust": "1.95.0",
+  "nextest": "0.9.137",
+  "cargo_lock": {
+    "blob_sha": "19c470805311f974156071d9b6aa7eb73c38cc63",
+    "bytes": 90199,
+    "sha256": "d3cda2ac15280c6c5dc864dee1a2eb8481ccbca790d71c54d7ed698c12e79050"
+  },
+  "cargo_manifest": {
+    "blob_sha": "5f6d20c4c7db17a529921d0e58a8c2831b13dafc",
+    "bytes": 4355,
+    "sha256": "7297919ce69fc7dd8b0000108a534ea6a224223d2e927d9477354692a123316e"
+  },
+  "overlays": [
+    {
+      "path": "src/mcp/runtime/ssh_direct.rs",
+      "blob_sha": "2e62d959337bff8a12596d4138812eeb2d12fb9b",
+      "bytes": 21111,
+      "sha256": "0110b568cf2fb15dfa4934726c6c76e09e1f2d083ecc00bdfd2d50f9ad02b8b1",
+      "package_path": "overlay/src/mcp/runtime/ssh_direct.rs",
+      "baseline": {
+        "blob_sha": "e99c84fa6633a4aca6aa8c47693c695a490e6258",
+        "bytes": 19732,
+        "sha256": "9d95906ae766c429f3366fbe3cbd1ef5c408382c6ed78edf03a5c87687c30c38"
+      }
+    },
+    {
+      "path": "src/mcp/runtime/ssh.rs",
+      "blob_sha": "896008b7e2932056474a21d3728b5380cdc91583",
+      "bytes": 22806,
+      "sha256": "6a791bdff7d45588d819ec6abb64547b035e2f3a0e2474ff8e89bbd0259f6bc3",
+      "package_path": "overlay/src/mcp/runtime/ssh.rs",
+      "baseline": {
+        "blob_sha": "3356db58b4765777504d4e68f6d034c7faf9405b",
+        "bytes": 22390,
+        "sha256": "dc7e2ef6e0e6b5ce42ca64ac92fe3f4761e806c9424796001a044a7af3281b49"
+      }
+    },
+    {
+      "path": "src/mcp/server.rs",
+      "blob_sha": "166f15f61b3fd5c972b97d7674edecf2f3faf8e7",
+      "bytes": 203771,
+      "sha256": "35115d83fb9d70e4d29d831e58a0caef08a5ef7145cfce53bc9ad15472200133",
+      "package_path": "overlay/src/mcp/server.rs",
+      "baseline": {
+        "blob_sha": "c05fe439212d88508596fc30aa386094fc20287b",
+        "bytes": 202703,
+        "sha256": "62ce972a9378526cc542895ac2ea94e5b2db068d045c0c5dae284b60d2b71dce"
+      }
+    },
+    {
+      "path": "src/mcp/runtime/ssh_direct_observation.rs",
+      "blob_sha": "0a68d2dec48f21bfd6c6b209c85c53abe8c938ea",
+      "bytes": 3438,
+      "sha256": "e19e54bea998ecf16c3d271bf64514d7f8365b1c4d748c192d6a4c75ac73256d",
+      "package_path": "overlay/src/mcp/runtime/ssh_direct_observation.rs",
+      "baseline": null
+    },
+    {
+      "path": "src/mcp/runtime/ssh_direct_observation_tests.rs",
+      "blob_sha": "ccfbaab7ce0d6eac517cd3baa9bf6da11d631daf",
+      "bytes": 5188,
+      "sha256": "361e6dc1710bbd0998a04df8a84d0a2634ec11e5b42f612350fab1228b5b4fb9",
+      "package_path": "overlay/src/mcp/runtime/ssh_direct_observation_tests.rs",
+      "baseline": null
+    }
+  ],
+  "no_production_deployment": true,
+  "original_whole_catalog_unchanged": true
+}

@@ -1,0 +1,94 @@
+name: Direct SSH owner observation locked qualification v1
+on:
+  push:
+    branches:
+      - research/pft-joint-transport-20261229-9712
+    paths:
+      - 'research/pft_stable_transport_20261230_9712/direct_ssh_owner_build_once_v1/ADMISSION.json'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  locked-build-selected-tests:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/direct_ssh_owner_build_once_v1
+      TASK_NAMESPACE: pft971240-direct-ssh-observer-build-v1
+    steps:
+      - name: Checkout immutable research delivery
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: delivery
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/direct_ssh_owner_build_once_v1/
+      - name: Checkout complete immutable Runtime baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrillionniumFoundation/hepta-runtime
+          ref: 837d0b1b78c1230b6953dcc6a35a738799961df7
+          path: runtime
+          persist-credentials: false
+          fetch-depth: 1
+      - name: One bounded build and isolated selected tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          TASK="$RUNNER_TEMP/$TASK_NAMESPACE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -- "$TASK"
+          mkdir -- "$TASK/retained"
+          set +e
+          /usr/bin/time -v -o "$TASK/retained/outer.time.raw" \
+            /usr/bin/prlimit --cpu=180:6000 --as=2147483648:12884901888 \
+              --fsize=268435456:8589934592 --nofile=256:2048 -- \
+            /usr/bin/timeout --signal=TERM --kill-after=20s 7200s \
+            /usr/bin/python3 -I -B "$GITHUB_WORKSPACE/delivery/$PACKAGE/actions_once.py" \
+              --package "$GITHUB_WORKSPACE/delivery/$PACKAGE" \
+              --runtime "$GITHUB_WORKSPACE/runtime" --task "$TASK" \
+              --admission "$GITHUB_WORKSPACE/delivery/$PACKAGE/ADMISSION.json" \
+              --admission-sha256 da51392c5da03167e9e9eb065ff0446d223c58f5539f3a694cde80ec5a847959 \
+              >"$TASK/retained/launcher.stdout.raw" \
+              2>"$TASK/retained/launcher.stderr.raw"
+          RC="$?"
+          set -e
+          printf '%s\n' "$RC" > "$TASK/retained/launcher.exit"
+      - name: Seal available success or failed prefix
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          TASK="$RUNNER_TEMP/$TASK_NAMESPACE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if [ -d "$TASK/retained" ]; then
+            /usr/bin/timeout --signal=TERM --kill-after=5s 120s \
+              /usr/bin/python3 -I -B "$GITHUB_WORKSPACE/delivery/$PACKAGE/seal_delivery.py" \
+              "$TASK/retained"
+          else
+            echo 'No retained directory: setup/start failure; see complete Actions log.'
+            exit 1
+          fi
+      - name: Upload full available original records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: direct-ssh-owner-build-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pft971240-direct-ssh-observer-build-v1-${{ github.run_id }}-${{ github.run_attempt }}/retained/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
+      - name: Preserve actual failure exit
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          TASK="$RUNNER_TEMP/$TASK_NAMESPACE-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(cat "$TASK/retained/launcher.exit")" = 0
+          /usr/bin/python3 -I -B -c 'import json,sys; p=sys.argv[1]; r=json.load(open(p+"/RUN_RECEIPT.json")); d=json.load(open(p+"/DELIVERY_MANIFEST.json")); assert r["status"]=="completed_selected_tests_passed" and r["tests_passed"] is True and d["inventory_complete"] is True' "$TASK/retained"

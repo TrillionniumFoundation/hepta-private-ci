@@ -142,3 +142,8 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 私有207路由候选及其独立原件审阅已经完成，296/300联合候选已完成真实Actor和完整新分布验收；剩余目标仍须区分保护冲突、既有路由锁定与旧逐alias非负充分门。新索引已完成保存观察等价，补偿编辑与持久模型接线继续执行各自新资格，不修改或重跑原合格三臂来替换历史成本。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper R2已完成唯一真实88请求及完整保全，首轮发送前截止失败仍保留；真实held body接线已完成有限fixture验收，独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链曾用于HIA资格。此前正常compute就绪检查中三个Colab账户为ready、三个Kaggle候选仍401；随后原Colab科学请求已真实进入正常分配/上传链，但archive readback失败，科学run保持unknown，尚无结果。正常stage-inspect的源接口已核定并尝试；目前H进程/文件通道与owner状态阻塞恢复，未更换原身份或直接SDK重放。新的HIA33例也因部署缺失而未进入worker。完整失败与当前恢复证据见本页最新推进；此前提交前所有权拒绝和旧UNKNOWN均保留。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
+
+
+## Runtime 只读观测补丁的实际构建提交
+
+已准备独立 one-shot Actions：固定 Runtime837d、五个已审 overlay、Rust1.95.0 和 nextest0.9.137，locked all-target/all-feature 正常构建后实际运行新7与原23注册测试。TERM/INT 清理及失败输出前缀记录缺口已修，Root与独立peer完成源审。此提交新增唯一 ADMISSION 路径触发一次运行；实际运行结果、完整原件回读与全CI/目录迁移仍待验收。原停止的 direct SSH owner 与原未知 Colab/HIA 操作不重置、不重放。
