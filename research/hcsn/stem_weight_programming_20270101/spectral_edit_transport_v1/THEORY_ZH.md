@@ -4,6 +4,9 @@
 固定源码：hepta-private-ci 5db032e2308b1904bcbb4a3d7dff91daf459a08b。
 对应 leased_stem_20261230/model.py Git blob c3feaf2f06fb22f424b668a4c3076c7284ff2ba9。
 原 CORE_EDIT_BOUNDS_ZH.md 及其独立审阅明确限定同谱；本文件补正速率和正混合权重改变的项。
+当前 model.py SHA256 为 886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1，
+不同于旧核心界运行所绑定的 9a43c839…；本增量按当前记忆公式推导，不沿用旧50次前向的执行资格。
+同时使用原核心 D 界前，须核对实际源版本及其适用条件。
 
 ## 1. 实际公式与适用域
 
@@ -116,7 +119,7 @@ h_*=\log r/(\max(\nu_0,\nu_1)-\min(\nu_0,\nu_1))。
 
 ## 7. 当前完整 Stem 的核心编辑实例
 
-取现有 Stem 允许的一层、宽4、32维输入配置；所有核心参数先写0，
+取现有 Stem 允许的一层、宽4、32维输入配置，固定 dt_min=.05、dt_max=1、rms_eps=1e-6、initial_ready=.5；所有核心参数先写0，
 input_projection.weight[0,0] 和 blocks.0.out.weight[0,0] 写1。
 其他驱动及时间参数为0；保持 exact_receipt=False、同一正谱和物理时长。
 父的 renewal 系数与输入无关；theta 驱动来自 boundary，因此也与这两条输入历史无关。
@@ -124,7 +127,7 @@ input_projection.weight[0,0] 和 blocks.0.out.weight[0,0] 写1。
 比较 H0=(0,0) 和 H1=(e_0,0) 两条两事件输入历史。
 父的完整动态数值状态、cursor、physical_time、receipt 及末次输出完全一致。
 子仅将 blocks.0.time.weight[0,0] 从0写成1。
-H1 首步时间前激活为 1/sqrt(1+rms_eps)>0，H0 仍为0，故 H1 内部 dt 严格增大。
+H1 首步时间前激活为 1/sqrt(1/4+rms_eps)>0，H0 仍为0，故 H1 内部 dt 严格增大。
 drive、lambda、equilibrium 固定，initial_ready=1/2 不等于 equilibrium。
 由 a(T)=equilibrium+(a(0)-equilibrium)e^{-lambda T}，子两历史的 ready 终态不同。
 末次输入和外部物理时间仍相同，因此不存在对全部历史都正确的父状态到子历史状态映射。
