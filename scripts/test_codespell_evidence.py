@@ -3530,5 +3530,174 @@ class MainFixtureCopyReviewTests(unittest.TestCase):
                 gate.verify_files(root, {path: gate.MAIN_FIXTURE_COPY_BLOB})
 
 
+class CountPosteriorCapsuleReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.data = (self.root / gate.COUNT_POSTERIOR_CAPSULE_REVIEW_PATH).read_bytes()
+        self.review = gate.load_count_posterior_capsule_review(
+            self.data, gate.COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST
+        )
+
+    def changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_count_posterior_capsule_review(
+            data, hashlib.sha256(data).hexdigest()
+        )
+
+    def earlier(self):
+        review = gate.combine_current_reviews(
+            MainSourceCustodyReviewTests.earlier(self),
+            gate.load_main_custody_review(
+                (self.root / gate.CURRENT_MAIN_CUSTODY_PATH).read_bytes(),
+                gate.CURRENT_MAIN_CUSTODY_DIGEST,
+            ),
+        )
+        return gate.combine_current_reviews(
+            review,
+            gate.load_main_fixture_copy_review(
+                (self.root / gate.MAIN_FIXTURE_COPY_REVIEW_PATH).read_bytes(),
+                gate.MAIN_FIXTURE_COPY_REVIEW_DIGEST,
+            ),
+        )
+
+    def test_capsule_addition_preserves_all_1318_prior_findings_and_17_warnings(self):
+        prior = self.earlier()
+        before = tuple(dict(part) for part in prior)
+        combined = gate.combine_current_reviews(prior, self.review)
+        self.assertEqual(sum(prior[1].values()), 1318)
+        self.assertEqual(sum(prior[2].values()), 17)
+        self.assertEqual(sum(combined[1].values()), 1381)
+        self.assertEqual(sum(combined[2].values()), 17)
+        self.assertEqual(combined[1] - prior[1], self.review[1])
+        self.assertFalse(prior[1] - combined[1])
+        self.assertEqual(tuple(dict(part) for part in prior), before)
+        self.assertEqual(
+            set(self.review[0]) - gate.CURRENT_CONFIG_PATHS,
+            {gate.COUNT_POSTERIOR_CAPSULE_SOURCE_PATH},
+        )
+
+    def test_capsule_source_namespace_and_protocol_proof_are_fixed(self):
+        variants = []
+        for field in ("source_commit", "source_tree"):
+            value = json.loads(self.data)
+            value[field] = "0" * 40
+            variants.append(value)
+        for field in ("prior_review_sha256", "source_bindings", "review_evidence"):
+            value = json.loads(self.data)
+            value[field] = {}
+            variants.append(value)
+        for field, replacement in (
+            ("path", "unreviewed.py"),
+            ("blob", "0" * 40),
+            ("review_basis", "ordinary prose"),
+            ("review_note", ""),
+        ):
+            value = json.loads(self.data)
+            value["entries"][0][field] = replacement
+            variants.append(value)
+        value = json.loads(self.data)
+        value["extra"] = True
+        variants.append(value)
+        for value in variants:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.changed(value)
+
+    def test_capsule_diagnostic_positions_digests_counts_and_warnings_are_exact(self):
+        for change in (
+            "line",
+            "boolean_line",
+            "digest",
+            "count",
+            "duplicate",
+            "missing",
+            "warning",
+        ):
+            value = json.loads(self.data)
+            finding = value["entries"][0]["diagnostics"][0]
+            if change == "line":
+                finding["line"] = 2
+            elif change == "boolean_line":
+                finding["line"] = True
+            elif change == "digest":
+                finding["diagnostic_sha256"] = "0" * 64
+            elif change == "count":
+                finding["count"] += 1
+            elif change == "duplicate":
+                value["entries"].append(dict(value["entries"][0]))
+            elif change == "missing":
+                value["entries"][0]["diagnostics"].pop()
+            else:
+                value["existing_encoding_warnings"] = [
+                    {
+                        "path": gate.COUNT_POSTERIOR_CAPSULE_SOURCE_PATH,
+                        "blob": gate.COUNT_POSTERIOR_CAPSULE_BLOB,
+                        "from_encoding": "utf-8",
+                        "to_encoding": "iso-8859-1",
+                        "count": 1,
+                    }
+                ]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.changed(value)
+
+    def test_capsule_configuration_overlap_and_seal_remain_strict(self):
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(self.review, self.review)
+        value = json.loads(self.data)
+        value["configuration"][".codespellrc"] = "0" * 40
+        changed = self.changed(value)
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(self.earlier(), changed)
+        with self.assertRaises(ValueError):
+            gate.load_count_posterior_capsule_review(
+                self.data + b" ", gate.COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST
+            )
+
+    def test_capsule_and_all_six_decoded_inputs_reject_source_drift(self):
+        bindings = gate.COUNT_POSTERIOR_CAPSULE_BINDINGS
+        self.assertEqual(len(bindings), 7)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            for path in bindings:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((self.root / path).read_bytes())
+            subprocess.run(["git", "add", "--all"], cwd=root, check=True)
+            gate.verify_files(root, bindings)
+            for path in bindings:
+                target = root / path
+                original = target.read_bytes()
+                target.write_bytes(original + b" ")
+                with (
+                    self.subTest(path=path, staged=False),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_files(root, bindings)
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                with (
+                    self.subTest(path=path, staged=True),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_files(root, bindings)
+                target.write_bytes(original)
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            gate.verify_files(root, bindings)
+
+    def test_capsule_decoded_evidence_cannot_be_relabelled_as_execution(self):
+        for field in (
+            "science_executed",
+            "native_qualification_executed",
+            "source_bytes_changed",
+        ):
+            value = json.loads(self.data)
+            value["review_evidence"][field] = True
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.changed(value)
+        value = json.loads(self.data)
+        value["review_evidence"]["members"][0]["sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            self.changed(value)
+
+
 if __name__ == "__main__":
     unittest.main()

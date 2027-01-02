@@ -1833,6 +1833,104 @@ def load_main_fixture_copy_review(data, expected_digest):
     )
 
 
+COUNT_POSTERIOR_CAPSULE_REVIEW_PATH = (
+    "scripts/codespell_count_posterior_capsule_review.json"
+)
+COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST = (
+    "f9489d54c15bbee402da3b8af3f80f9bbee4bc4bc1dd640ab30efa47794c6f8c"
+)
+COUNT_POSTERIOR_CAPSULE_COMMIT = "aaa132218e006844ec9c3ec8547ba51f0e7e2bf1"
+COUNT_POSTERIOR_CAPSULE_TREE = "fa46ab7cd706a60030c2817589d3ace5200fcf9f"
+COUNT_POSTERIOR_CAPSULE_SOURCE_PATH = (
+    "tools/hcsn/count_posterior_consumer_20270102/count_posterior_colab_v2.py"
+)
+COUNT_POSTERIOR_CAPSULE_BLOB = "75f64a8d5583135a0b34d2dfe00c77c1be02e8b8"
+COUNT_POSTERIOR_CAPSULE_DIAGNOSTICS_SHA256 = (
+    "62e7d3bb22a520b97d03a8114b7a21df46cbdd8424d281931e2d21d45a88f643"
+)
+COUNT_POSTERIOR_CAPSULE_EVIDENCE_SHA256 = (
+    "3eb1146f96f90240a6413cf853f20411fffcbdec07764ec7fe1733e717cca321"
+)
+COUNT_POSTERIOR_CAPSULE_BINDINGS = {
+    "tools/hcsn/count_posterior_consumer_20270102/count_posterior_colab_v2.py": "75f64a8d5583135a0b34d2dfe00c77c1be02e8b8",
+    "tools/hcsn/count_posterior_consumer_20270102/readout.py": "2dc1be7e190b1f4e09967e57d315e87c3f43a7f4",
+    "tools/hcsn/count_posterior_consumer_20270102/qualify.py": "c35f7a1b311209283a7de689c6415c7dec9a7a70",
+    "tools/hcsn/continuous_prior_reference_20261231/continuous_count.py": "f4500922c702a2963f15eef7a5fe35f4531f508b",
+    "tools/hcsn/continuous_prior_reference_20261231/path_oracle.py": "b0467cf8f3fe3fec81d66ab5b84384fda98e8367",
+    "tools/hcsn/continuous_prior_reference_20261231/long_pattern_oracle.py": "18c91e85803c3255d0575262990d7153e7a12602",
+    "research/cell_system_review_20261231/pred_count_kernel/REFERENCE_FIXTURES_R0.json": "d972c188c74cc288bfe1d770a0b722b567918fcd",
+}
+
+
+def load_count_posterior_capsule_review(data, expected_digest):
+    """Bind the single encoded capsule while retaining every prior review."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("count posterior capsule review changed")
+    review = json.loads(data)
+    fields = {
+        "schema",
+        "review_state",
+        "scanner_version",
+        "source_commit",
+        "source_tree",
+        "prior_review_sha256",
+        "configuration",
+        "entries",
+        "existing_encoding_warnings",
+        "source_bindings",
+        "review_evidence",
+    }
+    if (
+        not isinstance(review, dict)
+        or set(review) != fields
+        or review.get("source_commit") != COUNT_POSTERIOR_CAPSULE_COMMIT
+        or review.get("source_tree") != COUNT_POSTERIOR_CAPSULE_TREE
+        or review.get("prior_review_sha256")
+        != {MAIN_FIXTURE_COPY_REVIEW_PATH: MAIN_FIXTURE_COPY_REVIEW_DIGEST}
+        or review.get("source_bindings") != COUNT_POSTERIOR_CAPSULE_BINDINGS
+        or hashlib.sha256(
+            json.dumps(
+                review.get("review_evidence"),
+                ensure_ascii=True,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest()
+        != COUNT_POSTERIOR_CAPSULE_EVIDENCE_SHA256
+        or review.get("existing_encoding_warnings") != []
+        or not isinstance(review.get("entries"), list)
+        or len(review["entries"]) != 1
+    ):
+        raise ValueError("count posterior capsule source or review basis changed")
+    entry = review["entries"][0]
+    if (
+        not isinstance(entry, dict)
+        or set(entry) != {"path", "blob", "review_basis", "review_note", "diagnostics"}
+        or entry.get("path") != COUNT_POSTERIOR_CAPSULE_SOURCE_PATH
+        or entry.get("blob") != COUNT_POSTERIOR_CAPSULE_BLOB
+        or entry.get("review_basis") != "encoded source payload"
+        or not isinstance(entry.get("review_note"), str)
+        or not entry["review_note"].strip()
+        or hashlib.sha256(
+            json.dumps(
+                entry.get("diagnostics"),
+                ensure_ascii=True,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest()
+        != COUNT_POSTERIOR_CAPSULE_DIAGNOSTICS_SHA256
+    ):
+        raise ValueError("count posterior capsule entry changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-count-posterior-capsule-review",
+        (1, 63, 0),
+        {"encoded source payload"},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -1976,6 +2074,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), fixture_copy
         )
+        count_capsule_path = root / COUNT_POSTERIOR_CAPSULE_REVIEW_PATH
+        count_capsule = load_count_posterior_capsule_review(
+            count_capsule_path.read_bytes(), COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST
+        )
+        count_capsule_blob = actual_blob(root, COUNT_POSTERIOR_CAPSULE_REVIEW_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), count_capsule
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -1984,6 +2090,7 @@ def main():
         verify_files(root, current_files)
         verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
         verify_files(root, MAIN_FIXTURE_COPY_BINDINGS)
+        verify_files(root, COUNT_POSTERIOR_CAPSULE_BINDINGS)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
@@ -2085,6 +2192,8 @@ def main():
             raise ValueError("main source custody review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH) != followup_blob:
             raise ValueError("main research followup review changed during scan")
+        if actual_blob(root, COUNT_POSTERIOR_CAPSULE_REVIEW_PATH) != count_capsule_blob:
+            raise ValueError("count posterior capsule review changed during scan")
         if actual_blob(root, HISTORICAL_EVOLUTION_PATH) != evolution_blob:
             raise ValueError("historical source evolution review changed during scan")
         load_historical_source_evolution(
@@ -2095,6 +2204,7 @@ def main():
         verify_files(root, current_files)
         verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
         verify_files(root, MAIN_FIXTURE_COPY_BINDINGS)
+        verify_files(root, COUNT_POSTERIOR_CAPSULE_BINDINGS)
         load_main_transport_review(
             main_transport_path.read_bytes(), CURRENT_MAIN_TRANSPORT_DIGEST
         )
@@ -2131,6 +2241,9 @@ def main():
         load_main_custody_review(custody_path.read_bytes(), CURRENT_MAIN_CUSTODY_DIGEST)
         load_main_fixture_copy_review(
             fixture_copy_path.read_bytes(), MAIN_FIXTURE_COPY_REVIEW_DIGEST
+        )
+        load_count_posterior_capsule_review(
+            count_capsule_path.read_bytes(), COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST
         )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
@@ -2181,8 +2294,15 @@ def main():
         print(
             "The separate main fixture copy review adds exactly 1 finding in "
             "1 byte-identical source path and no encoding warnings. All earlier "
-            "partitions remain unchanged; the final current scan matches exactly "
+            "partitions remain unchanged; their prior reviewed union contains exactly "
             "1318 findings and 17 warnings."
+        )
+        print(
+            "The separate count posterior capsule review adds exactly 63 findings "
+            "in 1 unchanged encoded source file and no encoding warnings. Its six "
+            "decoded source inputs remain byte-bound. The complete current scan "
+            "matches exactly 1381 findings and 17 warnings, with every earlier "
+            "partition and all configuration unchanged."
         )
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as error:
