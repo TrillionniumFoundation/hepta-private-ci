@@ -76,6 +76,10 @@ class Importer:
     def stage(self, record):
         kind, source, item = record
         value = canon(item)
+        require(any(kind == expected_kind and source == expected_source
+                    and value == canon(expected_item)
+                    for expected_kind, expected_source, expected_item in records(inputs())),
+                "known local evidence before staging")
         with self.tx(self.db):
             new = self.db.execute(
                 """INSERT INTO import_observations(namespace,source_id,details)
