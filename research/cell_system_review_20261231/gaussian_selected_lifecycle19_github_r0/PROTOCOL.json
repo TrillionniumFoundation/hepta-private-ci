@@ -1,0 +1,559 @@
+{
+  "acceptance": [
+    "Root-reviewed complete source/control identity and one fresh attempt; no dispatch from an unbound draft.",
+    "Fixed R70 full checkout, eight exact parents, eleven absent paths and exact nineteen input bytes.",
+    "All fourteen original commands and actual full package/feature evidence retained.",
+    "Only fourteen owned files may mutate during format/fix; all five installed contexts and all others immutable.",
+    "Complete final source and full unexpected mutation bytes captured before refusal; rejected state is never EXPECTED.",
+    "All thirty-seven selected non-ignored identities occur exactly once in original listing, logs and JUnit, retry zero.",
+    "Two same-source test ELFs fully archived before use, full SHA/identity unchanged after tests.",
+    "Outer zero, original process/cgroup closure, RESULT, absence of FAILURE and successful full artifact upload.",
+    "No statistical quality, native computation, worker dispatch or owner adoption qualification is inferred."
+  ],
+  "allowed_overlay_paths": [
+    "codex-rs/hepta-agentd/BUILD.bazel",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_checks.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_artifacts.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_fixture.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_ledger.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_rows.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_selection.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_tests.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_trust.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_tests.rs",
+    "codex-rs/hepta-agentd/src/gaussian_selected_input_types.rs",
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-intelligence-eval/src/lib.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+    "codex-rs/hepta-intelligence-eval/src/structural_comparison_tests.rs",
+    "codex-rs/hepta-neuron/BUILD.bazel"
+  ],
+  "command_order": [
+    "rustc_version",
+    "cargo_version",
+    "just_version",
+    "nextest_version",
+    "fmt_initial",
+    "metadata",
+    "dependency_tree",
+    "scoped_fix",
+    "fmt_final",
+    "fmt_check",
+    "scoped_clippy",
+    "build_library",
+    "list_selected",
+    "selected_tests"
+  ],
+  "commands": {
+    "build_library": {
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--message-format",
+        "json"
+      ],
+      "timeout_seconds": 1200
+    },
+    "cargo_version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "dependency_tree": {
+      "argv": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--no-default-features",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--edges",
+        "normal,build,dev",
+        "--prefix",
+        "depth",
+        "--format",
+        "{p}|{f}"
+      ],
+      "timeout_seconds": 120
+    },
+    "fmt_check": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_final": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_initial": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "just_version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "list_selected": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "-E",
+        "test(=gaussian_selected_input::lifecycle_tests::selected_public_read_uses_full_payload_and_original_current_every_time) | test(=gaussian_selected_input::lifecycle_tests::selected_public_d5_read_remains_fresh_task_content) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_expired_original_selection) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_signed_trust_revoke_and_rotation_rollback) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_original_signed_dataset_withdrawal) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_old_live_binding_does_not_revive_on_cold_owner_open) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_complete_content_mismatch_and_decode_error) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_callback_error_or_panic_has_no_durable_effect) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_observes_head_extension_but_rejects_another_generation) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_does_not_fall_back_after_real_current_file_loss) | test(=gaussian_selected_input::tests::selected_input_keeps_full_payload_and_distinct_execution_identities) | test(=gaussian_selected_input::tests::selected_input_rejects_same_name_manifest_substitution) | test(=gaussian_selected_input::tests::selected_input_rejects_tail_mutation_even_with_unchanged_model_tag) | test(=gaussian_selected_input::tests::selected_input_rich_support_cannot_replace_dataset_or_manifest) | test(=gaussian_selected_input::tests::selected_input_d5_historical_claim_does_not_form_selection_cycle) | test(=gaussian_selected_input::tests::selected_input_d5_stays_fresh_task_only_and_dataset_bound) | test(=gaussian_selected_input::tests::selected_input_structure_check_is_separate_from_full_payload_digest) | test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds) | test(=structural_comparison::tests::matched_compute_and_ablation_are_strict) | test(=structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed) | test(=structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation)"
+      ],
+      "timeout_seconds": 1200
+    },
+    "metadata": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--locked",
+        "--offline",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "timeout_seconds": 300
+    },
+    "nextest_version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "rustc_version": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "timeout_seconds": 60
+    },
+    "scoped_clippy": {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "scoped_fix": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "selected_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(=gaussian_selected_input::lifecycle_tests::selected_public_read_uses_full_payload_and_original_current_every_time) | test(=gaussian_selected_input::lifecycle_tests::selected_public_d5_read_remains_fresh_task_content) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_expired_original_selection) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_signed_trust_revoke_and_rotation_rollback) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_original_signed_dataset_withdrawal) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_old_live_binding_does_not_revive_on_cold_owner_open) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_complete_content_mismatch_and_decode_error) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_callback_error_or_panic_has_no_durable_effect) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_observes_head_extension_but_rejects_another_generation) | test(=gaussian_selected_input::lifecycle_tests::selected_public_read_does_not_fall_back_after_real_current_file_loss) | test(=gaussian_selected_input::tests::selected_input_keeps_full_payload_and_distinct_execution_identities) | test(=gaussian_selected_input::tests::selected_input_rejects_same_name_manifest_substitution) | test(=gaussian_selected_input::tests::selected_input_rejects_tail_mutation_even_with_unchanged_model_tag) | test(=gaussian_selected_input::tests::selected_input_rich_support_cannot_replace_dataset_or_manifest) | test(=gaussian_selected_input::tests::selected_input_d5_historical_claim_does_not_form_selection_cycle) | test(=gaussian_selected_input::tests::selected_input_d5_stays_fresh_task_only_and_dataset_bound) | test(=gaussian_selected_input::tests::selected_input_structure_check_is_separate_from_full_payload_digest) | test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds) | test(=structural_comparison::tests::matched_compute_and_ablation_are_strict) | test(=structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed) | test(=structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation)"
+      ],
+      "timeout_seconds": 900
+    }
+  },
+  "environment_handoff": {
+    "V8_environment_required": [
+      "RUSTY_V8_ARCHIVE",
+      "RUSTY_V8_SRC_BINDING_PATH"
+    ],
+    "V8_original_checksum_pair_stream_pinned_before_systemd_and_rechecked": true,
+    "V8_prepare_entrypoint": "scripts/hepta_ci_v8.py",
+    "dependency_network_prepare_only_then_locked_offline_Cargo": true,
+    "original_four_tool_PATH_binding_preserved": true
+  },
+  "explicit_changes_from_original_Selection20_gate": [
+    "R70 full base instead of fixed dcf; original source inputs preserved and exact parents rebound.",
+    "Fourteen owned sources plus five already-installed immutable contexts; no context rewrites.",
+    "Two roots including Agentd dev graph and required official V8 pair; no added HIA/native features.",
+    "Seventeen Agentd plus original twenty Eval exact identities, two retained test executables.",
+    "One 120-second read-only cargo tree command; full metadata retained.",
+    "Selected-test phase 900 seconds instead of 300, still within unchanged 7185/7200 aggregate window.",
+    "Two-product ZIP bound 512 MiB and evidence bound 1 GiB; raw products at most 4 GiB total.",
+    "Capture complete nineteen-source state and unexpected bytes before scope/mode/UTF-8 refusal."
+  ],
+  "fixed_codex_tree": "022fe35662772b313c134d01af571769340aa054",
+  "fixed_root_tree": "08d234ac86c313f14be117a427052af5ea646658",
+  "fixed_source_commit": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
+  "full_original_parents": 8,
+  "immutable_context_paths": [
+    "codex-rs/hepta-intelligence-eval/src/lib.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+    "codex-rs/hepta-intelligence-eval/src/structural_comparison_tests.rs"
+  ],
+  "library_packages": [
+    {
+      "archive_member": "test/agentd-lib",
+      "manifest_relative": "codex-rs/hepta-agentd/Cargo.toml",
+      "package_name": "codex-hepta-agentd",
+      "source_relative": "codex-rs/hepta-agentd/src/lib.rs",
+      "target_name": "codex_hepta_agentd"
+    },
+    {
+      "archive_member": "test/eval-lib",
+      "manifest_relative": "codex-rs/hepta-intelligence-eval/Cargo.toml",
+      "package_name": "codex-hepta-intelligence-eval",
+      "source_relative": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "target_name": "codex_hepta_intelligence_eval"
+    }
+  ],
+  "new_paths": 11,
+  "owned_candidate_count": 14,
+  "qualification_key": "a77714-gaussian-selected-lifecycle19-github-r0",
+  "registration": {
+    "Agentd_test_compile_data_label": "//codex-rs/hepta-neuron:fixtures/gaussian_pairwise_v1/model.bin",
+    "Bazel_actual_build_qualified_by_this_gate": false,
+    "Bazel_lock_update_not_triggered": true,
+    "Neuron_export_visibility": "//codex-rs/hepta-agentd:__pkg__",
+    "model_fixture_bytes": 1712,
+    "model_fixture_git_blob": "ee654f4d0ab071fda1925f762a987d242ba570b2",
+    "no_Cargo_manifest_feature_or_lock_mutation": true
+  },
+  "required_selected_count": 37,
+  "required_tests": [
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_uses_full_payload_and_original_current_every_time"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_d5_read_remains_fresh_task_content"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_expired_original_selection"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_signed_trust_revoke_and_rotation_rollback"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_original_signed_dataset_withdrawal"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_old_live_binding_does_not_revive_on_cold_owner_open"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_rejects_complete_content_mismatch_and_decode_error"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_callback_error_or_panic_has_no_durable_effect"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_observes_head_extension_but_rejects_another_generation"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "new_public_lifecycle",
+      "name": "gaussian_selected_input::lifecycle_tests::selected_public_read_does_not_fall_back_after_real_current_file_loss"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_keeps_full_payload_and_distinct_execution_identities"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_rejects_same_name_manifest_substitution"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_rejects_tail_mutation_even_with_unchanged_model_tag"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_rich_support_cannot_replace_dataset_or_manifest"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_d5_historical_claim_does_not_form_selection_cycle"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_d5_stays_fresh_task_only_and_dataset_bound"
+    },
+    {
+      "binary_id": "codex-hepta-agentd",
+      "group": "prior_structural",
+      "name": "gaussian_selected_input::tests::selected_input_structure_check_is_separate_from_full_payload_digest"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_selector",
+      "name": "self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_selector",
+      "name": "self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_selector",
+      "name": "self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "baseline_structural_fix_regressions",
+      "name": "structural_comparison::tests::matched_compute_and_ablation_are_strict"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "baseline_structural_fix_regressions",
+      "name": "structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "baseline_structural_fix_regressions",
+      "name": "structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation"
+    }
+  ],
+  "resources": {
+    "automatic_retries": 0,
+    "cargo_home_max_bytes": 6442450944,
+    "cpu_affinity": 2,
+    "cpu_quota_percent": 200,
+    "initial_min_free_bytes": 64424509440,
+    "memory_max_bytes": 12884901888,
+    "original_stream_max_bytes": 33554432,
+    "outer_wait_seconds": 7240,
+    "remaining_min_free_bytes": 8589934592,
+    "runner": "ubuntu-24.04",
+    "systemd_seconds": 7200,
+    "target_max_bytes": 48318382080,
+    "test_product_archive_max_bytes": 536870912,
+    "test_product_max_bytes": 2147483648,
+    "test_product_total_raw_max_bytes": 4294967296,
+    "total_evidence_max_bytes": 1073741824,
+    "v8_archive_max_bytes": 536870912,
+    "v8_binding_max_bytes": 16777216,
+    "v8_identity_read_seconds": 30,
+    "wall_trigger_seconds": 7185
+  },
+  "schema": "hepta.selected-lifecycle.github-protocol.r0",
+  "scope": {
+    "Gaussian_numeric_quality": 0,
+    "Selection20_original_regressions": 20,
+    "business_adoption": 0,
+    "current_head_extension_is_real_original_provider_behavior": true,
+    "final_callback_panic_poison_is_intentional_and_not_retried": true,
+    "functional_fixture_constructions": 11,
+    "new_HIA_compile_VM_native": 0,
+    "new_clock_or_selection_issuer": false,
+    "new_public_lifecycle_tests": 10,
+    "new_scientific_samples": 0,
+    "new_worker_dispatch": 0,
+    "rows_per_window": 4096,
+    "selected_total": 37,
+    "trust_is_point_in_time_not_continuing_authority": true,
+    "unchanged_Agentd_structural_tests": 7,
+    "windows_per_fixture": 2
+  },
+  "source_capsule_sha256": "504fc9ebc1c0b2c146e9fe8bea7090e643741bfbd3ae7289a2597059b68e22c8",
+  "source_input_count": 19,
+  "source_mutations": {
+    "all_context_tracked_and_unignored_other_paths_immutable": true,
+    "allowed": [
+      "codex-rs/hepta-agentd/BUILD.bazel",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_checks.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_artifacts.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_fixture.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_ledger.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_rows.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_selection.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_tests.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_lifecycle_trust.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_tests.rs",
+      "codex-rs/hepta-agentd/src/gaussian_selected_input_types.rs",
+      "codex-rs/hepta-agentd/src/lib.rs",
+      "codex-rs/hepta-neuron/BUILD.bazel"
+    ],
+    "capture_before_scope_refusal": true,
+    "formatted_or_rejected_capsule_max_bytes": 12582912,
+    "locks_unchanged": true,
+    "mode_changes_rejected": true,
+    "non_utf8_changes_rejected_after_capture": true,
+    "phases": [
+      "fmt_initial",
+      "scoped_fix",
+      "fmt_final"
+    ],
+    "rejected_snapshot_never_becomes_expected": true,
+    "semantic_changes_require_separate_root_review_before_promotion": true,
+    "unexpected_source_capture_payload_max_bytes": 8388608,
+    "unexpected_source_capture_requires_complete_bytes": true
+  },
+  "status": "frozen_for_root_review_and_single_execution",
+  "tools": {
+    "dotslash": "0.5.9",
+    "just": "1.58.0",
+    "nextest": "0.9.143",
+    "python": "Ubuntu system Python; actual identity retained",
+    "rust": "1.96.0"
+  }
+}

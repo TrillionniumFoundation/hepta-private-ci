@@ -1,0 +1,602 @@
+{
+  "actual_Bazel_builds": 0,
+  "candidate_imports_or_Rust": 0,
+  "full_model_fixture": {
+    "mode": "100644",
+    "path": "codex-rs/hepta-neuron/fixtures/gaussian_pairwise_v1/model.bin",
+    "sha": "ee654f4d0ab071fda1925f762a987d242ba570b2",
+    "size": 1712,
+    "type": "blob"
+  },
+  "runtime_metadata_and_tree_still_required": true,
+  "static_direct_package_interfaces": {
+    "hepta-agentd": {
+      "build_dependencies": {},
+      "dependencies": {
+        "anyhow": {
+          "workspace": true
+        },
+        "codex-api": {
+          "workspace": true
+        },
+        "codex-app-server": {
+          "workspace": true
+        },
+        "codex-app-server-client": {
+          "workspace": true
+        },
+        "codex-app-server-protocol": {
+          "workspace": true
+        },
+        "codex-arg0": {
+          "workspace": true
+        },
+        "codex-config": {
+          "workspace": true
+        },
+        "codex-execution-core": {
+          "workspace": true
+        },
+        "codex-extension-api": {
+          "workspace": true
+        },
+        "codex-features": {
+          "workspace": true
+        },
+        "codex-hepta-agent-protocol": {
+          "workspace": true
+        },
+        "codex-hepta-authbus": {
+          "path": "../hepta-authbus"
+        },
+        "codex-hepta-automation": {
+          "workspace": true
+        },
+        "codex-hepta-bellman-operator": {
+          "path": "../hepta-bellman-operator"
+        },
+        "codex-hepta-codex-adapter": {
+          "workspace": true
+        },
+        "codex-hepta-cognitive-read": {
+          "path": "../hepta-cognitive-read"
+        },
+        "codex-hepta-cognitive-store": {
+          "path": "../hepta-cognitive-store"
+        },
+        "codex-hepta-cognitive-types": {
+          "path": "../hepta-cognitive-types"
+        },
+        "codex-hepta-compact-engine": {
+          "path": "../hepta-compact-engine"
+        },
+        "codex-hepta-context-compiler": {
+          "path": "../hepta-context-compiler"
+        },
+        "codex-hepta-contracts": {
+          "workspace": true
+        },
+        "codex-hepta-control-plane": {
+          "path": "../hepta-control-plane"
+        },
+        "codex-hepta-evidence": {
+          "workspace": true
+        },
+        "codex-hepta-fleet": {
+          "workspace": true
+        },
+        "codex-hepta-intelligence": {
+          "path": "../hepta-intelligence"
+        },
+        "codex-hepta-intelligence-eval": {
+          "path": "../hepta-intelligence-eval"
+        },
+        "codex-hepta-intuition": {
+          "path": "../hepta-intuition"
+        },
+        "codex-hepta-learning-artifacts": {
+          "path": "../hepta-learning-artifacts"
+        },
+        "codex-hepta-learning-ledger": {
+          "path": "../hepta-learning-ledger"
+        },
+        "codex-hepta-memory": {
+          "workspace": true
+        },
+        "codex-hepta-memory-extension": {
+          "workspace": true
+        },
+        "codex-hepta-memory-retrieval": {
+          "path": "../hepta-memory-retrieval"
+        },
+        "codex-hepta-ndu": {
+          "path": "../hepta-ndu"
+        },
+        "codex-hepta-neuron": {
+          "path": "../hepta-neuron"
+        },
+        "codex-hepta-objective": {
+          "path": "../hepta-objective"
+        },
+        "codex-hepta-paths": {
+          "workspace": true
+        },
+        "codex-hepta-plasticity": {
+          "path": "../hepta-plasticity"
+        },
+        "codex-hepta-prompt-optimizer": {
+          "path": "../hepta-prompt-optimizer"
+        },
+        "codex-hepta-prompt-registry": {
+          "path": "../hepta-prompt-registry"
+        },
+        "codex-hepta-types": {
+          "path": "../hepta-types"
+        },
+        "codex-model-provider": {
+          "workspace": true
+        },
+        "codex-otel": {
+          "workspace": true
+        },
+        "codex-protocol": {
+          "workspace": true
+        },
+        "codex-state": {
+          "workspace": true
+        },
+        "codex-uds": {
+          "workspace": true
+        },
+        "codex-utils-absolute-path": {
+          "workspace": true
+        },
+        "codex-utils-cli": {
+          "workspace": true
+        },
+        "codex-utils-hia-native": {
+          "optional": true,
+          "workspace": true
+        },
+        "codex-utils-home-dir": {
+          "workspace": true
+        },
+        "ed25519-dalek": {
+          "workspace": true
+        },
+        "http": {
+          "workspace": true
+        },
+        "rand": {
+          "workspace": true
+        },
+        "serde": {
+          "features": [
+            "derive"
+          ],
+          "workspace": true
+        },
+        "serde_json": {
+          "workspace": true
+        },
+        "sha2": {
+          "workspace": true
+        },
+        "thiserror": {
+          "workspace": true
+        },
+        "tokio": {
+          "features": [
+            "fs",
+            "io-util",
+            "macros",
+            "rt-multi-thread",
+            "signal",
+            "sync",
+            "time"
+          ],
+          "workspace": true
+        },
+        "tokio-util": {
+          "workspace": true
+        },
+        "tracing": {
+          "workspace": true
+        }
+      },
+      "dev_dependencies": {
+        "app_test_support": {
+          "workspace": true
+        },
+        "codex-core": {
+          "workspace": true
+        },
+        "codex-exec-server": {
+          "workspace": true
+        },
+        "codex-feedback": {
+          "workspace": true
+        },
+        "codex-hepta-cognitive-types": {
+          "path": "../hepta-cognitive-types"
+        },
+        "codex-hepta-context-compiler": {
+          "path": "../hepta-context-compiler"
+        },
+        "codex-hepta-infer-core": {
+          "path": "../hepta-infer-core"
+        },
+        "codex-hepta-infer-worker-host": {
+          "default-features": false,
+          "path": "../hepta-infer-worker-host"
+        },
+        "codex-hepta-learning-ledger": {
+          "features": [
+            "qualification-legacy-write"
+          ],
+          "path": "../hepta-learning-ledger"
+        },
+        "codex-hepta-operations": {
+          "workspace": true
+        },
+        "codex-hepta-supervisor": {
+          "workspace": true
+        },
+        "codex-rollout": {
+          "workspace": true
+        },
+        "codex-state": {
+          "features": [
+            "test-support"
+          ],
+          "workspace": true
+        },
+        "codex-utils-cargo-bin": {
+          "workspace": true
+        },
+        "core_test_support": {
+          "workspace": true
+        },
+        "pretty_assertions": {
+          "workspace": true
+        },
+        "sqlx": {
+          "workspace": true
+        },
+        "tempfile": {
+          "workspace": true
+        },
+        "wiremock": {
+          "workspace": true
+        }
+      },
+      "features": {
+        "default": [
+          "production-cognitive-write"
+        ],
+        "frozen-credit-preview": [],
+        "hia-native": [
+          "codex-arg0/hia-native",
+          "codex-hepta-control-plane/hia-native",
+          "codex-hepta-intuition/hia-native",
+          "codex-hepta-bellman-operator/hia-native",
+          "codex-utils-hia-native/cognitive-learned-order",
+          "codex-app-server/hia-native",
+          "codex-hepta-automation/hia-native",
+          "codex-hepta-context-compiler/hia-native",
+          "codex-hepta-compact-engine/hia-native",
+          "codex-hepta-learning-ledger/hia-native",
+          "codex-hepta-learning-artifacts/hia-native",
+          "codex-hepta-memory/hia-native",
+          "codex-hepta-memory-retrieval/hia-native",
+          "codex-hepta-ndu/hia-native",
+          "codex-hepta-neuron/hia-native",
+          "codex-hepta-objective/hia-native",
+          "codex-hepta-types/hia-native",
+          "dep:codex-utils-hia-native",
+          "codex-utils-hia-native/cognitive-context-delivery",
+          "codex-utils-hia-native/cognitive-context-lease",
+          "codex-hepta-prompt-registry/hia-native",
+          "codex-hepta-prompt-optimizer/hia-native",
+          "codex-utils-hia-native/event-buffer-batch",
+          "codex-utils-hia-native/agentd-intuition-parity",
+          "codex-utils-hia-native/agent-run-deadline",
+          "codex-utils-hia-native/agent-run-transition",
+          "codex-utils-hia-native/agent-run-context",
+          "codex-utils-hia-native/agent-run-start-cancel"
+        ],
+        "production-cognitive-write": [],
+        "qualification-cognitive-write": [
+          "production-cognitive-write"
+        ],
+        "qualification-legacy-learning-write": [
+          "codex-hepta-learning-ledger/qualification-legacy-write"
+        ]
+      },
+      "git_blob": "30919b0fc7bfda31e1cc5b1a7d937cfa4f4fb63c",
+      "not_actual_resolved_feature_graph": true,
+      "sha256": "c945c41adc593b9f35f0d8110bf588563dcefd82b05f2c5e1e15e7c3aec6e8b7",
+      "target_specific": {
+        "cfg(unix)": {
+          "dependencies": {
+            "rustix": {
+              "features": [
+                "fs",
+                "process"
+              ],
+              "workspace": true
+            }
+          }
+        },
+        "cfg(windows)": {
+          "dependencies": {
+            "codex-utils-path": {
+              "workspace": true
+            },
+            "winapi-util": {
+              "workspace": true
+            }
+          }
+        }
+      }
+    },
+    "hepta-intelligence-eval": {
+      "build_dependencies": {},
+      "dependencies": {
+        "codex-hepta-learning-ledger": {
+          "path": "../hepta-learning-ledger"
+        },
+        "codex-hepta-types": {
+          "path": "../hepta-types"
+        }
+      },
+      "dev_dependencies": {
+        "ed25519-dalek": {
+          "workspace": true
+        },
+        "pretty_assertions": {
+          "workspace": true
+        }
+      },
+      "features": {
+        "default": [],
+        "trusted-inprocess-eval": []
+      },
+      "git_blob": "c9096b1f1c77b27b7b94d7be86e4679212960295",
+      "not_actual_resolved_feature_graph": true,
+      "sha256": "33d7c803200e0c9432856841460304472ad1a8222005869fb3ee7ab064b129e6",
+      "target_specific": {}
+    },
+    "hepta-learning-artifacts": {
+      "build_dependencies": {},
+      "dependencies": {
+        "codex-hepta-cell-roles": {
+          "path": "../hepta-cell-roles"
+        },
+        "codex-hepta-contracts": {
+          "path": "../hepta-contracts"
+        },
+        "codex-hepta-intuition": {
+          "path": "../hepta-intuition"
+        },
+        "codex-hepta-memory-retrieval": {
+          "path": "../hepta-memory-retrieval"
+        },
+        "codex-hepta-types": {
+          "path": "../hepta-types"
+        },
+        "codex-utils-hia-native": {
+          "optional": true,
+          "workspace": true
+        },
+        "ed25519-dalek": {
+          "workspace": true
+        },
+        "serde": {
+          "features": [
+            "derive"
+          ],
+          "workspace": true
+        },
+        "serde_json": {
+          "workspace": true
+        }
+      },
+      "dev_dependencies": {
+        "pretty_assertions": {
+          "workspace": true
+        },
+        "tempfile": {
+          "workspace": true
+        }
+      },
+      "features": {
+        "default": [],
+        "hia-native": [
+          "dep:codex-utils-hia-native",
+          "codex-utils-hia-native/artifact-registry-decision",
+          "codex-hepta-types/hia-native",
+          "codex-utils-hia-native/artifact-lifecycle",
+          "codex-hepta-cell-roles/hia-native",
+          "codex-hepta-intuition/hia-native",
+          "codex-hepta-memory-retrieval/hia-native"
+        ]
+      },
+      "git_blob": "0bab9bc08e49f2a2b8f594c16fb49f1a8669a51f",
+      "not_actual_resolved_feature_graph": true,
+      "sha256": "21df34acf42166b7d651fe6b7b90833e305fbdf97804067f62d1f070e30a5c00",
+      "target_specific": {}
+    },
+    "hepta-learning-ledger": {
+      "build_dependencies": {},
+      "dependencies": {
+        "codex-hepta-cognitive-types": {
+          "path": "../hepta-cognitive-types"
+        },
+        "codex-hepta-contracts": {
+          "path": "../hepta-contracts"
+        },
+        "codex-hepta-intuition": {
+          "path": "../hepta-intuition"
+        },
+        "codex-hepta-memory-retrieval": {
+          "path": "../hepta-memory-retrieval"
+        },
+        "codex-hepta-types": {
+          "path": "../hepta-types"
+        },
+        "codex-utils-hia-native": {
+          "optional": true,
+          "workspace": true
+        },
+        "ed25519-dalek": {
+          "workspace": true
+        },
+        "serde": {
+          "features": [
+            "derive"
+          ],
+          "workspace": true
+        },
+        "serde_json": {
+          "workspace": true
+        }
+      },
+      "dev_dependencies": {
+        "pretty_assertions": {
+          "workspace": true
+        }
+      },
+      "features": {
+        "default": [],
+        "hia-native": [
+          "codex-hepta-types/hia-native",
+          "dep:codex-utils-hia-native",
+          "codex-utils-hia-native/learning-ledger-event",
+          "codex-utils-hia-native/learning-ledger-envelope",
+          "codex-utils-hia-native/learning-ledger-append",
+          "codex-utils-hia-native/learning-ledger-retrieval",
+          "codex-utils-hia-native/ledger-validation",
+          "codex-utils-hia-native/fd-transfer"
+        ],
+        "qualification-ack-only-recovery": [
+          "dep:codex-utils-path",
+          "dep:rustix",
+          "dep:same-file"
+        ],
+        "qualification-legacy-write": []
+      },
+      "git_blob": "5b90e8a28ae265ac992b4a37594ca8262f799f96",
+      "not_actual_resolved_feature_graph": true,
+      "sha256": "b2ddd1a516607f59651014a2c3d8a8a286a34714c1a88c6c806b8353213cb553",
+      "target_specific": {
+        "cfg(unix)": {
+          "dependencies": {
+            "rustix": {
+              "features": [
+                "fs",
+                "process"
+              ],
+              "optional": true,
+              "workspace": true
+            }
+          }
+        },
+        "cfg(windows)": {
+          "dependencies": {
+            "codex-utils-path": {
+              "optional": true,
+              "workspace": true
+            },
+            "same-file": {
+              "optional": true,
+              "version": "1.0.6"
+            }
+          }
+        }
+      }
+    },
+    "hepta-neuron": {
+      "build_dependencies": {},
+      "dependencies": {
+        "codex-hepta-infer-core": {
+          "path": "../hepta-infer-core"
+        },
+        "codex-hepta-types": {
+          "path": "../hepta-types"
+        },
+        "codex-utils-hia-native": {
+          "optional": true,
+          "path": "../utils/hia-native"
+        },
+        "hmac": {
+          "workspace": true
+        },
+        "serde": {
+          "features": [
+            "derive"
+          ],
+          "workspace": true
+        },
+        "serde_json": {
+          "workspace": true
+        },
+        "sha2": {
+          "workspace": true
+        }
+      },
+      "dev_dependencies": {
+        "pretty_assertions": {
+          "workspace": true
+        },
+        "tempfile": {
+          "workspace": true
+        }
+      },
+      "features": {
+        "default": [],
+        "gaussian-pairwise-forecast-native": [
+          "dep:codex-utils-hia-native",
+          "codex-utils-hia-native/gaussian-pairwise-forecast"
+        ],
+        "gaussian-pairwise-native": [
+          "dep:codex-utils-hia-native",
+          "codex-utils-hia-native/gaussian-pairwise-frame"
+        ],
+        "hia-native": [
+          "codex-hepta-types/hia-native",
+          "dep:codex-utils-hia-native",
+          "codex-utils-hia-native/neuron-sparse",
+          "codex-utils-hia-native/neuron-plasticity",
+          "codex-utils-hia-native/neuron-temporal-credit",
+          "codex-utils-hia-native/neuron-temporal-trace",
+          "codex-utils-hia-native/neuron-interval-plan",
+          "codex-utils-hia-native/neuron-calibration",
+          "codex-utils-hia-native/neuron-runtime-config",
+          "codex-utils-hia-native/neuron-output-plan",
+          "codex-utils-hia-native/neuron-calibration-profile",
+          "codex-utils-hia-native/neuron-tick-input",
+          "codex-utils-hia-native/neuron-f32-q24",
+          "codex-utils-hia-native/neuron-f32le-q24",
+          "codex-utils-hia-native/neuron-multimodal-affine",
+          "codex-utils-hia-native/binary64-affine",
+          "codex-utils-hia-native/neuron-phase-belief",
+          "codex-utils-hia-native/memory-cell-q12"
+        ],
+        "memory-cell-qualification": []
+      },
+      "git_blob": "08e169980d1f6126ccf82b5f2a34d670d79700b3",
+      "not_actual_resolved_feature_graph": true,
+      "sha256": "661909fae0e425517dfd608a8729f85eb679a30ab5d6a1a9ca2ae014e3a3a552",
+      "target_specific": {
+        "cfg(unix)": {
+          "dev-dependencies": {
+            "libc": {
+              "workspace": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

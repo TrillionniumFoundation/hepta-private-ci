@@ -1,0 +1,772 @@
+--- original/prepare_ci.py
++++ candidate/prepare_ci.py
+@@ -1,4 +1,4 @@
+-"""Materialize one reviewed five-file artifact-selection candidate; no candidate execution."""
++"""Materialize fourteen owned sources; verify five installed contexts without rewriting them."""
+ import os
+ from pathlib import Path
+ import platform
+@@ -9,8 +9,9 @@
+ package = Path(__file__).resolve().parent
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+ guard.require(plan['status'] == 'frozen_for_root_review_and_single_execution', 'unbound draft is not executable')
++guard.require(guard.strict_json(guard.read(package / 'EXPECTED_TESTS.json', 1024**2)) == plan['required_tests'], 'exact reviewed test list')
+ base = Path(sys.argv[1]).resolve(strict=True)
+-root = Path(os.environ['RUNNER_TEMP']) / ('artifact-selection17-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
++root = Path(os.environ['RUNNER_TEMP']) / ('gaussian-selected-lifecycle19-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'fresh first attempt only')
+ guard.require(platform.system() == 'Linux' and platform.machine() == 'x86_64', 'Linux x86-64')
+ guard.require(not root.exists(), 'create-only independent CI root')
+@@ -42,8 +43,8 @@
+         'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'old_remote_task_reused': False})
+     guard.prepare(base, package / 'SOURCE_CAPSULE.json', plan, evidence)
+     env = {
+-        'ARTIFACT_SELECTION_BASE': str(base), 'ARTIFACT_SELECTION_EVIDENCE': str(evidence),
+-        'ARTIFACT_SELECTION_RESOURCE_ROOT': str(root),
++        'SELECTED_LIFECYCLE_BASE': str(base), 'SELECTED_LIFECYCLE_EVIDENCE': str(evidence),
++        'SELECTED_LIFECYCLE_RESOURCE_ROOT': str(root),
+         'CARGO_HOME': str(root / 'cargo-home'), 'CARGO_TARGET_DIR': str(root / 'target'),
+         'DOTSLASH_CACHE': str(root / 'dotslash-cache'),
+         'TMPDIR': str(root / 'tmp'), 'TMP': str(root / 'tmp'), 'TEMP': str(root / 'tmp'),
+--- original/launch_ci.py
++++ candidate/launch_ci.py
+@@ -7,6 +7,7 @@
+ import sys
+ import time
+ import source_guard as guard
++import v8_bindings
+ 
+ def bind_command_path(environment):
+     """Bind tools installed into the isolated Cargo home before systemd handoff."""
+@@ -31,15 +32,15 @@
+ 
+ 
+ package = Path(__file__).resolve().parent
+-evidence = Path(os.environ['ARTIFACT_SELECTION_EVIDENCE']).resolve(strict=True)
+-unit = 'hepta-artifact-selection17-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
++evidence = Path(os.environ['SELECTED_LIFECYCLE_EVIDENCE']).resolve(strict=True)
++unit = 'hepta-gaussian-selected-lifecycle19-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'single attempt')
+ guard.require(os.environ['GITHUB_RUN_ID'].isdecimal(), 'numeric original GitHub run identity')
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+ guard.require(plan['status'] == 'frozen_for_root_review_and_single_execution', 'unbound draft is not executable')
+ env_names = ('HOME', 'PATH', 'RUSTUP_HOME', 'RUSTUP_TOOLCHAIN', 'CARGO_HOME', 'CARGO_TARGET_DIR',
+  'CARGO_BUILD_JOBS', 'CARGO_NET_RETRY', 'CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG',
+- 'CARGO_INCREMENTAL', 'ARTIFACT_SELECTION_BASE', 'ARTIFACT_SELECTION_EVIDENCE', 'ARTIFACT_SELECTION_RESOURCE_ROOT',
++ 'CARGO_INCREMENTAL', 'RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH', 'SELECTED_LIFECYCLE_BASE', 'SELECTED_LIFECYCLE_EVIDENCE', 'SELECTED_LIFECYCLE_RESOURCE_ROOT',
+  'DOTSLASH_CACHE', 'TMPDIR', 'TMP', 'TEMP', 'PYTHONDONTWRITEBYTECODE', 'GIT_OPTIONAL_LOCKS', 'CARGO_HTTP_TIMEOUT',
+  'EXPECTED_CONTROL_SHA', 'QUALIFICATION_KEY', 'HEPTA_NEXTTEST_FULL_METADATA', 'NEXTEST_PROFILE',
+  'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_ACTIONS', 'RUNNER_OS', 'RUNNER_ENVIRONMENT')
+@@ -53,17 +54,18 @@
+     guard.require(selected is not None, 'required existing tool: ' + name)
+     path = Path(selected).resolve(strict=True)
+     if name == 'dotslash':
+-        guard.require(path == Path(env['ARTIFACT_SELECTION_RESOURCE_ROOT']) / 'bin' / name,
++        guard.require(path == Path(env['SELECTED_LIFECYCLE_RESOURCE_ROOT']) / 'bin' / name,
+                       'private pinned tool entrypoint: ' + name)
+     raw = guard.read(path, 192 * 1024**2)
+     additional.append({'name': name, 'selected_path': selected, 'resolved_path': str(path),
+                        'bytes': len(raw), 'sha256': guard.sha(raw)})
+ guard.save(evidence / 'ADDITIONAL_TOOL_BINDINGS.json', additional)
++guard.save(evidence / 'V8_INPUT_BINDING.json', v8_bindings.bind(env))
+ guard.save(evidence / 'QUALIFICATION_ENVIRONMENT.json', env)
+ argv = ['sudo', '-n', 'systemd-run', '--wait', '--pipe', '--unit=' + unit,
+  '--slice=system.slice',
+  '--uid=' + str(os.getuid()), '--gid=' + str(os.getgid()),
+- '--working-directory=' + os.environ['ARTIFACT_SELECTION_BASE'] + '/codex-rs',
++ '--working-directory=' + os.environ['SELECTED_LIFECYCLE_BASE'] + '/codex-rs',
+  '--property=MemoryMax=12884901888', '--property=MemorySwapMax=0', '--property=CPUQuota=200%',
+  '--property=TasksMax=4096', '--property=RuntimeMaxSec=7200', '--property=TimeoutStopSec=15',
+  '--property=KillMode=control-group', '--property=OOMPolicy=stop',
+--- original/qualify_ci.py
++++ candidate/qualify_ci.py
+@@ -1,4 +1,4 @@
+-"""Independent five-source artifact-selection gate: original seventeen plus three regressions."""
++"""Independent selected-input lifecycle gate: nineteen inputs and thirty-seven exact tests."""
+ import hashlib
+ import base64
+ import difflib
+@@ -16,12 +16,14 @@
+ import traceback
+ import xml.etree.ElementTree as ET
+ import source_guard as guard
+-
+-WORK = Path(os.environ['ARTIFACT_SELECTION_BASE']).resolve(strict=True)
+-ROOT = Path(os.environ['ARTIFACT_SELECTION_EVIDENCE']).resolve(strict=True) / 'gate'
++import graph_bindings
++import v8_bindings
++
++WORK = Path(os.environ['SELECTED_LIFECYCLE_BASE']).resolve(strict=True)
++ROOT = Path(os.environ['SELECTED_LIFECYCLE_EVIDENCE']).resolve(strict=True) / 'gate'
+ TARGET = Path(os.environ['CARGO_TARGET_DIR']).resolve(strict=True)
+ HOME_CACHE = Path(os.environ['CARGO_HOME']).resolve(strict=True)
+-RESOURCE = Path(os.environ['ARTIFACT_SELECTION_RESOURCE_ROOT']).resolve(strict=True)
++RESOURCE = Path(os.environ['SELECTED_LIFECYCLE_RESOURCE_ROOT']).resolve(strict=True)
+ PACKAGE = Path(__file__).resolve().parent
+ MIB = 1024**2
+ GIB = 1024**3
+@@ -357,7 +359,7 @@
+     tree_budget(HOME_CACHE, 6 * GIB)
+     tree_budget(RESOURCE / 'tools', 512 * MIB)
+     tree_budget(RESOURCE / 'dotslash-cache', 256 * MIB)
+-    tree_budget(ROOT.parent, 512 * MIB)
++    tree_budget(ROOT.parent, GIB)
+     for suffix in ('stdout', 'stderr'):
+         require(all(p.stat().st_size <= 32 * MIB for p in ROOT.glob('*.' + suffix)), 'bounded original stream')
+     LAST_MONITOR = time.monotonic()
+@@ -374,68 +376,79 @@
+ def capture_source_mutation(label):
+     global EXPECTED, MUTABLE_TEXT
+     capsule = guard.strict_json(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB))
+-    allowed = {row['path'] for row in capsule['files']}
+-    require(allowed == set(PLAN['allowed_overlay_paths']) and len(allowed) == 5, 'exact five mutable sources')
++    source_paths = {row['path'] for row in capsule['files']}
++    allowed = set(PLAN['source_mutations']['allowed'])
++    context = set(PLAN['immutable_context_paths'])
++    require(source_paths == set(PLAN['allowed_overlay_paths']) and len(source_paths) == 19
++            and len(allowed) == 14 and len(context) == 5 and not allowed & context
++            and allowed | context == source_paths, 'exact mutable and immutable source scopes')
+     prior = {row['path']: row for row in EXPECTED}
+-    # Observe the complete same source namespace before enforcing the mutation
+-    # policy. This does not accept new files, non-regular inputs or over-budget
+-    # source. source_check remains strict before and after every accepted phase.
+     rows = guard.inventory(WORK, {path: {} for path in prior})
+     after = {row['path']: row for row in rows}
+     changed = [path for path in sorted(prior) if prior[path] != after[path]]
+     escaped = sorted(set(changed) - allowed)
+     changed_modes = [path for path in sorted(prior) if prior[path]['mode'] != after[path]['mode']]
+-    # The complete identity observation survives even if the bounded content
+-    # capture below must refuse an excessive unexpected change.
+     save(label + '.complete-source.json', rows)
+     save(label + '.observed-mutation.json', {
+         'label': label, 'changed_paths': [{'path': path, 'before': prior[path], 'after': after[path]}
+                                           for path in changed],
+         'out_of_scope_paths': escaped, 'mode_changed_paths': changed_modes,
+         'accepted': False, 'expected_source_updated': False})
+-    capture_paths = sorted(allowed | set(escaped))
++    capture_paths = sorted(source_paths | set(escaped))
+     require(sum(after[path]['bytes'] for path in capture_paths) <= 8 * MIB,
+             'bounded full mutation payload; observed identities already saved')
+-    deltas, patch, next_text, files, unexpected = [], [], {}, [], []
++    deltas, patch, next_text, files, unexpected, nontext = [], [], {}, [], [], []
+     for path in capture_paths:
+         target = WORK / path
+         raw = os.readlink(target).encode() if after[path]['mode'] == '120000' else read(target, 8 * MIB)
+         require(len(raw) == after[path]['bytes'] and sha(raw) == after[path]['sha256']
+                 and guard.blob(raw) == after[path]['git_blob']
+                 and guard.file_row(WORK, path) == after[path], 'observed source stable through capture')
+-        if path not in allowed:
++        if path in escaped:
+             unexpected.append({'path': path, 'before': prior[path], 'after': after[path],
+                                'content_encoding': 'base64', 'content': base64.b64encode(raw).decode()})
++        if path not in source_paths:
+             continue
+-        require(path in MUTABLE_TEXT, 'original mutation preimage')
++        require(path in MUTABLE_TEXT, 'original complete source preimage')
+         next_text[path] = raw
+         if path in changed:
+             deltas.append({'path': path, 'before': prior[path], 'after': after[path]})
++        try:
++            text = raw.decode()
++        except UnicodeDecodeError:
++            nontext.append(path)
++            files.append({**after[path], 'content_encoding': 'base64',
++                          'content': base64.b64encode(raw).decode()})
++            continue
++        if path in changed:
+             patch.extend(difflib.unified_diff(MUTABLE_TEXT[path].decode().splitlines(True),
+-                raw.decode().splitlines(True), fromfile='a/' + path, tofile='b/' + path))
+-        files.append({**after[path], 'content': raw.decode()})
++                text.splitlines(True), fromfile='a/' + path, tofile='b/' + path))
++        files.append({**after[path], 'content': text})
+     diff = ''.join(patch).encode()
+     require(len(diff) <= 8 * MIB, 'bounded complete original source diff')
+-    state = {'schema': 'hepta.artifact-selection17.formatted-source.r1', 'stage': label,
++    accepted = not escaped and not changed_modes and not nontext
++    state = {'schema': 'hepta.selected-lifecycle.formatted-source.r0', 'stage': label,
+              'fixed_source_commit': PLAN['fixed_source_commit'],
+              'input_capsule_sha256': PLAN['source_capsule_sha256'],
+-             'files': files, 'original_three_before_files': capsule['before_files'],
++             'files': files, 'original_eight_before_files': capsule['before_files'],
++             'mutable_paths': sorted(allowed), 'immutable_context_paths': sorted(context),
+              'changed_paths_this_phase': deltas, 'out_of_scope_paths': escaped,
+-             'mode_changed_paths': changed_modes, 'scope_accepted': not escaped and not changed_modes}
++             'mode_changed_paths': changed_modes, 'non_utf8_paths': nontext, 'scope_accepted': accepted}
+     encoded = (json.dumps(state, sort_keys=True, indent=2) + '\n').encode()
+-    require(len(encoded) <= 8 * MIB, 'bounded complete formatted capsule')
++    require(len(encoded) <= 12 * MIB, 'bounded complete formatted or rejected source capsule')
+     save(label + '.source.patch', diff)
+     save(label + '.source-capsule.json', encoded)
+     save(label + '.unexpected-source-capture.json', {'files': unexpected,
+          'complete': True, 'raw_payload_bytes': sum(after[path]['bytes'] for path in escaped),
+          'not_authorized_mutations': True})
+-    report = {'label': label, 'changed_paths': deltas, 'final_overlay_paths': sorted(allowed),
++    report = {'label': label, 'changed_paths': deltas, 'final_overlay_paths': sorted(source_paths),
++              'mutable_paths': sorted(allowed), 'immutable_context_paths': sorted(context),
+               'source_file_count': len(rows), 'capsule_sha256': sha(encoded), 'capsule_bytes': len(encoded),
+               'patch_sha256': sha(diff), 'patch_bytes': len(diff),
+               'out_of_scope_paths': escaped, 'mode_changed_paths': changed_modes,
+-              'scope_accepted': not escaped and not changed_modes}
++              'non_utf8_paths': nontext, 'scope_accepted': accepted}
+     save(label + '.mutation.json', report)
+-    require(not escaped and not changed_modes, 'fmt/fix escaped the frozen five-source or original mode scope')
++    require(accepted, 'fmt/fix escaped fourteen-source, original mode or UTF-8 scope')
+     EXPECTED, MUTABLE_TEXT = rows, next_text
+     FORMATTED_STATES.append(report)
+     monitor(force=True)
+@@ -446,97 +459,101 @@
+     raw = read(ROOT / 'list_selected.stdout', 32 * MIB)
+     data = guard.strict_json(raw)
+     expected = {(row['binary_id'], row['name']) for row in PLAN['required_tests']}
+-    require(len(expected) == 20, 'twenty distinct exact test identities')
+-    require(set(data['rust-suites']) == {'codex-hepta-intelligence-eval'}, 'one Eval library suite')
+-    suite = data['rust-suites']['codex-hepta-intelligence-eval']
+-    require(suite['binary-id'] == 'codex-hepta-intelligence-eval' and suite['kind'] == 'lib'
+-            and suite['status'] == 'listed', 'actual selected library target')
+-    path = Path(suite['binary-path'])
+-    require(path.resolve(strict=True).is_relative_to(TARGET), 'test product in own target')
+-    products = [pin_file(path, 2 * GIB)]
+-    cases, ignored, excluded = [], [], []
+-    for name, row in suite['testcases'].items():
+-        item = {'binary_id': 'codex-hepta-intelligence-eval', 'name': name}
+-        require(type(row['ignored']) is bool, 'original ignored flag')
+-        match = row['filter-match']['status']
+-        require(match in ('matches', 'mismatch'), 'explicit filter outcome')
+-        if row['ignored']:
+-            ignored.append(item)
+-        elif match == 'matches':
+-            cases.append(item)
+-        else:
+-            excluded.append(item)
+-    require({(r['binary_id'], r['name']) for r in cases} == expected and len(cases) == 20,
+-            'all twenty exact tests discovered once')
+-    require(data['test-count'] == len(cases) + len(ignored) + len(excluded), 'complete library inventory')
++    require(len(expected) == 37, 'thirty-seven distinct exact test identities')
++    wanted = {row['package_name']: row for row in PLAN['library_packages']}
++    require(set(data['rust-suites']) == set(wanted) and len(wanted) == 2, 'exact Agentd and Eval library suites')
++    graph = guard.strict_json(read(ROOT / 'ACTUAL_CARGO_GRAPH.json', 16 * MIB))
++    require(Path(data['rust-build-meta']['target-directory']).resolve(strict=True) == TARGET,
++            'actual listing in independent target')
++    cases, ignored, excluded, products, bindings = [], [], [], [], []
++    for binary_id in sorted(wanted):
++        spec, suite = wanted[binary_id], data['rust-suites'][binary_id]
++        require(suite['binary-id'] == binary_id and suite['kind'] == 'lib' and suite['status'] == 'listed'
++                and suite['package-name'] == binary_id and suite['binary-name'] == spec['target_name']
++                and suite['package-id'] == graph['selected_root_packages'][binary_id]['id']
++                and Path(suite['cwd']) == (WORK / spec['manifest_relative']).parent,
++                'actual same-source selected library target')
++        path = Path(suite['binary-path'])
++        require(path.resolve(strict=True).is_relative_to(TARGET), 'test product in own target')
++        product = pin_file(path, 2 * GIB)
++        products.append(product)
++        bindings.append({'binary_id': binary_id, 'archive_member': spec['archive_member'], 'product': product})
++        for name, row in suite['testcases'].items():
++            item = {'binary_id': binary_id, 'name': name}
++            require(type(row['ignored']) is bool, 'original ignored flag')
++            match = row['filter-match']['status']
++            require(match in ('matches', 'mismatch'), 'explicit filter outcome')
++            if row['ignored']:
++                ignored.append(item)
++            elif match == 'matches':
++                cases.append(item)
++            else:
++                excluded.append(item)
++    require({(r['binary_id'], r['name']) for r in cases} == expected and len(cases) == 37,
++            'all thirty-seven exact tests discovered once')
++    require(data['test-count'] == len(cases) + len(ignored) + len(excluded), 'complete two-library inventory')
++    require(len({(row['signature']['dev'], row['signature']['ino']) for row in products}) == 2,
++            'two distinct actual test products')
+     value = {'cases': sorted(cases, key=lambda r: (r['binary_id'], r['name'])),
+              'ignored_by_nextest': ignored, 'excluded_by_expression': excluded,
+              'summary_skipped_count': len(ignored) + len(excluded),
+-             'complete_inventory_count': data['test-count'], 'selected_count': 20,
+-             'products': products, 'listing_sha256': sha(raw), 'listing_bytes': len(raw),
+-             'not_test_execution': True}
++             'complete_inventory_count': data['test-count'], 'selected_count': 37,
++             'products': products, 'product_bindings': bindings,
++             'listing_sha256': sha(raw), 'listing_bytes': len(raw), 'not_test_execution': True}
+     save('list_selected.inventory.private.json', value)
+     return value
+ 
+ 
+ def bind_library():
+-    raw = read(ROOT / 'build_library.stdout', 32 * MIB)
+-    records = [guard.strict_json(line.encode()) for line in raw.decode().splitlines() if line]
+-    require(records and records[-1].get('reason') == 'build-finished'
+-            and records[-1].get('success') is True, 'ordinary Cargo build completion')
+-    rows = [r for r in records if r.get('reason') == 'compiler-artifact'
+-            and r['target']['name'] == 'codex_hepta_intelligence_eval' and 'lib' in r['target']['kind']
+-            and Path(r['target']['src_path']) == WORK / 'codex-rs/hepta-intelligence-eval/src/lib.rs']
+-    require(len(rows) == 1 and rows[0]['features'] == [] and not rows[0]['profile']['test'],
+-            'same-source default-free ordinary library build')
+-    require(not any(r.get('reason') == 'compiler-artifact' and r['target']['name'] == 'codex_utils_hia_native'
+-                    for r in records), 'no HIA native library compilation in this structural profile')
+-    products = []
+-    for name in rows[0]['filenames']:
+-        path = Path(name)
+-        require(path.resolve(strict=True).is_relative_to(TARGET), 'library product in private target')
+-        products.append(pin_file(path, 2 * GIB))
+-    require(products, 'ordinary library product identity')
+-    save('LIBRARY_ARTIFACT_BINDING.json', {'record': rows[0], 'products': products})
+-    return products
++    return graph_bindings.bind_libraries(WORK, TARGET, PLAN, ROOT, pin_file)
+ 
+ 
+ def custody_test_product(inventory):
+-    require(len(inventory['products']) == 1, 'single original Eval test executable')
+-    row = inventory['products'][0]
++    bindings = inventory['product_bindings']
++    require(len(bindings) == len(inventory['products']) == 2, 'two original test executables')
++    members = {row['archive_member']: row['product'] for row in bindings}
++    require(set(members) == {'test/agentd-lib', 'test/eval-lib'}, 'exact test product namespace')
++    require(sum(row['bytes'] for row in members.values()) <= 4 * GIB, 'total test product raw capacity')
+     output = ROOT / 'CLOSED_TEST_PRODUCT.zip'
+     require(not output.exists(), 'create-only original test product custody')
+     with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+-        require(pin_file(Path(row['path']), 2 * GIB) == row, 'original executable before custody')
+-        h, count = hashlib.sha256(), 0
+-        with Path(row['path']).open('rb') as source, archive.open('test/eval-lib', 'w', force_zip64=True) as target:
+-            for block in iter(lambda: source.read(MIB), b''):
+-                target.write(block)
+-                h.update(block)
+-                count += len(block)
+-                wall()
+-                require(output.stat().st_size <= 256 * MIB, 'test product archive capacity')
+-        require(count == row['bytes'] and h.hexdigest() == row['sha256'], 'complete original test executable bytes')
+-        manifest = (json.dumps({'members': {'test/eval-lib': row}, 'new_HIA_native_calls': 0},
++        for name, row in sorted(members.items()):
++            require(pin_file(Path(row['path']), 2 * GIB) == row, 'original executable before custody')
++            h, count = hashlib.sha256(), 0
++            with Path(row['path']).open('rb') as source, archive.open(name, 'w', force_zip64=True) as target:
++                for block in iter(lambda: source.read(MIB), b''):
++                    target.write(block)
++                    h.update(block)
++                    count += len(block)
++                    wall()
++                    require(output.stat().st_size <= 512 * MIB, 'test product archive capacity')
++            require(count == row['bytes'] and h.hexdigest() == row['sha256'],
++                    'complete original test executable bytes')
++        manifest = (json.dumps({'members': members, 'new_HIA_native_calls': 0},
+                               sort_keys=True, indent=2) + '\n').encode()
+         archive.writestr('MANIFEST.json', manifest)
+-    require(output.stat().st_size <= 256 * MIB, 'closed test archive capacity')
++    require(output.stat().st_size <= 512 * MIB, 'closed test archive capacity')
+     with output.open('rb') as stream:
+         os.fsync(stream.fileno())
+     with zipfile.ZipFile(output) as archive:
+-        require(set(archive.namelist()) == {'test/eval-lib', 'MANIFEST.json'}
+-                and len(archive.namelist()) == 2, 'complete unique test product namespace')
+-        h, count = hashlib.sha256(), 0
+-        with archive.open('test/eval-lib') as source:
+-            for block in iter(lambda: source.read(MIB), b''):
+-                h.update(block)
+-                count += len(block)
+-                wall()
+-        require(count == row['bytes'] and h.hexdigest() == row['sha256']
+-                and archive.read('MANIFEST.json') == manifest, 'full original test archive readback and CRC')
+-    require(pin_file(Path(row['path']), 2 * GIB) == row, 'test executable unchanged by custody')
+-    result = pin_file(output, 256 * MIB)
+-    save('CLOSED_TEST_PRODUCT.json', {'archive': result, 'payload_members': 1, 'member_count': 2,
++        require(set(archive.namelist()) == set(members) | {'MANIFEST.json'}
++                and len(archive.namelist()) == 3, 'complete unique test product namespace')
++        for name, row in sorted(members.items()):
++            info = archive.getinfo(name)
++            require(info.file_size == row['bytes'], 'exact original member size')
++            h, count = hashlib.sha256(), 0
++            with archive.open(name) as source:
++                for block in iter(lambda: source.read(MIB), b''):
++                    h.update(block)
++                    count += len(block)
++                    wall()
++                    require(count <= row['bytes'], 'bounded archive member readback')
++            require(count == row['bytes'] and h.hexdigest() == row['sha256'],
++                    'full original test archive readback and CRC')
++        require(archive.read('MANIFEST.json') == manifest, 'exact closed test manifest')
++    verify_products(inventory['products'])
++    result = pin_file(output, 512 * MIB)
++    save('CLOSED_TEST_PRODUCT.json', {'archive': result, 'payload_members': 2, 'member_count': 3,
+                                    'all_members_readback_and_crc': True})
+     monitor(force=True)
+     return result
+@@ -564,18 +581,21 @@
+             'first attempt, offline Cargo qualification')
+     require(os.environ.get('EXPECTED_CONTROL_SHA') == os.environ['GITHUB_SHA']
+             and os.environ.get('QUALIFICATION_KEY') == PLAN['qualification_key'], 'original control identity')
+-    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'], 'exact five-source capsule')
+-    require(not ROOT.exists(), 'create-only artifact-selection17 evidence')
++    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'],
++            'exact nineteen-source capsule')
++    require(not ROOT.exists(), 'create-only selected lifecycle evidence')
+     ROOT.mkdir(mode=0o700)
+     save('INTENT.json', {'protocol_sha256': sha(read(PACKAGE / 'PROTOCOL.json', MIB)),
+          'runner_sha256': sha(read(Path(__file__), MIB)), 'commit': os.environ['GITHUB_SHA'],
+          'run_id': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+          'qualification_key': PLAN['qualification_key'], 'source': PLAN['fixed_source_commit'],
+-         'scope': 'five-source artifact-plan selection join; five new and fifteen original regression tests; no HIA or worker calls'})
+-    require(len(PLAN['allowed_overlay_paths']) == 5, 'exact source scope')
++         'scope': 'fourteen owned sources and five installed context files; seventeen Agentd and twenty Eval exact tests; no HIA, worker or adoption'})
++    require(len(PLAN['allowed_overlay_paths']) == 19 and len(PLAN['source_mutations']['allowed']) == 14,
++            'exact complete source and mutation scope')
+     MUTABLE_TEXT = {path: read(WORK / path, 8 * MIB) for path in PLAN['allowed_overlay_paths']}
+     source_check('PRE')
+     verify_tools()
++    v8_bindings.verify(ROOT.parent, ENV)
+     for label, expected in (('rustc_version', 'rustc 1.96.0'), ('cargo_version', 'cargo 1.96.0'),
+                             ('just_version', 'just 1.58.0'), ('nextest_version', 'cargo-nextest 0.9.143')):
+         require(execute(label) == 0 and expected in read(ROOT / (label + '.stdout'), MIB).decode(),
+@@ -583,20 +603,23 @@
+     run_mutation('fmt_initial')
+     require(execute('metadata') == 0, 'complete locked offline metadata')
+     source_check('METADATA')
++    require(execute('dependency_tree') == 0, 'complete same-root normal/build/dev dependency tree')
++    graph_bindings.bind_graph(WORK, PLAN, ROOT)
++    source_check('DEPENDENCY_TREE')
+     run_mutation('scoped_fix')
+     run_mutation('fmt_final')
+     require(execute('fmt_check') == 0, 'original final format check')
+     source_check('FORMATTED')
+-    require(execute('scoped_clippy') == 0, 'original scoped Eval Clippy with tests')
++    require(execute('scoped_clippy') == 0, 'original scoped Agentd and Eval Clippy including tests')
+     source_check('CLIPPY')
+-    require(execute('build_library') == 0, 'ordinary same-source Eval library build')
++    require(execute('build_library') == 0, 'ordinary same-source two-library build')
+     library_products = bind_library()
+     source_check('LIBRARY_BUILD')
+-    require(execute('list_selected') == 0, 'actual complete library test listing')
++    require(execute('list_selected') == 0, 'actual complete two-library test listing')
+     inventory = selected_listing()
+-    # Cargo may create later library metadata while producing the test target.
+-    # The earlier library build is retained as its own stage observation; only
+-    # this exact subsequently consumed test executable is pinned across tests.
++    # Earlier normal library metadata may legitimately be rewritten when Cargo
++    # builds the dev/test graph. The two consumed test executables are pinned
++    # only after this actual listing, then fully retained before execution.
+     products = inventory['products']
+     verify_products(products)
+     source_check('LISTING')
+@@ -605,26 +628,33 @@
+     source_check('BEFORE_TEST_CUSTODY')
+     verify_products(products)
+     verify_tools()
++    v8_bindings.verify(ROOT.parent, ENV)
+     previous = previous_junit_identity()
+     code = execute('selected_tests')
+     result = collect_tests('selected_tests', inventory, code, previous)
+-    require(result['accepted'], 'twenty exact structural tests/JUnit/log acceptance')
++    require(result['accepted'], 'thirty-seven exact lifecycle and upstream tests/JUnit/log acceptance')
+     verify_products(products)
+     source_check('FINAL')
+     verify_tools()
+-    require(pin_file(Path(closed['path']), 256 * MIB) == closed, 'complete pre-test archive unchanged')
++    v8_bindings.verify(ROOT.parent, ENV)
++    require(pin_file(Path(closed['path']), 512 * MIB) == closed, 'complete pre-test archive unchanged')
+     source_check('CUSTODY')
+     monitor(force=True)
++    require(len(CALLS) == 14 and {r['label'] for r in CALLS} == set(PLAN['commands']),
++            'all fourteen exact original commands closed once')
+     save('CALLS.json', CALLS)
+-    save('RESULT.json', {'schema': 'hepta.artifact-selection17.github-result.r1', 'status': 'passed',
+-         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 5,
+-         'required_selected_tests': 20, 'actual_selected_passes': result['passed_case_count'],
++    save('RESULT.json', {'schema': 'hepta.selected-lifecycle.github-result.r0', 'status': 'passed',
++         'fixed_source_commit': PLAN['fixed_source_commit'], 'source_input_count': 19,
++         'owned_candidate_count': 14, 'immutable_installed_context_count': 5,
++         'required_selected_tests': 37, 'actual_selected_passes': result['passed_case_count'],
+          'actual_complete_library_inventory': inventory['complete_inventory_count'],
+          'formatted_states': FORMATTED_STATES, 'tests': TEST_RESULTS,
+          'ordinary_library_build_stage_products': library_products,
+          'test_product_archive': closed, 'final_source_and_products_unchanged': True,
+          'new_HIA_compile_calls': 0, 'new_HIA_VM_calls': 0, 'new_HIA_native_calls': 0,
+          'worker_dispatches': 0, 'gaussian_migration_installs': 0, 'old_result_reused': False, 'main_modified': False,
++         'synthetic_functional_rows_are_not_new_scientific_samples': True,
++         'point_in_time_trust_does_not_authorize_later_adoption': True,
+          'semantic_fmt_fix_review_still_required_before_promotion': True,
+          'elapsed_before_publication_seconds': time.monotonic() - START,
+          'acceptance_requires_outer_upload_success_and_no_FAILURE': True})
+--- original/source_guard.py
++++ candidate/source_guard.py
+@@ -124,9 +124,10 @@
+     raw = read(capsule_file, 4 * 1024**2)
+     require(sha(raw) == plan['source_capsule_sha256'], 'frozen capsule digest')
+     capsule = strict_json(raw)
+-    require(capsule['schema'] == 'hepta.artifact-selection17.source.r1', 'artifact-selection17 capsule schema')
++    require(capsule['schema'] == 'hepta.selected-lifecycle.source.r0', 'selected lifecycle capsule schema')
+     require(capsule['base_revision'] == plan['fixed_source_commit'], 'fixed reviewed baseline')
+     require(git(base, 'rev-parse', 'HEAD').decode().strip() == plan['fixed_source_commit'], 'fixed checkout commit')
++    require(git(base, 'rev-parse', 'HEAD^{tree}').decode().strip() == plan['fixed_root_tree'], 'fixed complete tree')
+     require(git(base, 'rev-parse', 'HEAD:codex-rs').decode().strip() == plan['fixed_codex_tree'], 'fixed Rust tree')
+     require(not git(base, 'status', '--porcelain', '--untracked-files=normal'), 'complete clean original checkout')
+     original = fixed_tree(base)
+@@ -136,31 +137,43 @@
+     expected = {row['path']: row for row in before}
+     parents = {}
+     for row in capsule['before_files']:
+-        path = row['path']
+-        require(path not in parents, 'unique complete original parent')
++        relative = row['path']
++        require(relative not in parents and row['mode'] == '100644', 'unique complete original parent')
+         data = row['content'].encode()
+         require(len(data) == row['bytes'] and sha(data) == row['sha256'] and blob(data) == row['git_blob'],
+                 'complete parent bytes')
+-        parents[path] = {k: row[k] for k in ('bytes', 'sha256', 'git_blob')}
+-    require(len(parents) == 3, 'three exact parent files')
++        parents[relative] = {k: row[k] for k in ('mode', 'bytes', 'sha256', 'git_blob')}
++    require(len(parents) == 8, 'three owned parents and five installed context files')
+     paths = [row['path'] for row in capsule['files']]
+-    require(paths == sorted(set(paths)) == plan['allowed_overlay_paths'] and len(paths) == 5,
+-            'five exact final source paths')
+-    require(set(parents) <= set(paths), 'complete parent namespace')
++    require(paths == sorted(set(paths)) == plan['allowed_overlay_paths'] and len(paths) == 19,
++            'nineteen exact source inputs')
++    mutable = set(plan['source_mutations']['allowed'])
++    context = set(plan['immutable_context_paths'])
++    require(len(mutable) == 14 and len(context) == 5 and not mutable & context
++            and mutable | context == set(paths), 'fourteen owned and five immutable context files')
++    require(capsule['owned_candidate_paths'] == sorted(mutable)
++            and capsule['immutable_context_paths'] == sorted(context), 'exact source ownership scope')
++    require(set(parents) <= set(paths) and context <= set(parents), 'complete parent namespace')
++    require(sorted(set(paths) - set(parents)) == capsule['absent_paths']
++            and len(capsule['absent_paths']) == 11, 'eleven genuinely new paths')
+     for row in capsule['files']:
+         path = canonical_path(base, row['path'])
+-        require(row['path'].startswith('codex-rs/hepta-intelligence-eval/src/'), 'Eval source-only addition')
++        require(row['mode'] == '100644', 'reviewed regular source mode')
+         if row['path'] in parents:
+             actual = file_row(base, row['path'])
+-            require(actual['mode'] == '100644' and all(actual[k] == v for k, v in parents[row['path']].items()),
+-                    'exact complete current parent')
++            require(all(actual[k] == v for k, v in parents[row['path']].items()), 'exact complete current parent')
+         else:
+             require(row['path'] not in original and not path.exists() and not path.is_symlink(),
+                     'new source path absent')
+         data = row['content'].encode()
+         require(len(data) == row['bytes'] and sha(data) == row['sha256'] and blob(data) == row['git_blob'],
+                 'complete reviewed candidate bytes')
++        if row['path'] in context:
++            require(all(row[k] == parents[row['path']][k] for k in ('mode', 'bytes', 'sha256', 'git_blob')),
++                    'installed Selection20 context already equals the actual qualified bytes')
+     for row in capsule['files']:
++        if row['path'] in context:
++            continue
+         path = canonical_path(base, row['path'])
+         path.parent.mkdir(parents=True, exist_ok=True)
+         with path.open('wb' if row['path'] in parents else 'xb') as stream:
+@@ -168,14 +181,15 @@
+             stream.flush()
+             os.fsync(stream.fileno())
+         path.chmod(0o644)
+-        expected[row['path']] = {'path': row['path'], 'mode': '100644',
+-                                **{k: row[k] for k in ('bytes', 'sha256', 'git_blob')}}
++        expected[row['path']] = {k: row[k] for k in ('path', 'mode', 'bytes', 'sha256', 'git_blob')}
+     after = inventory(base, expected)
+     save(output / 'SOURCE_EXPECTED.json', after)
+     save(output / 'SOURCE_BINDING.json', {
+-        'schema': 'hepta.artifact-selection17.github-source-binding.r1', 'capsule_sha256': sha(raw),
++        'schema': 'hepta.selected-lifecycle.github-source-binding.r0', 'capsule_sha256': sha(raw),
+         'fixed_commit': plan['fixed_source_commit'], 'fixed_codex_tree': plan['fixed_codex_tree'],
+-        'source_file_count': len(after), 'initial_overlay_count': 5, 'full_parent_count': 3,
++        'fixed_root_tree': plan['fixed_root_tree'], 'source_file_count': len(after),
++        'source_input_count': 19, 'installed_owned_count': 14, 'immutable_context_count': 5,
++        'full_parent_count': 8, 'absent_additions': 11, 'context_files_rewritten': 0,
+         'source_bytes': sum(row['bytes'] for row in after), 'all_unlisted_tracked_paths_preserved': True,
+         'Rust_builds': 0, 'tests': 0, 'HIA_compile_VM_native': 0})
+     return after
+--- /dev/null
++++ candidate/graph_bindings.py
+@@ -0,0 +1,108 @@
++"""Retain actual Cargo graph evidence without treating workspace metadata as an enabled graph."""
++from pathlib import Path
++import re
++import source_guard as guard
++
++MIB = 1024**2
++FORBIDDEN_FEATURES = {
++    'hia-native', 'gaussian-pairwise-native', 'gaussian-pairwise-forecast-native',
++    'gaussian-pairwise-worker', 'gaussian-prior-migration-native',
++    'gaussian-prior-migration-worker', 'trusted-inprocess-eval',
++}
++
++
++def roots(work, plan, metadata):
++    result = {}
++    for wanted in plan['library_packages']:
++        rows = [row for row in metadata['packages'] if row['name'] == wanted['package_name']
++                and Path(row['manifest_path']) == work / wanted['manifest_relative']]
++        guard.require(len(rows) == 1 and rows[0]['source'] is None, 'one actual local root package')
++        result[wanted['package_name']] = rows[0]
++    guard.require(len(result) == 2, 'two explicit library roots')
++    return result
++
++
++def bind_graph(work, plan, evidence):
++    raw = guard.read(evidence / 'metadata.stdout', 32 * MIB)
++    metadata = guard.strict_json(raw)
++    guard.require(Path(metadata['workspace_root']) == work / 'codex-rs', 'same complete metadata workspace')
++    packages = metadata['packages']
++    ids = {row['id'] for row in packages}
++    guard.require(len(ids) == len(packages), 'unique actual metadata packages')
++    selected = roots(work, plan, metadata)
++    raw_tree = guard.read(evidence / 'dependency_tree.stdout', 32 * MIB)
++    tree = raw_tree.decode()
++    guard.require(tree and all(row['name'] + ' v' in tree for row in selected.values()),
++                  'both requested roots in original dependency tree')
++    guard.require(not re.search(r'\bcodex-utils-hia-native v', tree), 'no HIA native dependency in selected tree')
++    # Keep original depth/section/deduplication text. The workspace-wide metadata
++    # resolver is not falsely relabelled as the selected normal/dev feature graph.
++    observed_feature_lines = []
++    for line in tree.splitlines():
++        if '|' not in line:
++            continue
++        package, features = line.rsplit('|', 1)
++        features = features.removesuffix(' (*)').strip()
++        tokens = set(filter(None, features.split(',')))
++        guard.require(not tokens & FORBIDDEN_FEATURES, 'no native or trusted Eval escape feature')
++        observed_feature_lines.append({'package_depth_text': package, 'features': sorted(tokens)})
++    guard.require(observed_feature_lines, 'actual package-feature tree rows retained')
++    value = {'schema': 'hepta.selected-lifecycle.actual-cargo-graph.r0',
++             'metadata_sha256': guard.sha(raw), 'metadata_bytes': len(raw),
++             'workspace_package_count': len(packages),
++             'workspace_local_packages': [
++                 {'id': p['id'], 'name': p['name'], 'manifest_path': p['manifest_path']}
++                 for p in packages if p['source'] is None],
++             'selected_root_packages': selected,
++             'dependency_tree_sha256': guard.sha(raw_tree), 'dependency_tree_bytes': len(raw_tree),
++             'observed_tree_feature_lines': observed_feature_lines,
++             'workspace_metadata_is_not_selected_enabled_graph': True,
++             'tree_includes_normal_build_and_dev_edges': True,
++             'no_default_features_applies_to_requested_roots_not_all_transitive_packages': True,
++             'nextest_listing_does_not_report_compiler_feature_sets': True,
++             'tests_executed_by_this_observation': 0}
++    guard.save(evidence / 'ACTUAL_CARGO_GRAPH.json', value)
++    return value
++
++
++def bind_libraries(work, target, plan, evidence, pin_file):
++    raw = guard.read(evidence / 'build_library.stdout', 32 * MIB)
++    records = [guard.strict_json(line.encode()) for line in raw.decode().splitlines() if line]
++    guard.require(records and records[-1].get('reason') == 'build-finished'
++                  and records[-1].get('success') is True, 'ordinary Cargo build completion')
++    metadata = guard.strict_json(guard.read(evidence / 'metadata.stdout', 32 * MIB))
++    selected = roots(work, plan, metadata)
++    known = {p['id']: p for p in metadata['packages']}
++    artifacts = [r for r in records if r.get('reason') == 'compiler-artifact']
++    graph, bindings, products = [], [], []
++    for row in artifacts:
++        guard.require(row['package_id'] in known, 'actual build package in complete locked metadata')
++        package = known[row['package_id']]
++        features = row['features']
++        guard.require(isinstance(features, list) and all(isinstance(f, str) for f in features),
++                      'actual compiler feature list')
++        guard.require(package['name'] != 'codex-utils-hia-native'
++                      and not set(features) & FORBIDDEN_FEATURES, 'forbidden HIA or trusted Eval build feature')
++        graph.append({'package_id': row['package_id'], 'package_name': package['name'],
++                      'target': row['target'], 'features': features, 'profile': row['profile'],
++                      'fresh': row['fresh'], 'filenames': row['filenames']})
++    for wanted in plan['library_packages']:
++        package = selected[wanted['package_name']]
++        rows = [r for r in artifacts if r['package_id'] == package['id']
++                and r['target']['name'] == wanted['target_name'] and 'lib' in r['target']['kind']
++                and Path(r['target']['src_path']) == work / wanted['source_relative']
++                and r['profile']['test'] is False]
++        guard.require(len(rows) == 1, 'one ordinary same-source library build per requested package')
++        row_products = []
++        for name in rows[0]['filenames']:
++            path = Path(name)
++            guard.require(path.resolve(strict=True).is_relative_to(target), 'library product in private target')
++            row_products.append(pin_file(path, 2 * 1024**3))
++        guard.require(row_products, 'ordinary library product identities')
++        products.extend(row_products)
++        bindings.append({'package_name': wanted['package_name'], 'record': rows[0], 'products': row_products})
++    guard.save(evidence / 'LIBRARY_ARTIFACT_BINDING.json', {
++        'roots': bindings, 'all_actual_compiler_artifacts': graph,
++        'normal_library_stage_not_test_execution': True,
++        'metadata_workspace_features_not_substituted_for_build_features': True})
++    return products
+--- /dev/null
++++ candidate/v8_bindings.py
+@@ -0,0 +1,85 @@
++"""Bind the existing repository resolver's complete V8 pair before offline Cargo."""
++import hashlib
++import os
++from pathlib import Path
++import stat
++import time
++import source_guard as guard
++
++MIB = 1024**2
++NAMES = {
++    'RUSTY_V8_ARCHIVE': ('librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz', 512 * MIB),
++    'RUSTY_V8_SRC_BINDING_PATH': ('src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs', 16 * MIB),
++}
++CHECKSUM_NAME = 'rusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.sha256'
++
++
++def signature(state):
++    return {'dev': state.st_dev, 'ino': state.st_ino, 'mode': stat.S_IMODE(state.st_mode),
++            'bytes': state.st_size, 'mtime_ns': state.st_mtime_ns}
++
++
++def pin(path, cap, deadline):
++    before = path.lstat()
++    guard.require(stat.S_ISREG(before.st_mode) and 0 < before.st_size <= cap,
++                  'bounded regular V8 input')
++    flags = os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW
++    fd = os.open(path, flags)
++    try:
++        guard.require(signature(os.fstat(fd)) == signature(before), 'V8 same opened input')
++        digest, count = hashlib.sha256(), 0
++        while True:
++            guard.require(time.monotonic() < deadline, 'bounded V8 identity read')
++            block = os.read(fd, MIB)
++            if not block:
++                break
++            count += len(block)
++            guard.require(count <= cap, 'V8 identity stream capacity')
++            digest.update(block)
++        guard.require(count == before.st_size and signature(os.fstat(fd)) == signature(before)
++                      and signature(path.lstat()) == signature(before), 'stable complete V8 input')
++    finally:
++        os.close(fd)
++    return {'path': str(path), 'bytes': count, 'sha256': digest.hexdigest(),
++            'signature': signature(before)}
++
++
++def bind(environment):
++    deadline = time.monotonic() + 30
++    root = Path(environment['TMPDIR']).resolve(strict=True) / 'codex-package'
++    paths = {}
++    for name, (basename, _) in NAMES.items():
++        value = environment.get(name)
++        guard.require(isinstance(value, str) and value and not any(c in value for c in '\r\n\0'),
++                      'complete explicit V8 environment')
++        path = Path(value)
++        guard.require(path.is_absolute() and path == path.resolve(strict=True)
++                      and path.is_relative_to(root) and path.name == basename,
++                      'original official V8 path in this task cache')
++        paths[name] = path
++    guard.require(len({path.parent for path in paths.values()}) == 1, 'same V8 release pair')
++    checksum_path = next(iter(paths.values())).parent / CHECKSUM_NAME
++    checksum_raw = guard.read(checksum_path, 4096)
++    checksums = {}
++    for line in checksum_raw.decode('ascii').splitlines():
++        pieces = line.split(maxsplit=1)
++        guard.require(len(pieces) == 2, 'original complete checksum line')
++        digest, name = pieces[0], pieces[1].strip()
++        guard.require(len(digest) == 64 and all(c in '0123456789abcdef' for c in digest)
++                      and name not in checksums, 'unique original V8 checksum')
++        checksums[name] = digest
++    guard.require(set(checksums) == {p.name for p in paths.values()}, 'exact V8 checksum pair')
++    rows = {name: pin(path, NAMES[name][1], deadline) for name, path in paths.items()}
++    for row in rows.values():
++        guard.require(row['sha256'] == checksums[Path(row['path']).name], 'official V8 checksum match')
++    checksum = pin(checksum_path, 4096, deadline)
++    guard.require(checksum['sha256'] == guard.sha(checksum_raw), 'same checksum bytes during bind')
++    return {'schema': 'hepta.selected-lifecycle.v8-binding.r0', 'inputs': rows,
++            'checksum': checksum, 'checksum_content': checksum_raw.decode('ascii'),
++            'resolver': 'scripts/hepta_ci_v8.py -> scripts/codex_package/v8.py',
++            'no_compilation_in_binding': True}
++
++
++def verify(evidence, environment):
++    prior = guard.strict_json(guard.read(evidence / 'V8_INPUT_BINDING.json', MIB))
++    guard.require(bind(environment) == prior, 'original checksum-bound V8 pair changed')
