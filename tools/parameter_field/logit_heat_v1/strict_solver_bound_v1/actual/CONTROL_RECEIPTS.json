@@ -1,0 +1,399 @@
+{
+  "strict_admission_start": {
+    "utc": "2027-01-02T17:07:44.144Z",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"\\nimport sys,json,base64,hashlib,tarfile,io,os,platform,importlib.metadata\\nfrom pathlib import Path\\nfrom datetime import datetime,timezone\\ndata=json.load(sys.stdin);root=Path(\\\"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1\\\")\\nroot.mkdir(mode=0o700,parents=True,exist_ok=False)\\nraw=base64.b64decode(data[\\\"base64\\\"],validate=True)\\nassert len(raw)==57704 and hashlib.sha256(raw).hexdigest()==\\\"b68f8a64e63e2d2770d3fc1fd85ca43f8a270d23905ccfb707af8bc1d9319417\\\"\\nwith open(root/\\\"strict_solver_bound_v1_frozen.tar.gz\\\",\\\"xb\\\") as f:f.write(raw)\\nseen=set();expanded=0\\nwith tarfile.open(fileobj=io.BytesIO(raw),mode=\\\"r:gz\\\") as tar:\\n for member in tar:\\n  p=Path(member.name)\\n  assert member.isfile() and not p.is_absolute() and \\\"..\\\" not in p.parts and member.name not in seen and p.parts[0]==\\\"strict_solver_bound_v1\\\"\\n  seen.add(member.name);expanded+=member.size;assert len(seen)<=12 and member.size<=4*1024*1024 and expanded<=200000\\n  dest=root/p;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True)\\n  with open(dest,\\\"xb\\\") as f:f.write(tar.extractfile(member).read())\\nassert len(seen)==12 and expanded==135707\\nsha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\\nsource=root/\\\"strict_solver_bound_v1\\\";assert sha(source/\\\"FROZEN_MANIFEST.json\\\")==data[\\\"manifest_sha256\\\"]\\nmanifest=json.loads((source/\\\"FROZEN_MANIFEST.json\\\").read_text())\\nfor name,entry in manifest[\\\"files\\\"].items():\\n p=source/name;assert p.stat().st_size==entry[\\\"bytes\\\"] and sha(p)==entry[\\\"sha256\\\"]\\nversions={\\\"python\\\":platform.python_version(),\\\"numpy\\\":importlib.metadata.version(\\\"numpy\\\")}\\nplan={\\\"schema\\\":\\\"hepta.strict-bound.desktop-plan.v1\\\",\\\"declared_utc\\\":datetime.now(timezone.utc).isoformat(),\\\"execution_count\\\":1,\\\"new_fits\\\":0,\\\"source_package_sha256\\\":data[\\\"sha256\\\"],\\\"manifest_sha256\\\":data[\\\"manifest_sha256\\\"],\\\"host\\\":\\\"desktop\\\",\\\"executable\\\":\\\"/usr/bin/python3\\\",\\\"args\\\":[\\\"-B\\\",str(source/\\\"run.py\\\"),\\\"--output-dir\\\",str(root/\\\"strict_bound_first_run\\\")],\\\"cwd\\\":str(root),\\\"env\\\":{\\\"PYTHONDONTWRITEBYTECODE\\\":\\\"1\\\",\\\"OPENBLAS_NUM_THREADS\\\":\\\"1\\\",\\\"MKL_NUM_THREADS\\\":\\\"1\\\",\\\"OMP_NUM_THREADS\\\":\\\"1\\\",\\\"NUMEXPR_NUM_THREADS\\\":\\\"1\\\"},\\\"timeout_seconds\\\":240,\\\"cpu_quota_percent\\\":100,\\\"memory_max_bytes\\\":3221225472,\\\"nice\\\":15,\\\"idempotency_key\\\":\\\"pft-strict-saved-bound-first-20270102\\\",\\\"cloud_priority_evidence\\\":{\\\"sunfo\\\":\\\"NO_READY_ACCOUNT/AUTH_KEYRING_PROBE_TIMEOUT at 2027-01-02T17:02:54.813549+00:00\\\",\\\"qiqian\\\":\\\"ready=false/PROVIDER_OBSERVATION_TIMEOUT at 2027-01-02T17:05:50.448749+00:00\\\",\\\"tomas\\\":\\\"separate original AR request retained RECONCILIATION_REQUIRED; not reused or released\\\"},\\\"source_soft_deadline_seconds\\\":180,\\\"scientific_retry_policy\\\":\\\"none; original job reconciliation only\\\",\\\"versions\\\":versions}\\nwith open(root/\\\"EXECUTION_PLAN.json\\\",\\\"x\\\") as f:json.dump(plan,f,indent=2);f.write(\\\"\\\\n\\\")\\nreceipt={\\\"schema\\\":\\\"hepta.strict-bound.admission.v1\\\",\\\"utc\\\":datetime.now(timezone.utc).isoformat(),\\\"root\\\":str(root),\\\"source_bytes\\\":len(raw),\\\"source_sha256\\\":data[\\\"sha256\\\"],\\\"expanded_bytes\\\":expanded,\\\"frozen_files_verified\\\":len(manifest[\\\"files\\\"]),\\\"plan_sha256\\\":sha(root/\\\"EXECUTION_PLAN.json\\\"),\\\"versions\\\":versions,\\\"actual_gradient_evaluations\\\":0,\\\"plan\\\":plan}\\nwith open(root/\\\"ADMISSION.json\\\",\\\"x\\\") as f:json.dump(receipt,f,indent=2);f.write(\\\"\\\\n\\\")\\nprint(json.dumps(receipt))\\n\"\n    ],\n    \"created_unix_ms\": 1798909663018,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2d75f172a-2493-2a90\",\n    \"idempotency_key\": \"pft-strict-saved-bound-admission-20270102-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d75f172a-2493-2a90\",\n    \"request_digest\": \"8db2ae2e693a69a32cfb96ce8460aa905c72e2fa7002c8982dc18d5d7ba9d910\",\n    \"request_fingerprint\": 10210414819559500195,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d75f172a-2493-2a90\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d75f172a-2493-2a90\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "strict_admission_log": {
+    "utc": "2027-01-02T17:07:53.265Z",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2d75f172a-2493-2a90\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202268657074612e7374726963742d626f756e642e61646d697373696f6e2e7631222c2022757463223a2022323032372d30312d30325431373a30373a34332e3836323934332b30303a3030222c2022726f6f74223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73686172652f7066742d636c6f75642d72657365617263682f636f6e74696e756174696f6e2d38306136302d7374726963742d736f6c7665722d626f756e642d32303237303130322d7631222c2022736f757263655f6279746573223a2035373730342c2022736f757263655f736861323536223a202262363866386136346536336532643237373064336663316664383563613433663861323730643233393035636366623730376166386263316439333139343137222c2022657870616e6465645f6279746573223a203133353730372c202266726f7a656e5f66696c65735f7665726966696564223a2031302c2022706c616e5f736861323536223a202265366631303432356665393463613436643862363934323136373265356466646534343963353561333065313863666336366339383966343363663366393432222c202276657273696f6e73223a207b22707974686f6e223a2022332e31322e33222c20226e756d7079223a2022312e32362e34227d2c202261637475616c5f6772616469656e745f6576616c756174696f6e73223a20302c2022706c616e223a207b22736368656d61223a202268657074612e7374726963742d626f756e642e6465736b746f702d706c616e2e7631222c20226465636c617265645f757463223a2022323032372d30312d30325431373a30373a34332e3836323635362b30303a3030222c2022657865637574696f6e5f636f756e74223a20312c20226e65775f66697473223a20302c2022736f757263655f7061636b6167655f736861323536223a202262363866386136346536336532643237373064336663316664383563613433663861323730643233393035636366623730376166386263316439333139343137222c20226d616e69666573745f736861323536223a202234313238303661393866306538336564383833353337366532653366623164356339663731336636333666326635353036366330306364353737316635653263222c2022686f7374223a20226465736b746f70222c202265786563757461626c65223a20222f7573722f62696e2f707974686f6e33222c202261726773223a205b222d42222c20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73686172652f7066742d636c6f75642d72657365617263682f636f6e74696e756174696f6e2d38306136302d7374726963742d736f6c7665722d626f756e642d32303237303130322d76312f7374726963745f736f6c7665725f626f756e645f76312f72756e2e7079222c20222d2d6f75747075742d646972222c20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73686172652f7066742d636c6f75642d72657365617263682f636f6e74696e756174696f6e2d38306136302d7374726963742d736f6c7665722d626f756e642d32303237303130322d76312f7374726963745f626f756e645f66697273745f72756e225d2c2022637764223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73686172652f7066742d636c6f75642d72657365617263682f636f6e74696e756174696f6e2d38306136302d7374726963742d736f6c7665722d626f756e642d32303237303130322d7631222c2022656e76223a207b22505954484f4e444f4e54575249544542595445434f4445223a202231222c20224f50454e424c41535f4e554d5f54485245414453223a202231222c20224d4b4c5f4e554d5f54485245414453223a202231222c20224f4d505f4e554d5f54485245414453223a202231222c20224e554d455850525f4e554d5f54485245414453223a202231227d2c202274696d656f75745f7365636f6e6473223a203234302c20226370755f71756f74615f70657263656e74223a203130302c20226d656d6f72795f6d61785f6279746573223a20333232313232353437322c20226e696365223a2031352c20226964656d706f74656e63795f6b6579223a20227066742d7374726963742d73617665642d626f756e642d66697273742d3230323730313032222c2022636c6f75645f7072696f726974795f65766964656e6365223a207b2273756e666f223a20224e4f5f52454144595f4143434f554e542f415554485f4b455952494e475f50524f42455f54494d454f555420617420323032372d30312d30325431373a30323a35342e3831333534392b30303a3030222c202271697169616e223a202272656164793d66616c73652f50524f56494445525f4f42534552564154494f4e5f54494d454f555420617420323032372d30312d30325431373a30353a35302e3434383734392b30303a3030222c2022746f6d6173223a20227365706172617465206f726967696e616c20415220726571756573742072657461696e6564205245434f4e43494c494154494f4e5f52455155495245443b206e6f7420726575736564206f722072656c6561736564227d2c2022736f757263655f736f66745f646561646c696e655f7365636f6e6473223a203138302c2022736369656e74696669635f72657472795f706f6c696379223a20226e6f6e653b206f726967696e616c206a6f62207265636f6e63696c696174696f6e206f6e6c79222c202276657273696f6e73223a207b22707974686f6e223a2022332e31322e33222c20226e756d7079223a2022312e32362e34227d7d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 2070,\n    \"offset\": 0,\n    \"size\": 2070,\n    \"text\": \"{\\\"schema\\\": \\\"hepta.strict-bound.admission.v1\\\", \\\"utc\\\": \\\"2027-01-02T17:07:43.862943+00:00\\\", \\\"root\\\": \\\"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1\\\", \\\"source_bytes\\\": 57704, \\\"source_sha256\\\": \\\"b68f8a64e63e2d2770d3fc1fd85ca43f8a270d23905ccfb707af8bc1d9319417\\\", \\\"expanded_bytes\\\": 135707, \\\"frozen_files_verified\\\": 10, \\\"plan_sha256\\\": \\\"e6f10425fe94ca46d8b69421672e5dfde449c55a30e18cfc66c989f43cf3f942\\\", \\\"versions\\\": {\\\"python\\\": \\\"3.12.3\\\", \\\"numpy\\\": \\\"1.26.4\\\"}, \\\"actual_gradient_evaluations\\\": 0, \\\"plan\\\": {\\\"schema\\\": \\\"hepta.strict-bound.desktop-plan.v1\\\", \\\"declared_utc\\\": \\\"2027-01-02T17:07:43.862656+00:00\\\", \\\"execution_count\\\": 1, \\\"new_fits\\\": 0, \\\"source_package_sha256\\\": \\\"b68f8a64e63e2d2770d3fc1fd85ca43f8a270d23905ccfb707af8bc1d9319417\\\", \\\"manifest_sha256\\\": \\\"412806a98f0e83ed8835376e2e3fb1d5c9f713f636f2f55066c00cd5771f5e2c\\\", \\\"host\\\": \\\"desktop\\\", \\\"executable\\\": \\\"/usr/bin/python3\\\", \\\"args\\\": [\\\"-B\\\", \\\"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1/strict_solver_bound_v1/run.py\\\", \\\"--output-dir\\\", \\\"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1/strict_bound_first_run\\\"], \\\"cwd\\\": \\\"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1\\\", \\\"env\\\": {\\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\", \\\"OPENBLAS_NUM_THREADS\\\": \\\"1\\\", \\\"MKL_NUM_THREADS\\\": \\\"1\\\", \\\"OMP_NUM_THREADS\\\": \\\"1\\\", \\\"NUMEXPR_NUM_THREADS\\\": \\\"1\\\"}, \\\"timeout_seconds\\\": 240, \\\"cpu_quota_percent\\\": 100, \\\"memory_max_bytes\\\": 3221225472, \\\"nice\\\": 15, \\\"idempotency_key\\\": \\\"pft-strict-saved-bound-first-20270102\\\", \\\"cloud_priority_evidence\\\": {\\\"sunfo\\\": \\\"NO_READY_ACCOUNT/AUTH_KEYRING_PROBE_TIMEOUT at 2027-01-02T17:02:54.813549+00:00\\\", \\\"qiqian\\\": \\\"ready=false/PROVIDER_OBSERVATION_TIMEOUT at 2027-01-02T17:05:50.448749+00:00\\\", \\\"tomas\\\": \\\"separate original AR request retained RECONCILIATION_REQUIRED; not reused or released\\\"}, \\\"source_soft_deadline_seconds\\\": 180, \\\"scientific_retry_policy\\\": \\\"none; original job reconciliation only\\\", \\\"versions\\\": {\\\"python\\\": \\\"3.12.3\\\", \\\"numpy\\\": \\\"1.26.4\\\"}}}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "strict_execute_start": {
+    "utc": "2027-01-02T17:08:06.400Z",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1/strict_solver_bound_v1/run.py\",\n      \"--output-dir\",\n      \"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1/strict_bound_first_run\"\n    ],\n    \"created_unix_ms\": 1798909684263,\n    \"cwd\": \"/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2d75f6a27-2493-2a93\",\n    \"idempotency_key\": \"pft-strict-saved-bound-first-20270102\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d75f6a27-2493-2a93\",\n    \"request_digest\": \"c8cbc1282368e473a6488f9fcf1c2df3ed0c3351968ef1aa7ee4942ccceba612\",\n    \"request_fingerprint\": 14468870605994779763,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d75f6a27-2493-2a93\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d75f6a27-2493-2a93\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "strict_execute_log_0": {
+    "utc": "2027-01-02T17:08:40.735Z",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2d75f6a27-2493-2a93\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022636f6d706c65746564222c202277616c6c5f7365636f6e6473223a20312e3036323738353439363939333435362c2022726573756c745f736861323536223a202266653365323931393463373563393531306365643164363664613337363734356237656130356366343037633331343362363864663938303439623539353231227d0a\",\n    \"eof\": true,\n    \"next_offset\": 144,\n    \"offset\": 0,\n    \"size\": 144,\n    \"text\": \"{\\\"status\\\": \\\"completed\\\", \\\"wall_seconds\\\": 1.062785496993456, \\\"result_sha256\\\": \\\"fe3e29194c75c9510ced1d66da376745b7ea05cf407c3143b68df98049b59521\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "strict_execute_status": {
+    "utc": "2027-01-02T17:08:51.297Z",
+    "raw": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798909687055,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2d75f6a27-2493-2a93\",\n  \"launch_nonce\": \"50c80376c98febcd714471f7e588d7a4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 144,\n      \"stored\": 144\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "fit_risk_plan_result": {
+    "error": {
+      "code": "NO_READY_ACCOUNT",
+      "details": {
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "AUTH_KEYRING_PROBE_TIMEOUT"
+              ],
+              "completed_at": "2027-01-02T17:02:54.813311+00:00",
+              "observed_at": "2027-01-02T17:01:48.813420+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 66.001,
+          "observed_at": "2027-01-02T17:02:54.813549+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    "ok": false
+  },
+  "fit_risk_rejected_inspect_result": {
+    "error": {
+      "code": "REQUEST_NOT_FOUND",
+      "details": {}
+    },
+    "ok": false
+  },
+  "remaining_colab_readiness_result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "PROVIDER_OBSERVATION_TIMEOUT"
+          ],
+          "completed_at": "2027-01-02T17:05:50.448352+00:00",
+          "observed_at": "2027-01-02T17:04:20.424810+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ],
+      "elapsed_seconds": 90.024,
+      "observed_at": "2027-01-02T17:05:50.448749+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "ar_public_inspect3_result": {
+    "ok": true,
+    "result": {
+      "account": "tomas",
+      "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+      "created_at": "2027-01-02T16:38:21.294481+00:00",
+      "digest": "3d345b45b9a387165f32f88ab80e5113e4b627238f9fa45b6abb4f12ad276a47",
+      "effects": {
+        "allocate": {
+          "at": "2027-01-02T16:45:01.836342+00:00",
+          "status": "confirmed"
+        },
+        "bind": {
+          "at": "2027-01-02T16:45:53.022945+00:00",
+          "status": "confirmed"
+        },
+        "submit_local": {
+          "at": "2027-01-02T16:47:27.293653+00:00",
+          "error_code": "PROVIDER_OBSERVATION_TIMEOUT",
+          "status": "unknown"
+        }
+      },
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "tomas",
+            "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+            "active_runtime_count": 0,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [],
+            "capacity_observation": {
+              "allocation_guarantee": false,
+              "atomic_snapshot": false,
+              "list_count": 0,
+              "reason": "TWO_READOUTS_AGREE",
+              "reported_count": 0,
+              "schema": "hepta.inventory.capacity.v1",
+              "status": "consistent"
+            },
+            "completed_at": "2027-01-02T16:38:21.286256+00:00",
+            "observed_at": "2027-01-02T16:37:55.843371+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          }
+        ],
+        "elapsed_seconds": 25.444,
+        "observed_at": "2027-01-02T16:38:21.286483+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2027-01-02T16:38:21.294495+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2027-01-02T16:44:56.837971+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2027-01-02T16:45:01.836370+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2027-01-02T16:45:52.894719+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2027-01-02T16:45:53.022980+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2027-01-02T16:47:26.637038+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2027-01-02T16:47:27.293681+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2027-01-02T16:48:57.649967+00:00",
+          "error_code": "PROVIDER_OBSERVATION_TIMEOUT",
+          "event": "effect_response_unconfirmed",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2027-01-02T16:49:18.310742+00:00",
+          "error_code": "PROVIDER_OBSERVATION_TIMEOUT",
+          "event": "execution_needs_observation"
+        },
+        {
+          "at": "2027-01-02T16:50:50.349560+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2027-01-02T16:56:32.476056+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2027-01-02T17:02:55.069702+00:00",
+          "event": "observed_original_binding"
+        }
+      ],
+      "execution_configuration": {
+        "network": "provider_default",
+        "visibility": "authenticated_account_runtime"
+      },
+      "intent": {
+        "accelerator": "cpu",
+        "artifacts": [
+          "AR_COMPLETE_EVIDENCE.tar.gz",
+          "AR_EXECUTION.json",
+          "AR_STDERR.log",
+          "AR_STDOUT.log"
+        ],
+        "colab_resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 33554432,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 1073741824
+          },
+          "name": "public-ml-600s-work1g-art32m-v1",
+          "schema": "hepta-colab-resource-v2",
+          "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+        },
+        "colab_resource_profile": "public-ml-600s-work1g-art32m-v1",
+        "kaggle_internet": false,
+        "kaggle_private": true,
+        "requested_account": "tomas",
+        "requested_provider": "colab",
+        "source_sha256": "0b0f4078f2ce9e36eadbb90ed1a16744cce77870eff74c07dcf499e611ca4ccd",
+        "timeout": 600
+      },
+      "last_error": "PROVIDER_OBSERVATION_TIMEOUT",
+      "lease_until": 0,
+      "observation_error": "AUTH_KEYRING_PROBE_TIMEOUT",
+      "provider": "colab",
+      "provider_request_id": "hc-50d57857ac7e8ac366ffb74c365525f17ae4917f",
+      "provision_key": "hc-50d57857ac7e8ac366ffb74c365525f17ae4917f",
+      "receipts": {
+        "allocate": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "bound_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+          "endpoint": "m-s-ass1b0-1ypkg60jtadom",
+          "kernel_id": "2e7e6c4a-180f-4962-bbc1-9e26fbe799ea",
+          "kernel_submit_attempts": 1,
+          "key": "hc-50d57857ac7e8ac366ffb74c365525f17ae4917f",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "bound",
+          "profile_hash": "528e17cb4cc378819de479f4d27a3142a005b99c5443197036bbd2e2c105d3c3",
+          "resource_contract": {
+            "limits": {
+              "max_artifact_bytes": 33554432,
+              "max_output_bytes": 8388608,
+              "max_wall_seconds": 600,
+              "max_work_file_bytes": 1073741824
+            },
+            "name": "public-ml-600s-work1g-art32m-v1",
+            "schema": "hepta-colab-resource-v2",
+            "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+          },
+          "runtime_submit_attempts": 1,
+          "updated_at": "2027-01-02T16:54:45.228903+00:00"
+        },
+        "bind": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "bound_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+          "endpoint": "m-s-ass1b0-1ypkg60jtadom",
+          "kernel_id": "2e7e6c4a-180f-4962-bbc1-9e26fbe799ea",
+          "kernel_submit_attempts": 1,
+          "key": "hc-50d57857ac7e8ac366ffb74c365525f17ae4917f",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "bound",
+          "profile_hash": "528e17cb4cc378819de479f4d27a3142a005b99c5443197036bbd2e2c105d3c3",
+          "resource_contract": {
+            "limits": {
+              "max_artifact_bytes": 33554432,
+              "max_output_bytes": 8388608,
+              "max_wall_seconds": 600,
+              "max_work_file_bytes": 1073741824
+            },
+            "name": "public-ml-600s-work1g-art32m-v1",
+            "schema": "hepta-colab-resource-v2",
+            "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+          },
+          "runtime_submit_attempts": 1,
+          "updated_at": "2027-01-02T16:54:45.228903+00:00"
+        },
+        "provision_observation": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "bound_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+          "endpoint": "m-s-ass1b0-1ypkg60jtadom",
+          "kernel_id": "2e7e6c4a-180f-4962-bbc1-9e26fbe799ea",
+          "kernel_submit_attempts": 1,
+          "key": "hc-50d57857ac7e8ac366ffb74c365525f17ae4917f",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "bound",
+          "profile_hash": "528e17cb4cc378819de479f4d27a3142a005b99c5443197036bbd2e2c105d3c3",
+          "resource_contract": {
+            "limits": {
+              "max_artifact_bytes": 33554432,
+              "max_output_bytes": 8388608,
+              "max_wall_seconds": 600,
+              "max_work_file_bytes": 1073741824
+            },
+            "name": "public-ml-600s-work1g-art32m-v1",
+            "schema": "hepta-colab-resource-v2",
+            "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+          },
+          "runtime_submit_attempts": 1,
+          "updated_at": "2027-01-02T16:54:45.228903+00:00"
+        },
+        "provision_observation_failure": {
+          "error_code": "AUTH_KEYRING_PROBE_TIMEOUT",
+          "failure_diagnostic": {
+            "kind": "AuthFailure",
+            "schema": "hepta.colab.reconcile-failure.v1",
+            "secondary": [],
+            "stage": "backend_construction"
+          }
+        },
+        "provision_observation_first_failure": {
+          "error_code": "AUTH_KEYRING_PROBE_TIMEOUT",
+          "failure_diagnostic": {
+            "kind": "AuthFailure",
+            "schema": "hepta.colab.reconcile-failure.v1",
+            "secondary": [],
+            "stage": "backend_construction"
+          }
+        }
+      },
+      "request_id": "pft-pythia-ar-80a60-20270102-public-v1",
+      "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "source": "/home/qian-qi/.local/state/hepta-compute/jobs/50d57857ac7e8ac366ffb74c365525f17ae4917f512545e2d510b6b440f13ccb/source.py",
+      "state": "RECONCILIATION_REQUIRED",
+      "updated_at": "2027-01-02T17:02:55.069675+00:00"
+    }
+  }
+}

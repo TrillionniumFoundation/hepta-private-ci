@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.strict-bound.admission.v1",
+  "utc": "2027-01-02T17:07:43.862943+00:00",
+  "root": "/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1",
+  "source_bytes": 57704,
+  "source_sha256": "b68f8a64e63e2d2770d3fc1fd85ca43f8a270d23905ccfb707af8bc1d9319417",
+  "expanded_bytes": 135707,
+  "frozen_files_verified": 10,
+  "plan_sha256": "e6f10425fe94ca46d8b69421672e5dfde449c55a30e18cfc66c989f43cf3f942",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4"
+  },
+  "actual_gradient_evaluations": 0,
+  "plan": {
+    "schema": "hepta.strict-bound.desktop-plan.v1",
+    "declared_utc": "2027-01-02T17:07:43.862656+00:00",
+    "execution_count": 1,
+    "new_fits": 0,
+    "source_package_sha256": "b68f8a64e63e2d2770d3fc1fd85ca43f8a270d23905ccfb707af8bc1d9319417",
+    "manifest_sha256": "412806a98f0e83ed8835376e2e3fb1d5c9f713f636f2f55066c00cd5771f5e2c",
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1/strict_solver_bound_v1/run.py",
+      "--output-dir",
+      "/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1/strict_bound_first_run"
+    ],
+    "cwd": "/home/qian-qi/.local/share/pft-cloud-research/continuation-80a60-strict-solver-bound-20270102-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "timeout_seconds": 240,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 3221225472,
+    "nice": 15,
+    "idempotency_key": "pft-strict-saved-bound-first-20270102",
+    "cloud_priority_evidence": {
+      "sunfo": "NO_READY_ACCOUNT/AUTH_KEYRING_PROBE_TIMEOUT at 2027-01-02T17:02:54.813549+00:00",
+      "qiqian": "ready=false/PROVIDER_OBSERVATION_TIMEOUT at 2027-01-02T17:05:50.448749+00:00",
+      "tomas": "separate original AR request retained RECONCILIATION_REQUIRED; not reused or released"
+    },
+    "source_soft_deadline_seconds": 180,
+    "scientific_retry_policy": "none; original job reconciliation only",
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "1.26.4"
+    }
+  }
+}
