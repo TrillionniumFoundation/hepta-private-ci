@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.video.validation-ndu-input.v1",
+  "status": "SOURCE_ONLY_FROZEN_INPUT_NO_OPTIMIZER_ACTUAL",
+  "operation_key": "ndu-video-validation-ndu34-282018-r399-v1",
+  "actual_result": {
+    "git_blob": "6c1fb9b638bdde7d729b56e08b927cbfa98b6919",
+    "pin": {
+      "bytes": 286956,
+      "sha256": "9ffc2534b347472c5ea64eb648d3577a837249ad1dbb1a27d1e115417ff07925"
+    },
+    "file": "inputs/ABC_RESULT.original.json"
+  },
+  "producer_receipts": {
+    "git_blob": "077031e5949a1c8407192ce2e7ecfd8bc94fe68a",
+    "pin": {
+      "bytes": 339304,
+      "sha256": "960758aea06dd4d69806a664693739c1a779c6b9844f30def4073be71b43779c"
+    },
+    "file": "inputs/ABC_SUCCESS_PACKET.original.json"
+  },
+  "producer_algorithm": {
+    "bytes": 15957,
+    "sha256": "4564f294b7193869b62fe1b971bd0387d9de4d210d2302138675abcdd940f474"
+  },
+  "producer_runner": {
+    "bytes": 3364,
+    "sha256": "13db86799851816dc9e8b2eaa04507158092ee12595721908965e494525f6331"
+  },
+  "archive": {
+    "bytes": 5616691,
+    "sha256": "34e80d88ca1f7d5783397d83cf03fd0acd74df9674c8edc4db027a5a8c4586d9"
+  },
+  "original_lineage": {
+    "source_packet": "403dbdfbf28af0bae350d7fff22a3b2b2f895860",
+    "original_failure": "fa91f4cbfe23a263fdb29c44f55a5a63def0305a",
+    "one_line_successor": "aa8c1b809e5584ed8411bfb7407455ec041827d3",
+    "input_archive_index": "25aa3c4cae6602e070dd66a664c1ad794bd9d3af",
+    "archive_join": "fec29159481af0e811b9e47372dc0ba69e486630",
+    "original_science_result": "87035404a0a2b904c2f5394cc4bb6e0f07780da0",
+    "exact_curve_result": "6c1fb9b638bdde7d729b56e08b927cbfa98b6919"
+  },
+  "analysis": {
+    "atom_count": 34,
+    "beta": {
+      "numerator": "1",
+      "denominator": "4"
+    },
+    "d": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "iterations": 40,
+    "precision": 64,
+    "selection_split": "validation",
+    "captures": [
+      "boat",
+      "hockey"
+    ],
+    "windows_per_capture": 17,
+    "pixels_per_window": 12288,
+    "coefficient_convention": "A*w^2+B*w+c",
+    "fees_included": false,
+    "test_used": false,
+    "per_capture_constraints": false
+  },
+  "authority": "Only preserved numerator and denominator strings enter coefficient arithmetic. Approximate binary64 fields are display data, parsed as strings and never used numerically.",
+  "input_accounting": "The original cap failure remains in lineage. This task does not rerun the producer or reread archived pixel tensors. It binds the complete actual bytes and successful receipts.",
+  "output_scope": "One pooled empirical quality weight. COPY proof or INCONCLUSIVE is retained. Both capture diagnostics use the same candidate weight without reselection or constraint filtering.",
+  "missing_bridges": [
+    "physical inference/setup/mixing fees",
+    "new float32 mixture execution",
+    "test evaluation",
+    "deployment generalization",
+    "Machine32 weight changes"
+  ],
+  "objective_family": "global_terminal_empirical_quality",
+  "H36_recursive_improvement_claimed": false
+}
