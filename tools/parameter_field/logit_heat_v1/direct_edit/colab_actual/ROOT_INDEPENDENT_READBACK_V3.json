@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.direct-edit.independent-readback.recovery-v3",
+  "checks": {
+    "training_only_selection": true,
+    "labels": true,
+    "parent_logits": true,
+    "projection_kkt": true,
+    "float64_artifact_hash": true,
+    "float64_dtype": true,
+    "float64_metrics": true,
+    "float64_new_lost": true,
+    "F64_saved_observations": true,
+    "float32_artifact_hash": true,
+    "float32_dtype": true,
+    "float32_metrics": true,
+    "float32_new_lost": true
+  },
+  "all_checks_passed": true,
+  "diagnostics": {
+    "projection_kkt_max": 9.992007221626409e-16,
+    "float64": {
+      "train": {
+        "correct": 1136,
+        "rows": 1347,
+        "mean_nll": 0.9066249709389308
+      },
+      "test": {
+        "correct": 373,
+        "rows": 450,
+        "mean_nll": 0.9271856803965904
+      },
+      "protected_delta_max": 2.94903684904014e-15,
+      "target_residual_max": 1.5543122344752192e-15,
+      "new_correct": 30,
+      "lost_correct": 4,
+      "minimum_margin": 0.9999999999999988
+    },
+    "float32": {
+      "train": {
+        "correct": 1136,
+        "rows": 1347,
+        "mean_nll": 0.9066249690730483
+      },
+      "test": {
+        "correct": 373,
+        "rows": 450,
+        "mean_nll": 0.9271856769443705
+      },
+      "protected_delta_max": 1.4934901103296007e-07,
+      "target_residual_max": 1.6935267210804739e-07,
+      "new_correct": 30,
+      "lost_correct": 4,
+      "minimum_margin": 0.9999998650038768
+    },
+    "protected_old_gate_singular_values": [
+      4.683515823619588,
+      2.1844590230593095,
+      1.8727291690649315,
+      1.7513556623677502,
+      1.5590302441582784,
+      1.3632699713568817,
+      1.1587229045256193,
+      0.9743152767717987
+    ]
+  },
+  "source_sha256": "05b1c4f612d5b48d8fbfb3cbeada77541bbd039595fdb03a28f1cba72f51ae05",
+  "result_sha256": "b74c83cc6d95d1d32d2f05caadedc42eed7ccff1b5d7a5a0c8ed3b3c94c19496",
+  "implementation_timing": "post-result reconstruction; v2 omitted the nonconstant heat denominator and its failed receipt is retained",
+  "scope": "no fitting, no native F32 accumulation; independent scalar Gaussian, metrics, KKT and saved-byte readback",
+  "scientific_training_runs": 0,
+  "wall_seconds": 18.483859778003534
+}

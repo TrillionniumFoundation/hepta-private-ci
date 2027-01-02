@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.direct-edit.independent-readback.recovery-v2",
+  "checks": {
+    "training_only_selection": true,
+    "labels": true,
+    "parent_logits": true,
+    "projection_kkt": true,
+    "float64_artifact_hash": true,
+    "float64_dtype": true,
+    "float64_metrics": false,
+    "float64_new_lost": false,
+    "F64_saved_observations": false,
+    "float32_artifact_hash": true,
+    "float32_dtype": true,
+    "float32_metrics": false,
+    "float32_new_lost": false
+  },
+  "all_checks_passed": false,
+  "diagnostics": {
+    "projection_kkt_max": 9.992007221626409e-16,
+    "float64": {
+      "train": {
+        "correct": 1120,
+        "rows": 1347,
+        "mean_nll": 0.922082357617215
+      },
+      "test": {
+        "correct": 371,
+        "rows": 450,
+        "mean_nll": 0.94133113265139
+      },
+      "protected_delta_max": 2.0511074320774636e-15,
+      "target_residual_max": 0.533662814825095,
+      "new_correct": 27,
+      "lost_correct": 3,
+      "minimum_margin": -0.05876150140926195
+    },
+    "float32": {
+      "train": {
+        "correct": 1120,
+        "rows": 1347,
+        "mean_nll": 0.9220823561200406
+      },
+      "test": {
+        "correct": 371,
+        "rows": 450,
+        "mean_nll": 0.9413311294940475
+      },
+      "protected_delta_max": 1.237349756969806e-07,
+      "target_residual_max": 0.5336628401890329,
+      "new_correct": 27,
+      "lost_correct": 3,
+      "minimum_margin": -0.05876145134191901
+    },
+    "protected_old_gate_singular_values": [
+      4.683515823619588,
+      2.1844590230593095,
+      1.8727291690649315,
+      1.7513556623677502,
+      1.5590302441582784,
+      1.3632699713568817,
+      1.1587229045256193,
+      0.9743152767717987
+    ]
+  },
+  "source_sha256": "d458ae0bc887b8660210f686bca81e8351857eccb41536307c26bca0ff8f61b1",
+  "result_sha256": "b74c83cc6d95d1d32d2f05caadedc42eed7ccff1b5d7a5a0c8ed3b3c94c19496",
+  "implementation_timing": "post-result reconstruction; original unpublished verifier lost during environment restart",
+  "scope": "no fitting, no native F32 accumulation; independent scalar Gaussian, metrics, KKT and saved-byte readback",
+  "scientific_training_runs": 0,
+  "wall_seconds": 25.779514816997107
+}
