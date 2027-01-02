@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.fixed30.original-execution.v1",
+  "intent": {
+    "request": {
+      "schema": "hepta.fixed-hia-embedding.local-request.v1",
+      "status": "SOURCE_ONLY_NOT_DISPATCHED",
+      "operation_key": "ndu-fixed-hia-mm-embedding-fixed30-282018-r399-local-v1",
+      "freeze_pin": {
+        "bytes": 3447,
+        "sha256": "2576710fadf58f0128cba99a4fd3f28f85b5b2b415d36fd183626b1ef6472b82"
+      },
+      "tool": "exec_command",
+      "request": {
+        "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B /home/agent/ndu-r399-fixed-hia-embedding-source-v2/RUN_ONCE.py 2576710fadf58f0128cba99a4fd3f28f85b5b2b415d36fd183626b1ef6472b82",
+        "workdir": "/home/agent/ndu-r399-fixed-hia-embedding-source-v2",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 22000
+      }
+    },
+    "source_packet_blob": "d5f4c6865611448b92deead5d60e609a72749865",
+    "source_preparation": {
+      "chunk_id": "e1d2e4",
+      "wall_time_seconds": 0.462157245,
+      "exit_code": 0,
+      "original_token_count": 589,
+      "output": "{\"schema\": \"hepta.ndu.fixed30.source-preparation.v1\", \"status\": \"COMPLETE\", \"packet_bytes\": 319504, \"packet_sha256\": \"20169f6cf46c269829c2b84dca52ef6da8fca6556d5128aa444352011c788ab6\", \"all_members_verified\": 32, \"ast_only\": [\"RUN_ONCE.py\", \"runtime/RUN_OWNER.py\", \"runtime/evidence_io.py\", \"runtime/joint_moment_state.py\", \"runtime/mm_acceptance.py\", \"runtime/cell_terminal_law.py\", \"runtime/cell_global_mm_adapter.py\", \"runtime/fixed_hia_mm_embedding.py\", \"runtime/qualify_fixed_hia_embedding.py\"], \"materialized\": [{\"name\": \"RUN_ONCE.py\", \"bytes\": 19973, \"sha256\": \"72d2c6a65cc821f3f3a0ef391f9edf6a4d5555a73fd3bf6a233f28115db7c8e8\"}, {\"name\": \"runtime/RUN_OWNER.py\", \"bytes\": 11670, \"sha256\": \"8097b47ba6bed82aecab357d96bfe7b40ccc9daeaf6949b3a91b0ff7a8cca441\"}, {\"name\": \"runtime/evidence_io.py\", \"bytes\": 7854, \"sha256\": \"eced8bfa22c8e76112d8c1cebc24422ab6304d5dbff4c7f3006c9b043329753b\"}, {\"name\": \"runtime/joint_moment_state.py\", \"bytes\": 11423, \"sha256\": \"1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db\"}, {\"name\": \"runtime/mm_acceptance.py\", \"bytes\": 16110, \"sha256\": \"58c87f07884e8b49b33de9bbdc63d1f5369751826f6219c4fd5d4aa129d5bc30\"}, {\"name\": \"runtime/cell_terminal_law.py\", \"bytes\": 9434, \"sha256\": \"5d98a7aaaee7f39e572328a52e1c88f27834954558301d696260b18b208bca07\"}, {\"name\": \"runtime/cell_global_mm_adapter.py\", \"bytes\": 8069, \"sha256\": \"b49b74c7bea7597700e22313c2b446241250ab61c5b5b3fd6a386ff4a6ddd34c\"}, {\"name\": \"runtime/fixed_hia_mm_embedding.py\", \"bytes\": 11888, \"sha256\": \"1710b948f336fe4129c775aeac41f18a8dd81c8ae42d1764658d4c3b61458c1e\"}, {\"name\": \"runtime/qualify_fixed_hia_embedding.py\", \"bytes\": 27274, \"sha256\": \"b400085ae72f565cf3a276a42ec1a4405b251914641410a2b959bd93b54536ae\"}, {\"name\": \"QUALIFICATION_MENU.json\", \"bytes\": 5920, \"sha256\": \"61fa8511da2b19eb6651fffa987ad581e09a6693d77d0062160a13b8b1bec8b4\"}, {\"name\": \"RESOURCE_CONTRACT.json\", \"bytes\": 4830, \"sha256\": \"32262060a951dfd834e89e055d440f5a944fed745d6e38eb4d21c91a179738c6\"}, {\"name\": \"RUN_FREEZE.json\", \"bytes\": 3447, \"sha256\": \"2576710fadf58f0128cba99a4fd3f28f85b5b2b415d36fd183626b1ef6472b82\"}, {\"name\": \"NORMAL_REQUEST.SOURCE_ONLY.json\", \"bytes\": 725, \"sha256\": \"daee1835c00fe0da89343f045048dd8013a99b9b3f53058cbd063bba9fb059a9\"}], \"candidate_imports\": 0, \"candidate_calls\": 0, \"actual_root_exists\": false, \"interpreter_matches_freeze\": true}\n"
+    },
+    "root_full_source_review": true
+  },
+  "launch": {
+    "chunk_id": "ff3c1c",
+    "wall_time_seconds": 1.001179011,
+    "session_id": 16992,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "e94b6a",
+    "wall_time_seconds": 0.000029745,
+    "exit_code": 0,
+    "original_token_count": 386,
+    "output": "{\"CI_dispatches\": 0, \"H_calls\": 0, \"child_pid\": 3, \"child_reaped\": true, \"child_returncode\": 0, \"child_spawn_confirmed\": true, \"child_start_attempts\": 1, \"counts\": {\"adapter_entries\": 27, \"candidate_calls\": 30, \"candidate_refusals\": 10, \"candidate_returns\": 20, \"numeric_oracles\": 18, \"prefix_oracles\": 1, \"prefix_reference_atom_rows\": 2, \"reference_atom_rows\": 46}, \"first_error\": null, \"freeze_after_checked\": true, \"full_receipt\": {\"complete\": true, \"path\": \"/home/agent/ndu-r399-fixed-hia-embedding-actual-v1/RUN_RECEIPT.json\", \"pin\": {\"bytes\": 119976, \"sha256\": \"0aaae95186e0bbd7e30e3e3413cafb302bb0e3cbc4f3a9d0d9c3bf9011f3e56c\"}}, \"incomplete_parent_records\": [], \"model_calls\": 0, \"native_calls\": 0, \"operation_key\": \"ndu-fixed-hia-mm-embedding-fixed30-282018-r399-local-v1\", \"process_group_absent\": true, \"ref_updates\": 0, \"schema\": \"hepta.fixed-hia-embedding.fixed30.launch-summary.v1\", \"secondary\": [], \"source_after_checked\": true, \"status\": \"PASSED\", \"streams\": {\"stderr\": {\"bytes_seen\": 0, \"bytes_written\": 0, \"cap\": 1048576, \"closed\": true, \"eof\": true, \"fsynced\": true, \"seen_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"written_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"stdout\": {\"bytes_seen\": 40694, \"bytes_written\": 40694, \"cap\": 1048576, \"closed\": true, \"eof\": true, \"fsynced\": true, \"seen_sha256\": \"277924c346a7fb12ad25ebf6c4b0496aac5da307aaaefede90866677d38acb00\", \"written_sha256\": \"277924c346a7fb12ad25ebf6c4b0496aac5da307aaaefede90866677d38acb00\"}}}\n"
+  },
+  "no_replay": true
+}
