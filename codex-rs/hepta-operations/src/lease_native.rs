@@ -4,9 +4,9 @@ use codex_hepta_types::StableId;
 
 use crate::DispatchClaim;
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1;
 use crate::DurableOutboxState;
 use crate::OutboxStatusV1;
+use crate::StandaloneSqliteOperationIntentV1;
 
 const HEADER_BYTES: usize = 160;
 const MAX_REQUEST_BYTES: usize = 1522;
@@ -91,7 +91,7 @@ fn push_id(source: &mut Vec<u8>, id: &StableId) -> Result<(), DurableOperationEr
 
 fn push_intent(
     source: &mut Vec<u8>,
-    intent: &DurableOperationIntentV1,
+    intent: &StandaloneSqliteOperationIntentV1,
 ) -> Result<(), DurableOperationError> {
     push_id(source, &intent.scope_id)?;
     push_id(source, &intent.operation_id)?;

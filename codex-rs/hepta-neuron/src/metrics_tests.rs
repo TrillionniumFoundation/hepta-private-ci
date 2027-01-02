@@ -68,7 +68,7 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .fixture_value("open");
     let receipt = writer
-        .append_group(&[event(1), event(2)])
+        .append_group(&[event(/*value*/ 1), event(/*value*/ 2)])
         .fixture_value("commit");
     assert_eq!(receipt.committed_events, 2);
     assert_eq!(receipt.first_sequence, 1);
@@ -79,7 +79,7 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
         .fixture_value("reopen");
     assert_eq!(
         replay
-            .append_group(&[event(3)])
+            .append_group(&[event(/*value*/ 3)])
             .fixture_value("append")
             .final_sequence,
         3
@@ -115,7 +115,9 @@ fn partial_tail_is_recovered_but_complete_corruption_is_not() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .fixture_value("open");
-    writer.append_group(&[event(1)]).fixture_value("commit");
+    writer
+        .append_group(&[event(/*value*/ 1)])
+        .fixture_value("commit");
     drop(writer);
 
     let mut file = fixture.file();
@@ -128,7 +130,7 @@ fn partial_tail_is_recovered_but_complete_corruption_is_not() {
             .fixture_value("recover");
     assert!(
         reopened
-            .append_group(&[event(2)])
+            .append_group(&[event(/*value*/ 2)])
             .fixture_value("commit")
             .recovered_partial_tail
     );
@@ -174,7 +176,7 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .fixture_value("open");
-    let candidate = event(9);
+    let candidate = event(/*value*/ 9);
     let plan = candidate.plan_digest;
     let intent = writer
         .record_dispatch_intent(plan, candidate.request_count)

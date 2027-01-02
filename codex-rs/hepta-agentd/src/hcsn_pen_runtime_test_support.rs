@@ -164,7 +164,7 @@ pub(super) async fn publish(
                 },
                 expires_at_unix_seconds: seconds + 3_600,
             },
-            0,
+            /*expected_revision*/ 0,
         )
         .await
         .expect("explicit test Replay grant");
@@ -221,7 +221,7 @@ pub(super) async fn publish(
         binding: digest("native-artifact-binding"),
         witness: artifacts::RegistryHeadWitnessV1 {
             registry_id: id("native-artifacts"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,

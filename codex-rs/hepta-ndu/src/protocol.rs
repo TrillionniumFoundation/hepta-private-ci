@@ -309,3 +309,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "protocol_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "evidence_v2/iteration_legacy_tests.rs"]
+mod evidence_v2_legacy_tests;

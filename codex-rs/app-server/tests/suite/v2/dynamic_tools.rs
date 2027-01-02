@@ -37,7 +37,6 @@ use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::time::Duration;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::MockServer;
 
@@ -59,7 +58,7 @@ async fn thread_start_normalizes_legacy_dynamic_tools_into_model_request() -> Re
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -177,7 +176,7 @@ async fn thread_start_normalizes_legacy_dynamic_tools_into_model_request() -> Re
 async fn thread_start_rejects_hidden_dynamic_tools_without_namespace() -> Result<()> {
     let server = MockServer::start().await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -219,7 +218,7 @@ async fn thread_start_rejects_hidden_dynamic_tools_without_namespace() -> Result
 async fn thread_start_rejects_invalid_dynamic_tool_inputs() -> Result<()> {
     let server = MockServer::start().await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -365,7 +364,7 @@ async fn dynamic_tool_call_round_trip_sends_text_content_items_to_model() -> Res
     ];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -595,7 +594,7 @@ async fn start_function_dynamic_tool_call(call_id: &str) -> Result<PendingDynami
     ];
     let server = create_mock_responses_server_sequence_unchecked(response_sequence).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let config = load_default_config_for_test(&codex_home).await;
     let mut model_info =

@@ -96,6 +96,8 @@ impl VerifiedKnowledgeGenerationV2 {
 
     /// Budgeted external query. Exhaustion returns no partial receipt.
     /// Generation validation and index construction remain separate owner work.
+    /// Result hashing is also separate; the support budget does not bound total CPU
+    /// time or memory use.
     pub fn query_relations_external(
         &self,
         query: KnowledgeRelationQueryV2,

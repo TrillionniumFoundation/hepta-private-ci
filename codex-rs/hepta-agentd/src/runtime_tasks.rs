@@ -331,6 +331,7 @@ impl RuntimeTasks {
             AgentdError::GenerationFenced(_)
                 | AgentdError::Fleet(_)
                 | AgentdError::ProductionWriter(_)
+                | AgentdError::ProductionOwnerShutdown { .. }
         ) {
             return Err(error);
         }

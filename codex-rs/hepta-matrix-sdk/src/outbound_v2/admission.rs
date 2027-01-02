@@ -20,6 +20,12 @@ pub(super) struct ClaimAdmission<'claim, 'context, T: ?Sized, A: ?Sized> {
     pub(super) stats: &'context mut OutboxDispatchStats,
 }
 
+/// Per-pass send budget and clock used by terminal-first admission.
+pub(super) struct AdmissionContext<'clock> {
+    pub(super) max_attempts: u64,
+    pub(super) clock: &'clock DispatchClock,
+}
+
 pub(super) async fn admit_claim<
     'claim,
     T: MatrixOutboundTransport + ?Sized,

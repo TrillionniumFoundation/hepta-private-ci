@@ -195,7 +195,7 @@ fn legacy_consumers_cannot_drop_reserved_decision_ancestry() {
             outcome_id: id("outcome"),
             episode_id: id("run"),
             observer_id: id("independent-observer"),
-            value: FixedQ32::from_raw(1),
+            value: FixedQ32::from_raw(/*raw*/ 1),
             finality: OutcomeFinality::Terminal,
             support_digest: digest("outcome-support"),
         })),
@@ -245,7 +245,7 @@ fn reserved_decision_codec_is_bounded_and_rejects_recursive_or_wrong_nested_tags
     bad[domain + 1..domain + 5].copy_from_slice(&u32::MAX.to_be_bytes());
     assert!(crate::durable_codec::decode_event(&bad).is_err());
     let mut trailing = encoded;
-    trailing.push(0);
+    trailing.push(/*value*/ 0);
     assert!(crate::durable_codec::decode_event(&trailing).is_err());
 }
 
@@ -257,7 +257,7 @@ fn durable_reserved_decision_recovers_exact_anchors_without_new_execution_author
     let path = FixtureFile(std::env::temp_dir().join(format!(
         "hepta-reserved-decision-{}-{}",
         std::process::id(),
-        NEXT_FILE.fetch_add(1, Ordering::Relaxed)
+        NEXT_FILE.fetch_add(/*val*/ 1, Ordering::Relaxed)
     )));
     let file = OpenOptions::new()
         .create_new(true)

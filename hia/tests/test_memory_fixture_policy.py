@@ -37,6 +37,11 @@ class MemoryFixtureSelectionTests(unittest.TestCase):
         retained = self.repo / policy.ORIGINAL_INVENTORY
         retained.parent.mkdir(parents=True)
         retained.write_bytes(original.read_bytes())
+        for view in policy.ORIGINAL_SOURCE_VIEWS.values():
+            view_source = Path(__file__).resolve().parents[2] / view["path"]
+            view_target = self.repo / view["path"]
+            view_target.parent.mkdir(parents=True, exist_ok=True)
+            view_target.write_bytes(view_source.read_bytes())
         cases = json.loads(original.read_bytes())["cases"]
         self.ordinary = next(row["name"] for row in cases
                              if not row["ignored"] and row["name"] not in policy.HELPERS)
@@ -90,7 +95,7 @@ class MemoryFixtureSelectionTests(unittest.TestCase):
             "bytes": 102753,
             "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
         })
-        data = (self.repo / name).read_bytes()
+        data = policy.original_source_view(self.repo, name)
         self.assertGreater(len(data), original["bytes"])
         self.assertEqual(hashlib.sha256(data[:original["bytes"]]).hexdigest(),
                          original["sha256"])
@@ -217,6 +222,83 @@ class MemoryFixtureSelectionTests(unittest.TestCase):
         path.write_bytes(path.read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, "original compiled memory inventory changed"):
             self.selection()
+
+
+    def test_inverse_recovers_exact_reviewed_full_source_without_writing_current(self):
+        name = "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs"
+        current = (self.repo / name).read_bytes()
+        restored = policy.original_source_view(self.repo, name)
+        self.assertEqual(len(restored), 103188)
+        self.assertEqual(hashlib.sha256(restored).hexdigest(),
+                         "4867b2200c892a5b55aabbe6f97f8920a37fc7616e5303b2488b8df58a717fcc")
+        self.assertEqual((self.repo / name).read_bytes(), current)
+        self.assertNotEqual(restored, current)
+
+    def test_changed_or_truncated_inverse_manifest_is_rejected(self):
+        name = "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs"
+        path = self.repo / policy.ORIGINAL_SOURCE_VIEWS[name]["path"]
+        original = path.read_bytes()
+        for changed in (original + b" ", original[:-1]):
+            with self.subTest(bytes=len(changed)):
+                path.write_bytes(changed)
+                with self.assertRaisesRegex(ValueError, "original memory fixture prefix changed"):
+                    self.selection()
+        path.write_bytes(original)
+
+    def test_renewed_manifest_hash_cannot_admit_wrong_path_or_source_identity(self):
+        name = "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs"
+        record = policy.ORIGINAL_SOURCE_VIEWS[name]
+        path = self.repo / record["path"]
+        original = path.read_bytes()
+        variants = []
+        for field, replacement in (("path", "codex-rs/foreign.rs"),
+                                   ("native_qualification_transferred", True)):
+            changed = json.loads(original)
+            changed[field] = replacement
+            variants.append(changed)
+        changed = json.loads(original)
+        changed["current"]["bytes"] -= 1
+        variants.append(changed)
+        changed = json.loads(original)
+        changed["original"]["sha256"] = "0" * 64
+        variants.append(changed)
+        for changed in variants:
+            encoded = json.dumps(changed).encode()
+            path.write_bytes(encoded)
+            records = {**policy.ORIGINAL_SOURCE_VIEWS, name: {
+                **record, "manifest_sha256": hashlib.sha256(encoded).hexdigest()}}
+            with patch.object(policy, "ORIGINAL_SOURCE_VIEWS", records):
+                with self.assertRaisesRegex(ValueError, "original memory fixture prefix changed"):
+                    self.selection()
+        path.write_bytes(original)
+
+    def test_renewed_manifest_hash_cannot_admit_changed_or_overlapping_inverse_spans(self):
+        name = "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs"
+        record = policy.ORIGINAL_SOURCE_VIEWS[name]
+        path = self.repo / record["path"]
+        original = path.read_bytes()
+        variants = []
+        changed = json.loads(original)
+        changed["changes"][0]["current_lines"] = ["changed current span"]
+        variants.append(changed)
+        changed = json.loads(original)
+        changed["changes"].insert(1, copy.deepcopy(changed["changes"][0]))
+        variants.append(changed)
+        changed = json.loads(original)
+        changed["changes"][0]["current_start"] = True
+        variants.append(changed)
+        changed = json.loads(original)
+        changed["changes"][0]["original_lines"] = ["changed historical source"]
+        variants.append(changed)
+        for changed in variants:
+            encoded = json.dumps(changed).encode()
+            path.write_bytes(encoded)
+            records = {**policy.ORIGINAL_SOURCE_VIEWS, name: {
+                **record, "manifest_sha256": hashlib.sha256(encoded).hexdigest()}}
+            with patch.object(policy, "ORIGINAL_SOURCE_VIEWS", records):
+                with self.assertRaisesRegex(ValueError, "original memory fixture prefix changed"):
+                    self.selection()
+        path.write_bytes(original)
 
 
 if __name__ == "__main__":

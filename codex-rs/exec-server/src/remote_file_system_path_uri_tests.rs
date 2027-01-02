@@ -111,7 +111,7 @@ async fn authorized_reads_use_cached_capability_and_preserve_wire_authority() {
     for _ in 0..2 {
         assert_eq!(
             file_system
-                .read_file_bounded_authorized(&path, &sandbox, 4)
+                .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
                 .await
                 .expect("authorized read"),
             b"data"
@@ -149,7 +149,7 @@ async fn authorized_reads_reject_oversized_and_invalid_responses() {
         "invalid remote authorized read data",
     ] {
         let error = file_system
-            .read_file_bounded_authorized(&path, &sandbox, 4)
+            .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
             .await
             .expect_err("invalid remote response must fail closed");
         assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
@@ -171,7 +171,7 @@ async fn authorized_reads_fail_closed_for_legacy_or_disabled_capability() {
 
     for _ in 0..2 {
         let error = file_system
-            .read_file_bounded_authorized(&path, &sandbox, 4)
+            .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
             .await
             .expect_err("missing capability must fail closed");
         assert_eq!(error.kind(), std::io::ErrorKind::Unsupported);
@@ -194,7 +194,7 @@ async fn authorized_reads_fail_closed_for_explicit_false_capability_on_fresh_con
 
     for _ in 0..2 {
         let error = file_system
-            .read_file_bounded_authorized(&path, &sandbox, 4)
+            .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
             .await
             .expect_err("explicit false capability must fail closed");
         assert_eq!(error.kind(), std::io::ErrorKind::Unsupported);
@@ -236,7 +236,7 @@ async fn authorized_read_redacts_all_remote_server_errors() {
 
     for (_, expected_kind) in cases {
         let error = file_system
-            .read_file_bounded_authorized(&path, &sandbox, 4)
+            .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
             .await
             .expect_err("remote error must fail closed");
         assert_eq!(error.kind(), expected_kind);
@@ -290,7 +290,7 @@ async fn authorized_read_recognized_metadata_survives_framed_rpc_without_fallbac
 
     for (_, _, expected_kind, expected_message) in cases {
         let error = file_system
-            .read_file_bounded_authorized(&path, &sandbox, 4)
+            .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
             .await
             .expect_err("recognized error metadata must not return bytes");
         assert_eq!(
@@ -419,7 +419,7 @@ async fn authorized_read_unrecognized_metadata_keeps_legacy_errors_without_read_
 
     for (_, _, expected_kind, expected_message) in cases {
         let error = file_system
-            .read_file_bounded_authorized(&path, &sandbox, 4)
+            .read_file_bounded_authorized(&path, &sandbox, /*max_bytes*/ 4)
             .await
             .expect_err("unrecognized error metadata must not return bytes");
         assert_eq!(

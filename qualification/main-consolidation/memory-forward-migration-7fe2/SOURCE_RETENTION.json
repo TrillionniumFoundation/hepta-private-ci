@@ -1,0 +1,157 @@
+{
+  "schema": "rust-history-source-retention/v1",
+  "reviewed_current_base": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+  "reviewed_current_tree": "fa20758aebb550831dd400d6cea45a61be077d91",
+  "original_tip": "7fe2d90bbbad91b4498241bf92bd6bace03dbc85",
+  "original_parents": [
+    "a2fb6e621787cdb9230dfd1350f82fb281d4ec91"
+  ],
+  "new_original_nodes": [
+    "7fe2d90bbbad91b4498241bf92bd6bace03dbc85"
+  ],
+  "original_change": {
+    "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+    "before_blob": "b5462745d335c2115144ddc161d242b3205fdc06",
+    "after_blob": "8d6c50dc01241e5c080ea3be1a949a0597853a4e",
+    "before_sha256": "a4199940540f6deca0d1765e87596a23c302f78894e6402f854753b8af40a4d9",
+    "after_sha256": "e37bd6ff14ce3155533c9a74953f02b702accd53d3dc22ab5c310db2f25263f9",
+    "description": "The sole source edit expands the V2 fixture migration ledger expectation from 1..14 to its original compiled lineage 1..16."
+  },
+  "current_disposition": {
+    "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+    "blob": "e201c51d7a4a5dbaa779e31201e5dad0afb9ebe8",
+    "sha256": "3cf3f193b641ab99c12d041382707d4d725d10f8b08f6f444a1415a200902f69",
+    "action": "Keep the entire current source; no Rust source overlay is required.",
+    "reason": "Current fixture checks ordered successful lineage 1..18, preserves the original memory/citation/head and legacy-projection assertions, and adds exact shared-experience migration/schema/immutability checks. Original pre-boundary migration 0016 is byte-exact current0018; current0016 atomic semantic commits and current0017 destination terminal proof remain intact.",
+    "current_further_changes": "If 719 introduces migration0019 before composition, retain that newer complete fixture expectation and its schema/oracle changes; this index does not request writing the frozen b19 source back over the new lineage."
+  },
+  "migration_path_binding": [
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0001_cognitive_plane.sql",
+      "original_blob": "1663c269ae7b62667d007fae7cb76a023e9c36ab",
+      "current_path": "codex-rs/hepta-memory/migrations/0001_cognitive_plane.sql",
+      "current_blob": "1663c269ae7b62667d007fae7cb76a023e9c36ab",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0002_memory_federation.sql",
+      "original_blob": "6d1ea6616147946a906ff99ce7a15ea311ab9d49",
+      "current_path": "codex-rs/hepta-memory/migrations/0002_memory_federation.sql",
+      "current_blob": "6d1ea6616147946a906ff99ce7a15ea311ab9d49",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0003_cognitive_kg_revision_facts.sql",
+      "original_blob": "0604d43310d45f997225141e7b057f2b1b467a32",
+      "current_path": "codex-rs/hepta-memory/migrations/0003_cognitive_kg_revision_facts.sql",
+      "current_blob": "0604d43310d45f997225141e7b057f2b1b467a32",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0004_local_compact_events.sql",
+      "original_blob": "7a86650dc53cd631c36e3068e1e196638170277f",
+      "current_path": "codex-rs/hepta-memory/migrations/0004_local_compact_events.sql",
+      "current_blob": "7a86650dc53cd631c36e3068e1e196638170277f",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0005_local_lease_outbox.sql",
+      "original_blob": "e740740ad241685c6118924dcfa25ead14eb63c4",
+      "current_path": "codex-rs/hepta-memory/migrations/0005_local_lease_outbox.sql",
+      "current_blob": "e740740ad241685c6118924dcfa25ead14eb63c4",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0006_compact_fence_epochs.sql",
+      "original_blob": "f9beb2c7934311d90411282f0778ca59f7c0c45b",
+      "current_path": "codex-rs/hepta-memory/migrations/0006_compact_fence_epochs.sql",
+      "current_blob": "f9beb2c7934311d90411282f0778ca59f7c0c45b",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0007_local_lease_compact_binding.sql",
+      "original_blob": "ec3aa77dd08067904ac72e9c1624024ed3bd1d91",
+      "current_path": "codex-rs/hepta-memory/migrations/0007_local_lease_compact_binding.sql",
+      "current_blob": "ec3aa77dd08067904ac72e9c1624024ed3bd1d91",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0008_h7_trajectory_events.sql",
+      "original_blob": "037e0edcc3ed3d72f8ddbb89ec5231480fba4e88",
+      "current_path": "codex-rs/hepta-memory/migrations/0008_h7_trajectory_events.sql",
+      "current_blob": "037e0edcc3ed3d72f8ddbb89ec5231480fba4e88",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0009_h7_trajectory_observation_guard.sql",
+      "original_blob": "a42f62de7bde2af2a184e7a7b6629669851426ac",
+      "current_path": "codex-rs/hepta-memory/migrations/0009_h7_trajectory_observation_guard.sql",
+      "current_blob": "a42f62de7bde2af2a184e7a7b6629669851426ac",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0010_logical_turn_registry.sql",
+      "original_blob": "16a0aec7def811acba72102f3c51a4eb6b73015a",
+      "current_path": "codex-rs/hepta-memory/migrations/0010_logical_turn_registry.sql",
+      "current_blob": "16a0aec7def811acba72102f3c51a4eb6b73015a",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+      "original_blob": "918195da1b30ce7ebb432df54a7bc247f5154a63",
+      "current_path": "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+      "current_blob": "918195da1b30ce7ebb432df54a7bc247f5154a63",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+      "original_blob": "b8d06d5ca867f6d5b32d78f5276f9a1b4f11f5cc",
+      "current_path": "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+      "current_blob": "b8d06d5ca867f6d5b32d78f5276f9a1b4f11f5cc",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+      "original_blob": "17fb37aafb2d8576a1d298b1ee6b43c29d94ebc1",
+      "current_path": "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+      "current_blob": "17fb37aafb2d8576a1d298b1ee6b43c29d94ebc1",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0014_kg_incremental_generation_storage.sql",
+      "original_blob": "1a78321beb35e3a927d2c4c06f883c0647aeef3b",
+      "current_path": "codex-rs/hepta-memory/migrations/0014_kg_incremental_generation_storage.sql",
+      "current_blob": "1a78321beb35e3a927d2c4c06f883c0647aeef3b",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0015_shared_experience_use.sql",
+      "original_blob": "7aba239af63d28dc9c357d1a16e7f34fdb2b5dcc",
+      "current_path": "codex-rs/hepta-memory/migrations/0015_shared_experience_use.sql",
+      "current_blob": "7aba239af63d28dc9c357d1a16e7f34fdb2b5dcc",
+      "exact_mode_and_bytes": true
+    },
+    {
+      "original_path": "codex-rs/hepta-memory/migrations/0016_operation_pre_boundary_rejections.sql",
+      "original_blob": "02a520702c523ef8e4fe39c2212027dbfb9a79f5",
+      "current_path": "codex-rs/hepta-memory/migrations/0018_operation_pre_boundary_rejections.sql",
+      "current_blob": "02a520702c523ef8e4fe39c2212027dbfb9a79f5",
+      "exact_mode_and_bytes": true
+    }
+  ],
+  "retention": {
+    "original_versions": "Preserved by the genuine original commit/parent objects, not transplanted over the stronger current source.",
+    "source_execution": "No SQL, test, fixture, process crash control, model, build or formatter was run by this static review.",
+    "scope": "One original node. The 281 heads/284 branch names from the frozen catalog are downstream coverage context, not approved or reviewed descendants."
+  },
+  "guard_binding": {
+    "all_original_ancestors": 33913,
+    "all_original_ancestor_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "sets_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221"
+  }
+}

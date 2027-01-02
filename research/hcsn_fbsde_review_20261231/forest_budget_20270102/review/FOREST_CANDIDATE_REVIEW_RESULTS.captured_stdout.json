@@ -1,0 +1,181 @@
+{
+  "candidate_sha256": {
+    "budget_messages.py": "dc091b4f7504fbea6747c948bf6339eb24829ff0091c25daffd65bd8e67f9023",
+    "forest_budget_feedback.py": "61971950d7b8a7d16b7743d4cc943c0ab901074ce3e9c00a2c3dea7eb4accdaf"
+  },
+  "engine_independent_enumeration": {
+    "cases": 120,
+    "checks": 2467,
+    "max_scaled_error": "2.94180022702567698337157595499e-16"
+  },
+  "facade_existing_reference": {
+    "cases": 16,
+    "checks": 496,
+    "max_scaled_error": 3.769734400197764e-16
+  },
+  "history_boundaries": {
+    "history_checks": [
+      {
+        "elapsed": 0.25,
+        "phase": "refractory",
+        "history_count": 65,
+        "max_reference_error": 2.256328204095763e-16
+      },
+      {
+        "elapsed": 1.25,
+        "phase": "active",
+        "history_count": 65,
+        "max_reference_error": 3.939099060426241e-17
+      },
+      {
+        "elapsed": 1.5,
+        "phase": "active",
+        "history_count": 65,
+        "max_reference_error": 0.0
+      }
+    ],
+    "hit_boundary_approach": [
+      {
+        "gap": 0.0078125,
+        "value_gluing_error": 0.002304022254279392,
+        "risk_gluing_error": 0.00012007136779151883
+      },
+      {
+        "gap": 0.00390625,
+        "value_gluing_error": 0.001155224673471178,
+        "risk_gluing_error": 5.98964288326051e-05
+      },
+      {
+        "gap": 0.001953125,
+        "value_gluing_error": 0.000578416237513979,
+        "risk_gluing_error": 2.9913350562009444e-05
+      },
+      {
+        "gap": 0.0009765625,
+        "value_gluing_error": 0.00028940915325770256,
+        "risk_gluing_error": 1.494795312041719e-05
+      }
+    ],
+    "release_boundary_approach": [
+      {
+        "gap": 0.0078125,
+        "value_gluing_error": 0.0003918808253542405,
+        "risk_gluing_error": 3.165380476455315e-06
+      },
+      {
+        "gap": 0.00390625,
+        "value_gluing_error": 0.00019541264208444709,
+        "risk_gluing_error": 1.5785822763333957e-06
+      },
+      {
+        "gap": 0.001953125,
+        "value_gluing_error": 9.757492380590982e-05,
+        "risk_gluing_error": 7.882682443970113e-07
+      },
+      {
+        "gap": 0.0009765625,
+        "value_gluing_error": 4.875468043352704e-05,
+        "risk_gluing_error": 3.938789084091676e-07
+      }
+    ]
+  },
+  "issues": {
+    "tiny_fees_and_duals": [
+      {
+        "hit_cost": 0.0,
+        "dual": 0.0,
+        "forest_log_h": 0.0,
+        "existing_log_h": 0.0,
+        "forest_original_value": 0.0,
+        "existing_original_value": 0.0,
+        "existing_entropy_objective": 0.0,
+        "forest_control": 0.0,
+        "existing_control": 0.0
+      },
+      {
+        "hit_cost": 1e-30,
+        "dual": 0.0,
+        "forest_log_h": 0.0,
+        "existing_log_h": -5.904530586516605e-31,
+        "forest_original_value": 0.0,
+        "existing_original_value": 5.904530586516605e-31,
+        "existing_entropy_objective": 5.904530586516605e-31,
+        "forest_control": 6.3130716559728476e-31,
+        "existing_control": 6.3130716559728476e-31
+      },
+      {
+        "hit_cost": 1e-20,
+        "dual": 0.0,
+        "forest_log_h": 0.0,
+        "existing_log_h": -5.904530586516604e-21,
+        "forest_original_value": 0.0,
+        "existing_original_value": 5.904530586516604e-21,
+        "existing_entropy_objective": 5.904530586516604e-21,
+        "forest_control": 6.313071655972847e-21,
+        "existing_control": 6.313071655972847e-21
+      },
+      {
+        "hit_cost": 1e-12,
+        "dual": 0.0,
+        "forest_log_h": -5.904166044956582e-13,
+        "existing_log_h": -5.904530586515395e-13,
+        "forest_original_value": 5.904166044956582e-13,
+        "existing_original_value": 5.904530586515395e-13,
+        "existing_entropy_objective": 5.904530586515395e-13,
+        "forest_control": 6.313071655973418e-13,
+        "existing_control": 6.313071655973418e-13
+      },
+      {
+        "hit_cost": 0.0,
+        "dual": 1e-20,
+        "forest_log_h": 0.0,
+        "existing_log_h": -5.904530586516604e-21,
+        "forest_original_value": -5.904530586516604e-21,
+        "existing_original_value": 0.0,
+        "existing_entropy_objective": 1.2090912209027964e-41,
+        "forest_control": 6.313071655972847e-21,
+        "existing_control": 6.313071655972847e-21
+      },
+      {
+        "hit_cost": 0.0,
+        "dual": 1e-12,
+        "forest_log_h": -5.904166044956582e-13,
+        "existing_log_h": -5.904530586515395e-13,
+        "forest_original_value": -3.6454155760383886e-17,
+        "existing_original_value": 1.2086611245434254e-25,
+        "existing_entropy_objective": 1.2090912209029423e-25,
+        "forest_control": 6.313071655973418e-13,
+        "existing_control": 6.313071655973418e-13
+      }
+    ],
+    "memory_budget_scope": {
+      "max_coefficients": 1,
+      "reported_stored": 1,
+      "live_cache_coefficients": 1,
+      "live_distribution_coefficients": 1,
+      "live_outside_coefficients": 1
+    },
+    "star_work": [
+      {
+        "nodes": 8,
+        "work": 597,
+        "messages": 15
+      },
+      {
+        "nodes": 16,
+        "work": 2229,
+        "messages": 31
+      },
+      {
+        "nodes": 32,
+        "work": 8565,
+        "messages": 63
+      },
+      {
+        "nodes": 64,
+        "work": 33525,
+        "messages": 127
+      }
+    ]
+  }
+}

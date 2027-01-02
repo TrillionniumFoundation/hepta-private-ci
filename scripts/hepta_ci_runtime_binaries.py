@@ -8,8 +8,10 @@ from pathlib import Path
 
 # These edges are runtime calls, not Cargo dependencies. Keep them explicit:
 # core/tests/{common,suite}, app-server/tests/suite/v2, rmcp-client's remote
-# transport support, tui/tests/suite, and infer-worker-host's native test.
+# transport support, tui/tests/suite, Agentd process fixtures, infer-worker-host,
+# and arg0 preflight.
 REQUIREMENTS = {
+    "codex-arg0": ("test_arg0_preflight",),
     "codex-core": (
         "codex",
         "codex-code-mode-host",
@@ -19,11 +21,25 @@ REQUIREMENTS = {
     "codex-app-server": ("codex", "codex-code-mode-host", "test_stdio_server"),
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
+    "codex-hepta-agentd": (
+        "codex",
+        "codex-hepta-agentd",
+        "hepta-authority-host",
+        "hepta-dev-memory-owner",
+        "hepta-infer-worker",
+        "hepta-joint-propose",
+    ),
     "codex-hepta-infer-worker-host": ("codex",),
 }
 OWNERS = {
+    "test_arg0_preflight": ("codex-arg0", "arg0"),
     "codex": ("codex-cli", "cli"),
     "codex-code-mode-host": ("codex-code-mode-host", "code-mode-host"),
+    "codex-hepta-agentd": ("codex-hepta-agentd", "hepta-agentd"),
+    "hepta-authority-host": ("codex-hepta-agentd", "hepta-agentd"),
+    "hepta-dev-memory-owner": ("codex-hepta-agentd", "hepta-agentd"),
+    "hepta-infer-worker": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
+    "hepta-joint-propose": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),
 }
@@ -196,6 +212,9 @@ def test_environment(artifacts, packages, inherited):
         name = artifact["target"]
         for key in {name, name.replace("-", "_")}:
             environment[f"CARGO_BIN_EXE_{key}"] = str(path)
-        if name == "codex" and "codex-hepta-infer-worker-host" in packages:
+        if name == "codex" and (
+            "codex-hepta-agentd" in packages
+            or "codex-hepta-infer-worker-host" in packages
+        ):
             environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(path)
     return environment

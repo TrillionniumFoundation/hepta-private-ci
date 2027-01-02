@@ -43,7 +43,7 @@ jobs:
       - name: Install pinned Rust toolchain
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
-          toolchain: 1.96.0
+          toolchain: "1.96.0"
           components: clippy,rustfmt,llvm-tools-preview
 
       - name: Bind exact source
@@ -245,7 +245,7 @@ jobs:
       - name: Install pinned Rust toolchain
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
-          toolchain: 1.96.0
+          toolchain: "1.96.0"
           components: clippy,rustfmt
 
       - name: Materialize ordered-parent synthetic merge
@@ -407,7 +407,7 @@ jobs:
       - name: Install pinned Rust toolchain
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
-          toolchain: 1.96.0
+          toolchain: "1.96.0"
           components: llvm-tools-preview
 
       - name: Bind exact source and production surface

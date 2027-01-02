@@ -40,7 +40,7 @@ const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs
 async fn turn_steer_requires_active_turn() -> Result<()> {
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
 
     let server = create_mock_responses_server_sequence(vec![]).await;
     write_mock_responses_config_toml_with_chatgpt_base_url(
@@ -120,7 +120,7 @@ async fn turn_steer_rejects_oversized_text_input() -> Result<()> {
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let working_directory = tmp.path().join("workdir");
     std::fs::create_dir(&working_directory)?;
 
@@ -233,7 +233,7 @@ async fn turn_steer_returns_active_turn_id() -> Result<()> {
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let working_directory = tmp.path().join("workdir");
     std::fs::create_dir(&working_directory)?;
 
@@ -367,7 +367,7 @@ async fn turn_steer_rejects_context_only_input_without_merging_context() -> Resu
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let working_directory = tmp.path().join("workdir");
     std::fs::create_dir(&working_directory)?;
 

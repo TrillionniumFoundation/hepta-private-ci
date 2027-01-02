@@ -444,6 +444,13 @@ async fn actual_provider_delivery_does_not_turn_cold_objective_recovery_into_tas
             observed_unix_ms: 10,
         })
         .expect("original actual terminal writer");
+    let mut compaction_attempt = owner.state.lock().expect("original prompt state").clone();
+    let before_compaction = compaction_attempt.clone();
+    assert!(matches!(
+        super::super::settlement::compact_oldest_complete_turn(&mut compaction_attempt),
+        Err(AgentdPromptRuntimeError::CapacityExceeded)
+    ));
+    assert_eq!(compaction_attempt, before_compaction);
     let terminal = codex_hepta_contracts::ProviderInvocationReceipt::new(
         fixture.intent.clone(),
         codex_hepta_contracts::ProviderTerminal::Completed {

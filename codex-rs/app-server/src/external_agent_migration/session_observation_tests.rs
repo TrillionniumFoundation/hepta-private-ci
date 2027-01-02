@@ -160,7 +160,7 @@ fn default_and_declined_imports_keep_display_path_without_observation_limits() {
         session.clone(),
         SessionMetadataMode::Embedded,
         context(),
-        None,
+        /*host*/ None,
     )
     .expect("default display")
     .expect("pending default");

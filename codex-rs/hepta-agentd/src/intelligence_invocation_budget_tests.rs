@@ -5,7 +5,7 @@ use super::*;
 #[tokio::test(flavor = "current_thread")]
 async fn published_invocation_budget_counts_provider_time_and_retains_one_permit() {
     let root = tempfile::tempdir().expect("private authority root");
-    let runner = AgentdIntelligenceProductRunnerV1::new(
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
         root.path().join("authority.json"),
         authority_verifier(),
     )
@@ -25,8 +25,9 @@ async fn published_invocation_budget_counts_provider_time_and_retains_one_permit
         runner.worker_slots.available_permits(),
         MAX_CANONICAL_OWNER_WORKERS - 1
     );
-    let worker = tokio::task::spawn_blocking(move || budget);
-    let budget = AgentdIntelligenceProductRunnerV1::await_owner_work(deadline, worker)
+    let retained_capacity = std::sync::Arc::clone(&budget.permit);
+    let budget = runner
+        .run_reserved_owner_work_until(deadline.into_std(), retained_capacity, move || Ok(budget))
         .await
         .expect("provider phase retains its permit");
     assert_eq!(
@@ -48,7 +49,7 @@ async fn published_invocation_budget_counts_provider_time_and_retains_one_permit
 #[test]
 fn expired_published_objective_never_reserves_a_provider_worker() {
     let root = tempfile::tempdir().expect("private authority root");
-    let runner = AgentdIntelligenceProductRunnerV1::new(
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
         root.path().join("authority.json"),
         authority_verifier(),
     )

@@ -134,11 +134,19 @@ impl DurableInferenceControl {
         let encoded = encode(&event)?;
         // Keep the original native dispatch/output headroom, and leave space
         // for the bounded response before asking the external Observer.
+        let generation_reserved = self.generation.reserved_bytes()?;
+        let other_reserved = self
+            .features
+            .pending_response_bytes()
+            .checked_add(self.material.pending_completion_bytes())
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .ok_or(Error::ArithmeticOverflow)?;
         super::journal_budget::Budget {
             journal_bytes: self.journal_bytes,
             encoded_bytes: encoded.len() as u64,
             capture_reserved_bytes: self.capture.pending_response_bytes(),
-            neuron_reserved_bytes: self.neuron.pending_receipt_bytes(),
+            neuron_reserved_bytes: other_reserved,
             new_response_reserved_bytes: RESPONSE_RESERVE_BYTES,
             dispatch_output_headroom_bytes: 2 * super::MAX_JOURNAL_LINE_BYTES as u64,
             maximum_line_bytes: u64::MAX,
@@ -209,7 +217,7 @@ impl DurableInferenceControl {
         Ok(Some(record))
     }
 
-    fn require_capture_writer(&self) -> Result<(), Error> {
+    pub(super) fn require_capture_writer(&self) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -235,7 +243,11 @@ impl DurableInferenceControl {
         next.apply(event, &self.native.records)?;
         // The existing append implementation owns write/flush/sync and poisons
         // this same control owner after any uncertain persistence failure.
-        self.append_with_capture_budget(&encoded, next.pending_response_bytes())?;
+        self.append_with_optional_budgets(
+            &encoded,
+            next.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+        )?;
         self.capture = next;
         self.capture
             .records

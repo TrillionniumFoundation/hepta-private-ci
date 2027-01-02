@@ -8,6 +8,7 @@ use codex_hepta_contracts::AgentId;
 
 use crate::CognitiveContextItem;
 
+use super::CognitiveRankModel;
 use super::PinnedCognitiveRanker;
 use super::cognitive_action_id;
 use super::cognitive_sensor_id;
@@ -34,20 +35,25 @@ impl PinnedCognitiveRanker {
         }
         let sensor = cognitive_sensor_id(query)?;
         self.with_current(|| {
+            // Neural scores cannot supply the original typed tabular value pin.
+            // Observe the original CURRENT/selection guard before abstaining.
+            let CognitiveRankModel::Tabular(model, model_pin) = &self.model else {
+                return Ok(None);
+            };
             let mut predictions = Vec::with_capacity(items.len());
             for window in items.chunks(512) {
                 let actions = window
                     .iter()
                     .map(cognitive_action_id)
                     .collect::<Result<Vec<_>, _>>()?;
-                match self.model.predict_batch(&sensor, &actions) {
+                match model.predict_batch(&sensor, &actions) {
                     Ok(values) => predictions.extend(values),
                     Err(TabularPayloadError::UnsupportedCell) => return Ok(None),
                     Err(error) => return Err(error.to_string()),
                 }
             }
             Ok(Some(CognitiveRankPredictionsV1 {
-                model_pin: self.model_pin.clone(),
+                model_pin: model_pin.clone(),
                 predictions,
             }))
         })

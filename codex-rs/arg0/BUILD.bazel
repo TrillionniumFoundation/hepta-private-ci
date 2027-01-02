@@ -4,6 +4,7 @@ load("//bazel/rules:hia_gnu_consumers.bzl", "hia_gnu_crate")
 codex_rust_crate(
     name = "arg0",
     crate_name = "codex_arg0",
+    unit_test_extra_binaries = [":test_arg0_preflight"],
 )
 
 hia_gnu_crate(role = "arg0")

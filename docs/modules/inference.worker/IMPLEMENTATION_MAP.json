@@ -39,7 +39,7 @@
       "nativeSymbol": "pub fn load_model(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
       "sourcePathExists": true,
-      "sourceBlob": "7404e20f3871aee3540f78aa822352a93d28b121"
+      "sourceBlob": "26f202b4b9fb99a0c2047de453afd353dea1f61d"
     },
     {
       "designOperation": "run",
@@ -83,7 +83,7 @@
       "nativeSymbol": "pub async fn run(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "6e3b59dc374cd4b23e950fe39ccda816cfe9ec46"
+      "sourceBlob": "f104ff6467e6a1434aa716629c15409d1ab8df1e"
     },
     {
       "designOperation": "unload",
@@ -107,7 +107,7 @@
       "nativeSymbol": "pub fn unload_model(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
       "sourcePathExists": true,
-      "sourceBlob": "7404e20f3871aee3540f78aa822352a93d28b121"
+      "sourceBlob": "26f202b4b9fb99a0c2047de453afd353dea1f61d"
     },
     {
       "operation": "retained_retrieval_outcome_relation",
@@ -127,12 +127,16 @@
         {
           "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
           "symbol": "Request::HistoricalDecision {",
-          "ownerModule": "runtime.agentd"
+          "ownerModule": "runtime.agentd",
+          "buildTarget": "codex-hepta-agentd",
+          "role": "supporting_algorithm"
         },
         {
           "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
           "symbol": "Request::HistoricalOutcome {",
-          "ownerModule": "runtime.agentd"
+          "ownerModule": "runtime.agentd",
+          "buildTarget": "codex-hepta-agentd",
+          "role": "supporting_algorithm"
         }
       ],
       "tests": [
@@ -168,28 +172,54 @@
       "delegatedCallees": [
         {
           "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector.rs",
-          "symbol": "pub(super) async fn retain_acknowledged_selector("
+          "symbol": "pub(super) async fn retain_acknowledged_selector(",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs",
-          "symbol": "pub(super) async fn prepare_durable_capture("
+          "symbol": "pub(super) async fn prepare_durable_capture(",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
           "symbol": "pub fn current_native_retrieval_assignment_terminal(",
-          "ownerModule": "inference.control"
+          "ownerModule": "inference.control",
+          "buildTarget": "codex-hepta-infer-core",
+          "role": "supporting_algorithm"
         },
         {
           "path": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
           "symbol": "pub(in crate::shared_terminal_runtime) async fn commit_native_retrieval_terminal(",
-          "ownerModule": "runtime.agentd"
+          "ownerModule": "runtime.agentd",
+          "buildTarget": "codex-hepta-agentd",
+          "role": "supporting_algorithm"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/native_retrieval_learning_tests.rs",
-        "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
-        "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_learning_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
+          "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs",
+          "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "An explicit retrieval capture profile retains the original negotiated serving ACK before dispatch, then requires the actual owner-recorded Started and terminal plus fresh original retrieval-owner evidence before preparing a V2 capture. The ordinary V1 profile and the existing send/abort/terminal authorities remain unchanged. Prepared relation bytes are journaled before the original Observer signatures and existing learning-owner commit; retries reconcile acknowledged capture records without another provider submission or writer. Physical output, retrieval exposure and independent evaluation targets remain distinct facts. The existing infer-worker-host consumer reaches cognitive_context_delivery through Agentd. The hia-native feature continues to forward codex-hepta-agentd/hia-native at that existing Cargo link site; this route does not create a second native owner or grant product qualification.",
       "sourcePathExists": true,
@@ -213,12 +243,22 @@
         {
           "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_grant_proposal_v2.rs",
           "symbol": "NeuronFeatureGrantProposalV2",
-          "role": "source_declaration"
+          "role": "source_declaration",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "The configured Unix final-use client sends the complete versioned neuron.feature.acquire.v2 proposal once, validates the exact response operation, schema, plan binding, grant epoch and deadline, and applies actual revocation updates to the existing verifier. It returns an unclaimed signed grant; the original worker remains the sole claimant. Denied, unsupported, malformed and old-schema responses remain typed failures, with no legacy fallback, signing authority or model execution.",
       "sourcePathExists": true,
@@ -243,28 +283,39 @@
           "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
           "symbol": "pub fn run_authorized<",
           "role": "supporting_algorithm",
-          "ownerModule": "inference.worker"
+          "ownerModule": "inference.worker",
+          "buildTarget": "codex-hepta-infer-worker-host"
         },
         {
           "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
           "symbol": "pub fn begin_neuron_feature(",
           "role": "supporting_algorithm",
-          "ownerModule": "inference.control"
+          "ownerModule": "inference.control",
+          "buildTarget": "codex-hepta-infer-core"
         },
         {
-          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs",
           "symbol": "pub fn record_neuron_feature_observation(",
           "role": "supporting_algorithm",
-          "ownerModule": "inference.control"
+          "ownerModule": "inference.control",
+          "buildTarget": "codex-hepta-infer-core"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Borrow the exact ordinary Assigned control owner, frozen V2 plan and signed grant. The original microbatch worker owns the sole claim, live revocation fence and worker intent; its feature bridge syncs the control intent, rechecks the real deadline after that write, invokes the actual backend, and persists the complete control receipt before the terminal worker metric. Existing facts force reconciliation instead of redispatch. The original reservation and economic settlement remain separate.",
       "sourcePathExists": true,
-      "sourceBlob": "5c9d45924ffa8696f64413b750213ce3d37c0068"
+      "sourceBlob": "aea578de67b1f0d0a6f853a9b2bfc0a38ddf0488"
     },
     {
       "operation": "recover_neuron_feature_v2",
@@ -282,25 +333,35 @@
       "authority": "none",
       "delegatedCallees": [
         {
-          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
-          "symbol": "pub fn neuron_feature_record(",
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs",
+          "symbol": "pub fn neuron_feature_request_record(",
           "role": "supporting_algorithm",
-          "ownerModule": "inference.control"
+          "ownerModule": "inference.control",
+          "buildTarget": "codex-hepta-infer-core"
         },
         {
           "path": "codex-rs/hepta-neuron/src/metrics.rs",
           "symbol": "pub fn recorded_execution(",
           "role": "supporting_algorithm",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "buildTarget": "codex-hepta-neuron"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Reconcile only historical facts from the existing control and worker metrics owners. The complete control receipt must match the original plan/runtime and a terminal worker execution digest with a real preceding dispatch intent. Missing, mismatched, poisoned or partial facts cannot become success or a retry license. Recovery performs no grant acquisition, claim, backend call, append or ordinary-budget release.",
       "sourcePathExists": true,
-      "sourceBlob": "5c9d45924ffa8696f64413b750213ce3d37c0068"
+      "sourceBlob": "aea578de67b1f0d0a6f853a9b2bfc0a38ddf0488"
     },
     {
       "operation": "load_sequence_reader_artifact",
@@ -320,11 +381,17 @@
         {
           "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
           "symbol": "SequenceCellHeadV3",
-          "role": "source_declaration"
+          "role": "source_declaration",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Load the bounded strict Sequence Reader head document from a host-opened regular file, compare the supplied selected digest with the exact bytes read, and validate the original Q24 head parameters and modality. The resulting immutable head retains no pathname and does not reread changed bytes during execution. Byte integrity and numerical compatibility do not establish independent artifact provenance, current selection, permission or learning qualification.",
       "sourcePathExists": true,
@@ -346,8 +413,18 @@
       "authority": "none",
       "delegatedCallees": [],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs::actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
-        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+          "symbol": "actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim",
+          "platform": "linux",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib -E 'test(actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim)'",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "On Linux, boundedly read the actual /proc/self/exe image and compare its digest with the independent protected host selection on every bootstrap. Cache only the observed image bytes; bind the original four source fingerprints and fixed scalar CPU Q24 profile separately. Other platforms reject without source-only fallback. The OS/architecture profile is not unique hardware attestation, and neither executable identity nor PID grants Cell/Circuit or execution authority.",
       "sourcePathExists": true,
@@ -371,22 +448,36 @@
         {
           "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs",
           "symbol": "LoadedSequenceHeadV1",
-          "role": "source_declaration"
+          "role": "source_declaration",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs",
           "symbol": "SequenceReaderRuntimeV1",
-          "role": "source_declaration"
+          "role": "source_declaration",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
           "symbol": "ImmutableFeatureSequenceV3",
-          "role": "source_declaration"
+          "role": "source_declaration",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Bind the already loaded head, original immutable feature sequence and independently selected executable profile without executing them. Preserve the complete original mask, coordinates, identity, content and expiry, the 512-value wire ceiling and protected attention-work limit; do not truncate, pool or widen inputs. The frozen plan retains exact subject, scope, NDU and generation bindings. Expired material may reconstruct historical plans, but every new numerical execution rechecks real-time expiry. The scalar drive/zero-prediction profile, process RSS sample and known logical vector allocations are not a general learned head, model-residency proof or peak-memory measurement.",
       "sourcePathExists": true,
@@ -410,30 +501,42 @@
         {
           "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_acquisition_fence_v2.rs",
           "symbol": "AcquisitionFenceV2",
-          "role": "source_declaration"
+          "role": "source_declaration",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
           "symbol": "pub async fn acquire_neuron_feature_v2(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
           "symbol": "pub fn run_authorized(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
           "symbol": "pub fn recover_neuron_feature_v2(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Use the existing configured authorizer/worker and borrowed Assigned control owner. Before polling the issuer, independently lock and sync the original request acquisition file; then acquire once, reconstruct the same full plan after the await, and dispatch the held numerical provider through the original authorized worker. Exact two-WAL completion returns read-only recovery, while any incomplete acquisition, intent, denial, cancellation or uncertain write remains reconcile-only. The host must retain the same stable file and source/lease/resource authorities. This opt-in composition does not reserve or assign work, settle tokens, activate Agentd, or make the three journals one atomic transaction.",
       "sourcePathExists": true,
-      "sourceBlob": "b9f7b6c39e0fbb4ba7743a6b0c245a178f64d41a"
+      "sourceBlob": "de2162ec60fc5b517b464dc38ed8c37437f63676"
     },
     {
       "operation": "dispatch_prepared_cell_sequence",
@@ -453,39 +556,54 @@
         {
           "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs",
           "symbol": "pub fn freeze_cell_plan(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
           "symbol": "pub fn admit_deferred_step(",
           "role": "supporting_algorithm",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "buildTarget": "codex-hepta-neuron"
         },
         {
           "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
           "symbol": "pub fn sample_deferred_dispatch(",
           "role": "supporting_algorithm",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "buildTarget": "codex-hepta-neuron"
         },
         {
           "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
           "symbol": "pub fn record_deferred_dispatch(",
           "role": "supporting_algorithm",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "buildTarget": "codex-hepta-neuron"
         },
         {
           "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
           "symbol": "async fn run_existing_material<",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Consume the opaque preparation from the existing complete Cell cohort, validate its original encoded input, scope/NDU and the already Assigned ordinary owner, and append original Cell pending state with unknown queue cost before asynchronous acquisition. After both worker/control intents, sample the original Cell clock immediately before real Q24 arithmetic; persist that exact sample after synchronous return even on failure. Only matching original two-WAL readback reaches the original Cell decision/commit. The fixed scalar-axis readout is an explicit new profile, not a relabelled generic receipt; cancellation cannot invent queue cost or authorize redispatch.",
       "sourcePathExists": true,
-      "sourceBlob": "6ffa7664bf85da25822008c4afbe92d12e38bc7d"
+      "sourceBlob": "89d6d9a00c7b06d6d8be9f71c37ac025a36026ea"
     },
     {
       "operation": "recover_cell_sequence",
@@ -505,22 +623,33 @@
         {
           "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
           "symbol": "pub fn recover_neuron_feature_v2(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-hepta-infer-worker-host",
+          "ownerModule": "inference.worker"
         },
         {
           "path": "codex-rs/hepta-neuron/src/cell_population.rs",
           "symbol": "pub fn recover_step(",
           "role": "supporting_algorithm",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "buildTarget": "codex-hepta-neuron"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
-        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-worker-host --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Read only the exact original control/worker numerical facts and hand them to CellPopulationRunV1 recovery under the unchanged cohort, witness and clock epoch. Exact completed Cell retries return the stored receipt without contacting source, issuer or worker. Matching pending work may complete the original Cell decision/commit; missing output or queue measurements remain pending. No source adoption, new grant, model computation, reset or ordinary-budget release is authorized by recovery.",
       "sourcePathExists": true,
-      "sourceBlob": "6ffa7664bf85da25822008c4afbe92d12e38bc7d"
+      "sourceBlob": "89d6d9a00c7b06d6d8be9f71c37ac025a36026ea"
     }
   ],
   "repositoryControlledGaps": [
@@ -563,8 +692,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "e2c6868aecb0c80bca85c475fa89481f8cf5feb5",
-    "tree": "f2072592375600cc0a9c3f46cfb3d521e1b9ef7b"
+    "commit": "a65b667d097836d3085d8374bb2df52187a344ef",
+    "tree": "da827a5832d8e610e7ea254e50284fa25ff1135d"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -621,11 +750,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+      "object": "3224fae78fe9ea748653215e9b85535d4c9a31e0"
     },
     {
       "path": "codex-rs/Cargo.toml",
-      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+      "object": "76dd1866f85108783746b8e80663dca48b04487d"
     },
     {
       "path": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
@@ -633,7 +762,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
-      "object": "fa2d5e16133a52265d01a6c808bfdaef766397b2"
+      "object": "58dbe28f8527150fb746ace727e4663a808c23d7"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
@@ -653,23 +782,27 @@
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_control.rs",
-      "object": "da3d4c863675b56ff838278b3ea7d27753d4e221"
+      "object": "2dbb4ed6058c6f931bd288b9e5e6a06085e38978"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
-      "object": "856cfc10a258a413eed408f12bf590875f7f60dc"
+      "object": "f567478dc307a72757cd53ff70390c4501710bf8"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
-      "object": "bcb764cdb9f11c27fc81d9cc573af25e17850294"
+      "object": "34058a141789f38770b131ab4d18b003a41be340"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs",
+      "object": "c67b3d834ee7991b78680d3ed56a1b37ba5b80d6"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host",
-      "object": "36b6dd160166ff05e2766e3147bcea9e634c8f7d"
+      "object": "a4e1342a1e9ea539cd8dcc802e932d7ef96b02cf"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_behavior_tests.rs",
-      "object": "021e960ca5e9ccb187eab7740b728c815a1857c4"
+      "object": "c380209a699174285c6592d46702353288af9d80"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
@@ -677,7 +810,7 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
-      "object": "6ffa7664bf85da25822008c4afbe92d12e38bc7d"
+      "object": "89d6d9a00c7b06d6d8be9f71c37ac025a36026ea"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs",
@@ -693,7 +826,7 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
-      "object": "7404e20f3871aee3540f78aa822352a93d28b121"
+      "object": "26f202b4b9fb99a0c2047de453afd353dea1f61d"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
@@ -701,15 +834,15 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
-      "object": "ba72b84161f8bbb7241b52abbb4d0b86e3abe3a0"
+      "object": "cacdb08a30e3e3e7dab4b30ed6eae2688ccca754"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
-      "object": "b85e9e1c44c9184a018305deba9d405274c0cbdf"
+      "object": "74ea3dbcd9a44312209f0d6e36def0bb44519891"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
-      "object": "7a0a1b96937a293c83487f42eabe02abaf11fc94"
+      "object": "564c989521eec6128b8db892458aa64b5124dcdc"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs",
@@ -717,11 +850,11 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_learning_tests.rs",
-      "object": "7799f6eee0425a1a02eb95d8673c9f414582f600"
+      "object": "f7add3e0d8b23bd2aefdcf4d1dca95c8ab64d6d8"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector.rs",
-      "object": "7d38b61350d46d81f9a5a07e6d77de73a88113d3"
+      "object": "0a1584178f878eeec66c85226869fdcdf5762cc5"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_selector_tests.rs",
@@ -729,11 +862,11 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
-      "object": "6e3b59dc374cd4b23e950fe39ccda816cfe9ec46"
+      "object": "f104ff6467e6a1434aa716629c15409d1ab8df1e"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
-      "object": "91635575591ada9e413b552d91e1668c25102788"
+      "object": "86ac9e45d98c525be86b4ab1cf7466e47d183bc0"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
@@ -745,15 +878,15 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
-      "object": "5c9d45924ffa8696f64413b750213ce3d37c0068"
+      "object": "aea578de67b1f0d0a6f853a9b2bfc0a38ddf0488"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
-      "object": "91c775a16563eccd35ac9d2f266c817072f1c72c"
+      "object": "5226105f8c3437218fae1c910e42ebbc50186ee6"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
-      "object": "92b4d8dc7bf6585912f41c1da0fe3fb1f387996e"
+      "object": "bed3f678a38f453581526abf3e7eb313a19c16c3"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_grant_proposal_v2.rs",
@@ -777,11 +910,11 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
-      "object": "b9f7b6c39e0fbb4ba7743a6b0c245a178f64d41a"
+      "object": "de2162ec60fc5b517b464dc38ed8c37437f63676"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
-      "object": "e82a107418b01b4db4d8d8b0c1395a5dc8804d9e"
+      "object": "595bf1948e4afaf9656f4d1bf9bed10fb949e6a9"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
@@ -789,7 +922,7 @@
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
-      "object": "86994591b4f87eeb5eab9fb5dc11449f5fff29b2"
+      "object": "95e3c5c377693fbae288af61cf37e9c5552ce1d5"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",

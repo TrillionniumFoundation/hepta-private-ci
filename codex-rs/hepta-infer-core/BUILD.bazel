@@ -9,4 +9,6 @@ codex_rust_crate(
         "//hia:native_reserve_admission_original_fixture",
     ],
     crate_name = "codex_hepta_infer_core",
+    integration_test_use_workspace_launcher = True,
+    unit_test_features = ["qualification-owned-file-read"],
 )

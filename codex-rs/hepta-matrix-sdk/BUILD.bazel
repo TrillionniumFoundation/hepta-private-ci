@@ -4,12 +4,18 @@ load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies
 
 codex_rust_crate(
     name = "hepta-matrix-sdk",
-    compile_data = ["src/sdk_implementation.rs"],
+    compile_data = [
+        "src/sdk_implementation.rs",
+        "src/sdk_session_publication_tests.rs",
+    ],
     crate_name = "codex_hepta_matrix_sdk",
     integration_test_tags = {
         "hepta-matrix-sdk-crypto_store_upgrade-test": ["manual"],
         "hepta-matrix-sdk-synapse_sdk_upgrade-test": ["manual"],
     },
+    # The migration fixture uses the production encrypted-store deadline.
+    # Don't run unrelated test targets alongside its passphrase derivation.
+    test_tags = ["exclusive-if-local"],
 )
 
 # Exercise the existing marker helper directly without enabling the SDK's

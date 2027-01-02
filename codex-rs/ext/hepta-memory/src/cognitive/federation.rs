@@ -42,6 +42,7 @@ use super::secret_like;
 use crate::extension::HeptaMemoryThreadState;
 use crate::framing::digest_many;
 use crate::framing::path_identity_bytes;
+use crate::framing::registered_workspace_path;
 use crate::framing::workspace_digest;
 
 #[path = "combined_digest_table.rs"]
@@ -241,9 +242,11 @@ impl FederatedCognitiveExtension {
             return None;
         }
         let prepared = input.turn_store.get::<PreparedFederatedAttachment>()?;
+        let workspace = registered_workspace_path(input.cwd)?;
         if prepared.thread_id != input.thread_id
             || prepared.turn_id != input.turn_id
-            || path_identity_bytes(prepared.workspace.as_path()) != path_identity_bytes(input.cwd)
+            || path_identity_bytes(prepared.workspace.as_path())
+                != path_identity_bytes(workspace.as_path())
         {
             return None;
         }
@@ -258,7 +261,7 @@ impl FederatedCognitiveExtension {
         }
         let now = now_unix_seconds()?;
         let access =
-            FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(input.cwd));
+            FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(&workspace));
         let Ok(statuses) = self.revalidate_many(&access, &prepared.bindings, now).await else {
             return None;
         };
@@ -288,7 +291,7 @@ impl FederatedCognitiveExtension {
         let source_binding_sha256 = federation_source_binding(
             input.thread_id,
             input.turn_id,
-            input.cwd,
+            workspace.as_path(),
             &prepared.query_sha256,
             &prepared.coverage,
             &prepared.bindings,
@@ -395,10 +398,9 @@ impl TurnInputContributor for FederatedCognitiveExtension {
             if primary_environments.next().is_some() {
                 return Vec::new();
             }
-            let workspace = primary.cwd.to_path_buf();
-            if !workspace.is_absolute() {
+            let Some(workspace) = registered_workspace_path(&primary.cwd.to_path_buf()) else {
                 return Vec::new();
-            }
+            };
             let capture = capture_directive(&input.user_input);
             let Some(query) = capture.query else {
                 return Vec::new();
@@ -949,15 +951,39 @@ mod tests {
 
     #[test]
     fn final_use_capability_window_rejects_expiry_and_clock_regression() {
-        assert!(final_use_capability_window_current(100, 100, 99, 101));
-        assert!(!final_use_capability_window_current(100, 101, 99, 101));
-        assert!(!final_use_capability_window_current(100, 99, 99, 101));
-        assert!(!final_use_capability_window_current(100, 100, 101, 102));
+        assert!(final_use_capability_window_current(
+            /*revalidation_started_at*/ 100, /*final_use_now*/ 100,
+            /*effective_at*/ 99, /*expires_at*/ 101
+        ));
+        assert!(!final_use_capability_window_current(
+            /*revalidation_started_at*/ 100, /*final_use_now*/ 101,
+            /*effective_at*/ 99, /*expires_at*/ 101
+        ));
+        assert!(!final_use_capability_window_current(
+            /*revalidation_started_at*/ 100, /*final_use_now*/ 99,
+            /*effective_at*/ 99, /*expires_at*/ 101
+        ));
+        assert!(!final_use_capability_window_current(
+            /*revalidation_started_at*/ 100, /*final_use_now*/ 100,
+            /*effective_at*/ 101, /*expires_at*/ 102
+        ));
 
-        assert!(final_use_memory_window_current(100, 99, None));
-        assert!(final_use_memory_window_current(100, 100, Some(101)));
-        assert!(!final_use_memory_window_current(101, 100, Some(101)));
-        assert!(!final_use_memory_window_current(99, 100, None));
+        assert!(final_use_memory_window_current(
+            /*final_use_now*/ 100, /*valid_from*/ 99, /*valid_to*/ None
+        ));
+        assert!(final_use_memory_window_current(
+            /*final_use_now*/ 100,
+            /*valid_from*/ 100,
+            Some(101)
+        ));
+        assert!(!final_use_memory_window_current(
+            /*final_use_now*/ 101,
+            /*valid_from*/ 100,
+            Some(101)
+        ));
+        assert!(!final_use_memory_window_current(
+            /*final_use_now*/ 99, /*valid_from*/ 100, /*valid_to*/ None
+        ));
     }
 
     #[test]
@@ -1010,7 +1036,9 @@ mod tests {
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("combined-session");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(
+            /*attachment_proposal_enabled*/ true,
+        ));
         let turn_store = ExtensionData::new("combined-turn");
         let base_logical_request_sha256 =
             ModelProviderSha256Digest::parse("11".repeat(32)).expect("base digest");
@@ -1070,7 +1098,11 @@ mod tests {
         );
         assert_eq!(payload["f"]["c"], serde_json::json!(1));
         assert_eq!(payload["f"]["f"], serde_json::json!(1));
-        assert!(payload["f"].get("p").is_none());
+        // The legacy fixture has no partial-peer measurement.
+        assert!(
+            payload["f"].get("p").is_none(),
+            "legacy V2 coverage must preserve an unreported partial-peer count",
+        );
         assert_eq!(
             payload["f"]["x"]["t"],
             serde_json::json!(1),
@@ -1128,12 +1160,14 @@ mod tests {
     }
 
     #[test]
-    fn combined_proposal_distinguishes_legacy_and_v4_partial_peer_coverage() {
+    fn combined_proposal_accepts_v4_and_preserves_partial_peer_coverage() {
         let temp = tempfile::tempdir().expect("tempdir");
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("combined-v4-session");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(
+            /*attachment_proposal_enabled*/ true,
+        ));
         let turn_store = ExtensionData::new("combined-v4-turn");
         let base_logical_request_sha256 =
             ModelProviderSha256Digest::parse("11".repeat(32)).expect("base digest");
@@ -1159,8 +1193,8 @@ mod tests {
 
         let combined = combine_cognitive_materials(
             &input,
-            local_material(0),
-            compact_federated_material_v4(1),
+            local_material(/*padding*/ 0),
+            compact_federated_material_v4(/*partial_peers*/ 1),
         )
         .expect("V4 federated material must remain combinable");
         assert_eq!(combined.source, COMBINED_COGNITIVE_SOURCE);
@@ -1313,7 +1347,7 @@ mod tests {
 
     #[test]
     fn v3_compact_memory_preserves_v2_combined_fields_and_coverage_source() {
-        let legacy = federated_material(OWNER_ID, "federation:v1:example", 0);
+        let legacy = federated_material(OWNER_ID, "federation:v1:example", /*padding*/ 0);
         let value: serde_json::Value = serde_json::from_str(&legacy.content).expect("legacy");
         let record = &value["memories"][0];
         let compact = super::compact_federated_memory(record).expect("V2 projection");
@@ -1472,6 +1506,10 @@ mod tests {
     async fn revoke_removes_prepared_federated_context_from_next_physical_send() {
         let temp = tempfile::tempdir().expect("tempdir");
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
         // Resolve temporary-directory aliases before the store's canonical-root
         // guard; the provider workspace below has its own PathUri wire identity.
@@ -1523,10 +1561,10 @@ mod tests {
         let workspace = temp.path().join("consumer-workspace");
         std::fs::create_dir_all(&workspace).expect("consumer workspace");
         let workspace = workspace.canonicalize().expect("canonical workspace");
-        // Model observations carry a PathUri, which is rendered back to a native
-        // path at the attachment boundary. On Windows, the canonical \\?\ prefix
-        // may be normalized during this round trip. Grant the exact workspace
-        // identity used at physical-send time; do not weaken the scope check.
+        // Agentd grants against the registry's canonical physical workspace.
+        // Keep the transported spelling for model input so this fixture covers
+        // the Windows PathUri roundtrip without changing the grant namespace.
+        let registered_workspace = workspace.clone();
         let workspace_uri = PathUri::from_host_native_path(&workspace).expect("workspace uri");
         let workspace = workspace_uri.to_path_buf();
         assert!(
@@ -1540,7 +1578,7 @@ mod tests {
                     consumer_agent_id: consumer_id.clone(),
                     scope: FederationGrantScope::new(
                         CognitiveScope::AgentPrivate,
-                        workspace_digest(&workspace),
+                        workspace_digest(&registered_workspace),
                     ),
                     effective_at_unix_seconds: now - 1,
                     expires_at_unix_seconds: now + 3_600,
@@ -1553,7 +1591,9 @@ mod tests {
         let extension = FederatedCognitiveExtension::from_runtime(runtime);
         let session_store = ExtensionData::new("session-federation");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(
+            /*attachment_proposal_enabled*/ true,
+        ));
         let turn_store = ExtensionData::new("turn-federation-revoke");
         let step_store = ExtensionData::new(turn_store.level_id());
         let fragments = TurnInputContributor::contribute(
@@ -1570,7 +1610,7 @@ mod tests {
                     is_primary: true,
                 }],
             },
-            None,
+            /*extension_metrics*/ None,
             &session_store,
             &thread_store,
             &turn_store,

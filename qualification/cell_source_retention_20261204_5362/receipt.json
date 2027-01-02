@@ -1,0 +1,102 @@
+{
+  "archive": {
+    "all_members_verified": true,
+    "bytes": 1211440,
+    "data_members": 25,
+    "parts_manifest": "archive_parts.json",
+    "reconstructed_name": "native_evidence.tar.xz",
+    "repository_blob_limit_bytes": 512000,
+    "sha256": "f773fb05bc267fa38f5cbf3d3f932971eaa1df6075e502fae312ed6e785b06a4"
+  },
+  "base_commit": "5e462866fca29675b667cf670cad137d8807ad3f",
+  "base_tree": "209000a94424fc1a79267d76efbc30bf0e2da0e8",
+  "complete_test_before_after_fix_after_inventories_equal": true,
+  "final_format": {
+    "candidate_bytes_equal_tested": true,
+    "child_cpu_seconds": 0.45913999999999994,
+    "wall_seconds": 0.7618714408017695
+  },
+  "final_full_tree_inventory_repeated": false,
+  "final_local_source_matches_native_test": true,
+  "final_scope_verification": "exact six candidate SHA256 values equal tested source; Git base-relative changed+untracked path set equals only these six paths; git diff --check exit0",
+  "fix": {
+    "child_cpu_seconds": 20.620631,
+    "source_unchanged": true,
+    "wall_seconds": 31.983832311816514
+  },
+  "jobs": {
+    "final_format_only": {
+      "exit_code": 0,
+      "id": "1a243258121-e37d-ba4a",
+      "state": "succeeded"
+    },
+    "finalize_missing_script": {
+      "exit_code": 2,
+      "id": "1a2432527cf-e37d-ba3c",
+      "reason": "transport write failed; Python runner file absent; no formatting command entered; absence and terminal failure verified before recovery",
+      "state": "failed"
+    },
+    "finish": {
+      "completed_command": "scoped just fix exit0; complete before/after inventories equal",
+      "exit_code": 124,
+      "id": "1a24321138f-e37d-b9d2",
+      "not_started_command": "final just fmt, stopped during its pre-command full inventory",
+      "state": "timed_out"
+    },
+    "prepare": {
+      "id": "1a2431c12af-e37d-b944",
+      "state": "succeeded"
+    },
+    "test": {
+      "id": "1a2431dfb71-e37d-b983",
+      "state": "succeeded"
+    }
+  },
+  "limitations": [
+    "declared per-source sample loss only; no authenticated row ownership or permission",
+    "controlled numerical fixture, not real-user or foundation-model generalization evidence",
+    "no durable owner, admission, runtime adoption, FinalUse or payment authority",
+    "algorithmic bound is not physical CPU or end-to-end meter"
+  ],
+  "native_environment": {
+    "cpu_quota_percent": 100,
+    "evidence": "/home/qian-qi/hepta-source-retention-53623e2a-v1/evidence",
+    "gpu_used": false,
+    "host": "desktop",
+    "memory_max": "4G",
+    "source": "/home/qian-qi/hepta-source-retention-53623e2a-v1/source",
+    "target_cache": "independent ordinary copy under original cargo lock; no hard links",
+    "tasks_max": 128
+  },
+  "new_source_files": {
+    "codex-rs/hepta-neuron/src/cell_head_update.rs": "6de22e28ac91fd4006677e080d40ac8f419188251356f00c641421a8166723b5",
+    "codex-rs/hepta-neuron/src/cell_head_update_data.rs": "278a931e0a86fc16ed5ad0adeaf6fe96c2f0487859ce8d705e69721abc02a28f",
+    "codex-rs/hepta-neuron/src/cell_head_update_source_retention.rs": "850569e77c93ba2f95b790355033b2a190cb8b9e456c61b57d01c184cfd057a4",
+    "codex-rs/hepta-neuron/src/cell_head_update_source_retention_tests.rs": "059cbe5252b139f4aa644db324c038d3f32258819378d15217126caab8a2d168",
+    "codex-rs/hepta-neuron/src/cell_head_update_source_set_tests.rs": "b28d83554a63e15136f7ddc6ae5a2e8660d40e4ebdecf4ade93beaa6e5961cc8",
+    "codex-rs/hepta-neuron/src/lib.rs": "7c50f6cd427ce44fa860b5e39ec13ae2036c3bd87edd5b41cc9fbf6a1b09af2d"
+  },
+  "profile": "cell-head-action-only-onehot-per-source-retention-update-v1",
+  "source_commit": "2baac158a934ca88402ce8e47ff9aaccc82f5289",
+  "source_inventory_entries": 11721,
+  "tests": {
+    "child_cpu_seconds": 42.468188999999995,
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--locked",
+      "--offline",
+      "--test-threads",
+      "2"
+    ],
+    "command_wall_seconds": 58.54456784692593,
+    "count": 395,
+    "new_strict_tests": 7,
+    "passed": 395,
+    "rerun_after_fix_fmt": false,
+    "skipped": 0,
+    "test_execution_seconds": 18.21
+  }
+}

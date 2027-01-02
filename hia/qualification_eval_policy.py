@@ -238,11 +238,20 @@ PARENTS = {
         "clean_agent_transfer_uses_only_immutable_parameters_in_a_new_process",
     ),
 }
-SOURCES = (
+# Historical provenance is retained separately from the sole admitted source.
+# The merged versions add only argument comments and ordinary call formatting;
+# every parent/child token, attribute, environment key, and assertion is retained.
+ORIGINAL_SOURCES = (
     ("codex-rs/hepta-intelligence-eval/tests/memory_cell_faults.rs", 9223,
      "8e0351914de51ed0831aff2e897eaf0948a65f4c32a766cdb2c057ff2cdb2bd2"),
     ("codex-rs/hepta-intelligence-eval/tests/memory_cell_transfer.rs", 3655,
      "0d5f25ccf074ce2ba83852a4f7daf647c21e34646fdbc3d1f661d6e629d4d6e3"),
+)
+SOURCES = (
+    ("codex-rs/hepta-intelligence-eval/tests/memory_cell_faults.rs", 9299,
+     "08b868e350d70c6469209cab5c6db7d1765b0aada978398d57f18e4e2c4f84a3"),
+    ("codex-rs/hepta-intelligence-eval/tests/memory_cell_transfer.rs", 3749,
+     "f016b1d54b026c49f1d9f80d029b709d569686724b1dc1fff5abe736f7b5d729"),
 )
 
 

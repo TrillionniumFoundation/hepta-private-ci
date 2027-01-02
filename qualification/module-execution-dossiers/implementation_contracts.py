@@ -17,7 +17,11 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from native_source_bindings import BindingError, identifiers, observe_native_bindings
+from native_source_bindings import (
+    BindingError,
+    entrypoint_exists,
+    observe_native_bindings,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 REL = Path("qualification/module-execution-dossiers")
@@ -41,6 +45,28 @@ PHASES = (
     "new_writer_fenced",
     "route_published",
     "retired",
+)
+
+
+PENDING_SOURCE_PROFILES = {
+    "kernel.operations": {
+        "implementationState": "durable_source_implemented_product_execution_pending",
+        "productCallerState": "agentd_runtime_lifecycle_source_composed_external_authority_activation_pending",
+        "productionWriterState": "durable_cognitive_store_owner_implemented_not_activated",
+    },
+    "neuron.runtime": {
+        "implementationState": "source_owner_implemented_not_product_evidence",
+        "productCallerState": "agentd_owner_source_compiled_not_daemon_lifecycle_composed",
+        "productionWriterState": "durable_v1_owner_external_witness_source_implemented_not_activated",
+    },
+}
+
+EXECUTION_CLAIMS = (
+    "productionImplementation",
+    "productExecutionProved",
+    "independentAcceptance",
+    "activation",
+    "release",
 )
 
 
@@ -376,11 +402,10 @@ def verify_bundle(root: Path) -> dict[str, Any]:
         allowed_implementation_states = {
             "specified_not_product_evidence",
             "source_implemented_product_composed_requires_candidate_evidence",
-            # Source-only profiles still require product execution and
-            # deployment qualification, both checked as false below.
-            "durable_source_implemented_product_execution_pending",
-            "source_owner_implemented_not_product_evidence",
         }
+        pending = PENDING_SOURCE_PROFILES.get(mid)
+        if pending is not None:
+            allowed_implementation_states.add(pending["implementationState"])
         if (
             row["implementationState"] not in allowed_implementation_states
             or row["nativeMappingRequired"] is not True
@@ -388,6 +413,14 @@ def verify_bundle(root: Path) -> dict[str, Any]:
             or row["deploymentQualified"] is not False
         ):
             raise Invalid(mid + ": false source or deployment closure")
+        if (
+            pending is not None
+            and row["implementationState"] == pending["implementationState"]
+        ):
+            if any(key in row and row[key] is not False for key in EXECUTION_CLAIMS):
+                raise Invalid(
+                    mid + ": pending source state cannot claim execution authority"
+                )
         if not row["declaredRoots"] or not row["workPackages"]:
             raise Invalid(mid + ": absent canonical references")
         for path in row["declaredRoots"]:
@@ -497,6 +530,31 @@ def verify_repository(root: Path) -> dict[str, Any]:
     ):
         raise Invalid("canonical module coverage")
     known_packages = {r["id"] for r in packages}
+    for row in profiles["modules"]:
+        mid = row["module"]
+        pending = PENDING_SOURCE_PROFILES.get(mid)
+        if (
+            pending is not None
+            and row["implementationState"] == pending["implementationState"]
+        ):
+            mapping = read_json(root / "docs/modules" / mid / "IMPLEMENTATION_MAP.json")
+            boundary = mapping.get("claimBoundary")
+            # These source-owner states do not renew execution evidence or
+            # activate a caller/writer. Keep that distinction cross-document.
+            if (
+                mapping.get("module") != mid
+                or mapping.get("productionImplementation") is not False
+                or not isinstance(boundary, dict)
+                or any(boundary.get(key) is not False for key in EXECUTION_CLAIMS)
+                or any(
+                    mapping.get(key) != pending[key]
+                    for key in ("productCallerState", "productionWriterState")
+                )
+            ):
+                raise Invalid(
+                    mid
+                    + ": pending source state cannot grant product/activation authority"
+                )
     native_references = {"entrypoints": 0, "testFiles": 0, "runtimeDocuments": 0}
     for row in profiles["modules"]:
         mid = row["module"]
@@ -550,8 +608,8 @@ def verify_repository(root: Path) -> dict[str, Any]:
             if not isinstance(entry, dict) or set(entry) != {"path", "symbol"}:
                 raise Invalid(mid + ": malformed native entrypoint")
             path = inside(root, entry["path"])
-            if not path.is_file() or entry["symbol"] not in identifiers(
-                path, path.read_bytes()
+            if not path.is_file() or not entrypoint_exists(
+                path, path.read_bytes(), entry["symbol"]
             ):
                 raise Invalid(mid + ": missing native entrypoint " + str(entry))
             native_references["entrypoints"] += 1

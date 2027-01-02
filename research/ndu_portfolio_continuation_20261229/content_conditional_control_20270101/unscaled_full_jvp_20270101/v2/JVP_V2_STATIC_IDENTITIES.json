@@ -1,0 +1,75 @@
+{
+  "candidate_imports": 0,
+  "diffs": {
+    "qualify_v2.py": "--- unexecuted_03df/qualify_v2.py\n+++ final_c767/qualify_v2.py\n@@ -181,6 +181,8 @@\n             historical_180_roots_not_rerun=True,new_reference_inverse_solves=0,\n             environment=dict(python=platform.python_version(),platform=platform.platform()),\n             scalar_cases=rows,interface_rejections=interface,work=totals,fatal=fatal,\n+            unfinished_root_attempts=(None if api is None else totals[\"root_attempts\"]\n+                -totals[\"accepted_roots\"]-totals[\"rejected_roots\"]),\n             model_calls=0,native_calls=0,torch_calls=0,owner_calls=0,hia_calls=0,\n             conditional_law_calibration_claimed=False,global_optimality_claimed=False,\n             whole_recursive_chain_certificate_claimed=False,\n",
+    "unscaled_jvp_v2.py": "--- unexecuted_03df/unscaled_jvp_v2.py\n+++ final_c767/unscaled_jvp_v2.py\n@@ -185,12 +185,10 @@\n     try:\n         p,d,law=admit(*args,work)\n         result=_solve(p,d,law,work)\n-    except NumericalBound as error:\n+    except BaseException as error:\n         work.call_seconds += time.perf_counter()-began\n-        error.work_after=asdict(work)\n-        raise\n-    except Exception:\n-        work.call_seconds += time.perf_counter()-began\n+        if isinstance(error,NumericalBound):\n+            error.work_after=asdict(work)\n         raise\n     work.call_seconds += time.perf_counter()-began\n     result[\"work_after\"]=asdict(work)\n"
+  },
+  "hia_calls": 0,
+  "inverse_solves": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "only_changed_source_members": [
+    "qualify_v2.py",
+    "unscaled_jvp_v2.py"
+  ],
+  "owner_calls": 0,
+  "qualification_entry_executed": false,
+  "reference_files": {
+    "historical_qualification": {
+      "bytes": 53910,
+      "path": "/workspace/scratch/288d085a0982/ndu-differential-draft/JVP_QUALIFICATION.json",
+      "sha256": "6d30782e63d7b5e827689ba0426c40e6f18bd7ca653cc6390315cfbd80f85354"
+    },
+    "rigorous_bounds": {
+      "bytes": 25959,
+      "path": "/workspace/scratch/288d085a0982/jvp-independent-audit/RIGOROUS_BOUNDS.json",
+      "sha256": "da75da4e5ea98d04b1d780eee71c9caf24c954220eab762e97965ac722f15a6b"
+    }
+  },
+  "schema": "hepta.jvp-v2-independent-static-identities.v1",
+  "source_files": {
+    "BASIS_PINS.json": {
+      "bytes": 1016,
+      "lines": 25,
+      "sha256": "8597b95c5b0bdd814420263e14bc78f2a537307358220a5bf4ab146a724751ab"
+    },
+    "V2_PROTOCOL_ZH.md": {
+      "bytes": 8062,
+      "lines": 91,
+      "sha256": "1fa352243bf6ff8359e3527adb7ee81a58bfdb547ecee712044348c8f387c4ed"
+    },
+    "directed_decimal.py": {
+      "ast_parsed_without_import": true,
+      "bytes": 5081,
+      "lines": 146,
+      "sha256": "b4e1276c1880719aac3cb806962d53254f75e29887a3a185098958431918e861"
+    },
+    "exact_law.py": {
+      "ast_parsed_without_import": true,
+      "bytes": 6943,
+      "lines": 176,
+      "sha256": "65ef6957ba2852f57dd53341b702c3e19b78f02b33a965fa4ac1a213fa4447fc"
+    },
+    "qualify_v2.py": {
+      "ast_parsed_without_import": true,
+      "bytes": 15435,
+      "lines": 294,
+      "sha256": "f25cb65709c798b64e14427be497330073214fa1584be02055fe2d96b82edb3a"
+    },
+    "unscaled_jvp_v2.py": {
+      "ast_parsed_without_import": true,
+      "bytes": 9078,
+      "lines": 208,
+      "sha256": "14fee8dc478a9dfdd7f03dc5cbc2b54356a647db3b87642143efce0517b57bb0"
+    }
+  },
+  "source_freeze_sha256": "c7674a2df3d38b1c7001e36d318f40511398f176d7b8d070206dabefc7a2b831",
+  "static_identity_checks_passed": true,
+  "superseded_unexecuted_zip": {
+    "bytes": 18154,
+    "crc_verified": true,
+    "path": "/workspace/scratch/288d085a0982/JVP_V2_UNEXECUTED_03dfb980.zip",
+    "sha256": "f81cf82560806b230c90fc85dd7a783e3fb486efeaf77c313afac1d4b202178c",
+    "source_members_verified": 7
+  }
+}

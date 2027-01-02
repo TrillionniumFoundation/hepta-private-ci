@@ -1,0 +1,973 @@
+{
+  "schema_version": 1,
+  "preparation_status": "mechanical_format_repair_ready_for_ci",
+  "parent_head": "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+  "original_base": "7f5aa0980be069c3e40881f2acc52d80ad6c4622",
+  "pr": 7785,
+  "target_branch": "fix/native-cell-owned-tmp-cleanup-20261201-fadf",
+  "original_ci_run": {
+    "id": 46579175729,
+    "name": "blocking-ci",
+    "node_id": "WFR_kwLOTrgxoM8AAAAK2FXRMQ",
+    "head_branch": "fix/native-cell-owned-tmp-cleanup-20261201-fadf",
+    "head_sha": "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+    "path": ".github/workflows/blocking-ci.yml",
+    "display_title": "fix(qualification): clean owned read-only temporary trees and propagate control failures",
+    "run_number": 39845,
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "workflow_id": 336746106,
+    "check_suite_id": 125979642110,
+    "check_suite_node_id": "CS_kwDOTrgxoM8AAAAdVPjI_g",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/pulls/7785",
+        "id": 5579320253,
+        "number": 7785,
+        "head": {
+          "ref": "fix/native-cell-owned-tmp-cleanup-20261201-fadf",
+          "sha": "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+          "repo": {
+            "id": 1320694176,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci",
+            "name": "hepta-private-ci"
+          }
+        },
+        "base": {
+          "ref": "audit/native-cell-canonical-tmp-20261201-d965",
+          "sha": "7f5aa0980be069c3e40881f2acc52d80ad6c4622",
+          "repo": {
+            "id": 1320694176,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci",
+            "name": "hepta-private-ci"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-01T04:55:04Z",
+    "updated_at": "2026-12-01T04:57:59Z",
+    "actor": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/codespell.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/cargo-deny.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/hepta-contract-gate.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/bazel.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/blob-size-policy.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/rust-ci.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/sdk.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      },
+      {
+        "path": "TrillionniumFoundation/hepta-private-ci/.github/workflows/repo-checks.yml@619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "sha": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+        "ref": "refs/pull/7785/merge"
+      }
+    ],
+    "run_started_at": "2026-12-01T04:55:04Z",
+    "triggering_actor": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729/jobs",
+    "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729/logs",
+    "check_suite_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-suites/125979642110",
+    "artifacts_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729/artifacts",
+    "cancel_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729/cancel",
+    "rerun_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/336746106",
+    "head_commit": {
+      "id": "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+      "tree_id": "ccdc3066c20c66a301a86acaf860b1bb23a52a87",
+      "message": "fix(qualification): clean owned read-only temporary directories\n\nRetain the original native Rust subject and full two-platform qualification. Repair directory permissions only within the owned temporary root after execution, preserve failure propagation and original failed jobs, and make the Python control pipeline retain its exit status.",
+      "timestamp": "2026-12-01T04:54:37Z",
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1320694176,
+      "node_id": "R_kgDOTrgxoA",
+      "name": "hepta-private-ci",
+      "full_name": "TrillionniumFoundation/hepta-private-ci",
+      "private": false,
+      "owner": {
+        "login": "TrillionniumFoundation",
+        "id": 262513357,
+        "node_id": "O_kgDOD6WizQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/TrillionniumFoundation",
+        "html_url": "https://github.com/TrillionniumFoundation",
+        "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+        "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+        "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+        "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+        "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+        "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+      "description": "Private verification-only mirror for Hepta hosted CI",
+      "fork": false,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci",
+      "forks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/forks",
+      "keys_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/teams",
+      "hooks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/hooks",
+      "issue_events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/events",
+      "assignees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/tags",
+      "blobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/languages",
+      "stargazers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/stargazers",
+      "contributors_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contributors",
+      "subscribers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscribers",
+      "subscription_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscription",
+      "commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/merges",
+      "archive_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/downloads",
+      "issues_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/labels{/name}",
+      "releases_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/deployments"
+    },
+    "head_repository": {
+      "id": 1320694176,
+      "node_id": "R_kgDOTrgxoA",
+      "name": "hepta-private-ci",
+      "full_name": "TrillionniumFoundation/hepta-private-ci",
+      "private": false,
+      "owner": {
+        "login": "TrillionniumFoundation",
+        "id": 262513357,
+        "node_id": "O_kgDOD6WizQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/TrillionniumFoundation",
+        "html_url": "https://github.com/TrillionniumFoundation",
+        "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+        "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+        "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+        "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+        "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+        "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+      "description": "Private verification-only mirror for Hepta hosted CI",
+      "fork": false,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci",
+      "forks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/forks",
+      "keys_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/teams",
+      "hooks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/hooks",
+      "issue_events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/events",
+      "assignees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/tags",
+      "blobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/languages",
+      "stargazers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/stargazers",
+      "contributors_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contributors",
+      "subscribers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscribers",
+      "subscription_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscription",
+      "commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/merges",
+      "archive_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/downloads",
+      "issues_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/labels{/name}",
+      "releases_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/deployments"
+    }
+  },
+  "original_failed_job": {
+    "id": 142409253690,
+    "run_id": 46579175729,
+    "workflow_name": "blocking-ci",
+    "head_branch": "fix/native-cell-owned-tmp-cleanup-20261201-fadf",
+    "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTrgxoM8AAAAhKEDDOg",
+    "head_sha": "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/142409253690",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46579175729/job/142409253690",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-01T04:55:25Z",
+    "started_at": "2026-12-01T04:55:28Z",
+    "completed_at": "2026-12-01T04:58:46Z",
+    "name": "repo-checks / build-test",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-01T04:55:28Z",
+        "completed_at": "2026-12-01T04:55:29Z"
+      },
+      {
+        "name": "Checkout repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-01T04:55:29Z",
+        "completed_at": "2026-12-01T04:55:36Z"
+      },
+      {
+        "name": "Run ./.github/actions/setup-ci",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-01T04:55:36Z",
+        "completed_at": "2026-12-01T04:55:40Z"
+      },
+      {
+        "name": "Verify codex-rs Cargo manifests inherit workspace settings",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-01T04:55:40Z",
+        "completed_at": "2026-12-01T04:55:49Z"
+      },
+      {
+        "name": "Test Cargo manifest migration boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-01T04:55:49Z",
+        "completed_at": "2026-12-01T04:55:50Z"
+      },
+      {
+        "name": "Verify Hepta privileged caller closed set",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-01T04:55:50Z",
+        "completed_at": "2026-12-01T04:57:16Z"
+      },
+      {
+        "name": "Verify codex-tui does not import codex-core directly",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-01T04:57:16Z",
+        "completed_at": "2026-12-01T04:57:17Z"
+      },
+      {
+        "name": "Verify Bazel clippy flags match Cargo workspace lints",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-01T04:57:17Z",
+        "completed_at": "2026-12-01T04:57:17Z"
+      },
+      {
+        "name": "Test Bazel wrapper regression suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-01T04:57:17Z",
+        "completed_at": "2026-12-01T04:57:19Z"
+      },
+      {
+        "name": "Test Codex package builder",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-01T04:57:19Z",
+        "completed_at": "2026-12-01T04:57:19Z"
+      },
+      {
+        "name": "Test standalone installer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-01T04:57:19Z",
+        "completed_at": "2026-12-01T04:57:21Z"
+      },
+      {
+        "name": "Test macOS notarization",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-01T04:57:21Z",
+        "completed_at": "2026-12-01T04:57:22Z"
+      },
+      {
+        "name": "Setup pnpm",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-01T04:57:22Z",
+        "completed_at": "2026-12-01T04:57:23Z"
+      },
+      {
+        "name": "Setup Node.js",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-01T04:57:23Z",
+        "completed_at": "2026-12-01T04:57:26Z"
+      },
+      {
+        "name": "Install dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-01T04:57:26Z",
+        "completed_at": "2026-12-01T04:58:20Z"
+      },
+      {
+        "name": "Ensure root README.md contains only ASCII and certain Unicode code points",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-01T04:58:20Z",
+        "completed_at": "2026-12-01T04:58:20Z"
+      },
+      {
+        "name": "Check root README ToC",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-01T04:58:20Z",
+        "completed_at": "2026-12-01T04:58:20Z"
+      },
+      {
+        "name": "Install uv",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-01T04:58:20Z",
+        "completed_at": "2026-12-01T04:58:24Z"
+      },
+      {
+        "name": "Check formatting (run `just fmt` to fix)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-01T04:58:24Z",
+        "completed_at": "2026-12-01T04:58:43Z"
+      },
+      {
+        "name": "Prettier (run `pnpm run format:fix` to fix)",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 20,
+        "started_at": "2026-12-01T04:58:43Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      },
+      {
+        "name": "Check for a clean worktree",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-01T04:58:45Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      },
+      {
+        "name": "Post Install uv",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 39,
+        "started_at": "2026-12-01T04:58:45Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      },
+      {
+        "name": "Post Setup Node.js",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 40,
+        "started_at": "2026-12-01T04:58:45Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      },
+      {
+        "name": "Post Setup pnpm",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-01T04:58:45Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      },
+      {
+        "name": "Post Checkout repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-01T04:58:45Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-01T04:58:45Z",
+        "completed_at": "2026-12-01T04:58:45Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/142409253690",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000452667,
+    "runner_name": "GitHub Actions 1000452667",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "original_checkout_commit": "619bbbd0e87b7ac23831390f266b29f64ff4b2f2",
+  "original_job_log": {
+    "original_bytes": 122647,
+    "original_sha256": "e7aaebebdbb7178d073e5ec952d5caa49c8753df4cd671d76b81989ee2939ae7",
+    "gzip_bytes": 21277,
+    "gzip_sha256": "7e2e6cc20e1d4411c71e46cc405516876dec47aac983e67fe4a4777a7e8d2e0f",
+    "git_blob": "7c395da2db4726e0d48437dca6325648542269e4"
+  },
+  "input_provenance": {
+    "source_inputs": {
+      ".prettierrc.toml": {
+        "git_blob": "4c58c583e5fa327928190f625a1095a9c4d9e72f",
+        "sha256": "7b0bd68d96ff06518f3943f9e0acc5c10eb9ebd21dee86e65c86e4c67599a09d",
+        "bytes": 170
+      },
+      "pnpm-lock.yaml": {
+        "git_blob": "63908374922391c47316149ba5127b5de1e90992",
+        "sha256": "a41609fc3fd36a174c97f516fbfa9a276598d441f091366726a4dd5c8262ae81",
+        "bytes": 180148
+      },
+      "package.json": {
+        "git_blob": "393b34a7200d893f67f48156eacbbbdef8bede23",
+        "sha256": "0d0a78ff2f703abad442de6e99e127076ad40f85912692a82ec21d968944b368",
+        "bytes": 1242
+      },
+      ".prettierignore": {
+        "git_blob": "538bdc7f1658482073bb2cee8f2cd82f8c1bb13c",
+        "sha256": "f6366c3eaff86ed782d7ddfacf80dd4476477d051029e5faba81a668fe9f653d",
+        "bytes": 192
+      },
+      "qualification/native-cell-canonical-tmp-20261201/run.py": {
+        "git_blob": "5eec4712053a2a6fa4869a8eb68d42e664ef515f",
+        "sha256": "90cdce202c7a34cde6fe7c7e590e8d581ea58f6b584a807821a46b0632461a77",
+        "bytes": 5302
+      },
+      "qualification/native-cell-canonical-tmp-20261201/short_tmp.py": {
+        "git_blob": "b27a62b197618c8a62842d8c993fe4433f97cde8",
+        "sha256": "4433971929bad54a6961bc064fc8914d21e2e3a12ee8d0242bc8b333c5307845",
+        "bytes": 4395
+      },
+      "qualification/native-cell-canonical-tmp-20261201/test_short_tmp.py": {
+        "git_blob": "7476bb08ba8b4b19c0287538539e974a64b1cea4",
+        "sha256": "fc1a9c7b8d36bb708cde15378d64c6944bb76a6aefae7028c8110415b45908a3",
+        "bytes": 5640
+      }
+    },
+    "tracked_changes": [
+      ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+      ".github/workflows/hepta-native-cell-integration.yml",
+      ".github/workflows/hepta-native-retention-research.yml",
+      ".github/workflows/hepta-native-router-research.yml",
+      ".github/workflows/hepta-tls-fixture-qualification.yml",
+      ".github/workflows/skills-temp-marker-qualification.yml"
+    ],
+    "status": " M .github/workflows/hepta-native-cell-canonical-tmp.yml\n M .github/workflows/hepta-native-cell-integration.yml\n M .github/workflows/hepta-native-retention-research.yml\n M .github/workflows/hepta-native-router-research.yml\n M .github/workflows/hepta-tls-fixture-qualification.yml\n M .github/workflows/skills-temp-marker-qualification.yml\n"
+  },
+  "tools": {
+    "prettier": {
+      "version": "3.5.3",
+      "url": "https://registry.npmjs.org/prettier/-/prettier-3.5.3.tgz",
+      "bytes": 2030462,
+      "sha256": "14841de7b71a93123d22997db22d088debb13976778d869e3622199108e85b4b",
+      "lockfile_integrity": "sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw==",
+      "downloaded_integrity": "sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw==",
+      "integrity_matched": true,
+      "package_path": "/tmp/hepta-cleanup-format-fadf/tools/prettier/package"
+    },
+    "yaml": {
+      "version": "2.9.0",
+      "url": "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
+      "bytes": 112086,
+      "sha256": "008fa204cb1ba700e0272ba045abbf09a6ffe63456e8146ba97cac6c2ad1ef91",
+      "lockfile_integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
+      "downloaded_integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
+      "integrity_matched": true,
+      "package_path": "/tmp/hepta-cleanup-format-fadf/tools/yaml/package"
+    }
+  },
+  "command_runtime": {
+    "node": "v24.22.3",
+    "prettier": "3.5.3",
+    "yaml": "2.9.0"
+  },
+  "inherited_files": [
+    {
+      "path": ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+      "base_blob": "c2cdeac72c3b7399262c349e0a4dfee6c0c4c544",
+      "preimage_blob": "d7b79dd7df8fb873fd2d12a9abebb9d725e38c35",
+      "inherited_from_base": false
+    },
+    {
+      "path": ".github/workflows/hepta-native-cell-integration.yml",
+      "base_blob": "0ec38992b8293412aff704d42a7d2386e3474247",
+      "preimage_blob": "0ec38992b8293412aff704d42a7d2386e3474247",
+      "inherited_from_base": true
+    },
+    {
+      "path": ".github/workflows/hepta-native-retention-research.yml",
+      "base_blob": "02c54adb20766f48cc8108b2fbe8221dd9599d5e",
+      "preimage_blob": "02c54adb20766f48cc8108b2fbe8221dd9599d5e",
+      "inherited_from_base": true
+    },
+    {
+      "path": ".github/workflows/hepta-native-router-research.yml",
+      "base_blob": "7c20ed090a7432149d271f354ab829362b7e0c31",
+      "preimage_blob": "7c20ed090a7432149d271f354ab829362b7e0c31",
+      "inherited_from_base": true
+    },
+    {
+      "path": ".github/workflows/hepta-tls-fixture-qualification.yml",
+      "base_blob": "d59998c4fc419841085f4308e97ddd6314e096e7",
+      "preimage_blob": "d59998c4fc419841085f4308e97ddd6314e096e7",
+      "inherited_from_base": true
+    },
+    {
+      "path": ".github/workflows/skills-temp-marker-qualification.yml",
+      "base_blob": "87f84fab2158c656d043b1360802a76890311f1d",
+      "preimage_blob": "87f84fab2158c656d043b1360802a76890311f1d",
+      "inherited_from_base": true
+    }
+  ],
+  "commands": [
+    {
+      "label": "baseline-check-six-files",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.25269896400004654,
+      "stdout": "Checking formatting...\n",
+      "stderr": "[warn] .github/workflows/hepta-native-cell-canonical-tmp.yml\n[warn] .github/workflows/hepta-native-cell-integration.yml\n[warn] .github/workflows/hepta-native-retention-research.yml\n[warn] .github/workflows/hepta-native-router-research.yml\n[warn] .github/workflows/hepta-tls-fixture-qualification.yml\n[warn] .github/workflows/skills-temp-marker-qualification.yml\n[warn] Code style issues found in 6 files. Run Prettier with --write to fix.\n"
+    },
+    {
+      "label": "format-six-files",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--write",
+        ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.246397299000364,
+      "stdout": ".github/workflows/hepta-native-cell-canonical-tmp.yml 36ms\n.github/workflows/hepta-native-cell-integration.yml 6ms\n.github/workflows/hepta-native-retention-research.yml 4ms\n.github/workflows/hepta-native-router-research.yml 5ms\n.github/workflows/hepta-tls-fixture-qualification.yml 9ms\n.github/workflows/skills-temp-marker-qualification.yml 5ms\n",
+      "stderr": ""
+    },
+    {
+      "label": "check-formatted-six-files",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.18166684499965413,
+      "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+      "stderr": ""
+    },
+    {
+      "label": "compare-entire-yaml-values",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/verify_yaml_semantics.cjs",
+        "/tmp/hepta-cleanup-format-fadf/tools/yaml/package",
+        "/tmp/hepta-cleanup-format-fadf/checkout",
+        "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+        ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.17187019599987252,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"before_ref\": \"8fc36e394c21089a5faa2861ca2142fb72e4c59d\",\n  \"yaml_version\": \"1.2\",\n  \"parser_package\": \"yaml\",\n  \"parser_version\": \"2.9.0\",\n  \"duplicate_keys_rejected\": true,\n  \"entire_parsed_document_compared\": true,\n  \"files\": [\n    {\n      \"path\": \".github/workflows/hepta-native-cell-canonical-tmp.yml\",\n      \"before\": {\n        \"bytes\": 2975,\n        \"git_blob\": \"d7b79dd7df8fb873fd2d12a9abebb9d725e38c35\",\n        \"sha256\": \"0851dbf4454d6f742fae516572ff40f8c631518c7bfdf1889d8fb4ed5275752f\"\n      },\n      \"after\": {\n        \"bytes\": 2975,\n        \"git_blob\": \"68f9025d26c1311ed59404cde7d8ed4f7feef68c\",\n        \"sha256\": \"5df9a15821bb7e618365ed41a13c3e4f6c73769a0f682dfdf475aa8804f01af5\"\n      },\n      \"yaml_semantics_equal\": true,\n      \"before_semantic_sha256\": \"900b775d6bfcda89541ff5b4a63a626c81cfffa8cc5810007754f361f0d20ee9\",\n      \"after_semantic_sha256\": \"900b775d6bfcda89541ff5b4a63a626c81cfffa8cc5810007754f361f0d20ee9\",\n      \"jobs\": {\n        \"original-source-with-explicit-temporary-root\": {\n          \"if\": \"github.head_ref == 'audit/native-cell-canonical-tmp-20261201-d965' || github.head_ref == 'fix/native-cell-owned-tmp-cleanup-20261201-fadf'\",\n          \"runs_on\": \"${{ matrix.os }}\",\n          \"timeout_minutes\": 60,\n          \"strategy\": {\n            \"fail-fast\": false,\n            \"matrix\": {\n              \"os\": [\n                \"ubuntu-24.04\",\n                \"macos-15\"\n              ]\n            }\n          },\n          \"checkout_refs\": [\n            {\n              \"path\": \"qualification-tools\",\n              \"ref\": \"${{ github.event.pull_request.head.sha }}\"\n            },\n            {\n              \"path\": \"subject\",\n              \"ref\": \"343cbf11238db2a320bbbe7f34df92bd3614bf98\"\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"path\": \".github/workflows/hepta-native-cell-integration.yml\",\n      \"before\": {\n        \"bytes\": 2261,\n        \"git_blob\": \"0ec38992b8293412aff704d42a7d2386e3474247\",\n        \"sha256\": \"ec99da56a6d050e98b90249405f006a0e9f0bffe78dcd8d45c44df8e18c9c96a\"\n      },\n      \"after\": {\n        \"bytes\": 2261,\n        \"git_blob\": \"27787be5a427db1767e189a989082ede3d4347d5\",\n        \"sha256\": \"329123e0044069b6c221394c2346764b47c735d7fd89c9eeee4ea01b2f057fb4\"\n      },\n      \"yaml_semantics_equal\": true,\n      \"before_semantic_sha256\": \"5056d300859aabe2148d6babe80b6bdbd76bb27c40c116abe82b35d8982b6fb2\",\n      \"after_semantic_sha256\": \"5056d300859aabe2148d6babe80b6bdbd76bb27c40c116abe82b35d8982b6fb2\",\n      \"jobs\": {\n        \"exact-combined-source\": {\n          \"if\": \"github.head_ref == 'integration/native-cell-main-20261201-d965'\",\n          \"runs_on\": \"${{ matrix.os }}\",\n          \"timeout_minutes\": 60,\n          \"strategy\": {\n            \"fail-fast\": false,\n            \"matrix\": {\n              \"os\": [\n                \"ubuntu-24.04\",\n                \"macos-15\"\n              ]\n            }\n          },\n          \"checkout_refs\": [\n            {\n              \"path\": null,\n              \"ref\": \"${{ github.event.pull_request.head.sha }}\"\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"path\": \".github/workflows/hepta-native-retention-research.yml\",\n      \"before\": {\n        \"bytes\": 2061,\n        \"git_blob\": \"02c54adb20766f48cc8108b2fbe8221dd9599d5e\",\n        \"sha256\": \"38b8d3444d307862ad68bbcd890e234ff8b86025e73bdadd65a6eb8da93a65b4\"\n      },\n      \"after\": {\n        \"bytes\": 2061,\n        \"git_blob\": \"93bfe6ebfe8bd22d045d6cfa7104b230817e9857\",\n        \"sha256\": \"8b447991921247673fa5731c30f2f121bc7cc2085f735239c775ff1edd548a10\"\n      },\n      \"yaml_semantics_equal\": true,\n      \"before_semantic_sha256\": \"6b40b7b750d8dcff874b950ccd3c47d5d101add33119c298b84b5e943997ab3a\",\n      \"after_semantic_sha256\": \"6b40b7b750d8dcff874b950ccd3c47d5d101add33119c298b84b5e943997ab3a\",\n      \"jobs\": {\n        \"frozen-native-study\": {\n          \"if\": null,\n          \"runs_on\": \"ubuntu-24.04\",\n          \"timeout_minutes\": 35,\n          \"strategy\": null,\n          \"checkout_refs\": [\n            {\n              \"path\": null,\n              \"ref\": \"${{ github.event.pull_request.head.sha }}\"\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"path\": \".github/workflows/hepta-native-router-research.yml\",\n      \"before\": {\n        \"bytes\": 2066,\n        \"git_blob\": \"7c20ed090a7432149d271f354ab829362b7e0c31\",\n        \"sha256\": \"45ceb7d201d186e5a2cf5669421a2ca39f17d64faa3f5485f30e30a5f5961f8f\"\n      },\n      \"after\": {\n        \"bytes\": 2066,\n        \"git_blob\": \"46d6c57a6574cb207bf051ca48a3eb69a5eb6a9e\",\n        \"sha256\": \"838831fe91bffc41afe3615e129d1f880a60e1e8daf3138add5de3948b7ddf7e\"\n      },\n      \"yaml_semantics_equal\": true,\n      \"before_semantic_sha256\": \"1daaada1051efbce2bbd41aa93b1abbeeb32c478a4d2fc3fe0ccfd1d4a6a4272\",\n      \"after_semantic_sha256\": \"1daaada1051efbce2bbd41aa93b1abbeeb32c478a4d2fc3fe0ccfd1d4a6a4272\",\n      \"jobs\": {\n        \"frozen-native-router\": {\n          \"if\": null,\n          \"runs_on\": \"ubuntu-24.04\",\n          \"timeout_minutes\": 35,\n          \"strategy\": null,\n          \"checkout_refs\": [\n            {\n              \"path\": null,\n              \"ref\": \"${{ github.event.pull_request.head.sha }}\"\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"path\": \".github/workflows/hepta-tls-fixture-qualification.yml\",\n      \"before\": {\n        \"bytes\": 2014,\n        \"git_blob\": \"d59998c4fc419841085f4308e97ddd6314e096e7\",\n        \"sha256\": \"763a29b88684d025aaeb9da7cb96da760fa1aaceefe1f52df74ad5e6e3d2a8da\"\n      },\n      \"after\": {\n        \"bytes\": 2014,\n        \"git_blob\": \"8757bf115a4ceb5be3a6937410629efcb35bfa42\",\n        \"sha256\": \"c0fde2177eadac19ace665ac84cec01994c179fdf7ffd5ea7a62cd252fc9ca69\"\n      },\n      \"yaml_semantics_equal\": true,\n      \"before_semantic_sha256\": \"596a007e9a77c10ed05bfcdff0afe6a7c9ddcce7f0600cb27f9c9813eee50d82\",\n      \"after_semantic_sha256\": \"596a007e9a77c10ed05bfcdff0afe6a7c9ddcce7f0600cb27f9c9813eee50d82\",\n      \"jobs\": {\n        \"exact-http-client\": {\n          \"if\": null,\n          \"runs_on\": \"${{ matrix.os }}\",\n          \"timeout_minutes\": 35,\n          \"strategy\": {\n            \"fail-fast\": false,\n            \"matrix\": {\n              \"os\": [\n                \"ubuntu-24.04\",\n                \"macos-15\"\n              ]\n            }\n          },\n          \"checkout_refs\": [\n            {\n              \"path\": null,\n              \"ref\": \"${{ github.event.pull_request.head.sha }}\"\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"path\": \".github/workflows/skills-temp-marker-qualification.yml\",\n      \"before\": {\n        \"bytes\": 2363,\n        \"git_blob\": \"87f84fab2158c656d043b1360802a76890311f1d\",\n        \"sha256\": \"2f6f8ab3cfd12e6e203b6d8a5f740afd88c50f1480f1c6d54a320afc9d74f5da\"\n      },\n      \"after\": {\n        \"bytes\": 2363,\n        \"git_blob\": \"b5ed71463ea000f1d1719fbde0ab8ac1cd8251cc\",\n        \"sha256\": \"66eed1e924a3db195c97b015b9aa5331c2d420f973e985d76b9ddd5f377943f4\"\n      },\n      \"yaml_semantics_equal\": true,\n      \"before_semantic_sha256\": \"8984baeccf99d412afa4c038e1487a94c0739493dd372a3f3f98363b03525edf\",\n      \"after_semantic_sha256\": \"8984baeccf99d412afa4c038e1487a94c0739493dd372a3f3f98363b03525edf\",\n      \"jobs\": {\n        \"actual-fixture-reproduction\": {\n          \"if\": null,\n          \"runs_on\": \"ubuntu-24.04\",\n          \"timeout_minutes\": 45,\n          \"strategy\": null,\n          \"checkout_refs\": [\n            {\n              \"path\": null,\n              \"ref\": \"${{ github.event.pull_request.head.sha }}\"\n            },\n            {\n              \"path\": \"qualification-baseline-source\",\n              \"ref\": \"b738c187016371a60165fdf82ca2a57112f5082a\"\n            }\n          ]\n        }\n      }\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "git-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.009870666999631794,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "yaml_semantics": {
+    "schema_version": 1,
+    "before_ref": "8fc36e394c21089a5faa2861ca2142fb72e4c59d",
+    "yaml_version": "1.2",
+    "parser_package": "yaml",
+    "parser_version": "2.9.0",
+    "duplicate_keys_rejected": true,
+    "entire_parsed_document_compared": true,
+    "files": [
+      {
+        "path": ".github/workflows/hepta-native-cell-canonical-tmp.yml",
+        "before": {
+          "bytes": 2975,
+          "git_blob": "d7b79dd7df8fb873fd2d12a9abebb9d725e38c35",
+          "sha256": "0851dbf4454d6f742fae516572ff40f8c631518c7bfdf1889d8fb4ed5275752f"
+        },
+        "after": {
+          "bytes": 2975,
+          "git_blob": "68f9025d26c1311ed59404cde7d8ed4f7feef68c",
+          "sha256": "5df9a15821bb7e618365ed41a13c3e4f6c73769a0f682dfdf475aa8804f01af5"
+        },
+        "yaml_semantics_equal": true,
+        "before_semantic_sha256": "900b775d6bfcda89541ff5b4a63a626c81cfffa8cc5810007754f361f0d20ee9",
+        "after_semantic_sha256": "900b775d6bfcda89541ff5b4a63a626c81cfffa8cc5810007754f361f0d20ee9",
+        "jobs": {
+          "original-source-with-explicit-temporary-root": {
+            "if": "github.head_ref == 'audit/native-cell-canonical-tmp-20261201-d965' || github.head_ref == 'fix/native-cell-owned-tmp-cleanup-20261201-fadf'",
+            "runs_on": "${{ matrix.os }}",
+            "timeout_minutes": 60,
+            "strategy": {
+              "fail-fast": false,
+              "matrix": {
+                "os": [
+                  "ubuntu-24.04",
+                  "macos-15"
+                ]
+              }
+            },
+            "checkout_refs": [
+              {
+                "path": "qualification-tools",
+                "ref": "${{ github.event.pull_request.head.sha }}"
+              },
+              {
+                "path": "subject",
+                "ref": "343cbf11238db2a320bbbe7f34df92bd3614bf98"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-native-cell-integration.yml",
+        "before": {
+          "bytes": 2261,
+          "git_blob": "0ec38992b8293412aff704d42a7d2386e3474247",
+          "sha256": "ec99da56a6d050e98b90249405f006a0e9f0bffe78dcd8d45c44df8e18c9c96a"
+        },
+        "after": {
+          "bytes": 2261,
+          "git_blob": "27787be5a427db1767e189a989082ede3d4347d5",
+          "sha256": "329123e0044069b6c221394c2346764b47c735d7fd89c9eeee4ea01b2f057fb4"
+        },
+        "yaml_semantics_equal": true,
+        "before_semantic_sha256": "5056d300859aabe2148d6babe80b6bdbd76bb27c40c116abe82b35d8982b6fb2",
+        "after_semantic_sha256": "5056d300859aabe2148d6babe80b6bdbd76bb27c40c116abe82b35d8982b6fb2",
+        "jobs": {
+          "exact-combined-source": {
+            "if": "github.head_ref == 'integration/native-cell-main-20261201-d965'",
+            "runs_on": "${{ matrix.os }}",
+            "timeout_minutes": 60,
+            "strategy": {
+              "fail-fast": false,
+              "matrix": {
+                "os": [
+                  "ubuntu-24.04",
+                  "macos-15"
+                ]
+              }
+            },
+            "checkout_refs": [
+              {
+                "path": null,
+                "ref": "${{ github.event.pull_request.head.sha }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-native-retention-research.yml",
+        "before": {
+          "bytes": 2061,
+          "git_blob": "02c54adb20766f48cc8108b2fbe8221dd9599d5e",
+          "sha256": "38b8d3444d307862ad68bbcd890e234ff8b86025e73bdadd65a6eb8da93a65b4"
+        },
+        "after": {
+          "bytes": 2061,
+          "git_blob": "93bfe6ebfe8bd22d045d6cfa7104b230817e9857",
+          "sha256": "8b447991921247673fa5731c30f2f121bc7cc2085f735239c775ff1edd548a10"
+        },
+        "yaml_semantics_equal": true,
+        "before_semantic_sha256": "6b40b7b750d8dcff874b950ccd3c47d5d101add33119c298b84b5e943997ab3a",
+        "after_semantic_sha256": "6b40b7b750d8dcff874b950ccd3c47d5d101add33119c298b84b5e943997ab3a",
+        "jobs": {
+          "frozen-native-study": {
+            "if": null,
+            "runs_on": "ubuntu-24.04",
+            "timeout_minutes": 35,
+            "strategy": null,
+            "checkout_refs": [
+              {
+                "path": null,
+                "ref": "${{ github.event.pull_request.head.sha }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-native-router-research.yml",
+        "before": {
+          "bytes": 2066,
+          "git_blob": "7c20ed090a7432149d271f354ab829362b7e0c31",
+          "sha256": "45ceb7d201d186e5a2cf5669421a2ca39f17d64faa3f5485f30e30a5f5961f8f"
+        },
+        "after": {
+          "bytes": 2066,
+          "git_blob": "46d6c57a6574cb207bf051ca48a3eb69a5eb6a9e",
+          "sha256": "838831fe91bffc41afe3615e129d1f880a60e1e8daf3138add5de3948b7ddf7e"
+        },
+        "yaml_semantics_equal": true,
+        "before_semantic_sha256": "1daaada1051efbce2bbd41aa93b1abbeeb32c478a4d2fc3fe0ccfd1d4a6a4272",
+        "after_semantic_sha256": "1daaada1051efbce2bbd41aa93b1abbeeb32c478a4d2fc3fe0ccfd1d4a6a4272",
+        "jobs": {
+          "frozen-native-router": {
+            "if": null,
+            "runs_on": "ubuntu-24.04",
+            "timeout_minutes": 35,
+            "strategy": null,
+            "checkout_refs": [
+              {
+                "path": null,
+                "ref": "${{ github.event.pull_request.head.sha }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-tls-fixture-qualification.yml",
+        "before": {
+          "bytes": 2014,
+          "git_blob": "d59998c4fc419841085f4308e97ddd6314e096e7",
+          "sha256": "763a29b88684d025aaeb9da7cb96da760fa1aaceefe1f52df74ad5e6e3d2a8da"
+        },
+        "after": {
+          "bytes": 2014,
+          "git_blob": "8757bf115a4ceb5be3a6937410629efcb35bfa42",
+          "sha256": "c0fde2177eadac19ace665ac84cec01994c179fdf7ffd5ea7a62cd252fc9ca69"
+        },
+        "yaml_semantics_equal": true,
+        "before_semantic_sha256": "596a007e9a77c10ed05bfcdff0afe6a7c9ddcce7f0600cb27f9c9813eee50d82",
+        "after_semantic_sha256": "596a007e9a77c10ed05bfcdff0afe6a7c9ddcce7f0600cb27f9c9813eee50d82",
+        "jobs": {
+          "exact-http-client": {
+            "if": null,
+            "runs_on": "${{ matrix.os }}",
+            "timeout_minutes": 35,
+            "strategy": {
+              "fail-fast": false,
+              "matrix": {
+                "os": [
+                  "ubuntu-24.04",
+                  "macos-15"
+                ]
+              }
+            },
+            "checkout_refs": [
+              {
+                "path": null,
+                "ref": "${{ github.event.pull_request.head.sha }}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "path": ".github/workflows/skills-temp-marker-qualification.yml",
+        "before": {
+          "bytes": 2363,
+          "git_blob": "87f84fab2158c656d043b1360802a76890311f1d",
+          "sha256": "2f6f8ab3cfd12e6e203b6d8a5f740afd88c50f1480f1c6d54a320afc9d74f5da"
+        },
+        "after": {
+          "bytes": 2363,
+          "git_blob": "b5ed71463ea000f1d1719fbde0ab8ac1cd8251cc",
+          "sha256": "66eed1e924a3db195c97b015b9aa5331c2d420f973e985d76b9ddd5f377943f4"
+        },
+        "yaml_semantics_equal": true,
+        "before_semantic_sha256": "8984baeccf99d412afa4c038e1487a94c0739493dd372a3f3f98363b03525edf",
+        "after_semantic_sha256": "8984baeccf99d412afa4c038e1487a94c0739493dd372a3f3f98363b03525edf",
+        "jobs": {
+          "actual-fixture-reproduction": {
+            "if": null,
+            "runs_on": "ubuntu-24.04",
+            "timeout_minutes": 45,
+            "strategy": null,
+            "checkout_refs": [
+              {
+                "path": null,
+                "ref": "${{ github.event.pull_request.head.sha }}"
+              },
+              {
+                "path": "qualification-baseline-source",
+                "ref": "b738c187016371a60165fdf82ca2a57112f5082a"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "changed_values": false,
+  "native_runtime_subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+  "native_runtime_source_changed": false,
+  "thresholds_or_test_assertions_changed": false,
+  "native_tests_or_model_runs_started_by_this_preparation": false,
+  "publication_performed_by_child": false,
+  "formatting_scope": "Exactly the six YAML files named by the original failing Prettier job. The repository CI command and its scope are unchanged.",
+  "limitations": "This is formatter/static-semantics evidence. The original failed Prettier job remains failed; it does not claim a new whole-CI or native runtime pass."
+}

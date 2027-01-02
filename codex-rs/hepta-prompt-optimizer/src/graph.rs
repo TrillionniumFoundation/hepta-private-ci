@@ -18,9 +18,9 @@ use crate::canonical_factor_pair;
 #[cfg(feature = "hia-native")]
 use crate::native_portfolio_selection::PublicScope;
 #[cfg(not(feature = "hia-native"))]
-use crate::optimize_with_factor_graph_constraints;
+use crate::optimize_with_factor_graph_constraints_profile;
 #[cfg(feature = "hia-native")]
-use crate::optimize_with_native_factor_graph_constraints;
+use crate::optimize_with_native_factor_graph_constraints_profile;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GraphBoundPromptPortfolioReceipt {
@@ -73,6 +73,18 @@ impl GraphBoundPromptPortfolioReceipt {
 pub fn optimize_with_factor_graph(
     request: OptimizationRequest,
     factor_graph: &PromptFactorProjectionV1,
+) -> Result<GraphBoundPromptPortfolioReceipt, Error> {
+    optimize_with_factor_graph_profile(
+        request,
+        factor_graph,
+        crate::DEFAULT_PORTFOLIO_RECEIPT_DOMAIN,
+    )
+}
+
+pub(super) fn optimize_with_factor_graph_profile(
+    request: OptimizationRequest,
+    factor_graph: &PromptFactorProjectionV1,
+    receipt_domain: &'static [u8],
 ) -> Result<GraphBoundPromptPortfolioReceipt, Error> {
     factor_graph
         .validate()
@@ -167,14 +179,20 @@ pub fn optimize_with_factor_graph(
     }
 
     #[cfg(feature = "hia-native")]
-    let portfolio = optimize_with_native_factor_graph_constraints(
+    let portfolio = optimize_with_native_factor_graph_constraints_profile(
         request,
         &conflicts,
         &substitutes,
         PublicScope::ValidatedFactorProjection,
+        receipt_domain,
     )?;
     #[cfg(not(feature = "hia-native"))]
-    let portfolio = optimize_with_factor_graph_constraints(request, &conflicts, &substitutes)?;
+    let portfolio = optimize_with_factor_graph_constraints_profile(
+        request,
+        &conflicts,
+        &substitutes,
+        receipt_domain,
+    )?;
     let mut result = GraphBoundPromptPortfolioReceipt {
         portfolio,
         factor_graph_generation_digest: factor_graph.generation().generation_digest,

@@ -711,7 +711,8 @@ fn permission_profile_from_toml(profile: &str) -> Result<PermissionProfile> {
                     value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
                 },
                 _ if *access == FileSystemAccessMode::Deny => {
-                    AbsolutePathBuf::from_absolute_path(path)?.into()
+                    codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path_checked(path)?
+                        .into()
                 }
                 _ => anyhow::bail!("unexpected filesystem entry in test profile: {path}"),
             };

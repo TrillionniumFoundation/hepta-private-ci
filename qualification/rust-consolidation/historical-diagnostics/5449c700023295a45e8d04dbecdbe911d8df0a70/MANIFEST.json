@@ -1,0 +1,35 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "5449c700023295a45e8d04dbecdbe911d8df0a70",
+  "source_ref": "test/hepta-normal-core-cache-20261103",
+  "original_parent": "32401b2aff9b3cd976ccb10d928595c3b9d3568d",
+  "unique_history": [
+    "5449c700023295a45e8d04dbecdbe911d8df0a70"
+  ],
+  "review_base": "c82644c7f94f63512cb3123c2a3565181d7e90e5",
+  "original_commit_raw_sha256": "371535794dfec83f51bcdeb906c9b03c7fb451386b80a53ba821eb837baaba98",
+  "original_parent_patch_sha256": "9ebcf407f88e1d44ff142b81ea37e2bb4691c3aa2f9a95f46529f9bea5acdaa1",
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-core-build-cache.yml",
+      "original_mode": "100644",
+      "original_git_blob": "5e3a0ba5c7e341a6ebf3a82aec8546c760c98907",
+      "original_bytes": 52501,
+      "original_sha256": "b4186bf321f72a6e70e9cccb9f826b4b908d9a4047af45396bd2616064735e96",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/5449c700023295a45e8d04dbecdbe911d8df0a70/.github/workflows/hepta-pinned-core-build-cache.yml"
+    }
+  ],
+  "semantic_review": {
+    "full_source_reviewed": true,
+    "findings": [
+      "GNU and musl use the immutable original source, complete Git/tree/lock bindings, a private Bazel output base and a maximum 48-minute build phase inside the original 60-minute job.",
+      "Only a complete original build BEP, target/configuration, successful exit and ELF identity can qualify a build. This producer never runs the native Core tests.",
+      "The isolated server must stop before ac/cas regular files are packed. File identity is checked before and after reads; byte/count/disk/time bounds, full member rehash and gzip-trailer validation protect the data handoff.",
+      "Partial compile data and uploaded bytes remain separate from build or native test success."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false
+}

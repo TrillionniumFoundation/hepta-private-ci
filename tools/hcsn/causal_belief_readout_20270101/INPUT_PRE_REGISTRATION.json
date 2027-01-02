@@ -1,0 +1,82 @@
+{
+  "metric": "Unnormalized Euclidean norm on all 64*32 causal observation coordinates",
+  "model_calls": 0,
+  "new192_evaluations": 0,
+  "new_panel": {
+    "families": [
+      "static",
+      "markov",
+      "forced_switch"
+    ],
+    "mirror_seed_pairs": 96,
+    "pairs": [
+      512,
+      543
+    ],
+    "scope": "New relative to audited pairs0..127,128..255,384..415; no all-repository unused claim",
+    "trajectories": 192
+  },
+  "old_input_sha256": "5e84a9af37e05a9c4f82db3b493798d19d674758ff18d3a46296260466300b7e",
+  "parent_nuisance_independence": {
+    "input_projection_shape": [
+      4,
+      32
+    ],
+    "nuisance_columns_nonzero": 0,
+    "parent_sha256": "53a6d90aed6aceca8b24a690330bc03b2a8bf217e13b84e7818d942df98972be",
+    "signal_column": [
+      1.125,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "radius_choice": "The original dyadic 1/8 contract constant, authored once; not estimated from the exposed192",
+  "radius_hex": "0x1.0000000000000p-3",
+  "receipts": [
+    {
+      "bytes": 30993,
+      "git_blob": "336c86a1d01713518ac59280be637ca384b1b28e",
+      "path": "MEMORY_PARAMETERS.npz",
+      "sha256": "b04c03aaf1584acf4e46eac6e8f3945c0522ef8cf00f16c618ab0034a7ce05cf"
+    },
+    {
+      "bytes": 1498587,
+      "git_blob": "f15b0963886be005f35d6e222eeb811a39fb0ae1",
+      "path": "NEW192_INPUTS.npz",
+      "sha256": "f3b941d27c60d37cc2753664c71c2c634b43bc8b3680444b12715b532f1b1136"
+    },
+    {
+      "bytes": 54005,
+      "git_blob": "b7d2eec1a7205d737eb5faa321832e1a2a9c8748",
+      "path": "NEW192_EPISODES.json",
+      "sha256": "5199edbff976fd9f96c2bf0f665d8e1d1ab5f87510882561dd99759a6767419f"
+    }
+  ],
+  "selection": [
+    {
+      "family": "static",
+      "mirror": 1,
+      "observation_input_hash": "5ac0d4e6021d8834ee66dac5c0d0d802ae86b5457bb3c1f4b241bffd309e259e",
+      "old_index": 0,
+      "pair": 128,
+      "parameter_index": 0,
+      "reason": "Prior successful old-panel P3 repair blocked by the fixed exact Bayes veto",
+      "response": 1,
+      "seed": 701128
+    },
+    {
+      "family": "markov",
+      "mirror": 1,
+      "observation_input_hash": "126d1a46da5b55ff57b53e445cc41e631a0b949e093637ce7a1bb9950a1041d5",
+      "old_index": 490,
+      "pair": 245,
+      "parameter_index": 1,
+      "reason": "Prior successful old-panel P3 repair blocked by the fixed exact Bayes veto",
+      "response": -1,
+      "seed": 702245
+    }
+  ],
+  "status": "INPUTS_AND_MEMORY_FIXED_BEFORE_NEW_CANDIDATE_MODEL_EVALUATION",
+  "training_or_optimizer_calls": 0
+}

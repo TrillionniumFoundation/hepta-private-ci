@@ -6,6 +6,7 @@ use std::io::ErrorKind;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
@@ -20,9 +21,29 @@ use crate::AgentLifecycleState;
 use crate::AgentManifest;
 use crate::AgentReleaseState;
 use crate::FleetRegistryError;
-use crate::registry_manifest_cache::ManifestDecodeCache;
+use crate::registry_manifest_cache::ManifestParseCache;
 use crate::release::initialize_release_state;
 use crate::release::load_release_state;
+
+#[path = "release_digest_cache.rs"]
+mod release_digest_cache;
+#[cfg(unix)]
+pub use release_digest_cache::LaunchDigestDomain;
+pub(crate) use release_digest_cache::ManifestRead;
+#[cfg(unix)]
+pub use release_digest_cache::PreparedReleaseRead;
+use release_digest_cache::ReleaseDigestCache;
+pub use release_digest_cache::ReleaseReadPin;
+#[cfg(unix)]
+pub use release_digest_cache::VerifiedLaunchDigest;
+#[cfg(unix)]
+pub use release_digest_cache::VerifiedLaunchProgram;
+#[cfg(test)]
+pub(crate) use release_digest_cache::observe_default_program_read;
+#[cfg(all(test, unix))]
+pub(crate) use release_digest_cache::take_program_read_bytes;
+#[cfg(test)]
+pub(crate) use release_digest_cache::trace_default_program_read;
 
 const LIFECYCLE_FILE_PREFIX: &str = "lifecycle-";
 const LIFECYCLE_FILE_SUFFIX: &str = ".json";
@@ -51,7 +72,8 @@ impl FleetSnapshot {
 #[derive(Clone, Debug)]
 pub struct FleetRegistry {
     layout: HeptaFleetLayout,
-    manifest_decode_cache: ManifestDecodeCache,
+    manifest_cache: Arc<ManifestParseCache>,
+    pub(crate) release_digests: Arc<ReleaseDigestCache>,
 }
 
 impl FleetRegistry {
@@ -70,14 +92,16 @@ impl FleetRegistry {
         sync_directory(layout.fleet_root().as_path())?;
         Ok(Self {
             layout,
-            manifest_decode_cache: ManifestDecodeCache::default(),
+            manifest_cache: Arc::default(),
+            release_digests: Arc::default(),
         })
     }
 
     pub fn open_existing(fleet_root: HeptaFleetRoot) -> Result<Self, FleetRegistryError> {
         let registry = Self {
             layout: fleet_root.layout(),
-            manifest_decode_cache: ManifestDecodeCache::default(),
+            manifest_cache: Arc::default(),
+            release_digests: Arc::default(),
         };
         for directory in [
             registry.layout.fleet_root().as_path(),
@@ -277,8 +301,8 @@ impl FleetRegistry {
         validate_private_directory(layout.matrix_root())?;
         validate_private_directory(layout.matrix_secrets_root())?;
         let manifest = self
-            .manifest_decode_cache
-            .decode(read_regular_file(layout.agent_config())?)?;
+            .manifest_cache
+            .parse(agent_id, read_regular_file(layout.agent_config())?)?;
         manifest.validate(self.layout.fleet_root())?;
         if &manifest.agent_id != agent_id {
             return Err(FleetRegistryError::Corrupt(format!(
@@ -471,7 +495,57 @@ fn staging_root(agents_root: &Path, agent_id: &AgentId) -> PathBuf {
 fn write_new_file(path: &Path, contents: &[u8]) -> Result<(), FleetRegistryError> {
     let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
     file.write_all(contents)?;
+    preserve_control_read_access(&file, path)?;
     file.sync_all()?;
+    Ok(())
+}
+
+// Preserve the exact reader group selected by the Root filesystem handoff.
+// New control generations must carry that same read-only custody even when the
+// publishing supervisor uses a private umask. No directory or owner is changed.
+#[cfg(unix)]
+pub(crate) fn preserve_control_read_access(
+    file: &File,
+    path: &Path,
+) -> Result<(), FleetRegistryError> {
+    use std::os::unix::fs::MetadataExt;
+    use std::os::unix::fs::PermissionsExt;
+
+    let parent = path.parent().ok_or_else(|| {
+        FleetRegistryError::Corrupt("control publication has no parent directory".to_string())
+    })?;
+    let parent_metadata = std::fs::symlink_metadata(parent)?;
+    if !parent_metadata.is_dir() || parent_metadata.file_type().is_symlink() {
+        return Err(FleetRegistryError::Corrupt(
+            "control publication parent is not a physical directory".to_string(),
+        ));
+    }
+    if parent_metadata.uid() != 0
+        || parent_metadata.gid() == 0
+        || parent_metadata.mode() & 0o7777 != 0o2750
+    {
+        return Ok(());
+    }
+
+    let metadata = file.metadata()?;
+    if !metadata.is_file()
+        || metadata.nlink() != 1
+        || metadata.uid() != 0
+        || metadata.gid() != parent_metadata.gid()
+    {
+        return Err(FleetRegistryError::Corrupt(
+            "new control generation differs from the Root-owned reader group".to_string(),
+        ));
+    }
+    file.set_permissions(std::fs::Permissions::from_mode(0o640))?;
+    Ok(())
+}
+
+#[cfg(not(unix))]
+pub(crate) fn preserve_control_read_access(
+    _file: &std::fs::File,
+    _path: &Path,
+) -> Result<(), FleetRegistryError> {
     Ok(())
 }
 
@@ -507,7 +581,18 @@ fn migrate_private_directory(parent: &Path, name: &str) -> Result<(), FleetRegis
                     final_path.display()
                 )));
             }
-            set_private_directory_permissions(&final_path)?;
+            // Preserve the fresh physical-directory observation and the
+            // original sync even when no permission mutation is needed.
+            #[cfg(unix)]
+            let already_private = {
+                use std::os::unix::fs::PermissionsExt;
+                metadata.permissions().mode() & 0o7777 == 0o700
+            };
+            #[cfg(not(unix))]
+            let already_private = false;
+            if !already_private {
+                set_private_directory_permissions(&final_path)?;
+            }
             sync_directory(parent)?;
             return Ok(());
         }

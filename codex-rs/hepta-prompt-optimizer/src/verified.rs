@@ -51,5 +51,38 @@ const MAX_EVIDENCE_ROWS: usize = MAX_CANONICAL_PROMPT_FACTORS;
 
 include!("verified_types.rs");
 include!("verified_pipeline.rs");
+include!("verified_selection_admission.rs");
 include!("verified_validation.rs");
 include!("verified_digest.rs");
+
+#[path = "verified_exercise_policy.rs"]
+mod exercise_policy;
+
+pub use exercise_policy::PromptExerciseAuditV2;
+pub use exercise_policy::PromptExercisePolicyRequestV2;
+pub use exercise_policy::PromptExercisePolicyV1;
+pub use exercise_policy::VerifiedPromptExerciseDecisionV2;
+pub use exercise_policy::exercise_audited_portfolio_with_policy_v3;
+pub use exercise_policy::exercise_verified_portfolio_with_policy_v2;
+
+#[path = "verified_context_evidence.rs"]
+mod context_evidence;
+
+pub use context_evidence::ContextBoundPromptPairUtilityEvidenceV3;
+pub use context_evidence::ContextBoundPromptPricingEvidenceV3;
+pub use context_evidence::bind_context_pair_evidence_v3;
+pub use context_evidence::context_bound_pair_utility_evidence_signing_payload_v3;
+pub use context_evidence::context_bound_pricing_evidence_signing_payload_v3;
+pub use context_evidence::price_context_bound_factors_v3;
+
+#[path = "verified_selection_audit.rs"]
+mod selection_audit;
+
+pub use selection_audit::PromptCandidateDecisionV1;
+pub use selection_audit::PromptCandidateDispositionV1;
+pub use selection_audit::PromptPortfolioAuditV2;
+pub use selection_audit::PromptPortfolioKindV1;
+pub use selection_audit::PromptSolverMethodV2;
+pub use selection_audit::PromptSolverTerminationV1;
+pub use selection_audit::VerifiedAuditedPromptPortfolioV3;
+pub use selection_audit::select_context_bound_portfolio_with_audit_v3;

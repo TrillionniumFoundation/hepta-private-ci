@@ -1,0 +1,84 @@
+{
+  "schema": "hcsn.continuous-v3.colab-observed-failure.v1",
+  "source_commit": "aa02b16a17c8f75f68bb6534c54924f524b9f596",
+  "source_binding_git_blob": "194c3b7f8b64b5e1668139ec9e6324f9fb4268ed",
+  "provider": "colab",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "scientifically_complete": false,
+  "scientific_status": "incomplete_panel_after_SIGKILL",
+  "helper_checks": {
+    "passed": 398,
+    "executed": 398,
+    "wall_seconds": 0.66913776399997
+  },
+  "panel": {
+    "returncode": -9,
+    "wall_seconds": 120.965078801,
+    "child_cpu_seconds_including_aux": 120.27969800000001,
+    "cpu_hard_limit_seconds": 120,
+    "wrapper_wall_limit_seconds": 240,
+    "saved_complete_cells": 1368,
+    "planned_cells": 2584,
+    "saved_slabs": 18,
+    "planned_slabs": 34,
+    "saved_cell_blocks": 9,
+    "planned_cell_blocks": 17,
+    "saved_loop_progress_seconds": 86.96219185700005,
+    "final_risk_interval": null,
+    "continuous_risk_verified": false,
+    "error_bound_inconclusive": true
+  },
+  "termination_interpretation": "SIGKILL at approximately the frozen 120-second CPU cap; CPU exhaustion is consistent with the recorded resource/time evidence. No independent kernel-cause trace was collected.",
+  "input_identity": {
+    "wrapper_verified": true,
+    "original_reconstruction_byte_identical": true,
+    "router_input_verification": {
+      "compute_succeeded": false,
+      "state": "not_confirmed"
+    }
+  },
+  "collection": {
+    "router_state": "COLLECTED",
+    "all_produced_artifacts_collected": true,
+    "artifact_count": 20,
+    "public_artifacts": 18,
+    "private_attestations": 2,
+    "missing_declared_artifacts": [
+      "PANEL_CELLS_MANIFEST.json",
+      "PANEL_CELL_BLOCK_009.json.gz",
+      "PANEL_CELL_BLOCK_010.json.gz",
+      "PANEL_CELL_BLOCK_011.json.gz",
+      "PANEL_CELL_BLOCK_012.json.gz",
+      "PANEL_CELL_BLOCK_013.json.gz",
+      "PANEL_CELL_BLOCK_014.json.gz",
+      "PANEL_CELL_BLOCK_015.json.gz",
+      "PANEL_CELL_BLOCK_016.json.gz",
+      "PANEL_INITIAL_CELLS.json.gz",
+      "PANEL_RESULT.json"
+    ],
+    "logs": {
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "both_complete": true
+    }
+  },
+  "owned_resource": {
+    "allocate_effect_confirmed": true,
+    "release_effect_confirmed": true,
+    "release_receipt_phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1
+  },
+  "new_pde_solves": 0,
+  "new_dual_fits": 0,
+  "new_trajectory_samples": 0,
+  "root_readback": {
+    "all_20_file_sizes_and_hashes_match": true,
+    "all_saved_partial_cell_keys_unique": true,
+    "saved_records": 1368,
+    "complete_full_partition": false
+  },
+  "next_method": "Algebraically identical reuse of polynomial restriction, Bernstein conversion and endpoint residuals; retain the same partition, input, threshold and 120-second panel CPU budget.",
+  "preserved_previous_complete_bound": "V2 remains the last complete continuous interval; this partial execution supersedes neither its interval nor its inconclusive risk conclusion."
+}

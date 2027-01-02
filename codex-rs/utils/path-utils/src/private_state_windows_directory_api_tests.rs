@@ -76,3 +76,37 @@ fn exclusive_child_creation_preserves_an_existing_private_file() -> io::Result<(
     assert_eq!(observed, b"original receipt");
     Ok(())
 }
+
+#[test]
+fn create_new_directory_is_private_and_keeps_its_pin() -> io::Result<()> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("new-registry");
+    let directory = create_private_state_directory(&root)?;
+    drop(super::super::open_existing_private_state_directory(&root)?);
+    let moved = temporary.path().join("moved-registry");
+    assert!(fs::rename(&root, &moved).is_err());
+    drop(directory);
+    fs::rename(&root, &moved)?;
+    drop(super::super::open_existing_private_state_directory(&moved)?);
+    Ok(())
+}
+
+#[test]
+fn create_new_directory_rejects_existing_directory_and_file() -> io::Result<()> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("existing-registry");
+    drop(create_private_state_directory(&root)?);
+    fs::write(root.join("marker"), b"original directory")?;
+    let error = create_private_state_directory(&root)
+        .expect_err("an occupied directory must not be adopted");
+    assert_eq!(error.kind(), io::ErrorKind::AlreadyExists);
+    assert_eq!(fs::read(root.join("marker"))?, b"original directory");
+
+    let file = temporary.path().join("existing-file");
+    fs::write(&file, b"original file")?;
+    let error =
+        create_private_state_directory(&file).expect_err("an occupied file must not be replaced");
+    assert_eq!(error.kind(), io::ErrorKind::AlreadyExists);
+    assert_eq!(fs::read(&file)?, b"original file");
+    Ok(())
+}

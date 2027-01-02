@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.padded-pcm-prefix-original-source-evidence.v1",
+  "basis_rank8_freeze_sha256": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4",
+  "sources": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py",
+      "bytes": 9525,
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd",
+      "excerpt": "        before[name] = identity(payloads[name])\n    if struct.unpack(\"<IIII\", payloads[\"speech.valid.u32le\"]) != SPEECH_LENGTHS:\n        raise ValueError(\"actual valid lengths\")\n    for i, row in enumerate(records):\n        piece = payloads[\"speech.batch.s16le\"][i * 8192:(i + 1) * 8192]\n        if (identity(piece)[\"sha256\"] != row[\"pcm_prefix_sha256\"] or\n                piece[row[\"valid_samples\"] * 2:] != b\"\\0\" * ((4096-row[\"valid_samples\"]) * 2)):\n            raise ValueError(\"actual PCM prefix hash or padding\")\n    return dict(directory=directory, manifest=manifest, payloads=payloads, before=before)"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py",
+      "bytes": 10526,
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d",
+      "excerpt": "    if lengths != SPEECH_LENGTHS:\n        raise ValueError(\"speech valid lengths\")\n    pieces, records = [], []\n    for row, valid in zip(SPEECH_ROWS, lengths):\n        item = train[\"records\"][row]\n        piece = pcm[row * 8192:(row + 1) * 8192]\n        if (item[\"valid_samples\"] != valid or\n                identity(piece)[\"sha256\"] != item[\"pcm_prefix_sha256\"] or\n                piece[valid * 2:] != b\"\\0\" * ((4096 - valid) * 2)):\n            raise ValueError(\"speech prefix hash or padding\")\n        pieces.append(piece)"
+    }
+  ],
+  "interpretation": "pcm_prefix_sha256 authenticates the complete padded 4096-sample block; valid_samples remains the MSE mask. No target samples, lengths, or mathematical kernels are modified.",
+  "old_failed_run_cause_recovered": false
+}

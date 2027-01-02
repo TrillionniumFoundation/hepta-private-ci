@@ -35,7 +35,7 @@ async fn canonical_final_memory_read_is_bounded_without_blocking_async_host() {
         value.request.snapshot.revocation_frontier_digest(),
     );
     let runner = Arc::new(
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
             .expect("runner")
             .with_evaluation_trust(trust)
             .expect("qualification evaluator trust"),
@@ -113,16 +113,17 @@ async fn canonical_final_memory_read_is_bounded_without_blocking_async_host() {
 #[tokio::test(flavor = "current_thread")]
 async fn bounded_owner_phases_keep_one_permit_and_do_not_restart_the_deadline() {
     let temp = tempfile::tempdir().expect("private root");
-    let runner = AgentdIntelligenceProductRunnerV1::new(
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
         temp.path().join("authority.json"),
         authority_verifier(),
     )
     .expect("runner");
     let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
-    let worker = runner
-        .spawn_owner_work(|permit| (7_u32, permit))
-        .expect("first phase");
-    let (value, permit) = AgentdIntelligenceProductRunnerV1::await_owner_work(deadline, worker)
+    let permit = runner
+        .reserve_owner_capacity()
+        .expect("first phase capacity");
+    let value = runner
+        .run_reserved_owner_work_until(deadline.into_std(), Arc::clone(&permit), || Ok(7_u32))
         .await
         .expect("first phase completes within the request deadline");
     assert_eq!(value, 7);
@@ -133,11 +134,9 @@ async fn bounded_owner_phases_keep_one_permit_and_do_not_restart_the_deadline() 
     // This models elapsed request work between the two bounded phases. The
     // completed second result must not win over the same, expired deadline.
     tokio::time::sleep_until(deadline).await;
-    let worker = tokio::task::spawn_blocking(move || {
-        let _permit = permit;
-        11_u32
-    });
-    let result = AgentdIntelligenceProductRunnerV1::await_owner_work(deadline, worker).await;
+    let result = runner
+        .run_reserved_owner_work_until(deadline.into_std(), permit, || Ok(11_u32))
+        .await;
     assert!(matches!(
         result,
         Err(AgentdIntelligenceProductError::TimedOut)

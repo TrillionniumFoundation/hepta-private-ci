@@ -15,7 +15,6 @@ use codex_app_server_protocol::UserInput;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::ResponseTemplate;
 
@@ -80,7 +79,7 @@ async fn assert_policy_violation_completes_turn_with_typed_terminal_error(
     let server = responses::start_mock_server().await;
     let response_mock = responses::mount_response_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut app_server = TestAppServer::builder()

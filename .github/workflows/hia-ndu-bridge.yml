@@ -89,16 +89,16 @@ jobs:
         run: |
           python3 -B hia/tests/test_build_profiles.py
           python3 -B hia/build_profiles.py prepare --repo "$PWD" \
-            --profile native-closed-v1 --output "$RUNNER_TEMP/hia-ndu-profile" \
+            --profile native-closed-v2 --output "$RUNNER_TEMP/hia-ndu-profile" \
             > "$RUNNER_TEMP/hia-ndu-profile.json"
           python3 -B - <<'PY'
           import json, os
           from pathlib import Path
           temporary = Path(os.environ["RUNNER_TEMP"])
           report = json.loads((temporary / "hia-ndu-profile.json").read_bytes())
-          if (report["profile"] != "native-closed-v1"
+          if (report["profile"] != "native-closed-v2"
                   or report["module_count"] != 191
-                  or report["excluded_modules"] != ["gaussian_pairwise_frame"]
+                  or report["excluded_modules"] != ["gaussian_pairwise_frame", "gaussian_pairwise_forecast"]
                   or report["whole_native_delivery_qualified"] is not False):
               raise ValueError("unexpected NDU native build domain")
           with open(os.environ["GITHUB_ENV"], "a") as output:
@@ -137,7 +137,7 @@ jobs:
               print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
           PY
           python3 -B hia/build_profiles.py verify --repo "$PWD" \
-            --profile native-closed-v1 --output "$RUNNER_TEMP/hia-ndu-profile" \
+            --profile native-closed-v2 --output "$RUNNER_TEMP/hia-ndu-profile" \
             --expect-manifest-sha256 "$HIA_NDU_PROFILE_SHA256" \
             --artifacts "$RUNNER_TEMP/hia-ndu-native" \
             > "$RUNNER_TEMP/hia-ndu-profile-after-build.json"
@@ -310,7 +310,7 @@ jobs:
           Path(os.environ["RUNNER_TEMP"], "hia-ndu-transport.json").write_text(json.dumps(evidence, indent=2) + "\n")
           PY
           python3 -B hia/build_profiles.py verify --repo "$PWD" \
-            --profile native-closed-v1 --output "$RUNNER_TEMP/hia-ndu-profile" \
+            --profile native-closed-v2 --output "$RUNNER_TEMP/hia-ndu-profile" \
             --expect-manifest-sha256 "$HIA_NDU_PROFILE_SHA256" \
             --artifacts "$RUNNER_TEMP/hia-ndu-native" \
             > "$RUNNER_TEMP/hia-ndu-profile-after-tests.json"

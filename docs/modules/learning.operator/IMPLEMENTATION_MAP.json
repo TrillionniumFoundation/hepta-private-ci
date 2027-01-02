@@ -32,7 +32,7 @@
       "designOperation": "build_targets",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "436a1a7666b6d3ac031a43b6e24317e27a576559"
+      "sourceBlob": "b7fdaf91ffb8b2e0d06d4619a6f1f63700e61e66"
     },
     {
       "operation": "build_sensor_core",
@@ -124,7 +124,7 @@
         }
       ],
       "sourceSemantics": "With the opt-in hia-native feature, the original fit_tabular_operator_inner delegates only CellAccumulator count/signed i128 sum/minimum/maximum updates and the final ties-to-even FixedQ32 mean to the borrowed HIA tabular_statistics kernel. The compatibility entrypoint retains its 100,000-sample ceiling; fit_tabular_operator_controlled_v3 retains its live WorkControl and 1,000,000-sample ceiling. Exact unrounded sum bounds are checked before FFI. The typed host validates the entire reply before changing accumulator fields; mean preserves count, sum and extrema. Native errors return the existing Arithmetic error without selecting Rust arithmetic as fallback. Grid admission, sample identities, duplicate evidence rejection, original checkpoints, evidence sorting and artifact digests remain with the original Rust owner. Source mapping is not a full-crate, product, scientific or activation receipt.",
-      "sourceBlob": "1f64f4ebb73ed5016288164f759211da1e78683b"
+      "sourceBlob": "fe87c179668be6236150e1c4efe891795ef46f85"
     },
     {
       "operation": "fit_tabular_operator_strict_v2",
@@ -137,7 +137,7 @@
       "designOperation": "fit_tabular_operator_strict_v2",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf"
+      "sourceBlob": "be5b8fa084c4f5564819eb5499efb88fab019754"
     },
     {
       "operation": "verify_tabular_operator_plan_v2",
@@ -199,7 +199,7 @@
         }
       ],
       "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification.",
-      "sourceBlob": "1f64f4ebb73ed5016288164f759211da1e78683b"
+      "sourceBlob": "fe87c179668be6236150e1c4efe891795ef46f85"
     },
     {
       "operation": "encode_tabular_payload_v1",
@@ -316,7 +316,7 @@
       "designOperation": "fit_transition_model",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "d7408de83d8405345cf87bbae72691c55d4fcf98"
+      "sourceBlob": "94186d14a72da8198e3da90d06d666818cb7230b"
     },
     {
       "operation": "verify_world_model_dataset_v2",
@@ -355,7 +355,7 @@
       "designOperation": "predict_transition",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "d7408de83d8405345cf87bbae72691c55d4fcf98"
+      "sourceBlob": "94186d14a72da8198e3da90d06d666818cb7230b"
     },
     {
       "operation": "freeze_terminal_cell_from_owner_v1",
@@ -370,7 +370,7 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
-      "sourceBlob": "84668d1a76ae1bcfd67fd3ad8f74569f8ad9920c"
+      "sourceBlob": "a81d8725150cdd6e9a9d966fb38dd678be57e0b0"
     },
     {
       "operation": "freeze_supported_terminal_cells_from_owner_v1",
@@ -397,7 +397,7 @@
       "authority": "none",
       "sourcePathExists": true,
       "sourceSemantics": "The original supported-terminal profile bounds the complete candidate grammar and explicit fitted subset to 128 unique StableIds, requires the admitted abstain candidate, and requires every fitted action to belong to that grammar. It delegates dataset-record, complete Decision, terminal-outcome, unit and time admission to the unchanged original owner freeze. Every observed action must remain in the fitted subset; no unobserved abstain target is manufactured. The original full grammar digest and sorted fitted subset are bound into the supported-profile digest. Existing strict fitting still revalidates the original dataset, minimum real support and frozen time. The actual Agentd caller separately checks signed replay bindings before fitting. This Rust owner adapter does not change ledger writer authority or establish HIA owner migration, current execution, activation or release.",
-      "sourceBlob": "84668d1a76ae1bcfd67fd3ad8f74569f8ad9920c"
+      "sourceBlob": "a81d8725150cdd6e9a9d966fb38dd678be57e0b0"
     },
     {
       "operation": "fit_terminal_cell_from_owner_v1",
@@ -412,7 +412,7 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
-      "sourceBlob": "84668d1a76ae1bcfd67fd3ad8f74569f8ad9920c"
+      "sourceBlob": "a81d8725150cdd6e9a9d966fb38dd678be57e0b0"
     },
     {
       "operation": "predict_loaded_tabular_operator_v1",
@@ -609,8 +609,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "68cf163b96b8cf46c537652cea0fe6132e1b717e",
-    "tree": "d47304c4ab4905186aa4a6061baffa16459c29ff"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -697,15 +697,15 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+      "object": "3224fae78fe9ea748653215e9b85535d4c9a31e0"
     },
     {
       "path": "codex-rs/Cargo.toml",
-      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+      "object": "76dd1866f85108783746b8e80663dca48b04487d"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
-      "object": "30919b0fc7bfda31e1cc5b1a7d937cfa4f4fb63c"
+      "object": "a14a41b8aa219aeb843288619c80ae015410f8d7"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
@@ -721,19 +721,19 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "0e4ad8a394e7e28ca47093bddc48ff9b3183415b"
+      "object": "857f671151dd519d069c6d5482297cb3834d0915"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
-      "object": "24087486bfae4d9ea982d066eaecb1deda3667e8"
+      "object": "73487998ceb66381aadba166cfd391031c2e60c7"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
-      "object": "2f7965cac38dbdb10609670ee5a8d15e284caffa"
+      "object": "2fab41cf4cfe0a2cd3d9397b903c1c87b4220102"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_objective_product_path_tests.rs",
-      "object": "1a0701f429b58abc4f8bdb0324ec61e0134a0821"
+      "object": "3f0540e28f8f3bb2a1e40988f8ed1cb11fb3fd4e"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs",
@@ -745,15 +745,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
-      "object": "1b4c0a0f8e6e26cf515efee4a0c24b7246be313b"
+      "object": "d6d303b9b12afd7e2ec08b74b261280b22697678"
     },
     {
       "path": "codex-rs/hepta-bellman-operator",
-      "object": "451907d3f01bdf6d8b07b53388acfca72f16902f"
+      "object": "6a699f54afcacc6dca78a4de9c95b1f36a250c8e"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
-      "object": "0cab45e0945b4c80c13b4254f70145955369b866"
+      "object": "675e761b8fbd73102ab704adf931233890fa0ed5"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
@@ -781,7 +781,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
-      "object": "1f64f4ebb73ed5016288164f759211da1e78683b"
+      "object": "fe87c179668be6236150e1c4efe891795ef46f85"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
@@ -801,11 +801,11 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
-      "object": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf"
+      "object": "be5b8fa084c4f5564819eb5499efb88fab019754"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
-      "object": "436a1a7666b6d3ac031a43b6e24317e27a576559"
+      "object": "b7fdaf91ffb8b2e0d06d4619a6f1f63700e61e66"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
@@ -821,11 +821,11 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
-      "object": "4b4db34b66ab9b6203c5302f6ada46420cc374e4"
+      "object": "88155c46f02b635990eb60e6e5d1e69c7962dffe"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
-      "object": "84668d1a76ae1bcfd67fd3ad8f74569f8ad9920c"
+      "object": "a81d8725150cdd6e9a9d966fb38dd678be57e0b0"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/reference.rs",
@@ -833,7 +833,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
-      "object": "d7408de83d8405345cf87bbae72691c55d4fcf98"
+      "object": "94186d14a72da8198e3da90d06d666818cb7230b"
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",

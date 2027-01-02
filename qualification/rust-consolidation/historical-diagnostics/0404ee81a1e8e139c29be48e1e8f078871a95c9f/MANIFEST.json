@@ -1,0 +1,40 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "0404ee81a1e8e139c29be48e1e8f078871a95c9f",
+  "source_ref": "test/hepta-normal-core-cache-chain-20261104",
+  "original_parent": "4c93a641945044f904a656cbf1d23e358a074d52",
+  "unique_history": [
+    "0404ee81a1e8e139c29be48e1e8f078871a95c9f"
+  ],
+  "review_base": "c82644c7f94f63512cb3123c2a3565181d7e90e5",
+  "original_commit_raw_sha256": "d52ea50658a33c9623b7c3b261f46ed8e50282c3d4ea70a0bb351255e94256ce",
+  "original_parent_patch_sha256": "6a3c3717a5b82a1938d460adaf1e250867b18038a808fa18f5cea2997192276e",
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-core-cache-chain.yml",
+      "original_mode": "100644",
+      "original_git_blob": "e3d7a6c31339e936d6994610f36f63897532fe50",
+      "original_bytes": 153845,
+      "original_sha256": "45acbc73607d09133b44a45cad2384458e190415c612a6ae3192b91a3932cf67",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/0404ee81a1e8e139c29be48e1e8f078871a95c9f/.github/workflows/hepta-pinned-core-cache-chain.yml"
+    }
+  ],
+  "semantic_review": {
+    "full_source_reviewed": true,
+    "findings": [
+      "The continuation binds an exact two-node seed/parent lineage, official repository/run/job/artifact metadata, original workflow bytes and original failed-build/stop/pack records.",
+      "It retains bounded content-addressed proof objects, checks current ZIP/tar members through the existing validator, and explicitly distinguishes retained ancestor evidence from an ancestor tar that was not downloaded again.",
+      "Every old cache path must remain byte-identical and the new parent must add a positive verified compile increment before build admission. Rejected differences remain evidence and never become a successful result.",
+      "The fixed two-node depth and exact producer identities are intentionally historical. This archived harness is not a general current cache implementation and grants no current native qualification."
+    ],
+    "complete_incremental_comparison": {
+      "bytes": 70828,
+      "sha256": "6411844489c48dfa6c775f31dd271539f984a3cb152d42acf2568e27dd6ee93a"
+    },
+    "unchanged_segments_bound_to_previous_fully_reviewed_source": true
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false
+}

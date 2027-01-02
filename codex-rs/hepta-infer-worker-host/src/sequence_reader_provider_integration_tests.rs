@@ -309,7 +309,7 @@ fn changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_
         ));
         assert_eq!(
             control
-                .neuron_feature_record(plan.request())
+                .neuron_feature_request_record(plan.request())
                 .fixture_value("record"),
             None
         );

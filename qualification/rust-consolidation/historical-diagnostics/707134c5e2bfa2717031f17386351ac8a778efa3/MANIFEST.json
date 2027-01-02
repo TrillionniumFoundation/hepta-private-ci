@@ -1,0 +1,164 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "707134c5e2bfa2717031f17386351ac8a778efa3",
+  "source_ref": "fix/pon-chain311-ci-pair-20261015",
+  "original_parent": "e6294eff949284c776e5dfb06fb70380fea6f1dc",
+  "unique_history": [
+    "5f924261e7dbd6404f845f2c284d9d2db570de54",
+    "17e5a79c043928db2b4d08308d7a6487877d19fb",
+    "54e1d2e9a75289a4f007d78003b52b91b9921525",
+    "3c489687c5e93913c7de799f8a8585820c79d9a7",
+    "1e8fe36313d31826c10eecaca0065f9b7248d5e1",
+    "33da4ad9512e20f19249e73d6627a5c802fc691e",
+    "5d64314e2a316086caeb502336d84f3ae4c09fcf",
+    "309972aedf2ecdc31979464b4a82c9eb705c373e",
+    "f77bacd2ffb2ed54d5562f438d12fa30e0c2713a",
+    "848ab5b24deccc6e0284148c4d02d5cfa38263b6",
+    "32fc3a82e27f2f8ca4ff4a5fdb6158e7b29bc5a1",
+    "e6294eff949284c776e5dfb06fb70380fea6f1dc",
+    "707134c5e2bfa2717031f17386351ac8a778efa3"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "5f924261e7dbd6404f845f2c284d9d2db570de54",
+      "parents": [
+        "0f617eb4ab192c8c750ec43af25a1e5c138648fc"
+      ],
+      "message": "ci: pair Hepta native lanes with Chain finality and M10 inventory repair\n\nPreserve every original 42-block native check, worker, arch, source/merge selector, minimum and deadline; replace only Chain head and actual two-parent merge SHAs after reviewing complete tree identities. New tuple is not qualified by former green matrix.\n",
+      "raw_sha256": "de866a6155d1697c636ed505aa742a52b6f635409a3390960686f8dc65254cc3",
+      "patch_sha256": "38e99cee367ec4f5b083edcdd795b4497061a611dccc23c82835da1106b085b4"
+    },
+    {
+      "sha": "17e5a79c043928db2b4d08308d7a6487877d19fb",
+      "parents": [
+        "5f924261e7dbd6404f845f2c284d9d2db570de54"
+      ],
+      "message": "ci: pair native W1 fact reuse with original Hepta owner regressions\n\nPin Chain 51ca101a and its actual prospective merge. Retain the existing x64/ARM64 source/merge workflow and all old checks; add the exact new primitive and M05 selectors. No runtime code, deployment, FinalUse or readiness change. Old paired greens remain historical.\n",
+      "raw_sha256": "bfe1d982f59e8528099ccc4ba91fb745a79f54fddc8a286bf4caf7cc5325fdb5",
+      "patch_sha256": "e53c92a75a3c3702d158492c19f0b5cadccf628db1e54d1049c6b9abb0067e53"
+    },
+    {
+      "sha": "54e1d2e9a75289a4f007d78003b52b91b9921525",
+      "parents": [
+        "17e5a79c043928db2b4d08308d7a6487877d19fb"
+      ],
+      "message": "ci: pair shared CPU metering with native W1 fact admission\n\nPin Chain 1ec9109d and its verified prospective merge; add the 39-test shared CPU module including nine new metered/native-socket controls. Keep all previous workflow commands and deadlines. No Hepta runtime, model installation or authority change.\n",
+      "raw_sha256": "517dc70b785d5304bb711e493c7cbdaab273e637805e1e377fb32c575c718119",
+      "patch_sha256": "bfb0e0a5bc0920eabab65d62b1affef9f4ed4ed350c56b37128824fa7b82c63f"
+    },
+    {
+      "sha": "3c489687c5e93913c7de799f8a8585820c79d9a7",
+      "parents": [
+        "54e1d2e9a75289a4f007d78003b52b91b9921525"
+      ],
+      "message": "ci: pair shared V3 intake with existing native Hepta checks\n\nPin Chain e1912ecf and its verified merge; retain all previous matrix/checks/deadlines and add the ten affected intake cases. No runtime, model, FinalUse or activation change.\n",
+      "raw_sha256": "0d8ea98e44696d18e10ff8129ca799dc18c3f4ff6d733f24b40f867ccc35a180",
+      "patch_sha256": "0cbd605ea8f603ede99c4f5bdac1825a620cc53987792a32362bcad7619c7b98"
+    },
+    {
+      "sha": "1e8fe36313d31826c10eecaca0065f9b7248d5e1",
+      "parents": [
+        "3c489687c5e93913c7de799f8a8585820c79d9a7"
+      ],
+      "message": "ci: pair Node-bound PoN budget with original Hepta native owner\n\nPin Chain 2b8d3c4 and its actual merge. Keep x64/ARM64 source/merge native suites, original tests and deadlines; add nine Node-budget and one continuous-owner controls. No Hepta runtime, CURRENT, FinalUse or deployed service change.\n",
+      "raw_sha256": "3cc737789d57ef8b886f95b8e04094c70c1ce0d58eac823b1d9732c2267949e6",
+      "patch_sha256": "1ad5d8f301a6f3d4d16871690449075089cc72a65f053d031a4cf5ac6096ef52"
+    },
+    {
+      "sha": "33da4ad9512e20f19249e73d6627a5c802fc691e",
+      "parents": [
+        "1e8fe36313d31826c10eecaca0065f9b7248d5e1"
+      ],
+      "message": "ci: verify fixed PoN systemd slice layout on exact paired CLI\n\nPin Chain 60b46119 and actual merge 90fc1eb9. Preserve every original x64/ARM64 source/merge test; add only one 14-test native Linux CLI and fixed parent-path selector. No Hepta runtime, model, CURRENT, FinalUse or deployment change.\n",
+      "raw_sha256": "6d88c04b76adc4cb79e98d90b41c3b0afff62177b417c8aa95f96d6bc6a1e6bd",
+      "patch_sha256": "80de8cab36feb2679fd7bebecf1b4cea6e06b9faa87556eb0cd7f1e7b497e13e"
+    },
+    {
+      "sha": "5d64314e2a316086caeb502336d84f3ae4c09fcf",
+      "parents": [
+        "33da4ad9512e20f19249e73d6627a5c802fc691e"
+      ],
+      "message": "ci: pair host-enforced public V3 library with existing native CLI\n\nPin Chain 5eed5edb and its verified PR merge. Retain every prior x64/ARM64 source/merge lane; move five original kernel tests from bin into their new library module, require 9 bin plus 6 kernel library tests, and raise V3 intake minimum to 12. No Hepta runtime, CURRENT, models, FinalUse or production changes.\n",
+      "raw_sha256": "b9b298dae6e267bc6dec89ef170d3b80c86130b2bdd6bef14912f609a5572d2e",
+      "patch_sha256": "d543ad110b4788de016281ab680abd0f05002cfda1bffb1c9c6b8e3ade54c25c"
+    },
+    {
+      "sha": "309972aedf2ecdc31979464b4a82c9eb705c373e",
+      "parents": [
+        "5d64314e2a316086caeb502336d84f3ae4c09fcf"
+      ],
+      "message": "ci: pin finite kernel slice contract and cold CLI reopen source\n\nUse exact Chain 8f18a44/a2a8f7a source and prospective merge and require seven original host-parent library tests, including the shipped systemd slice contract. Retain all four architecture/source lanes, native commands and original deadlines. No Hepta runtime, CURRENT, FinalUse or deployment change.\n",
+      "raw_sha256": "6ef471db01e25ed61a85a85e7b6ebe6c34fff80b240fb0ae032932183982eb7f",
+      "patch_sha256": "17df423da82a7606a76863a89ceacfe628505a4e328fa5dda86081248a98f3ce"
+    },
+    {
+      "sha": "f77bacd2ffb2ed54d5562f438d12fa30e0c2713a",
+      "parents": [
+        "309972aedf2ecdc31979464b4a82c9eb705c373e"
+      ],
+      "message": "ci: bind original host CPU observation to exact native V3 source\n\nPin Chain 2712357 and its exact candidate merge. Preserve all existing architecture/source/merge native controls; require ten original kernel guard/resource counter tests and one bounded true cold CLI process-reopen on each lane. No Hepta runtime/FinalUse/authority change.\n",
+      "raw_sha256": "12852992ff9584133aa548d6620fb7ef83c78c3f4ce36f7344905d6cf1fe7d42",
+      "patch_sha256": "a935b5124919f19db8f25ee57b357999c4a48ea6cd654a6780bd5dc45f404b05"
+    },
+    {
+      "sha": "848ab5b24deccc6e0284148c4d02d5cfa38263b6",
+      "parents": [
+        "f77bacd2ffb2ed54d5562f438d12fa30e0c2713a"
+      ],
+      "message": "ci: pin actual native two-process cgroup accounting and peer confirmation\n\nFast-forward existing PoN pair to Chain 718728a8 with exact verified prospective merge. Add one original native signed two-CLI peer fixture to current x64/ARM64 source/merge CI; keep all previous test commands and deadlines. This is inherited development-cgroup accounting, not production quota or model adoption.\n",
+      "raw_sha256": "0a177ebe18a1eacc599a3710cd4bddd7776c55a8e3961825f8a650e7c8104bd6",
+      "patch_sha256": "0e5ce102c0e318be7310e4c24027c2f1649bf4491bd5b2b8190f3ce271ef0eeb"
+    },
+    {
+      "sha": "32fc3a82e27f2f8ca4ff4a5fdb6158e7b29bc5a1",
+      "parents": [
+        "848ab5b24deccc6e0284148c4d02d5cfa38263b6"
+      ],
+      "message": "ci: pin native V3 thread-local kernel-parent verification\n\nPair Chain b1937864 and exact prospective merge fc49c9be. Carry the original x64/ARM64 source/merge matrix intact and raise existing host-kernel native minimum from ten to eleven actual tests. No Hepta runtime, CURRENT, FinalUse or service change.\n",
+      "raw_sha256": "b7709c2f52ffcfdb73abd41dd6b3951fd8f59af9ede2481efc4bd62836a8a531",
+      "patch_sha256": "7813ebe395217301559689e2e866227fd104c32e3b8544513bec4142c2d9bf8a"
+    },
+    {
+      "sha": "e6294eff949284c776e5dfb06fb70380fea6f1dc",
+      "parents": [
+        "32fc3a82e27f2f8ca4ff4a5fdb6158e7b29bc5a1"
+      ],
+      "message": "ci: retain ordinary V3 crash-fence in paired native checks\n\nPin Chain R16 durable ordinary service-epoch guard and actual prospective merge. Add the exact four native persistent-metadata and clean-reopen checks on original x64/ARM64 head/merge lanes, without deleting or downgrading any original controls, deadlines, production or FinalUse authority.\n",
+      "raw_sha256": "adfcf8d30722330ee24f28687dbcf9c61ddb24318ab2757a9a4b7079d9d66ada",
+      "patch_sha256": "bcf5833ad0334d6844507975d3b1b42c92f89cb5c81fac3d64669207332a9934"
+    },
+    {
+      "sha": "707134c5e2bfa2717031f17386351ac8a778efa3",
+      "parents": [
+        "e6294eff949284c776e5dfb06fb70380fea6f1dc"
+      ],
+      "message": "ci: pin Hepta native source/merge pair to Chain #311 exact bytes",
+      "raw_sha256": "87e224f00b20b3e8121ce9071031f49eb4bb127c12dc4e9e5637cf48c208583d",
+      "patch_sha256": "7c2c6f6f1713b2c3f84a0dab1942649c67efa3e99d93e180b383c35e12853fa1"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+      "original_mode": "100644",
+      "original_git_blob": "0b3b172f14663935de81b4817268953700221dc9",
+      "original_bytes": 38998,
+      "original_sha256": "e298cbf461b141037579f7319d286a1a72c3921eb4d1503fd121fd5d28505b48",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/707134c5e2bfa2717031f17386351ac8a778efa3/.github/workflows/hepta-pon-native-pair.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The original unique commits change only the historical paired native workflow. Exact Chain source/base/merge pins and any added bounded test selectors are preserved in the original bytes.",
+      "The paired workflow is absent from the current active workflow directory. Retaining its full source history and bytes does not execute the old pinned Chain tuple or replace current required gates."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}

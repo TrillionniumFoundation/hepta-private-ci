@@ -20,7 +20,10 @@ unavailable, malformed or incomplete observation stops retirement. Fork head
 names are kept separate from local branch names. Plans record same-commit and
 same-tree alias groups; tree equality never authorizes deletion of unmerged
 commit history. An explicit
-per-ref lease and an atomic push reject candidate-ref races or server protection failures.
+per-ref lease and an atomic push for each batch of at most 100 heads reject
+candidate-ref races or server protection failures. Before each batch the tool
+refreshes live heads, the full open-PR observation and HIA/dependency protection.
+It retains the last verified main across all batches.
 Unmerged, newly created, or advanced branches remain for content-level review.
 
 After a deletion push, the observed live `main` must descend from the exact
@@ -38,6 +41,13 @@ original heads verified present, exact expected and observed SHAs for unrestored
 heads, and the verified bundle path and digest. An unavailable final inventory is
 reported as unknown, never as successful recovery. A successful restoration does
 not turn the failed deletion operation into a successful receipt.
+
+The receipt is replaced atomically before each push and after each observation.
+It distinguishes confirmed deletions from branches merely observed absent and
+records a separate result for every batch. A rejected, unobservable or unsent
+push stops later batches. If main retention fails, recovery covers all actually
+attempted heads, including earlier batches; a recreated head is never overwritten.
+These checkpoints do not claim a filesystem-crash durability guarantee.
 
 HIA branches are always preserved, including merged heads: detection uses the
 case-insensitive branch name and recursively inspected Git trees, including
@@ -158,20 +168,36 @@ that only passed verification inside the source repository must be regenerated.
 
 ## Optional unmerged previews
 
-`plan --skip-unmerged-previews` omits the informational path diffs and `merge-tree`
-previews for unmerged branches. The default still generates those previews when
-there is one merge base. The plan records `skipUnmergedPreviews` and marks each
-unmerged row `unmergedPreviewStatus: skipped_by_request` when the option is used.
-Skipped rows contain no generated diff or merge-preview fields.
+`plan --skip-unmerged-previews` retains merge-base discovery and omits path diffs
+and `merge-tree` previews for unmerged branches. The default generates those
+previews when there is one merge base. The plan records `skipUnmergedPreviews`
+and marks each unmerged row `unmergedPreviewStatus: skipped_by_request`.
 
-Merge-base discovery, frozen heads, ancestry eligibility, HIA and explicit
-preservation, destination checks, and independently restored full backups remain
-mandatory. Application still uses exact ref leases and main-retention checks.
+`plan --skip-unmerged-analysis` also omits merge-base discovery. The plan records
+`skipUnmergedAnalysis`; unmerged rows receive
+`unmergedAnalysisStatus: skipped_by_request` and
+`unmergedPreviewStatus: skipped_with_analysis`, with no generated analysis fields.
+
+Frozen heads, ancestry eligibility, open-PR head/base protection, HIA and
+explicit preservation, migration/dependency protection, destination checks, and
+independently restored full backups remain mandatory. Application still uses exact ref leases and main-retention checks.
 The option is valid only for planning and cannot change an existing plan at apply.
+
+Planning reads frozen ref identities and commit trees in native Git batches,
+walks main's ancestry once, and reads each distinct root tree in bounded batches.
+This shortens the interval between the initial and final live-ref observations.
+The complete remote inventory and live default must still match before backup;
+concurrent changes abort planning and require a new frozen inventory.
+
+The previous `--batch-inventory` option and `batch_inventory` keyword remain
+accepted for planning. The `batchInventory` field records that compatibility
+option; `inventoryMode: batched` records the current implementation used for every
+plan. Both inventory options are rejected by `apply` before remote access.
 
 ## Long Git stages
 
-Full history fetches, bundle creation and verification, complete object enumeration,
+Full history fetches, the complete main ancestry walk, bundle creation and
+verification, complete object enumeration,
 independent restoration, and strict object checking each default to a 7,200-second
 timeout. Set `--long-git-timeout-seconds SECONDS` to a positive integer for a
 different per-command budget; the chosen value is recorded in the plan or receipt.

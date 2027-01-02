@@ -63,11 +63,16 @@ struct Calls {
     exit: Option<ProcessExit>,
     delivered_exit: bool,
     pending_exit_logs: usize,
+    initialization_failure: Option<&'static str>,
 }
 
 struct Process(Arc<Mutex<Calls>>);
 
 impl ManagedProcess for Process {
+    fn initialization_failure(&self) -> Option<&str> {
+        self.0.lock().expect("calls").initialization_failure
+    }
+
     fn poll(&mut self, _max_logs: usize) -> Result<ProcessObservation, ProcessDriverError> {
         let mut calls = self.0.lock().expect("calls");
         calls.polls += 1;
@@ -258,6 +263,11 @@ impl Fixture {
             phase: RuntimePhase::Running,
             healthy: true,
             fenced: false,
+
+            #[cfg(unix)]
+            pending_exit: None,
+            #[cfg(unix)]
+            pending_launch_ack: false,
         });
         slot.matrix.runtime = Some(MatrixRuntime {
             process: Process(Arc::clone(&calls)),
@@ -449,7 +459,7 @@ fn matrix_deferred_control_survives_registry_read_failure() -> Result<()> {
 }
 
 #[test]
-fn matrix_deferred_signal_failure_keeps_the_main_deadline_without_replay() -> Result<()> {
+fn matrix_deferred_signal_failure_keeps_the_main_deadline_without_replaying_ack() -> Result<()> {
     for kind in [
         DeferredAgentActionKind::Stop,
         DeferredAgentActionKind::Drain,
@@ -470,17 +480,30 @@ fn matrix_deferred_signal_failure_keeps_the_main_deadline_without_replay() -> Re
         }
         fixture.slot.deferred_agent_action = Some(action);
         assert!(fixture.tick(fixture.now).is_err());
-        assert_eq!(fixture.slot.deferred_agent_action, None);
+        assert_eq!(fixture.slot.deferred_agent_action, Some(action));
+        assert!(matches!(
+            fixture.slot.runtime.as_ref().expect("parent").phase,
+            RuntimePhase::Running
+        ));
         let expected_deadline = fixture.now
             + match kind {
                 DeferredAgentActionKind::Drain => fixture.supervisor.config.drain_timeout,
                 DeferredAgentActionKind::Stop => fixture.supervisor.config.stop_grace,
             };
+        match fixture.slot.pending_control {
+            Some(crate::control::pending::PendingControl::Drain { deadline, .. })
+            | Some(crate::control::pending::PendingControl::Stop { deadline, .. }) => {
+                assert_eq!(deadline, expected_deadline);
+            }
+            value => panic!("missing original pending control: {value:?}"),
+        }
         for now in [
             fixture.now,
             fixture.now + std::time::Duration::from_millis(1),
         ] {
             fixture.tick(now)?;
+            assert_eq!(fixture.slot.deferred_agent_action, None);
+            assert!(fixture.slot.pending_control.is_none());
             match (kind, fixture.slot.runtime.as_ref().expect("parent").phase) {
                 (DeferredAgentActionKind::Drain, RuntimePhase::Draining { deadline })
                 | (DeferredAgentActionKind::Stop, RuntimePhase::Stopping { deadline }) => {
@@ -491,8 +514,8 @@ fn matrix_deferred_signal_failure_keeps_the_main_deadline_without_replay() -> Re
         }
         let calls = calls.lock().expect("calls");
         match kind {
-            DeferredAgentActionKind::Drain => assert_eq!((calls.drains, calls.stops), (1, 0)),
-            DeferredAgentActionKind::Stop => assert_eq!((calls.drains, calls.stops), (0, 1)),
+            DeferredAgentActionKind::Drain => assert_eq!((calls.drains, calls.stops), (2, 0)),
+            DeferredAgentActionKind::Stop => assert_eq!((calls.drains, calls.stops), (0, 2)),
         }
     }
     Ok(())
@@ -518,8 +541,9 @@ fn matrix_failed_stop_and_overdue_kill_keep_the_owner() -> Result<()> {
     fixture.assert_owned();
     assert!(matches!(
         fixture.slot.matrix.runtime.as_ref().expect("owner").phase,
-        MatrixRuntimePhase::Stopping { .. }
+        MatrixRuntimePhase::AwaitingHealth { .. }
     ));
+    assert_eq!(fixture.slot.matrix.pending_stop_deadline, Some(deadline));
     fixture.tick(deadline)?;
     let calls = fixture.calls.lock().expect("calls");
     assert_eq!((calls.stops, calls.kills, calls.drops), (1, 2, 0));
@@ -623,6 +647,116 @@ fn matrix_exit_cleanup_retains_one_terminal_observation_and_strict_lease_identit
             1
         );
     }
+    Ok(())
+}
+
+#[test]
+fn matrix_initialization_failure_retains_exact_spawn_owner_until_exit_cleanup() -> Result<()> {
+    let mut fixture = Fixture::new()?;
+    fixture.prepare_companion_creation()?;
+    {
+        let mut calls = fixture.calls.lock().expect("calls");
+        calls.initialization_failure = Some("constructed Matrix initialization failure");
+        calls.kill_failures = 1;
+    }
+    fixture
+        .supervisor
+        .start_matrix_companion(&fixture.agent, &mut fixture.slot, fixture.now);
+    fixture.assert_owned();
+    assert!(fixture.slot.matrix.degraded);
+    let runtime = fixture
+        .slot
+        .matrix
+        .runtime
+        .as_ref()
+        .expect("owned failed setup");
+    assert!(runtime.fenced);
+    assert!(
+        matches!(runtime.phase, MatrixRuntimePhase::Stopping { deadline } if deadline == fixture.now)
+    );
+    let lease = fixture.owned_lease();
+    let layout = fixture.registry.layout().agent(&fixture.agent);
+    let path = layout.matrixd_process_lease();
+    assert_eq!(read_matrix_lease(path)?, Some(lease.clone()));
+    {
+        let calls = fixture.calls.lock().expect("calls");
+        assert_eq!((calls.polls, calls.kills, calls.drops), (0, 1, 0));
+    }
+    fixture.tick(fixture.now)?;
+    fixture.assert_owned();
+    assert!(matches!(
+        fixture.slot.matrix.runtime.as_ref().expect("owner").phase,
+        MatrixRuntimePhase::Killing
+    ));
+    assert_eq!(read_matrix_lease(path)?, Some(lease));
+    fixture.calls.lock().expect("calls").exit = Some(ProcessExit {
+        success: false,
+        code: Some(17),
+    });
+    fixture.tick(fixture.now)?;
+    assert!(fixture.slot.matrix.runtime.is_none());
+    assert_eq!(read_matrix_lease(path)?, None);
+    let calls = fixture.calls.lock().expect("calls");
+    assert_eq!((calls.polls, calls.kills, calls.drops), (2, 2, 1));
+    Ok(())
+}
+
+#[test]
+fn matrix_initialization_failure_retains_exact_adopted_owner_and_rejects_readiness() -> Result<()> {
+    let mut fixture = Fixture::new()?;
+    fixture.prepare_companion_creation()?;
+    let layout = fixture.registry.layout().agent(&fixture.agent);
+    let path = layout.matrixd_process_lease();
+    write_matrix_lease(path, &fixture.lease)?;
+    {
+        let mut calls = fixture.calls.lock().expect("calls");
+        calls.initialization_failure = Some("constructed Matrix adoption setup failure");
+        calls.kill_failures = 1;
+    }
+    let record = fixture.supervisor.record(&fixture.agent)?;
+    let result = fixture.supervisor.recover_matrix_companion(
+        &fixture.agent,
+        &mut fixture.slot,
+        &record,
+        fixture.now,
+    );
+    assert!(matches!(result, Err(SupervisorError::Driver { .. })));
+    fixture.assert_owned();
+    assert_eq!(fixture.supervisor.driver.matrix_adoptions, 1);
+    assert!(fixture.slot.matrix.runtime.as_ref().expect("owner").fenced);
+    assert!(
+        !fixture
+            .slot
+            .events
+            .items
+            .iter()
+            .any(|event| { matches!(event.kind, SupervisorEventKind::MatrixOrphanAdopted) })
+    );
+    assert!(
+        fixture
+            .slot
+            .events
+            .items
+            .iter()
+            .any(|event| { matches!(event.kind, SupervisorEventKind::MatrixOrphanRejected) })
+    );
+    assert_eq!(read_matrix_lease(path)?, Some(fixture.lease.clone()));
+    {
+        let calls = fixture.calls.lock().expect("calls");
+        assert_eq!((calls.polls, calls.kills, calls.drops), (0, 1, 0));
+    }
+    fixture.tick(fixture.now)?;
+    fixture.assert_owned();
+    assert_eq!(read_matrix_lease(path)?, Some(fixture.lease.clone()));
+    fixture.calls.lock().expect("calls").exit = Some(ProcessExit {
+        success: false,
+        code: Some(17),
+    });
+    fixture.tick(fixture.now)?;
+    assert!(fixture.slot.matrix.runtime.is_none());
+    assert_eq!(read_matrix_lease(path)?, None);
+    let calls = fixture.calls.lock().expect("calls");
+    assert_eq!((calls.polls, calls.kills, calls.drops), (2, 2, 1));
     Ok(())
 }
 

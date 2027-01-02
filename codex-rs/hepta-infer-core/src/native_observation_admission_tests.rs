@@ -116,6 +116,12 @@ fn record() -> NativeRunRecord {
         pre_dispatch_stop: None,
         dispatch_rejection: None,
         observation: None,
+        prepared_input_v2: None,
+        prepared_input_v3: None,
+        execution_binding: None,
+        protected_output: None,
+        reconciliation: None,
+        retirement: None,
     }
 }
 
@@ -633,6 +639,7 @@ fn encoded_observation(observed: &NativeRunOutput) -> Vec<u8> {
     let event = Event::Observe {
         request_id: REQUEST.into(),
         output: observed.clone(),
+        protected_output: None,
     };
     format!(
         "{JOURNAL_PREFIX}{}\n",
@@ -772,8 +779,20 @@ fn real_writer_preserves_three_window_updates_late_conflicts_and_replay() {
     );
     #[cfg(feature = "hia-native")]
     assert_eq!(trace.finish(), [0, WINDOW_BYTES, 2 * WINDOW_BYTES]);
+    // The usage-only record keeps the original full-output admission while
+    // persisting the source branch's bounded refinement wire format.
+    let refinement = Event::RefineUsage {
+        request_id: REQUEST.into(),
+        expected_revision: before.records[REQUEST].revision,
+        observed_output_tokens: u64::MAX,
+    };
+    let encoded = format!(
+        "{JOURNAL_PREFIX}{}\n",
+        serde_json::to_string(&refinement).unwrap()
+    );
+    assert!(encoded.len() < 512);
     let mut bytes = before.bytes;
-    bytes.extend_from_slice(&encoded_observation(&refined));
+    bytes.extend_from_slice(encoded.as_bytes());
     assert_eq!(owned_bytes(&control), bytes);
     for changed_digest in [false, true] {
         let mut invalid = refined.clone();

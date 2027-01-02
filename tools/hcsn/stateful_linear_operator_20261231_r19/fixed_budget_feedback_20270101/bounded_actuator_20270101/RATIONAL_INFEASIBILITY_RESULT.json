@@ -1,0 +1,51 @@
+{
+  "schema": "hcsn.bounded-control.rational-infeasibility.v1",
+  "method": "ECMAScript BigInt exact rational arithmetic; no floating elementary functions or numerical PDE calls.",
+  "model": {
+    "D": "1/2",
+    "T": "3/4",
+    "U": "1",
+    "beta": {
+      "numerator": "3602879701896397",
+      "denominator": "18014398509481984"
+    },
+    "start": {
+      "numerator": "5404319552844595",
+      "denominator": "9007199254740992"
+    },
+    "epsilon": {
+      "numerator": "3602879701896397",
+      "denominator": "18014398509481984"
+    }
+  },
+  "analytic_inequalities": [
+    "Pathwise comparison against constant +U: q(u)>=q(+U).",
+    "Monotonicity in toward-boundary drift and inverse start: q(+U)>=F_{-4/5}(3/4,3/5).",
+    "First-passage density ratio: F_d(T,x)>=exp(d*x/(2D)-d^2*T/(4D))*F_0(T,x).",
+    "pi>3 and (21/20)^2<9/8 imply F_0>=1-(3/5)/(21/20)=3/7.",
+    "Taylor's cubic lower remainder for exp(-18/25) gives exp(-18/25)>=7453/15625."
+  ],
+  "checks": {
+    "binary_beta_at_least_one_fifth": true,
+    "binary_x_at_most_three_fifths": true,
+    "rational_sqrt_lower": true,
+    "erfc_linear_lower": true,
+    "exponent_taylor_exact": true,
+    "probability_lower_exact": true,
+    "strictly_above_decimal_budget": true,
+    "strictly_above_binary_budget": true
+  },
+  "check_count": 8,
+  "uniform_risk_lower": {
+    "numerator": "22359",
+    "denominator": "109375"
+  },
+  "gap_above_binary_epsilon": {
+    "numerator": "8718968878589258381",
+    "denominator": "1970324836974592000000"
+  },
+  "infeasible": true,
+  "new_pde_solves": 0,
+  "new_model_calls": 0,
+  "scope": "All bounded adapted controls in this specified single-event model; not a numerical estimate of the exact floor."
+}

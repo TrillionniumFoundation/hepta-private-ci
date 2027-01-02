@@ -19,7 +19,7 @@ fn binding() -> CodexTurnBinding {
             deadline_ms: 10_000,
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest: Digest32::of_bytes(b"test-durable-admission"),
-                agent_generation: Generation::new(1).required_value(),
+                agent_generation: Generation::new(/*value*/ 1).required_value(),
                 session_id: StableId::new("session-a").required_value(),
                 client_user_message_id: StableId::new("message-a").required_value(),
                 user_input_digest: Digest32::of_bytes(b"test-user-input"),
@@ -36,7 +36,7 @@ fn binding() -> CodexTurnBinding {
 fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
     RemoteAppServerObservedEvent::from_test_event(
         AppServerEvent::ServerNotification(Box::new(notification)),
-        7,
+        /*connection_id*/ 7,
         Some("test-app-server".to_string()),
         Some("/home/agent".to_string()),
     )
@@ -44,18 +44,11 @@ fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
 
 fn observe_for_test(
     output: &mut NativeRunOutput,
-    notification: ServerNotification,
-) -> std::result::Result<bool, String> {
-    observe_with_messages(output, &mut AgentMessageOutput::default(), notification)
-}
-
-fn observe_with_messages(
-    output: &mut NativeRunOutput,
-    messages: &mut AgentMessageOutput,
+    agent_output: &mut AgentMessageOutput,
     notification: ServerNotification,
 ) -> std::result::Result<bool, String> {
     let binding = binding();
-    observe_event(output, messages, &observed(notification), &binding)
+    observe_event(output, agent_output, &observed(notification), &binding)
 }
 
 pub(super) fn output() -> NativeRunOutput {
@@ -79,19 +72,35 @@ pub(super) fn output() -> NativeRunOutput {
 fn native_turn_budget_cannot_be_extended_by_wall_clock_rollback() {
     let signed_deadline_ms = 10_000;
     assert_eq!(
-        remaining_budget(7_500, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_secs(1)
     );
     assert_eq!(
-        remaining_budget(7_500, signed_deadline_ms, Duration::ZERO),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::ZERO
+        ),
         Duration::ZERO
     );
     assert_eq!(
-        remaining_budget(9_750, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 9_750,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_millis(250)
     );
     assert_eq!(
-        remaining_budget(10_001, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 10_001,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::ZERO
     );
 }
@@ -175,9 +184,11 @@ fn lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread() {
 #[test]
 fn only_the_bound_turn_can_complete_the_native_request() {
     let mut output = output();
+    let mut output_agent_output = AgentMessageOutput::default();
     assert!(
         !observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-b", "turn-a", TurnStatus::Completed)
         )
         .required_value()
@@ -185,6 +196,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
     assert!(
         !observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-a", "turn-b", TurnStatus::Completed)
         )
         .required_value()
@@ -193,6 +205,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
     assert!(
         observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-a", "turn-a", TurnStatus::Interrupted)
         )
         .required_value()
@@ -206,7 +219,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
 #[test]
 fn output_is_observed_bounded_and_never_predeclares_success() {
     let mut output = output();
-    let mut messages = AgentMessageOutput::default();
+    let mut output_agent_output = AgentMessageOutput::default();
     let delta = |thread: &str, text: String| {
         ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
             thread_id: thread.to_string(),
@@ -215,24 +228,24 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
             delta: text,
         })
     };
-    observe_with_messages(
+    observe_for_test(
         &mut output,
-        &mut messages,
+        &mut output_agent_output,
         delta("unrelated", "discard".to_string()),
     )
     .required_value();
-    observe_with_messages(
+    observe_for_test(
         &mut output,
-        &mut messages,
+        &mut output_agent_output,
         delta("thread-a", "model output".to_string()),
     )
     .required_value();
     assert_eq!(output.output, "model output");
     assert_eq!(output.status, NativeRunStatus::Indeterminate);
     assert!(
-        observe_with_messages(
+        observe_for_test(
             &mut output,
-            &mut messages,
+            &mut output_agent_output,
             delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))
         )
         .is_err()
@@ -242,35 +255,13 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
 }
 
 #[test]
-fn completed_message_without_streamed_deltas_is_retained() {
-    use codex_app_server_protocol::ItemCompletedNotification;
-    use codex_app_server_protocol::ThreadItem;
-
-    let mut output = output();
-    let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
-        item: ThreadItem::AgentMessage {
-            id: "item-1".to_string(),
-            text: "Completed response".to_string(),
-            phase: None,
-            memory_citation: None,
-            delivery: None,
-        },
-        thread_id: "thread-a".to_string(),
-        turn_id: "turn-a".to_string(),
-        completed_at_ms: 2,
-    });
-
-    assert!(!observe_for_test(&mut output, message).required_value());
-    assert!(!output.terminal_observed);
-    assert_eq!(output.output, "Completed response");
-}
-
-#[test]
 fn in_progress_is_not_a_terminal_observation() {
     let mut output = output();
+    let mut output_agent_output = AgentMessageOutput::default();
     assert!(
         observe_for_test(
             &mut output,
+            &mut output_agent_output,
             terminal("thread-a", "turn-a", TurnStatus::InProgress)
         )
         .is_err()
@@ -304,11 +295,21 @@ fn actual_usage_is_bound_monotonic_and_survives_terminal_failure() {
         })
     };
     let mut output = output();
-    observe_for_test(&mut output, usage("unrelated", 99)).required_value();
+    let mut output_agent_output = AgentMessageOutput::default();
+    observe_for_test(
+        &mut output,
+        &mut output_agent_output,
+        usage("unrelated", 99),
+    )
+    .required_value();
     assert_eq!(output.observed_output_tokens, None);
-    observe_for_test(&mut output, usage("thread-a", 42)).required_value();
-    assert!(observe_for_test(&mut output, usage("thread-a", -1)).is_err());
-    assert!(observe_for_test(&mut output, usage("thread-a", 41)).is_err());
+    observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", 42)).required_value();
+    assert!(
+        observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", -1)).is_err()
+    );
+    assert!(
+        observe_for_test(&mut output, &mut output_agent_output, usage("thread-a", 41)).is_err()
+    );
     assert_eq!(output.observed_output_tokens, Some(42));
     let mut failed = terminal("thread-a", "turn-a", TurnStatus::Failed);
     if let ServerNotification::TurnCompleted(ref mut notification) = failed {
@@ -318,7 +319,7 @@ fn actual_usage_is_bound_monotonic_and_survives_terminal_failure() {
             additional_details: None,
         });
     }
-    assert!(observe_for_test(&mut output, failed).required_value());
+    assert!(observe_for_test(&mut output, &mut output_agent_output, failed).required_value());
     assert_eq!(output.status, NativeRunStatus::Failed);
     assert_eq!(output.boundary_status, NativeBoundaryStatus::Failed);
     assert_eq!(output.observed_output_tokens, Some(42));
@@ -362,6 +363,7 @@ async fn owner_loss_stays_denied_after_interrupt_grace_observes_completed() {
         // This output is bound to the started thread/turn. The same health
         // reducer runs in observe(), before its error triggers TurnInterrupt.
         let mut output = output();
+        let mut output_agent_output = AgentMessageOutput::default();
         verify_owner_health(
             &mut output,
             async { Ok(ready_owner()) },
@@ -381,6 +383,7 @@ async fn owner_loss_stays_denied_after_interrupt_grace_observes_completed() {
         assert!(
             observe_for_test(
                 &mut output,
+                &mut output_agent_output,
                 terminal("thread-a", "turn-a", TurnStatus::Completed)
             )
             .required_value()
@@ -407,6 +410,7 @@ async fn owner_loss_stays_denied_after_interrupt_grace_observes_completed() {
 #[tokio::test]
 async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     let mut timed_out = output();
+    let mut timed_out_agent_output = AgentMessageOutput::default();
     verify_owner_health(
         &mut timed_out,
         async { Ok(ready_owner()) },
@@ -421,6 +425,7 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     );
     observe_for_test(
         &mut timed_out,
+        &mut timed_out_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .required_value();
@@ -429,6 +434,7 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     assert!(!timed_out.succeeded());
 
     let mut terminal_first = output();
+    let mut terminal_first_agent_output = AgentMessageOutput::default();
     verify_owner_health(
         &mut terminal_first,
         async { Ok(ready_owner()) },
@@ -439,6 +445,7 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
     // select! can consume Completed before a simultaneously ready health tick.
     observe_for_test(
         &mut terminal_first,
+        &mut terminal_first_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .required_value();
@@ -461,8 +468,10 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
 #[tokio::test]
 async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
     let mut completed = output();
+    let mut completed_agent_output = AgentMessageOutput::default();
     observe_for_test(
         &mut completed,
+        &mut completed_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .required_value();
@@ -508,8 +517,10 @@ async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
 #[tokio::test]
 async fn success_requires_both_matching_completion_and_final_ready_owner() {
     let mut output = output();
+    let mut output_agent_output = AgentMessageOutput::default();
     observe_for_test(
         &mut output,
+        &mut output_agent_output,
         terminal("thread-a", "turn-a", TurnStatus::Completed),
     )
     .required_value();
@@ -527,40 +538,66 @@ async fn success_requires_both_matching_completion_and_final_ready_owner() {
     assert!(!output.succeeded());
 }
 
+#[path = "native_app_server_source_order_tests.rs"]
+mod source_order;
+
 #[test]
 fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start() {
-    let source = include_str!("native_app_server.rs");
-    let durable_dispatch = source
-        .find("control.dispatch_native_with_pre_effect_abort(")
-        .fixture_value("durable native dispatch");
-    let revalidation = source
-        .find("owner.revalidate_cognitive_context(snapshot).await")
-        .fixture_value("final-use cognitive revalidation");
-    let final_use_entry = source
-        .find("verified_use.enter(&authority_binding)")
-        .fixture_value("final-use permit entry");
-    let turn_start = source
-        .find("send_authorized_turn_start(&mut client, entered_use, turn_params)")
-        .fixture_value("physical turn start");
-    let durable_stop = source[revalidation..]
-        .find("control.abort_native_before_effect(")
-        .map(|position| revalidation + position)
-        .fixture_value("durable stop after failed revalidation");
-    let (run, authorized_sender) = source
-        .split_once("async fn send_authorized_turn_start(")
-        .fixture_value("authorized turn start helper");
-    let physical_request = ".request_typed_observed(ClientRequest::TurnStart";
-    assert!(!run.contains(physical_request));
-    assert!(authorized_sender.contains(physical_request));
-    assert!(durable_dispatch < revalidation);
-    assert!(revalidation < durable_stop);
-    assert!(durable_stop < final_use_entry);
-    assert!(final_use_entry < turn_start);
+    source_order::validate_source(include_str!("native_app_server.rs"))
+        .fixture_value("durable final-use dispatch order");
+}
+
+#[cfg(unix)]
+fn native_worker_tempdir() -> std::io::Result<tempfile::TempDir> {
+    if cfg!(target_os = "macos") {
+        // Darwin's default temporary root leaves too little room for the
+        // physical fleet socket. Keep each test's private directory short.
+        tempfile::tempdir_in("/tmp")
+    } else {
+        tempfile::tempdir()
+    }
+}
+
+#[cfg(unix)]
+async fn run_native_worker_test_in_child(test: &str, completed: &str) -> Result<bool> {
+    const CHILD_ENV: &str = "HEPTA_NATIVE_WORKER_TEST_CHILD";
+    if std::env::var(CHILD_ENV).as_deref() == Ok(test) {
+        return Ok(false);
+    }
+    // CognitiveTestHost installs the production process-scoped Codex home.
+    // Isolate each physical test even when Bazel runs one libtest executable.
+    let mut command = tokio::process::Command::new(std::env::current_exe()?);
+    command
+        .args(["--exact", test, "--nocapture", "--test-threads=1"])
+        .env(CHILD_ENV, test)
+        .kill_on_drop(true);
+    let output = tokio::time::timeout(Duration::from_secs(180), command.output())
+        .await
+        .map_err(|_| format!("isolated native worker test timed out: {test}"))??;
+    assert!(
+        output.status.success(),
+        "isolated native worker test failed: {test}\n{}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
+    );
+    assert!(
+        String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .any(|line| line == completed),
+        "isolated native worker test did not reach its completion marker: {test}",
+    );
+    Ok(true)
 }
 
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone() -> Result<()> {
+    const TEST: &str = "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone";
+    const COMPLETED: &str = "native worker final-use regression completed";
+    if run_native_worker_test_in_child(TEST, COMPLETED).await? {
+        return Ok(());
+    }
+
     use std::sync::Arc;
 
     use codex_hepta_agentd::test_support::CognitiveTestHost;
@@ -579,19 +616,22 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     const CORRECTED_MEMORY: &str = "corrected kumquat orchard final-use marker";
 
     let server = responses::start_mock_server().await;
+    let mut completed_usage = responses::ev_completed("resp-cognitive-worker");
+    completed_usage["response"]["usage"]["output_tokens"] = 7.into();
+    completed_usage["response"]["usage"]["total_tokens"] = 7.into();
     let response = responses::sse(vec![
         responses::ev_response_created("resp-cognitive-worker"),
         responses::ev_message_item_added("msg-cognitive-worker", ""),
         responses::ev_output_text_delta("fresh context accepted"),
         responses::ev_assistant_message("msg-cognitive-worker", "fresh context accepted"),
-        responses::ev_completed("resp-cognitive-worker"),
+        completed_usage,
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
 
     // Keep the real Unix socket within Darwin's address limit while retaining
     // independent sibling paths for the agent state and the worker journal.
-    let temporary = tempfile::tempdir()?;
-    let root = temporary.path().join("h");
+    let temporary = native_worker_tempdir()?;
+    let root = temporary.path().canonicalize()?.join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
     // This is a physical Agentd/App Server integration test: a real
     // source-built Codex CLI is required for hidden exec-server helpers.
@@ -608,7 +648,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         codex_utils_cargo_bin::cargo_bin("codex")?
     };
     let mut host = CognitiveTestHost::start(
-        root,
+        root.clone(),
         agent_id,
         MODEL,
         &format!("{}/v1", server.uri()),
@@ -621,16 +661,17 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .await
         .map_err(|error| format!("physical worker accepted memory seed: {error}"))?;
 
-    let authority_directory = tempfile::tempdir()?;
+    let authority_directory = native_worker_tempdir()?;
+    let authority_root = authority_directory.path().canonicalize()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
-        authority_directory.path(),
-        4,
+        &authority_root,
+        /*expected_claims*/ 5,
     )
     .await
     .map_err(|error| format!("physical worker original authority issuer startup: {error}"))?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
         host.agent_id().clone(),
-        1,
+        /*generation*/ 1,
         MODEL.to_string(),
         NativeTurnCaptureCapacityV1 {
             maximum_records: 1,
@@ -647,7 +688,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     .with_turn_start_authorizer(Arc::new(authorizer))
     .with_observation_owner(Arc::clone(&capture))?;
     let journal = temporary.path().join("journal");
-    let mut durable = DurableInferenceControl::open(&journal, 8)
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("open physical worker journal: {error}"))?;
 
     let accepted = driver
@@ -668,6 +709,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         "fresh context must reach a successful real TurnStart"
     );
     assert!(accepted.output.contains("fresh context accepted"));
+    assert_eq!(accepted.observed_output_tokens, Some(7));
     let accepted_record = durable
         .native_record(ACCEPT_REQUEST_ID)
         .cloned()
@@ -721,10 +763,21 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             .as_str()
     );
 
+    persistent_history_tests::exercise_ephemeral_unavailable(
+        &driver,
+        &accepted_record,
+        temporary.path(),
+    )
+    .await?;
+    assert_eq!(
+        capture.get(ACCEPT_REQUEST_ID)?.unwrap().digest(),
+        captured.digest()
+    );
+    assert_eq!(capture.capacity_refusals()?, 0);
     assert_eq!(
         response_mock.requests().len(),
         1,
-        "only the fresh-context run may reach the physical Responses API",
+        "default ephemeral history refusal must not invoke the model again",
     );
     let requests = server.received_requests().await.unwrap_or_default();
     assert!(
@@ -740,6 +793,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .await
         .map_err(|error| format!("physical worker tombstone race memory seed: {error}"))?;
     let hook = Arc::new(FinalRevalidationTestHook {
+        request_id: RACE_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -797,6 +851,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .await
         .map_err(|error| format!("physical worker correction race memory seed: {error}"))?;
     let correction_hook = Arc::new(FinalRevalidationTestHook {
+        request_id: CORRECTION_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -860,7 +915,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
 
     drop(durable);
-    let mut reopened = DurableInferenceControl::open(&journal, 8)
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
     assert_eq!(
         reopened.native_record(ACCEPT_REQUEST_ID),
@@ -876,8 +931,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert!(capture.get(CORRECTION_REQUEST_ID)?.is_none());
     let second_response = responses::sse(vec![
         responses::ev_response_created("resp-native-capture-full"),
-        responses::ev_message_item_added("msg-native-capture-full", ""),
-        responses::ev_output_text_delta("capacity does not stop the model"),
+        // A completion-only item must reach output even without streamed deltas.
         responses::ev_assistant_message(
             "msg-native-capture-full",
             "capacity does not stop the model",
@@ -894,7 +948,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
                 maximum_in_flight: 1,
             },
             "a separately authorized second turn".into(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await
@@ -903,6 +957,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         second.succeeded(),
         "full observation cache must not stop the real ordinary turn"
     );
+    assert_eq!(second.output, "capacity does not stop the model");
     assert_eq!(second_mock.requests().len(), 1);
     assert!(capture.get(full_id)?.is_none());
     assert_eq!(capture.capacity_refusals()?, 1);
@@ -918,7 +973,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
                 maximum_in_flight: 1,
             },
             "a separately authorized second turn".into(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await
@@ -931,6 +986,28 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
     assert_eq!(capture.capacity_refusals()?, 1);
     drop(reopened);
+    let plain_response = responses::sse(vec![
+        responses::ev_response_created("resp-native-plain-replay"),
+        responses::ev_message_item_added("msg-native-plain-replay", ""),
+        responses::ev_output_text_delta("observed response without a correctness claim"),
+        responses::ev_assistant_message(
+            "msg-native-plain-replay",
+            "observed response without a correctness claim",
+        ),
+        responses::ev_completed("resp-native-plain-replay"),
+    ]);
+    let plain_mock = responses::mount_sse_once(&server, plain_response).await;
+    let mut for_replay = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
+    replay_physical_tests::exercise_physical_replay(
+        &driver,
+        &mut for_replay,
+        &capture,
+        &captured,
+        &root,
+    )
+    .await?;
+    assert_eq!(plain_mock.requests().len(), 1);
+    drop(for_replay);
     let _ = std::fs::remove_file(&journal);
     issuer
         .await
@@ -945,6 +1022,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     retrieval
         .verify_closed()
         .map_err(|error| format!("physical worker cold retrieval owner verification: {error}"))?;
+    println!("\n{COMPLETED}");
     Ok(())
 }
 
@@ -955,6 +1033,7 @@ fn late_completed_cannot_upgrade_cancelled_or_timed_out_boundary() {
         NativeBoundaryStatus::TimedOut,
     ] {
         let mut value = output();
+        let mut value_agent_output = AgentMessageOutput::default();
         value.boundary_status = boundary_status;
         value.stop_reason = Some(match boundary_status {
             NativeBoundaryStatus::Cancelled => LOCAL_CANCELLED.to_string(),
@@ -964,6 +1043,7 @@ fn late_completed_cannot_upgrade_cancelled_or_timed_out_boundary() {
         assert!(
             observe_for_test(
                 &mut value,
+                &mut value_agent_output,
                 terminal("thread-a", "turn-a", TurnStatus::Completed),
             )
             .required_value()
@@ -1005,9 +1085,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_ok()
     );
@@ -1019,9 +1099,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &fenced,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -1030,9 +1110,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/other.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -1041,9 +1121,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            true,
-            99,
-            100,
+            /*cancelled*/ true,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -1052,9 +1132,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            100,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 100,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -1062,3 +1142,171 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+#[cfg(unix)]
+#[path = "native_persistent_history_tests.rs"]
+mod persistent_history_tests;
+#[cfg(unix)]
+#[path = "native_reconciliation_physical_tests.rs"]
+mod reconciliation_physical_tests;
+#[cfg(unix)]
+#[path = "native_turn_record_tests.rs"]
+mod record_tests;
+#[cfg(unix)]
+#[path = "native_turn_remote_memory_tests.rs"]
+mod remote_memory_tests;
+#[path = "native_turn_replay_physical_tests.rs"]
+mod replay_physical_tests;
+#[path = "native_turn_replay_tests.rs"]
+mod replay_tests;
+
+#[test]
+fn completed_message_without_streamed_deltas_is_retained() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let mut output = output();
+    let mut output_agent_output = AgentMessageOutput::default();
+    let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
+        item: ThreadItem::AgentMessage {
+            id: "item-1".to_string(),
+            text: "Completed response".to_string(),
+            phase: None,
+            memory_citation: None,
+            delivery: None,
+        },
+        thread_id: "thread-a".to_string(),
+        turn_id: "turn-a".to_string(),
+        completed_at_ms: 2,
+    });
+
+    assert!(!observe_for_test(&mut output, &mut output_agent_output, message).required_value());
+    assert!(!output.terminal_observed);
+    assert_eq!(output.output, "Completed response");
+}
+
+#[test]
+fn verified_terminal_summary_merges_started_items_without_promoting_local_authority() {
+    use codex_app_server_protocol::ItemStartedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let message = |id: &str, text: &str| ThreadItem::AgentMessage {
+        id: id.to_string(),
+        text: text.to_string(),
+        phase: None,
+        memory_citation: None,
+        delivery: None,
+    };
+    let started = |id: &str| {
+        ServerNotification::ItemStarted(ItemStartedNotification {
+            item: message(id, ""),
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            started_at_ms: 1,
+        })
+    };
+    let mut value = output();
+    value.boundary_status = NativeBoundaryStatus::TimedOut;
+    value.observed_output_tokens = Some(17);
+    value.stop_reason = Some(LOCAL_DEADLINE_ELAPSED.to_string());
+    let mut messages = AgentMessageOutput::default();
+    let binding = binding();
+    for event in [
+        started("first"),
+        started("second"),
+        ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            item_id: "second".to_string(),
+            delta: "second".to_string(),
+        }),
+    ] {
+        assert!(
+            !observe_event(&mut value, &mut messages, &observed(event), &binding).required_value()
+        );
+    }
+    let mut event = terminal("thread-a", "turn-a", TurnStatus::Completed);
+    if let ServerNotification::TurnCompleted(completed) = &mut event {
+        // A partial terminal summary must retain the earlier second message.
+        completed.turn.items = vec![message("first", "first "), message("third", ";third")];
+    }
+    assert!(observe_event(&mut value, &mut messages, &observed(event), &binding).required_value());
+    assert_eq!(value.output, "first second;third");
+    assert_eq!(value.status, NativeRunStatus::Completed);
+    assert_eq!(value.boundary_status, NativeBoundaryStatus::TimedOut);
+    assert_eq!(value.observed_output_tokens, Some(17));
+    assert_eq!(value.stop_reason.as_deref(), Some(LOCAL_DEADLINE_ELAPSED));
+    assert_eq!(value.owner_authority, NativeOwnerAuthority::Unverified);
+    assert!(value.terminal_observed);
+    assert!(value.codex_terminal_correlation_digest.is_some());
+    assert!(!value.succeeded());
+}
+
+#[test]
+fn rejected_terminal_summary_preserves_output_and_terminal_state_until_a_valid_summary() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let message = |id: &str, text: &str| ThreadItem::AgentMessage {
+        id: id.to_string(),
+        text: text.to_string(),
+        phase: None,
+        memory_citation: None,
+        delivery: None,
+    };
+    for conflicting_completion in [false, true] {
+        let mut value = output();
+        value.observed_output_tokens = Some(17);
+        let mut messages = AgentMessageOutput::default();
+        let binding = binding();
+        let completed = ServerNotification::ItemCompleted(ItemCompletedNotification {
+            item: message("locked", "retained "),
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            completed_at_ms: 1,
+        });
+        assert!(
+            !observe_event(&mut value, &mut messages, &observed(completed), &binding)
+                .required_value()
+        );
+        let before = value.clone();
+        let mut event = terminal("thread-a", "turn-a", TurnStatus::Completed);
+        if let ServerNotification::TurnCompleted(completed) = &mut event {
+            let rejected = if conflicting_completion {
+                message("locked", "conflicting completion")
+            } else {
+                message("oversized", &"x".repeat(MAX_OUTPUT_BYTES))
+            };
+            completed.turn.items = vec![message("new", "candidate "), rejected];
+        }
+        assert!(observe_event(&mut value, &mut messages, &observed(event), &binding).is_err());
+        assert_eq!(value, before);
+
+        let retry = ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            item_id: "new".to_string(),
+            delta: "retry".to_string(),
+        });
+        assert!(
+            !observe_event(&mut value, &mut messages, &observed(retry), &binding).required_value()
+        );
+        assert_eq!(value.output, "retained retry");
+        assert_eq!(value.status, NativeRunStatus::Indeterminate);
+        assert!(!value.terminal_observed);
+        assert!(value.codex_terminal_correlation_digest.is_none());
+
+        let mut valid = terminal("thread-a", "turn-a", TurnStatus::Completed);
+        if let ServerNotification::TurnCompleted(completed) = &mut valid {
+            completed.turn.items = vec![message("locked", "retained "), message("new", "retry")];
+        }
+        assert!(
+            observe_event(&mut value, &mut messages, &observed(valid), &binding).required_value()
+        );
+        assert_eq!(value.output, "retained retry");
+        assert_eq!(value.status, NativeRunStatus::Completed);
+        assert_eq!(value.observed_output_tokens, Some(17));
+        assert!(value.terminal_observed);
+        assert!(value.codex_terminal_correlation_digest.is_some());
+        assert!(!value.succeeded());
+    }
+}

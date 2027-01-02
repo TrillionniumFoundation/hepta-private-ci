@@ -524,7 +524,7 @@ fn open_unix_wal(path: &Path) -> std::io::Result<(File, std::os::fd::OwnedFd)> {
         &directory,
         std::ffi::OsStr::from_bytes(filename),
         OFlags::RDWR | OFlags::APPEND | OFlags::CREATE | OFlags::NOFOLLOW | OFlags::CLOEXEC,
-        Mode::from_raw_mode(0o600),
+        Mode::from_raw_mode(/*st_mode*/ 0o600),
     )?;
     Ok((file.into(), directory))
 }

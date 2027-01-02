@@ -1,5 +1,12 @@
 use crate::error::NduError;
 use crate::fixed::mul_q32_ties_even;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::ProbabilityQ32;
+const MAX_PORTFOLIO_CANDIDATES: usize = 128;
+const MAX_FRONTIER_POINTS: usize = 128;
+const Q32_SCALE: u128 = 1 << 32;
+const Q64_SCALE: u128 = Q32_SCALE * Q32_SCALE;
 use crate::output_portfolio_digest::digest_selection;
 use crate::output_portfolio_types::OutputPortfolioAllocationV1;
 use crate::output_portfolio_types::OutputPortfolioBudgetV1;
@@ -10,18 +17,9 @@ use crate::output_portfolio_types::OutputPortfolioFrontierPointV1;
 use crate::output_portfolio_types::OutputPortfolioSelectionReceiptV1;
 use crate::output_portfolio_types::OutputProtocolV1;
 use crate::output_portfolio_types::SemanticRiskEstimateV1;
-use codex_hepta_types::Digest32;
-use codex_hepta_types::FixedQ32;
-use codex_hepta_types::ProbabilityQ32;
-
-const MAX_PORTFOLIO_CANDIDATES: usize = 128;
-const Q32_SCALE: u128 = 1 << 32;
-const Q64_SCALE: u128 = Q32_SCALE * Q32_SCALE;
-
-/// Selects a bounded output portfolio using deterministic greedy QP/MPC
-/// coordinates. The quadratic covariance term is accumulated before Q32 rounding;
-/// the greedy step is intentional for the bounded Cell budget and is not
-/// presented as a closed-form Merton solution.
+/// Deterministically selects a bounded, covariance-aware advisory portfolio.
+/// Greedy ordering and one-dimensional quadratic steps are not a global
+/// QP/MPC optimum or a closed-form Merton solution.
 pub fn select_output_portfolio_v1(
     context: &OutputPortfolioContextV1,
     budget: &OutputPortfolioBudgetV1,
@@ -37,19 +35,18 @@ pub fn select_output_portfolio_v1(
         .iter()
         .position(|candidate| candidate.is_no_change)
         .ok_or(NduError::MissingAbstainCandidate)?;
-    for index in 0..count {
-        if covariance[baseline * count + index] != FixedQ32::ZERO
-            || covariance[index * count + baseline] != FixedQ32::ZERO
-        {
-            return Err(NduError::InvalidSolverReceipt("no-change covariance"));
-        }
-    }
+    ensure_no_change_covariance(&covariance, count, baseline)?;
     let mut risks = Vec::with_capacity(count);
     let mut scores = Vec::with_capacity(count);
     for candidate in &candidates {
-        let risk = scalar_risk(&candidate.risk, budget)?;
-        let score = adjusted_score(candidate, risk, budget)?;
-        risks.push(risk);
+        // Hard semantic risk is not an optimization preference: callers can
+        // lower risk_aversion (or an individual loss price) to zero, but must
+        // not thereby disable the independently specified risk_budget.
+        // Keep the receipt, frontier, and hard bound in the same raw units.
+        let hard_risk = scalar_risk_unweighted(&candidate.risk)?;
+        let priced_risk = scalar_risk(&candidate.risk, budget)?;
+        let score = adjusted_score(candidate, priced_risk, budget)?;
+        risks.push(hard_risk);
         scores.push(score);
     }
     let mut order: Vec<usize> = (0..count).filter(|index| *index != baseline).collect();
@@ -72,7 +69,29 @@ pub fn select_output_portfolio_v1(
         if selected >= budget.max_selected || remaining == FixedQ32::ZERO {
             break;
         }
-        if scores[index] <= FixedQ32::ZERO {
+        // A negative standalone score can still be a useful hedge against an
+        // already admitted direction with negative semantic covariance. Let
+        // covariance_positive_gain_weight decide the actual marginal gain;
+        // an isolated negative-score direction still returns zero weight.
+        // A hard-zero risk budget must admit only genuinely zero-risk
+        // directions. Q32 ties-to-even rounding can otherwise truncate a
+        // positive linear or quadratic loss to zero at a fractional weight,
+        // allowing a risk-bearing Cell while claiming zero total risk.
+        // Be conservative even when two directions might hedge each other:
+        // this advisory selector has no authenticated hedge proof.
+        if budget.risk_budget == FixedQ32::ZERO
+            && (risks[index] > FixedQ32::ZERO || covariance[index * count + index] > FixedQ32::ZERO)
+        {
+            continue;
+        }
+        // Hard-zero resource/latency budgets also require exact zero cost.
+        // Multiplication by a fractional Q32 weight can round one positive
+        // least-significant cost unit to zero, despite real resource use.
+        if (budget.resource_budget == FixedQ32::ZERO
+            && candidates[index].resource_cost > FixedQ32::ZERO)
+            || (budget.latency_budget == FixedQ32::ZERO
+                && candidates[index].latency_cost > FixedQ32::ZERO)
+        {
             continue;
         }
         if selected_protocol.is_some_and(|protocol| protocol != candidates[index].protocol)
@@ -86,26 +105,77 @@ pub fn select_output_portfolio_v1(
         {
             continue;
         }
-        let weight = if candidates[index].protocol.requires_whole_candidate() {
+        let mut weight = if candidates[index].protocol.requires_whole_candidate() {
             remaining
         } else {
-            candidates[index].weight_cap.min(remaining)
+            min_q32(candidates[index].weight_cap, remaining)
         };
         if weight <= FixedQ32::ZERO {
             continue;
         }
+        // A fractional Cell direction leaves a nonzero NoChange remainder.
+        // It must be represented explicitly within max_selected.
+        if selected + 1 + usize::from(weight < remaining) > budget.max_selected {
+            continue;
+        }
         weights[index] = weight;
-        // Compare before rounding so a sub-unit contribution cannot vanish
-        // when the hard budget is already exhausted.
-        let resource = weighted_cost_raw(&weights, candidates.iter().map(|c| c.resource_cost));
-        let latency = weighted_cost_raw(&weights, candidates.iter().map(|c| c.latency_cost));
-        let risk = portfolio_risk_raw(&weights, &risks, &covariance)?;
-        if resource > budget.resource_budget.raw() as u128 * Q32_SCALE
-            || latency > budget.latency_budget.raw() as u128 * Q32_SCALE
-            || risk > budget.risk_budget.raw() as u128 * Q64_SCALE
+        if !respects_portfolio_budgets(&weights, &candidates, &risks, &covariance, budget)? {
+            if candidates[index].protocol.requires_whole_candidate() {
+                // Tool actions and discrete unmask plans are atomic.
+                weights[index] = FixedQ32::ZERO;
+                continue;
+            }
+            // The previously admitted portfolio (without this direction) is
+            // feasible. With nonnegative costs and PSD covariance, feasible
+            // nonnegative weights form an interval starting at zero. A Q32
+            // binary search finds its greatest representable endpoint.
+            let mut low = 0_i64;
+            let mut high = weight.raw();
+            while low < high {
+                let midpoint = low + (high - low + 1) / 2;
+                weights[index] = FixedQ32::from_raw(midpoint);
+                if respects_portfolio_budgets(&weights, &candidates, &risks, &covariance, budget)? {
+                    low = midpoint;
+                } else {
+                    high = midpoint - 1;
+                }
+            }
+            weight = FixedQ32::from_raw(low);
+            weights[index] = weight;
+            if weight == FixedQ32::ZERO
+                || selected + 1 + usize::from(weight < remaining) > budget.max_selected
+            {
+                weights[index] = FixedQ32::ZERO;
+                continue;
+            }
+        }
+        // Static candidate scores omit the correlation between previously
+        // accepted directions.  Only admit a step when its covariance-priced
+        // *marginal* gain is positive. Continuous directions may shrink to
+        // their one-dimensional optimum; discrete tool/unmask plans are atomic.
+        weight = covariance_positive_gain_weight(
+            index,
+            weight,
+            &weights,
+            &scores,
+            &covariance,
+            budget.risk_aversion,
+            budget.switch_penalty,
+            candidates[index].protocol.requires_whole_candidate(),
+        )?;
+        weights[index] = weight;
+        if weight == FixedQ32::ZERO
+            || selected + 1 + usize::from(weight < remaining) > budget.max_selected
         {
             weights[index] = FixedQ32::ZERO;
             continue;
+        }
+        // Reducing a coordinate from a feasible endpoint must retain the
+        // hard limits, including the separately enforced unweighted risk cap.
+        if !respects_portfolio_budgets(&weights, &candidates, &risks, &covariance, budget)? {
+            return Err(NduError::InvalidSolverReceipt(
+                "covariance-aware selection budget",
+            ));
         }
         remaining = remaining
             .checked_sub(weight)
@@ -118,10 +188,7 @@ pub fn select_output_portfolio_v1(
         }
     }
     weights[baseline] = remaining;
-    let total_risk = round_portfolio_metric(
-        portfolio_risk_raw(&weights, &risks, &covariance)?,
-        Q64_SCALE,
-    )?;
+    let total_risk = quadratic_risk(&weights, &risks, &covariance)?;
     let total_resource = round_portfolio_metric(
         weighted_cost_raw(&weights, candidates.iter().map(|c| c.resource_cost)),
         Q32_SCALE,
@@ -149,21 +216,18 @@ pub fn select_output_portfolio_v1(
     } else {
         OutputPortfolioDispositionV1::AdvisorySelection
     };
-    let frontier = efficient_frontier_from_canonical(&candidates, &risks);
-    let selection_digest = digest_selection(
-        context,
-        budget,
-        &candidates,
-        &covariance,
-        &allocations,
-        total_risk,
-        total_utility,
-    );
-    Ok(OutputPortfolioSelectionReceiptV1 {
+    // A full-weight single candidate carries its covariance diagonal as
+    // well as its linear semantic loss. Do not display an understated frontier.
+    let frontier_risks = standalone_risks(&risks, &covariance)?;
+    let frontier = efficient_frontier_from_canonical(&candidates, &frontier_risks);
+    // Hash exactly the fields emitted to independent observers. A digest of
+    // internal solver variables alone cannot attest an altered public receipt.
+    let mut receipt = OutputPortfolioSelectionReceiptV1 {
         objective_digest: context.objective_digest,
         generation: context.generation,
         encoder_digest: context.encoder_digest,
         snapshot_digest: context.snapshot_digest,
+        future_window_digest: context.future_window_digest,
         disposition,
         allocations,
         frontier,
@@ -171,12 +235,32 @@ pub fn select_output_portfolio_v1(
         total_risk,
         total_resource,
         total_latency,
-        selection_digest,
-    })
+        selection_digest: Digest32::ZERO,
+    };
+    receipt.selection_digest =
+        digest_selection(context, budget, &candidates, &covariance, &receipt);
+    Ok(receipt)
 }
-/// Returns nondominated single-candidate points using utility↑, risk↓ and
-/// resource↓. It is useful for visualising the efficient frontier before the
-/// budgeted controller commits to one advisory allocation.
+/// Replays a portfolio decision from its exact immutable inputs and rejects
+/// mutated or detached advisory receipts. This is a local consistency check,
+/// NOT a signature verifier, fresh future-window attestation, or an execution
+/// grant. Control must still enforce independent authority and final-use.
+pub fn verify_output_portfolio_receipt_v1(
+    context: &OutputPortfolioContextV1,
+    budget: &OutputPortfolioBudgetV1,
+    candidates: &[OutputPortfolioCandidateV1],
+    receipt: &OutputPortfolioSelectionReceiptV1,
+) -> Result<(), NduError> {
+    let expected = select_output_portfolio_v1(context, budget, candidates)?;
+    if &expected != receipt {
+        return Err(NduError::InvalidSolverReceipt("portfolio receipt replay"));
+    }
+    Ok(())
+}
+
+/// Returns nondominated *single-candidate* points using utility↑, risk↓ and
+/// resource↓. The standalone risk includes covariance on the diagonal; these
+/// points are not a mixed-portfolio efficient frontier.
 pub fn output_efficient_frontier_v1(
     context: &OutputPortfolioContextV1,
     candidates: &[OutputPortfolioCandidateV1],
@@ -189,7 +273,13 @@ pub fn output_efficient_frontier_v1(
         .map(|candidate| scalar_risk_unweighted(&candidate.risk))
         .collect::<Result<Vec<_>, _>>()?;
     validate_covariance(&covariance, canonical.len())?;
-    Ok(efficient_frontier_from_canonical(&canonical, &risks))
+    let baseline = canonical
+        .iter()
+        .position(|candidate| candidate.is_no_change)
+        .ok_or(NduError::MissingAbstainCandidate)?;
+    ensure_no_change_covariance(&covariance, canonical.len(), baseline)?;
+    let standalone = standalone_risks(&risks, &covariance)?;
+    Ok(efficient_frontier_from_canonical(&canonical, &standalone))
 }
 fn canonical_candidates(
     context: &OutputPortfolioContextV1,
@@ -221,6 +311,27 @@ fn canonical_candidates(
         {
             return Err(NduError::StateDigestMismatch);
         }
+        // Equal feature bytes do not make an evaluator's utility or risk
+        // transferable to another objective. NoChange alone has no utility
+        // delta; every non-baseline proposal is objective-specific.
+        if candidate.objective_digest != context.objective_digest {
+            return Err(NduError::InvalidSolverReceipt(
+                "portfolio candidate objective",
+            ));
+        }
+        // Snapshot content equality is not equivalent to authority equality:
+        // a byte-identical feature must not smuggle a stale Cell proposal
+        // through a newer Supervisor generation or different encoder.
+        if candidate.generation != context.generation {
+            return Err(NduError::InvalidSolverReceipt(
+                "portfolio candidate generation",
+            ));
+        }
+        if candidate.encoder_digest != context.encoder_digest {
+            return Err(NduError::InvalidSolverReceipt(
+                "portfolio candidate encoder",
+            ));
+        }
         if !candidate.is_no_change && candidate.composition_domain_digest.is_zero() {
             return Err(NduError::InvalidSolverReceipt("composition domain digest"));
         }
@@ -230,11 +341,16 @@ fn canonical_candidates(
         if candidate.protocol.requires_whole_candidate() && candidate.weight_cap != FixedQ32::ONE {
             return Err(NduError::InvalidSolverReceipt("whole-candidate weight cap"));
         }
+        // Costs are resource consumption, not signed credits. A negative
+        // candidate cost could otherwise bypass the aggregate budget and
+        // artificially increase its adjusted score.
         if candidate.resource_cost < FixedQ32::ZERO || candidate.latency_cost < FixedQ32::ZERO {
             return Err(NduError::InvalidSolverReceipt("negative portfolio cost"));
         }
-        if candidate.is_no_change != (candidate.protocol == OutputProtocolV1::NoChange) {
-            return Err(NduError::InvalidSolverReceipt("invalid no-change asset"));
+        // NoChange is a unique explicit baseline; an unmarked second
+        // NoChange candidate must not claim positive utility or be selected.
+        if candidate.protocol == OutputProtocolV1::NoChange && !candidate.is_no_change {
+            return Err(NduError::InvalidSolverReceipt("unmarked no-change asset"));
         }
         validate_risk(&candidate.risk)?;
         if candidate.risk.future_window_digest != context.future_window_digest {
@@ -245,7 +361,8 @@ fn canonical_candidates(
             if candidate.weight_cap != FixedQ32::ONE {
                 return Err(NduError::InvalidSolverReceipt("no-change weight cap"));
             }
-            if candidate.utility_delta != FixedQ32::ZERO
+            if candidate.protocol != OutputProtocolV1::NoChange
+                || candidate.utility_delta != FixedQ32::ZERO
                 || candidate.resource_cost != FixedQ32::ZERO
                 || candidate.latency_cost != FixedQ32::ZERO
                 || !candidate.composition_domain_digest.is_zero()
@@ -257,6 +374,19 @@ fn canonical_candidates(
     }
     if baseline_count != 1 {
         return Err(NduError::MissingAbstainCandidate);
+    }
+    // Relabeling one signed proposal must not manufacture a second
+    // independent Cell asset with different claimed covariance/utility.
+    // Bounded to 128 candidates; maintain deterministic input ordering.
+    for (index, candidate) in canonical.iter().enumerate() {
+        if canonical[..index]
+            .iter()
+            .any(|earlier| earlier.candidate_digest == candidate.candidate_digest)
+        {
+            return Err(NduError::InvalidSolverReceipt(
+                "duplicate portfolio candidate digest",
+            ));
+        }
     }
     Ok(canonical)
 }
@@ -287,6 +417,88 @@ fn canonical_covariance(
     }
     Ok(covariance)
 }
+
+/// Maximizes the one-dimensional incremental expected gain for one proposed
+/// direction while preserving the already accepted weights. The linear score
+/// prices the individual semantic risk and resource costs; the covariance
+/// penalty belongs to the full portfolio and must not be omitted here.
+///
+/// A negative or zero marginal gain is rejected in favor of the remaining
+/// NoChange allocation. Atomic protocols cannot be resized to manufacture
+/// a seemingly feasible fractional tool effect.
+fn covariance_positive_gain_weight(
+    index: usize,
+    maximum: FixedQ32,
+    weights: &[FixedQ32],
+    scores: &[FixedQ32],
+    covariance: &[FixedQ32],
+    risk_aversion: FixedQ32,
+    switch_penalty: FixedQ32,
+    atomic: bool,
+) -> Result<FixedQ32, NduError> {
+    let count = weights.len();
+    let diagonal = covariance[index * count + index];
+    let mut cross = FixedQ32::ZERO;
+    for (other, weight) in weights.iter().enumerate() {
+        if other != index && *weight != FixedQ32::ZERO {
+            cross = cross
+                .checked_add(mul_q32_ties_even(
+                    *weight,
+                    covariance[index * count + other],
+                )?)
+                .map_err(|_| NduError::Arithmetic)?;
+        }
+    }
+    let twice_cross = cross.checked_add(cross).map_err(|_| NduError::Arithmetic)?;
+    // Ranking conservatively subtracts the switch cost, but optimization
+    // must price that cost once per admitted direction, not per Q32 weight.
+    let gross_score = scores[index]
+        .checked_add(switch_penalty)
+        .map_err(|_| NduError::Arithmetic)?;
+    let slope = gross_score
+        .checked_sub(mul_q32_ties_even(twice_cross, risk_aversion)?)
+        .map_err(|_| NduError::Arithmetic)?;
+    if slope <= FixedQ32::ZERO {
+        return Ok(FixedQ32::ZERO);
+    }
+    let twice_diagonal = diagonal
+        .checked_add(diagonal)
+        .map_err(|_| NduError::Arithmetic)?;
+    let curvature = mul_q32_ties_even(twice_diagonal, risk_aversion)?;
+    let mut proposed = maximum;
+    if !atomic && curvature > FixedQ32::ZERO && slope < mul_q32_ties_even(curvature, maximum)? {
+        proposed = min_q32(
+            maximum,
+            slope
+                .checked_div(curvature)
+                .map_err(|_| NduError::Arithmetic)?,
+        );
+    }
+    if proposed == FixedQ32::ZERO {
+        return Ok(FixedQ32::ZERO);
+    }
+    // Rounding in Q32 can change the stationary point by a raw unit. Confirm
+    // that the exact proposed weight strictly improves over doing nothing.
+    let linear = mul_q32_ties_even(proposed, gross_score)?;
+    let squared = mul_q32_ties_even(proposed, proposed)?;
+    let quadratic_diagonal = mul_q32_ties_even(squared, diagonal)?;
+    let quadratic_cross = mul_q32_ties_even(proposed, twice_cross)?;
+    let covariance_delta = quadratic_diagonal
+        .checked_add(quadratic_cross)
+        .map_err(|_| NduError::Arithmetic)?;
+    let priced_covariance = mul_q32_ties_even(covariance_delta, risk_aversion)?;
+    let gain = linear
+        .checked_sub(priced_covariance)
+        .map_err(|_| NduError::Arithmetic)?
+        .checked_sub(switch_penalty)
+        .map_err(|_| NduError::Arithmetic)?;
+    if gain <= FixedQ32::ZERO {
+        Ok(FixedQ32::ZERO)
+    } else {
+        Ok(proposed)
+    }
+}
+
 fn validate_budget(budget: &OutputPortfolioBudgetV1) -> Result<(), NduError> {
     if budget.max_selected == 0 || budget.max_selected > MAX_PORTFOLIO_CANDIDATES {
         return Err(NduError::InvalidSolverReceipt("portfolio max selected"));
@@ -378,13 +590,15 @@ fn scalar_risk(
         risk.cross_modal_inconsistency,
         budget.inconsistency_aversion,
     )?;
-    risk.mean_loss
+    let weighted = risk
+        .mean_loss
         .checked_add(cvar)
         .map_err(|_| NduError::Arithmetic)?
         .checked_add(failure)
         .map_err(|_| NduError::Arithmetic)?
         .checked_add(inconsistency)
-        .map_err(|_| NduError::Arithmetic)
+        .map_err(|_| NduError::Arithmetic)?;
+    mul_q32_ties_even(weighted, budget.risk_aversion)
 }
 fn scalar_risk_unweighted(risk: &SemanticRiskEstimateV1) -> Result<FixedQ32, NduError> {
     let failure = FixedQ32::from_raw(
@@ -403,12 +617,11 @@ fn adjusted_score(
     risk: FixedQ32,
     budget: &OutputPortfolioBudgetV1,
 ) -> Result<FixedQ32, NduError> {
-    let risk_penalty = mul_q32_ties_even(risk, budget.risk_aversion)?;
     let resource = mul_q32_ties_even(candidate.resource_cost, budget.resource_price)?;
     let latency = mul_q32_ties_even(candidate.latency_cost, budget.latency_price)?;
     candidate
         .utility_delta
-        .checked_sub(risk_penalty)
+        .checked_sub(risk)
         .map_err(|_| NduError::Arithmetic)?
         .checked_sub(resource)
         .map_err(|_| NduError::Arithmetic)?
@@ -433,6 +646,40 @@ fn weighted_sum(
             .map_err(|_| NduError::Arithmetic)?;
     }
     Ok(total)
+}
+/// Enforces hard limits using the *portfolio* covariance, not a Cell's
+/// stand-alone score. All arithmetic is checked and failures deny selection.
+fn respects_portfolio_budgets(
+    weights: &[FixedQ32],
+    candidates: &[OutputPortfolioCandidateV1],
+    risks: &[FixedQ32],
+    covariance: &[FixedQ32],
+    budget: &OutputPortfolioBudgetV1,
+) -> Result<bool, NduError> {
+    // Keep hard ceilings in exact accumulator units. Display rounding must
+    // not erase a positive sub-unit cost at either zero or nonzero limits.
+    let resource = weighted_cost_raw(
+        weights,
+        candidates.iter().map(|candidate| candidate.resource_cost),
+    );
+    let latency = weighted_cost_raw(
+        weights,
+        candidates.iter().map(|candidate| candidate.latency_cost),
+    );
+    let risk = portfolio_risk_raw(weights, risks, covariance)?;
+    Ok(resource <= budget.resource_budget.raw() as u128 * Q32_SCALE
+        && latency <= budget.latency_budget.raw() as u128 * Q32_SCALE
+        && risk <= budget.risk_budget.raw() as u128 * Q64_SCALE)
+}
+fn quadratic_risk(
+    weights: &[FixedQ32],
+    risks: &[FixedQ32],
+    covariance: &[FixedQ32],
+) -> Result<FixedQ32, NduError> {
+    // Sum signed covariance products before the single ties-to-even rounding.
+    // The existing covariance validation and nonnegative simplex weights make
+    // the exact quadratic contribution nonnegative.
+    round_portfolio_metric(portfolio_risk_raw(weights, risks, covariance)?, Q64_SCALE)
 }
 fn weighted_cost_raw(weights: &[FixedQ32], costs: impl Iterator<Item = FixedQ32>) -> u128 {
     // The validated costs and weights are nonnegative, and the weights sum to
@@ -476,6 +723,40 @@ fn round_portfolio_metric(raw: u128, scale: u128) -> Result<FixedQ32, NduError> 
     ))
 }
 
+fn min_q32(left: FixedQ32, right: FixedQ32) -> FixedQ32 {
+    if left < right { left } else { right }
+}
+/// NoChange is a zero-relative-risk fallback: its entire covariance row and
+/// column must be zero in both advisory selection and frontier inspection.
+fn ensure_no_change_covariance(
+    covariance: &[FixedQ32],
+    count: usize,
+    baseline: usize,
+) -> Result<(), NduError> {
+    for index in 0..count {
+        if covariance[baseline * count + index] != FixedQ32::ZERO
+            || covariance[index * count + baseline] != FixedQ32::ZERO
+        {
+            return Err(NduError::InvalidSolverReceipt("no-change covariance"));
+        }
+    }
+    Ok(())
+}
+/// Standalone exposure has unit weight, so its Q32 quadratic term is the
+/// covariance diagonal. Checked arithmetic must deny overflowing risk values.
+fn standalone_risks(
+    risks: &[FixedQ32],
+    covariance: &[FixedQ32],
+) -> Result<Vec<FixedQ32>, NduError> {
+    let count = risks.len();
+    (0..count)
+        .map(|index| {
+            risks[index]
+                .checked_add(covariance[index * count + index])
+                .map_err(|_| NduError::Arithmetic)
+        })
+        .collect()
+}
 fn efficient_frontier_from_canonical(
     candidates: &[OutputPortfolioCandidateV1],
     risks: &[FixedQ32],
@@ -506,6 +787,7 @@ fn efficient_frontier_from_canonical(
             .then_with(|| right.utility_delta.cmp(&left.utility_delta))
             .then_with(|| left.candidate_id.cmp(&right.candidate_id))
     });
+    points.truncate(MAX_FRONTIER_POINTS);
     points
 }
 #[cfg(test)]

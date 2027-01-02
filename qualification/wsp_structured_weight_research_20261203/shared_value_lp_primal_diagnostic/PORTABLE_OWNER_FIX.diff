@@ -1,0 +1,281 @@
+--- original_reviewed_single_child/run_once.py
++++ portable_owner/run_once.py
+@@ -1,4 +1,6 @@
+ """One complete 30CPU/45wall exact audit of a retained primal; no retry."""
++import time
++started = time.monotonic()
+ import argparse
+ import gzip
+ import hashlib
+@@ -10,10 +12,17 @@
+ import signal
+ import subprocess
+ import sys
+-import time
+-
+-started = time.monotonic()
+ phase_start = time.process_time()
++
++
++def need(ok, message):
++    if not ok:
++        raise RuntimeError(message)
++
++
++# Mandatory even when -O was supplied. Every remaining assert is therefore
++# active in the only admitted interpreter invocation.
++need(sys.flags.optimize == 0, 'optimized Python is not admitted')
+ 
+ 
+ def finite_nonnegative(value):
+@@ -28,11 +37,20 @@
+ 
+ 
+ def stop_and_reap(process):
++    record = {'attempted': True, 'scope': 'only the successful Popen process group and direct child',
++              'kill_error': None, 'wait_error': None}
+     try:
+         os.killpg(process.pid, signal.SIGKILL)
+     except ProcessLookupError:
+         pass
+-    process.wait(timeout=5)
++    except BaseException as error:
++        record['kill_error'] = {'type': type(error).__name__, 'message': str(error)}
++    try:
++        process.wait(timeout=5)
++    except BaseException as error:
++        record['wait_error'] = {'type': type(error).__name__, 'message': str(error)}
++    record['direct_child_reaped'] = process.returncode is not None
++    return record
+ 
+ 
+ parser = argparse.ArgumentParser()
+@@ -45,6 +63,9 @@
+ assert p['review_status'] == 'APPROVED_FIXED_METHOD' and p['budget'] == {'cpu_seconds': 30, 'wall_seconds': 45}
+ for key in ('source', 'owner_source'):
+     pinned_bytes(p[key])
++need(p['process_accounting_profile'] == 'SOURCE_AUDITED_FIXED_SINGLE_CHILD_PORTABLE', 'one explicit process accounting scope')
++for spec in p['source_audited_program_files']:
++    pinned_bytes(spec)
+ assert p['owner_source']['path'] == str(Path(__file__).absolute())
+ out, child_out = Path(p['owner_output']), Path(p['output'])
+ out.mkdir(parents=True, exist_ok=False)
+@@ -54,6 +75,9 @@
+     env[key] = '1'
+ before = resource.getrusage(resource.RUSAGE_CHILDREN)
+ process, expired = None, False
++owner_exception = None
++cleanup = {'attempted': False, 'scope': 'only the successful Popen process group and direct child',
++           'kill_error': None, 'wait_error': None, 'direct_child_reaped': False}
+ try:
+     with (out/'STDOUT.raw').open('xb') as stdout, (out/'STDERR.raw').open('xb') as stderr:
+         assert time.monotonic()-started < 45, 'owner prevalidation wall exhausted'
+@@ -64,15 +88,22 @@
+             remaining = 45-(time.monotonic()-started)
+             if remaining <= 0:
+                 expired = True
+-                stop_and_reap(process)
+                 break
+             try:
+                 process.wait(timeout=min(1.0, remaining))
+             except subprocess.TimeoutExpired:
+                 pass
++except BaseException as error:
++    owner_exception = {'type': type(error).__name__, 'message': str(error)}
+ finally:
+-    if process is not None and process.poll() is None:
+-        stop_and_reap(process)
++    try:
++        if process is not None and process.poll() is None:
++            cleanup = stop_and_reap(process)
++        elif process is not None:
++            cleanup['direct_child_reaped'] = True
++    except BaseException as error:
++        cleanup['unexpected_cleanup_error'] = {'type': type(error).__name__, 'message': str(error)}
++        cleanup['direct_child_reaped'] = False
+     after = resource.getrusage(resource.RUSAGE_CHILDREN)
+     child_cpu = after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
+     result, child_cost = {}, {}
+@@ -122,7 +153,8 @@
+     usage = resource.getrusage(resource.RUSAGE_SELF)
+     owner_cpu = usage.ru_utime+usage.ru_stime
+     wall = time.monotonic()-started
+-    complete = (process is not None and process.returncode == 0 and not expired and not failure and not errors and
++    complete = (owner_exception is None and cleanup['kill_error'] is None and cleanup['wait_error'] is None and
++                cleanup['direct_child_reaped'] and process is not None and process.returncode == 0 and not expired and not failure and not errors and
+                 result.get('status') == 'COMPLETE_EXACT_STORED_PRIMAL_DIAGNOSTIC_NO_MODEL_CLAIM' and
+                 identities and finite_costs and counts_ok and evidence_ok and
+                 all(finite_nonnegative(x) for x in (child_cpu, owner_cpu, phase_cpu, wall)) and
+@@ -134,16 +166,42 @@
+                'finite_nonnegative_child_cost_fields': finite_costs, 'all_private_evidence_hashes_and_extents_match': evidence_ok,
+                'parse_errors': errors, 'evidence_error': evidence_error, 'failure_file_exists': failure,
+                'external_timeout': expired, 'exit_code': process.returncode if process else None,
+-               'child_reaped': process is not None and process.poll() is not None,
++               'child_reaped': process is not None and process.returncode is not None,
++               'owner_exception': owner_exception, 'cleanup': cleanup,
++               'process_accounting_profile': p['process_accounting_profile'],
++               'optimized_python_refused_by_nonassert_guard': True,
++               'unknown_descendant_family_runtime_verification': False,
++               'procfs_or_subreaper_used': False,
++               'initial_or_unrelated_children_enumerated_or_signaled': False,
++               'source_audited_program_files': p['source_audited_program_files'],
++               'unreaped_direct_child_means_partial_cost_and_never_PASS': not cleanup['direct_child_reaped'],
+                'waited_child_CPU_seconds': child_cpu, 'owner_CPU_seconds': owner_cpu,
+                'owner_phase_CPU_seconds': phase_cpu, 'combined_CPU_seconds': child_cpu+owner_cpu,
+                'wall_seconds': wall, 'child_maxrss_KiB': after.ru_maxrss, 'no_automatic_restart': True,
+                'diagnostic_point_violations_never_trigger_repair_or_reoptimization': True,
+-               'cost_scope': 'Whole waited child plus full owner RUSAGE_SELF through final pre-receipt snapshot, including private evidence hashing/decompression/extent checks; wall after owner imports includes prevalidation. Final small receipt assembly/write/print/exit excluded.'}
+-    with (out/'EXTERNAL_COST.json').open('x') as stream:
+-        json.dump(receipt, stream, sort_keys=True, separators=(',', ':'))
+-        stream.write('\n')
+-        stream.flush()
+-        os.fsync(stream.fileno())
+-    print(json.dumps(receipt, sort_keys=True), flush=True)
++               'cost_scope': 'Complete waited single child plus full owner RUSAGE_SELF through final pre-receipt snapshot, including cleanup and private evidence hashing/decompression/extent checks. This is the source-audited fixed single-child profile, not runtime proof about unknown descendants. Wall begins immediately after the first time import and includes following imports and prevalidation. Final small receipt assembly/write/print/exit excluded; failure cleanup does not extend30CPU/45wall acceptance.'}
++    try:
++        with (out/'EXTERNAL_COST.json').open('x') as stream:
++            json.dump(receipt, stream, sort_keys=True, separators=(',', ':'), allow_nan=False)
++            stream.write('\n')
++            stream.flush()
++            os.fsync(stream.fileno())
++        print(json.dumps(receipt, sort_keys=True, allow_nan=False), flush=True)
++    except BaseException as error:
++        complete = False
++        failure_record = {'status': 'OWNER_FINAL_RECEIPT_WRITE_OR_PRINT_FAILED',
++                          'type': type(error).__name__, 'message': str(error),
++                          'receipt_representation': repr(receipt), 'no_retry': True}
++        # A partial EXTERNAL_COST is never overwritten. Preserve both a separate
++        # failure artifact and the caller's captured stderr whenever possible.
++        try:
++            with (out/'RECEIPT_WRITE_FAILURE.json').open('x') as stream:
++                json.dump(failure_record, stream, sort_keys=True, allow_nan=False)
++                stream.write('\n')
++                stream.flush()
++                os.fsync(stream.fileno())
++        except BaseException as second:
++            failure_record['failure_artifact_error'] = {'type': type(second).__name__, 'message': str(second)}
++        sys.stderr.write(json.dumps(failure_record, sort_keys=True, allow_nan=False)+'\n')
++        sys.stderr.flush()
+ sys.exit(0 if complete else 1)
+--- original_reviewed_protocol.json
++++ portable_owner_protocol.json
+@@ -40,7 +40,7 @@
+   },
+   "completion": "Owner requires waited exit0, complete RESULT and COMPLETE_COST identity/work/finite fields, all predefined counts, all5 gzip artifact bytes and row extents, no failure file, complete budgets. Point violations are preserved as data, never rewritten as a feasibility certificate.",
+   "cost_estimate_not_a_promise": "Original B full15.543613CPU included about4.948332CPU LP. This diagnostic reuses exact admission/coefficient construction and adds723758 rational products, scalar residual summaries, gzip and owner extent verification, omits numeric CSR/solver. Fixed30CPU/45wall upper reserve, no guarantee of completion.",
+-  "cost_scope": "Complete waited child plus full owner RUSAGE_SELF through final pre-receipt snapshot; includes source/input readback, result/cost and five artifact hash/decompression/extent checks. Owner wall starts after imports and includes prevalidation. Final small receipt assembly/write/print/exit excluded.",
++  "cost_scope": "Complete waited source-audited single child plus full owner RUSAGE_SELF through final pre-receipt snapshot; includes own-child cleanup and result/cost/five-artifact hash/decompression/extent checks. Wall begins immediately after first time import and includes all following imports and prevalidation. Final small receipt assembly/write/print/exit excluded. Unreaped direct child implies partial costs and rejection.",
+   "descriptive_threshold": {
+     "denominator_hex": "100000",
+     "numerator_hex": "1"
+@@ -67,7 +67,7 @@
+       "OPENBLAS_NUM_THREADS": "1"
+     }
+   },
+-  "failure": "Create-only output and owner directories. One unique execution. Unknown launch only reconcile original identity; no retry, continuation, modified input or budget extension. Failure retains prefix/FAILURE/complete cost and raw stdout/stderr when available.",
++  "failure": "Create-only output and owner directories, one unique diagnostic. Unknown launch only reconcile original identity. Preserve preexisting reviewed owner/protocol and never-executed procfs draft. Capture owner exceptions, kill/wait errors, scientific prefix and failures. If EXTERNAL_COST write/print fails, preserve a separate RECEIPT_WRITE_FAILURE plus caller stderr whenever possible; never overwrite a partial receipt or claim success. No retry, point repair or budget extension.",
+   "fixed_context": {
+     "anchor": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+     "current_floor_model": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+@@ -76,7 +76,7 @@
+     "states": 8688
+   },
+   "forbidden_calls": "Never call B.main, System.build, System.emit, persist_system, run_lp, exact_certificate, any optimizer, NN/RN replay, DP solver or candidate serializer.",
+-  "guards": "Child periodic wholeCPU<28,phasewall<43,maxRSS<1500000KiB;RLIMIT_CPU29soft30hard;43second child alarm. Owner checks wait at most1second intervals, stops at45 observed wall, and accepts only waitedchild+fullownerCPU<=30 and wall<=45.",
++  "guards": "Nonassert sys.flags.optimize==0 guard before all asserts. Unchanged child periodic wholeCPU<28,phasewall<43,maxRSS<1500000KiB;RLIMIT_CPU29soft30hard and43sec alarm. Owner wait-loop45wall cutoff; specific own Popen group kill then at-most5sec direct wait on failure, no acceptance-budget extension. Final full waitedchild+ownerCPU<=30 and wall<=45.",
+   "handcheck_design_not_executed": "METHOD describes exact sphere boundary/outside; box1+2^-52; fractional .5/.5 selector sum; McCormick z=u=y=.5 with true product .25; exact negative row x=1-2^-52 for x>=1. These are static examples, not extra model data or pre-run diagnostic passes.",
+   "input_dependency_locator": {
+     "bytes": 1009,
+@@ -99,12 +99,27 @@
+   "output": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/actual_v1",
+   "owner_output": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/owner_v1",
+   "owner_source": {
+-    "bytes": 8169,
++    "bytes": 11766,
+     "path": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/run_once.py",
+-    "sha256": "d88efd899b67697aabb198d4f12563059eb51c89ff5554e4c8392a2fcab3731d"
++    "sha256": "2ee0ccf59d0e62d5fb4189eeddd270e3f2739adeb7e1a3a0ecdae438b9cf92e3"
+   },
+   "point_order": "147 delta;2289 free shared values;4882 selectors;1169 nonconstant products;147 finite absolute-delta auxiliaries;numeric epsilon last. No permutation or point replacement.",
+   "point_violations": "Box/sphere/fractionality/product/exact-row violations are diagnostic results, not reasons to repair the point, change method, select rows or claim global infeasibility. Input/identity/schema/whole-budget failure remains a failed execution.",
++  "preexecution_revision_history": [
++    {
++      "authorized_by_root": "Use source-audited fixed single-child portable owner after actual procfs capability failure; literature small-diff peer may authorize the already approved freeze/persist/single run.",
++      "old_owner_sha256": "d88efd899b67697aabb198d4f12563059eb51c89ff5554e4c8392a2fcab3731d",
++      "old_protocol_sha256": "1078d7d9f7447a5097b65553aadab38595a9cebc49ee49cc02605b7323afd539",
++      "scientific_executions": 0,
++      "stage": "ROOT_AUTHORIZED_PORTABLE_SINGLE_CHILD_OWNER_FIX",
++      "unchanged": "diagnose.py full abd94ff7 bytes, fixed PRIMAL9552f6, all exact diagnostics, input semantics, threshold,30CPU45wall and no new LP/NN/RN/DP/candidate.",
++      "unexecuted_procfs_draft": {
++        "bytes": 12596,
++        "path": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/draft_history_unexecuted_procfs_owner/run_once.py",
++        "sha256": "fbb25e4356b4957f329053a72172a60990e053376c38b68bda2637d00f741310"
++      }
++    }
++  ],
+   "preparation_state": {
+     "LP_calls": 0,
+     "new_source_modules_loaded": false,
+@@ -121,16 +136,60 @@
+     "PRODUCT_RESIDUALS_PRIVATE.json.gz": 1169,
+     "SELECTORS_PRIVATE.json.gz": 2130
+   },
++  "process_accounting_profile": "SOURCE_AUDITED_FIXED_SINGLE_CHILD_PORTABLE",
++  "process_ownership_scope": "Exactly one Popen direct child from seven fixed audited program sources; only its returned process group may be signaled. No procfs, subreaper, initial-child enumeration or unrelated-child signaling. This does not prove runtime control/accounting of unknown descendants.",
+   "publication": "Full private point/rows/graphs/H stay in complete private evidence. Safe subset includes own exact source/protocol/method, aggregate diagnostic/cost, dependency SHA and original full archive locator; no original point or numerical model parameters.",
+   "reconstruction_scope": "Reuse the pinned B admit and System exact coefficient implementation, with explicit call boundaries. No claim of an independently rewritten row prover. Recheck full original graph/H/model/source/cut identity and all retained Bellman/argmax equations, no new value solve.",
+-  "review_status": "FOR_ROOT_REVIEW_NOT_EXECUTABLE",
++  "review_status": "FOR_PORTABLE_OWNER_PEER_REVIEW_NOT_EXECUTABLE",
+   "schema": "hepta-one-stored-primal-exact-diagnostic-v1",
+   "source": {
+     "bytes": 24482,
+     "path": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/diagnose.py",
+     "sha256": "abd94ff754555c74449af8231727814239e70f971b028beae8b22422d85cba29"
+   },
+-  "watchdog_scope": "Owner wait-loop wall cutoff covers the child execution; child alarm covers diagnostic body. Final evidence verification is measured and gated by45wall, not separately claimed to have an asynchronous whole-owner alarm.",
++  "source_audit": {
++    "bytes": 6545,
++    "path": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/SOURCE_AUDITED_SINGLE_CHILD_SCOPE.json",
++    "sha256": "9f1cb9c908e9be3caf3262e15f630c6ea34ed050c502d95b92c0309c71b8af32"
++  },
++  "source_audited_program_files": [
++    {
++      "bytes": 24482,
++      "path": "/tmp/wsp-20a6-neuron/stored_primal_diagnostic_v1/diagnose.py",
++      "sha256": "abd94ff754555c74449af8231727814239e70f971b028beae8b22422d85cba29"
++    },
++    {
++      "bytes": 39167,
++      "path": "/tmp/wsp-20a6-neuron/shared_value_lp_v1/program.py",
++      "sha256": "c806c79d0298d5fa47413add637f1ee7e60b2a62f3f131d4d82a2d086d647256"
++    },
++    {
++      "bytes": 22308,
++      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/propagate_upper.py",
++      "sha256": "988bcbf09fe86e77319855f7c087f93be170af9b46c17566ae8d2444c9eb26e1"
++    },
++    {
++      "bytes": 19783,
++      "path": "/tmp/wsp-20a6-neuron/outer_necessary_v1/necessary_outer.py",
++      "sha256": "31faded5e49086c6bf2212eee1e8b9190e2b307f609d0a84227091f33bb6bcef"
++    },
++    {
++      "bytes": 21007,
++      "path": "/tmp/wsp-20a6-neuron/necessary_floor_outer_v1/project_necessary.py",
++      "sha256": "a0e6e54f7e59e9b3d2d99e72910b44b3fd4dbe8beea7aa604bbe6640491aaf02"
++    },
++    {
++      "bytes": 26894,
++      "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py",
++      "sha256": "e9946e6272afa57789c06d0da3298a29e2715c09a00437ddea1a170d96245805"
++    },
++    {
++      "bytes": 29941,
++      "path": "/tmp/hepta-wsp-coordinated-keep-floor-qualification-source-20261202-v1/source/q147_catalogue_reader.py",
++      "sha256": "96e48772b6d9577f46c7b210891091a66b8556b74e93d27bb372848d34fedfae"
++    }
++  ],
++  "watchdog_scope": "Wait-loop cutoff covers diagnostic child; fixed child alarm covers its body. Postchild evidence verification is measured/gated by45wall, without a claim of an asynchronous whole-owner or unknown-descendant-family watchdog.",
+   "work_expected": {
+     "LP_calls": 0,
+     "constant_eliminated_products": 3713,

@@ -566,7 +566,9 @@ pub fn query_relations_with_work(
         .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
 }
 
-/// Bounded query for a borrowed source cut that does not retain an index.
+/// Bounded support traversal and copying for a borrowed source cut without an index.
+/// Generation validation and result hashing are separate work; this support budget
+/// is not a bound on total query CPU time or memory use.
 pub fn query_relations_external(
     generation: &KnowledgeGenerationV2,
     query: KnowledgeRelationQueryV2,

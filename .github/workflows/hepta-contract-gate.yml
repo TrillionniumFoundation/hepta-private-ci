@@ -34,9 +34,11 @@ jobs:
       - name: Fetch exact contract qualification history
         env:
           GH_TOKEN: ${{ github.token }}
+          CONTRACT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+          CONTRACT_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           python3 scripts/hepta_ci_history.py --full-history --with-blobs \
-            --commit "$HEPTA_CONTRACT_CHECKOUT_SHA" --commit "$HEPTA_CONTRACT_BASE_SHA"
+            --commit "$HEPTA_CONTRACT_CHECKOUT_SHA" --commit "$HEPTA_CONTRACT_BASE_SHA" --commit "$GITHUB_SHA"
       - name: Construct exact contract merge
         if: github.event_name == 'pull_request'
         id: synthetic

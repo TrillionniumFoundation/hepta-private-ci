@@ -35,7 +35,7 @@ async fn thread_settings_update_emits_notification_and_updates_future_turns() ->
         create_final_assistant_message_sse_response("done")?,
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
     write_models_cache(codex_home.path())?;
     let (model_id, service_tier_id) = service_tier_model_and_tier_id()?;
@@ -101,7 +101,7 @@ async fn thread_settings_update_cwd_retargets_default_environment() -> Result<()
         responses::ev_completed("resp-1"),
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let initial_workspace = TempDir::new()?;
     let workspace = TempDir::new()?;
     create_config_toml(codex_home.path(), &server.uri())?;
@@ -170,7 +170,7 @@ async fn thread_settings_update_while_turn_is_active_emits_notification() -> Res
         responses::sse_response(create_final_assistant_message_sse_response("first done")?)
             .set_delay(Duration::from_secs(2));
     let _requests = responses::mount_response_sequence(&server, vec![first_response]).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -213,7 +213,7 @@ async fn thread_settings_update_null_service_tier_uses_default() -> Result<()> {
         create_final_assistant_message_sse_response("done")?,
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
     write_models_cache(codex_home.path())?;
     let (model_id, service_tier_id) = service_tier_model_and_tier_id()?;
@@ -283,7 +283,7 @@ async fn thread_settings_update_null_service_tier_uses_default() -> Result<()> {
 #[tokio::test]
 async fn thread_settings_update_rejects_sandbox_policy_with_permissions() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -319,7 +319,7 @@ async fn turn_start_settings_override_emits_thread_settings_updated() -> Result<
         create_final_assistant_message_sse_response("done")?,
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()

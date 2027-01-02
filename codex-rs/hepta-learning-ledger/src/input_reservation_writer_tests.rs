@@ -247,7 +247,10 @@ fn every_reservation_request_field_is_bound_before_any_write() {
 #[test]
 fn reservation_requires_current_generator_signature_and_original_evidence() {
     let fixture = Fixture::new();
-    let mut writer = fixture.writer();
+    // Keep root trust current while the original Generator evidence expires.
+    let mut writer = fixture.writer_with_trust(activated_trust_until(
+        /*expires_at*/ 100, /*now*/ 50,
+    ));
     let request = reservation(&writer);
     let payload = must(input_reservation_signing_payload_v1(&request));
     let evidence = sign_reservation(&writer, &request);
@@ -511,4 +514,53 @@ fn fresh_reservation_accepts_original_empty_segmented_witness_topology() {
             HistoricalAppendStateV1::WitnessAcknowledged
         ))
     );
+}
+
+#[test]
+fn reservation_admission_keeps_current_root_distribution_for_new_appends_and_retries() {
+    for append_before_expiry in [false, true] {
+        let fixture = Fixture::new();
+        let mut writer = fixture.writer_with_trust(activated_trust_until(
+            /*expires_at*/ 60, /*now*/ 50,
+        ));
+        let request = reservation(&writer);
+        let evidence = sign_reservation(&writer, &request);
+        let admitted = if append_before_expiry {
+            Some(fresh(must(writer.append_input_reservation_v1(
+                request.clone(),
+                &evidence,
+                /*now*/ 50,
+            ))))
+        } else {
+            None
+        };
+        let payload = must(input_reservation_signing_payload_v1(&request));
+        // The Generator evidence remains valid; only its root distribution has expired.
+        must(writer.verifier().verify(
+            LearningEvidenceRoleV1::Generator,
+            &evidence,
+            &payload,
+            /*now*/ 60,
+        ));
+        let before = persistent_state(&mut writer);
+        assert!(matches!(
+            writer.append_input_reservation_v1(request.clone(), &evidence, /*now*/ 60),
+            Err(ProductionLedgerError::Binding(
+                "learning trust is not current"
+            ))
+        ));
+        assert_eq!(persistent_state(&mut writer), before);
+        let expected = admitted.as_ref().map(|value| {
+            expected_history(
+                &writer,
+                value.append(),
+                HistoricalAppendStateV1::WitnessAcknowledged,
+            )
+        });
+        assert_eq!(
+            must(writer.historical_input_reservation_receipt_v1(&request, &evidence)),
+            expected
+        );
+        assert_eq!(persistent_state(&mut writer), before);
+    }
 }

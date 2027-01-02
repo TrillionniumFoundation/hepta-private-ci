@@ -1,0 +1,41 @@
+{
+  "acceptance": "outer exit0 AND RESULT passed AND no FAILURE",
+  "allowed": "New isolated owned store only; source and original two-case evidence unchanged",
+  "cli_calls": 2,
+  "commands": [
+    "create --mode test_only",
+    "snapshot"
+  ],
+  "forbidden": [
+    "replay",
+    "model initial/observe/forecast",
+    "scientific adoption",
+    "new freezer",
+    "Rust",
+    "native"
+  ],
+  "inputs": {
+    "PROFILE_SOURCE_CAPSULE.json": {
+      "bytes": 162496,
+      "sha256": "81f28bde0839116b0bd51e16e8490ef23e7f296a67c28647acda319475608f0e"
+    },
+    "verify_cli_entry.py": {
+      "bytes": 6031,
+      "sha256": "910636d2563acdca69641d1ffcef7ef1edebfc44d09a1d29a775204ad080ff7a"
+    },
+    "verify_profile.py": {
+      "bytes": 3085,
+      "sha256": "f4b0779b47ebf53d68314805c53ac97f74dd8704bec788d63a176d233c6eb90a"
+    }
+  },
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_hard_seconds": 15,
+    "cpu_soft_seconds": 10,
+    "single_child_wall_seconds": 15,
+    "stdout_or_stderr_bytes": 262144,
+    "wall_seconds": 45
+  },
+  "schema": "hepta.composite-retry-profile.cli-entry-check.r0",
+  "status": "frozen_before_execution"
+}

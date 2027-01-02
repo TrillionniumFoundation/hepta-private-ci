@@ -11,32 +11,32 @@ impl ProductionOutboxTarget for NativeBoundaryTarget {
     fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
         Box::pin(async move {
             let (draft, _) = self.inner.decode_request(&request).expect("valid request");
-            let mut transaction = self
-                .inner
-                .store
-                .begin_write_transaction()
+            let mut write = CognitiveSourceWriteTransaction::begin(&self.inner.store)
                 .await
                 .expect("source transaction");
             self.inner
                 .store
-                .append_source_tx(transaction.transaction(), &self.inner.access, &draft)
+                .append_source_tx(write.transaction.transaction(), &self.inner.access, &draft)
                 .await
                 .expect("stage the source before the boundary failure");
             let staged: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM source_ledger")
-                .fetch_one(transaction.connection())
+                .fetch_one(write.transaction.connection())
                 .await
                 .expect("staged source count");
             assert_eq!(staged, 1);
 
-            // Source append is not native yet. Inject the error at the shared
-            // completion boundary after a real SQLite write has been staged.
-            CognitiveSourceOutboxTarget::complete_append(
-                transaction,
-                Err(CognitiveStoreError::NativeBoundary(
+            // Source append is not native yet. Inject the error into the same
+            // outcome mapping and owned settlement used by the real destination,
+            // after a real SQLite write has been staged.
+            let outcome = CognitiveSourceOutboxTarget::append_error_outcome(
+                CognitiveStoreError::NativeBoundary(
                     "native revision reply width differs".to_string(),
-                )),
-            )
-            .await
+                ),
+            );
+            match write.settle(/*commit*/ false).await {
+                Ok(()) => outcome,
+                Err(reason) => ProductionTargetOutcome::Indeterminate { reason },
+            }
         })
     }
 }
@@ -127,8 +127,18 @@ async fn native_boundary_rolls_back_source_and_keeps_final_use_writer_owned() {
     );
     assert_eq!(
         real_target.observe_terminal(&dispatched.request).await,
-        CognitiveSourceTerminalObservation::NotApplied
+        CognitiveSourceTerminalObservation::Indeterminate {
+            reason: "destination has no terminal proof for this operation".to_string(),
+        }
     );
+    let retained_rows: (i64, i64) = sqlx::query_as(
+        "SELECT (SELECT COUNT(*) FROM source_ledger),
+                (SELECT COUNT(*) FROM cognitive_operation_destination_terminal)",
+    )
+    .fetch_one(&store.pool)
+    .await
+    .expect("rolled-back source and terminal proof counts");
+    assert_eq!(retained_rows, (0, 0));
     assert_eq!(
         writer
             .status(operation_id)

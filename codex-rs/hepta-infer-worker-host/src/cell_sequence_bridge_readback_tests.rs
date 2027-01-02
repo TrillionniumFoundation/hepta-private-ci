@@ -48,7 +48,10 @@ pub(super) fn compare_fresh_process(
     assert!(fs::read(host.root.path().join("acquire"))? == acquire);
     assert!(
         output.status.success(),
-        "independent readback process failed"
+        "independent readback process failed: {}\nstdout:\n{}\nstderr:\n{}",
+        output.status,
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
     );
     let stderr = std::str::from_utf8(&output.stderr)?;
     let mut markers = stderr

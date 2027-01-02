@@ -223,9 +223,10 @@ struct AuthoritativeInvocationProviderV1 {
 impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV1 {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        let identity = published.identity();
+        let record = published.record();
         let request = (self.request_owner)(identity, record)?;
         validate_request_identity(&request, identity, record)?;
         if request.snapshot.configuration_digest()

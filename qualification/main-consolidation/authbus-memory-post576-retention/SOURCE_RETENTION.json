@@ -1,0 +1,190 @@
+{
+  "schema": "ordinary-source-retention/authbus-memory-post576/v2",
+  "reviewed_current": {
+    "commit": "c74e62f8bf25c3dabba5d97622d5e514035d4bad",
+    "tree": "8ef6c8e99f9b4e0f29f3675e087c13fd9fecf0e2"
+  },
+  "required_reviewed_predecessor": {
+    "original_tips": [
+      "1c693bdc44fe443b13ce25088c4f3d7644c08496",
+      "429190d56f8c6700a13afadecd2ea9c9354144a4",
+      "516531bc21143d95011bbfef9e214cb6fdff88a3",
+      "b418960debf84fbfe7b0c805205f363c93d4aa9c"
+    ],
+    "expected_source_tree": "eec1ef4966c70413b987b9991d629596edafdbb0",
+    "prerequisite_index_blob": "0952b047a94b25622acbc0efcb831584d67e006b",
+    "canonical_oid_not_yet_asserted": false,
+    "original_reviewed_source_tree": "6658dd6002507a97f223b17b88161481407ed761",
+    "original_reviewed_prerequisite_index_blob": "c1a993c33affb65ee94645b67b8d4bfa04f0f3da",
+    "canonical_commit": "05a153a290750b42e641dcfc0af6145528233f8d",
+    "source_tree_change": "Only the prerequisite inert index gained root's actual review/format stage; all code and other paths are identical."
+  },
+  "original_tip": "8df40a53d713e36ebf0ceb1d95e00849f6335e39",
+  "original_nodes": [
+    {
+      "commit": "57636c7a17d4847eb5fd712409816fd040b4e90f",
+      "parents": [
+        "429190d56f8c6700a13afadecd2ea9c9354144a4"
+      ],
+      "tree": "eecf84e7e3c6ab14398495f98f806d2c49e2e6ec",
+      "raw_commit_sha256": "5aa2478d0da4485bfad95c48c79d2e9f3ebc50e5a3adc9184c6a959e4656411d"
+    },
+    {
+      "commit": "f768d30dbd79d5d56923770ba3becb8018230e27",
+      "parents": [
+        "57636c7a17d4847eb5fd712409816fd040b4e90f"
+      ],
+      "tree": "a6716ebb14952622a5b5811275c2da197286a31a",
+      "raw_commit_sha256": "a5fc0c2c96c404e6d843b2c4b280be20ef7b0ee21f9b260e974afffd686097d5"
+    },
+    {
+      "commit": "8df40a53d713e36ebf0ceb1d95e00849f6335e39",
+      "parents": [
+        "f768d30dbd79d5d56923770ba3becb8018230e27"
+      ],
+      "tree": "60ff917d06c3adc29de1db76e7afefa51f8428e6",
+      "raw_commit_sha256": "79950b5b278882f3b975c3e61ab302c24992570d086f353c78701fb5a66acf70"
+    }
+  ],
+  "path_versions": [
+    {
+      "commit": "57636c7a17d4847eb5fd712409816fd040b4e90f",
+      "parent": "429190d56f8c6700a13afadecd2ea9c9354144a4",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "original_before": "73055702902c901cf0937ea0bff35b19bb83052c",
+      "original_after": "3c674227706b23b4aed2f50cf8456d89be0a18e9",
+      "retained_current": "6ffaf9dfa3dac32dd6dde7f7c81a947bf1cc28dc",
+      "mode": "100644"
+    },
+    {
+      "commit": "f768d30dbd79d5d56923770ba3becb8018230e27",
+      "parent": "57636c7a17d4847eb5fd712409816fd040b4e90f",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "original_before": "7dab3dd53bf165eb479cf3e1b68d238c815f6f36",
+      "original_after": "970c9da46a83e0eaabada06880d0ab40fe079773",
+      "retained_current": "f5970c4a90a728997dba9485c5820b4f0f7bb7b3",
+      "mode": "100644"
+    },
+    {
+      "commit": "8df40a53d713e36ebf0ceb1d95e00849f6335e39",
+      "parent": "f768d30dbd79d5d56923770ba3becb8018230e27",
+      "path": "codex-rs/hepta-memory/src/cognitive_test_support.rs",
+      "original_before": "dbd71ef718ae11c5d4a3568a3f9ed4f381236473",
+      "original_after": "11fe56f41e8c265aef8de67f7bb3cf1833fff390",
+      "retained_current": "11306805bca685a18758b50c16659a75092e0077",
+      "mode": "100644"
+    }
+  ],
+  "active_source_changes": 0,
+  "decisions": [
+    "Keep current AuthBus capacity fixture:4095 synthetic rows across8 issuers and1 real-issuer row isolate the4096 global bound without first exhausting the512 per-issuer bound.",
+    "All12 AuthBus test declarations and43 original assertions are retained; only the local count variable saturated becomes global_active, with the same SQL and expectation. Six additional current assertions remain. Synthetic rows are not signed-delivery proof.",
+    "Keep current real Evidence time-floor owner and all authentication, replay, lease, capacity and terminal-only cleanup guards.",
+    "Original f768 is pure test layout:131252-byte prefix and complete suffix tokens unchanged. Current retains all3 controls/19 original assertions plus current additions, with27 suffix assertions total.",
+    "Keep current unconditional canonicalization of the created trusted TempDir fleet root. It includes original macOS-specific behavior without relaxing HeptaFleetRoot parsing.",
+    "Current production files, manifests, locks and workflows are unchanged; only this inert index is added."
+  ],
+  "controls": {
+    "authbus_functions": 16,
+    "authbus_tests": 12,
+    "authbus_original_assertions": 43,
+    "authbus_current_assertions": 49,
+    "writer_original_assertions": 19,
+    "writer_current_assertions": 27,
+    "existing_ignored_subprocess_child_retained": true,
+    "assertion_method": "Static lexical mapping; exact original assertions in order, one documented local-variable rename. No tests executed."
+  },
+  "full_review": {
+    "artifact": "complete-static-source-review.json",
+    "bytes": 19983,
+    "sha256": "37f8a5ecbfdd13b60092b6d2baf005c951334cd3cf7c56186c98bd8da1f46f46"
+  },
+  "source_inventory": {
+    "artifact": "complete-native-source-inventory.json",
+    "bytes": 18337,
+    "sha256": "0e9f908355c5ff87aada625d01d1bcca32ddac42194d389d25cabd4766ab3873"
+  },
+  "complete_control_proof": {
+    "artifact": "complete-static-control-retention-proof.json",
+    "bytes": 2381,
+    "sha256": "a3aacf9bb3a297206726dcc1999f963fc7777798274590098060acd3d51fc76a"
+  },
+  "normal_merge_proof": {
+    "artifact": "normal-merge-and-explicit-current-retention.json",
+    "bytes": 8343,
+    "sha256": "8b58036355bf6ebf86363502e29d4345c14093c74a1a163ab25b3aa8711cf8e4"
+  },
+  "original_graph_and_guards": {
+    "artifact": "actual05a-original-three-node-and-frozen-guard-rebinding.json",
+    "bytes": 5350,
+    "sha256": "0b50f7913599f05dd575f138ef489770c327c31349cd8e81be9f7a498f66f93a"
+  },
+  "protection": {
+    "counts": {
+      "actual": 784,
+      "pending": 101,
+      "preserved": 1213,
+      "conservative": 1825
+    },
+    "frozen_input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "original_ancestors": 33917,
+    "original_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "new_nodes_after_reviewed_predecessor": 3,
+    "HIA_refs_unchanged": true
+  },
+  "reconstruction": [
+    "The original three commits and their exact parent edges must remain native ancestors; use git show <commit>:<path> for every original version and the listed parent for its before image.",
+    "Full semantic and native evidence is identified by content hashes; this compact index does not substitute for it.",
+    "Actual prerequisite canonical commit 05a153a290750b42e641dcfc0af6145528233f8d is byte/parent bound. The prior private preview remains only in the preserved v1 evidence and is excluded from this pack."
+  ],
+  "limits": [
+    "Static source and native Git review only; no Cargo/Bazel, formatter, model, program, browser, socket, crash, lease-expiry or negative-control execution.",
+    "No original runtime pass or cross-platform coverage is transferred. No authbus signature, physical clock or production authority guarantee follows from synthetic fixture rows.",
+    "The broader writer prefix is reused through prior exact-version proof; only the changed test boundary is newly reviewed. Do not claim a new full production writer audit."
+  ],
+  "composition_base": {
+    "commit": "05a153a290750b42e641dcfc0af6145528233f8d",
+    "tree": "eec1ef4966c70413b987b9991d629596edafdbb0"
+  },
+  "phase_note": "This v2 is native rebind only. No new source/control execution or qualification is claimed.",
+  "root_native_composition": {
+    "phase_scope": "Root normal merge at actual later f281; prior cohort phases remain unchanged.",
+    "prior_attempt": {
+      "job": "1a273e801f8-10ced-17c80",
+      "exit": 1,
+      "reason": "Old conflict preview belongs to the cohort private object store; original attempt stopped before shared worktree edits. Recovery reads that exact blob from its existing private Git store."
+    },
+    "base": "f281e7e840e1acc52c3966f6c2a44d91df133376",
+    "base_tree": "bf05eba1970385ec086be08c818c59d2a212611c",
+    "real_parents": [
+      "f281e7e840e1acc52c3966f6c2a44d91df133376",
+      "8df40a53d713e36ebf0ceb1d95e00849f6335e39"
+    ],
+    "normal_merge_exit": 1,
+    "normal_tree": "0d637f8ec0c89cb4cd3a31932dd909202e4370d7",
+    "resolved_tree": "bf05eba1970385ec086be08c818c59d2a212611c",
+    "complete_normal_patch_sha256": "9d5c69799aa65663be0e5b88670d40a1b1f1d6d39b1a4ae1d80179f36589ba0f",
+    "complete_resolution_patch_sha256": "147fd7d52e9f0868ddb123f169a0f746031c6882e4c65ee78d52375ae0ec99bf",
+    "seven_source_pins_exact": true,
+    "all_active_source_unchanged": true,
+    "strict_input_pack_sha256": "f2086e0960ccc17d87cada01139ccdadae1da499316bfe738e3973d993e2c31a",
+    "original_nodes": [
+      "57636c7a17d4847eb5fd712409816fd040b4e90f",
+      "f768d30dbd79d5d56923770ba3becb8018230e27",
+      "8df40a53d713e36ebf0ceb1d95e00849f6335e39"
+    ],
+    "original_ancestors": 33917,
+    "four_frozen_guard_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "no_runtime_or_formatter_qualification_transferred": true
+  }
+}

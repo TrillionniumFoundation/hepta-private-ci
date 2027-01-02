@@ -40,6 +40,7 @@ struct HandleMetadata {
     change_time: i64,
     attributes: u32,
     length: u64,
+    allocated: u64,
     links: u32,
     directory: bool,
 }
@@ -47,6 +48,7 @@ struct HandleMetadata {
 impl HandleMetadata {
     fn read(file: &File, kind: ObjectKind) -> Result<Self, SqliteRecoveryError> {
         handles::validate_kind(file, kind)?;
+        identity::file_id(file)?;
         let mut basic = FILE_BASIC_INFO::default();
         let mut identity = FILE_ID_INFO::default();
         let mut standard = FILE_STANDARD_INFO::default();
@@ -89,6 +91,11 @@ impl HandleMetadata {
         }
         if standard.DeletePending
             || standard.EndOfFile < 0
+            || standard.AllocationSize < 0
+            || identity.VolumeSerialNumber == 0
+            || basic.CreationTime <= 0
+            || basic.LastWriteTime <= 0
+            || basic.ChangeTime <= 0
             || identity.FileId.Identifier == [0; 16]
             || basic.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
             || standard.Directory != (kind == ObjectKind::PrivateDirectory)
@@ -117,6 +124,7 @@ impl HandleMetadata {
             change_time: basic.ChangeTime,
             attributes: basic.FileAttributes,
             length: standard.EndOfFile as u64,
+            allocated: standard.AllocationSize as u64,
             links: standard.NumberOfLinks,
             directory: standard.Directory,
         })
@@ -217,13 +225,13 @@ pub(super) struct RetainedObject {
     pub(super) descriptor: File,
     pub(super) content_digest: Option<[u8; 32]>,
     parent: Option<File>,
+    ancestors: Vec<File>,
 }
 
 impl RetainedObject {
     pub(super) fn bind_parent(path: &Path) -> Result<Self, SqliteRecoveryError> {
         let path = canonical_parent(path)?;
-        let descriptor = handles::open_parent(&path, handles::ParentAccess::Retain)
-            .map_err(super::indeterminate)?;
+        let (ancestors, descriptor) = namespace::open_home(&path)?;
         let snapshot = FileSnapshot::validated(&descriptor, ObjectKind::PrivateDirectory)?;
         let result = Self {
             path,
@@ -232,6 +240,7 @@ impl RetainedObject {
             descriptor,
             content_digest: None,
             parent: None,
+            ancestors,
         };
         result.revalidate()?;
         Ok(result)
@@ -251,6 +260,7 @@ impl RetainedObject {
             descriptor,
             content_digest: None,
             parent: Some(parent.try_clone().map_err(super::indeterminate)?),
+            ancestors: Vec::new(),
         };
         result.revalidate()?;
         Ok(result)
@@ -266,7 +276,16 @@ impl RetainedObject {
             ),
             None => {
                 canonical_parent(&self.path)?;
-                handles::open_parent(&self.path, handles::ParentAccess::Retain)
+                let (ancestors, directory) = namespace::open_home(&self.path)?;
+                if ancestors.len() != self.ancestors.len() {
+                    return Err(SqliteRecoveryError::Indeterminate);
+                }
+                for (original, current) in self.ancestors.iter().zip(&ancestors) {
+                    if identity::file_id(original)? != identity::file_id(current)? {
+                        return Err(SqliteRecoveryError::Indeterminate);
+                    }
+                }
+                Ok(directory)
             }
         }
         .map_err(super::indeterminate)?;
@@ -326,6 +345,8 @@ impl ExistingSqliteRecoveryGuard {
             .parent()
             .ok_or(SqliteRecoveryError::Indeterminate)?;
         let parent = RetainedObject::bind_parent(parent_path)?;
+        #[cfg(test)]
+        retained_tests::after_home_snapshot().map_err(super::indeterminate)?;
         let name = database_path
             .file_name()
             .ok_or(SqliteRecoveryError::Indeterminate)?;
@@ -363,4 +384,31 @@ impl ExistingSqliteRecoveryGuard {
         guard.revalidate_metadata()?;
         Ok(guard)
     }
+}
+
+#[path = "sqlite_recovery_windows_identity.rs"]
+mod identity;
+#[path = "sqlite_recovery_windows_namespace.rs"]
+mod namespace;
+pub(super) use namespace::file_name;
+pub(super) use namespace::same_directory_spelling;
+pub(super) use namespace::validate_name;
+
+#[path = "sqlite_recovery_windows_image.rs"]
+mod image;
+pub(super) use image::materialize;
+
+#[cfg(test)]
+#[path = "sqlite_recovery_windows_io.rs"]
+pub(super) mod descriptor_io;
+#[cfg(test)]
+#[path = "sqlite_recovery_windows_retained_tests.rs"]
+mod retained_tests;
+
+pub(super) fn require_private_created_file(file: &File) -> Result<(), SqliteRecoveryError> {
+    FileSnapshot::validated(file, ObjectKind::PrivateFile).map(|_| ())
+}
+
+pub(super) fn require_private_directory(file: &File) -> Result<(), SqliteRecoveryError> {
+    FileSnapshot::validated(file, ObjectKind::PrivateDirectory).map(|_| ())
 }

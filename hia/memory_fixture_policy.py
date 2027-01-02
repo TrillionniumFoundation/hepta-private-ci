@@ -30,25 +30,34 @@ PARENTS = (
 )
 SOURCES = {
     "codex-rs/hepta-memory/src/cognitive_store_tests.rs":
-        "0ea9edce63c4073cb370353cf19afc64f3a192b7baf46173f80f6a4b6bae5e21",
+        "058196983187f2f272b177ba1a87ab5ff8c2bc9d35dc55a2452253b604f5508e",
     "codex-rs/hepta-memory/src/local_compact_executor_tests.rs":
-        "06c68d472e875063cc89fccb25004f5d71a2bad9df9fd62966d508584f0ce8be",
+        "6deb58d4281e307f202963df08c2b90e0b9acfd66eb1476a2d5ccfb91751500a",
     "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs":
-        "4867b2200c892a5b55aabbe6f97f8920a37fc7616e5303b2488b8df58a717fcc",
+        "34c6d957440e8d5e2a00ef082663494428329310fdb8bfdd19f8b84b7af95b19",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs":
-        "abfb970c3931af5c7de8219762425fb2fe94d1c9455806976191c5044b390716",
+        "42c20313602c5e00871b0d5ac1993989e4925c78f1ab6335ab0bfee1bdf9c7ca",
     "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs":
-        "0b395143c3acdb5dc604f3d62dca64e0c8b039eddaebd89fca57ebd28a10de5f",
+        "2c93a7f96292a3e334048bb5366626ceb9557560b2a0030576cf27968e2a1c52",
     "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs":
-        "a1b1b0dd64ac6472f2e8504d921c73c16724e456388d94ebbb722e9b6a56105f",
+        "d91e0a0e4a7ca362e8425afb50dfda22109ccd2e618eb557e0d3ff1a84d362f1",
 }
-# The current file only appends the five settlement test module declarations.
-# Preserve the complete original fixture independently of its renewed full hash.
+# Preserve the complete historical prefix independently of the current full hash.
+# The reviewed inverse accounts for comments, private-directory setup and the
+# capacity fixture while retaining the original source and all its assertions.
 ORIGINAL_SOURCE_PREFIXES = {
     "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs": {
         "bytes": 102753,
         "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
     },
+}
+ORIGINAL_SOURCE_VIEWS = {
+    "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs": {
+        "path": "hia/tests/fixtures/memory_outbox_source_inverse.json",
+        "manifest_sha256": "8d7613292b92144f05303024be8cb4488f2218e74c8fa5c75f30fdf3a3a819d5",
+        "original_bytes": 103188,
+        "original_sha256": "4867b2200c892a5b55aabbe6f97f8920a37fc7616e5303b2488b8df58a717fcc"
+    }
 }
 IGNORED_HELPERS = {"cognitive_store_tests::kg_projection_crash_child"}
 FIXTURE_ENVIRONMENT_PREFIXES = (
@@ -134,12 +143,59 @@ def original_inventory(repo):
     return expected
 
 
+def original_source_view(repo, name):
+    """Recover the reviewed complete source without modifying the current file."""
+    message = "original memory fixture prefix changed: " + name
+    try:
+        require(name in ORIGINAL_SOURCE_PREFIXES and name in ORIGINAL_SOURCE_VIEWS,
+                message)
+        record = ORIGINAL_SOURCE_VIEWS[name]
+        raw = (repo / name).read_bytes()
+        encoded = (repo / record["path"]).read_bytes()
+        require(hashlib.sha256(encoded).hexdigest() == record["manifest_sha256"],
+                message)
+        inverse = json.loads(encoded)
+        require(inverse["schema"] == "codex.hia.memory-fixture-source-inverse.v1"
+                and inverse["path"] == name
+                and inverse["historical_qualification_transferred"] is False
+                and inverse["native_qualification_transferred"] is False,
+                message)
+        require(inverse["current"]["bytes"] == len(raw)
+                and inverse["current"]["sha256"] == hashlib.sha256(raw).hexdigest(),
+                message)
+        require(inverse["original"]["bytes"] == record["original_bytes"]
+                and inverse["original"]["sha256"] == record["original_sha256"],
+                message)
+        lines = raw.decode().splitlines(keepends=True)
+        last_start = len(lines) + 1
+        require(type(inverse["changes"]) is list, message)
+        for change in reversed(inverse["changes"]):
+            start, end = change["current_start"], change["current_end"]
+            require(type(start) is int and type(end) is int
+                    and 0 <= start <= end <= len(lines) and end < last_start,
+                    message)
+            require(type(change["current_lines"]) is list
+                    and type(change["original_lines"]) is list
+                    and all(type(line) is str for line in
+                            change["current_lines"] + change["original_lines"])
+                    and lines[start:end] == change["current_lines"], message)
+            lines[start:end] = change["original_lines"]
+            last_start = start
+        restored = "".join(lines).encode()
+        require(len(restored) == record["original_bytes"]
+                and hashlib.sha256(restored).hexdigest() == record["original_sha256"],
+                message)
+        return restored
+    except (KeyError, OSError, TypeError, UnicodeError, ValueError) as error:
+        raise ValueError(message) from error
+
+
 def admit_sources(repo):
     observed = {name: hashlib.sha256((repo / name).read_bytes()).hexdigest()
                 for name in SOURCES}
     require(observed == SOURCES, "memory fixture source needs renewed review")
     for name, original in ORIGINAL_SOURCE_PREFIXES.items():
-        data = (repo / name).read_bytes()
+        data = original_source_view(repo, name)
         require(len(data) >= original["bytes"]
                 and hashlib.sha256(data[:original["bytes"]]).hexdigest() == original["sha256"],
                 "original memory fixture prefix changed: " + name)

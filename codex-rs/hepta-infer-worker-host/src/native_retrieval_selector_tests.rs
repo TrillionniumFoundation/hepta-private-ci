@@ -111,3 +111,23 @@ fn missing_and_empty_ack_stay_distinct_and_neither_invents_exposed_context() -> 
     assert_eq!(validated_selector(&empty, missing)?, None);
     Ok(())
 }
+
+#[test]
+fn typed_final_use_ack_checks_exact_response_without_adapting_a_legacy_selector() {
+    let snapshot = snapshot();
+    let legacy = acknowledgment(&snapshot);
+    assert!(validate_typed_acknowledgment(&snapshot, legacy.clone()).is_err());
+    let mut typed = legacy;
+    typed.retrieval_assignment = None;
+    assert!(validate_typed_acknowledgment(&snapshot, typed.clone()).is_ok());
+    for index in 0..3 {
+        let mut different = typed.clone();
+        match index {
+            0 => different.revalidation.snapshot_digest = "2".repeat(64),
+            1 => different.revalidation.read_digest = "2".repeat(64),
+            2 => different.revalidation.verified_item_count = 0,
+            _ => unreachable!(),
+        }
+        assert!(validate_typed_acknowledgment(&snapshot, different).is_err());
+    }
+}

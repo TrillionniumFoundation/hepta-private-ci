@@ -5,6 +5,12 @@
 slow-timeout = { period = "30s", terminate-after = 2 }
 retries = 1
 
+[[profile.default.overrides]]
+# Every delta in this correctness case commits with FULL synchronous durability.
+# Reserve the nextest pool while 10,000 commits use the shared test filesystem.
+filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 
@@ -13,6 +19,15 @@ inherits = "default"
 
 [profile.local.junit]
 path = "junit.xml"
+
+# Explicit real-model campaign only: three sequential five-arm rounds plus
+# original ordinary Agentd reads. Each original worker/phase deadline remains
+# unchanged. Never retry a failed campaign with partially written evidence.
+[profile.hepta-public-initial-v2]
+inherits = "local"
+slow-timeout = { period = "60s", terminate-after = 180 }
+retries = 0
+test-threads = 1
 
 [test-groups.app_server_protocol_codegen]
 max-threads = 1
@@ -55,6 +70,12 @@ filter = '''
 threads-required = "num-test-threads"
 
 [[profile.default.overrides]]
+# Production keeps its encrypted-store startup deadline. Run the real
+# passphrase migration without competing with unrelated workspace tests.
+filter = 'package(codex-hepta-matrix-sdk) & test(=sdk::store_version_migration_tests::encrypted_state_identity_session_and_queues_survive_restart)'
+threads-required = 'num-test-threads'
+
+[[profile.default.overrides]]
 # Do not add new tests here
 filter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'
 slow-timeout = { period = "1m", terminate-after = 4 }
@@ -84,6 +105,18 @@ test-group = 'app_server_integration'
 # so the in-process serial(login_port) lock does not coordinate these tests.
 # Keep this override before the general local app-server concurrency override.
 filter = 'package(codex-app-server) & kind(test) & test(/^suite::v2::account::(login_account_chatgpt_(start_can_be_cancelled|uses_debug_oauth_overrides|redirects_to_hosted_success_page|includes_forced_workspace(_allowlist)?_query_param)|set_auth_token_cancels_active_chatgpt_login)$/)'
+test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# Coordinate the login-crate fallback with the same local fixed-port group.
+filter = 'package(codex-login) & kind(test) & test(falls_back_to_registered_fallback_port_when_default_port_is_in_use)'
+test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# App-server and zsh-fork fixtures share cold process startup resources on macOS.
+# Serialize their existing waits instead of relaxing any handshake deadline.
+platform = 'cfg(target_os = "macos")'
+filter = '(package(codex-app-server) & kind(test)) | (package(=codex-core) & (test(zsh_fork) | test(persisted_remote_plugin_command_attribution_flows_through_turn_context) | test(saved_prefix_only_bypasses_guardian_for_general_models)))'
 test-group = 'app_server_integration'
 
 [[profile.local.overrides]]
@@ -219,3 +252,28 @@ max-threads = 1
 [[profile.default.overrides]]
 filter = 'package(codex-hepta-agentd) & binary(five_agent_rolling_upgrade)'
 test-group = 'hepta_agentd_fleet_fixture'
+
+
+# Bound simultaneous Artifact owner fixtures that retain real fsync workloads.
+# Their original cases, internal concurrency, watchdogs and retries are unchanged.
+[test-groups.hepta_artifact_owner]
+max-threads = 4
+
+[[profile.default.overrides]]
+filter = '''
+    package(=codex-hepta-learning-artifacts) &
+    (test(/^owner_host::/) | test(/^owner_service::/) | test(/^pft_boundary_candidate::/)) &
+    !test(=owner_host::tests::owner_host_process_kill_reopen_matrix) &
+    !test(=owner_host::tests::owner_host_process_unwind_releases_original_owner)
+'''
+test-group = "hepta_artifact_owner"
+
+[[profile.default.overrides]]
+# These real children retain the original five-second durable-marker deadline.
+# Reserve the runner pool, as for the existing real multi-process fixtures.
+filter = '''
+    package(=codex-hepta-learning-artifacts) &
+    (test(=owner_host::tests::owner_host_process_kill_reopen_matrix) |
+     test(=owner_host::tests::owner_host_process_unwind_releases_original_owner))
+'''
+threads-required = "num-test-threads"

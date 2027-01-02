@@ -344,6 +344,35 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         )
         self.assertFalse(result["claimBoundary"]["productExecutionProved"])
 
+    def test_path_only_rebind_refreshes_existing_operation_blob(self):
+        row = self.rows["alpha"]
+        historical_blob = self.git("rev-parse", "HEAD:src/alpha/lib.rs")
+        row["operations"][0]["sourceBlob"] = historical_blob
+        self.change_maps()
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _revision = 2; }\n")
+        current = self.commit("evolve source with optional operation blob")
+        self.migrate(["alpha"])
+        migrated = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
+        self.assertEqual(migrated["sourceBase"], current)
+        self.assertEqual(
+            migrated["operations"][0]["sourceBlob"],
+            self.git("rev-parse", "HEAD:src/alpha/lib.rs"),
+        )
+        self.assertNotEqual(migrated["operations"][0]["sourceBlob"], historical_blob)
+        self.assertFalse(migrated["claimBoundary"]["productExecutionProved"])
+        self.assertEqual(
+            self.git("rev-parse", f"{self.anchor['commit']}:src/alpha/lib.rs"),
+            historical_blob,
+        )
+        self.commit("bind current navigation without changing source history")
+        self.verify()
+
+    def test_path_only_explicit_operation_blob_cannot_disagree_with_head(self):
+        self.rows["alpha"]["operations"][0]["sourceBlob"] = "0" * 40
+        self.change_maps()
+        with self.assertRaisesRegex(SystemExit, "source blob drift"):
+            self.verify()
+
     def test_exact_blob_verify_requires_explicit_current_observation(self):
         row = self.rows["alpha"]
         row["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
@@ -373,6 +402,31 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         self.write("tests/native.rs", "#[test] fn changed_qualification() {}\n")
         self.commit("change non-operation evidence")
         self.reject()
+
+    def test_exact_blob_rebind_preserves_observation_interpretation(self):
+        row = self.rows["alpha"]
+        row["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
+        row["mappingSourceIdentityMode"] = "exact_blob"
+        row["operations"][0]["sourceBlob"] = self.git(
+            "rev-parse", "HEAD:src/alpha/lib.rs"
+        )
+        observation_notes = {
+            "interpretation": "Source navigation; deployed qualification remains external.",
+            "qualification": {"productExecutionProved": False},
+        }
+        row["observedAtHead"] = {**self.anchor, **observation_notes}
+        row["observedSourcePaths"] = ["src/alpha"]
+        self.change_maps()
+
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _x = 11; }\n")
+        current = self.commit("change observed implementation")
+        self.assertEqual(self.migrate(["alpha"])["migrated"], 1)
+        migrated = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
+        self.assertEqual(migrated["sourceBase"], self.anchor)
+        self.assertEqual(migrated["observedAtHead"], {**current, **observation_notes})
+        self.assertFalse(migrated["claimBoundary"]["productExecutionProved"])
+        self.commit("retain observation interpretation")
+        self.verify()
 
     def test_exact_blob_migration_preserves_provenance_and_rebinds_observation(self):
         row = self.rows["alpha"]

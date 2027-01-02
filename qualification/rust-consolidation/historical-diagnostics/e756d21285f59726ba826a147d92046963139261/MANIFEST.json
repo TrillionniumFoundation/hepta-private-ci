@@ -1,0 +1,38 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "e756d21285f59726ba826a147d92046963139261",
+  "source_ref": "test/hepta-macos-fixtures-normal-20261104",
+  "original_parent": "4c93a641945044f904a656cbf1d23e358a074d52",
+  "unique_history": [
+    "e756d21285f59726ba826a147d92046963139261"
+  ],
+  "review_base": "89d7f3dceb483f068eecc1badaa8e9296f5ff200",
+  "staging_parent": "1de5c3af9723a66ecd6c9f68103a3e93d46f78a4",
+  "original_commit_raw": {
+    "bytes": 321,
+    "sha256": "87ba6aa59c9c38c37b6e45e96fe2da8ebacfb5911792b61b86e4269c359e157e"
+  },
+  "original_parent_patch": {
+    "bytes": 53676,
+    "sha256": "d792ec1f97fc29e792f5980c0bf5cef66274b94fb19cc5c8d75f0d243d9d9eeb"
+  },
+  "purpose": "The original first-push workflow binds head 4c93a641 and its historical prospective merge on Intel macOS. It selects five original fixtures, verifies exact compiler features and Mach-O images, and exports credential-redacted evidence without changing native result accounting.",
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-macos-fixtures.yml",
+      "original_mode": "100644",
+      "original_git_blob": "2d4b1febdc2656e52fff924d4348c20d4c90ec6e",
+      "original_bytes": 52424,
+      "original_sha256": "403131d50e4cbd4c8c8b71ad71c126b44b65d355a68553f00766b923d003e93a",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/e756d21285f59726ba826a147d92046963139261/.github/workflows/hepta-pinned-macos-fixtures.yml"
+    }
+  ],
+  "historical_workflow_or_candidate_executed": false,
+  "existing_active_workflows_changed": false,
+  "validation": {
+    "original_bytes_checked_against_git_blob": true,
+    "original_parent_already_reachable_from_staging_parent": true,
+    "current_native_test_result_claimed": false
+  }
+}

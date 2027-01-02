@@ -375,6 +375,7 @@ impl TestAppServer {
         self.initialize_with_capabilities(
             client_info,
             Some(InitializeCapabilities {
+                process_indeterminate: true,
                 experimental_api: true,
                 ..Default::default()
             }),
@@ -1988,7 +1989,7 @@ impl TestAppServerBuilder {
         let (codex_home, owned_codex_home) = match codex_home {
             Some(codex_home) => (codex_home, None),
             None => {
-                let owned_codex_home = TempDir::new()?;
+                let owned_codex_home = crate::create_codex_home()?;
                 (
                     owned_codex_home.path().to_path_buf(),
                     Some(owned_codex_home),

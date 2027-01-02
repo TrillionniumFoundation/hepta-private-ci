@@ -43,6 +43,39 @@ impl AgentdLearningPlasticityProducerV1 {
         }
     }
 
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, PlasticityRuntimeCallErrorV1> {
+        match &self.handle {
+            ProducerHandleV1::Legacy(handle) => {
+                handle
+                    .propose_self_iteration_parameter(submission, now, cancellation)
+                    .await
+            }
+            ProducerHandleV1::SharedParameter(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
+    }
+
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, PlasticityRuntimeCallErrorV1> {
+        match &self.handle {
+            ProducerHandleV1::Legacy(handle) => {
+                handle
+                    .propose_self_iteration_topology(submission, now, cancellation)
+                    .await
+            }
+            ProducerHandleV1::SharedParameter(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
+    }
     pub(crate) async fn submit_parameter(
         &self,
         request: ParameterPlasticityProductRequestV1,

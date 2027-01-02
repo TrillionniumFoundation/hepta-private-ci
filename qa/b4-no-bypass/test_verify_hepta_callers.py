@@ -28,9 +28,17 @@ class CallerProofTests(unittest.TestCase):
         (root / "codex-rs/owner/src/lib.rs").write_text(
             "pub struct Gate; impl Gate { pub fn enter(&self) {} }\n", encoding="utf-8"
         )
-        caller = "fn use_gate(gate: &Gate) { gate.enter(); }\n" if method_pattern else "fn use_gate() { Gate::enter(); }\n"
+        caller = (
+            "fn use_gate(gate: &Gate) { gate.enter(); }\n"
+            if method_pattern
+            else "fn use_gate() { Gate::enter(); }\n"
+        )
         (root / "codex-rs/caller/src/lib.rs").write_text(caller, encoding="utf-8")
-        pattern = 'call_pattern = "gate\\\\s*\\\\.\\\\s*enter\\\\s*\\\\("\n' if method_pattern else ""
+        pattern = (
+            'call_pattern = "gate\\\\s*\\\\.\\\\s*enter\\\\s*\\\\("\n'
+            if method_pattern
+            else ""
+        )
         caller_marker = "gate.enter" if method_pattern else "Gate::enter"
         (root / "CALLERS.toml").write_text(
             textwrap.dedent(
@@ -61,6 +69,121 @@ class CallerProofTests(unittest.TestCase):
         )
         return root
 
+    def make_provider_recovery_fixture(self):
+        data = MODULE._load_manifest(ROOT / "CALLERS.toml")
+        identifiers = {
+            "automation_taskflow_provider_effect_bridge",
+            "automation_provider_recovery_key",
+        }
+        boundaries = tuple(
+            boundary
+            for boundary in MODULE._boundary_rows(data)
+            if boundary.identifier in identifiers
+        )
+        self.assertEqual({boundary.identifier for boundary in boundaries}, identifiers)
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        paths = {
+            path
+            for boundary in boundaries
+            for path in (boundary.definition_path, *boundary.product_callers)
+        }
+        for relative in paths:
+            destination = root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(
+                (ROOT / relative).read_text(encoding="utf-8"), encoding="utf-8"
+            )
+        return root, boundaries, tuple(data["ignored_path_fragments"])
+
+    def verify_provider_recovery_fixture(self, root, boundaries, ignored):
+        source_index = {
+            path.relative_to(root).as_posix(): MODULE._strip_cfg_test_items(
+                MODULE._strip_rust_non_code(path.read_text(encoding="utf-8"))
+            )
+            for path in MODULE._source_files(root, ("codex-rs",))
+        }
+        return [
+            MODULE._verify_boundary(root, boundary, source_index, ignored)
+            for boundary in boundaries
+        ]
+
+    def test_provider_recovery_actual_helper_chain_passes(self) -> None:
+        root, boundaries, ignored = self.make_provider_recovery_fixture()
+        receipts = self.verify_provider_recovery_fixture(root, boundaries, ignored)
+        self.assertEqual(len(receipts), 2)
+        for receipt in receipts:
+            self.assertEqual(
+                receipt["productCallers"],
+                ["codex-rs/hepta-automation/src/action_skill_driver.rs"],
+            )
+
+    def test_provider_recovery_comment_cannot_replace_call(self) -> None:
+        root, boundaries, ignored = self.make_provider_recovery_fixture()
+        caller = root / "codex-rs/hepta-automation/src/action_skill_driver.rs"
+        code = caller.read_text(encoding="utf-8")
+        invocation = (
+            "let key = provider_recovery_key(pending)"
+            ".map_err(|_| ActionSkillError::Invocation)?;"
+        )
+        self.assertEqual(code.count(invocation), 1)
+        caller.write_text(
+            code.replace(invocation, "// " + invocation), encoding="utf-8"
+        )
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure,
+            "automation_provider_recovery_key: caller set mismatch; missing=",
+        ):
+            self.verify_provider_recovery_fixture(root, boundaries, ignored)
+
+    def test_provider_recovery_canonical_branches_are_required(self) -> None:
+        mutations = {
+            "v2": (
+                "let current = ProviderEffectKey::for_taskflow_step(",
+                "let current = ProviderEffectKey::for_logical_effect(",
+            ),
+            "v1": (
+                "let legacy = ProviderEffectKey::for_logical_effect(",
+                "let legacy = ProviderEffectKey::for_taskflow_step(",
+            ),
+            "persisted": (
+                "Some(durable) if durable == &current || durable == &legacy => Ok(durable.clone()),",
+                "Some(durable) if durable == &current || durable == &legacy => Ok(current),",
+            ),
+            "foreign": (
+                "Some(_) => Err(AuthorizedEffectError::BindingMismatch),",
+                "Some(_) => Ok(current),",
+            ),
+            "keyless": ("None => Ok(legacy),", "None => Ok(current),"),
+        }
+        for branch, (before, after) in mutations.items():
+            with self.subTest(branch=branch):
+                root, boundaries, ignored = self.make_provider_recovery_fixture()
+                definition = root / "codex-rs/hepta-automation/src/authorized_effect.rs"
+                code = definition.read_text(encoding="utf-8")
+                self.assertEqual(code.count(before), 1)
+                definition.write_text(code.replace(before, after), encoding="utf-8")
+                with self.assertRaisesRegex(
+                    MODULE.VerificationFailure,
+                    "automation_provider_recovery_key: missing definition marker",
+                ):
+                    self.verify_provider_recovery_fixture(root, boundaries, ignored)
+
+    def test_provider_recovery_unregistered_caller_is_rejected(self) -> None:
+        root, boundaries, ignored = self.make_provider_recovery_fixture()
+        extra = root / "codex-rs/extra/src/lib.rs"
+        extra.parent.mkdir(parents=True)
+        extra.write_text(
+            "fn bypass(pending: &AuthorizedEffectPending) { provider_recovery_key(pending); }\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure,
+            "automation_provider_recovery_key: caller set mismatch; .*unexpected=",
+        ):
+            self.verify_provider_recovery_fixture(root, boundaries, ignored)
+
     def test_exact_caller_set_passes(self) -> None:
         root = self.make_fixture()
         receipt = MODULE.verify(root, root / "CALLERS.toml")
@@ -69,40 +192,76 @@ class CallerProofTests(unittest.TestCase):
     def test_method_call_pattern_passes(self) -> None:
         root = self.make_fixture(method_pattern=True)
         receipt = MODULE.verify(root, root / "CALLERS.toml")
-        self.assertEqual(receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"])
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"]
+        )
 
     def test_typed_receiver_rejects_arbitrary_unregistered_parameter(self) -> None:
         root = self.make_fixture(method_pattern=True)
         manifest = root / "CALLERS.toml"
         text = manifest.read_text()
-        text = "\n".join(line for line in text.splitlines() if not line.startswith("call_pattern ="))
-        manifest.write_text(text.replace('symbol = "Gate::enter"', 'symbol = "Gate::enter"\nreceiver_type = "Gate"') + "\n")
+        text = "\n".join(
+            line for line in text.splitlines() if not line.startswith("call_pattern =")
+        )
+        manifest.write_text(
+            text.replace(
+                'symbol = "Gate::enter"',
+                'symbol = "Gate::enter"\nreceiver_type = "Gate"',
+            )
+            + "\n"
+        )
         extra = root / "codex-rs/extra/src"
         extra.mkdir(parents=True)
-        (extra / "lib.rs").write_text("fn bypass(completely_different: &Gate) { completely_different.enter(); }\n")
+        (extra / "lib.rs").write_text(
+            "fn bypass(completely_different: &Gate) { completely_different.enter(); }\n"
+        )
         with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
             MODULE.verify(root, manifest)
 
     def test_typed_receiver_rejects_arbitrary_field_alias_in_split_impl(self) -> None:
         root = self.make_fixture(method_pattern=True)
         manifest = root / "CALLERS.toml"
-        text = "\n".join(line for line in manifest.read_text().splitlines() if not line.startswith("call_pattern ="))
-        manifest.write_text(text.replace('symbol = "Gate::enter"', 'symbol = "Gate::enter"\nreceiver_type = "Gate"') + "\n")
+        text = "\n".join(
+            line
+            for line in manifest.read_text().splitlines()
+            if not line.startswith("call_pattern =")
+        )
+        manifest.write_text(
+            text.replace(
+                'symbol = "Gate::enter"',
+                'symbol = "Gate::enter"\nreceiver_type = "Gate"',
+            )
+            + "\n"
+        )
         extra = root / "codex-rs/extra/src"
         extra.mkdir(parents=True)
         (extra / "lib.rs").write_text("struct Owner { anything: Gate }\n")
-        (extra / "child.rs").write_text("impl Owner { fn bypass(&self) { self.anything.enter(); } }\n")
+        (extra / "child.rs").write_text(
+            "impl Owner { fn bypass(&self) { self.anything.enter(); } }\n"
+        )
         with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
             MODULE.verify(root, manifest)
 
     def test_typed_related_method_cannot_bypass_closed_set(self) -> None:
         root = self.make_fixture(method_pattern=True)
         manifest = root / "CALLERS.toml"
-        text = "\n".join(line for line in manifest.read_text().splitlines() if not line.startswith("call_pattern ="))
-        manifest.write_text(text.replace('symbol = "Gate::enter"', 'symbol = "Gate::enter"\nreceiver_type = "Gate"\nreceiver_methods = ["enter", "enter_next"]') + "\n")
+        text = "\n".join(
+            line
+            for line in manifest.read_text().splitlines()
+            if not line.startswith("call_pattern =")
+        )
+        manifest.write_text(
+            text.replace(
+                'symbol = "Gate::enter"',
+                'symbol = "Gate::enter"\nreceiver_type = "Gate"\nreceiver_methods = ["enter", "enter_next"]',
+            )
+            + "\n"
+        )
         extra = root / "codex-rs/extra/src"
         extra.mkdir(parents=True)
-        (extra / "lib.rs").write_text("fn bypass(unexpected: &Gate) { unexpected.enter_next(); }\n")
+        (extra / "lib.rs").write_text(
+            "fn bypass(unexpected: &Gate) { unexpected.enter_next(); }\n"
+        )
         with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
             MODULE.verify(root, manifest)
 
@@ -115,7 +274,9 @@ class CallerProofTests(unittest.TestCase):
             encoding="utf-8",
         )
         receipt = MODULE.verify(root, root / "CALLERS.toml")
-        self.assertEqual(receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"])
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"]
+        )
 
     def test_cfg_test_fields_preserve_the_production_suffix(self) -> None:
         root = self.make_fixture()
@@ -145,9 +306,12 @@ class CallerProofTests(unittest.TestCase):
             with self.subTest(condition=condition):
                 source = f"#[cfg({condition})] fn bypass() {{ Gate::enter(); }}"
                 self.assertIn("Gate::enter", MODULE._strip_cfg_test_items(source))
-        self.assertNotIn("Gate::enter", MODULE._strip_cfg_test_items(
-            "#[cfg(all(test, unix))] fn only_test() { Gate::enter(); }"
-        ))
+        self.assertNotIn(
+            "Gate::enter",
+            MODULE._strip_cfg_test_items(
+                "#[cfg(all(test, unix))] fn only_test() { Gate::enter(); }"
+            ),
+        )
 
     def test_inventory_omission_fails(self) -> None:
         root = self.make_fixture()
@@ -166,7 +330,9 @@ class CallerProofTests(unittest.TestCase):
         root = self.make_fixture()
         extra = root / "codex-rs/extra/src"
         extra.mkdir(parents=True)
-        (extra / "lib.rs").write_text("fn bypass() { Gate::enter(); }\n", encoding="utf-8")
+        (extra / "lib.rs").write_text(
+            "fn bypass() { Gate::enter(); }\n", encoding="utf-8"
+        )
         with self.assertRaises(MODULE.VerificationFailure):
             MODULE.verify(root, root / "CALLERS.toml")
 
@@ -178,7 +344,9 @@ class CallerProofTests(unittest.TestCase):
             '// Gate::enter()\nconst TEXT: &str = "Gate::enter()";\n', encoding="utf-8"
         )
         receipt = MODULE.verify(root, root / "CALLERS.toml")
-        self.assertEqual(receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"])
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"]
+        )
 
     def test_positive_authority_fails(self) -> None:
         root = self.make_fixture()

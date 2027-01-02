@@ -3,8 +3,13 @@ include!("../../../hia/cargo_fd_build.rs");
 include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
-#[cfg(feature = "gaussian-pairwise-frame")]
+// Keep the helper in every compiled build-script source closure. Cargo controls
+// whether its checked archive is linked through the feature environment below.
 mod gaussian_owned {
+    include!("../../../hia/cargo_owned_build.rs");
+}
+
+mod gaussian_forecast_owned {
     include!("../../../hia/cargo_owned_build.rs");
 }
 
@@ -31,8 +36,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             hia_sha256(&archive)
         );
     }
-    #[cfg(feature = "gaussian-pairwise-frame")]
-    gaussian_owned::link_owned_native("gaussian_pairwise_frame");
+    if std::env::var_os("CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME").is_some() {
+        gaussian_owned::link_owned_native("gaussian_pairwise_frame");
+    }
+    if std::env::var_os("CARGO_FEATURE_GAUSSIAN_PAIRWISE_FORECAST").is_some() {
+        gaussian_forecast_owned::link_owned_native("gaussian_pairwise_forecast");
+    }
     if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {
         link_native("native_turn_capture_state");
     }

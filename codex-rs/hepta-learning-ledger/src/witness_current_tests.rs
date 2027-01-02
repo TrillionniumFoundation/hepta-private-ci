@@ -60,7 +60,9 @@ fn populated(fixture: &Fixture) -> TestResult<LedgerWitnessStore> {
 }
 
 fn bytes(store: &mut LedgerWitnessStore) -> TestResult<Vec<u8>> {
-    Ok(store.bytes_for_test()?)
+    Ok(store
+        .file
+        .qualification_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?)
 }
 
 #[test]

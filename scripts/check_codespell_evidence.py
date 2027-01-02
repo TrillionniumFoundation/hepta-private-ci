@@ -85,11 +85,219 @@ REVIEWED_CURRENT_HISTORICAL_SOURCES = {
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
     }
 }
-HISTORICAL_EVOLUTION_PATH = "scripts/codespell_historical_source_evolution.json"
-HISTORICAL_EVOLUTION_DIGEST = (
-    "d7c2692e4df955a3bfdfa8f11800da9e16575d882cdca6ed95b2dcf305c6958a"
+CURRENT_NDU_EVOLUTION_PATH = "scripts/codespell_ndu_evolution_review.json"
+CURRENT_NDU_EVOLUTION_DIGEST = (
+    "72731ec51e6c3e07398117f706174fa58ba0527402cb6c64f8254ca476a3a41a"
 )
-HISTORICAL_EVOLUTION_COMMIT = "16b5b0e18cf217077402a5523f6c42deb2c5db6f"
+CURRENT_NDU_EVOLUTION_COMMIT = "565e0daa7b861b4f1d2f731a4bc57c58f8fe5570"
+CURRENT_NDU_EVOLUTION_TREE = "c1a668ed75ed2e0ac1826487c60028d945541200"
+NDU_EVOLUTION_SOURCE_PATH = (
+    "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md"
+)
+NDU_EVOLUTION_CURRENT_BLOB = "5172f8a3cec386f4934b0e9f1544101cb5cf1699"
+CURRENT_RESEARCH_CONTINUATION_PATH = (
+    "scripts/codespell_research_continuation_review.json"
+)
+CURRENT_RESEARCH_CONTINUATION_DIGEST = (
+    "96ffa01c7e406229a52039b8cc30728cf0fd07f8adbd3fa5b09df0a4dcf92f2f"
+)
+CURRENT_RESEARCH_CONTINUATION_COMMIT = "0883431f220195b4a2a58be66566f5bf7fba0d42"
+CURRENT_RESEARCH_CONTINUATION_TREE = "b9e2e80bf89956d11a98fa8f075a6c0d241c1700"
+RESEARCH_CONTINUATION_SOURCES = {
+    "research/cell_system_review_20261231/risk_boundary_r0/source/SOURCE_CONSTRUCTION_R0.json": {
+        "blob": "47c0c44e341dcb54858ef8da4ee79981986d4189",
+        "review_basis": "preserved source identifier",
+        "diagnostics": [
+            {
+                "line": 4803,
+                "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+                "count": 1,
+            }
+        ],
+    },
+    "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py": {
+        "blob": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
+        "review_basis": "preserved source identifier",
+        "diagnostics": [
+            {
+                "line": 137,
+                "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+                "count": 1,
+            },
+            {
+                "line": 139,
+                "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+                "count": 2,
+            },
+            {
+                "line": 140,
+                "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+                "count": 1,
+            },
+        ],
+    },
+    "research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/README_ZH.md": {
+        "blob": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
+        "review_basis": "citation URL hostname",
+        "diagnostics": [
+            {
+                "line": 144,
+                "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+                "count": 1,
+            }
+        ],
+    },
+}
+RESEARCH_CONTINUATION_FROZEN_SOURCES = {
+    "research/cell_system_review_20261231/risk_boundary_r0/PROTOCOL_R0.json": "98f42f3b6f51dd78f294e60f123e15413e8f6927",
+    "research/cell_system_review_20261231/risk_boundary_r0/ORIGINAL_RESULT_R2.json": "a917dce39a160512506562350e859728c8e6516f",
+}
+CURRENT_MAIN_TRANSPORT_PATH = "scripts/codespell_main_transport_review.json"
+CURRENT_MAIN_TRANSPORT_DIGEST = (
+    "b416fa3dfdc0acfa1f124227735df4d0e9bcd93129c8364306607277b3b936e4"
+)
+CURRENT_MAIN_TRANSPORT_COMMIT = "0883431f220195b4a2a58be66566f5bf7fba0d42"
+CURRENT_MAIN_TRANSPORT_TREE = "b9e2e80bf89956d11a98fa8f075a6c0d241c1700"
+MAIN_TRANSPORT_INTEGRITY_REVIEW = (
+    "de202f4073cbf6d5b35c04c3c2ac9861d1749a25ee3fcf003b54acbb6b38f866"
+)
+MAIN_TRANSPORT_SOURCES = {
+    "research/cell_system_review_20261231/fee_risk_saved_independent_r0/PUBLIC_OUTPUTS_TRANSPORT_R0.json": {
+        "blob": "92d8c72464a45538773c6236feace43750df4988",
+        "review_basis": "encoded source payload",
+        "diagnostics": [
+            {
+                "line": 9,
+                "diagnostic_sha256": "8037804cdd8d5593000839906de3c2ea45bb8be8757fc70cd4f3b95de17492a0",
+                "count": 1,
+            },
+            {
+                "line": 9,
+                "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+                "count": 1,
+            },
+            {
+                "line": 21,
+                "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+                "count": 1,
+            },
+            {
+                "line": 21,
+                "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+                "count": 1,
+            },
+            {
+                "line": 21,
+                "diagnostic_sha256": "7baf59183730d2a37f02d223c62f3c608a1f9b1e73b961eb5f7984182021d6d6",
+                "count": 1,
+            },
+            {
+                "line": 21,
+                "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+                "count": 1,
+            },
+            {
+                "line": 33,
+                "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+                "count": 1,
+            },
+            {
+                "line": 33,
+                "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
+                "count": 1,
+            },
+            {
+                "line": 33,
+                "diagnostic_sha256": "b7012fbbe8e8be9849241df3a0eaa95b954564e6a6e0f4dc459c85c621950c18",
+                "count": 1,
+            },
+            {
+                "line": 33,
+                "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+                "count": 1,
+            },
+            {
+                "line": 33,
+                "diagnostic_sha256": "d0bf1c888c1d858225f4c8d82ef1818feec6c90b0e5b0ae8e29454208c96ae5f",
+                "count": 1,
+            },
+            {
+                "line": 33,
+                "diagnostic_sha256": "f056c53f5eed0754fae4218a7581e3b27233cc0cdb6886ea257df70729e1c664",
+                "count": 1,
+            },
+            {
+                "line": 45,
+                "diagnostic_sha256": "01c5e1bc57efb8f5b3c7f9c241d30e194e19c89d0141380a9b2649e9a4361f83",
+                "count": 1,
+            },
+            {
+                "line": 45,
+                "diagnostic_sha256": "4cba72d94cdf811fb8f971361d8f97ce40d2a6b4374de776c954632055ab6a64",
+                "count": 1,
+            },
+            {
+                "line": 45,
+                "diagnostic_sha256": "652cf8293b19dd569b1d0285483ba965c713a4aab03b237dbe3c7b92e9e2bd8a",
+                "count": 1,
+            },
+            {
+                "line": 45,
+                "diagnostic_sha256": "993179bc8778ac362b8a8d136eda58dbad4460cfb90fc70da16860996d08f68d",
+                "count": 2,
+            },
+            {
+                "line": 45,
+                "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+                "count": 1,
+            },
+            {
+                "line": 45,
+                "diagnostic_sha256": "de1af272c6754c48a966bb625a6e09796f3686f9b565b2eb5547335f901fb734",
+                "count": 1,
+            },
+        ],
+    },
+    "research/cell_system_review_20261231/fee_risk_saved_independent_r0/SOURCE_PACKET_R0.json": {
+        "blob": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
+        "review_basis": "preserved source identifier",
+        "diagnostics": [
+            {
+                "line": 17,
+                "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+                "count": 3,
+            }
+        ],
+    },
+    "research/cell_system_review_20261231/fee_risk_saved_independent_r0/source/review_saved.py": {
+        "blob": "64caa786358018000569619549cae37b0d7f0904",
+        "review_basis": "preserved source identifier",
+        "diagnostics": [
+            {
+                "line": 206,
+                "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+                "count": 1,
+            },
+            {
+                "line": 208,
+                "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+                "count": 2,
+            },
+        ],
+    },
+    "research/cell_system_review_20261231/gaussian_causal_forecast_r2/SOURCE_PACKET_R1.original.json": {
+        "blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+        "review_basis": "encoded source payload",
+        "diagnostics": [
+            {
+                "line": 270,
+                "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+                "count": 1,
+            }
+        ],
+    },
+}
+
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
     "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a"
@@ -123,18 +331,16 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
-CURRENT_MAIN_RESEARCH_PATH = "scripts/codespell_main_research_scan_review.json"
-CURRENT_MAIN_RESEARCH_DIGEST = (
-    "8f3f966831e072f7610189a4aeabe733ad4503535cff0a43af884dca8284b78e"
+CURRENT_CONSOLIDATION_PATH = "scripts/codespell_rust_consolidation_review.json"
+CURRENT_CONSOLIDATION_DIGEST = (
+    "0e7a970ab3eb544764d0207a229ec8150e07e388c7680cfcb0cdd161dda7ebd3"
 )
-CURRENT_MAIN_RESEARCH_COMMIT = "91402508f196aa982ba13515c2e6be7fbc0fe01b"
-CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH = (
-    "scripts/codespell_main_research_followup_review.json"
-)
-CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST = (
-    "c685de26bbb3df2f9995b446594560e754493bde8e94c5a9d736fedaa7cf026f"
-)
-CURRENT_MAIN_RESEARCH_FOLLOWUP_COMMIT = "929c9570e6c869dbdf27d9303c22146bf5cc2680"
+CURRENT_CONSOLIDATION_COMMIT = "bd067165a1f312ce2c621c6094720247081022b7"
+CURRENT_CONSOLIDATION_TREE = "648d7306ccc6d01e1890a5522f82da79fc49c601"
+CURRENT_CONSOLIDATION_ORIGINS = {
+    "75219c41c463eeff0b647e2ee21a5f0d15bb0b7d",
+    "387b242aa86ea8a43f9c0dc779db48c00d7fb461",
+}
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -155,6 +361,53 @@ DIAGNOSTIC = re.compile(
     r"(?P<path>.+):(?P<line>[1-9][0-9]*): "
     r"(?P<token>[^\s]+) ==> (?P<suggestion>.+)\Z"
 )
+
+
+HISTORICAL_EVOLUTION_PATH = "scripts/codespell_historical_source_evolution.json"
+
+
+HISTORICAL_EVOLUTION_DIGEST = (
+    "d7c2692e4df955a3bfdfa8f11800da9e16575d882cdca6ed95b2dcf305c6958a"
+)
+
+
+HISTORICAL_EVOLUTION_COMMIT = "16b5b0e18cf217077402a5523f6c42deb2c5db6f"
+
+
+# The complete nine-source overlap is fixed by both original sealed reviews.
+MAIN_RESEARCH_SHARED_SOURCES = {
+    "research/cell_system_review_20261231/fee_risk_saved_independent_r0/PUBLIC_OUTPUTS_TRANSPORT_R0.json": "92d8c72464a45538773c6236feace43750df4988",
+    "research/cell_system_review_20261231/fee_risk_saved_independent_r0/SOURCE_PACKET_R0.json": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
+    "research/cell_system_review_20261231/fee_risk_saved_independent_r0/source/review_saved.py": "64caa786358018000569619549cae37b0d7f0904",
+    "research/cell_system_review_20261231/gaussian_causal_forecast_r2/SOURCE_PACKET_R1.original.json": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+    "research/cell_system_review_20261231/risk_boundary_r0/source/SOURCE_CONSTRUCTION_R0.json": "47c0c44e341dcb54858ef8da4ee79981986d4189",
+    "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
+    "research/ndu_portfolio_continuation_20261229/gamma_history_control_v1/actual_rog_v1/ZIP_BYTE_CARRIER_V1.json": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+    "research/ndu_portfolio_continuation_20261229/hia_owner_window_python23_actual_v1/ZIP_BYTE_CARRIER_V1.json": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
+    "research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/README_ZH.md": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
+}
+CURRENT_MAIN_RESEARCH_PATH = "scripts/codespell_main_research_scan_review.json"
+
+
+CURRENT_MAIN_RESEARCH_DIGEST = (
+    "8f3f966831e072f7610189a4aeabe733ad4503535cff0a43af884dca8284b78e"
+)
+
+
+CURRENT_MAIN_RESEARCH_COMMIT = "91402508f196aa982ba13515c2e6be7fbc0fe01b"
+
+
+CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH = (
+    "scripts/codespell_main_research_followup_review.json"
+)
+
+
+CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST = (
+    "c685de26bbb3df2f9995b446594560e754493bde8e94c5a9d736fedaa7cf026f"
+)
+
+
+CURRENT_MAIN_RESEARCH_FOLLOWUP_COMMIT = "929c9570e6c869dbdf27d9303c22146bf5cc2680"
 
 
 def canonical_path(value):
@@ -591,6 +844,42 @@ def load_main_continuation_review(data, expected_digest):
     )
 
 
+def load_consolidation_review(data, expected_digest):
+    """Bind newly retained source without changing any earlier review."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("Rust consolidation review changed")
+    review = json.loads(data)
+    prior = {
+        "base": CURRENT_REVIEW_DIGEST,
+        "supplement": CURRENT_SUPPLEMENT_DIGEST,
+        "integration": CURRENT_INTEGRATION_DIGEST,
+        "main_sync": CURRENT_MAIN_SYNC_DIGEST,
+        "main_continuation": CURRENT_MAIN_CONTINUATION_DIGEST,
+        "source_capsule": CURRENT_SOURCE_CAPSULE_DIGEST,
+    }
+    if (
+        review.get("source_commit") != CURRENT_CONSOLIDATION_COMMIT
+        or review.get("source_tree") != CURRENT_CONSOLIDATION_TREE
+        or review.get("prior_review_sha256") != prior
+        or not isinstance(review.get("entries"), list)
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            or entry.get("origin_commit") not in CURRENT_CONSOLIDATION_ORIGINS
+            or entry.get("origin_blob") != entry.get("blob")
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("Rust consolidation source, origin or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-rust-consolidation-scan-review",
+        (23, 76, 0),
+        {"encoded source payload", "retained original source and provenance"},
+    )
+
+
 def load_source_capsule_review(data, expected_digest):
     """Bind one later fixture payload without changing any earlier review."""
     if hashlib.sha256(data).hexdigest() != expected_digest:
@@ -613,6 +902,451 @@ def load_source_capsule_review(data, expected_digest):
         "task-authorized-fixed-source-capsule-review",
         (1, 1, 0),
         {"encoded source payload"},
+    )
+
+
+def combine_main_sync_review(current, main_review):
+    """Count an identically bound shared source once; reject other overlap."""
+    current_files, current_expected, current_warnings = current
+    main_files, main_expected, main_warnings = main_review
+    shared = (current_files.keys() & main_files.keys()) - CURRENT_CONFIG_PATHS
+    if shared - MAIN_SYNC_SHARED_SOURCES.keys():
+        raise ValueError("main scan overlaps an unreviewed shared source")
+    for path in shared:
+        original = Counter(
+            {key: count for key, count in current_expected.items() if key[0] == path}
+        )
+        repeated = Counter(
+            {key: count for key, count in main_expected.items() if key[0] == path}
+        )
+        if (
+            current_files[path] != MAIN_SYNC_SHARED_SOURCES[path]
+            or main_files[path] != MAIN_SYNC_SHARED_SOURCES[path]
+            or not original
+            or original != repeated
+            or current_warnings.get(path, 0) != main_warnings.get(path, 0)
+        ):
+            raise ValueError("shared main source bytes or complete diagnostics differ")
+    remaining = (
+        {path: blob for path, blob in main_files.items() if path not in shared},
+        Counter(
+            {key: count for key, count in main_expected.items() if key[0] not in shared}
+        ),
+        Counter(
+            {path: count for path, count in main_warnings.items() if path not in shared}
+        ),
+    )
+    return combine_current_reviews(current, remaining)
+
+
+def combine_main_research_review(current, research):
+    """Count only the nine reviewed duplicate sources once, with exact evidence."""
+    current_files, current_expected, current_warnings = current
+    research_files, research_expected, research_warnings = research
+    shared = (current_files.keys() & research_files.keys()) - CURRENT_CONFIG_PATHS
+    if shared != MAIN_RESEARCH_SHARED_SOURCES.keys():
+        raise ValueError("main research shared source scope changed")
+    for path in shared:
+        original = Counter(
+            {key: count for key, count in current_expected.items() if key[0] == path}
+        )
+        repeated = Counter(
+            {key: count for key, count in research_expected.items() if key[0] == path}
+        )
+        if (
+            current_files[path] != MAIN_RESEARCH_SHARED_SOURCES[path]
+            or research_files[path] != MAIN_RESEARCH_SHARED_SOURCES[path]
+            or not original
+            or original != repeated
+            or current_warnings.get(path, 0) != 0
+            or research_warnings.get(path, 0) != 0
+        ):
+            raise ValueError(
+                "shared main research source bytes, complete diagnostics or warnings differ"
+            )
+    remaining = (
+        {path: blob for path, blob in research_files.items() if path not in shared},
+        Counter(
+            {
+                key: count
+                for key, count in research_expected.items()
+                if key[0] not in shared
+            }
+        ),
+        Counter(
+            {
+                path: count
+                for path, count in research_warnings.items()
+                if path not in shared
+            }
+        ),
+    )
+    return combine_current_reviews(current, remaining)
+
+
+def load_ndu_evolution(data, expected_digest):
+    """Bind one reviewed live-source continuation without changing old evidence."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("NDU source continuation review changed")
+    review = json.loads(data)
+    if not isinstance(review, dict):
+        raise ValueError("invalid NDU source continuation review")
+    path = NDU_EVOLUTION_SOURCE_PATH
+    historical = REVIEWED_CURRENT_HISTORICAL_SOURCES[path]
+    old = historical["current_blob"]
+    digest = "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2"
+    required = {
+        "schema": 1,
+        "review_state": "task-authorized-exact-source-continuation",
+        "scanner_version": SCANNER_VERSION,
+        "source_commit": CURRENT_NDU_EVOLUTION_COMMIT,
+        "source_tree": CURRENT_NDU_EVOLUTION_TREE,
+        "ledger_digest": LEDGER_DIGEST,
+        "current_review_digest": CURRENT_REVIEW_DIGEST,
+        "path": path,
+        "historical_blob": old,
+        "historical_source": (
+            f"{HISTORICAL_REPLAY_PREFIX}/{old}/{PurePosixPath(path).name}.bin"
+        ),
+        "current_blob": NDU_EVOLUTION_CURRENT_BLOB,
+        "historical_config_blob": CONFIG_BLOB,
+        "historical_ignore_blob": IGNORE_BLOB,
+        "historical_diagnostics": [
+            {"line": 472, "diagnostic_sha256": digest, "count": 1}
+        ],
+        "current_original_config_diagnostics": [
+            {"line": 476, "diagnostic_sha256": digest, "count": 1}
+        ],
+        "current_diagnostics": [],
+        "encoding_warnings": [],
+        "source_identities": {
+            "historical": {
+                "bytes": 66420,
+                "sha256": "34ef62919efaac5e4c4e1ebab819c5ca2305895215b54901ef43f236d8ced5f3",
+            },
+            "current": {
+                "bytes": 66989,
+                "sha256": "d49a9000e1a8d16d49eaeb45b21440099dbb3cd960a00a20c60d04fb922935b2",
+            },
+        },
+        "citation_line_sha256": (
+            "6f086e39a750541b3c8dd124af1434aa95d45297143187e278633234db48903d"
+        ),
+        "scanner_wheel_sha256": (
+            "af2505b335e8573dbd2d384d1c4ef498f4006f4ba2d6fceca01e55b91f52628a"
+        ),
+    }
+    if (
+        set(review) != set(required) | {"review_reason", "scan_receipt_sha256"}
+        or any(review.get(key) != value for key, value in required.items())
+        or not isinstance(review.get("review_reason"), str)
+        or not review["review_reason"].strip()
+        or not isinstance(review.get("scan_receipt_sha256"), str)
+        or not HEX64.fullmatch(review["scan_receipt_sha256"])
+    ):
+        raise ValueError("NDU source continuation scope or identity changed")
+    return review
+
+
+def apply_ndu_source_evolution(files, sources, bindings, review):
+    """Replay the sealed ledger source and admit only the newly reviewed live blob."""
+    path = review["path"]
+    old = review["historical_blob"]
+    source = review["historical_source"]
+    prior = REVIEWED_CURRENT_HISTORICAL_SOURCES[path]["prior_blob"]
+    prior_source = HISTORICAL_REPLAY[path]["source"]
+    if (
+        set(sources) != set(files)
+        or files.get(path) != old
+        or sources.get(path) != path
+        or bindings.get(path) != old
+        or bindings.get(prior_source) != prior
+        or source in files
+        or source in bindings
+        or source in sources.values()
+    ):
+        raise ValueError("NDU continuation does not extend the exact sealed replay")
+    result_sources = dict(sources)
+    result_bindings = dict(bindings)
+    result_sources[path] = source
+    result_bindings[source] = old
+    result_bindings[path] = review["current_blob"]
+    return result_sources, result_bindings
+
+
+def historical_replay_plan(files, overrides=None):
+    """Keep historical bytes and separately reviewed current bytes bound."""
+    if overrides is None:
+        overrides = HISTORICAL_REPLAY
+    if set(overrides) - set(files):
+        raise ValueError("historical replay mapping is outside the reviewed ledger")
+    sources = {}
+    reserved_sources = set()
+    bindings = dict(files)
+    for path, blob in files.items():
+        canonical_path(path)
+        if not isinstance(blob, str) or not HEX40.fullmatch(blob):
+            raise ValueError("invalid historical replay object identity")
+        source = path
+        replay_current = False
+        if path in overrides:
+            entry = overrides[path]
+            if not isinstance(entry, dict) or set(entry) != {"source", "current_blob"}:
+                raise ValueError("invalid historical replay mapping")
+            source = canonical_path(entry["source"])
+            archive_blob = blob
+            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
+            if review is not None and blob == review["current_blob"]:
+                if LEDGER_DIGEST != review["ledger_digest"]:
+                    raise ValueError(
+                        "current historical source lacks its sealed review"
+                    )
+                archive_blob = review["prior_blob"]
+                replay_current = True
+            required = f"{HISTORICAL_REPLAY_PREFIX}/{archive_blob}/{PurePosixPath(path).name}.bin"
+            current = entry["current_blob"]
+            if (
+                source != required
+                or source in files
+                or not isinstance(current, str)
+                or not HEX40.fullmatch(current)
+                or current == archive_blob
+                or (replay_current and current != blob)
+            ):
+                raise ValueError("invalid historical replay source or current identity")
+            bindings[source] = archive_blob
+            bindings[path] = current
+        if source in reserved_sources:
+            raise ValueError("historical replay sources must not alias")
+        reserved_sources.add(source)
+        if replay_current:
+            source = path
+            if source in reserved_sources:
+                raise ValueError("historical replay sources must not alias")
+            reserved_sources.add(source)
+        sources[path] = source
+    return sources, bindings
+
+
+def materialize_historical_replay(root, destination, files, sources):
+    """Copy exact retained inputs into an isolated tree at their original paths."""
+    if set(files) != set(sources) or len(set(sources.values())) != len(sources):
+        raise ValueError("historical replay must cover every reviewed input once")
+    if destination.resolve() != destination or destination.exists():
+        raise ValueError("historical replay destination must be new and independent")
+    destination.mkdir()
+    for path, expected in files.items():
+        canonical_path(path)
+        source = root / canonical_path(sources[path])
+        if source.resolve() != source or not stat.S_ISREG(source.lstat().st_mode):
+            raise ValueError("historical replay source must be a real regular file")
+        data = source.read_bytes()
+        actual = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        if actual != expected:
+            raise ValueError("historical replay source bytes changed: " + path)
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
+def parse_output(stdout, stderr, status, expected_warnings=None):
+    """Require the complete original scanner output and its independent count."""
+    findings = []
+    for line in stdout.splitlines():
+        match = DIAGNOSTIC.fullmatch(line)
+        if not match:
+            raise ValueError("unrecognized scanner output")
+        fields = match.groupdict()
+        path = canonical_path(fields["path"].removeprefix("./"))
+        findings.append(
+            (path, int(fields["line"]), fields["token"], fields["suggestion"])
+        )
+    errors = stderr.splitlines()
+    if not errors or not re.fullmatch(r"[0-9]+", errors[-1]):
+        raise ValueError("scanner count missing")
+    if int(errors[-1]) != len(findings):
+        raise ValueError("scanner count disagrees with parsed findings")
+    warning_lines = errors[:-1]
+    seen_warnings = Counter()
+    prefix = 'WARNING: Cannot decode file using encoding "utf-8": '
+    fallback = 'WARNING: Trying next encoding "iso-8859-1"'
+    if len(warning_lines) % 2:
+        raise ValueError("incomplete scanner encoding fallback")
+    for first, second in zip(warning_lines[::2], warning_lines[1::2]):
+        if not first.startswith(prefix) or second != fallback:
+            raise ValueError("unexpected scanner error or warning")
+        path = canonical_path(first[len(prefix) :].removeprefix("./"))
+        seen_warnings[path] += 1
+    if seen_warnings != (expected_warnings or Counter()):
+        raise ValueError("new, missing or excessive scanner encoding warning")
+    if status != (65 if findings else 0):
+        raise ValueError("scanner exited abnormally")
+    return findings
+
+
+def verify_findings(findings, expected):
+    actual = Counter(
+        (path, line, diagnostic_digest(token, suggestion))
+        for path, line, token, suggestion in findings
+    )
+    if actual != expected:
+        raise ValueError(
+            f"reviewed diagnostic mismatch: {sum((actual - expected).values())} "
+            "unexpected or excess; "
+            f"{sum((expected - actual).values())} missing or stale"
+        )
+
+
+def verify_reviewed_findings(findings, expected, frozen_expected):
+    frozen_paths = {path for path, _, _ in frozen_expected}
+    verify_findings([row for row in findings if row[0] not in frozen_paths], expected)
+    verify_findings(
+        [row for row in findings if row[0] in frozen_paths], frozen_expected
+    )
+
+
+def load_research_continuation_review(data, expected_digest):
+    """Keep the new main source review separate from every earlier scan."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("research continuation review changed")
+    review = json.loads(data)
+    prior = {
+        "base": CURRENT_REVIEW_DIGEST,
+        "supplement": CURRENT_SUPPLEMENT_DIGEST,
+        "integration": CURRENT_INTEGRATION_DIGEST,
+        "main_sync": CURRENT_MAIN_SYNC_DIGEST,
+        "main_continuation": CURRENT_MAIN_CONTINUATION_DIGEST,
+        "source_capsule": CURRENT_SOURCE_CAPSULE_DIGEST,
+        "consolidation": CURRENT_CONSOLIDATION_DIGEST,
+        "ndu_source_evolution": CURRENT_NDU_EVOLUTION_DIGEST,
+    }
+    fields = {
+        "schema",
+        "review_state",
+        "scanner_version",
+        "source_commit",
+        "source_tree",
+        "prior_review_sha256",
+        "configuration",
+        "entries",
+        "existing_encoding_warnings",
+        "frozen_source_bindings",
+    }
+    if (
+        not isinstance(review, dict)
+        or set(review) != fields
+        or review.get("source_commit") != CURRENT_RESEARCH_CONTINUATION_COMMIT
+        or review.get("source_tree") != CURRENT_RESEARCH_CONTINUATION_TREE
+        or review.get("prior_review_sha256") != prior
+        or review.get("frozen_source_bindings") != RESEARCH_CONTINUATION_FROZEN_SOURCES
+        or not isinstance(review.get("entries"), list)
+        or len(review["entries"]) != len(RESEARCH_CONTINUATION_SOURCES)
+    ):
+        raise ValueError("research continuation source or review basis changed")
+    for entry in review["entries"]:
+        if not isinstance(entry, dict) or set(entry) != {
+            "path",
+            "blob",
+            "origin_commit",
+            "origin_blob",
+            "review_basis",
+            "review_note",
+            "diagnostics",
+        }:
+            raise ValueError("research continuation entry fields changed")
+        source = RESEARCH_CONTINUATION_SOURCES.get(entry["path"])
+        if (
+            source is None
+            or entry["blob"] != source["blob"]
+            or entry["origin_blob"] != source["blob"]
+            or entry["origin_commit"] != CURRENT_RESEARCH_CONTINUATION_COMMIT
+            or entry["review_basis"] != source["review_basis"]
+            or entry["diagnostics"] != source["diagnostics"]
+            or not isinstance(entry["review_note"], str)
+            or not entry["review_note"].strip()
+        ):
+            raise ValueError("research continuation exact source or finding changed")
+    files, expected, warnings = _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-research-continuation-scan-review",
+        (3, 6, 0),
+        {"preserved source identifier", "citation URL hostname"},
+    )
+    if files.keys() & RESEARCH_CONTINUATION_FROZEN_SOURCES.keys():
+        raise ValueError("research continuation evidence overlaps source bindings")
+    files.update(RESEARCH_CONTINUATION_FROZEN_SOURCES)
+    return files, expected, warnings
+
+
+def load_main_transport_review(data, expected_digest):
+    """Bind the new main source transports without changing earlier reviews."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main transport review changed")
+    review = json.loads(data)
+    prior = {
+        "base": CURRENT_REVIEW_DIGEST,
+        "supplement": CURRENT_SUPPLEMENT_DIGEST,
+        "integration": CURRENT_INTEGRATION_DIGEST,
+        "main_sync": CURRENT_MAIN_SYNC_DIGEST,
+        "main_continuation": CURRENT_MAIN_CONTINUATION_DIGEST,
+        "source_capsule": CURRENT_SOURCE_CAPSULE_DIGEST,
+        "consolidation": CURRENT_CONSOLIDATION_DIGEST,
+        "ndu_source_evolution": CURRENT_NDU_EVOLUTION_DIGEST,
+        "research_continuation": CURRENT_RESEARCH_CONTINUATION_DIGEST,
+    }
+    if (
+        not isinstance(review, dict)
+        or set(review)
+        != {
+            "schema",
+            "review_state",
+            "scanner_version",
+            "source_commit",
+            "source_tree",
+            "prior_review_sha256",
+            "integrity_review_sha256",
+            "configuration",
+            "entries",
+            "existing_encoding_warnings",
+        }
+        or review.get("source_commit") != CURRENT_MAIN_TRANSPORT_COMMIT
+        or review.get("source_tree") != CURRENT_MAIN_TRANSPORT_TREE
+        or review.get("prior_review_sha256") != prior
+        or review.get("integrity_review_sha256") != MAIN_TRANSPORT_INTEGRITY_REVIEW
+        or not isinstance(review.get("entries"), list)
+        or len(review["entries"]) != len(MAIN_TRANSPORT_SOURCES)
+    ):
+        raise ValueError("main transport source or review basis changed")
+    for entry in review["entries"]:
+        if not isinstance(entry, dict) or set(entry) != {
+            "path",
+            "blob",
+            "origin_commit",
+            "origin_blob",
+            "review_basis",
+            "review_note",
+            "diagnostics",
+        }:
+            raise ValueError("main transport entry fields changed")
+        source = MAIN_TRANSPORT_SOURCES.get(entry["path"])
+        if (
+            source is None
+            or entry["blob"] != source["blob"]
+            or entry["origin_blob"] != source["blob"]
+            or entry["origin_commit"] != CURRENT_MAIN_TRANSPORT_COMMIT
+            or entry["review_basis"] != source["review_basis"]
+            or entry["diagnostics"] != source["diagnostics"]
+            or not isinstance(entry["review_note"], str)
+            or not entry["review_note"].strip()
+        ):
+            raise ValueError("main transport exact source or finding changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-main-transport-scan-review",
+        (4, 26, 0),
+        {"encoded source payload", "preserved source identifier"},
     )
 
 
@@ -685,94 +1419,6 @@ def load_main_research_followup_review(data, expected_digest):
         (3, 29, 0),
         {"encoded source payload", "program identifier"},
     )
-
-
-def combine_main_sync_review(current, main_review):
-    """Count an identically bound shared source once; reject other overlap."""
-    current_files, current_expected, current_warnings = current
-    main_files, main_expected, main_warnings = main_review
-    shared = (current_files.keys() & main_files.keys()) - CURRENT_CONFIG_PATHS
-    if shared - MAIN_SYNC_SHARED_SOURCES.keys():
-        raise ValueError("main scan overlaps an unreviewed shared source")
-    for path in shared:
-        original = Counter(
-            {key: count for key, count in current_expected.items() if key[0] == path}
-        )
-        repeated = Counter(
-            {key: count for key, count in main_expected.items() if key[0] == path}
-        )
-        if (
-            current_files[path] != MAIN_SYNC_SHARED_SOURCES[path]
-            or main_files[path] != MAIN_SYNC_SHARED_SOURCES[path]
-            or not original
-            or original != repeated
-            or current_warnings.get(path, 0) != main_warnings.get(path, 0)
-        ):
-            raise ValueError("shared main source bytes or complete diagnostics differ")
-    remaining = (
-        {path: blob for path, blob in main_files.items() if path not in shared},
-        Counter(
-            {key: count for key, count in main_expected.items() if key[0] not in shared}
-        ),
-        Counter(
-            {path: count for path, count in main_warnings.items() if path not in shared}
-        ),
-    )
-    return combine_current_reviews(current, remaining)
-
-
-def historical_replay_plan(files, overrides=None):
-    """Keep historical bytes and separately reviewed current bytes bound."""
-    if overrides is None:
-        overrides = HISTORICAL_REPLAY
-    if set(overrides) - set(files):
-        raise ValueError("historical replay mapping is outside the reviewed ledger")
-    sources = {}
-    reserved_sources = set()
-    bindings = dict(files)
-    for path, blob in files.items():
-        canonical_path(path)
-        if not isinstance(blob, str) or not HEX40.fullmatch(blob):
-            raise ValueError("invalid historical replay object identity")
-        source = path
-        replay_current = False
-        if path in overrides:
-            entry = overrides[path]
-            if not isinstance(entry, dict) or set(entry) != {"source", "current_blob"}:
-                raise ValueError("invalid historical replay mapping")
-            source = canonical_path(entry["source"])
-            archive_blob = blob
-            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
-            if review is not None and blob == review["current_blob"]:
-                if LEDGER_DIGEST != review["ledger_digest"]:
-                    raise ValueError(
-                        "current historical source lacks its sealed review"
-                    )
-                archive_blob = review["prior_blob"]
-                replay_current = True
-            required = f"{HISTORICAL_REPLAY_PREFIX}/{archive_blob}/{PurePosixPath(path).name}.bin"
-            current = entry["current_blob"]
-            if (
-                source != required
-                or source in files
-                or not isinstance(current, str)
-                or not HEX40.fullmatch(current)
-                or current == archive_blob
-                or (replay_current and current != blob)
-            ):
-                raise ValueError("invalid historical replay source or current identity")
-            bindings[source] = archive_blob
-            bindings[path] = current
-        if source in reserved_sources:
-            raise ValueError("historical replay sources must not alias")
-        reserved_sources.add(source)
-        if replay_current:
-            source = path
-            if source in reserved_sources:
-                raise ValueError("historical replay sources must not alias")
-            reserved_sources.add(source)
-        sources[path] = source
-    return sources, bindings
 
 
 def load_historical_source_evolution(data, expected_digest):
@@ -889,83 +1535,6 @@ def verify_historical_source_evolution(root, entry):
         raise ValueError("historical source evolution changes the reviewed document")
 
 
-def materialize_historical_replay(root, destination, files, sources):
-    """Copy exact retained inputs into an isolated tree at their original paths."""
-    if set(files) != set(sources) or len(set(sources.values())) != len(sources):
-        raise ValueError("historical replay must cover every reviewed input once")
-    if destination.resolve() != destination or destination.exists():
-        raise ValueError("historical replay destination must be new and independent")
-    destination.mkdir()
-    for path, expected in files.items():
-        canonical_path(path)
-        source = root / canonical_path(sources[path])
-        if source.resolve() != source or not stat.S_ISREG(source.lstat().st_mode):
-            raise ValueError("historical replay source must be a real regular file")
-        data = source.read_bytes()
-        actual = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-        if actual != expected:
-            raise ValueError("historical replay source bytes changed: " + path)
-        target = destination / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-
-
-def parse_output(stdout, stderr, status, expected_warnings=None):
-    """Require the complete original scanner output and its independent count."""
-    findings = []
-    for line in stdout.splitlines():
-        match = DIAGNOSTIC.fullmatch(line)
-        if not match:
-            raise ValueError("unrecognized scanner output")
-        fields = match.groupdict()
-        path = canonical_path(fields["path"].removeprefix("./"))
-        findings.append(
-            (path, int(fields["line"]), fields["token"], fields["suggestion"])
-        )
-    errors = stderr.splitlines()
-    if not errors or not re.fullmatch(r"[0-9]+", errors[-1]):
-        raise ValueError("scanner count missing")
-    if int(errors[-1]) != len(findings):
-        raise ValueError("scanner count disagrees with parsed findings")
-    warning_lines = errors[:-1]
-    seen_warnings = Counter()
-    prefix = 'WARNING: Cannot decode file using encoding "utf-8": '
-    fallback = 'WARNING: Trying next encoding "iso-8859-1"'
-    if len(warning_lines) % 2:
-        raise ValueError("incomplete scanner encoding fallback")
-    for first, second in zip(warning_lines[::2], warning_lines[1::2]):
-        if not first.startswith(prefix) or second != fallback:
-            raise ValueError("unexpected scanner error or warning")
-        path = canonical_path(first[len(prefix) :].removeprefix("./"))
-        seen_warnings[path] += 1
-    if seen_warnings != (expected_warnings or Counter()):
-        raise ValueError("new, missing or excessive scanner encoding warning")
-    if status != (65 if findings else 0):
-        raise ValueError("scanner exited abnormally")
-    return findings
-
-
-def verify_findings(findings, expected):
-    actual = Counter(
-        (path, line, diagnostic_digest(token, suggestion))
-        for path, line, token, suggestion in findings
-    )
-    if actual != expected:
-        raise ValueError(
-            f"reviewed diagnostic mismatch: {sum((actual - expected).values())} "
-            "unexpected or excess; "
-            f"{sum((expected - actual).values())} missing or stale"
-        )
-
-
-def verify_reviewed_findings(findings, expected, frozen_expected):
-    frozen_paths = {path for path, _, _ in frozen_expected}
-    verify_findings([row for row in findings if row[0] not in frozen_paths], expected)
-    verify_findings(
-        [row for row in findings if row[0] in frozen_paths], frozen_expected
-    )
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -984,6 +1553,14 @@ def main():
         files.update(frozen_files)
         historical_files = dict(files)
         historical_sources, files = historical_replay_plan(historical_files)
+        ndu_evolution_path = root / CURRENT_NDU_EVOLUTION_PATH
+        ndu_evolution = load_ndu_evolution(
+            ndu_evolution_path.read_bytes(), CURRENT_NDU_EVOLUTION_DIGEST
+        )
+        ndu_evolution_blob = actual_blob(root, CURRENT_NDU_EVOLUTION_PATH)
+        ndu_sources, ndu_bindings = apply_ndu_source_evolution(
+            historical_files, historical_sources, files, ndu_evolution
+        )
         evolution_path = root / HISTORICAL_EVOLUTION_PATH
         evolution = load_historical_source_evolution(
             evolution_path.read_bytes(), HISTORICAL_EVOLUTION_DIGEST
@@ -992,6 +1569,8 @@ def main():
         historical_sources, files = apply_historical_source_evolution(
             historical_files, historical_sources, files, evolution
         )
+        if historical_sources != ndu_sources or files != ndu_bindings:
+            raise ValueError("historical source evolution proofs disagree")
         historical_inputs = sorted(historical_files)
         files.update(
             {REVIEWED_CONFIG_PATH: CONFIG_BLOB, REVIEWED_IGNORE_PATH: IGNORE_BLOB}
@@ -1038,13 +1617,42 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
         )
+        consolidation_path = root / CURRENT_CONSOLIDATION_PATH
+        consolidation = load_consolidation_review(
+            consolidation_path.read_bytes(), CURRENT_CONSOLIDATION_DIGEST
+        )
+        consolidation_blob = actual_blob(root, CURRENT_CONSOLIDATION_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), consolidation
+        )
+        research_continuation_path = root / CURRENT_RESEARCH_CONTINUATION_PATH
+        research_continuation = load_research_continuation_review(
+            research_continuation_path.read_bytes(),
+            CURRENT_RESEARCH_CONTINUATION_DIGEST,
+        )
+        research_continuation_blob = actual_blob(
+            root, CURRENT_RESEARCH_CONTINUATION_PATH
+        )
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), research_continuation
+        )
+        main_transport_path = root / CURRENT_MAIN_TRANSPORT_PATH
+        main_transport = load_main_transport_review(
+            main_transport_path.read_bytes(), CURRENT_MAIN_TRANSPORT_DIGEST
+        )
+        main_transport_blob = actual_blob(root, CURRENT_MAIN_TRANSPORT_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), main_transport
+        )
         research_path = root / CURRENT_MAIN_RESEARCH_PATH
         research = load_main_research_review(
             research_path.read_bytes(), CURRENT_MAIN_RESEARCH_DIGEST
         )
         research_blob = actual_blob(root, CURRENT_MAIN_RESEARCH_PATH)
-        current_files, current_expected, current_warnings = combine_current_reviews(
-            (current_files, current_expected, current_warnings), research
+        current_files, current_expected, current_warnings = (
+            combine_main_research_review(
+                (current_files, current_expected, current_warnings), research
+            )
         )
         followup_path = root / CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH
         followup = load_main_research_followup_review(
@@ -1126,6 +1734,15 @@ def main():
         findings = parse_output(
             run.stdout, run.stderr, run.returncode, current_warnings
         )
+        if actual_blob(root, CURRENT_MAIN_TRANSPORT_PATH) != main_transport_blob:
+            raise ValueError("main transport review changed during scan")
+        if actual_blob(root, CURRENT_NDU_EVOLUTION_PATH) != ndu_evolution_blob:
+            raise ValueError("NDU source continuation review changed during scan")
+        if (
+            actual_blob(root, CURRENT_RESEARCH_CONTINUATION_PATH)
+            != research_continuation_blob
+        ):
+            raise ValueError("research continuation review changed during scan")
         if actual_blob(root, "scripts/codespell_evidence_ledger.json") != ledger_blob:
             raise ValueError("reviewed ledger changed during scan")
         if actual_blob(root, ADDENDUM_PATH) != addendum_blob:
@@ -1142,6 +1759,8 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, CURRENT_CONSOLIDATION_PATH) != consolidation_blob:
+            raise ValueError("Rust consolidation review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_PATH) != research_blob:
             raise ValueError("main research scan review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH) != followup_blob:
@@ -1154,7 +1773,17 @@ def main():
         verify_files(root, files)
         verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
+        load_main_transport_review(
+            main_transport_path.read_bytes(), CURRENT_MAIN_TRANSPORT_DIGEST
+        )
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
+        load_research_continuation_review(
+            research_continuation_path.read_bytes(),
+            CURRENT_RESEARCH_CONTINUATION_DIGEST,
+        )
+        load_ndu_evolution(
+            ndu_evolution_path.read_bytes(), CURRENT_NDU_EVOLUTION_DIGEST
+        )
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
         load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
         load_current_supplement(supplement_path.read_bytes(), CURRENT_SUPPLEMENT_DIGEST)
@@ -1167,6 +1796,9 @@ def main():
         )
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
+        )
+        load_consolidation_review(
+            consolidation_path.read_bytes(), CURRENT_CONSOLIDATION_DIGEST
         )
         load_main_research_review(
             research_path.read_bytes(), CURRENT_MAIN_RESEARCH_DIGEST
@@ -1189,13 +1821,29 @@ def main():
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
             "and no encoding warnings. "
-            "The separate main research review adds exactly 108 diagnostics "
-            "and no encoding warnings. "
-            "The separate main research followup adds exactly 29 diagnostics "
-            "in 3 files and no encoding warnings. "
+            "The separate Rust consolidation review adds exactly 76 diagnostics "
+            "in 23 preserved source files and no encoding warnings. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
+        )
+        print(
+            "The separate research continuation review matches exactly 6 findings "
+            "in 3 current source files, with both original source proofs bound. "
+            "All earlier scan partitions and encoding-warning counts remain unchanged."
+        )
+        print(
+            "The separate main transport review matches exactly 26 findings in "
+            "4 preserved sources and no encoding warnings. All earlier source, "
+            "configuration, diagnostic and warning bindings remain unchanged."
+        )
+        print(
+            "The separate main research review verifies exactly 108 diagnostics. "
+            "Its 75 identical diagnostics in the nine explicitly bound shared "
+            "sources are counted once, adding 33 diagnostics. Its followup adds "
+            "exactly 29 diagnostics in 3 files. The combined current review "
+            "contains 1045 diagnostics and 16 encoding warnings, without changing "
+            "earlier source or warning partitions."
         )
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as error:

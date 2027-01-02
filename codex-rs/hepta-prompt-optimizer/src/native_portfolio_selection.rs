@@ -411,6 +411,7 @@ fn success(
     reply: &Reply,
     output: &[u8],
     work: &[u8],
+    receipt_domain: &[u8],
 ) -> Result<PromptPortfolioReceipt, FrameError> {
     require(reply.phase == 2)?;
     graph_encoding(output, work, layout, reply.emitted)?;
@@ -461,6 +462,7 @@ fn success(
     // This exact existing function includes every original sorted field, including
     // realization IDs. It is not replaced by a transport hash or a new algorithm.
     let receipt_digest = digest_receipt(
+        receipt_domain,
         &request,
         &selected,
         &decisions,
@@ -489,6 +491,7 @@ pub(crate) fn execute_public<F>(
     conflicts: &BTreeSet<(StableId, StableId)>,
     substitutes: &BTreeSet<(StableId, StableId)>,
     scope: PublicScope,
+    receipt_domain: &[u8],
     mut invoke: F,
 ) -> Result<Result<PromptPortfolioReceipt, Error>, FrameError>
 where
@@ -577,5 +580,13 @@ where
         return Ok(Err(domain_error(&final_reply, &request)?));
     }
     require(final_reply.phase == 2)?;
-    success(request, &layout, &final_reply, &output, &work).map(Ok)
+    success(
+        request,
+        &layout,
+        &final_reply,
+        &output,
+        &work,
+        receipt_domain,
+    )
+    .map(Ok)
 }

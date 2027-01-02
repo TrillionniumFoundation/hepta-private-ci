@@ -31,6 +31,7 @@ impl AgentdState {
         store: &CognitiveStore,
         request: AuthBusObjectiveIngress,
         memory: ObjectiveMemoryQueryV1,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         // The new route validates its read before any durable publication. The
         // legacy ObjectiveStart path and signed-body encoding remain unchanged.
@@ -105,6 +106,7 @@ impl AgentdState {
                         Some(&receipt.publication_digest),
                         &memory.query,
                         memory.limit,
+                        execution,
                     )
                     .await
                 }

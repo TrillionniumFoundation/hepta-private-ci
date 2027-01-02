@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.prior-frame-metadata.reference-protocol.r0",
+  "status_at_freeze": "authored_not_executed",
+  "fixed_source_revision": "431cbc500503849e9381e8a0124ac50b011de7fa",
+  "runtime": {
+    "platform": "linux",
+    "implementation": "cpython",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "outer_timeout": {
+      "path": "/usr/bin/timeout",
+      "version": "timeout (GNU coreutils) 9.7",
+      "bytes": 47984,
+      "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1"
+    }
+  },
+  "sources": {
+    "frame_metadata.py": {
+      "bytes": 9668,
+      "sha256": "5a0514f354374e0a37b6870cce550ef1e1ee970e08a8b7ab7762775b1035a513"
+    },
+    "frame_binding.py": {
+      "bytes": 5255,
+      "sha256": "61102f3eefd0b0ab097b38b9634888ac72df551afcde85812f57ac6ea92bab21"
+    },
+    "history_oracle.py": {
+      "bytes": 1452,
+      "sha256": "6158dd7eb4b70647eaf85dbd85e661c67bf3821b1badf7ccd09b337ed47a0961"
+    },
+    "packed_prior.py": {
+      "bytes": 4913,
+      "sha256": "3716df8b6c07e7a86b51e8c66546d945b71c01d1a28d0d09221cc14eafe48364"
+    },
+    "verify_metadata.py": {
+      "bytes": 11998,
+      "sha256": "d0a64d37660818f1000361e9758511f2a22aceb3b5bd76409ba8f43d32f95f2d"
+    },
+    "execute_reference_once.py": {
+      "bytes": 4928,
+      "sha256": "c29c662defac8eaaf8557928c2b24aa71334d040d1378db841544d45433af67b"
+    },
+    "frozen/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "frozen/prior_edit_exact.py": {
+      "bytes": 5108,
+      "sha256": "9b98d3b01f2267bd1e3d082f093e7c8dba31d3aa662ffdf861828c16aec02a9a"
+    },
+    "frozen/path_oracle.py": {
+      "bytes": 1051,
+      "sha256": "b5f6ce023a73751d286d4c22be7f0ffd436b126e606f2cd9727c54275382151b"
+    }
+  },
+  "source_index_sha256": "72bc5b5679bb2fd795737e6442f4d02abe659759790518114db8558bed37437f",
+  "contract_sha256": "578b9d7a52ebdc69f633757ac4cdf3808b50f93bee33de1fd26d4838a13291de",
+  "invocation": {
+    "argv": [
+      "<frozen-interpreter>",
+      "-I",
+      "execute_reference_once.py"
+    ],
+    "cwd": "isolated-source-directory",
+    "attempts": 1,
+    "output_directory": "actual_r0",
+    "create_only": true,
+    "approval": "parent review of this exact frozen protocol required before candidate execution",
+    "outer_argv": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "40s",
+      "<frozen-interpreter>",
+      "-I",
+      "execute_reference_once.py"
+    ]
+  },
+  "scope": {
+    "new_reference_execution": 1,
+    "existing_grid_rerun": false,
+    "legacy_12000_history_panel_rerun": false,
+    "new_independent_statistical_samples": 0,
+    "native": 0,
+    "HIA": 0,
+    "Rust": 0,
+    "provider": 0,
+    "training": 0,
+    "live_owner_writes": 0
+  },
+  "cases": {
+    "migration": 7,
+    "original_two_atom_histories": [
+      [],
+      [
+        1
+      ],
+      [
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "singular_transition": {
+      "atoms": [
+        [
+          "3/4",
+          "1/2"
+        ],
+        [
+          "5/8",
+          "1/2"
+        ]
+      ],
+      "history": [
+        1,
+        -1,
+        1
+      ],
+      "old_raw": [
+        "1",
+        "1"
+      ],
+      "new_raw": [
+        "3",
+        "1"
+      ]
+    },
+    "primary_atoms": [
+      [
+        "3/4",
+        "0"
+      ],
+      [
+        "3/4",
+        "1/4"
+      ]
+    ],
+    "primary_old_raw": [
+      "1",
+      "1"
+    ],
+    "primary_new_raw": [
+      "3",
+      "1"
+    ],
+    "current_only_nonseed_checks": 6,
+    "hidden_path_visits": 148,
+    "refusals": 32,
+    "refusal_names": [
+      "missing_prefix",
+      "wrong_prefix_history",
+      "wrong_prefix_generation",
+      "wrong_prefix_model",
+      "cumulative_z_as_last_factor",
+      "dynamics_change",
+      "generation_reuse",
+      "stale_prior_sum",
+      "support_expansion",
+      "zero_new_evidence",
+      "inverse_zero_likelihood",
+      "stale_owner_scope",
+      "stale_owner_owner_identity",
+      "stale_owner_definition",
+      "stale_owner_source_frontier",
+      "stale_owner_writer_epoch",
+      "stale_owner_revision",
+      "stale_owner_generation",
+      "stale_owner_model_digest",
+      "stale_owner_checkpoint_digest",
+      "stale_owner_frame_digest",
+      "stale_owner_last_observation_micros",
+      "stale_owner_previous_checkpoint_digest",
+      "stale_owner_pending",
+      "stale_owner_fenced",
+      "mixed_proposal_components",
+      "candidate_generation_outside_selection",
+      "candidate_model_outside_selection",
+      "cross_owner_prefix_claim",
+      "packed_dynamics_change",
+      "packed_opaque_tag_reuse",
+      "packed_zero_weight"
+    ],
+    "exact_counterexample": {
+      "old_c": "49/76",
+      "new_c": "35/52",
+      "current_ratio": "15/14",
+      "prefix_ratio": "39/38",
+      "wrong_without_prefix_ratio": "105/152",
+      "raw_sum_old": "2",
+      "raw_sum_new": "4"
+    },
+    "packed_models": 2,
+    "packed_numeric_rule": "synthetic repeated nodes, no Gaussian quadrature or authority claim",
+    "binary64_tie_checks": 2
+  },
+  "limits": {
+    "cpu_affinity": "one originally allowed CPU",
+    "CPU_soft_seconds": 20,
+    "CPU_hard_seconds": 21,
+    "address_space_bytes": 268435456,
+    "wall_timer_seconds": 30,
+    "outer_timeout_trigger_seconds": 40,
+    "cleanup_observation_seconds_max": 5,
+    "max_file_bytes": 4194304,
+    "max_result_bytes": 1048576,
+    "max_source_file_bytes": 32768,
+    "open_file_limit": 64,
+    "max_atoms": 8,
+    "max_history": 8,
+    "input_fraction_max_bits": 2048,
+    "retry": 0
+  },
+  "acceptance": {
+    "all_checks_pass": true,
+    "outer_exit": 0,
+    "RESULT_R0_present": true,
+    "FAILURE_R0_absent": true,
+    "source_before_after_exact": true,
+    "deadline_kept_through_fsync": true,
+    "result_time_basis": "pre-publication; full outer elapsed is separately retained",
+    "failures": "retain source and originals; no automatic rerun"
+  },
+  "exclusions": [
+    "No full 17584-byte F64 frame is emitted.",
+    "No error bound or bit-equivalence to a fresh native replay is inferred.",
+    "Current-only inverse is for the exact stochastic law; the stored-coefficient correction is theoretical only.",
+    "Snapshot/target claims are constructible data, not owner authentication, a setter, or authority.",
+    "No versioned Gaussian journal migration/genesis is implemented."
+  ]
+}

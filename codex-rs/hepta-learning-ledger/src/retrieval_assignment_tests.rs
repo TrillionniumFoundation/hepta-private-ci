@@ -31,7 +31,7 @@ fn digest(value: &str) -> Digest32 {
 fn candidate(number: u64) -> RetrievalCandidateIdentityV1 {
     RetrievalCandidateIdentityV1 {
         record_id: id(&format!("memory:{number:04}")),
-        record_revision: must(Revision::new(1), "revision"),
+        record_revision: must(Revision::new(/*value*/ 1), "revision"),
         record_digest: digest(&format!("record:{number:04}")),
     }
 }
@@ -80,7 +80,7 @@ fn bridge_preserves_complete_and_incomplete_assignment_facts() {
                 "record:incomplete"
             }),
             id("episode:retrieval"),
-            &observation(3, complete),
+            &observation(/*count*/ 3, complete),
         ) {
             Ok(value) => value,
             Err(error) => panic!("bridge: {error:?}"),
@@ -109,7 +109,11 @@ fn bridge_preserves_complete_and_incomplete_assignment_facts() {
 #[test]
 fn maximum_retrieval_assignment_fits_existing_bounded_event_frame() {
     let event = must(
-        retrieval_assignment_event(id("record:max"), id("episode:max"), &observation(512, true)),
+        retrieval_assignment_event(
+            id("record:max"),
+            id("episode:max"),
+            &observation(/*count*/ 512, /*complete*/ true),
+        ),
         "bridge",
     );
     let encoded = encode_event(&event);
@@ -127,7 +131,7 @@ fn maximum_retrieval_assignment_fits_existing_bounded_event_frame() {
 
 #[test]
 fn delivery_aware_bridge_binds_only_the_final_exposed_subset() {
-    let observation = observation(20, true);
+    let observation = observation(/*count*/ 20, /*complete*/ true);
     let delivered = vec![observation.selected_candidates[3].clone()];
     let event = must(
         retrieval_assignment_event_with_delivery(
@@ -135,7 +139,7 @@ fn delivery_aware_bridge_binds_only_the_final_exposed_subset() {
             id("episode:delivery"),
             &observation,
             &delivered,
-            true,
+            /*context_exposed*/ true,
             Some(digest("published-context")),
         ),
         "delivery-aware bridge",
@@ -153,8 +157,8 @@ fn delivery_aware_bridge_binds_only_the_final_exposed_subset() {
             id("episode:no-exposure"),
             &observation,
             &[],
-            false,
-            None,
+            /*context_exposed*/ false,
+            /*published_context_digest*/ None,
         ),
         "no exposure",
     );
@@ -170,7 +174,7 @@ fn delivery_aware_bridge_binds_only_the_final_exposed_subset() {
             id("episode:invalid-exposure"),
             &observation,
             &[observation.legal_candidates[19].clone()],
-            true,
+            /*context_exposed*/ true,
             Some(digest("published-context")),
         ),
         Err(RetrievalAssignmentBridgeError::DeliveredCandidateOutsideSelection)
@@ -179,7 +183,7 @@ fn delivery_aware_bridge_binds_only_the_final_exposed_subset() {
 
 #[test]
 fn downstream_policy_and_delivery_propensity_are_bound_separately() {
-    let observation = observation(20, true);
+    let observation = observation(/*count*/ 20, /*complete*/ true);
     let delivered = vec![observation.selected_candidates[0].clone()];
     let policy_digest = digest("learned-ranker-policy");
     let event = must(
@@ -188,7 +192,7 @@ fn downstream_policy_and_delivery_propensity_are_bound_separately() {
             id("episode:learned-delivery"),
             &observation,
             &delivered,
-            true,
+            /*context_exposed*/ true,
             Some(digest("published-context")),
             Some(policy_digest),
             ProbabilityQ32::ONE,
@@ -213,7 +217,7 @@ fn downstream_policy_and_delivery_propensity_are_bound_separately() {
             id("episode:zero-delivery"),
             &observation,
             &delivered,
-            true,
+            /*context_exposed*/ true,
             Some(digest("published-context")),
             Some(policy_digest),
             ProbabilityQ32::ZERO,
@@ -224,14 +228,14 @@ fn downstream_policy_and_delivery_propensity_are_bound_separately() {
 
 #[test]
 fn owner_bridge_uses_canonical_digest_indices_not_input_positions() {
-    let mut noncanonical = observation(3, true);
+    let mut noncanonical = observation(/*count*/ 3, /*complete*/ true);
     noncanonical.enumerated_candidates.reverse();
     noncanonical.legal_candidates.reverse();
     noncanonical.selected_candidates.reverse();
     noncanonical.observation_digest = noncanonical.compute_observation_digest();
     assert!(noncanonical.validate().is_err());
 
-    let canonical = observation(3, true);
+    let canonical = observation(/*count*/ 3, /*complete*/ true);
     let event = must(
         retrieval_assignment_event(id("record:canonical"), id("episode:canonical"), &canonical),
         "bridge",
@@ -258,7 +262,7 @@ fn normalization_preserves_selected_and_delivered_candidate_identity() {
         retrieval_assignment_event(
             id("record:remapped"),
             id("episode:remapped"),
-            &observation(3, true),
+            &observation(/*count*/ 3, /*complete*/ true),
         ),
         "bridge",
     );
@@ -294,7 +298,7 @@ fn selected_set_exceeding_decoder_capacity_is_rejected_atomically() {
         retrieval_assignment_event(
             id("record:oversized-selection"),
             id("episode:oversized-selection"),
-            &observation(17, true),
+            &observation(/*count*/ 17, /*complete*/ true),
         ),
         "bridge",
     );
@@ -317,7 +321,7 @@ fn retrieval_encoding_has_a_distinct_tag_and_bounded_roundtrip() {
         retrieval_assignment_event(
             id("record:codec-nine"),
             id("episode:codec-nine"),
-            &observation(512, true),
+            &observation(/*count*/ 512, /*complete*/ true),
         ),
         "bridge",
     );
@@ -333,4 +337,85 @@ fn retrieval_encoding_has_a_distinct_tag_and_bounded_roundtrip() {
     let mut ambiguous_old_encoding = encoded;
     ambiguous_old_encoding[tag_offset] = 4;
     assert!(crate::durable_codec::decode_event(&ambiguous_old_encoding).is_err());
+}
+
+#[test]
+fn new_preparation_preserves_response_order_while_legacy_assignment_stays_canonical() {
+    let observation = observation(/*count*/ 3, /*complete*/ true);
+    let mut prepared_candidates = observation.selected_candidates.clone();
+    prepared_candidates.sort_by_key(candidate_identity_digest);
+    prepared_candidates.reverse();
+    let expected_order = prepared_candidates
+        .iter()
+        .map(candidate_identity_digest)
+        .collect::<Vec<_>>();
+    let record_id = id("record:prepared-order");
+    let event = must(
+        crate::retrieval_preparation_event_v1(
+            record_id.clone(),
+            id("episode:prepared-order"),
+            &observation,
+            &prepared_candidates,
+            Some(digest("exact-prepared-context")),
+            None,
+            ProbabilityQ32::ONE,
+        ),
+        "preparation bridge",
+    );
+    let LedgerEvent::RetrievalPrepared(preparation) = &event else {
+        panic!("preparation event kind");
+    };
+    let ordered = |value: &crate::RetrievalPreparationFactV1| {
+        value
+            .prepared_candidate_indices
+            .iter()
+            .map(|index| value.assignment.enumerated_candidate_digests[*index as usize])
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(ordered(preparation), expected_order);
+    assert!(!preparation.assignment.context_exposed);
+    let mut ledger = LearningLedger::new();
+    must(ledger.append(event), "append preparation");
+    let LedgerEvent::RetrievalPrepared(stored) = &ledger.records()[0].event else {
+        panic!("stored preparation event kind");
+    };
+    assert_eq!(ordered(stored), expected_order);
+    let checkpoint = must(
+        crate::build_ledger_index_checkpoint(&ledger.snapshot()),
+        "preparation checkpoint",
+    );
+    assert_eq!(
+        checkpoint
+            .lookup(&record_id)
+            .map(|entry| (entry.event_kind, entry.active)),
+        Some((12, true))
+    );
+    let legacy = must(
+        retrieval_assignment_event_with_delivery_policy(
+            id("record:legacy-order"),
+            id("episode:legacy-order"),
+            &observation,
+            &prepared_candidates,
+            true,
+            Some(digest("legacy-context")),
+            None,
+            ProbabilityQ32::ONE,
+        ),
+        "legacy bridge",
+    );
+    let LedgerEvent::RetrievalAssignment(assignment) = &legacy else {
+        panic!("legacy assignment event kind");
+    };
+    assert!(
+        assignment
+            .delivered_candidate_indices
+            .windows(2)
+            .all(|pair| pair[0] < pair[1])
+    );
+    let encoded = encode_event(&legacy);
+    assert_eq!(encoded[b"hepta.learning-ledger.event.v1".len()], 9);
+    assert_eq!(
+        must(crate::durable_codec::decode_event(&encoded), "legacy codec"),
+        legacy
+    );
 }

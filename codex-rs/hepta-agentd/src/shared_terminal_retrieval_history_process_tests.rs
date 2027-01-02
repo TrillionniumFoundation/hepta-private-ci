@@ -211,6 +211,12 @@ async fn durable_history_reopens_in_a_new_process() {
         );
         return;
     }
+    #[cfg(unix)]
+    let host = tempfile::Builder::new()
+        .prefix("hepta-rh-")
+        .tempdir_in("/tmp")
+        .expect("short independent test host");
+    #[cfg(not(unix))]
     let host = tempfile::tempdir().expect("independent test host");
     let host_path = host.path().canonicalize().expect("canonical host");
     let module = module_path!()
@@ -234,6 +240,7 @@ async fn durable_history_reopens_in_a_new_process() {
             .args(["--exact", &name, "--nocapture", "--test-threads=1"])
             .env(STAGE_ENV, stage)
             .env(HOST_ENV, &host_path)
+            .env("HEPTA_TEST_SOCKET_TMPDIR", &host_path)
             .env("TMPDIR", &host_path)
             .env("TMP", &host_path)
             .env("TEMP", &host_path)

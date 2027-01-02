@@ -5,7 +5,7 @@ use codex_hepta_operations::DestinationApplyStart;
 use codex_hepta_operations::DestinationDedupeStore;
 use codex_hepta_operations::DestinationOperationIdentity;
 use codex_hepta_operations::DurableOperationError;
-use codex_hepta_operations::DurableOperationIntentV1 as OperationIntentV1;
+use codex_hepta_operations::standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -18,12 +18,12 @@ use crate::AutomationTaskDraft;
 use crate::TimerPhase;
 use crate::timer_lifecycle::check_timer_writer;
 
-pub const AUTOMATION_OPERATION_DESTINATION: &str = "automation.taskflow";
+pub const STANDALONE_AUTOMATION_OPERATION_DESTINATION: &str = "automation.taskflow";
 const TASK_CREATE_DOMAIN: &[u8] = b"hepta.automation.task-create.v1\0";
 const TASK_APPLIED_DOMAIN: &[u8] = b"hepta.automation.task-create-applied.v1\0";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct AutomationOperationReceipt {
+pub struct StandaloneAutomationOperationReceipt {
     pub disposition: DestinationApplyDisposition,
     pub task: AutomationTask,
     pub destination_receipt: DestinationApplyReceipt,
@@ -32,7 +32,7 @@ pub struct AutomationOperationReceipt {
 /// Canonical payload digest consumed by both the source operation and the
 /// destination owner. This deliberately binds the complete task-create effect.
 #[must_use]
-pub fn automation_task_payload_digest(draft: &AutomationTaskDraft) -> Digest32 {
+pub fn standalone_automation_task_payload_digest(draft: &AutomationTaskDraft) -> Digest32 {
     let mut bytes = TASK_CREATE_DOMAIN.to_vec();
     push_text(&mut bytes, &draft.task_id.to_string());
     push_text(&mut bytes, &draft.thread_id);
@@ -52,7 +52,7 @@ pub fn automation_task_payload_digest(draft: &AutomationTaskDraft) -> Digest32 {
 /// Construct the exact source intent expected by the automation destination.
 /// The owner AgentId is the operation scope and the task ID determines the
 /// stable logical operation ID, so exact request replay reuses one identity.
-pub fn automation_task_operation_intent(
+pub fn standalone_automation_task_operation_intent(
     owner_agent_id: &AgentId,
     draft: &AutomationTaskDraft,
     owner_generation: Generation,
@@ -61,14 +61,14 @@ pub fn automation_task_operation_intent(
     let scope_id = StableId::new(owner_agent_id.as_str()).map_err(|_| AutomationError::Invalid)?;
     let operation_id = StableId::new(format!("automation.task.create:{}", draft.task_id))
         .map_err(|_| AutomationError::Invalid)?;
-    let destination =
-        StableId::new(AUTOMATION_OPERATION_DESTINATION).map_err(|_| AutomationError::Invalid)?;
+    let destination = StableId::new(STANDALONE_AUTOMATION_OPERATION_DESTINATION)
+        .map_err(|_| AutomationError::Invalid)?;
     Ok(OperationIntentV1 {
         scope_id,
         operation_id,
         expected_predecessor: None,
         destination,
-        payload_digest: automation_task_payload_digest(draft),
+        payload_digest: standalone_automation_task_payload_digest(draft),
         owner_generation,
     })
 }
@@ -77,12 +77,12 @@ impl AutomationStore {
     /// Apply an already prepared `kernel.operations` intent to this destination
     /// owner. The automation task row and immutable destination dedupe receipt
     /// are committed in the same SQLite transaction.
-    pub async fn create_task_from_operation(
+    pub async fn create_task_from_standalone_qualification_operation(
         &self,
         operation: &OperationIntentV1,
         draft: &AutomationTaskDraft,
-    ) -> Result<AutomationOperationReceipt, AutomationError> {
-        let expected = automation_task_operation_intent(
+    ) -> Result<StandaloneAutomationOperationReceipt, AutomationError> {
+        let expected = standalone_automation_task_operation_intent(
             self.owner_agent_id(),
             draft,
             operation.owner_generation,
@@ -106,7 +106,7 @@ impl AutomationStore {
                     .task(draft.task_id)
                     .await?
                     .ok_or(AutomationError::Corrupt)?;
-                Ok(AutomationOperationReceipt {
+                Ok(StandaloneAutomationOperationReceipt {
                     disposition: DestinationApplyDisposition::AlreadyApplied,
                     task,
                     destination_receipt,
@@ -117,12 +117,16 @@ impl AutomationStore {
                 // A separate read or a nested owner transaction would permit a
                 // handoff race or deadlock. Exact historical receipt replay above
                 // remains read-only, including after permanent retirement.
-                let phase = match check_timer_writer(
+                let phase = check_timer_writer(
                     apply.transaction().map_err(map_operation_error)?,
                     self.timer_epoch(),
                 )
                 .await
-                {
+                .and_then(|phase| {
+                    self.ensure_timer_not_retired()?;
+                    Ok(phase)
+                });
+                let phase = match phase {
                     Ok(phase) => phase,
                     Err(error) => {
                         apply.rollback().await.map_err(map_operation_error)?;
@@ -133,7 +137,10 @@ impl AutomationStore {
                     apply.rollback().await.map_err(map_operation_error)?;
                     return Err(AutomationError::Conflict);
                 }
-                draft.validate()?;
+                if let Err(error) = draft.validate() {
+                    apply.rollback().await.map_err(map_operation_error)?;
+                    return Err(error);
+                }
                 let (schedule_kind, interval_ms) = match draft.schedule {
                     AutomationSchedule::Once => ("once", None),
                     AutomationSchedule::FixedInterval { interval_ms } => {
@@ -192,7 +199,7 @@ impl AutomationStore {
                     .task(draft.task_id)
                     .await?
                     .ok_or(AutomationError::Corrupt)?;
-                Ok(AutomationOperationReceipt {
+                Ok(StandaloneAutomationOperationReceipt {
                     disposition: DestinationApplyDisposition::Applied,
                     task,
                     destination_receipt,
@@ -206,7 +213,7 @@ impl AutomationStore {
     /// no dedupe/domain transaction committed for this exact operation identity
     /// at the moment of observation; the caller decides whether that absence is
     /// sufficient to conclude `NotApplied` for its failure domain.
-    pub async fn observe_task_operation(
+    pub async fn observe_standalone_qualification_operation(
         &self,
         operation: &OperationIntentV1,
     ) -> Result<Option<DestinationApplyReceipt>, AutomationError> {
@@ -221,7 +228,7 @@ impl AutomationStore {
 fn destination_identity(
     operation: &OperationIntentV1,
 ) -> Result<DestinationOperationIdentity, AutomationError> {
-    if operation.destination.as_str() != AUTOMATION_OPERATION_DESTINATION {
+    if operation.destination.as_str() != STANDALONE_AUTOMATION_OPERATION_DESTINATION {
         return Err(AutomationError::AccessDenied);
     }
     Ok(DestinationOperationIdentity {
@@ -234,7 +241,7 @@ fn destination_identity(
 
 #[must_use]
 fn task_applied_digest(draft: &AutomationTaskDraft) -> Digest32 {
-    let payload = automation_task_payload_digest(draft);
+    let payload = standalone_automation_task_payload_digest(draft);
     let mut bytes = TASK_APPLIED_DOMAIN.to_vec();
     bytes.extend_from_slice(payload.as_array());
     push_text(&mut bytes, &draft.task_id.to_string());

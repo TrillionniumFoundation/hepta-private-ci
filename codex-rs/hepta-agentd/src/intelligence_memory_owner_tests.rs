@@ -78,10 +78,11 @@ async fn canonical_memory_readback_uses_real_model_and_preserves_committed_files
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
-        .expect("original runner")
-        .with_evaluation_trust(trust)
-        .expect("original fixture evaluator trust");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
+            .expect("original runner")
+            .with_evaluation_trust(trust)
+            .expect("original fixture evaluator trust");
     let inputs = memory_inputs(value.inputs, source, output.tick.checkpoint_after);
     let coordinator = product_test_coordinator();
     let outcome = runner
@@ -124,8 +125,9 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
-        .expect("original runner");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
+            .expect("original runner");
     let inputs = memory_inputs(
         value.inputs,
         owner.canonical_source(),
@@ -339,10 +341,11 @@ async fn canonical_memory_final_witness_fence_blocks_prepared_result_without_wri
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
-        .expect("runner")
-        .with_evaluation_trust(trust)
-        .expect("fixture evaluator trust");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
+            .expect("runner")
+            .with_evaluation_trust(trust)
+            .expect("fixture evaluator trust");
     let inputs = memory_inputs(
         value.inputs,
         owner.canonical_source(),

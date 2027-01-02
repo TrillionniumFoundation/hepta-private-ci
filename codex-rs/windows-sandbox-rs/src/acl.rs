@@ -2,13 +2,9 @@ use crate::winutil::to_wide;
 use anyhow::Result;
 use anyhow::anyhow;
 use std::ffi::c_void;
-use std::fs::OpenOptions;
-use std::os::windows::fs::OpenOptionsExt;
-use std::os::windows::io::AsRawHandle;
 use std::path::Path;
 use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::Foundation::ERROR_SUCCESS;
-use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::HLOCAL;
 use windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE;
 use windows_sys::Win32::Foundation::LocalFree;
@@ -21,7 +17,6 @@ use windows_sys::Win32::Security::AclSizeInformation;
 use windows_sys::Win32::Security::Authorization::EXPLICIT_ACCESS_W;
 use windows_sys::Win32::Security::Authorization::GetNamedSecurityInfoW;
 use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
-use windows_sys::Win32::Security::Authorization::SE_FILE_OBJECT;
 use windows_sys::Win32::Security::Authorization::SetEntriesInAclW;
 use windows_sys::Win32::Security::Authorization::SetNamedSecurityInfoW;
 use windows_sys::Win32::Security::Authorization::SetSecurityInfo;
@@ -45,7 +40,6 @@ use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_EXECUTE;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
-use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_DELETE;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_WRITE;
@@ -54,6 +48,7 @@ use windows_sys::Win32::Storage::FileSystem::FILE_WRITE_DATA;
 use windows_sys::Win32::Storage::FileSystem::FILE_WRITE_EA;
 use windows_sys::Win32::Storage::FileSystem::OPEN_EXISTING;
 use windows_sys::Win32::Storage::FileSystem::READ_CONTROL;
+#[cfg(test)]
 use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
 const SE_KERNEL_OBJECT: u32 = 6;
 const INHERIT_ONLY_ACE: u8 = 0x08;
@@ -63,6 +58,9 @@ const ACCESS_DENIED_ACE_TYPE: u8 = 1;
 const GENERIC_READ_MASK: u32 = 0x8000_0000;
 const GENERIC_WRITE_MASK: u32 = 0x4000_0000;
 const DENY_ACCESS: i32 = 3;
+
+#[path = "acl_deny.rs"]
+mod deny;
 
 fn acl_api_result(path: &Path, operation: &str, code: u32) -> Result<()> {
     if code == ERROR_SUCCESS {
@@ -164,7 +162,7 @@ unsafe fn dacl_mask_allows_with_scope(
     };
     for i in 0..(info.AceCount as usize) {
         let mut p_ace: *mut c_void = std::ptr::null_mut();
-        if GetAce(p_dacl as *const ACL, i as u32, &mut p_ace) == 0 {
+        if GetAce(p_dacl as *const ACL, i as u32, &mut p_ace) == 0 || p_ace.is_null() {
             continue;
         }
         let hdr = &*(p_ace as *const ACE_HEADER);
@@ -205,22 +203,30 @@ unsafe fn dacl_mask_allows_with_scope(
 }
 
 /// Path-based wrapper around the mask check (single DACL fetch).
-pub fn path_mask_allows(
+///
+/// # Safety
+/// Every pointer in `psids` must identify a valid, initialized SID whose storage
+/// remains allocated and unmodified for the duration of this call.
+pub unsafe fn path_mask_allows(
     path: &Path,
     psids: &[*mut c_void],
     desired_mask: u32,
     require_all_bits: bool,
 ) -> Result<bool> {
-    path_mask_allows_with_scope(
-        path,
-        psids,
-        desired_mask,
-        require_all_bits,
-        AceScope::Effective,
-    )
+    unsafe {
+        // SAFETY: the function's safety contract retains every supplied SID for this query.
+        path_mask_allows_with_scope(
+            path,
+            psids,
+            desired_mask,
+            require_all_bits,
+            AceScope::Effective,
+        )
+    }
 }
 
-fn path_mask_allows_with_scope(
+// The caller must retain valid, initialized SIDs throughout the native query.
+unsafe fn path_mask_allows_with_scope(
     path: &Path,
     psids: &[*mut c_void],
     desired_mask: u32,
@@ -254,7 +260,7 @@ pub unsafe fn dacl_has_write_allow_for_sid(p_dacl: *mut ACL, psid: *mut c_void) 
     let count = info.AceCount as usize;
     for i in 0..count {
         let mut p_ace: *mut c_void = std::ptr::null_mut();
-        if GetAce(p_dacl as *const ACL, i as u32, &mut p_ace) == 0 {
+        if GetAce(p_dacl as *const ACL, i as u32, &mut p_ace) == 0 || p_ace.is_null() {
             continue;
         }
         let hdr = &*(p_ace as *const ACE_HEADER);
@@ -319,7 +325,7 @@ unsafe fn dacl_has_complete_deny_for_sid(
     let mut container_inherit_mask = 0;
     for i in 0..info.AceCount {
         let mut p_ace: *mut c_void = std::ptr::null_mut();
-        if GetAce(p_dacl as *const ACL, i, &mut p_ace) == 0 {
+        if GetAce(p_dacl as *const ACL, i, &mut p_ace) == 0 || p_ace.is_null() {
             return false;
         }
         let hdr = &*(p_ace as *const ACE_HEADER);
@@ -399,7 +405,11 @@ unsafe fn dacl_allow_mask_needs_refresh(
 }
 
 /// Returns whether any provided SID needs its writable-root allow ACE refreshed.
-pub fn path_write_aces_need_refresh(path: &Path, psids: &[*mut c_void]) -> Result<bool> {
+///
+/// # Safety
+/// Every pointer in `psids` must identify a valid, initialized SID whose storage
+/// remains allocated and unmodified for the duration of this call.
+pub unsafe fn path_write_aces_need_refresh(path: &Path, psids: &[*mut c_void]) -> Result<bool> {
     unsafe {
         let (p_dacl, p_sd) = fetch_dacl_handle(path)?;
         let needs_refresh = psids.iter().any(|psid| {
@@ -648,81 +658,7 @@ impl DenyAceKind {
 }
 
 unsafe fn add_deny_ace(path: &Path, psid: *mut c_void, kind: DenyAceKind) -> Result<bool> {
-    // Bind the target kind, inspected DACL and update to the same object. A
-    // separate path metadata lookup could mistake a redirected directory for
-    // a file and accept an effective-only deny without recursive protection.
-    let file = OpenOptions::new()
-        .access_mode(READ_CONTROL | WRITE_DAC | FILE_READ_ATTRIBUTES)
-        .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE)
-        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
-        .open(path)?;
-    let scope = if file.metadata()?.is_dir() {
-        DenyAceScope::Recursive
-    } else {
-        DenyAceScope::Object
-    };
-    let handle = file.as_raw_handle() as HANDLE;
-    let mut p_sd: *mut c_void = std::ptr::null_mut();
-    let mut p_dacl: *mut ACL = std::ptr::null_mut();
-    let code = GetSecurityInfo(
-        handle,
-        SE_FILE_OBJECT,
-        DACL_SECURITY_INFORMATION,
-        std::ptr::null_mut(),
-        std::ptr::null_mut(),
-        &mut p_dacl,
-        std::ptr::null_mut(),
-        &mut p_sd,
-    );
-    if code != ERROR_SUCCESS {
-        if !p_sd.is_null() {
-            LocalFree(p_sd as HLOCAL);
-        }
-        return Err(anyhow!(
-            "GetSecurityInfo failed for {}: {code}",
-            path.display()
-        ));
-    }
-    let result = if kind.already_present(p_dacl, psid, scope) {
-        Ok(false)
-    } else {
-        let trustee = TRUSTEE_W {
-            pMultipleTrustee: std::ptr::null_mut(),
-            MultipleTrusteeOperation: 0,
-            TrusteeForm: TRUSTEE_IS_SID,
-            TrusteeType: TRUSTEE_IS_UNKNOWN,
-            ptstrName: psid as *mut u16,
-        };
-        let mut explicit: EXPLICIT_ACCESS_W = std::mem::zeroed();
-        explicit.grfAccessPermissions = kind.mask();
-        explicit.grfAccessMode = DENY_ACCESS;
-        explicit.grfInheritance = CONTAINER_INHERIT_ACE | OBJECT_INHERIT_ACE;
-        explicit.Trustee = trustee;
-        let mut p_new_dacl: *mut ACL = std::ptr::null_mut();
-        let code2 = SetEntriesInAclW(1, &explicit, p_dacl, &mut p_new_dacl);
-        let result = if let Err(err) = acl_api_result(path, "SetEntriesInAclW", code2) {
-            Err(err)
-        } else {
-            let code3 = SetSecurityInfo(
-                handle,
-                SE_FILE_OBJECT,
-                DACL_SECURITY_INFORMATION,
-                std::ptr::null_mut(),
-                std::ptr::null_mut(),
-                p_new_dacl,
-                std::ptr::null_mut(),
-            );
-            acl_api_result(path, "SetSecurityInfo", code3).map(|()| true)
-        };
-        if !p_new_dacl.is_null() {
-            LocalFree(p_new_dacl as HLOCAL);
-        }
-        result
-    };
-    if !p_sd.is_null() {
-        LocalFree(p_sd as HLOCAL);
-    }
-    result
+    deny::add_deny_ace(path, psid, kind)
 }
 
 /// Adds a deny ACE to prevent reads for the given SID on the target path.

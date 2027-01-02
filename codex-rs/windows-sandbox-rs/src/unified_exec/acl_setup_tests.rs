@@ -50,6 +50,10 @@ use windows_sys::Win32::Security::RevertToSelf;
 use windows_sys::Win32::Security::TOKEN_DUPLICATE;
 use windows_sys::Win32::Security::TOKEN_IMPERSONATE;
 use windows_sys::Win32::Security::TOKEN_QUERY;
+use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
+use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_DELETE;
+use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
+use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_WRITE;
 use windows_sys::Win32::Storage::FileSystem::READ_CONTROL;
 use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
 use windows_sys::Win32::System::Threading::GetCurrentProcess;
@@ -276,7 +280,7 @@ impl AclSetupFailureFixture {
                 updated_dacl,
                 ptr::null_mut(),
             );
-            // Exercise the same pathname-based native API as sandbox setup.
+            // Independently verify that the native named ACL setter is denied.
             // Reapplying this DACL cannot expand access on unexpected success.
             let named_result = (result == ERROR_SUCCESS).then(|| {
                 SetNamedSecurityInfoW(
@@ -297,6 +301,19 @@ impl AclSetupFailureFixture {
             named_result,
             Some(ERROR_ACCESS_DENIED),
             "fixture must reject the named ACL setter before testing spawn",
+        );
+        let open_error = OpenOptions::new()
+            .access_mode(READ_CONTROL | WRITE_DAC)
+            .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
+            .open(&protected_path)
+            .expect_err("fixture must reject a fresh ACL repair handle");
+        assert_eq!(
+            (open_error.kind(), open_error.raw_os_error()),
+            (
+                std::io::ErrorKind::PermissionDenied,
+                Some(ERROR_ACCESS_DENIED as i32),
+            ),
         );
         let write_dac_error = match OpenOptions::new()
             .access_mode(WRITE_DAC)
@@ -343,9 +360,11 @@ impl AclSetupFailureFixture {
     }
 
     fn assert_rejected_before_spawn(&self, error: anyhow::Error) {
-        assert_eq!(
-            error.to_string(),
-            "write-capable filesystem policies require the elevated Windows sandbox"
+        assert!(
+            error
+                .downcast_ref::<crate::LegacyWindowsSandboxIsolationUnavailable>()
+                .is_some(),
+            "unexpected error: {error:#}"
         );
         assert!(!self.marker.try_exists().expect("inspect process marker"));
     }
@@ -423,6 +442,22 @@ fn protected_fixture_reports_acl_setup_failure_without_launching_a_process() -> 
     let error =
         unsafe { crate::add_deny_write_ace(fixture.protected_file.as_path(), capability.as_ptr()) }
             .expect_err("the protected test file must reject deny ACL changes");
+    assert_eq!(
+        error.to_string(),
+        format!(
+            "open ACL repair handle for {}",
+            fixture.protected_file.as_path().display()
+        ),
+    );
+    assert_eq!(
+        error
+            .downcast_ref::<std::io::Error>()
+            .map(|error| (error.kind(), error.raw_os_error())),
+        Some((
+            std::io::ErrorKind::PermissionDenied,
+            Some(ERROR_ACCESS_DENIED as i32)
+        )),
+    );
     assert!(error.chain().any(|cause| {
         cause
             .downcast_ref::<std::io::Error>()

@@ -40,6 +40,8 @@ pub enum RestartBudgetError {
 pub struct RestartClaim {
     pub attempt: u32,
     pub backoff: Duration,
+    /// Stable operation identity; attempts may repeat after a completed window.
+    pub window_started_unix_ms: u64,
 }
 
 pub fn claim_restart(
@@ -103,6 +105,7 @@ fn claim_restart_at(
             return Ok(RestartClaim {
                 attempt,
                 backoff: Duration::from_millis(remaining_ms),
+                window_started_unix_ms: state.window_started_unix_ms,
             });
         }
         calculation::ClaimPlan::Start {
@@ -124,7 +127,23 @@ fn claim_restart_at(
     Ok(RestartClaim {
         attempt: state.attempts,
         backoff,
+        window_started_unix_ms: state.window_started_unix_ms,
     })
+}
+
+/// Cancel the pending main restart in the existing shared restart record.
+/// This preserves attempts, window origin, eligibility and the companion
+/// domain. It is not proof of process exit or a terminal lifecycle receipt.
+/// The caller must hold the existing lifecycle owner serialization boundary.
+pub(crate) fn cancel_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
+    let Some(mut state) = read_restart_budget(run_root)? else {
+        return Ok(());
+    };
+    if !state.pending {
+        return Ok(());
+    }
+    state.pending = false;
+    write_restart_budget(run_root, &state)
 }
 
 pub fn complete_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
@@ -192,6 +211,7 @@ fn recover_restart_budget_at(
         Some(RestartClaim {
             attempt: state.attempts,
             backoff: Duration::from_millis(state.next_eligible_unix_ms.saturating_sub(now_ms)),
+            window_started_unix_ms: state.window_started_unix_ms,
         })
     } else {
         None

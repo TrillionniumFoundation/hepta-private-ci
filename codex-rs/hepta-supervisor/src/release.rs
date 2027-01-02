@@ -189,6 +189,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             .previous
             .as_ref()
             .map(codex_hepta_fleet::ReleaseId::as_str);
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         let next_generation = transaction
             .expected_release_state_generation
             .checked_add(1)
@@ -251,7 +253,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         explicit_rollback: bool,
         authority: Option<(codex_hepta_contracts::Sha256Digest, u64)>,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -417,6 +426,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<bool, SupervisorError> {
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         let Some(mut change) = slot.release_change.take() else {
             return Ok(false);
         };
@@ -640,6 +654,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<bool, SupervisorError> {
+        #[cfg(unix)]
+        crate::process_launch_witness::check_startable(
+            self.record(agent_id)?.layout.run_root(),
+            agent_id,
+        )?;
         let Some(mut change) = slot.release_change.take() else {
             return Ok(false);
         };
@@ -676,6 +695,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot.release_change = Some(change);
         slot.active_release = None;
         if let Err(error) = self.start_release_slot(agent_id, slot, rollback, now) {
+            #[cfg(unix)]
+            if crate::process_launch_witness::check_startable(
+                self.record(agent_id)?.layout.run_root(),
+                agent_id,
+            )
+            .is_err()
+            {
+                return Err(error);
+            }
             let failed_generation = self.record(agent_id)?.lifecycle.generation;
             if let Some(change) = slot.release_change.take() {
                 slot.event(

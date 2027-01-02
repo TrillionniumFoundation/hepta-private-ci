@@ -396,3 +396,97 @@ async fn cross_origin_redirects_never_reach_their_destination() -> anyhow::Resul
 
     Ok(())
 }
+
+#[tokio::test]
+async fn single_attempt_stream_preserves_request_without_following_redirects() -> anyhow::Result<()>
+{
+    for status in [200, 307, 308] {
+        let destination = MockServer::start().await;
+        let server = MockServer::start().await;
+        Mock::given(path("/start"))
+            .respond_with(
+                ResponseTemplate::new(status)
+                    .insert_header("location", format!("{}/private", destination.uri()))
+                    .set_body_string("original reply"),
+            )
+            .expect(1)
+            .mount(&server)
+            .await;
+        let client =
+            SameOriginRedirectHttpClient::new(Environment::default_for_tests().get_http_client());
+        assert!(client.supports_single_attempt_requests());
+        let (response, body) = client
+            .http_request_stream_once(HttpRequestParams {
+                headers: headers([("authorization", "Bearer original-token")]),
+                redirect_policy: HttpRedirectPolicy::Stop,
+                stream_response: true,
+                ..request(format!("{}/start", server.uri()))
+            })
+            .await?;
+        assert_eq!(response.status, status);
+        drop(body);
+        let requests = server.received_requests().await.expect("recorded requests");
+        assert_eq!(requests.len(), 1);
+        assert_eq!(requests[0].method.as_str(), "POST");
+        assert_eq!(requests[0].body.as_slice(), b"sensitive-body");
+        assert_eq!(
+            requests[0]
+                .headers
+                .get("authorization")
+                .and_then(|value| value.to_str().ok()),
+            Some("Bearer original-token")
+        );
+        assert!(
+            destination
+                .received_requests()
+                .await
+                .expect("recorded destination requests")
+                .is_empty()
+        );
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn single_attempt_requires_stop_and_original_transport_capability() {
+    let server = MockServer::start().await;
+    let client =
+        SameOriginRedirectHttpClient::new(Environment::default_for_tests().get_http_client());
+    assert!(client.supports_single_attempt_requests());
+    let response = client
+        .http_request_stream_once(request(format!("{}/start", server.uri())))
+        .await;
+    assert!(matches!(
+        response,
+        Err(ExecServerError::Protocol(message)) if message.contains("must disable redirects")
+    ));
+    assert!(
+        server
+            .received_requests()
+            .await
+            .expect("recorded requests")
+            .is_empty()
+    );
+
+    let recorder = Arc::new(RecordingRedirectHttpClient::default());
+    let opaque = SameOriginRedirectHttpClient::new(recorder.clone());
+    assert!(!opaque.supports_single_attempt_requests());
+    let response = opaque
+        .http_request_stream_once(HttpRequestParams {
+            redirect_policy: HttpRedirectPolicy::Stop,
+            stream_response: true,
+            ..request("https://mcp.example/start")
+        })
+        .await;
+    assert!(matches!(
+        response,
+        Err(ExecServerError::Protocol(message)) if message.contains("does not support single-attempt")
+    ));
+    assert!(
+        recorder
+            .requests
+            .lock()
+            .expect("request recorder lock")
+            .is_empty()
+    );
+}

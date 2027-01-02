@@ -107,6 +107,12 @@ fn record(state: NativeReservationState, flags: u8) -> NativeRunRecord {
         observation: (flags & 4 != 0).then(observation),
         cancel_requested: flags & 8 != 0,
         pre_dispatch_stop: None,
+        prepared_input_v2: None,
+        prepared_input_v3: None,
+        execution_binding: None,
+        protected_output: None,
+        reconciliation: None,
+        retirement: None,
     }
 }
 

@@ -118,6 +118,32 @@ impl SparseJournal {
         crate::journal_lock::snapshot_bytes(&mut self.file)
     }
 
+    /// Read bounded physical bytes through this journal's original locked file.
+    /// A failed observation fences later publication, including cursor errors.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        max_bytes: usize,
+    ) -> Result<Vec<u8>, JournalError> {
+        if self.poisoned {
+            return Err(JournalError::Poisoned);
+        }
+        let bytes = crate::journal_lock::qualification_file_bytes(&mut self.file, max_bytes)
+            .map_err(|error| match error {
+                crate::journal_lock::QualificationFileReadError::InvalidLimit => {
+                    JournalError::InvalidLimit
+                }
+                crate::journal_lock::QualificationFileReadError::Capacity => JournalError::Capacity,
+                crate::journal_lock::QualificationFileReadError::Io(error) => {
+                    JournalError::from(error)
+                }
+            });
+        if bytes.is_err() {
+            self.poisoned = true;
+        }
+        bytes
+    }
+
     /// Bootstrap or recover the first segment without an external acknowledgement
     /// witness. This cannot detect loss of a valid suffix or empty replacement.
     pub fn open(
@@ -632,6 +658,11 @@ impl SparseJournal {
             return Err(JournalError::ContextMismatch);
         }
         Ok(())
+    }
+
+    /// Return this locked journal's established scope, without accepting a caller override.
+    pub(crate) const fn registered_scope(&self) -> JournalScope {
+        self.scope
     }
 
     /// Return the current durable checkpoint frontier. This is an observation,

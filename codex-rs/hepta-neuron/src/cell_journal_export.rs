@@ -62,7 +62,9 @@ impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalV1<W, K> {
     ) -> Result<CellWitnessedCheckpointV1<K>, CellExecutionError> {
         self.require_healthy()?;
         let definition = &self.specs[self.partition_index(scope)?].definition;
-        if self.owner.pending_inference(scope)?.is_some() {
+        if self.owner.pending_inference(scope)?.is_some()
+            || self.owner.pending_gaussian(scope)?.is_some()
+        {
             return Err(CellExecutionError::InferencePending);
         }
         let snapshot = self.owner.snapshot(scope)?;
@@ -97,6 +99,7 @@ impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalV1<W, K> {
         {
             return Err(CellExecutionError::CommitUncertain);
         }
+        self.require_current()?;
         Ok(evidence)
     }
 }

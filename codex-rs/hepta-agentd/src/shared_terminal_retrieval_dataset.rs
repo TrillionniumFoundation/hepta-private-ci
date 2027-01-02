@@ -106,7 +106,7 @@ impl SharedRetrievalDatasetHistoryV1 {
 
 /// Original signed material retained after a native terminal append. Construction
 /// checks shape and bounds; the learning owner verifies both signatures and rows.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedRetrievalOutcomeRelationV1 {
     capture_bytes: Vec<u8>,
     capture_owner: AgentId,
@@ -182,7 +182,7 @@ impl SharedRetrievalOutcomeRelationV1 {
 
 /// A bounded process-local request. The original V3 Evaluator is retained
 /// separately from each original Observer's Outcome and relation signatures.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedRetrievalDatasetEvidenceV1 {
     evaluator: SignedLearningEvidenceV1,
     relations: Vec<SharedRetrievalOutcomeRelationV1>,
@@ -246,7 +246,7 @@ impl SharedRetrievalDatasetEvidenceV1 {
 
 /// Historical owner-created provenance retained with a candidate. Cloning it
 /// preserves evidence; current source, trust and records are rechecked on use.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SharedRetrievalDatasetV1 {
     receipt: RetrievalDatasetLineageReceiptV1,
     evidence: SharedRetrievalDatasetEvidenceV1,

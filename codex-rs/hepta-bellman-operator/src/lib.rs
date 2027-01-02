@@ -8,6 +8,9 @@
 //! activate an artifact, select itself, or write production state.
 #![forbid(unsafe_code)]
 
+/// Owner-bound training, metered execution, and validated artifact loading.
+pub mod authoritative;
+
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -19,6 +22,7 @@ use codex_hepta_types::StableId;
 
 mod authenticated;
 mod dataset_bound;
+mod final_use;
 mod finite_moment_ndu;
 mod joint_action_table;
 mod joint_entropic;
@@ -46,12 +50,14 @@ pub use loaded::TabularPayloadError;
 pub use loaded::TabularPayloadPinV1;
 pub use loaded::encode_tabular_payload_v1;
 mod learned_strict;
+mod profiles;
 mod reference;
 mod stationary_ndu;
 pub use stationary_ndu::StationaryPolicyIntervalEstimateV1;
 pub use stationary_ndu::StationaryPolicyIntervalOptionsV1;
 pub use stationary_ndu::StationaryPolicyIntervalStatusV1;
 pub use stationary_ndu::improve_stationary_policy_interval_controlled_v1;
+mod sensor_core_controlled;
 mod work_control;
 mod world_model;
 
@@ -69,6 +75,22 @@ pub use dataset_bound::fit_tabular_operator_verified_v2;
 pub use dataset_bound::fit_transition_model_verified_v2;
 pub use dataset_bound::verify_tabular_operator_plan_v2;
 pub use dataset_bound::verify_world_model_dataset_v2;
+pub use final_use::FinalUseError;
+pub use final_use::FittedTabularCandidateV3;
+pub use final_use::FittedWorldModelCandidateV3;
+pub use final_use::PreparedTabularPayloadV3;
+pub use final_use::PublicationReadyTabularCandidateV3;
+pub use final_use::PublicationReadyWorldModelCandidateV3;
+pub use final_use::UnboundTabularOperatorPlanV3;
+pub use final_use::UnboundWorldModelDatasetV3;
+pub use final_use::VerifiedTabularOperatorPlanV3;
+pub use final_use::VerifiedWorldModelDatasetV3;
+pub use final_use::fit_tabular_operator_verified_v3;
+pub use final_use::fit_transition_model_verified_v3;
+pub use final_use::revalidate_tabular_candidate_for_publication_v3;
+pub use final_use::revalidate_world_model_candidate_for_publication_v3;
+pub use final_use::verify_tabular_operator_plan_v3;
+pub use final_use::verify_world_model_dataset_v3;
 pub use finite_moment_ndu::FiniteMomentNduChoiceV1;
 pub use finite_moment_ndu::FiniteMomentNduErrorV1;
 pub use finite_moment_ndu::FiniteMomentNduPlanV1;
@@ -110,6 +132,10 @@ pub use moment_ndu::MomentNduProfileV1;
 pub use moment_ndu::evaluate_moment_ndu_controlled_v1;
 pub use moment_ndu_enclosure::MomentNduEnclosureV1;
 pub use moment_ndu_enclosure::enclose_moment_ndu_at_value_controlled_v1;
+pub use profiles::ProfileError;
+pub use profiles::RuntimeLimitsV1;
+pub use profiles::TrainingProfileV1;
+pub use profiles::WorldModelProfileV1;
 pub use progress_tail_ndu::ProgressTailNduChoiceV1;
 pub use progress_tail_ndu::ProgressTailNduErrorKindV1;
 pub use progress_tail_ndu::ProgressTailNduErrorV1;
@@ -147,6 +173,8 @@ pub use research_moment_history_types::ResearchMomentPlanV1;
 pub use research_moment_history_types::ResearchMomentSecondActionV1;
 pub use research_moment_history_types::ResearchMomentTaskV1;
 pub use research_moment_history_types::ResearchMomentTerminalV1;
+pub use sensor_core_controlled::ControlledSensorCoreError;
+pub use sensor_core_controlled::build_sensor_core_controlled_v2;
 pub use stationary_ndu::FrozenMomentNduModelV1;
 pub use stationary_ndu::MomentNduActionV1;
 pub use stationary_ndu::MomentNduTransitionV1;
@@ -403,3 +431,13 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+mod memory_training;
+pub use memory_training::FrozenMemoryTrainingV1;
+pub use memory_training::MemoryTensorCandidateV1;
+pub use memory_training::MemoryTrainingError;
+pub use memory_training::MemoryTrainingObservationV1;
+pub use memory_training::MemoryTrainingProfileV1;
+pub use memory_training::MemoryTrainingSourceV1;
+pub use memory_training::finish_memory_training_from_owner_v1;
+pub use memory_training::freeze_memory_training_from_owner_v1;

@@ -1,0 +1,15 @@
+# Actual runner for the frozen native router hypothesis
+
+This stage executes the protocol frozen in the parent change. It does not alter its 56 candidates, no-regression / 48-of-60 gate, authored topology or no-final policy.
+
+The runner regenerates only the identical parent/train/anchor/development rows from the byte-pinned, previously observed public source, then refits the original native parent and source child. Both canonical artifacts must equal their frozen SHA-256 identities before any new router development evaluation. It fits four native routers and executes all 56 candidates in intact, cut-parent, cut-child and mismatched-route modes. Original native head evaluation independently supplies parent and full-child baselines. A prespecified label-only perturbation must leave every native route and prediction unchanged.
+
+Every subprocess result, failure, artifact, prediction, selection and command cost is retained. The separate UCI 3,823-row source is neither downloaded nor scored. Successful execution may produce zero eligible candidates; scientific failure does not become a passing learning gate.
+
+CI checks out the exact PR head, runs the original crate's focused tests, builds the original three release examples, executes this study, then performs scoped fix and explicit-base format. No tests follow fix/format. Complete pre-tool source identity, actual post-tool source, final diff and raw logs are retained even on execution failure. Wrapper child CPU already includes nested synchronous native calls, so totals must not sum both levels.
+
+The exact original source b45fc28bf5e6c50aeed01f4c3b23578495ee9957 completed on ai395 (job 1a22efd55ac-4d5a-253) and GitHub Actions (run 46542852977, job 142285784075). Each ran the original crate: 239/239 passed, zero skipped. All four fits, 56 candidates, 224 intervention predictions and the label-only perturbation completed. Independent readback verified all 1,031 manifest entries in each original execution and exact equality of every 160-row prediction vector in all 224 modes across hosts. Both runs found zero eligible candidates. The strongest no-regression candidate reached 37/60 new answers; the least-regressing candidate above the new-task threshold scored 49/60 new, 94/100 old with three old regressions. Final evaluation remains unperformed.
+
+The complete runner took 42.494570 s locally and 57.820288 s in CI. Study subprocess wall/child CPU were 0.915070/0.675847 s locally and 1.065925/0.995594 s in CI; these already contain their synchronous native children. Compilation, tests, downloading and tooling are recorded separately. The current source incorporates the exact post-tool formatting from both runs (blob aba5d12bcbbe93c66bee240b0bf004098b780e72); no manual test followed fix/format. Any CI for this later source epoch is separate. Full evidence, including locally executed release ELFs, is preserved independently.
+
+This remains public-data research with DENY_ALL authority; no source grant, product route, adopted model, reward, learned graph discovery or training-speed comparison is implied.

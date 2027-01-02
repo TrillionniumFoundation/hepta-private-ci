@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.parameter-boundary.readback-qa.v1",
+  "all_checks_passed": true,
+  "frozen_files_verified": 15,
+  "result_artifacts_verified": 79,
+  "checks": [
+    {
+      "case": "analytic_kernel_switch",
+      "encoder_bytes_equal": false,
+      "fit_steps": 0,
+      "fd_sign_evaluations_reconstructed": 120,
+      "coordinates_per_objective": 10,
+      "max_replay_error_vs_source_bptt": 0.0,
+      "max_stale_error_vs_source_bptt": 0.1568707350942703,
+      "max_fd_errors": {
+        "replay": 3.906402312736645e-09,
+        "detach": 1.5835988076418062e-09
+      }
+    },
+    {
+      "case": "actual_readout_only_fit",
+      "encoder_bytes_equal": true,
+      "fit_steps": 1,
+      "fd_sign_evaluations_reconstructed": 120,
+      "coordinates_per_objective": 10,
+      "max_replay_error_vs_source_bptt": 0.0,
+      "max_stale_error_vs_source_bptt": 0.0,
+      "max_fd_errors": {
+        "replay": 3.2443246977820195e-09,
+        "detach": 3.2443246977820195e-09
+      }
+    },
+    {
+      "case": "actual_full_fit",
+      "encoder_bytes_equal": false,
+      "fit_steps": 1,
+      "fd_sign_evaluations_reconstructed": 120,
+      "coordinates_per_objective": 10,
+      "max_replay_error_vs_source_bptt": 1.3877787807814457e-17,
+      "max_stale_error_vs_source_bptt": 0.0014259507869271992,
+      "max_fd_errors": {
+        "replay": 1.823881046192355e-09,
+        "detach": 1.832241913746202e-09
+      }
+    }
+  ],
+  "fd_sign_evaluations_reconstructed": 360,
+  "actual_optimizer_steps": 2,
+  "refusals_verified": 9,
+  "source_count_gate": true,
+  "scope": "Read-only byte/array/journal verification; zero Model import/construction/forward/backward/optimizer or new FD objective execution"
+}

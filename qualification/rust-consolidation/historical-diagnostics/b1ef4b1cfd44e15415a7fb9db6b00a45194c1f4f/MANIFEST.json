@@ -1,0 +1,69 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "b1ef4b1cfd44e15415a7fb9db6b00a45194c1f4f",
+  "source_ref": "security/hepta-original-rustls-02346-after-fmt-20261017",
+  "original_parent": "48af64d537298111bd1fea731baa5837253f0785",
+  "unique_history": [
+    "c9d4d822f597e2901ce285a0dead60f31d0e1988",
+    "48af64d537298111bd1fea731baa5837253f0785",
+    "b1ef4b1cfd44e15415a7fb9db6b00a45194c1f4f"
+  ],
+  "review_base": "0980a42bdd35edcae36c24856a5db09ab5d9f8c9",
+  "original_history": [
+    {
+      "sha": "c9d4d822f597e2901ce285a0dead60f31d0e1988",
+      "parents": [
+        "3f173f386d6b42c76e4d2c58c4f13bbb5f797acc"
+      ],
+      "message": "security(hepta): require independently verified rustls >=0.23.46",
+      "raw_sha256": "2360554149b38eca9a4f4ea1c2f0c4a8145f7440311909dfe40285bc5988dc1d",
+      "patch_sha256": "67193ed676f0cdf5fcf70bd622d217e634be32000d61d822ac670d9d8cd47c6d"
+    },
+    {
+      "sha": "48af64d537298111bd1fea731baa5837253f0785",
+      "parents": [
+        "c9d4d822f597e2901ce285a0dead60f31d0e1988"
+      ],
+      "message": "security(hepta): pin exact audited rustls 0.23.46 registry checksum",
+      "raw_sha256": "05ef8e0acdc46657fff905b9191814402023af8521c796efbff3799bb07833f2",
+      "patch_sha256": "51f108bee5fa5e0043bd01c759accf91de4c8eb6e95fa4fd4831e823e082ca51"
+    },
+    {
+      "sha": "b1ef4b1cfd44e15415a7fb9db6b00a45194c1f4f",
+      "parents": [
+        "48af64d537298111bd1fea731baa5837253f0785"
+      ],
+      "message": "ci(hepta): require original Worker on Cargo dependency changes and strict locked metadata",
+      "raw_sha256": "2fc410d63f3eb2a01f01c6a0c338d5fc4d7bb9ab1e1f8705363450f52023e0e8",
+      "patch_sha256": "d4932b22a82cbf694bc73d3f4456432ab1e5a13928477e80ead9e7f32bbae702"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-stem-original-owner-qualification.yml",
+      "original_mode": "100644",
+      "original_git_blob": "90e7f9d062c1d8418859eab64536f2db372d25df",
+      "original_bytes": 15053,
+      "original_sha256": "899d1ce87b8c08cdefcf9b78aca0ed2b02eda621c3c2ff45f78e63e28f1a8f9d",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/b1ef4b1cfd44e15415a7fb9db6b00a45194c1f4f/.github/workflows/hepta-stem-original-owner-qualification.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The current workspace manifest and Cargo lock already retain rustls 0.23.46 with the exact registry checksum from the original changes. The Bazel rustls_0.23.46 metadata is byte-equal to the original regenerated entry.",
+      "The exact historical workflow bytes are retained under their source commit. Its old toolchain and paired Chain pins are inactive. Current blocking CI continues to select the full workspace for shared Cargo manifest/lock changes and executes locked native test commands."
+    ],
+    "represented_current_dependency_paths": [
+      "codex-rs/Cargo.toml",
+      "codex-rs/Cargo.lock",
+      "MODULE.bazel.lock"
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}

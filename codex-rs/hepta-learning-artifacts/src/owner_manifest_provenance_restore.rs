@@ -93,7 +93,7 @@ impl LearningArtifactOwnerHost {
         if actual != plan.envelope {
             return Err(ArtifactOwnerHostError::ManifestProvenanceMismatch);
         }
-        sync_recovered_owner_file(&file)?;
+        sync_recovered_owner_file(&file, &path)?;
         sync_owner_directory(&self.root.join(directory))?;
         self.manifest_provenance_restore_target(&plan.expected_current, &plan.artifact_id, now)?;
         Ok(ManifestProvenanceRestoreReceiptV1 {

@@ -37,7 +37,6 @@ use pretty_assertions::assert_eq;
 use serde_json::json;
 use std::collections::HashMap;
 use std::time::Duration;
-use tempfile::TempDir;
 use test_case::test_case;
 use tokio::time::timeout;
 
@@ -184,7 +183,7 @@ async fn spawned_subagents_apply_configured_developer_instruction_precedence(
                 "\n\n[agents.custom]\ndescription = \"configured role\"\nconfig_file = \"./config.toml\"\n\n[agents.default]\ndescription = \"configured default role\"\nconfig_file = \"./config.toml\"",
             );
     }
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let configured_model = if case == "full history configured role" {
         "gpt-5.5"
     } else {
@@ -369,7 +368,7 @@ async fn compacted_full_history_fork_replaces_parent_developer_instructions() ->
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_model("gpt-5.4")
         .with_root_config(&format!(
@@ -624,7 +623,7 @@ async fn cold_resume_preserves_effective_developer_instructions_for_worker(
     // If the child has already finished, this mock turn does not need to wait
     // longer than the test's own deadline for another mailbox notification.
     feature_config.push_str("\nmin_wait_timeout_ms = 1000\ndefault_wait_timeout_ms = 1000");
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let role_path = codex_home.path().join("worker.toml");
     if let Some(agent_type) = agent_type {
         std::fs::write(

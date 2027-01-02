@@ -6,16 +6,19 @@ use std::fmt;
 use std::time::Duration;
 
 use codex_hepta_authbus::AuthBusAuthorityError;
-use codex_hepta_authbus::AuthBusAuthorityHost;
+use codex_hepta_authbus::AuthBusEffectPort;
 use codex_hepta_authbus::QuotaReservation;
 use codex_hepta_authbus::ReservationRequest;
 use codex_hepta_authbus::SettlementStatus;
 use codex_hepta_authbus::SignedSettlementEvidence;
 use codex_hepta_authbus::SignedTrustedTimeAttestation;
+use codex_hepta_authbus::TrustedTimeChallenge;
+use codex_hepta_authbus::TrustedTimeSample;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_contracts::VerifiedUseToken;
 use codex_hepta_contracts::claim_final_use;
 use codex_hepta_contracts::deliver_final_use;
 use codex_hepta_types::Digest32;
@@ -87,11 +90,23 @@ pub struct BaoAuthBusAdmission {
     pub expires_at_ms: u64,
 }
 
+/// One provider request paired with its host-selected admission. This grouping
+/// carries borrowed inputs only; it does not validate or issue authority.
+pub struct BaoAuthBusRead<'a> {
+    pub admission: &'a BaoAuthBusAdmission,
+    pub request: &'a BaoReadRequest,
+}
+
 /// Independent evidence producer used by the product host. AuthBus verifies
 /// every returned signature; the Bao adapter never owns trusted-time or
 /// settlement signing keys.
 pub trait BaoAuthBusEvidenceProvider {
-    fn trusted_time(&mut self) -> Result<SignedTrustedTimeAttestation, BaoAuthBusError>;
+    /// Echo the owner's exact challenge in the signed claims. PQ owners reject
+    /// responses without it, including a previously signed time floor.
+    fn trusted_time(
+        &mut self,
+        challenge: Option<TrustedTimeChallenge>,
+    ) -> Result<SignedTrustedTimeAttestation, BaoAuthBusError>;
 
     fn settlement_evidence(
         &mut self,
@@ -230,9 +245,30 @@ impl BaoClient {
     /// Product composition for a quota-controlled Bao read:
     /// authenticated time -> policy -> reservation -> durable dispatch fence ->
     /// kernel final-use claim -> provider observation -> signed settlement.
+    /// Group request and admission while preserving the established owner,
+    /// trusted-time challenge, dispatch and final-delivery checks.
+    pub async fn consume_kv_v2_with_authbus_read<E: BaoAuthBusEvidenceProvider>(
+        &self,
+        authbus: &AuthBusEffectPort<'_>,
+        read: BaoAuthBusRead<'_>,
+        authority: &FinalUseAuthority,
+        grant: &SignedFinalUseGrant,
+        evidence: &mut E,
+        consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
+    ) -> Result<BaoSecretReceipt, BaoAuthBusError> {
+        let BaoAuthBusRead { admission, request } = read;
+        self.consume_kv_v2_with_authbus(
+            authbus, admission, authority, grant, request, evidence, consumer,
+        )
+        .await
+    }
+
+    /// Product composition for a quota-controlled Bao read:
+    /// authenticated time -> policy -> reservation -> durable dispatch fence ->
+    /// kernel final-use claim -> provider observation -> signed settlement.
     pub async fn consume_kv_v2_with_authbus<E: BaoAuthBusEvidenceProvider>(
         &self,
-        authbus: &AuthBusAuthorityHost,
+        authbus: &AuthBusEffectPort<'_>,
         admission: &BaoAuthBusAdmission,
         authority: &FinalUseAuthority,
         grant: &SignedFinalUseGrant,
@@ -255,8 +291,7 @@ impl BaoClient {
         let scope = Digest32::from_array(binding.scope_sha256);
         let effect_digest = self.authbus_effect_digest(request, &admission.operation_id)?;
 
-        let observed = evidence.trusted_time()?;
-        let time = authbus.observe_trusted_time_attestation(&observed).await?;
+        let time = observe_provider_time(authbus, evidence).await?;
         let decision = authbus
             .authorize(
                 &principal,
@@ -282,11 +317,9 @@ impl BaoClient {
             .await?;
 
         // Re-sample authenticated time immediately before the irreversible
-        // boundary. Only the caller that first commits this transition may
-        // contact the provider. Later callers can reconcile, not dispatch.
-        let dispatch_time = authbus
-            .observe_trusted_time_attestation(&evidence.trusted_time()?)
-            .await?;
+        // boundary. Only the first durable claim may contact the provider;
+        // later callers may reconcile the existing reservation.
+        let dispatch_time = observe_provider_time(authbus, evidence).await?;
         let dispatched = authbus
             .claim_dispatch_attempt(
                 &reservation.reservation_id,
@@ -320,12 +353,21 @@ impl BaoClient {
                 ))
             }
             Err(error) if ambiguous_after_dispatch(error) => {
-                if let Ok(observed) = evidence.trusted_time()
-                    && let Ok(time) = authbus.observe_trusted_time_attestation(&observed).await
-                {
-                    let _ = authbus
-                        .mark_indeterminate(&dispatched.reservation_id, dispatched.revision, time)
-                        .await;
+                let time = observe_provider_time(authbus, evidence).await;
+                match time {
+                    Ok(time) => {
+                        let _ = authbus
+                            .mark_indeterminate(
+                                &dispatched.reservation_id,
+                                dispatched.revision,
+                                time,
+                            )
+                            .await;
+                    }
+                    Err(_) => {
+                        // The durable DispatchAttempted row remains conservative;
+                        // restart reconciliation promotes it to Indeterminate.
+                    }
                 }
                 // Without fresh evidence, the durable attempt is still fenced
                 // and can be reconciled by reservation identity.
@@ -359,8 +401,9 @@ impl BaoClient {
     }
 
     /// Claim a kernel permit, fetch exactly one version, then deliver only to
-    /// the supplied trusted in-process consumer under a live revocation fence.
-    /// No automatic retry occurs. The consumer must not reenter the authority.
+    /// the supplied trusted in-process consumer after final live entry validation.
+    /// The entry mutex is released before the bounded callback; later revocation
+    /// cannot undo an entered effect. No automatic retry occurs.
     pub async fn consume_kv_v2(
         &self,
         authority: &FinalUseAuthority,
@@ -369,7 +412,13 @@ impl BaoClient {
         consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
     ) -> Result<BaoSecretReceipt, BaoClientError> {
         match self
-            .consume_kv_v2_guarded(authority, grant, request, consumer)
+            .consume_kv_v2_guarded(
+                authority,
+                grant,
+                request,
+                |_| Ok(()),
+                move |secret, _head| consumer(secret),
+            )
             .await?
         {
             Ok(receipt) => Ok(receipt),
@@ -377,15 +426,16 @@ impl BaoClient {
         }
     }
 
-    /// Crate-private typed final-delivery gate used by the registered host.
-    /// Provider I/O and secret validation complete first, then kernel authority
-    /// is revalidated and this gate executes at the final consumer boundary.
+    /// Crate-private host gates immediately after claim and at final delivery.
+    /// The dispatch gate runs synchronously before any provider I/O; no host
+    /// lock is held across await. Kernel authority is checked again at delivery.
     pub(crate) async fn consume_kv_v2_guarded<E>(
         &self,
         authority: &FinalUseAuthority,
         grant: &SignedFinalUseGrant,
         request: &BaoReadRequest,
-        consumer: impl FnOnce(&[u8]) -> Result<(), E>,
+        admit: impl Fn(&VerifiedUseToken) -> Result<(), E>,
+        consumer: impl FnOnce(&[u8], (u64, u64)) -> Result<(), E>,
     ) -> Result<Result<BaoSecretReceipt, E>, BaoClientError> {
         let binding = self.binding(request)?;
         let mut url = self.origin.clone();
@@ -417,6 +467,10 @@ impl BaoClient {
         }
         let verified =
             claim_final_use(authority, grant, &binding).map_err(BaoClientError::Authority)?;
+        if let Err(error) = admit(&verified) {
+            // The durable nonce remains spent after a failed admission check.
+            return Ok(Err(error));
+        }
         let mut response = network_request.send().await.map_err(transport_error)?;
         match response.status() {
             StatusCode::OK => {}
@@ -460,8 +514,17 @@ impl BaoClient {
             version: request.version,
             secret_bytes: secret.len(),
         };
+        if let Err(error) = admit(&verified) {
+            return Ok(Err(error));
+        }
+        let claimed_head = (
+            verified.claimed_authority_epoch(),
+            verified.claimed_revocation_revision(),
+        );
         match deliver_final_use(authority, verified, &binding, || {
-            consumer(secret.as_bytes())
+            // Carry the actual opaque claim identity through the owner callback;
+            // the host must not substitute a newer lease after the precheck.
+            consumer(secret.as_bytes(), claimed_head)
         })
         .map_err(BaoClientError::Authority)?
         {
@@ -498,7 +561,7 @@ fn segmented(value: &str) -> bool {
     value.len() <= 1024 && value.split('/').all(component)
 }
 async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
-    authbus: &AuthBusAuthorityHost,
+    authbus: &AuthBusEffectPort<'_>,
     evidence: &mut E,
     reservation: &QuotaReservation,
     status: SettlementStatus,
@@ -507,9 +570,7 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
     receipt: Option<BaoSecretReceipt>,
 ) -> Result<Option<BaoSecretReceipt>, BaoAuthBusError> {
     let settlement = async {
-        let time = authbus
-            .observe_trusted_time_attestation(&evidence.trusted_time()?)
-            .await?;
+        let time = observe_provider_time(authbus, evidence).await?;
         let signed = evidence.settlement_evidence(
             reservation,
             status,
@@ -517,10 +578,7 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
             terminal_evidence_digest,
             time.wall_time_ms(),
         )?;
-        let issuer = authbus
-            .settlement_issuer(&signed.claims.issuer_id, signed.claims.key_epoch)
-            .await?;
-        authbus.settle(&issuer, &signed, time).await?;
+        authbus.settle(&signed, time).await?;
         Ok::<(), BaoAuthBusError>(())
     }
     .await;
@@ -532,6 +590,15 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
             control_error: error.to_string(),
         }),
     }
+}
+
+async fn observe_provider_time<E: BaoAuthBusEvidenceProvider>(
+    authbus: &AuthBusEffectPort<'_>,
+    evidence: &mut E,
+) -> Result<TrustedTimeSample, BaoAuthBusError> {
+    let challenge = authbus.trusted_time_challenge().await?;
+    let observed = evidence.trusted_time(challenge)?;
+    Ok(authbus.observe_trusted_time_attestation(&observed).await?)
 }
 
 fn ambiguous_after_dispatch(error: BaoClientError) -> bool {

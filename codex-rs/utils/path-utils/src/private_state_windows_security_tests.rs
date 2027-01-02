@@ -107,7 +107,7 @@ fn read_only_descriptor(security: &SECURITY_ATTRIBUTES) -> io::Result<()> {
     }
     let header = unsafe { ptr::read_unaligned(ace.cast::<ACE_HEADER>()) };
     if header.AceType != ACCESS_ALLOWED_ACE_TYPE
-        || !sid_length_fits_ace(usize::from(header.AceSize), 0)
+        || !sid_length_fits_ace(usize::from(header.AceSize), /*sub_authority_count*/ 0)
         || !ace_span_fits_acl(
             acl_start,
             acl_bytes_in_use,

@@ -313,9 +313,9 @@ mod tests {
             CompactLease::from_snapshot(
                 CompactParentSnapshot::new(
                     "ctx:h13",
-                    1,
-                    2,
-                    3,
+                    /*parent_event_start*/ 1,
+                    /*parent_event_end*/ 2,
+                    /*expected_parent_revision*/ 3,
                     Sha256Digest::for_bytes(b"state"),
                     fence,
                 )
@@ -327,15 +327,26 @@ mod tests {
                 Sha256Digest::for_bytes(b"model"),
                 Sha256Digest::for_bytes(b"policy"),
             ),
-            CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss"),
-            0,
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss"),
+            /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
     }
 
     async fn opened_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root");
+        #[cfg(not(windows))]
         fs::create_dir_all(&fleet_root).expect("fleet root");
+        let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000913").expect("owner");
         CognitiveStore::open(&fleet.layout().agent(&owner))
@@ -344,7 +355,13 @@ mod tests {
     }
 
     fn fence() -> CompactFence {
-        CompactFence::new(3, 4, 5, "h13-fence").expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3,
+            /*owner_epoch*/ 4,
+            /*generation*/ 5,
+            "h13-fence",
+        )
+        .expect("fence")
     }
 
     #[tokio::test]
@@ -372,7 +389,12 @@ mod tests {
         let view = read_local_rehydration_for_turn(
             &turn_store,
             &executor,
-            LocalRehydrationHostInput::new("turn:h13", "op:h13", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h13",
+                "op:h13",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("host read");
@@ -408,7 +430,7 @@ mod tests {
             .await
             .expect("commit");
         executor
-            .rehydrate("op:h13-complete", &checkpoint, 0)
+            .rehydrate("op:h13-complete", &checkpoint, /*expected_revision*/ 0)
             .await
             .expect("explicit witness");
         let before = executor.snapshot().await.expect("before");
@@ -416,7 +438,12 @@ mod tests {
         let view = read_local_rehydration_for_turn(
             &turn_store,
             &executor,
-            LocalRehydrationHostInput::new("turn:h13-complete", "op:h13-complete", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:h13-complete",
+                "op:h13-complete",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("host read");
@@ -440,7 +467,12 @@ mod tests {
         let error = read_local_rehydration_for_turn(
             &turn_store,
             &executor,
-            LocalRehydrationHostInput::new("turn:other", "op:h13-mismatch", &checkpoint, 0),
+            LocalRehydrationHostInput::new(
+                "turn:other",
+                "op:h13-mismatch",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect_err("mismatch");

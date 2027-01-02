@@ -1,0 +1,16 @@
+--- reviewed_source
++++ published_candidate
+@@ -120,6 +120,13 @@
+                     lsum((arithmetic.log(base_good),arithmetic.log(base_bad)-ratio)))
+         def entropy(value):
+             if arithmetic is math: return control.entropy_kernel(value)
++            if abs(value)<.01:
++                term = value*value/2
++                terms = [term]
++                for n in range(2,18):
++                    term *= value*n/((n+1)*(n-1))
++                    terms.append(term)
++                return arithmetic.fsum(terms)
+             return arithmetic.exp(value)*value-arithmetic.expm1(value)
+         extra = output_real(temperature*(base_good*entropy(-tilt_log)+base_bad*entropy(-ratio-tilt_log)))
+         if extra<0: raise ArithmeticError("negative Bernoulli relative entropy")

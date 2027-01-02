@@ -8,17 +8,18 @@
       "capabilityId": "kernel.operations.atomic-durable-ledger-outbox.v1",
       "summary": "atomic durable operation ledger and source outbox co-commit",
       "publicSymbols": [
-        "DurableOperationStore::open",
-        "DurableOperationStore::prepare_intent",
-        "OperationIntentV1"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::open",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::prepare_intent",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1"
       ],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-operations/src/durable_store.rs",
           "mustContain": [
-            "pub struct DurableOperationStore",
+            "pub struct StandaloneSqliteOperationStore",
             "begin_with(\"BEGIN IMMEDIATE\")",
-            "pub async fn prepare_intent("
+            "pub async fn prepare_intent(",
+            "use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;"
           ]
         },
         {
@@ -27,6 +28,23 @@
             "CREATE TABLE operation_ledger",
             "CREATE TABLE cross_owner_outbox",
             "FOREIGN KEY (scope_id, operation_id) REFERENCES operation_ledger"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub mod standalone_sqlite_qualification {",
+            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
+            "pub use crate::dispatcher::StandaloneSqliteDispatcher;",
+            "pub use crate::durable_store::StandaloneAuthorizedDispatch;",
+            "codex_hepta_memory::ProductionDurableWriter",
+            "must never dual-write one logical operation"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/durable_model.rs",
+          "mustContain": [
+            "pub struct StandaloneSqliteOperationIntentV1"
           ]
         }
       ],
@@ -57,9 +75,9 @@
       "capabilityId": "kernel.operations.leased-fenced-outbox.v1",
       "summary": "bounded leased outbox claims with generation fencing and crash-reopen takeover",
       "publicSymbols": [
-        "DurableOperationStore::claim_next",
-        "DurableOperationStore::renew_claim",
-        "DurableDispatcher"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::claim_next",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::renew_claim",
+        "standalone_sqlite_qualification::StandaloneSqliteDispatcher"
       ],
       "sourceEvidence": [
         {
@@ -73,8 +91,19 @@
         {
           "path": "codex-rs/hepta-operations/src/dispatcher.rs",
           "mustContain": [
-            "pub struct DurableDispatcher",
+            "pub struct StandaloneSqliteDispatcher",
             "pub async fn claim_batch("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub mod standalone_sqlite_qualification {",
+            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
+            "pub use crate::dispatcher::StandaloneSqliteDispatcher;",
+            "pub use crate::durable_store::StandaloneAuthorizedDispatch;",
+            "codex_hepta_memory::ProductionDurableWriter",
+            "must never dual-write one logical operation"
           ]
         }
       ],
@@ -103,18 +132,46 @@
       "capabilityId": "kernel.operations.final-use-reconciliation.v1",
       "summary": "final-use authority dispatch admission with indeterminate recovery and terminal reconciliation",
       "publicSymbols": [
-        "DurableOperationStore::authorize_dispatch",
-        "DurableOperationStore::execute_authorized",
-        "DurableOperationStore::observe_terminal",
-        "AuthorizedDispatch"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::authorize_dispatch",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::execute_authorized",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::observe_terminal",
+        "standalone_sqlite_qualification::StandaloneAuthorizedDispatch"
       ],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-operations/src/durable_store.rs",
           "mustContain": [
             "authority.claim(signed, &binding)?",
-            ".with_verified_use(token, &self.binding",
+            "#[path = \"durable_dispatch.rs\"]",
+            "self.execute_authorized_in_transaction(authorized, effect)",
             "pub async fn observe_terminal("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/durable_dispatch.rs",
+          "mustContain": [
+            "impl StandaloneSqliteOperationStore {",
+            "Arc::ptr_eq(&self.dispatch_owner, &authorized.dispatch_owner)",
+            "begin_with(\"BEGIN IMMEDIATE\")",
+            "require_current_lease(&mut tx, &claim, now_millis()?)",
+            "operation.intent != claim.intent || operation.writer_fence != claim.fence",
+            "operation.state != DurableOperationState::Dispatching",
+            "authority.with_dispatch_boundary(token, &authorized.binding, || {",
+            "validate_claim_snapshot(&status, &claim, admitted_at)?",
+            "effect(&operation.intent)",
+            "DurableOperationError::DispatchCleanup",
+            "tx.commit().await.map_err(sqlx_error)?"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub mod standalone_sqlite_qualification {",
+            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
+            "pub use crate::dispatcher::StandaloneSqliteDispatcher;",
+            "pub use crate::durable_store::StandaloneAuthorizedDispatch;",
+            "codex_hepta_memory::ProductionDurableWriter",
+            "must never dual-write one logical operation"
           ]
         }
       ],
@@ -192,9 +249,9 @@
       "capabilityId": "kernel.operations.retention-observability.v1",
       "summary": "bounded retention tombstones and backlog metrics",
       "publicSymbols": [
-        "DurableOperationStore::prune_terminal",
-        "DurableOperationStore::backlog_metrics",
-        "OperationBacklogMetrics"
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::prune_terminal",
+        "standalone_sqlite_qualification::StandaloneSqliteOperationStore::backlog_metrics",
+        "standalone_sqlite_qualification::OperationBacklogMetrics"
       ],
       "sourceEvidence": [
         {
@@ -208,6 +265,17 @@
           "path": "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
           "mustContain": [
             "CREATE TABLE operation_tombstones"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/lib.rs",
+          "mustContain": [
+            "pub mod standalone_sqlite_qualification {",
+            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
+            "pub use crate::dispatcher::StandaloneSqliteDispatcher;",
+            "pub use crate::durable_store::StandaloneAuthorizedDispatch;",
+            "codex_hepta_memory::ProductionDurableWriter",
+            "must never dual-write one logical operation"
           ]
         }
       ],

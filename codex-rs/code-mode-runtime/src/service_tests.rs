@@ -71,7 +71,9 @@ async fn execute_waits_for_nested_tool_during_yield_grace() {
     };
     let started = service.execute(request).await.unwrap();
     let response = tokio::spawn(started.initial_response());
-    wait_until_tool_started(&delegate).await;
+    wait_until_tool_started(&delegate)
+        .await
+        .expect("wait for nested tool startup");
     tokio::time::advance(Duration::from_millis(10_500)).await;
     delegate.release_tool();
     let response = wait_until_finished(response).await;
@@ -109,7 +111,9 @@ async fn execute_and_wait_clamp_yield_grace_without_stopping_the_cell() {
         .await
         .unwrap();
     let initial_response = tokio::spawn(started.initial_response());
-    wait_until_tool_started(&delegate).await;
+    wait_until_tool_started(&delegate)
+        .await
+        .expect("wait for nested tool startup");
 
     tokio::time::advance(Duration::from_millis(9_999)).await;
     assert!(!initial_response.is_finished());
@@ -235,8 +239,12 @@ async fn zero_yield_limit_is_immediate_and_scoped_to_its_session() {
     let limited_started = limited_session.execute(request).await.unwrap();
     let zero_response = tokio::spawn(zero_started.initial_response());
     let limited_response = tokio::spawn(limited_started.initial_response());
-    wait_until_tool_started(&zero_delegate).await;
-    wait_until_tool_started(&limited_delegate).await;
+    wait_until_tool_started(&zero_delegate)
+        .await
+        .expect("wait for nested tool startup");
+    wait_until_tool_started(&limited_delegate)
+        .await
+        .expect("wait for nested tool startup");
     let zero_response = wait_until_finished(zero_response).await;
     assert!(!limited_response.is_finished());
     assert_eq!(
@@ -279,15 +287,14 @@ async fn zero_yield_limit_is_immediate_and_scoped_to_its_session() {
 
 // Blocking waits inhibit Tokio's paused-clock auto-advance while the async
 // runtime remains free to deliver callbacks from the separate worker thread.
-// The repository test watchdog still bounds a worker that never makes progress.
+// The repository Nextest profiles provide an external watchdog for stalled workers;
+// these blocking waits do not impose an internal deadline.
 async fn wait_until_finished<T: Send + 'static>(
     task: tokio::task::JoinHandle<T>,
 ) -> Result<T, tokio::task::JoinError> {
     let paused_at = tokio::time::Instant::now();
     let runtime = tokio::runtime::Handle::current();
-    let outcome = tokio::task::spawn_blocking(move || runtime.block_on(task))
-        .await
-        .expect("join the response waiter");
+    let outcome = tokio::task::spawn_blocking(move || runtime.block_on(task)).await?;
     assert_eq!(
         tokio::time::Instant::now(),
         paused_at,
@@ -296,25 +303,29 @@ async fn wait_until_finished<T: Send + 'static>(
     outcome
 }
 
-async fn wait_until_tool_started(delegate: &Arc<ReleasableToolDelegate>) {
+async fn wait_until_tool_started(delegate: &Arc<ReleasableToolDelegate>) -> Result<(), String> {
     let paused_at = tokio::time::Instant::now();
     let delegate = Arc::clone(delegate);
-    tokio::task::spawn_blocking(move || {
+    tokio::task::spawn_blocking(move || -> Result<(), String> {
         let (started, ready) = &delegate.tool_started;
-        let started = started.lock().expect("tool-start state");
+        let started = started
+            .lock()
+            .map_err(|error| format!("tool-start state: {error}"))?;
         drop(
             ready
                 .wait_while(started, |started| !*started)
-                .expect("tool-start notification"),
+                .map_err(|error| format!("tool-start notification: {error}"))?,
         );
+        Ok(())
     })
     .await
-    .expect("join the tool-start waiter");
+    .map_err(|error| format!("join the tool-start waiter: {error}"))??;
     assert_eq!(
         tokio::time::Instant::now(),
         paused_at,
         "worker startup must not advance the virtual grace period"
     );
+    Ok(())
 }
 
 #[derive(Default)]
@@ -336,7 +347,15 @@ impl CodeModeSessionDelegate for ReleasableToolDelegate {
         cancellation_token: CancellationToken,
     ) -> ToolInvocationFuture<'a> {
         let (started, ready) = &self.tool_started;
-        *started.lock().expect("tool-start state") = true;
+        let mut started = match started.lock() {
+            Ok(started) => started,
+            Err(error) => {
+                let error = format!("tool-start state: {error}");
+                return Box::pin(async move { Err(error) });
+            }
+        };
+        *started = true;
+        drop(started);
         ready.notify_all();
         Box::pin(async move {
             tokio::select! {
@@ -384,14 +403,11 @@ fn echo_tool() -> ToolDefinition {
     }
 }
 
-async fn execute(service: &InProcessCodeModeSession, request: ExecuteRequest) -> RuntimeResponse {
-    service
-        .execute(request)
-        .await
-        .unwrap()
-        .initial_response()
-        .await
-        .unwrap()
+async fn execute(
+    service: &InProcessCodeModeSession,
+    request: ExecuteRequest,
+) -> Result<RuntimeResponse, String> {
+    service.execute(request).await?.initial_response().await
 }
 
 #[tokio::test]
@@ -406,7 +422,8 @@ async fn synchronous_exit_returns_successfully() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -433,7 +450,8 @@ async fn stored_values_are_shared_between_cells_but_not_sessions() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     let same_session = execute(
         &first_session,
@@ -443,7 +461,8 @@ async fn stored_values_are_shared_between_cells_but_not_sessions() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
     let other_session = execute(
         &second_session,
         ExecuteRequest {
@@ -452,7 +471,8 @@ async fn stored_values_are_shared_between_cells_but_not_sessions() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         write_response,
@@ -821,7 +841,8 @@ async fn global_scope_contains_only_allowed_items() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     let RuntimeResponse::Result {
         content_items,
@@ -937,7 +958,8 @@ async fn v8_console_is_not_exposed_on_global_this() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -977,7 +999,8 @@ text(value);
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1016,7 +1039,8 @@ text(formatter.format(new Date("2025-01-02T03:04:05Z")));
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1051,7 +1075,8 @@ text(JSON.stringify(returnsUndefined));
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1089,7 +1114,8 @@ async fn text_helper_serializes_objects() {
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1120,7 +1146,8 @@ text(circular);
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     let RuntimeResponse::Result {
         error_text: Some(error_text),
@@ -1166,7 +1193,8 @@ audio({
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1201,7 +1229,8 @@ async fn audio_helper_rejects_non_data_urls() {
                 ..execute_request("")
             },
         )
-        .await;
+        .await
+        .expect("code-mode response");
 
         assert_eq!(
             response,
@@ -1237,7 +1266,7 @@ image({
                 ..execute_request("")
             },
         )
-        .await;
+        .await.expect("code-mode response");
 
     assert_eq!(
             response,
@@ -1270,7 +1299,8 @@ generatedImage({
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1311,7 +1341,8 @@ image(
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1349,7 +1380,7 @@ image(
                 ..execute_request("")
             },
         )
-        .await;
+        .await.expect("code-mode response");
 
     assert_eq!(
             response,
@@ -1382,7 +1413,8 @@ image({
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1417,7 +1449,8 @@ async fn image_helpers_reject_remote_urls() {
                     ..execute_request("")
                 },
             )
-            .await;
+            .await
+            .expect("code-mode response");
 
             assert_eq!(
                     response,
@@ -1451,7 +1484,8 @@ async fn image_helpers_reject_invalid_image_outputs() {
                 ..execute_request("")
             },
         )
-        .await;
+        .await
+        .expect("code-mode response");
 
         assert_eq!(
             response,
@@ -1485,7 +1519,8 @@ image({
             ..execute_request("")
         },
     )
-    .await;
+    .await
+    .expect("code-mode response");
 
     assert_eq!(
         response,
@@ -1522,7 +1557,7 @@ image({
                 ..execute_request("")
             },
         )
-        .await;
+        .await.expect("code-mode response");
 
     assert_eq!(
             response,

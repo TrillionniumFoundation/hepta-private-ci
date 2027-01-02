@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.diag-lifecycle.cost.v1",
+  "request_id": "hepta-diag-lifecycle-043f-20261208-colab-v3",
+  "provider": "colab",
+  "account": "tomas",
+  "accelerator_requested": "cpu",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "source_sha256": "1624b1d2b4f9388ad5af1caa7928e09b4d9d056fca3e2d131088ae797806fc93",
+  "plan_sha256": "c5b20bc8f51f0f80ba31087c5681170dd340e488f4aa75bf03985f9a9d59bee5",
+  "campaigns_attempted": 1,
+  "campaigns_completed": 1,
+  "automatic_retry": false,
+  "reused_fixture_cases": 2,
+  "new_independent_tasks": 0,
+  "source_calls": {
+    "__init__": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 0
+    },
+    "initial_state": {
+      "attempted": 8,
+      "returned": 8,
+      "nonnull_returned": 8
+    },
+    "_step": {
+      "attempted": 20,
+      "returned": 20,
+      "nonnull_returned": 20
+    },
+    "_head": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4
+    },
+    "_coarsened_loss_and_gradient": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4
+    },
+    "forward": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0
+    },
+    "loss_and_grads": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0
+    },
+    "fit_step": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0
+    }
+  },
+  "optimizer_steps": 0,
+  "new_fd_calls": 0,
+  "science_wall_s": 0.7786055459999943,
+  "bootstrap_wall_s": 0.9763462859999663,
+  "child_user_cpu_s": 0.8127979999999999,
+  "child_system_cpu_s": 0.093986,
+  "child_maxrss_KiB": 38348,
+  "dependencies_downloaded": 0,
+  "ready_observed_at": "2026-12-08T20:45:53.818752+00:00",
+  "release_confirmed_at": "2026-12-08T20:47:27.715335+00:00",
+  "ready_to_release_observed_seconds": 93.897,
+  "account_resource_released": true,
+  "billing_meter_observed": false,
+  "monetary_cost": null,
+  "guard_overhead": {
+    "source_bytes_per_identity": 14229,
+    "parameters_per_model": 46,
+    "raw_parameter_bytes": 368,
+    "additional": "Full JSON/hex/layout serialization, hashing, pending terminal h/e/action copy and audit snapshots; not separately timed.",
+    "compressed_encoder_trace_bytes_per_batch": 192,
+    "active_hidden_state_bytes_per_batch": 48,
+    "dense_encoder_sensitivity_bytes_for_comparison": 576,
+    "whole_api_performance_advantage_claimed": false
+  },
+  "control_failures": {
+    "sunfo_preallocation_plan_failures": 2,
+    "scientific_calls_before_v3": 0,
+    "auxiliary_metadata_upload": "INVALID_ARGUMENT; cloud source and frozen archive uploaded and verified",
+    "transport": "Read-only connection failures and one immutable-version second-chunk retry retained; no scientific execution repeated"
+  }
+}

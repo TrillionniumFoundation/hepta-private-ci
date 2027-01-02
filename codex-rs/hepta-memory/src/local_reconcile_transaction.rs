@@ -210,9 +210,34 @@ impl LocalLeaseOutbox {
                             frame.span(/*index*/ 5, row.fencing_token.as_bytes());
                         }
                     }
-                    9 => verify_occurrence_pair_incremental(&self.lease_id, &self.owner_agent_id,
-                        admission.as_ref().ok_or_else(|| protocol("pair without admission"))?,
-                        outbox.as_ref().ok_or_else(|| protocol("pair without outbox"))?)?,
+                    9 => {
+                        let outbox = outbox.as_ref().ok_or_else(|| protocol("pair without outbox"))?;
+                        verify_occurrence_pair_incremental(
+                            &self.lease_id,
+                            &self.owner_agent_id,
+                            admission.as_ref().ok_or_else(|| protocol("pair without admission"))?,
+                            outbox,
+                        )?;
+                        // General observations cannot replace the source's typed
+                        // application owner. Keep this original destination check
+                        // in the same real transaction, before reading or writing
+                        // the outcome, and return it through the existing HIA
+                        // error edge and acknowledged rollback.
+                        if !matches!(outcome, LocalReconcileOutcome::StillIndeterminate) {
+                            let reason = if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                                Some("HOS2 terminal settlement requires the native observation owner")
+                            } else if crate::production_notes::is_notes_topic(&outbox.topic) {
+                                Some("Notes terminal settlement requires the original observation owner")
+                            } else if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                                Some("Calculator terminal settlement requires the original observation owner")
+                            } else {
+                                None
+                            };
+                            if let Some(reason) = reason {
+                                return Err(LocalLeaseOutboxError::AccessDenied(reason.to_string()));
+                            }
+                        }
+                    }
                     10 => {
                         // Do not stream-decode SQL4 or duplicate outcome_native.
                         // Its fetch_all and native-before-duplicate-error order

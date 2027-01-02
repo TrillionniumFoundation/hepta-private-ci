@@ -36,10 +36,26 @@ impl MatrixProcessLeaseRemoval {
         }
     }
 
+    /// Source callers name the same exact failed-publication owner witness.
+    pub(crate) fn for_failed_publication(path: &Path, expected: &MatrixProcessLease) -> Self {
+        Self::after_failed_publication(path, expected)
+    }
+
     pub(crate) fn finish(
         &mut self,
         path: &Path,
         expected: &MatrixProcessLease,
+    ) -> Result<(), SupervisorError> {
+        self.finish_with(path, expected, |parent| {
+            sync_directory(parent, "matrix_process_lease")
+        })
+    }
+
+    fn finish_with(
+        &mut self,
+        path: &Path,
+        expected: &MatrixProcessLease,
+        sync: impl FnOnce(&Path) -> Result<(), SupervisorError>,
     ) -> Result<(), SupervisorError> {
         if path != self.path.as_path() || expected != &self.expected {
             return Err(SupervisorError::CorruptLease(
@@ -79,6 +95,10 @@ impl MatrixProcessLeaseRemoval {
             // initial absence admitted for this process's failed publication.
             self.absence_established = true;
         }
-        sync_directory(parent, "matrix_process_lease")
+        sync(parent)
     }
 }
+
+#[cfg(test)]
+#[path = "matrix_lease_removal_tests.rs"]
+mod tests;

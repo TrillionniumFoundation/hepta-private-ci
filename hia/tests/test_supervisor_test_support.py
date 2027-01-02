@@ -266,5 +266,21 @@ class SupervisorSupportTests(unittest.TestCase):
         self.assertNotIn("HEPTA_TEST_SOCKET_TMPDIR", environment)
 
 
+    def test_extracted_child_sources_are_bound_before_support_admission(self):
+        config = self.bound_inputs()
+        for name in ['codex-rs/hepta-supervisor/build.rs', 'codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs', 'codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs', 'codex-rs/hepta-supervisor/src/bin/paired_fixture_support/agent_fixture.rs', 'codex-rs/hepta-supervisor/src/bin/paired_fixture_support/agent_fixture_tests.rs', 'codex-rs/hepta-supervisor/tests/support/paired_fixture.rs']:
+            with self.subTest(source=name):
+                source = self.repo / name
+                original = source.read_bytes()
+                source.write_bytes(original + b"\n// unexpected child source replacement\n")
+                try:
+                    with self.assertRaisesRegex(ValueError, "renewed review"):
+                        support.source_record(self.repo, config)
+                finally:
+                    source.write_bytes(original)
+                self.assertEqual(source.read_bytes(), original)
+
+
+
 if __name__ == "__main__":
     unittest.main()

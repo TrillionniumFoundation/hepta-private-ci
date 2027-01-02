@@ -51,7 +51,7 @@
         }
       ],
       "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained.",
-      "sourceBlob": "d08a06cea9703b7e33ad49edfbbde24177d7883c"
+      "sourceBlob": "d170dada64cb0c28b6fcf4092f070a7159ba9f53"
     },
     {
       "operation": "compile_with_requirements",
@@ -130,7 +130,7 @@
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "operation": "verify_admission_snapshot_successor_v2",
@@ -145,7 +145,7 @@
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "operation": "verify_admission_v2",
@@ -160,7 +160,7 @@
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "operation": "compile_v2",
@@ -191,7 +191,7 @@
           "path": "hia/context_selection.hepta"
         }
       ],
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "operation": "record_serialization",
@@ -206,7 +206,7 @@
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "operation": "build_attachment",
@@ -221,7 +221,7 @@
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
@@ -236,7 +236,7 @@
       "operation": "prepare_delivery_v2",
       "nativeSymbol": "prepare_delivery_v2",
       "designOperation": "revalidate_attachment",
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
@@ -251,7 +251,7 @@
       "operation": "observe_delivery",
       "nativeSymbol": "observe_delivery",
       "designOperation": "compile_context",
-      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "sourceBlob": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "operation": "wire_v2_compatibility_receipt",
@@ -366,7 +366,7 @@
   "sourceBaseMode": "module_local_strict",
   "productCallers": [
     {
-      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
       "nativeSymbol": "compile_context",
       "state": "existing_agentd_v1_consumer_partial_hia_opt_in_not_verified_v2_ingress"
     }
@@ -374,23 +374,27 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+      "object": "3224fae78fe9ea748653215e9b85535d4c9a31e0"
     },
     {
       "path": "codex-rs/Cargo.toml",
-      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+      "object": "76dd1866f85108783746b8e80663dca48b04487d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
+      "object": "2a6b7401c5917ba7cf19c1f41c7ef82fde421bd0"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1e6f2ba44986bd7db14f61b64880f3ed62d96a5e"
+      "object": "078d5847c368307d2dd416525efb5bb298e02faf"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "6e82b8d5f9a63edae3ea6d7180c679e934635226"
+      "object": "411b54dba1d76e17c0072d215f8e21fab147a227"
     },
     {
       "path": "codex-rs/hepta-context-compiler/Cargo.toml",
-      "object": "f9c8259a9d1e48c7bedc9c8f50209ac1079e914f"
+      "object": "bea003f993641d082fefae1708e9bf6dcd809b6f"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/artifact_tokenizer.rs",
@@ -402,7 +406,7 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
-      "object": "28c5a29b1dd4108c3570c3189a8a414ae5728795"
+      "object": "c4381382230d4504f6bf7ad09599ab1ab4fce745"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/canonical_text.rs",
@@ -426,11 +430,11 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "object": "d08a06cea9703b7e33ad49edfbbde24177d7883c"
+      "object": "d170dada64cb0c28b6fcf4092f070a7159ba9f53"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
-      "object": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59"
+      "object": "4824156f08aed4340193dab377f405cc24c11652"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/provider_request_text_tests.rs",
@@ -446,7 +450,7 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2.rs",
-      "object": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
+      "object": "ec540ed170626a4421a687c39921b7f944322129"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native.rs",
@@ -458,7 +462,7 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
-      "object": "629649f727c57d56a18d25392ceb3d38c94b915d"
+      "object": "6a9ec02367844042ffb0d225ec18cd0889d983c2"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire.rs",
@@ -466,7 +470,7 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-      "object": "40de98a705a96ba2fb81ee5993e0d1f1b7928d0e"
+      "object": "1d7fe0b0e754780fd3677c32c09a6d8c7f784452"
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
@@ -567,8 +571,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "68cf163b96b8cf46c537652cea0fe6132e1b717e",
-    "tree": "d47304c4ab4905186aa4a6061baffa16459c29ff"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",

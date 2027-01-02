@@ -111,13 +111,14 @@ jobs:
 
       - name: Check out the complete exact source without retained credentials
         id: checkout
-        timeout-minutes: 5
+        timeout-minutes: 8
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
+          fetch-depth: 2
           persist-credentials: false
-          # Complete checkout is required by the original NDU source policy.
+          # Complete working tree is required by the original NDU source policy.
+          # The reviewed BASE is the direct parent; retain two commits, not all refs.
           # This does not request a workspace build or workspace test run.
 
       - name: Bind exact source, ancestor BASE and reviewed policy/tool bytes
@@ -183,6 +184,7 @@ jobs:
                   "workflow_sha": os.environ["WORKFLOW_SHA"],
                   "lane": "source-head", "gate_blobs": PINS,
                   "base_is_ancestor": True, "complete_checkout_required": True,
+                  "complete_working_tree_required": True, "history_fetch_depth": 2,
                   "reverse_consumer_qualification": False, "merge_qualification": False,
                   "hia_native_qualification": False, "global_ndu_solver_qualified": False,
                   "production_activation_authorized": False,

@@ -60,6 +60,7 @@ mod effect;
 mod endpoint;
 #[path = "native_same_domain_rank_loop_evaluation.rs"]
 mod evaluation;
+use codex_hepta_agentd as rank_product;
 #[path = "native_capture_ranker_evaluation_owner.rs"]
 mod evaluation_owners;
 #[path = "native_capture_driver_host.rs"]

@@ -101,10 +101,11 @@ async fn canonical_memory_uses_live_ndu_owner_policy_and_actual_model_receipts()
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
-        .expect("runner")
-        .with_evaluation_trust(trust)
-        .expect("explicit fixture evaluator trust");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
+            .expect("runner")
+            .with_evaluation_trust(trust)
+            .expect("explicit fixture evaluator trust");
     let mut inputs = memory_inputs(
         value.inputs,
         neuron.canonical_source(),
@@ -259,10 +260,11 @@ async fn final_handoff_rechecks_ndu_retirement_after_the_blocking_neuron_fence()
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
-        .expect("runner")
-        .with_evaluation_trust(trust)
-        .expect("fixture evaluator trust");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
+            .expect("runner")
+            .with_evaluation_trust(trust)
+            .expect("fixture evaluator trust");
     let mut inputs = memory_inputs(
         value.inputs,
         neuron.canonical_source(),

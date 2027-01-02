@@ -27,7 +27,7 @@ use crate::fit_tabular_operator_strict_v2;
 
 const MAX_SOURCE_RECORDS: usize = 4096;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TerminalCellProfileV1 {
     pub artifact_id: StableId,
     pub producer_id: StableId,
@@ -283,6 +283,22 @@ pub fn freeze_supported_terminal_cells_from_owner_v1(
         return Err(TerminalCellError::Unsupported(
             "observed action excluded from fit",
         ));
+    }
+    // The supported profile admits only cells with actual owner observations.
+    // Check this before freezing a supported receipt, as in the source profile.
+    for action in &actions {
+        if frozen
+            .plan
+            .samples
+            .iter()
+            .filter(|sample| &sample.action_id == action)
+            .count()
+            < frozen.plan.minimum_samples_per_cell
+        {
+            return Err(TerminalCellError::Unsupported(
+                "insufficient owner action support",
+            ));
+        }
     }
     // The complete original grammar is already in the original profile digest.
     // Bind both that digest and the explicit fitted subset under a new domain.

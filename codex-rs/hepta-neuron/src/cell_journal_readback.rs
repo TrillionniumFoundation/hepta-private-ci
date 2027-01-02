@@ -1,18 +1,23 @@
 //! Read-only access to a completely acknowledged Cell journal.
 
 use std::fs::File;
+use std::sync::Arc;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use super::CellJournalPartitionV1;
+use super::check_guarded_partition;
 use super::check_journal_limits;
 use super::genesis;
+use super::guarded_header;
 use super::header;
 use super::replay_journal;
 use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
+use crate::CellGenerationCurrentV1;
+use crate::CellGenerationOwnerBindingV1;
 use crate::CellInferenceAdmissionV1;
 use crate::CellKernelV1;
 use crate::CellOwnerSnapshotV1;
@@ -36,6 +41,10 @@ pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: CellKernelV1 = S
     witness: W,
     head: JournalAnchor,
     genesis_receipt: Option<genesis::GenesisReceipt>,
+    current: Option<(
+        Arc<dyn CellGenerationCurrentV1>,
+        CellGenerationOwnerBindingV1,
+    )>,
 }
 
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
@@ -49,21 +58,92 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
         specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
+        Self::open_inner(file, witness, specs, max_records, /*current*/ None)
+    }
+
+    /// Read an exactly acknowledged guarded journal while retaining the
+    /// current shared lock and fresh independent witness check on every read.
+    pub fn open_guarded(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1<K>>,
+        max_records: usize,
+        binding: CellGenerationOwnerBindingV1,
+        current: Arc<dyn CellGenerationCurrentV1>,
+    ) -> Result<Self, CellExecutionError> {
+        check_guarded_partition(&specs, &binding)?;
+        current
+            .check_current(&binding)
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+        Self::open_inner(file, witness, specs, max_records, Some((current, binding)))
+    }
+
+    fn open_inner(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1<K>>,
+        max_records: usize,
+        current: Option<(
+            Arc<dyn CellGenerationCurrentV1>,
+            CellGenerationOwnerBindingV1,
+        )>,
+    ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
-        let header = header(&specs)?;
+        let header = if let Some((guard, binding)) = &current {
+            guard
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+            guarded_header(&specs, max_records, binding)?
+        } else {
+            header(&specs)?
+        };
         let file =
             LockedFile::acquire_shared(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        Self::from_locked(file, witness, specs, header, max_records, None)
+        Self::from_locked_with_current(
+            file,
+            witness,
+            specs,
+            header,
+            max_records,
+            /*genesis*/ None,
+            current,
+        )
     }
 
     fn from_locked(
-        mut file: LockedFile,
+        file: LockedFile,
         witness: W,
         specs: Vec<CellJournalPartitionV1<K>>,
         header: Vec<u8>,
         max_records: usize,
         genesis: Option<genesis::JournalGenesis<K>>,
     ) -> Result<Self, CellExecutionError> {
+        Self::from_locked_with_current(
+            file,
+            witness,
+            specs,
+            header,
+            max_records,
+            genesis,
+            /*current*/ None,
+        )
+    }
+
+    fn from_locked_with_current(
+        mut file: LockedFile,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1<K>>,
+        header: Vec<u8>,
+        max_records: usize,
+        genesis: Option<genesis::JournalGenesis<K>>,
+        current: Option<(
+            Arc<dyn CellGenerationCurrentV1>,
+            CellGenerationOwnerBindingV1,
+        )>,
+    ) -> Result<Self, CellExecutionError> {
+        if genesis.is_some() && current.is_some() {
+            return Err(CellExecutionError::ScopeMismatch);
+        }
         let head = witness
             .current()
             .map_err(|_| CellExecutionError::OwnerUnavailable)?
@@ -77,7 +157,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
             genesis.as_ref(),
         )?;
         if !replayed.complete || replayed.head != Some(head) {
-            return Err(CellExecutionError::CommitUncertain);
+            return Err(if current.is_some() {
+                CellExecutionError::AcknowledgedHistoryMissing
+            } else {
+                CellExecutionError::CommitUncertain
+            });
         }
         let readback = Self {
             _file: file,
@@ -85,6 +169,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
             witness,
             head,
             genesis_receipt: genesis.map(|bootstrap| bootstrap.receipt),
+            current,
         };
         readback.require_current()?;
         Ok(readback)
@@ -129,6 +214,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
             != Some(self.head)
         {
             return Err(CellExecutionError::CommitUncertain);
+        }
+        if let Some((current, binding)) = &self.current {
+            current
+                .check_current(binding)
+                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
         }
         Ok(())
     }

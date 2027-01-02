@@ -41,7 +41,7 @@
       "nativeSymbol": "pub fn reserve_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "da3d4c863675b56ff838278b3ea7d27753d4e221"
+      "sourceBlob": "2dbb4ed6058c6f931bd288b9e5e6a06085e38978"
     },
     {
       "designOperation": "schedule",
@@ -65,7 +65,7 @@
       "nativeSymbol": "pub fn dispatch_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "da3d4c863675b56ff838278b3ea7d27753d4e221"
+      "sourceBlob": "2dbb4ed6058c6f931bd288b9e5e6a06085e38978"
     },
     {
       "designOperation": "cancel",
@@ -89,7 +89,7 @@
       "nativeSymbol": "pub fn cancel_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "da3d4c863675b56ff838278b3ea7d27753d4e221"
+      "sourceBlob": "2dbb4ed6058c6f931bd288b9e5e6a06085e38978"
     },
     {
       "designOperation": "settle",
@@ -113,7 +113,7 @@
       "nativeSymbol": "pub fn settle_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "da3d4c863675b56ff838278b3ea7d27753d4e221"
+      "sourceBlob": "2dbb4ed6058c6f931bd288b9e5e6a06085e38978"
     },
     {
       "operation": "retain_native_retrieval_selector",
@@ -131,12 +131,20 @@
       "authority": "none",
       "delegatedCallees": [],
       "tests": [
-        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
-        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "The same exclusive DurableInferenceControl journal validates the live pre-effect owner token, exact dispatch revision and complete negotiated ACK selector before appending its versioned binding. An identical retained binding is read-only; a different selector cannot replace it. The append preserves the original abort authority, creates no Started event, changes no native revision and grants no physical-send permission. Append failure keeps the original writer poison rule.",
       "sourcePathExists": true,
-      "sourceBlob": "856cfc10a258a413eed408f12bf590875f7f60dc"
+      "sourceBlob": "f567478dc307a72757cd53ff70390c4501710bf8"
     },
     {
       "operation": "current_native_retrieval_assignment_terminal",
@@ -155,16 +163,27 @@
       "delegatedCallees": [
         {
           "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal.rs",
-          "symbol": "pub fn current_native_retrieval_terminal("
+          "symbol": "pub fn current_native_retrieval_terminal(",
+          "buildTarget": "codex-hepta-infer-core",
+          "role": "supporting_algorithm",
+          "ownerModule": "inference.control"
         }
       ],
       "tests": [
-        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
-        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Read through the existing borrowed native journal owner, requiring its unchanged private file, exact retained binding and physical-record/context digests, an independent earlier Started revision and a matching observed released terminal. Missing, uncertain or quarantined observations are rejected. The immutable view does not append, open another writer, contact a provider or establish current eligibility in the separately owned retrieval Ledger.",
       "sourcePathExists": true,
-      "sourceBlob": "856cfc10a258a413eed408f12bf590875f7f60dc"
+      "sourceBlob": "f567478dc307a72757cd53ff70390c4501710bf8"
     },
     {
       "operation": "begin_neuron_feature",
@@ -182,11 +201,15 @@
       "authority": "none",
       "delegatedCallees": [],
       "tests": [
-        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "The existing exclusive DurableInferenceControl writer checks the live Assigned request, complete payload, model/runtime, principal, generation, reservation and deadline binding before syncing a feature intent. It reserves space for the complete result within the original bounded journal alongside existing capture reservations. A duplicate pending intent cannot dispatch again. This is a feature fact in the original owner, not a new reservation, signed grant, current source authorization or token settlement.",
       "sourcePathExists": true,
-      "sourceBlob": "bcb764cdb9f11c27fc81d9cc573af25e17850294"
+      "sourceBlob": "34058a141789f38770b131ab4d18b003a41be340"
     },
     {
       "operation": "record_neuron_feature_observation",
@@ -194,21 +217,25 @@
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+        "path": "codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs",
         "symbol": "pub fn record_neuron_feature_observation(",
         "buildTarget": "codex-hepta-infer-core"
       },
       "nativeSymbol": "pub fn record_neuron_feature_observation(",
-      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs",
       "state": "source_implemented_opt_in_original_owner_not_product_qualified",
       "authority": "none",
       "delegatedCallees": [],
       "tests": [
-        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "The same writer requires the exact begun request and selected runtime, rejects indeterminate observations, and constructs the original full numerical receipt from actual drive/prediction arrays and resource observations before append. An identical completed result is read-only; a conflicting result is rejected. Failed writes retain the original poison rule. Persisting the result neither fabricates a matching worker completion nor releases the ordinary reservation.",
       "sourcePathExists": true,
-      "sourceBlob": "bcb764cdb9f11c27fc81d9cc573af25e17850294"
+      "sourceBlob": "c67b3d834ee7991b78680d3ed56a1b37ba5b80d6"
     },
     {
       "operation": "read_neuron_feature_record",
@@ -216,21 +243,25 @@
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
-        "symbol": "pub fn neuron_feature_record(",
+        "path": "codex-rs/hepta-infer-core/src/neuron_feature_readback.rs",
+        "symbol": "pub fn neuron_feature_record<Q:",
         "buildTarget": "codex-hepta-infer-core"
       },
-      "nativeSymbol": "pub fn neuron_feature_record(",
-      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "nativeSymbol": "pub fn neuron_feature_record<Q:",
+      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_readback.rs",
       "state": "source_implemented_read_only_original_owner_not_product_qualified",
       "authority": "none",
       "delegatedCallees": [],
       "tests": [
-        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+        {
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+          "command": "just test --locked -p codex-hepta-infer-core --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Read the original journal feature record only after exact request binding and writer-health checks. Replay preserves complete intent/result order, runtime identity and numerical receipt. Absence or an intent without a result remains unresolved and does not authorize another execution; the separate worker execution WAL must also qualify recovery.",
       "sourcePathExists": true,
-      "sourceBlob": "bcb764cdb9f11c27fc81d9cc573af25e17850294"
+      "sourceBlob": "04a041921929142dd61474f632b4869708a485d7"
     }
   ],
   "repositoryControlledGaps": [
@@ -272,8 +303,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "e2c6868aecb0c80bca85c475fa89481f8cf5feb5",
-    "tree": "f2072592375600cc0a9c3f46cfb3d521e1b9ef7b"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -293,31 +324,31 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+      "object": "3224fae78fe9ea748653215e9b85535d4c9a31e0"
     },
     {
       "path": "codex-rs/Cargo.toml",
-      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+      "object": "76dd1866f85108783746b8e80663dca48b04487d"
     },
     {
       "path": "codex-rs/hepta-infer-core",
-      "object": "4bb0dc58d11c09bddf2479434d0718b30a89e5a4"
+      "object": "1c7d50b9ca80aa435928fb0e4629c17fa78d06af"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_control.rs",
-      "object": "da3d4c863675b56ff838278b3ea7d27753d4e221"
+      "object": "2dbb4ed6058c6f931bd288b9e5e6a06085e38978"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_control_tests.rs",
-      "object": "987800e0b3247144b91931a83469b5175e0cf5ba"
+      "object": "c466a598fa5def81471066aaedaa684a64b3e51c"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
-      "object": "856cfc10a258a413eed408f12bf590875f7f60dc"
+      "object": "f567478dc307a72757cd53ff70390c4501710bf8"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
-      "object": "48a1cffb2292ec0bf6896c59ae749f3edab6613b"
+      "object": "e4efc591df2a6f4ff38412045d9b6ab5f6a42121"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal.rs",
@@ -325,19 +356,27 @@
     },
     {
       "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs",
-      "object": "957192acec582de4cdafe07bbe10d763bd693881"
+      "object": "d3ba6dc75f68864a4d01f513f4bdc32d6a0f88fa"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
-      "object": "bcb764cdb9f11c27fc81d9cc573af25e17850294"
+      "object": "34058a141789f38770b131ab4d18b003a41be340"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
-      "object": "f30ab3b13d29a90df4bc3fdcddde4ee7dd705bcc"
+      "object": "686a47e03166d60929f9bfd42f886a730e05678a"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_readback.rs",
+      "object": "04a041921929142dd61474f632b4869708a485d7"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs",
+      "object": "c67b3d834ee7991b78680d3ed56a1b37ba5b80d6"
     },
     {
       "path": "codex-rs/hepta-inferd",
-      "object": "803e2f4c6efc0dafbea8ea0beff338270b0d1b1b"
+      "object": "14029e87e8e90a1bdbed6c28a2f2b0ac0ceac341"
     },
     {
       "path": "docs/modules/inference.control/TECHNICAL.md",

@@ -339,6 +339,9 @@ pub(crate) async fn spawn_windows_sandbox_session_legacy(
     if !additional_deny_read_paths.is_empty() {
         anyhow::bail!("deny-read overrides require the elevated Windows sandbox backend");
     }
+    if !additional_deny_write_paths.is_empty() {
+        anyhow::bail!("deny-write overrides require the elevated Windows sandbox backend");
+    }
     let additional_deny_write_paths = additional_deny_write_paths
         .iter()
         .map(AbsolutePathBuf::to_path_buf)

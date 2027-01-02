@@ -6,6 +6,8 @@ use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
+use tokio::io::AsyncReadExt;
+use tokio::io::AsyncWriteExt;
 
 use super::*;
 
@@ -71,11 +73,26 @@ async fn shutdown_joins_an_admitted_connection_and_releases_its_state() {
     cancellation.cancel();
     // The existing production task host grants three seconds to stop; the
     // connection keeps its original two-second envelope within that bound.
-    timeout(Duration::from_secs(3), running)
+    let result = timeout(Duration::from_secs(3), running)
         .await
         .expect("original runtime shutdown grace")
-        .expect("control task join")
-        .expect("control shutdown");
+        .expect("control task join");
+    // The source runtime reports the accepted frame's real timeout, so an
+    // original source-capture join cannot acknowledge an incomplete request.
+    // Both original timers are bounded by the same two-second envelope; a
+    // delayed poll may observe either exact transport timeout first.
+    assert!(
+        matches!(
+            &result,
+            Err(AgentdError::Protocol(message))
+                if matches!(
+                    message.as_str(),
+                    "agentd control connection timed out"
+                        | "agentd control request frame timed out"
+                )
+        ),
+        "incomplete control frame must report its original timeout: {result:?}"
+    );
     assert_eq!(permits.available_permits(), CONNECTION_CAPACITY);
     assert!(weak_state.upgrade().is_none());
     let mut reply = Vec::new();

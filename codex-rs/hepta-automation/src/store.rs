@@ -25,9 +25,15 @@ use crate::model::client_message_id;
 use crate::taskflow::TaskFlowError;
 use crate::taskflow::verify_taskflow_store;
 
+#[path = "store_listing.rs"]
+mod listing;
+
 const AUTOMATION_DB_FILENAME: &str = "automation_1.sqlite3";
 const MAX_TASK_PAGE: usize = 1_024;
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
+
+#[path = "store_migration_profiles.rs"]
+mod migration_profiles;
 
 #[derive(Clone)]
 pub struct AutomationStore {
@@ -38,6 +44,41 @@ pub struct AutomationStore {
 }
 
 impl AutomationStore {
+    /// Construct the real historical catalog for migration fixtures only.
+    #[cfg(test)]
+    pub(crate) async fn open_current_v25_fixture(layout: &HeptaAgentLayout) -> Self {
+        let root = layout.automation_root().to_path_buf();
+        create_private_directory(&root).expect("private original owner root");
+        let path = root.join(AUTOMATION_DB_FILENAME);
+        let pool = SqliteConfig::from_sqlite_home(
+            AbsolutePathBuf::try_from(root).expect("original owner root"),
+        )
+        .open_durable_evidence_pool(&path)
+        .await
+        .expect("original v25 database");
+        MIGRATOR
+            .run_to(/*version*/ 25, &pool)
+            .await
+            .expect("actual current v25 catalog");
+        let owner_agent_id = layout.agent_id().clone();
+        sqlx::query(
+            "INSERT INTO automation_meta (singleton,schema_version,owner_agent_id) VALUES (1,25,?)",
+        )
+        .bind(owner_agent_id.as_str())
+        .execute(&pool)
+        .await
+        .expect("original owner metadata");
+        let timer_epoch = sqlx::query_scalar("SELECT writer_epoch FROM automation_timer_lifecycle")
+            .fetch_one(&pool)
+            .await
+            .expect("original timer epoch");
+        Self {
+            pool,
+            owner_agent_id,
+            path,
+            timer_epoch,
+        }
+    }
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, AutomationError> {
         Self::open_root(
             layout.automation_root().to_path_buf(),
@@ -52,23 +93,43 @@ impl AutomationStore {
     ) -> Result<Self, AutomationError> {
         create_private_directory(&root)?;
         let path = root.join(AUTOMATION_DB_FILENAME);
+        let retirement_fence = crate::timer_retirement::read(&path, &owner_agent_id)?;
+        if retirement_fence.is_some() && !path.is_file() {
+            return Err(AutomationError::Corrupt);
+        }
         let sqlite_home = AbsolutePathBuf::try_from(root).map_err(|_| AutomationError::Invalid)?;
         let pool = SqliteConfig::from_sqlite_home(sqlite_home)
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        if let Err(error) = migrate_for_owner(&pool, &owner_agent_id).await {
+        if let Some(epoch) = retirement_fence
+            && let Err(error) = crate::timer_retirement::verify_open(&pool, epoch).await
+        {
+            pool.close().await;
+            return Err(error);
+        }
+        if let Err(error) = open::migrate_owner(&pool, &owner_agent_id).await {
             pool.close().await;
             return Err(error);
         }
         protect_database_file(&path)?;
         verify_store(&pool, &owner_agent_id).await?;
-        let timer_epoch: i64 = sqlx::query_scalar(
-            "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
+        let timer = sqlx::query(
+            "SELECT writer_epoch, phase FROM automation_timer_lifecycle WHERE singleton = 1",
         )
         .fetch_one(&pool)
         .await
         .map_err(unavailable)?;
+        let timer_epoch: i64 = timer.try_get("writer_epoch").map_err(unavailable)?;
+        let timer_phase: String = timer.try_get("phase").map_err(unavailable)?;
+        if timer_phase == "retired"
+            && retirement_fence.is_none()
+            && let Err(error) =
+                crate::timer_retirement::persist(&path, &owner_agent_id, timer_epoch)
+        {
+            pool.close().await;
+            return Err(error);
+        }
         if timer_epoch <= 0 {
             pool.close().await;
             return Err(AutomationError::Corrupt);
@@ -1150,6 +1211,32 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     if owner != owner_agent_id.as_str() {
         return Err(AutomationError::AccessDenied);
     }
+    // Validate the actual index, not just its name or column names. A partial,
+    // foreign-table or differently collated index is not this paging contract.
+    let listing_indexes: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM pragma_index_list('automation_tasks')
+         WHERE name = 'automation_tasks_listing_idx'
+           AND [unique] = 0 AND origin = 'c' AND partial = 0",
+    )
+    .fetch_one(pool)
+    .await
+    .map_err(unavailable)?;
+    let listing_columns: Vec<(Option<String>, i64, String)> = sqlx::query_as(
+        "SELECT name, [desc], coll FROM pragma_index_xinfo('automation_tasks_listing_idx')
+         WHERE [key] = 1 ORDER BY seqno",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(unavailable)?;
+    if listing_indexes != 1
+        || listing_columns
+            != [
+                (Some("created_at_ms".into()), 0, "BINARY".into()),
+                (Some("task_id".into()), 0, "BINARY".into()),
+            ]
+    {
+        return Err(AutomationError::Corrupt);
+    }
     let foreign: i64 =
         sqlx::query_scalar("SELECT COUNT(*) FROM automation_tasks WHERE owner_agent_id != ?")
             .bind(owner_agent_id.as_str())
@@ -1215,10 +1302,29 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     verify_taskflow_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
+    crate::effect_dispatch_provider_receipt::verify_provider_receipts(
+        pool,
+        owner_agent_id.as_str(),
+    )
+    .await
+    .map_err(map_taskflow_verify_error)?;
     crate::circuit_v2::verify_circuit_v2_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
     Ok(())
+}
+
+/// Read the actually applied original SQL catalog in the caller's snapshot.
+pub(crate) async fn original_pq_catalog(
+    connection: &mut sqlx::SqliteConnection,
+) -> Result<bool, TaskFlowError> {
+    migration_profiles::catalog(connection)
+        .await
+        .map(|catalog| catalog == migration_profiles::Catalog::OriginalPq)
+        .map_err(|error| match error {
+            AutomationError::Unavailable => TaskFlowError::Unavailable,
+            _ => TaskFlowError::Corrupt("effect migration catalog".to_string()),
+        })
 }
 
 fn map_taskflow_mutation_error(error: TaskFlowError) -> AutomationError {
@@ -1385,8 +1491,13 @@ async fn migrate_for_owner(pool: &SqlitePool, owner: &AgentId) -> Result<(), Aut
             return Err(AutomationError::AccessDenied);
         }
     }
-    reconcile_legacy_migration_ids_connection(&mut transaction).await?;
-    MIGRATOR.run(&mut *transaction).await.map_err(unavailable)?;
+    let catalog = migration_profiles::catalog(&mut transaction).await?;
+    let migrator = catalog.migrator()?;
+    reconcile_legacy_migration_ids_catalog(&mut transaction, migrator).await?;
+    migrator
+        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
+        .await
+        .map_err(unavailable)?;
     sqlx::query(
         "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
          VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
@@ -1422,7 +1533,7 @@ async fn validate_owner_metadata_before_migration(
                  AND typeof(owner_agent_id) = 'text') AS valid_types
          FROM automation_meta LIMIT 2",
     )
-    .fetch_all(connection)
+    .fetch_all(&mut *connection)
     .await
     .map_err(unavailable)?;
     let [row] = rows.as_slice() else {
@@ -1443,11 +1554,15 @@ async fn validate_owner_metadata_before_migration(
     let owner: String = row
         .try_get("owner_agent_id")
         .map_err(|_| AutomationError::Corrupt)?;
-    // Relocated migrations 17/18 emitted metadata versions 4/5, and the
-    // Circuit V2 migration at 21 retained version 20. The final migration
-    // and fresh owners use AUTOMATION_SCHEMA_VERSION (currently 22).
-    let known_schema =
-        matches!(schema, 1..=16 | 19 | 20) || schema == i64::from(AUTOMATION_SCHEMA_VERSION);
+    // Preserve strict SQLite value types and owner shape while accepting only
+    // schemas proven by the selected original catalog or its complete committed
+    // current-effect prefix. A schema number alone is not migration evidence.
+    let catalog = migration_profiles::catalog(connection).await?;
+    let known_schema = catalog.supports_schema(schema)
+        || migration_profiles::supports_committed_current_effect_prefix(
+            connection, catalog, schema,
+        )
+        .await?;
     if singleton != 1 || !known_schema || AgentId::parse(&owner).is_err() {
         return Err(AutomationError::Corrupt);
     }
@@ -1482,13 +1597,21 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
 
 /// Preserve the independently applied legacy histories without changing
 /// their SQL, checksums, timestamps or product data. Unknown histories fail closed.
+#[cfg(test)]
 async fn reconcile_legacy_migration_ids_connection(
     connection: &mut SqliteConnection,
+) -> Result<(), AutomationError> {
+    reconcile_legacy_migration_ids_catalog(connection, &MIGRATOR).await
+}
+
+async fn reconcile_legacy_migration_ids_catalog(
+    connection: &mut sqlx::SqliteConnection,
+    migrator: &sqlx::migrate::Migrator,
 ) -> Result<(), AutomationError> {
     if !table_exists(connection, "_sqlx_migrations").await? {
         return Ok(());
     }
-    let maximum = MIGRATOR.iter().count() + 2;
+    let maximum = migrator.iter().count() + 2;
     let rows = sqlx::query(
         "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT ?",
     )
@@ -1507,7 +1630,7 @@ async fn reconcile_legacy_migration_ids_connection(
         if !success {
             return Err(AutomationError::Corrupt);
         }
-        if MIGRATOR.iter().any(|migration| {
+        if migrator.iter().any(|migration| {
             migration.version == version && migration.checksum.as_ref() == checksum.as_slice()
         }) {
             continue;
@@ -1515,12 +1638,21 @@ async fn reconcile_legacy_migration_ids_connection(
         let relocated = match version {
             4 => 17,
             5 => 18,
-            // Only the exact earlier Circuit V2 checksum can occupy this slot.
-            // The canonical provider identity migration still runs at version 20.
+            // Three independent migrations originally used version 20.
+            // The provider checksum stays at 20; only exact original SQL moves.
+            20 if migrator.iter().any(|migration| {
+                migration.version == 24 && migration.checksum.as_ref() == checksum.as_slice()
+            }) =>
+            {
+                24
+            }
             20 => 21,
+            // The independent exact-wire branch originally used version 23.
+            // Its original SQL and all other journal fields remain unchanged.
+            23 => 26,
             _ => return Err(AutomationError::Corrupt),
         };
-        if !MIGRATOR.iter().any(|migration| {
+        if !migrator.iter().any(|migration| {
             migration.version == relocated && migration.checksum.as_ref() == checksum.as_slice()
         }) || rows
             .iter()
@@ -1548,9 +1680,37 @@ async fn reconcile_legacy_migration_ids_connection(
 }
 
 #[cfg(test)]
+#[path = "migration_convergence_tests.rs"]
+mod migration_convergence_tests;
+
+#[cfg(test)]
+#[path = "migration_process_recovery_tests.rs"]
+mod migration_process_recovery_tests;
+
+#[path = "store_open.rs"]
+mod open;
+
+#[cfg(test)]
 #[path = "owner_preflight_tests.rs"]
 mod owner_preflight_tests;
 
+#[cfg(all(test, windows))]
+mod canonical_windows_tests {
+    use super::*;
+
+    #[test]
+    fn native_drive_path_creates_private_owner_directory() {
+        let temp = tempfile::tempdir().expect("private owner parent");
+        let owner = temp.path().join("owner");
+        create_private_directory(&owner).expect("normal Windows path");
+        assert!(owner.is_dir());
+    }
+}
+
 #[cfg(test)]
-#[path = "migration_convergence_tests.rs"]
-mod migration_convergence_tests;
+#[path = "provider_append_migration_tests.rs"]
+mod provider_append_migration_tests;
+
+#[cfg(test)]
+#[path = "migration_wire_lineage_tests.rs"]
+mod migration_wire_lineage_tests;

@@ -44,7 +44,7 @@
       "nativeSymbol": "pub fn start(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "observe_health",
@@ -60,53 +60,94 @@
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
           "symbol": "pub fn claim_restart(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/restart_calculation.rs",
           "symbol": "pub(super) fn claim_plan(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/restart_calculation_native.rs",
           "symbol": "pub(super) fn decide(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/utils/hia-native/src/supervisor_restart.rs",
           "symbol": "pub fn supervisor_restart(",
-          "buildTarget": "codex-utils-hia-native"
+          "buildTarget": "codex-utils-hia-native",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "hia/supervisor_restart.hepta",
-          "symbol": "fn f0("
+          "symbol": "fn f0(",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-utils-hia-native::supervisor_restart",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-supervisor/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "supervisor-restart",
+            "module": "supervisor_restart",
+            "bridge": "codex-rs/utils/hia-native/src/supervisor_restart.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "697b147b36328078355a74703d5a949a3613c41e06e68c4cbc31cf74bbb9b79e",
+            "bridgeSha256": "8fde990c64c671ab7b348ff11c8acb3b4a6632203e5af4fb91bbf5072de8027e",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/tick_native.rs",
           "symbol": "pub(super) fn tick_runtime(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/lifecycle_transition.rs",
           "symbol": "pub(crate) fn transition(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/utils/hia-native/src/supervisor_lifecycle.rs",
           "symbol": "pub fn supervisor_lifecycle(",
-          "buildTarget": "codex-utils-hia-native"
+          "buildTarget": "codex-utils-hia-native",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "hia/supervisor_lifecycle.hepta",
-          "symbol": "fn f0("
+          "symbol": "fn f0(",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-utils-hia-native::supervisor_lifecycle",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-supervisor/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "supervisor-lifecycle",
+            "module": "supervisor_lifecycle",
+            "bridge": "codex-rs/utils/hia-native/src/supervisor_lifecycle.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "28f2d356f72dd0ddbe1437096ea0fcc19d1eb5f712dbd6e9df87e383d6c35f01",
+            "bridgeSha256": "f73892477e628dea7049b2282a3d44a6e389d6516f47bc32d881e715cb2b3e8e",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         }
       ],
       "tests": [
@@ -137,7 +178,12 @@
         },
         {
           "path": "hia/tests/test_supervisor_restart_abi.py",
-          "kind": "original_rust_oracle_native_symbols_and_full_buffer_differential"
+          "kind": "original_rust_oracle_native_symbols_and_full_buffer_differential",
+          "command": "python3 hia/tests/test_supervisor_restart_abi.py --library-dir <fresh-native-build> --build-profile current-locked --rustc <pinned-rustc-1.96.0> --report <fresh-report>",
+          "workingDirectory": ".",
+          "prerequisites": [
+            "Use the original pinned Rust 1.96.0 toolchain and a fresh report path; native ABI commands require the complete current-locked build and its original admission receipts."
+          ]
         },
         {
           "path": "codex-rs/hepta-supervisor/src/lifecycle_transition_tests.rs",
@@ -146,23 +192,42 @@
         },
         {
           "path": "codex-rs/hepta-supervisor/src/exit_finalization_tests.rs",
-          "kind": "original_exit_cleanup_retry_and_terminal_identity"
+          "kind": "original_exit_cleanup_retry_and_terminal_identity",
+          "command": "just test --locked -p codex-hepta-supervisor --lib",
+          "workingDirectory": "codex-rs"
         },
         {
           "path": "codex-rs/hepta-supervisor/src/fenced_termination_tests.rs",
-          "kind": "original_fenced_kill_retry_without_health_or_respawn"
+          "kind": "original_fenced_kill_retry_without_health_or_respawn",
+          "command": "just test --locked -p codex-hepta-supervisor --lib",
+          "workingDirectory": "codex-rs"
         },
         {
           "path": "hia/tests/test_supervisor_lifecycle_abi.py",
-          "kind": "frozen_complete_original_tick_effect_oracle_full_u64_and_native_buffer_differential"
+          "kind": "frozen_complete_original_tick_effect_oracle_full_u64_and_native_buffer_differential",
+          "command": "python3 hia/tests/test_supervisor_lifecycle_abi.py --library-dir <fresh-native-build> --build-profile current-locked --rustc <pinned-rustc-1.96.0> --report <fresh-report>",
+          "workingDirectory": ".",
+          "prerequisites": [
+            "Use the original pinned Rust 1.96.0 toolchain and a fresh report path; native ABI commands require the complete current-locked build and its original admission receipts."
+          ]
         },
         {
           "path": "hia/tests/test_supervisor_lifecycle_recovery.py",
-          "kind": "current_owner_methods_scripted_abi_failure_recovery"
+          "kind": "current_owner_methods_scripted_abi_failure_recovery",
+          "command": "python3 hia/tests/test_supervisor_lifecycle_recovery.py --rustc <pinned-rustc-1.96.0> --report <fresh-report>",
+          "workingDirectory": ".",
+          "prerequisites": [
+            "Use the original pinned Rust 1.96.0 toolchain and a fresh report path; native ABI commands require the complete current-locked build and its original admission receipts."
+          ]
         },
         {
           "path": "hia/tests/supervisor_lifecycle_recovery_driver.rs",
-          "kind": "single_consumption_terminal_driver_and_counting_effect_seams"
+          "kind": "single_consumption_terminal_driver_and_counting_effect_seams",
+          "command": "python3 hia/tests/test_supervisor_lifecycle_recovery.py --rustc <pinned-rustc-1.96.0> --report <fresh-report>",
+          "workingDirectory": ".",
+          "prerequisites": [
+            "Use the original pinned Rust 1.96.0 toolchain and a fresh report path; native ABI commands require the complete current-locked build and its original admission receipts."
+          ]
         }
       ],
       "sourceSemantics": "Consumes exact Agentd/process observations under the active generation, requires critical-store/revocation-baseline/required-port/admission readiness before Running, fences stale processes, and advances bounded durable restart/recovery state without inferring task success. With the hia-native feature, the shared restart claim delegates only its pure claim decision and exponential-backoff calculation through the registered supervisor_restart HIA entry. The existing Rust owner reads the clock and durable journal, preserves pending replay and first-error ordering, and alone publishes the resulting restart state. With hia-native, the main Agent tick also delegates owned-exit continuation, generation fencing, observed lifecycle actions, exit lifecycle/fence results and pending-restart eligibility to the registered supervisor_lifecycle HIA entry. The typed adapter rejects a state-inconsistent returned action before that action can perform effects, without choosing an alternative action or falling back to Rust selection. The existing Rust owner retains exact process handles, single-writer slots, clock comparisons, fleet CAS, Matrix companion state, lease cleanup and restart/release journals, and executes the original ordered effects and errors. This is a production decision slice and does not establish full Supervisor ownership migration. Lifecycle ABI refusals and malformed replies return typed errors through the existing slot-restoration path. The native-feature slot retains a consumed terminal observation and its exact pending admission request, retries that admission before polling again, and uses the successful retry tick for restart backoff while preserving the original cleanup and restart-fault ordering.",
@@ -170,7 +235,7 @@
       "nativeSymbol": "pub fn tick(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "drain",
@@ -199,7 +264,7 @@
       "nativeSymbol": "pub fn drain(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "stop_instance",
@@ -223,7 +288,7 @@
       "nativeSymbol": "pub fn stop(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "kill_instance",
@@ -247,7 +312,7 @@
       "nativeSymbol": "pub fn kill(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "restart_instance",
@@ -263,30 +328,51 @@
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
           "symbol": "pub fn claim_restart(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/restart_calculation.rs",
           "symbol": "pub(super) fn claim_plan(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/hepta-supervisor/src/restart_calculation_native.rs",
           "symbol": "pub(super) fn decide(",
-          "buildTarget": "codex-hepta-supervisor"
+          "buildTarget": "codex-hepta-supervisor",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "codex-rs/utils/hia-native/src/supervisor_restart.rs",
           "symbol": "pub fn supervisor_restart(",
-          "buildTarget": "codex-utils-hia-native"
+          "buildTarget": "codex-utils-hia-native",
+          "ownerModule": "runtime.supervisor"
         },
         {
           "role": "source_declaration",
           "path": "hia/supervisor_restart.hepta",
-          "symbol": "fn f0("
+          "symbol": "fn f0(",
+          "ownerModule": "runtime.supervisor",
+          "buildTarget": "codex-utils-hia-native::supervisor_restart",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-supervisor/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "supervisor-restart",
+            "module": "supervisor_restart",
+            "bridge": "codex-rs/utils/hia-native/src/supervisor_restart.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "697b147b36328078355a74703d5a949a3613c41e06e68c4cbc31cf74bbb9b79e",
+            "bridgeSha256": "8fde990c64c671ab7b348ff11c8acb3b4a6632203e5af4fb91bbf5072de8027e",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         }
       ],
       "tests": [
@@ -312,7 +398,12 @@
         },
         {
           "path": "hia/tests/test_supervisor_restart_abi.py",
-          "kind": "original_rust_oracle_native_symbols_and_full_buffer_differential"
+          "kind": "original_rust_oracle_native_symbols_and_full_buffer_differential",
+          "command": "python3 hia/tests/test_supervisor_restart_abi.py --library-dir <fresh-native-build> --build-profile current-locked --rustc <pinned-rustc-1.96.0> --report <fresh-report>",
+          "workingDirectory": ".",
+          "prerequisites": [
+            "Use the original pinned Rust 1.96.0 toolchain and a fresh report path; native ABI commands require the complete current-locked build and its original admission receipts."
+          ]
         }
       ],
       "sourceSemantics": "Restarts the current admitted release under generation fencing; automatic crash restarts are separately bounded by the durable restart window/backoff record. With the hia-native feature, the shared restart claim delegates only its pure claim decision and exponential-backoff calculation through the registered supervisor_restart HIA entry. The existing Rust owner reads the clock and durable journal, preserves pending replay and first-error ordering, and alone publishes the resulting restart state.",
@@ -320,7 +411,7 @@
       "nativeSymbol": "pub fn restart(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "load_next",
@@ -354,7 +445,7 @@
       "nativeSymbol": "pub fn upgrade(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "rollback_release",
@@ -378,7 +469,7 @@
       "nativeSymbol": "pub fn rollback(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "signed_upgrade",
@@ -412,7 +503,7 @@
       "nativeSymbol": "pub fn apply_production_grant(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "signed_rollback",
@@ -446,7 +537,7 @@
       "nativeSymbol": "pub fn apply_production_grant(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "designOperation": "reconcile_signed_intent",
@@ -480,7 +571,7 @@
       "nativeSymbol": "pub fn resolve_production_recovery(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "sourceBlob": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     }
   ],
   "repositoryControlledGaps": [],
@@ -566,54 +657,72 @@
     "hia/tests/test_supervisor_restart_abi.py",
     "hia/tests/test_supervisor_test_support.py",
     "hia/toolchain.json",
-    "hia/validate.py"
+    "hia/validate.py",
+    "hia/cargo_build.rs",
+    "hia/cargo_fd_build.rs",
+    "hia/cargo_fd_elf.rs",
+    "hia/cargo_native_archive.rs",
+    "hia/cargo_native_elf_naming.rs",
+    "hia/cargo_native_elf_remainders.rs",
+    "hia/cargo_native_elf_shared.rs",
+    "hia/cargo_native_elf_shared_fd.rs",
+    "hia/cargo_native_fd_link_receipt.rs",
+    "hia/cargo_native_link_receipt.rs",
+    "hia/cargo_native_producer.rs",
+    "hia/cargo_native_source_batches.rs",
+    "hia/cargo_native_source_transport.rs",
+    "hia/cargo_owned_build.rs",
+    "hia/cargo_owned_object.rs",
+    "hia/cargo_sqlite_durable_session_v6.rs",
+    "hia/cargo_sqlite_owned_resource_v7.rs"
   ],
   "observedAtHead": {
-    "commit": "a39ace58e9be4a913c2156dc17e9b9a358549f24",
-    "tree": "0ad5201292f74a5e97547a18ecb59922efe579c2"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d",
+    "interpretation": "final exact repository-controlled source observation for runtime.supervisor convergence: typed Agentd drain and admitted-handler barrier, durable automation classification, production unsigned-release denial when a verifier is configured, unified release transaction/re-admission, transition-aware signed terminal recovery, durable bounded explicit and automatic restart semantics, expanded readiness gates, and recovery hydration that preserves durable authority state across process faults. Product activation, deployed trust roots, target-host qualification and independent acceptance remain external."
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "mappingSourceIdentityMode": "exact_blob",
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+      "object": "3224fae78fe9ea748653215e9b85535d4c9a31e0"
     },
     {
       "path": "codex-rs/Cargo.toml",
-      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+      "object": "76dd1866f85108783746b8e80663dca48b04487d"
     },
     {
       "path": "codex-rs/app-server",
-      "object": "28d2f7d3d6f7542f700cb7cc97b5162c84782fcb"
+      "object": "acd42db8b30d9d48c91dad72f04c9c114e884f6f"
     },
     {
       "path": "codex-rs/hepta-agent-protocol",
-      "object": "48d1967c21998d7063c1e6b74c0bd65ae79ba2d9"
+      "object": "6e324ef3bc610c4dbf6e62c7a5e235ac0c30d2cc"
     },
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "850740789943e02d71c6fffb4a8141305ab4ffbb"
+      "object": "90fdaa7ffd959a51d910736fe4036af70f200e99"
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "a85cbf254e09435ecf230fad859908f80621fafc"
+      "object": "d1ec5135d756e70b76a1514e299034e2e8aa0112"
     },
     {
       "path": "codex-rs/hepta-fleet",
-      "object": "ee9828e39f792e02a5b09f7bc793ddc447756df9"
+      "object": "8baaafa079a9891e63be6c6aa514d494b930e55b"
     },
     {
       "path": "codex-rs/hepta-supervisor",
-      "object": "072876c584a7a69cb3191b226225cf4958545046"
+      "object": "cc37961c3871f7e66fc68caa98677c0880e0f136"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/exit_finalization_tests.rs",
-      "object": "65bfca10d48e95f9550b87e7efc9294467a7b263"
+      "object": "c84704782fc5a464f2b5e0007130dc8db8f33627"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/fenced_termination_tests.rs",
-      "object": "08a49c81efa0599906683f4c6e02fe41cdfb83ef"
+      "object": "7c5abd72e093ece4c4f7857fd094fb289c9f506b"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/lifecycle_transition.rs",
@@ -625,11 +734,11 @@
     },
     {
       "path": "codex-rs/hepta-supervisor/src/release_transaction.rs",
-      "object": "6279e88abfe61e8ba1203814a557b5ea29ae099c"
+      "object": "d7bb0ad96e394ed89487aad1a6190fbc0e973658"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
-      "object": "2aafde1fd2d9bca14c2ef0b9849761ea008a8a02"
+      "object": "e67da7dc35e30cf925b287be1634e65ad33fff45"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/restart_budget_calculation_tests.rs",
@@ -653,23 +762,23 @@
     },
     {
       "path": "codex-rs/hepta-supervisor/src/signed_authority.rs",
-      "object": "eaa8e2442e25fda6d85307042e0577b39acfb44b"
+      "object": "81f64743f2213a2acbcd90259517607e2198e153"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
-      "object": "076ff2581912f8c1434e3c1d1681f075307a8391"
+      "object": "b33ab278dd559c86b93f352a31374fd3df9e57d6"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
-      "object": "7794d737b92dd3c714bdfa4022152c1a27e738d6"
+      "object": "4a87424c4900981d0a9ae3055a6f948713dcd4db"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/tick_native.rs",
-      "object": "86684acfa0fc7f08c887badb97f8be3758b3b630"
+      "object": "58566e82e85d358d064e9f8908dfd15f28cb38e7"
     },
     {
       "path": "codex-rs/hepta-supervisor/src/unix_tests.rs",
-      "object": "766362baec91f72bc6938c09e90c3ddddbd1f4d6"
+      "object": "d399446accaa93e54ce684371137b798d0b45af1"
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
@@ -694,6 +803,74 @@
     {
       "path": "docs/modules/runtime.supervisor/TECHNICAL.md",
       "object": "c6b95fff320a4d5b615ba223b5f41aa2201cb728"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "object": "3dd73ee702936c4ef8802aaf782bfd034b20940a"
+    },
+    {
+      "path": "hia/cargo_fd_build.rs",
+      "object": "f4283897a4a4139552b3e524cf225b29d97a5b2b"
+    },
+    {
+      "path": "hia/cargo_fd_elf.rs",
+      "object": "df640bc6a62f851bfb26a4f2c292b0ebb5765db5"
+    },
+    {
+      "path": "hia/cargo_native_archive.rs",
+      "object": "9f17f473f08149e06eadd1fdc906ef018d19f6a5"
+    },
+    {
+      "path": "hia/cargo_native_elf_naming.rs",
+      "object": "e74a054e6715878c54125d4f1ac9abcf627d5e0c"
+    },
+    {
+      "path": "hia/cargo_native_elf_remainders.rs",
+      "object": "d106e1ff6089f0db62ba999673223cf1a41af4f4"
+    },
+    {
+      "path": "hia/cargo_native_elf_shared.rs",
+      "object": "5912c8395489a977e79e94cc16b29030377bc129"
+    },
+    {
+      "path": "hia/cargo_native_elf_shared_fd.rs",
+      "object": "43bc424ed4235eeefb3fa8195ac79d7716a827ce"
+    },
+    {
+      "path": "hia/cargo_native_fd_link_receipt.rs",
+      "object": "aabd002496fdd4f17876293d04d52a172359cb6d"
+    },
+    {
+      "path": "hia/cargo_native_link_receipt.rs",
+      "object": "9ee352680702ff6f9025fb49fdade1d16757f706"
+    },
+    {
+      "path": "hia/cargo_native_producer.rs",
+      "object": "a4ba7f5606c5ac3770e02162ef9b8a4aae8088fb"
+    },
+    {
+      "path": "hia/cargo_native_source_batches.rs",
+      "object": "5ddedd9b0239d2060919190ae9e80bc280bb4b00"
+    },
+    {
+      "path": "hia/cargo_native_source_transport.rs",
+      "object": "01c8236ee9daf9700bd6d12b9b88643663af925a"
+    },
+    {
+      "path": "hia/cargo_owned_build.rs",
+      "object": "e91242f634e9e7d545854517f400ca4451b881be"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "object": "ae1a5318bc0e4a6f5b2f24a81c4b61cd3fbe7fc2"
+    },
+    {
+      "path": "hia/cargo_sqlite_durable_session_v6.rs",
+      "object": "40f41881cce803a47d72322be54a37ed02d7f517"
+    },
+    {
+      "path": "hia/cargo_sqlite_owned_resource_v7.rs",
+      "object": "2dcc6ebd1aff3bfab2f95a7bc7f4543b825adb77"
     },
     {
       "path": "hia/joint_module_roles.json",

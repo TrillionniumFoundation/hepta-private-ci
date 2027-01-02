@@ -75,7 +75,6 @@ use rmcp::transport::StreamableHttpService;
 use rmcp::transport::streamable_http_server::session::local::LocalSessionManager;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use test_case::test_case;
 use tokio::net::TcpListener;
 use tokio::task::JoinHandle;
@@ -310,7 +309,7 @@ async fn mcp_server_strict_auto_review(scenario: Review) -> Result<()> {
 async fn openai_form_capability_follows_the_turn_starting_connection() -> Result<()> {
     let (responses_server, response_mock, apps_server_url, apps_server_handle) =
         start_elicitation_services(ElicitationScenario::OpenAiForm).await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config_toml(codex_home.path(), &responses_server.uri(), &apps_server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -638,7 +637,7 @@ impl ElicitationRoundTripFixture {
     ) -> Result<Self> {
         let (responses_server, response_mock, apps_server_url, apps_server_handle) =
             start_elicitation_services(scenario).await?;
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         write_config_toml(codex_home.path(), &responses_server.uri(), &apps_server_url)?;
         let strict = if let ElicitationScenario::Strict(strict) = scenario {
             Some(strict)

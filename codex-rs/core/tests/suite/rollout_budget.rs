@@ -7,6 +7,7 @@ use codex_protocol::protocol::CodexErrorInfo;
 use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::Op;
 use codex_protocol::user_input::UserInput;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::responses::ResponsesRequest;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -16,7 +17,6 @@ use core_test_support::responses::ev_response_created;
 use core_test_support::responses::mount_sse_once_match;
 use core_test_support::responses::mount_sse_sequence;
 use core_test_support::responses::sse;
-use core_test_support::responses::sse_response;
 use core_test_support::responses::start_mock_server;
 use core_test_support::skip_if_no_network;
 use core_test_support::test_codex::test_codex;
@@ -26,9 +26,6 @@ use serde_json::json;
 use std::time::Duration;
 use test_case::test_case;
 use tokio::time::timeout;
-use wiremock::Mock;
-use wiremock::matchers::method;
-use wiremock::matchers::path_regex;
 
 const MULTI_AGENT_V2_NAMESPACE: &str = "collaboration";
 
@@ -67,7 +64,7 @@ async fn adds_weighted_initial_and_threshold_reminders(
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let responses = mount_sse_sequence(
         &server,
         vec![
@@ -92,7 +89,8 @@ async fn adds_weighted_initial_and_threshold_reminders(
         ],
     )
     .await;
-    let test = test_codex()
+    let test = server
+        .test_codex()
         .with_config(|config| {
             config.rollout_budget = Some(RolloutBudgetConfig {
                 sampling_token_weight: 2.0,
@@ -193,7 +191,12 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     .to_string();
     mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| wire_request_contains(request, ROOT_PROMPT),
+        |request: &wiremock::Request| {
+            !request.headers.contains_key("x-openai-subagent")
+                && wire_request_contains(request, ROOT_PROMPT)
+                && !wire_request_contains(request, SPAWN_CALL_ID)
+                && !wire_request_contains(request, FOLLOW_UP_PROMPT)
+        },
         sse(vec![
             ev_response_created("root-1"),
             ev_function_call_with_namespace(
@@ -206,56 +209,70 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
         ]),
     )
     .await;
-    // Count responses actually served, not requests seen by an early matcher.
-    let child_response = Mock::given(method("POST"))
-        .and(path_regex(".*/responses$"))
-        .and(|request: &wiremock::Request| {
-            request.body_json::<serde_json::Value>().is_ok_and(|body| {
-                body["input"].as_array().is_some_and(|items| {
-                    items.iter().any(|item| {
-                        item["type"] == "agent_message"
-                            && item["content"].as_array().is_some_and(|content| {
-                                content
-                                    .iter()
-                                    .any(|part| part["encrypted_content"] == CHILD_PROMPT)
-                            })
-                    })
+    let is_child_request = |request: &wiremock::Request| {
+        if !request.headers.contains_key("x-openai-subagent") {
+            return false;
+        }
+        request.body_json::<serde_json::Value>().is_ok_and(|body| {
+            body["input"].as_array().is_some_and(|items| {
+                items.iter().any(|item| {
+                    item["type"] == "agent_message"
+                        && item["content"].as_array().is_some_and(|content| {
+                            content
+                                .iter()
+                                .any(|part| part["encrypted_content"] == CHILD_PROMPT)
+                        })
                 })
             })
         })
-        .respond_with(sse_response(sse(vec![
+    };
+    mount_sse_once_match(
+        &server,
+        is_child_request,
+        sse(vec![
             ev_response_created("child-1"),
+            ev_assistant_message("child-1-message", "child completed"),
             ev_completed_with_tokens("child-1", /*total_tokens*/ 30),
-        ])))
-        .up_to_n_times(/*n*/ 1)
-        .expect(/*r*/ 1)
-        .mount_as_scoped(&server)
-        .await;
+        ]),
+    )
+    .await;
     // The parent can receive a child completion notice before issuing this
     // request. Match the parent tool result, not the absence of agent messages.
-    let parent_continuation = Mock::given(method("POST"))
-        .and(path_regex(".*/responses$"))
-        .and(|request: &wiremock::Request| {
-            request.body_json::<serde_json::Value>().is_ok_and(|body| {
-                body["input"].as_array().is_some_and(|items| {
-                    items.iter().any(|item| {
-                        item["type"] == "function_call_output" && item["call_id"] == SPAWN_CALL_ID
-                    })
+    let is_parent_continuation = |request: &wiremock::Request| {
+        if request.headers.contains_key("x-openai-subagent")
+            || wire_request_contains(request, FOLLOW_UP_PROMPT)
+        {
+            return false;
+        }
+        request.body_json::<serde_json::Value>().is_ok_and(|body| {
+            body["input"].as_array().is_some_and(|items| {
+                items.iter().any(|item| {
+                    item["type"] == "function_call_output" && item["call_id"] == SPAWN_CALL_ID
                 })
             })
         })
-        .respond_with(sse_response(sse(vec![
+    };
+    mount_sse_once_match(
+        &server,
+        is_parent_continuation,
+        sse(vec![
             ev_response_created("root-2"),
+            ev_assistant_message("root-2-message", "parent completed"),
             ev_completed_with_tokens("root-2", /*total_tokens*/ 10),
-        ])))
-        .up_to_n_times(/*n*/ 1)
-        .expect(/*r*/ 1)
-        .mount_as_scoped(&server)
-        .await;
+        ]),
+    )
+    .await;
     let follow_up = mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| wire_request_contains(request, FOLLOW_UP_PROMPT),
-        sse(vec![ev_response_created("root-3"), ev_completed("root-3")]),
+        |request: &wiremock::Request| {
+            !request.headers.contains_key("x-openai-subagent")
+                && wire_request_contains(request, FOLLOW_UP_PROMPT)
+        },
+        sse(vec![
+            ev_response_created("root-3"),
+            ev_assistant_message("root-3-message", "remaining budget reported"),
+            ev_completed("root-3"),
+        ]),
     )
     .await;
 
@@ -284,8 +301,29 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     .await;
     test.submit_turn(FOLLOW_UP_PROMPT).await?;
 
-    drop(child_response);
-    drop(parent_continuation);
+    let received = server.received_requests().await.expect("request recording");
+    assert_eq!(
+        received
+            .iter()
+            .filter(|request| is_child_request(request))
+            .count(),
+        1,
+    );
+    assert_eq!(
+        received
+            .iter()
+            .filter(|request| is_parent_continuation(request))
+            .count(),
+        1,
+    );
+    assert_eq!(
+        received
+            .iter()
+            .filter(|request| wire_request_contains(request, FOLLOW_UP_PROMPT))
+            .count(),
+        1,
+        "the follow-up should not retry",
+    );
     let requests = follow_up
         .requests()
         .into_iter()

@@ -225,6 +225,7 @@ pub fn verify_decision_replay_bindings_v1(
                 ));
             }
             LedgerEvent::RetrievalAssignment(_)
+            | LedgerEvent::RetrievalPrepared(_)
             | LedgerEvent::Outcome(_)
             | LedgerEvent::Credit(_)
             | LedgerEvent::PromptDelivery(_)

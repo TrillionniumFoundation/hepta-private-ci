@@ -54,7 +54,15 @@ pub struct SemanticRiskEstimateV1 {
 pub struct OutputPortfolioCandidateV1 {
     pub candidate_id: StableId,
     pub candidate_digest: Digest32,
+    /// Objective-specific utility/risk cannot be reused just because an
+    /// encoder produced the same immutable feature bytes.
+    pub objective_digest: Digest32,
     pub snapshot_digest: Digest32,
+    /// Source fence of the Cell proposal. Matching feature bytes do not
+    /// authorize reusing a proposal across generations.
+    pub generation: Generation,
+    /// Exact encoder artifact that produced this Cell proposal.
+    pub encoder_digest: Digest32,
     /// Exact codec/vocabulary/latent geometry, phase and denoising schedule
     /// contract for composing directions. Distinct heads may share a snapshot
     /// without sharing a valid output coordinate space.
@@ -120,13 +128,19 @@ pub enum OutputPortfolioDispositionV1 {
     NoChange,
     AdvisorySelection,
 }
-/// Replayable advisory receipt. It deliberately contains no execution token.
+/// Replayable advisory receipt. The selection digest binds all displayed
+/// fields, but does not establish external future-window evidence, execution
+/// authority or a signature. Consumers must independently replay/verify it.
+/// It deliberately contains no execution token.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct OutputPortfolioSelectionReceiptV1 {
     pub objective_digest: Digest32,
     pub generation: Generation,
     pub encoder_digest: Digest32,
     pub snapshot_digest: Digest32,
+    /// Frozen evaluation-window binding carried in the public advisory receipt.
+    /// This is not an independent signature or a proof of real observations.
+    pub future_window_digest: Digest32,
     pub disposition: OutputPortfolioDispositionV1,
     pub allocations: Vec<OutputPortfolioAllocationV1>,
     pub frontier: Vec<OutputPortfolioFrontierPointV1>,

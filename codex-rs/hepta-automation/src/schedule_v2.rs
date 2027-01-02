@@ -982,7 +982,7 @@ mod tests {
             "calendar backlog prompt",
             AutomationSchedule::Once,
             DAY,
-            1,
+            /*created_at_ms*/ 1,
         );
         store
             .create_calendar_task_v2(&draft, schedule, missed_run, AutomationOverlapPolicy::Allow)
@@ -1338,7 +1338,7 @@ mod tests {
             "calendar prompt",
             AutomationSchedule::Once,
             DAY,
-            1,
+            /*created_at_ms*/ 1,
         );
         let task = store
             .create_calendar_task_v2(
@@ -1363,10 +1363,10 @@ mod tests {
         let policy = store
             .set_schedule_policy(
                 task.task_id,
-                1,
+                /*expected_revision*/ 1,
                 AutomationMissedRunPolicy::Coalesce,
                 AutomationOverlapPolicy::Forbid,
-                2,
+                /*now_ms*/ 2,
             )
             .await
             .expect("policy revision");
@@ -1386,7 +1386,12 @@ mod tests {
         replacement.every_days = 2;
         assert_eq!(
             store
-                .replace_calendar_schedule_v2(task.task_id, 2, &replacement, 3)
+                .replace_calendar_schedule_v2(
+                    task.task_id,
+                    /*expected_revision*/ 2,
+                    &replacement,
+                    /*now_ms*/ 3
+                )
                 .await
                 .expect("replace calendar"),
             3

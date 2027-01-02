@@ -22,7 +22,9 @@ use crate::local::test_support::test_config;
 
 #[tokio::test]
 async fn pending_thread_metadata_is_consumed_by_first_metadata_update() {
-    let (_home, store, runtime) = store_with_runtime().await;
+    let (_home, store, runtime) = store_with_runtime()
+        .await
+        .expect("canonical test SQLite home");
     let thread_id = ThreadId::new();
     let pending_patch = staged_model_patch();
 
@@ -58,7 +60,9 @@ async fn pending_thread_metadata_is_consumed_by_first_metadata_update() {
 
 #[tokio::test]
 async fn pending_rollout_compatible_metadata_does_not_deadlock() {
-    let (_home, store, runtime) = store_with_runtime().await;
+    let (_home, store, runtime) = store_with_runtime()
+        .await
+        .expect("canonical test SQLite home");
     let thread_id = ThreadId::new();
 
     store
@@ -102,7 +106,9 @@ async fn pending_rollout_compatible_metadata_does_not_deadlock() {
 
 #[tokio::test]
 async fn pending_rollout_compatible_metadata_is_written_with_observed_update() {
-    let (_home, store, _runtime) = store_with_runtime().await;
+    let (_home, store, _runtime) = store_with_runtime()
+        .await
+        .expect("canonical test SQLite home");
     let thread_id = ThreadId::new();
 
     store
@@ -148,7 +154,9 @@ async fn pending_rollout_compatible_metadata_is_written_with_observed_update() {
 
 #[tokio::test]
 async fn idle_shutdown_clears_pending_thread_metadata_without_materializing() {
-    let (_home, store, runtime) = store_with_runtime().await;
+    let (_home, store, runtime) = store_with_runtime()
+        .await
+        .expect("canonical test SQLite home");
     let thread_id = ThreadId::new();
 
     store
@@ -172,7 +180,9 @@ async fn idle_shutdown_clears_pending_thread_metadata_without_materializing() {
 
 #[tokio::test]
 async fn discarding_live_thread_clears_pending_metadata() {
-    let (_home, store, _runtime) = store_with_runtime().await;
+    let (_home, store, _runtime) = store_with_runtime()
+        .await
+        .expect("canonical test SQLite home");
     let thread_id = ThreadId::new();
 
     store
@@ -190,7 +200,10 @@ async fn discarding_live_thread_clears_pending_metadata() {
 #[tokio::test]
 async fn pending_thread_metadata_requires_state_db() {
     let home = TempDir::new().expect("temp dir");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let err = store
         .stage_pending_thread_metadata(ThreadId::new(), staged_model_patch())
@@ -205,7 +218,9 @@ async fn pending_thread_metadata_requires_state_db() {
 
 #[tokio::test]
 async fn pending_thread_metadata_rejects_rollout_path() {
-    let (home, store, _runtime) = store_with_runtime().await;
+    let (home, store, _runtime) = store_with_runtime()
+        .await
+        .expect("canonical test SQLite home");
 
     let err = store
         .stage_pending_thread_metadata(
@@ -224,13 +239,13 @@ async fn pending_thread_metadata_rejects_rollout_path() {
     ));
 }
 
-async fn store_with_runtime() -> (
+async fn store_with_runtime() -> std::io::Result<(
     TempDir,
     Arc<LocalThreadStore>,
     Arc<codex_state::StateRuntime>,
-) {
+)> {
     let home = TempDir::new().expect("temp dir");
-    let config = test_config(home.path());
+    let config = test_config(home.path())?;
     let runtime = codex_state::StateRuntime::init(
         config.sqlite.clone(),
         config.default_model_provider_id.clone(),
@@ -238,7 +253,7 @@ async fn store_with_runtime() -> (
     .await
     .expect("state db should initialize");
     let store = Arc::new(LocalThreadStore::new(config, Some(runtime.clone())));
-    (home, store, runtime)
+    Ok((home, store, runtime))
 }
 
 async fn assert_pending_metadata_consumed(store: &LocalThreadStore, thread_id: ThreadId) {

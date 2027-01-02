@@ -362,7 +362,12 @@ fn existing_outer_errors_still_precede_the_pure_validator() {
         );
         std::fs::set_permissions(&fixture.path, std::fs::Permissions::from_mode(0o600)).unwrap();
     }
-    control.journal_bytes = 48 * 1024 * 1024 + 1;
+    // A new Native identity funds the precise terminal liability alongside
+    // every retained family; it does not acquire an extra archival allowance.
+    let limit = super::super::super::MAX_JOURNAL_BYTES
+        - super::super::TERMINAL_HEADROOM_BYTES
+        - control.all_reserved_bytes().unwrap();
+    control.journal_bytes = limit + 1;
     assert_eq!(
         control.reserve_native(invalid.clone(), /*maximum_in_flight*/ 1),
         Err(Error::CapacityExceeded)
@@ -372,6 +377,26 @@ fn existing_outer_errors_still_precede_the_pure_validator() {
         control.reserve_native(invalid.clone(), /*maximum_in_flight*/ 1),
         Err(Error::InvalidIdentity("native request"))
     );
+    // Even at that pure-admission boundary the actual Reserve event must fit;
+    // the temporary next state is never installed after an append rejection.
+    assert_eq!(
+        control.reserve_native(request(), /*maximum_in_flight*/ 1),
+        Err(Error::CapacityExceeded)
+    );
+    assert!(control.native.records.is_empty());
+    assert_eq!(control.native.active_reservations, 0);
+    assert_eq!(control.native.maximum_in_flight, None);
+    assert_eq!(control.journal_bytes, limit);
+    assert_eq!(control.all_reserved_bytes().unwrap(), 0);
+    assert_eq!(snapshot(&control), b"");
+    assert!(!control.poisoned);
+    control.journal_bytes = u64::MAX;
+    assert_eq!(
+        control.reserve_native(invalid.clone(), /*maximum_in_flight*/ 1),
+        Err(Error::ArithmeticOverflow)
+    );
+    assert!(control.native.records.is_empty());
+    assert_eq!(snapshot(&control), b"");
     control.journal_bytes = 0;
     control
         .reserve_native(request(), /*maximum_in_flight*/ 1)

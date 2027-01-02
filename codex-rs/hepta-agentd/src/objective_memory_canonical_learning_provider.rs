@@ -42,10 +42,9 @@ fn invalid(error: impl std::fmt::Display) -> AgentdError {
 impl AgentdIntelligenceInvocationProviderV1 for PolicyProvider {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        self.inner.build(identity, record)
+        self.inner.build(published)
     }
 
     fn memory_turn_input_from_admitted(
@@ -126,7 +125,11 @@ impl AgentdIntelligenceInvocationProviderV1 for PolicyProvider {
                     runtime: &runtime_evidence,
                 },
                 objective.record().snapshot.run_id.clone(),
-                value.request.snapshot.digest(),
+                crate::agentd_intelligence_decision_snapshot_digest_v1(
+                    objective.record(),
+                    value.request.snapshot.digest(),
+                )
+                .map_err(invalid)?,
                 crate::authbus_ingress::now_ms()?,
             )
             .map_err(invalid)?;

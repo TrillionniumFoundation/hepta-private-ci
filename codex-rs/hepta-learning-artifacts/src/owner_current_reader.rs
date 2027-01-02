@@ -25,13 +25,16 @@ use super::MAX_HEAD_RECORDS;
 use super::MAX_SMALL_RECORD_BYTES;
 use super::SignedCurrentArtifactHeadV1;
 use super::VerifiedCurrentArtifactHeadV1;
-use super::decode_checkpoint;
 use super::decode_signed_head;
 use super::encode_signed_head;
 use super::open_owner_file;
 use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_current_reader_complete.rs"]
+mod complete;
 
 /// Read the existing owner's CURRENT store without acquiring its writer fence.
 ///
@@ -43,9 +46,49 @@ pub struct ArtifactOwnerCurrentReaderV1 {
     root: PathBuf,
     verifier: ArtifactOwnerVerifierV1,
     required_current_head: SignedCurrentArtifactHeadV1,
+    observation_fence: Option<super::owner_observation::CurrentObservationFenceV1>,
+    #[cfg(target_os = "linux")]
+    complete_withdrawals: Option<crate::DatasetWithdrawalRegistry>,
 }
 
 impl ArtifactOwnerCurrentReaderV1 {
+    /// The original strict observation profile. It requires a canonical root,
+    /// an existing pinned O inode, complete ACK phases and actual file/parent
+    /// synchronization under O. The portable open_existing contract is separate.
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    pub fn open(
+        root: impl AsRef<Path>,
+        trust: ArtifactOwnerTrustV1,
+        required_current_head: SignedCurrentArtifactHeadV1,
+    ) -> Result<Self, ArtifactOwnerHostError> {
+        let root = root.as_ref();
+        if !root.is_absolute()
+            || root.canonicalize()? != root
+            || !fs::symlink_metadata(root)?.is_dir()
+        {
+            return Err(ArtifactOwnerHostError::CurrentObservationFence);
+        }
+        let observation_fence =
+            super::owner_observation::CurrentObservationFenceV1::open_existing(root)?;
+        Ok(Self {
+            root: root.to_owned(),
+            verifier: ArtifactOwnerVerifierV1::new(trust)?,
+            required_current_head,
+            observation_fence: Some(observation_fence),
+            #[cfg(target_os = "linux")]
+            complete_withdrawals: None,
+        })
+    }
+
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    pub fn open(
+        _root: impl AsRef<Path>,
+        _trust: ArtifactOwnerTrustV1,
+        _required_current_head: SignedCurrentArtifactHeadV1,
+    ) -> Result<Self, ArtifactOwnerHostError> {
+        Err(ArtifactOwnerHostError::UnsupportedObservationPlatform)
+    }
+
     pub fn open_existing(
         root: impl AsRef<Path>,
         trust: ArtifactOwnerTrustV1,
@@ -67,41 +110,12 @@ impl ArtifactOwnerCurrentReaderV1 {
             root,
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             required_current_head,
+            observation_fence: None,
+            #[cfg(target_os = "linux")]
+            complete_withdrawals: None,
         };
         reader.store_reader().discover_current_head(now)?;
         Ok(reader)
-    }
-
-    /// Acquire CURRENT using the trusted host clock before and after disk I/O.
-    ///
-    /// Both samples use this owner's signed-head time unit. The final sample
-    /// must not regress, and the same original verifier checks the returned
-    /// head and signer at that time. No earlier view survives an I/O or clock
-    /// error. Final-use consumers still reacquire CURRENT at their own boundary.
-    pub fn current_registry_view_with_clock(
-        &self,
-        mut clock: impl FnMut() -> Result<u64, ArtifactOwnerHostError>,
-    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
-        let before = clock()?;
-        let view = self.current_registry_view(before)?;
-        let after = clock()?;
-        if after < before {
-            return Err(ArtifactOwnerHostError::CurrentHeadContext);
-        }
-        let signed = view.signed_head();
-        let requirement = RegistryHeadRequirementV1 {
-            registry_id: self.verifier.trust.registry_id.clone(),
-            minimum_generation: signed.witness.generation,
-            expected_predecessor_head_digest: signed.witness.predecessor_head_digest,
-            minimum_authority_epoch: self.verifier.trust.minimum_authority_epoch,
-            now: after,
-        };
-        self.verifier.verify_signed_head(
-            signed,
-            &requirement,
-            /*require_current_signer*/ true,
-        )?;
-        Ok(view)
     }
 
     fn store_reader(&self) -> ArtifactOwnerStoreReader<'_> {
@@ -123,11 +137,33 @@ impl ArtifactOwnerCurrentReaderV1 {
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         let store = self.store_reader();
+        let observation = self
+            .observation_fence
+            .as_ref()
+            .map(super::owner_observation::CurrentObservationFenceV1::acquire_bounded)
+            .transpose()?;
+        if let Some(guard) = observation.as_ref() {
+            guard.require_acknowledged(&store)?;
+        }
         for _ in 0..2 {
-            let (view, before) =
-                store.current_registry_view_with_scope(now, ReceiptScope::IndependentReader)?;
+            #[cfg(target_os = "linux")]
+            self.require_complete_profile_floor()?;
+            let (view, before) = store.current_registry_view(now).map_err(|error| {
+                if observation.is_some() && matches!(error, ArtifactOwnerHostError::PathBoundary) {
+                    ArtifactOwnerHostError::CurrentObservationFence
+                } else {
+                    error
+                }
+            })?;
+            #[cfg(target_os = "linux")]
+            let view = self.apply_complete_profile(view, now)?;
             let after = store.discover_current_head(now)?;
             if after.as_ref() == Some(&before) {
+                #[cfg(target_os = "linux")]
+                self.require_complete_profile_floor()?;
+                if let Some(guard) = observation.as_ref() {
+                    guard.validate()?;
+                }
                 return Ok(view);
             }
         }
@@ -135,8 +171,6 @@ impl ArtifactOwnerCurrentReaderV1 {
     }
 }
 
-// The upgraded writer reads revocation receipts only through its retained owner
-// fence. Independent readers retain their separate, read-only CURRENT contract.
 enum ReceiptScope<'a> {
     LiveOwner(&'a LearningArtifactOwnerHost),
     IndependentReader,
@@ -149,23 +183,28 @@ pub(super) struct ArtifactOwnerStoreReader<'a> {
 }
 
 impl ArtifactOwnerStoreReader<'_> {
+    pub(super) fn recovery_required_operations(
+        &self,
+    ) -> Result<Vec<super::ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
+        let mut pending = Vec::new();
+        for operation in super::acknowledgement::checkpoint_operations(self.root)? {
+            let recovered = self
+                .recover_publication(&operation)?
+                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+            if recovered.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+                pending.push(recovered.checkpoint);
+            }
+        }
+        Ok(pending)
+    }
+
     fn current_registry_receipt(
         &self,
         current: &VerifiedCurrentArtifactHeadV1,
         scope: ReceiptScope<'_>,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         let mut matched: Option<RegistrySnapshotReceipt> = None;
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
-            let metadata = fs::symlink_metadata(entry.path())?;
-            if metadata.file_type().is_symlink() || !metadata.is_file() {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
-                continue;
-            }
-            let checkpoint =
-                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+        for checkpoint in super::acknowledgement::checkpoint_entries(self.root)? {
             if phase_code(checkpoint.phase)
                 < phase_code(ArtifactPublicationPhaseV1::RegistryDurable)
             {
@@ -215,7 +254,7 @@ impl ArtifactOwnerStoreReader<'_> {
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
-    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
+    pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
         self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -225,18 +264,6 @@ impl ArtifactOwnerStoreReader<'_> {
     pub(super) fn current_registry_view(
         &self,
         now: u64,
-        owner: &LearningArtifactOwnerHost,
-    ) -> Result<
-        (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
-        ArtifactOwnerHostError,
-    > {
-        self.current_registry_view_with_scope(now, ReceiptScope::LiveOwner(owner))
-    }
-
-    fn current_registry_view_with_scope(
-        &self,
-        now: u64,
-        scope: ReceiptScope<'_>,
     ) -> Result<
         (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
         ArtifactOwnerHostError,
@@ -244,7 +271,25 @@ impl ArtifactOwnerStoreReader<'_> {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let receipt = self.current_registry_receipt(&current, scope)?;
+        let registry = self.registry_at_current(&current, now)?;
+        Ok((registry, current))
+    }
+
+    pub(super) fn registry_at_current(
+        &self,
+        current: &VerifiedCurrentArtifactHeadV1,
+        now: u64,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        self.registry_at_current_with_scope(current, now, ReceiptScope::IndependentReader)
+    }
+
+    fn registry_at_current_with_scope(
+        &self,
+        current: &VerifiedCurrentArtifactHeadV1,
+        now: u64,
+        scope: ReceiptScope<'_>,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let receipt = self.current_registry_receipt(current, scope)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -252,35 +297,36 @@ impl ArtifactOwnerStoreReader<'_> {
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok((
-            VerifiedCurrentRegistryViewV1::new(
-                receipt,
-                registry,
-                current.witness_digest,
-                current.trust_digest,
-                current.signed.clone(),
+        let mut view = VerifiedCurrentRegistryViewV1::new(
+            receipt,
+            registry,
+            current.witness_digest,
+            current.trust_digest,
+            current.signed.clone(),
+        );
+        let signer = self
+            .verifier
+            .head_signers
+            .get(&current.signed.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        view.bind_use_window(
+            crate::VerifiedCurrentRegistryUseWindowV1::from_verified_head(
+                &current.signed.witness,
+                signer,
+                now,
             ),
-            current,
-        ))
+        );
+        Ok(view)
     }
 
     pub(super) fn recover_current_registry(
         &self,
         now: u64,
-        owner: &LearningArtifactOwnerHost,
     ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
         let Some(current) = self.discover_current_head(now)? else {
             return Ok(ArtifactRegistry::new());
         };
-        self.recover_registry_at_verified_head(&current, owner)
-    }
-
-    pub(super) fn recover_registry_at_verified_head(
-        &self,
-        current: &VerifiedCurrentArtifactHeadV1,
-        owner: &LearningArtifactOwnerHost,
-    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
-        let receipt = self.current_registry_receipt(current, ReceiptScope::LiveOwner(owner))?;
+        let receipt = self.current_registry_receipt(&current, ReceiptScope::IndependentReader)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -309,31 +355,59 @@ impl ArtifactOwnerStoreReader<'_> {
         Ok(self.discover_head_chain(now)?.pop())
     }
 
-    /// Resolve a historical snapshot only inside the complete, presently valid
-    /// CURRENT chain. The independently retained floor applies to this lookup
-    /// too; a signed but detached head is never sufficient recovery authority.
-    pub(super) fn verified_registry_head(
-        &self,
-        head_digest: Digest32,
-        now: u64,
-    ) -> Result<VerifiedCurrentArtifactHeadV1, ArtifactOwnerHostError> {
-        let chain = self.discover_head_chain(now)?;
-        if let Some(anchor) = self.required_current_head {
-            self.enforce_required_current_head(anchor, chain.last())?;
-        }
-        chain
-            .into_iter()
-            .find(|head| head.signed.witness.head_digest == head_digest)
-            .ok_or(ArtifactOwnerHostError::CurrentHeadContext)
+    pub(super) fn signed_head_record_path(&self, signed: &SignedCurrentArtifactHeadV1) -> PathBuf {
+        self.root.join("heads").join(format!(
+            "{}-{}.head",
+            signed.witness.generation.get(),
+            Digest32::of_bytes(&signed.signing_bytes())
+        ))
     }
 
+    fn enforce_required_current_head(
+        &self,
+        anchor: &SignedCurrentArtifactHeadV1,
+        latest: Option<&VerifiedCurrentArtifactHeadV1>,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let requirement = RegistryHeadRequirementV1 {
+            registry_id: self.verifier.trust.registry_id.clone(),
+            minimum_generation: anchor.witness.generation,
+            expected_predecessor_head_digest: anchor.witness.predecessor_head_digest,
+            minimum_authority_epoch: self.verifier.trust.minimum_authority_epoch,
+            now: anchor.witness.issued_at,
+        };
+        self.verifier.verify_signed_head(
+            anchor,
+            &requirement,
+            /*require_current_signer*/ false,
+        )?;
+        let path = self.signed_head_record_path(anchor);
+        if !path.is_file()
+            || read_small_record(&path, MAX_SMALL_RECORD_BYTES)? != encode_signed_head(anchor)
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadRollback);
+        }
+        let latest = latest.ok_or(ArtifactOwnerHostError::CurrentHeadRollback)?;
+        if latest.signed.witness.generation < anchor.witness.generation
+            || (latest.signed.witness.generation == anchor.witness.generation
+                && latest.signed.witness.head_digest != anchor.witness.head_digest)
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadRollback);
+        }
+        Ok(())
+    }
+}
+
+impl ArtifactOwnerStoreReader<'_> {
     fn discover_head_chain(
         &self,
         now: u64,
     ) -> Result<Vec<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
         let mut records = Vec::new();
-        for entry in fs::read_dir(self.root.join("heads"))? {
-            if records.len() >= MAX_HEAD_RECORDS {
+        for (index, entry) in fs::read_dir(self.root.join("heads"))?
+            .take(MAX_HEAD_RECORDS + 1)
+            .enumerate()
+        {
+            if index >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
             let entry = entry?;
@@ -424,45 +498,101 @@ impl ArtifactOwnerStoreReader<'_> {
         Ok(chain)
     }
 
-    pub(super) fn signed_head_record_path(&self, signed: &SignedCurrentArtifactHeadV1) -> PathBuf {
-        self.root.join("heads").join(format!(
-            "{}-{}.head",
-            signed.witness.generation.get(),
-            Digest32::of_bytes(&signed.signing_bytes())
-        ))
+    pub(super) fn verified_registry_head(
+        &self,
+        head_digest: Digest32,
+        now: u64,
+    ) -> Result<VerifiedCurrentArtifactHeadV1, ArtifactOwnerHostError> {
+        let chain = self.discover_head_chain(now)?;
+        if let Some(anchor) = self.required_current_head {
+            self.enforce_required_current_head(anchor, chain.last())?;
+        }
+        chain
+            .into_iter()
+            .find(|head| head.signed.witness.head_digest == head_digest)
+            .ok_or(ArtifactOwnerHostError::CurrentHeadContext)
     }
 
-    fn enforce_required_current_head(
+    pub(super) fn recover_registry_at_verified_head(
         &self,
-        anchor: &SignedCurrentArtifactHeadV1,
-        latest: Option<&VerifiedCurrentArtifactHeadV1>,
-    ) -> Result<(), ArtifactOwnerHostError> {
+        current: &VerifiedCurrentArtifactHeadV1,
+        owner: &LearningArtifactOwnerHost,
+    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
+        let receipt = self.current_registry_receipt(current, ReceiptScope::LiveOwner(owner))?;
+        let registry = read_registry_snapshot(
+            open_owner_file(&self.registry_snapshot_path(receipt))?,
+            receipt,
+        )?;
+        if registry.snapshot().head_digest != current.signed.witness.head_digest {
+            return Err(ArtifactOwnerHostError::CurrentHeadConflict);
+        }
+        Ok(registry)
+    }
+
+    pub(super) fn current_registry_view_for_owner(
+        &self,
+        now: u64,
+        owner: &LearningArtifactOwnerHost,
+    ) -> Result<
+        (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
+        ArtifactOwnerHostError,
+    > {
+        self.current_registry_view_with_scope(now, ReceiptScope::LiveOwner(owner))
+    }
+
+    pub(super) fn recover_current_registry_for_owner(
+        &self,
+        now: u64,
+        owner: &LearningArtifactOwnerHost,
+    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
+        let Some(current) = self.discover_current_head(now)? else {
+            return Ok(ArtifactRegistry::new());
+        };
+        self.recover_registry_at_verified_head(&current, owner)
+    }
+
+    fn current_registry_view_with_scope(
+        &self,
+        now: u64,
+        scope: ReceiptScope<'_>,
+    ) -> Result<
+        (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
+        ArtifactOwnerHostError,
+    > {
+        let current = self
+            .discover_current_head(now)?
+            .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
+        let registry = self.registry_at_current_with_scope(&current, now, scope)?;
+        Ok((registry, current))
+    }
+}
+
+impl ArtifactOwnerCurrentReaderV1 {
+    pub fn current_registry_view_with_clock(
+        &self,
+        mut clock: impl FnMut() -> Result<u64, ArtifactOwnerHostError>,
+    ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        let before = clock()?;
+        let view = self.current_registry_view(before)?;
+        let after = clock()?;
+        if after < before {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        let signed = view.signed_head();
         let requirement = RegistryHeadRequirementV1 {
             registry_id: self.verifier.trust.registry_id.clone(),
-            minimum_generation: anchor.witness.generation,
-            expected_predecessor_head_digest: anchor.witness.predecessor_head_digest,
+            minimum_generation: signed.witness.generation,
+            expected_predecessor_head_digest: signed.witness.predecessor_head_digest,
             minimum_authority_epoch: self.verifier.trust.minimum_authority_epoch,
-            now: anchor.witness.issued_at,
+            now: after,
         };
         self.verifier.verify_signed_head(
-            anchor,
+            signed,
             &requirement,
-            /*require_current_signer*/ false,
+            /*require_current_signer*/ true,
         )?;
-        let path = self.signed_head_record_path(anchor);
-        if !path.is_file()
-            || read_small_record(&path, MAX_SMALL_RECORD_BYTES)? != encode_signed_head(anchor)
-        {
-            return Err(ArtifactOwnerHostError::CurrentHeadRollback);
-        }
-        let latest = latest.ok_or(ArtifactOwnerHostError::CurrentHeadRollback)?;
-        if latest.signed.witness.generation < anchor.witness.generation
-            || (latest.signed.witness.generation == anchor.witness.generation
-                && latest.signed.witness.head_digest != anchor.witness.head_digest)
-        {
-            return Err(ArtifactOwnerHostError::CurrentHeadRollback);
-        }
-        Ok(())
+        view.revalidate_at(after)?;
+        Ok(view)
     }
 }
 

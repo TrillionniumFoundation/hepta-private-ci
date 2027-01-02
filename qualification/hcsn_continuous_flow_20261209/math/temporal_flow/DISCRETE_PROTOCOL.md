@@ -1,0 +1,11 @@
+# Discrete matching, path value and first-derivative qualification
+
+Use the frozen first mesh law, release chronology and moderate parameter domain, preserving the prior result. Replace the stationary continuum table by the exact resolvent of the discrete transition matrix. Distinguish this local table from a conditional valuation on a prescribed complete moving-wall path. The discrete matching rule specifies a reflected ghost at the lower wall, without assuming finite-mesh optimality over impulse controls.
+
+Before execution freeze this protocol and all additional sources. Evaluate stationary tables against dense transition solves at baseline for N=12,24,48,96 with dt=.4/N, and compare parameter derivatives against independent central differences of the dense formulas. These meshes have d nonlattice. Add N=20, dt=.025 and d=.1625 to exercise a half-step knot. Check derivative of unrestricted policy valuation wrt a uniform extra cost against negative discounted count. Include all active and all waiting slots.
+
+Retain all static convergence metrics. Compare N=12,...,96 discounted count, matched cost, value channels and first derivatives to analytic continuum fields for a fixed physical reset and fixed ALE sites, recording the maximum differences. On N=96 require a smaller maximum discrepancy than N=12 for both values and derivatives.
+
+Roll a 40-step time-dependent closed loop of the discrete table. Check reverse and tangent on a trajectory sum against independent central differences using dense transitions for the physical parameters, controller, initial state and drive. Check at least eight nonzero independent directions including each physical parameter. Include complete matched continuation at the terminal wall. On the realized moving path evaluate the two exact backward recursions for value and count and their direct forward discounted sums. Check cost shift identity with frozen path and verify that local stationary and actual conditional values differ along a moving path. Also check a fixed wall where the backward recursion is invariant.
+
+Gates for normalized error are 2e-9 for static solve values, one-step identities and paired derivatives, 2e-6 for finite differences and the finite cost-shift check, and 1e-6 minimum nonstationary-to-frozen value discrepancy. Record failures before revising. Training is a distinct follow-up.

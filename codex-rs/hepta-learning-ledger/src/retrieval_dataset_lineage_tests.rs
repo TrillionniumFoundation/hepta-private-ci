@@ -646,6 +646,8 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     } = fixture.learning;
     drop(witness);
     let mut witness = must(LedgerWitnessStore::recover(
@@ -660,6 +662,8 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     };
     let mut original = fixture.claims.outcome.clone();
     original.record_id = id("unacknowledged-dataset-outcome-record");
@@ -710,6 +714,8 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     } = fixture.learning;
     drop(witness);
     let mut witness = must(LedgerWitnessStore::recover(
@@ -724,6 +730,8 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     };
     let (plan, evaluator) = signed_plan(&fixture.learning);
     assert!(matches!(

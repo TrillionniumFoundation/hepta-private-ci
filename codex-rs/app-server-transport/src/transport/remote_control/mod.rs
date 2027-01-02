@@ -18,6 +18,7 @@ use self::enroll::load_persisted_remote_control_enrollment;
 use self::enroll::update_persisted_remote_control_enrollment;
 use self::server_api::enroll_remote_control_server;
 use self::server_api::refresh_remote_control_server;
+use crate::outgoing_message::WriteCompletionSender;
 use crate::transport::remote_control::websocket::RemoteControlChannels;
 use crate::transport::remote_control::websocket::RemoteControlStatusPublisher;
 use crate::transport::remote_control::websocket::RemoteControlWebsocket;
@@ -100,7 +101,7 @@ pub(super) struct QueuedServerEnvelope {
     pub(super) event: ServerEvent,
     pub(super) client_id: ClientId,
     pub(super) stream_id: StreamId,
-    pub(super) write_complete_tx: Option<oneshot::Sender<()>>,
+    pub(super) write_complete_tx: Option<WriteCompletionSender>,
 }
 
 #[derive(Clone)]

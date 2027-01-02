@@ -13,7 +13,8 @@ use crate::IterationEnvelopeV1;
 use crate::learning_iteration_types::*;
 
 pub(super) const MAX_BYTES: usize = 64 * 1024;
-pub(super) const MAX_RECEIPTS: usize = 7;
+// Seven stages plus the separately recorded local decision before Selection.
+pub(super) const MAX_RECEIPTS: usize = 8;
 const MAGIC: &[u8] = b"hepta.learning.iteration-file.v1\0";
 
 type Result<T> = std::result::Result<T, Error>;
@@ -170,19 +171,23 @@ macro_rules! record {
 }
 
 macro_rules! tagged {
-    ($ty:ident { $($tag:literal => $case:ident $( { $($field:ident),+ $(,)? } )?),+ $(,)? }) => {
+    ($ty:ident { $($tag:literal => $case:ident $( { $($field:ident),+ $(,)? } )? $( ( $payload:ident ) )?),+ $(,)? }) => {
         impl Field for $ty {
             fn put(&self, out: &mut Vec<u8>) {
                 match self {
-                    $(Self::$case $( { $($field),+ } )? => {
+                    $(Self::$case $( { $($field),+ } )? $( ( $payload ) )? => {
                         out.push($tag);
                         $($( $field.put(out); )+)?
+                        $( $payload.put(out); )?
                     }),+
                 }
             }
             fn get_field(input: &mut &[u8]) -> Result<Self> {
                 match u8::get_field(input)? {
-                    $($tag => Ok(Self::$case $( { $($field: Field::get_field(input)?),+ } )?),)+
+                    $($tag => {
+                        $( let $payload = Field::get_field(input)?; )?
+                        Ok(Self::$case $( { $($field: Field::get_field(input)?),+ } )? $( ( $payload ) )?)
+                    },)+
                     _ => Err(Error::Corrupt),
                 }
             }
@@ -274,6 +279,24 @@ record!(LearningIterationReceiptV1 {
     observed_unix_seconds,
     observation,
 });
+record!(LearningTrainingNoUpdateV2 {
+    retained_bundle,
+    dataset,
+    update_rule,
+    steps,
+    milliseconds,
+    reason,
+});
+record!(LearningLocalDecisionV2 {
+    proposal_head,
+    candidate_bundle,
+    selected_bundle,
+    policy_digest,
+    reason_digest,
+    disposition,
+});
+tagged!(LearningTrainingNoUpdateReasonV2 { 0 => QuantizedWeightsUnchanged });
+tagged!(LearningLocalDispositionV2 { 0 => AdoptCandidate, 1 => DeferCandidate, 2 => RetainParent });
 tagged!(LearningEvaluationDispositionV1 { 0 => Qualified, 1 => NoUpdate });
 tagged!(LearningProposalDispositionV1 { 0 => UpdateCandidates, 1 => NoAdmissibleUpdate });
 tagged!(LearningIterationObservationV1 {
@@ -291,4 +314,6 @@ tagged!(LearningIterationObservationV1 {
         retained_bundle, state_partition, checkpoint_digest, selection_digest,
         committed_step_receipt, task_owner_publication,
     },
+    8 => TrainingNoUpdateV2(outcome),
+    9 => LocalDecisionV2(decision),
 });

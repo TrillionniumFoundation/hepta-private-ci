@@ -1,6 +1,7 @@
 use super::*;
 use codex_hepta_prompt_optimizer::canonical::*;
 use codex_hepta_types::AuthorityPosture;
+use pretty_assertions::assert_eq;
 
 use std::collections::BTreeSet;
 use std::time::SystemTime;
@@ -54,7 +55,7 @@ fn attachment() -> PromptRuntimeAttachmentV1 {
         digest("attachment"),
         digest("payload"),
         "gpt-test",
-        10_000,
+        /*deadline_ms*/ 10_000,
         vec![
             PromptRuntimeDeveloperFragmentV1::new("Verify before mutation.")
                 .unwrap_or_else(|error| panic!("fragment: {error}")),
@@ -286,7 +287,7 @@ fn final_delivered_terminal_releases_staged_turn() {
             "attempt:final",
             "request:final",
             provider_request_digest,
-            11,
+            /*observed_unix_ms*/ 11,
         ))
         .unwrap_or_else(|error| panic!("record: {error}"));
     assert_eq!(
@@ -353,7 +354,7 @@ fn not_dispatched_retry_then_final_delivery_reopens_without_stale_stage_requirem
                 "attempt:second",
                 "request:second",
                 second_digest,
-                11,
+                /*observed_unix_ms*/ 11,
             ))
             .unwrap_or_else(|error| panic!("delivered record: {error}"));
         assert_eq!(
@@ -492,7 +493,7 @@ fn indeterminate_terminal_reopens_blocked_and_reconciles_monotonically() {
             "attempt:indeterminate",
             "request:indeterminate",
             provider_request_digest,
-            11,
+            /*observed_unix_ms*/ 11,
         ))
         .unwrap_or_else(|error| panic!("reconcile delivered: {error}"));
     assert_eq!(
@@ -603,8 +604,12 @@ fn with_retained_prompt_pipeline_fixture_for_objective<T>(
     let registry_root = temporary.path().join("prompt-registry");
     let runtime_root = temporary.path().join("prompt-runtime");
     let authority_root = temporary.path().join("prompt-authority");
-    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(&registry_root, &runtime_root, 64)
-        .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
+    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(
+        &registry_root,
+        &runtime_root,
+        /*maximum_registry_records*/ 64,
+    )
+    .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
     let payload = b"Inspect evidence before mutation.";
     let factor = PromptFactor {
         factor_id: id("factor:agentd-product"),
@@ -718,7 +723,7 @@ fn with_retained_prompt_pipeline_fixture_for_objective<T>(
             &publisher,
             realization_scope,
             &realization,
-            None,
+            /*supersedes_realization_id*/ None,
         )
         .unwrap_or_else(|error| panic!("realization binding: {error}"));
         let realization_grant = FinalUseGrant {
@@ -750,7 +755,7 @@ fn with_retained_prompt_pipeline_fixture_for_objective<T>(
                 realization_scope,
                 realization.clone(),
                 payload.to_vec(),
-                None,
+                /*supersedes_realization_id*/ None,
             )
             .unwrap_or_else(|error| panic!("register realization: {error}"));
     }

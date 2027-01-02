@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.zerohead-stdlib-cloud-route-public-projection.v1",
+  "observed_at": "2027-01-02T08:57:48.301812+00:00",
+  "evaluation_elapsed_seconds": 76.815,
+  "allocation_guarantee": false,
+  "providers": [
+    {
+      "provider": "kaggle",
+      "provider_candidate_index": 0,
+      "authenticated": false,
+      "ready": false,
+      "active_runtime_count": null,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "capacity_observation": null,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "provider": "kaggle",
+      "provider_candidate_index": 1,
+      "authenticated": false,
+      "ready": false,
+      "active_runtime_count": null,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "capacity_observation": null,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "provider": "kaggle",
+      "provider_candidate_index": 2,
+      "authenticated": false,
+      "ready": false,
+      "active_runtime_count": null,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "capacity_observation": null,
+      "resource": {
+        "accelerator": "cpu"
+      }
+    },
+    {
+      "provider": "colab",
+      "provider_candidate_index": 0,
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "failure_diagnostic": null,
+      "capacity_observation": {
+        "allocation_guarantee": false,
+        "atomic_snapshot": false,
+        "list_count": 0,
+        "reason": "TWO_READOUTS_AGREE",
+        "reported_count": 0,
+        "schema": "hepta.inventory.capacity.v1",
+        "status": "consistent"
+      },
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      }
+    },
+    {
+      "provider": "colab",
+      "provider_candidate_index": 1,
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "failure_diagnostic": null,
+      "capacity_observation": {
+        "allocation_guarantee": false,
+        "atomic_snapshot": false,
+        "list_count": 0,
+        "reason": "TWO_READOUTS_AGREE",
+        "reported_count": 0,
+        "schema": "hepta.inventory.capacity.v1",
+        "status": "consistent"
+      },
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      }
+    },
+    {
+      "provider": "colab",
+      "provider_candidate_index": 2,
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "failure_diagnostic": null,
+      "capacity_observation": {
+        "allocation_guarantee": false,
+        "atomic_snapshot": false,
+        "list_count": 0,
+        "reason": "TWO_READOUTS_AGREE",
+        "reported_count": 0,
+        "schema": "hepta.inventory.capacity.v1",
+        "status": "consistent"
+      },
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      }
+    }
+  ],
+  "private600_empty_input_probe_plan": {
+    "request_id": "ndu-zerohead-stdlib-cloud-probe-288d085a-20270102-v1",
+    "outer_exit_code": 2,
+    "error_code": "PRIVATE600_EXPLICIT_PROFILE_AND_INPUTS_REQUIRED",
+    "scientific_direction_dispatched": false
+  },
+  "public_profile_probe": {
+    "request_id": "ndu-zerohead-stdlib-cloud-public-probe-288d085a-20270102-v2",
+    "source_sha256": "725c6f51d3254f6cde9eb8a279c8f75768060fa109f4d5e11f712bf248014ca4",
+    "plan_state": "PLANNED",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "explicit_source_timeout_seconds": 60,
+    "private_train_inputs_present": false,
+    "scientific_direction_dispatched": false,
+    "execute_operator_job": "1a2d5ac6b1f-2493-e83",
+    "execute_launch_status": "launch_unknown",
+    "environment_probe_termination_confirmed": false,
+    "automatic_retry": false,
+    "execution_numeric_profile_not_yet_observed": true
+  },
+  "account_names_identities_and_private_paths_omitted": true
+}

@@ -262,8 +262,14 @@ fn malformed_configuration_preserves_source_path_in_error() {
 #[test]
 fn reads_cargo_manifest_and_its_localization_profile() -> Result<(), Box<dyn std::error::Error>> {
     let directory = tempdir()?;
-    std::fs::write(directory.path().join("Cargo.toml"), "[package]\nname = \"localized-crate\"\nversion = \"1.2.3\"\nedition = \"2021\"\n[dependencies]\nserde = \"1\"\n")?;
-    std::fs::write(directory.path().join("custom.toml"), "fallback_language = \"de-DE\"\n[fluent]\nassets_dir = \"locales\"\ndomain = \"custom-domain\"\n")?;
+    std::fs::write(
+        directory.path().join("Cargo.toml"),
+        "[package]\nname = \"localized-crate\"\nversion = \"1.2.3\"\nedition = \"2021\"\n[dependencies]\nserde = \"1\"\n",
+    )?;
+    std::fs::write(
+        directory.path().join("custom.toml"),
+        "fallback_language = \"de-DE\"\n[fluent]\nassets_dir = \"locales\"\ndomain = \"custom-domain\"\n",
+    )?;
 
     let crt = Crate::from(directory.path(), /*parent*/ None, "custom.toml")?;
     let config = crt.config_or_err()?;
@@ -333,7 +339,12 @@ fn preserves_gettext_defaults_and_overridden_paths() -> Result<(), Box<dyn std::
         ),
     );
 
-    std::fs::write(&path, format!("{required}pot_dir = \"pot-custom\"\npo_dir = \"po-custom\"\nmo_dir = \"mo-custom\"\nextract_to_parent = true\ncollate_extracted_subcrates = true\nuse_fuzzy = true\nadd_location = \"never\"\ncopyright_holder = \"Owner\"\nmsgid_bugs_address = \"bugs@example.invalid\"\nxtr = false\n"))?;
+    std::fs::write(
+        &path,
+        format!(
+            "{required}pot_dir = \"pot-custom\"\npo_dir = \"po-custom\"\nmo_dir = \"mo-custom\"\nextract_to_parent = true\ncollate_extracted_subcrates = true\nuse_fuzzy = true\nadd_location = \"never\"\ncopyright_holder = \"Owner\"\nmsgid_bugs_address = \"bugs@example.invalid\"\nxtr = false\n"
+        ),
+    )?;
     let gettext = I18nConfig::from_file(&path)?
         .gettext
         .ok_or("missing gettext config")?;
@@ -375,12 +386,18 @@ fn preserves_parent_config_selection() -> Result<(), Box<dyn std::error::Error>>
         directory.path().join("Cargo.toml"),
         "[package]\nname = \"parent\"\nversion = \"1.0.0\"\n",
     )?;
-    std::fs::write(directory.path().join("i18n.toml"), "fallback_language = \"en-US\"\nsubcrates = [\"child\"]\n[gettext]\ntarget_languages = [\"fr\"]\noutput_dir = \"translations\"\ncollate_extracted_subcrates = true\n")?;
+    std::fs::write(
+        directory.path().join("i18n.toml"),
+        "fallback_language = \"en-US\"\nsubcrates = [\"child\"]\n[gettext]\ntarget_languages = [\"fr\"]\noutput_dir = \"translations\"\ncollate_extracted_subcrates = true\n",
+    )?;
     std::fs::write(
         child_path.join("Cargo.toml"),
         "[package]\nname = \"child\"\nversion = \"2.0.0\"\n",
     )?;
-    std::fs::write(child_path.join("i18n.toml"), "fallback_language = \"de\"\n[gettext]\ntarget_languages = [\"de\"]\noutput_dir = \"local\"\nextract_to_parent = true\n")?;
+    std::fs::write(
+        child_path.join("i18n.toml"),
+        "fallback_language = \"de\"\n[gettext]\ntarget_languages = [\"de\"]\noutput_dir = \"local\"\nextract_to_parent = true\n",
+    )?;
     let parent = Crate::from(directory.path(), /*parent*/ None, "i18n.toml")?;
     let child = Crate::from(child_path, Some(&parent), "i18n.toml")?;
     let (active_crate, active_config) = child.active_config()?.ok_or("missing active config")?;

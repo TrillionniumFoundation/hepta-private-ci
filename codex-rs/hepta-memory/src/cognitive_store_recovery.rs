@@ -35,6 +35,8 @@ use super::protect_database_file;
 use super::publish_active_database;
 use super::recovered_database_filename;
 use super::resolve_active_database_path;
+#[cfg(not(windows))]
+use super::sync_cognitive_directory;
 use super::unavailable;
 use super::verify_store;
 use crate::ProductionAuthorityLease;
@@ -42,9 +44,20 @@ use crate::ProductionAuthorityVerifier;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_legacy_transition.rs"]
+mod legacy_transition;
+
 #[path = "cognitive_store_recovery_read_only.rs"]
 mod read_only;
 pub use read_only::RecoveredCognitiveReadOnly;
+
+#[cfg(target_os = "linux")]
+#[path = "cognitive_checkpoint_image.rs"]
+mod checkpoint_image;
+#[cfg(target_os = "linux")]
+pub use checkpoint_image::CognitiveCheckpointImage;
+#[cfg(target_os = "linux")]
+pub use checkpoint_image::InstalledRootCheckpointImage;
 
 const PROFILE: &str = "hepta:cognitive:exact-current-cut:v1";
 const MAX_ROWS: i64 = 262_144;
@@ -101,7 +114,11 @@ impl CognitiveStore {
         // this store generation before SQLite finishes the coherent read.
         // Reading does not acquire write authority or fence later owner writes.
         let task = self.commit_gate.track_acquisition().map_err(unavailable)?;
-        let pool = self.pool.clone();
+        let read_only = self.observation_pool.is_some();
+        let pool = self
+            .observation_pool
+            .clone()
+            .unwrap_or_else(|| self.pool.clone());
         let open_guard = self._open_guard.clone();
         let owner = self.owner_agent_id.clone();
         let (mut reply, pending) = tokio::sync::oneshot::channel();
@@ -109,10 +126,13 @@ impl CognitiveStore {
             let _task = task;
             let _open_guard = open_guard;
             let result = async {
-                let mut transaction = pool
-                    .begin_with("BEGIN IMMEDIATE")
-                    .await
-                    .map_err(unavailable)?;
+                let mut transaction = if read_only {
+                    // Physical READONLY observation must not request a writer lock.
+                    pool.begin().await
+                } else {
+                    pool.begin_with("BEGIN IMMEDIATE").await
+                }
+                .map_err(unavailable)?;
                 // Stop issuing read work after caller cancellation, while
                 // retaining the acquired transaction through rollback ACK.
                 let captured = tokio::select! {
@@ -122,7 +142,8 @@ impl CognitiveStore {
                 };
                 match captured {
                     Some(Ok(anchor)) => {
-                        transaction.commit().await.map_err(unavailable)?;
+                        // A coherent read never requests Dirty write permission.
+                        transaction.rollback().await.map_err(unavailable)?;
                         Ok(Some(anchor))
                     }
                     Some(Err(error)) => match transaction.rollback().await {
@@ -261,21 +282,25 @@ impl CognitiveStore {
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             #[cfg(not(windows))]
             {
-                std::fs::File::open(&candidate)
-                    .and_then(|file| file.sync_all())
-                    .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-                std::fs::File::open(&canonical_root)
-                    .and_then(|directory| directory.sync_all())
-                    .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+                let mut options = std::fs::OpenOptions::new();
+                options.read(true);
+                let file = options.open(&candidate).map_err(|error| {
+                    CognitiveRecoveryError::Unavailable(format!(
+                        "open recovered cognitive database for sync: {error}"
+                    ))
+                })?;
+                file.sync_all().map_err(|error| {
+                    CognitiveRecoveryError::Unavailable(format!(
+                        "sync recovered cognitive database: {error}"
+                    ))
+                })?;
             }
+            #[cfg(not(windows))]
+            sync_cognitive_directory(&canonical_root)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             #[cfg(windows)]
-            {
-                config
-                    .sync_private_recovery_file(&candidate)
-                    .map_err(recovery_error)?;
-                SqliteConfig::sync_private_recovery_directory(&canonical_root)
-                    .map_err(recovery_error)?;
-            }
+            super::windows::sync_recovery_candidate(&canonical_root, &candidate)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
             let connection_gate = commit_gate.clone();
             let pool = config
@@ -320,10 +345,15 @@ impl CognitiveStore {
             // immediately after a security-sensitive recovery.
             Ok(CognitiveStore {
                 pool,
-                commit_gate,
+                observation_pool: None,
+                checkpoint_barrier: None,
+                bound_publication: None,
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
+                commit_gate,
+                federation_peer_pools: std::sync::Arc::default(),
                 _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                local_lease_clock: super::lease_clock::LocalLeaseClock::default(),
             })
         }
         .await;
@@ -348,14 +378,18 @@ fn reconcile_failed_recovery_candidate(
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active
     // generation. A later trusted recovery ceremony must reconcile it.
-    let active = resolve_active_database_path(root).ok();
-    if active.as_deref() == Some(candidate) {
-        return CognitiveRecoveryError::Indeterminate(format!(
+    match resolve_active_database_path(root) {
+        Ok(active) if active == candidate => CognitiveRecoveryError::Indeterminate(format!(
             "active generation publication became ambiguous after pointer rename: {error}"
-        ));
+        )),
+        Ok(_) => {
+            cleanup_recovery_candidate(candidate);
+            error
+        }
+        Err(resolution_error) => CognitiveRecoveryError::Indeterminate(format!(
+            "active generation publication could not be resolved: {error}; pointer resolution failed: {resolution_error}"
+        )),
     }
-    cleanup_recovery_candidate(candidate);
-    error
 }
 
 fn cleanup_candidate_sidecars(path: &std::path::Path) -> Result<(), CognitiveRecoveryError> {
@@ -417,11 +451,40 @@ fn recovery_error(error: SqliteRecoveryError) -> CognitiveRecoveryError {
     }
 }
 
-async fn capture(
+pub(crate) async fn capture(
     connection: &mut SqliteConnection,
     owner: &AgentId,
 ) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
-    let mut schema = REQUIRED_SCHEMA_OBJECTS.to_vec();
+    capture_registered(
+        connection,
+        owner,
+        REQUIRED_SCHEMA_OBJECTS,
+        REQUIRED_SCHEMA_ORACLE_SHA256,
+    )
+    .await
+}
+
+pub(super) async fn capture_legacy(
+    connection: &mut SqliteConnection,
+    owner: &AgentId,
+    prefix: super::legacy_lineage::LegacyPrefix,
+) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+    capture_registered(
+        connection,
+        owner,
+        &prefix.schema_objects(),
+        prefix.schema_digest(),
+    )
+    .await
+}
+
+async fn capture_registered(
+    connection: &mut SqliteConnection,
+    owner: &AgentId,
+    required_schema: &[(&str, &str)],
+    expected_schema_digest: &str,
+) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+    let mut schema = required_schema.to_vec();
     schema.sort_unstable_by_key(|(name, _)| *name);
     let mut schema_hasher = Sha256::new();
     frame_part(
@@ -459,7 +522,7 @@ async fn capture(
         frame_part(&mut schema_hasher, sql.as_bytes());
     }
     let schema_digest = Sha256Digest::from_sha256_output(schema_hasher.finalize());
-    if schema_digest.as_str() != REQUIRED_SCHEMA_ORACLE_SHA256 {
+    if schema_digest.as_str() != expected_schema_digest {
         return Err(CognitiveStoreError::Corrupt(
             "cognitive recovery schema mismatch".to_string(),
         ));
@@ -684,3 +747,7 @@ mod tests;
 #[cfg(test)]
 #[path = "cognitive_anchor_lifecycle_tests.rs"]
 mod anchor_lifecycle_tests;
+
+#[cfg(test)]
+#[path = "cognitive_store_recovery_publication_tests.rs"]
+mod publication_tests;

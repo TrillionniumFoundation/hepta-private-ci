@@ -20,10 +20,7 @@ mod original {
     use super::super::super::RunRecord;
     use super::super::super::RunSnapshot;
     use std::collections::BTreeMap;
-    include!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../hia/tests/fixtures/agent_run_start_cancel/original_owner.rs"
-    ));
+    include!("lane_b_start_cancel_original_owner_compat.rs");
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../hia/tests/fixtures/agent_run_start_cancel/original_indeterminate_methods.rs"
@@ -45,6 +42,7 @@ fn owner() -> AgentRunCoordinator {
 fn record() -> RunRecord {
     RunRecord {
         approved_memory_input: None,
+        incarnation: 1,
         snapshot: RunSnapshot {
             run_id: "run".to_string(),
             request_digest: "1".repeat(64),
@@ -71,6 +69,23 @@ fn reference(owner: &AgentRunCoordinator) -> original::OriginalCoordinator {
         accepting_runs: owner.accepting_runs,
         max_active_runs: owner.max_active_runs,
     }
+}
+
+// Preserve the frozen ABI oracle, including its partial overflow reply.
+fn legacy_native_indeterminate(
+    owner: &mut AgentRunCoordinator,
+    reason: &str,
+) -> Result<usize, AgentRunError> {
+    super::super::validate_cancel_reason(reason)?;
+    let mut changed = 0usize;
+    for record in owner.runs.values_mut() {
+        if mark_indeterminate(record, reason)? {
+            changed = changed
+                .checked_add(1)
+                .ok_or(AgentRunError::ArithmeticOverflow)?;
+        }
+    }
+    Ok(changed)
 }
 
 fn state(runs: &BTreeMap<String, RunRecord>) -> Vec<(String, RunSnapshot, RunReceipt)> {
@@ -109,14 +124,26 @@ fn indeterminate_matches_original_changes_noops_and_partial_overflow() {
                             current.cancel_ack_deadline_ms = ack;
                             current.cancel_reason = previous.map(str::to_string);
                             actual.runs.insert("run".to_string(), current);
+                            let mut coordinator = owner();
+                            coordinator.runs = actual.runs.clone();
+                            let before = state(&coordinator.runs);
                             let mut expected = reference(&actual);
+                            let legacy_result = legacy_native_indeterminate(&mut actual, reason);
                             assert_eq!(
-                                actual.mark_unresolved_indeterminate(reason),
+                                legacy_result,
                                 expected.mark_unresolved_indeterminate(reason),
                                 "phase={phase}, revision={revision}, deadline={deadline}, ack={ack:?}"
                             );
                             assert_eq!(state(&actual.runs), state(&expected.runs));
                             assert_eq!(actual.accepting_runs, expected.accepting_runs);
+                            let result = coordinator.mark_unresolved_indeterminate(reason);
+                            assert_eq!(result, legacy_result);
+                            if result.is_err() {
+                                assert_eq!(state(&coordinator.runs), before);
+                            } else {
+                                assert_eq!(state(&coordinator.runs), state(&expected.runs));
+                            }
+                            assert_eq!(coordinator.accepting_runs, expected.accepting_runs);
                             cases += 1;
                         }
                     }
@@ -141,13 +168,24 @@ fn indeterminate_retains_ordered_mutations_and_stops_at_first_overflow() {
                 current.cancel_reason = (index == 1).then(String::new);
                 actual.runs.insert(name.to_string(), current);
             }
+            let mut coordinator = owner();
+            coordinator.runs = actual.runs.clone();
+            let failed_key = ["a", "b", "c"][overflow_at];
+            let failed_record = coordinator.runs[failed_key].clone();
             let mut expected = reference(&actual);
             assert_eq!(
-                actual.mark_unresolved_indeterminate("shutdown"),
+                legacy_native_indeterminate(&mut actual, "shutdown"),
                 expected.mark_unresolved_indeterminate("shutdown")
             );
             assert_eq!(state(&actual.runs), state(&expected.runs));
             assert_eq!(actual.accepting_runs, expected.accepting_runs);
+            assert_eq!(
+                coordinator.mark_unresolved_indeterminate("shutdown"),
+                Err(AgentRunError::ArithmeticOverflow)
+            );
+            expected.runs.insert(failed_key.to_string(), failed_record);
+            assert_eq!(state(&coordinator.runs), state(&expected.runs));
+            assert_eq!(coordinator.accepting_runs, expected.accepting_runs);
         }
     }
 }

@@ -24,15 +24,15 @@ fn git_wrapper_process_fixture() {
     let wait_for_file = |name| {
         let path = path(name);
         while !path.exists() {
-            std::thread::sleep(Duration::from_millis(25));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 25));
         }
     };
     if role == "child" {
         std::fs::write(path("CHILD_READY_FILE"), "").expect("publish Git child readiness");
         wait_for_file("RELEASE_CHILD_FILE");
-        std::thread::sleep(Duration::from_secs(1));
+        std::thread::sleep(Duration::from_secs(/*secs*/ 1));
         std::fs::write(path("CHILD_SURVIVED_FILE"), "").expect("report surviving Git child");
-        std::thread::sleep(Duration::from_secs(60));
+        std::thread::sleep(Duration::from_secs(/*secs*/ 60));
         return;
     }
 
@@ -68,8 +68,11 @@ async fn assert_timed_out_git_wrapper_does_not_leave_child_process_running(
         GitWrapperLifetime::ExitBeforeTimeout => "exit",
     };
     let mut command = Command::new(std::env::current_exe().expect("locate Git test binary"));
+    #[cfg(not(windows))]
+    command.args(["--ignored", "--exact", FIXTURE_TEST]);
+    #[cfg(windows)]
+    command.args([GIT_PROCESS_FIXTURE_ARG, role]);
     command
-        .args(["--ignored", "--exact", FIXTURE_TEST])
         .env(FIXTURE_ROLE, role)
         .env("CHILD_PID_FILE", &child_pid_file)
         .env("CHILD_READY_FILE", &child_ready_file)
@@ -89,18 +92,41 @@ async fn assert_timed_out_git_wrapper_does_not_leave_child_process_running(
             if let Some(status) = wrapper.try_wait().expect("poll Git wrapper readiness") {
                 break Err(status);
             }
-            tokio::time::sleep(Duration::from_millis(25)).await;
+            tokio::time::sleep(Duration::from_millis(/*millis*/ 25)).await;
         }
     })
     .await;
     let child_pid = match ready {
         Ok(Ok(pid)) => pid,
         outcome => {
+            let wrapper_status = wrapper.try_wait();
+            let child_pid_contents = std::fs::read_to_string(&child_pid_file);
+            let child_ready = child_ready_file.try_exists();
             // Do not leave a failed fixture's processes running. The production
             // success path preserves descendants, so drop the containment guard.
             drop(process_tree);
-            drop(wrapper);
-            panic!("Git wrapper child did not reach readiness: {outcome:?}");
+            let output = match tokio::time::timeout(
+                Duration::from_secs(/*secs*/ 5),
+                wrapper.wait_with_output(),
+            )
+            .await
+            {
+                Ok(Ok(output)) => format!(
+                    "status: {}; stdout:\n{}\nstderr:\n{}",
+                    output.status,
+                    String::from_utf8_lossy(&output.stdout),
+                    String::from_utf8_lossy(&output.stderr),
+                ),
+                Ok(Err(error)) => format!("could not collect wrapper output: {error}"),
+                Err(error) => format!("timed out collecting wrapper output: {error}"),
+            };
+            panic!(
+                "Git wrapper child did not reach readiness: {outcome:?}; \
+                 wrapper status before cleanup: {wrapper_status:?}; \
+                 child PID file {child_pid_file:?}: {child_pid_contents:?}; \
+                 child ready file {child_ready_file:?}: {child_ready:?}; \
+                 wrapper output after cleanup: {output}"
+            );
         }
     };
 
@@ -115,7 +141,7 @@ async fn assert_timed_out_git_wrapper_does_not_leave_child_process_running(
                 {
                     break;
                 }
-                tokio::time::sleep(Duration::from_millis(25)).await;
+                tokio::time::sleep(Duration::from_millis(/*millis*/ 25)).await;
             }
         })
         .await
@@ -161,4 +187,77 @@ async fn timed_out_exited_git_wrapper_does_not_leave_child_process_running() {
         GitWrapperLifetime::ExitBeforeTimeout,
     )
     .await;
+}
+
+#[cfg(windows)]
+const GIT_PROCESS_FIXTURE_ARG: &str = "--codex-test-git-process-tree";
+
+// Run the real wrapper and descendant before libtest starts. Their lifetime and
+// inherited output pipes are the subject of these tests, not shell startup.
+#[cfg(windows)]
+#[ctor::ctor]
+fn dispatch_git_process_fixture() {
+    if std::env::args_os().nth(/*n*/ 1).as_deref()
+        != Some(std::ffi::OsStr::new(GIT_PROCESS_FIXTURE_ARG))
+    {
+        return;
+    }
+    if let Err(error) = run_git_process_fixture() {
+        let _ = std::io::Write::write_fmt(
+            &mut std::io::stderr().lock(),
+            format_args!("native Git process fixture failed: {error}\n"),
+        );
+        std::process::exit(/*code*/ 1);
+    }
+    std::process::exit(/*code*/ 0);
+}
+
+#[cfg(windows)]
+fn run_git_process_fixture() -> std::io::Result<()> {
+    let path = |name: &str| {
+        std::env::var_os(name)
+            .map(PathBuf::from)
+            .ok_or_else(|| std::io::Error::other(format!("missing fixture path {name}")))
+    };
+    let mode = std::env::args_os().nth(/*n*/ 2);
+    match mode.as_deref().and_then(std::ffi::OsStr::to_str) {
+        Some("child") => {
+            std::fs::write(path("CHILD_READY_FILE")?, "")?;
+            let release_child_file = path("RELEASE_CHILD_FILE")?;
+            while !release_child_file.try_exists()? {
+                std::thread::sleep(Duration::from_millis(/*millis*/ 25));
+            }
+            std::thread::sleep(Duration::from_secs(/*secs*/ 1));
+            std::fs::write(path("CHILD_SURVIVED_FILE")?, "")?;
+            std::thread::sleep(Duration::from_secs(/*secs*/ 60));
+        }
+        Some(mode @ ("wait" | "exit")) => {
+            let mut child = std::process::Command::new(std::env::current_exe()?)
+                .args([GIT_PROCESS_FIXTURE_ARG, "child"])
+                .stdin(Stdio::null())
+                .stdout(Stdio::inherit())
+                .stderr(Stdio::inherit())
+                .spawn()?;
+            std::fs::write(path("CHILD_PID_FILE")?, child.id().to_string())?;
+            if mode == "wait" {
+                let status = child.wait()?;
+                if !status.success() {
+                    return Err(std::io::Error::other(format!(
+                        "Git fixture descendant exited with {status}"
+                    )));
+                }
+            } else {
+                let release_wrapper_file = path("RELEASE_WRAPPER_FILE")?;
+                while !release_wrapper_file.try_exists()? {
+                    std::thread::sleep(Duration::from_millis(/*millis*/ 25));
+                }
+            }
+        }
+        _ => {
+            return Err(std::io::Error::other(format!(
+                "invalid Git process fixture mode: {mode:?}"
+            )));
+        }
+    }
+    Ok(())
 }

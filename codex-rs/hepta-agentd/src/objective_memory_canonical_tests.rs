@@ -78,8 +78,7 @@ struct Provider {
 impl AgentdIntelligenceInvocationProviderV1 for Provider {
     fn build(
         &self,
-        _identity: &AgentdIdentity,
-        _record: &RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         panic!("the actual signed caller must pass the original publication");
     }
@@ -118,7 +117,8 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
             .model
             .lock()
             .expect("retain actual artifact CURRENT") = Some(model);
-        let mut invocation = self.inner.build(identity, objective.record())?;
+        let published = objective.run_start_view(identity)?;
+        let mut invocation = self.inner.build(&published)?;
         invocation.inputs.objective_envelope = objective.source().clone();
         invocation.inputs.objective_profile = objective.profile().clone();
         invocation.inputs.objective_context = objective.context().clone();

@@ -237,7 +237,7 @@ async fn long_poll_read_fails_after_session_resume() {
         .expect("the resumed session should release the child");
     assert_eq!(write.status, WriteStatus::Accepted);
 
-    let err = tokio::time::timeout(Duration::from_secs(5), read)
+    let err = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), read)
         .await
         .expect("an evicted read must finish")
         .expect_err("evicted long-poll read should fail");

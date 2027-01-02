@@ -192,7 +192,8 @@ fn reserved_payload_binds_new_fields_and_cannot_use_the_v2_signature() {
             18 => altered.decision.episode_id = id("other-episode"),
             19 => altered.decision.completeness.generator_id = id("other-generator"),
             20 => {
-                altered.decision.selected_propensity = must(ProbabilityQ32::from_raw(1_u64 << 31))
+                altered.decision.selected_propensity =
+                    must(ProbabilityQ32::from_raw(/*raw*/ 1_u64 << 31))
             }
             21 => {
                 altered.decision.candidate_ids.push(id("extra-action"));
@@ -440,7 +441,10 @@ fn current_trust_rotation_cannot_rebind_original_reservation_or_erase_history() 
 #[test]
 fn reserved_decision_lost_ack_reconciles_only_the_original_signed_attempt() {
     let fixture = Fixture::new();
-    let mut writer = fixture.writer();
+    // Match the exact signed distribution used by the current recovery fixture.
+    let mut writer = fixture.writer_with_trust(activated_trust_until(
+        /*expires_at*/ 100, /*now*/ 50,
+    ));
     let request = reserved_request(&mut writer);
     let evidence = sign_reserved(&writer, &request);
     drop(writer);
@@ -524,7 +528,10 @@ fn reserved_decision_lost_ack_reconciles_only_the_original_signed_attempt() {
 #[test]
 fn expired_withdrawn_history_requires_exact_original_evidence_without_writes() {
     let fixture = Fixture::new();
-    let mut writer = fixture.writer();
+    // Keep root trust current while the original Generator evidence expires.
+    let mut writer = fixture.writer_with_trust(activated_trust_until(
+        /*expires_at*/ 100, /*now*/ 50,
+    ));
     let request = reserved_request(&mut writer);
     let evidence = sign_reserved(&writer, &request);
     let payload = must(reserved_decision_signing_payload_v3(&request));
@@ -590,4 +597,49 @@ fn expired_withdrawn_history_requires_exact_original_evidence_without_writes() {
         ))
     );
     assert_eq!(persistent_state(&mut writer), before);
+}
+
+#[test]
+fn reserved_decision_admission_keeps_current_root_distribution_for_new_appends_and_retries() {
+    for append_before_expiry in [false, true] {
+        let fixture = Fixture::new();
+        let mut writer = fixture.writer_with_trust(activated_trust_until(
+            /*expires_at*/ 60, /*now*/ 50,
+        ));
+        let request = reserved_request(&mut writer);
+        let evidence = sign_reserved(&writer, &request);
+        let admitted = if append_before_expiry {
+            Some(must(writer.append_reserved_decision_v3(
+                request.clone(),
+                &evidence,
+                /*now*/ 50,
+            )))
+        } else {
+            None
+        };
+        let payload = must(reserved_decision_signing_payload_v3(&request));
+        // The valid signature cannot extend the current root distribution's lifetime.
+        must(writer.verifier().verify(
+            LearningEvidenceRoleV1::Generator,
+            &evidence,
+            &payload,
+            /*now*/ 60,
+        ));
+        let before = persistent_state(&mut writer);
+        assert!(matches!(
+            writer.append_reserved_decision_v3(request.clone(), &evidence, /*now*/ 60),
+            Err(ProductionLedgerError::Binding(
+                "learning trust is not current"
+            ))
+        ));
+        assert_eq!(persistent_state(&mut writer), before);
+        let expected = admitted.as_ref().map(|value| {
+            expected_history(&writer, value, HistoricalAppendStateV1::WitnessAcknowledged)
+        });
+        assert_eq!(
+            must(writer.historical_reserved_decision_receipt_v3(&request, &evidence)),
+            expected
+        );
+        assert_eq!(persistent_state(&mut writer), before);
+    }
 }

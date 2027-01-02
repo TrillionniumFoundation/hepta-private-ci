@@ -52,7 +52,8 @@ enum WindowsSandboxBackend {
     Elevated,
 }
 
-/// Select the only backend that can enforce the requested filesystem policy.
+/// Historical policy-to-backend mapping, evaluated only after public level admission.
+/// RestrictedToken and Disabled requests are rejected before this mapping runs.
 ///
 /// A `WRITE_RESTRICTED` token limits ordinary write access through restricting
 /// SIDs, but Windows can authorize deletion through a parent directory's
@@ -61,11 +62,10 @@ enum WindowsSandboxBackend {
 /// declared writable roots. Explicit filesystem overrides have the same
 /// problem because their effective parent ACLs are not part of the token.
 ///
-/// Therefore the direct token backend is intentionally limited to an
-/// unrestricted-read, no-write, no-override profile. Every write-capable or
-/// path-restricted request is delegated to the elevated broker, which owns the
-/// authoritative filesystem mediation boundary. If that broker is unavailable,
-/// launch fails closed rather than falling back to the weaker backend.
+/// This mapping is retained for policy classification tests. It does not qualify
+/// the direct token backend, or authorize changing a RestrictedToken request into
+/// an Elevated one. Public admission requires the explicit Elevated level. If
+/// that broker is unavailable, launch still fails without a legacy fallback.
 fn select_windows_sandbox_backend(
     request: &WindowsSandboxSessionRequest<'_>,
 ) -> Result<WindowsSandboxBackend> {
@@ -99,6 +99,15 @@ fn select_windows_sandbox_backend(
 pub async fn spawn_windows_sandbox_session_for_level(
     request: WindowsSandboxSessionRequest<'_>,
 ) -> Result<SpawnedProcess> {
+    match request.windows_sandbox_level {
+        WindowsSandboxLevel::RestrictedToken => {
+            crate::legacy_admission::require_legacy_filesystem_isolation()?;
+        }
+        WindowsSandboxLevel::Elevated => {}
+        WindowsSandboxLevel::Disabled => {
+            bail!("disabled Windows sandbox level cannot launch a sandbox session");
+        }
+    }
     match select_windows_sandbox_backend(&request)? {
         WindowsSandboxBackend::Elevated => {
             backends::elevated::spawn_windows_sandbox_session_elevated_for_permission_profile(
@@ -158,6 +167,7 @@ pub async fn spawn_windows_sandbox_session_legacy(
     stdin_open: bool,
     use_private_desktop: bool,
 ) -> Result<SpawnedProcess> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     backends::legacy::spawn_windows_sandbox_session_legacy(
         permission_profile,
         workspace_roots,

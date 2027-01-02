@@ -3,7 +3,7 @@
   "registry_label": "20270101",
   "timezone": "America/New_York",
   "repository": "TrillionniumFoundation/hepta-private-ci",
-  "as_of_read_main_commit": "a609fb859425294f779d9d59c55dfb981f75f4e1",
+  "as_of_read_main_commit": "f77277696007462888bb1880ec41c938d67c3683",
   "purpose": "Scoped research navigation; not runtime dispatcher or all-proofs audit.",
   "snapshot": {
     "baseline": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
@@ -381,6 +381,104 @@
       "report": "audit_fbsde_20270101_ee51/research_supplement_5/DIRECTORY_SUPPLEMENT_5_ZH.md",
       "library_file_id": "libfile_fde3_f-36a3a960debc8191bb8bbcf52d623d7c_8da960a3c0b48191a74898256d846263",
       "initial_57_directory_overview_preserved": true
+    },
+    "concurrent_delta_7e675161_1ed086": {
+      "schema": "hcsn.concurrent_delta.coverage.v1",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "base": "7e675161a3c9c8c3b7985389c7c63d41de622323",
+      "head": "1ed086d0fc7a21b2e63ea0dde5b4f4e40136d7bf",
+      "base_tree": "cf72895f5765e02c45d594685c8befe792d8e492",
+      "head_tree": "49fe9daf149d135bbd4d8443f34b3ca1bd5f4684",
+      "commits": 70,
+      "compare_files_returned": 300,
+      "compare_cap_detected": true,
+      "changed_paths": 378,
+      "added": 377,
+      "modified": 1,
+      "deleted": 0,
+      "own_task_paths": 111,
+      "concurrent_metadata_paths": 267,
+      "full_normative_entries": 18,
+      "changed_lines_only_entries": 1,
+      "concurrent_paths_without_new_body_review": 248,
+      "tree_diff_method": "Merkle tree descent over differing subtrees; complete nontruncated recursive enumeration for new subtrees; unchanged subtree identities reused without rereading contents.",
+      "tree_responses_for_diff": 50,
+      "root_changes": {
+        ".github": 4,
+        "research": 220,
+        "tools": 154
+      },
+      "rename_inference": "none; path identity/status from exact trees",
+      "source_code_execution_in_this_delta": 0,
+      "raw_original_experiments_rerun": 0,
+      "old_ndu_core_mapping": {
+        "baseline": "00b776c041b6861273df65d41462869a76b9d17e",
+        "codex_rs_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+        "hia_tree": "445da6417c0aa449508b956944a9665ee89d77e6",
+        "callers_blob": "4154e83e7fe9020b5e9b48be635e036b70dcc007",
+        "same_at_head": true,
+        "scope": "tree identity only; no fresh semantic review of those cited source bodies"
+      },
+      "report": "audit_fbsde_20270101_ee51/continuation_20270101/delta_1ed086/AUDIT_DELTA_ZH.md",
+      "readset": "audit_fbsde_20270101_ee51/continuation_20270101/delta_1ed086/READSET.json",
+      "changed_paths_file": "audit_fbsde_20270101_ee51/continuation_20270101/delta_1ed086/COMPLETE_CHANGED_PATHS.json",
+      "full_normative_source_bytes": 168903,
+      "full_normative_readset_blob": "9483b5b2007d2afd42c3e8db5c7b669b7f6f7059",
+      "report_blob": "4ac98e7983666bf92a111f77ae0bd3eacba77e4a",
+      "later_main_semantic_coverage_inherited": false
+    },
+    "canonical_entry_consolidation_continuation": {
+      "preimage_commit": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+      "preimage_blobs": {
+        "README_ZH.md": "54f32bdc8188ddda1f1c9b30721a572188af3b86",
+        "BLOCKER_REGISTRY_20270101_ZH.md": "9e549c36204dfdf9ca5157f0b54783483e0cba3d",
+        "BLOCKER_REGISTRY_20270101.json": "fe7cebe0161c003978d6c40d003df897ae264568"
+      },
+      "preserved_closed_work_package_objects": 31,
+      "added_finite_closed_subscopes": 4,
+      "historical_unknown_objects_unchanged": true,
+      "full_state_kernel_recovery_object_unchanged": true,
+      "scientific_executions_in_this_edit": 0,
+      "terminal_evidence_read_commit": "c828843d9b736840aa70cbd897ddce52f4413bbe",
+      "all_latest_main_semantically_audited": false
+    },
+    "canonical_entry_update_20270102": {
+      "preimage_commit": "f77277696007462888bb1880ec41c938d67c3683",
+      "previous_as_of_read_main_commit_preserved": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+      "public_audit_entry": "CURRENT_AUDIT_20270102_ZH.md",
+      "metadata_tree_baseline": "27944c924debe7f03289d15b506e1bbffbb9ceaf",
+      "top_level_hcsn_modules": 217,
+      "historical_selected_source_blobs_unchanged": 205,
+      "retained_git_trees_recomputed_and_matched": 1308,
+      "nonempty_duplicate_blob_groups": 234,
+      "duplicate_logical_extra_bytes_not_physical_savings": 12034659,
+      "old_closed_work_packages_preserved": 35,
+      "new_scoped_work_packages": [
+        "CONTROL.continuous_enclosure_v4",
+        "CONTROL.forest_budget_feedback_20270102",
+        "B11.causal_belief_local_memory_v1",
+        "STORE.qualified_research_v2_binding"
+      ],
+      "index_maintenance_scientific_executions": 0,
+      "all_module_proofs_semantically_audited": false,
+      "private_cross_repository_details_published": false,
+      "scope_note": "217/205 和同 blob 属固定保留分区的元数据/身份覆盖；可见仓库与 refs 清点不表示全部源码或证明已语义审完。森林本地科学执行另按自身原件登记。",
+      "forest_followup": "Same work-package identity now points to local_v5; original local_v4 finite pass and old queued GitHub run remain historical evidence, not current-source qualification."
+    },
+    "new_module_semantic_supplement_20270102": {
+      "fixed_commit": "18e2911c183741c4e47b5ee1a1d3a1f06731defe",
+      "modules": 10,
+      "selected_public_texts": 56,
+      "full_texts": 53,
+      "full_differences": 1,
+      "selected_current_status_sections": 1,
+      "historical_heading_scan": 1,
+      "git_blobs_recomputed_and_matched": 56,
+      "source_pins_matched": 18,
+      "scientific_executions_in_audit": 0,
+      "entry": "audit_increment_20270102/HCSN_New_Module_Semantic_Review_20270102_ZH.md",
+      "published_commit": "4d46a64aff7d5393b377f30d04f6c8dcb81fefc3",
+      "all_217_modules_semantically_audited": false
     }
   },
   "method_decision": {
@@ -392,11 +490,19 @@
     "parameter_identifiability": "Endpoint laws and finitely many observation times need not identify the complete parameter field; integrated nondegenerate FBSDE counterexample retains its assumptions.",
     "evaluation": "Compare the same objective, information, state and physical costs; an equivalent representation preserves an already attained optimum.",
     "current_execution_increment": {
-      "status": "qualified_fixed_scope_local_and_colab",
-      "canonical_work_package": "B7.fixed_dual_feedback_v1",
-      "source_commit": "5b068d1927e00699835ff7c5f02a4642e3a96445",
-      "evidence_commit": "710693ab5068235c173ab28067524fb4b0407d13",
-      "followup_work_package": "B2.full_state_kernel_v2",
+      "canonical_work_packages": [
+        "B7.fixed_dual_feedback_v1",
+        "CONTROL.bounded_actuator_upwind_v3",
+        "CONTROL.central_midpoint_v1",
+        "B11.q77_doubleword_endpoint_consumer_v1",
+        "B11.terminal_projection_old_panel_v1"
+      ],
+      "in_progress_work_packages": [
+        "B2.full_state_kernel_v2",
+        "B11.terminal_projection_new192_v1",
+        "CONTROL.continuous_risk_envelope_followup"
+      ],
+      "different_backend_replays_are_not_independent_cases": true,
       "does_not_close_parent_blockers": true
     },
     "canonical_reading_order": [
@@ -411,6 +517,14 @@
       {
         "path": "../hcsn_fbsde_review_20261231/shared_budget_feedback_20270101/THEORY_ZH.md",
         "role": "Fixed-dual execution theory; implementation and numerical qualification have their own canonical entry."
+      },
+      {
+        "path": "../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/README_ZH.md",
+        "role": "Bounded one-hit model, strict assumptions, finite upwind/central evidence and pending continuous certification."
+      },
+      {
+        "path": "../../tools/hcsn/terminal_projected_readout_20270101/RUN_ZH.md",
+        "role": "Actual old-panel consumer closure and separately failed preregistered new-panel classification retention; adoption remains false."
       }
     ]
   },
@@ -870,8 +984,8 @@
         "entered_calls": 78,
         "provider": "Colab CPU",
         "scientific_wall_seconds": 13.996783705,
-        "reference_convergence_max_scaled_error": 1.880051139530214e-08,
-        "reference_convergence_gate": 2e-08,
+        "reference_convergence_max_scaled_error": 1.880051139530214e-8,
+        "reference_convergence_gate": 2e-8,
         "original_owned_resource_release": "confirmed/released",
         "full_remote_file_readbacks": 48,
         "result_sha256": "73d4310720663f58ae5513ee29c1a602304dc79c06daa82fa3e2e421622b9962"
@@ -1847,6 +1961,600 @@
       "new_scientific_executions": 0,
       "new_native_runs": 0,
       "does_not_close_parent_blocker": true
+    },
+    {
+      "id": "CONTROL.bounded_actuator_upwind_v3",
+      "status": "qualified_fixed_single_event_grid_scope",
+      "title": "硬幅度约束单事件 HCSN upwind V3 有限资格",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/README_ZH.md",
+      "source_commit": "a5ee42f2ec0081769ed400f860754f2c115e44df",
+      "candidate_blob": "e7c438f5548ca4407d8e0bee2e26e9526563b1e3",
+      "driver_blob": "ea91157a0fbf387c1b65a0f445a6adbef9f7ea1f",
+      "protocol_blob": "a7e9c499274241458298e50b7f7c6c96a2e67d8b",
+      "source_freeze_sha256": "9674b304aa71ec569c78ebe4de0ca00e5350c7bb51ae66e75dd0b66d47df70fd",
+      "actual": {
+        "backend": "GitHub Actions",
+        "run_id": 53251767033,
+        "attempt": 1,
+        "checks_passed": 163,
+        "checks_total": 163,
+        "solve_entries": 103,
+        "completed": 95,
+        "expected_rejections": 8,
+        "science_cpu_seconds": 20.093042135,
+        "actual_cpu_limits_seconds": [
+          240,
+          240
+        ]
+      },
+      "closed_scope": "固定 active 初态、D>0、lambda>0、0<T<=确定不应期的单事件网格；有界控制、独立参考、固定 dual/起点拟合、前后向一致性和拒绝门。",
+      "historical_v2_preserved": {
+        "checks": 162,
+        "actual_cpu_limits_seconds": [
+          240,
+          245
+        ],
+        "protocol_hard_seconds": 240,
+        "scope": "V3 adds actual process limit verification; it does not add independent application cases."
+      },
+      "not_closed": [
+        "严格连续风险、原费用和最优性误差包络",
+        "多 cell、多命中、一般相互作用",
+        "实际 owner/NDU 全成本、HIA、设备与业务采用"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/runs/github_v3/RESULT.json",
+          "read_commit": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+          "git_blob": "67e1aa804f1540e1a75973809bfc09539afe2b98",
+          "review_level": "Structured actual source/counters/CPU-limit result read; no new execution in this consolidation."
+        }
+      ],
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "CONTROL.central_midpoint_v1",
+      "status": "qualified_fixed_grid_local_and_independent_runner",
+      "title": "正中心速率、Hamiltonian 中点与根 dual 灵敏度的有限资格",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/REFINED_RUN_ZH.md",
+      "source_commit": "7379f5c2084f835679cfbc71f4f07acddce15c8d",
+      "candidate_blob": "56b2747c3b909c4ca5e4f85a8aedd46c6de89f32",
+      "driver_blob": "0410ceca5beb410847fd156fcd5b4fed193708af",
+      "protocol_blob": "8a66c2784953c19590749e93b4368c39ca07e4ce",
+      "freeze_blob": "a55530f3e613fa8603cf5f0c42cac16706941f6e",
+      "actual_each_backend": {
+        "checks_passed": 282,
+        "checks_total": 282,
+        "solve_entries": 144,
+        "completed": 131,
+        "expected_rejections": 13,
+        "central_entries": 142,
+        "central_completed": 129,
+        "frozen_upwind_baseline_entries": 2
+      },
+      "actual_ci": {
+        "run_id": 53253391173,
+        "job_id": 164915626404,
+        "attempt": 1,
+        "science_cpu_seconds": 57.491794352,
+        "actual_cpu_limits_seconds": [
+          420,
+          420
+        ],
+        "science_cpu_budget_seconds": 360
+      },
+      "actual_local": {
+        "science_cpu_seconds": 144.291652658,
+        "result_blob": "b652ff356b81bf63a077224e279df2879ad5063f"
+      },
+      "observed_finite_grid": {
+        "grids": [
+          [
+            225,
+            260
+          ],
+          [
+            450,
+            1040
+          ],
+          [
+            900,
+            4160
+          ]
+        ],
+        "risk_budget": 0.35,
+        "risk_fit_tolerance": 2e-7,
+        "newton_solves_per_policy_per_grid": 6,
+        "coarse_bisection_solves": {
+          "optimal": 21,
+          "clipped_free": 22
+        },
+        "fine_same_risk_J": {
+          "optimal": 0.10053668070900995,
+          "clipped_free": 0.10056889661163423
+        },
+        "constant_max_control_risk_absolute_error": {
+          "old_upwind_1200": 0.0016628202766588718,
+          "new_central_900": 0.000007355203591741244
+        }
+      },
+      "closed_scope": "冻结单事件三网格、常控制独立参考、数值风险灵敏度、根拟合、原目标分解、固定策略转置核及显式全时空字段返回。",
+      "conditions_and_limits": [
+        "Global Peclet and explicit-side nonnegativity gates apply; frozen-policy linear CN is distinct from nonlinear Hamiltonian midpoint.",
+        "Howard policy convergence and switching thresholds give approximate or one-sided/generalized sensitivities, not a global smooth derivative.",
+        "The two backends replay the same protocol; hardware-dependent CPU ratios are not algorithm speedups.",
+        "The bisection comparator executes the same full sensitivity solver; work grids differ in the constant-control error comparison.",
+        "Finite-grid epsilon tolerance and forward/backward consistency do not certify continuous physical risk.",
+        "Fixed delta can reduce risk while increasing original J; J excludes external solve/observation/wait/failure/rollback costs."
+      ],
+      "not_closed": [
+        "严格连续风险、能量和次优差包络，尚待独立验证接入",
+        "全参数域、多 cell/多命中、真实 owner/NDU 与设备采用"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/runs/refined_github_v1/RESULT.json",
+          "read_commit": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+          "git_blob": "54953224cfef634c1e8905de4e7028572faffcc8",
+          "review_level": "Previously recovered exact CI original; canonical entry and counters reconciled in this consolidation."
+        },
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/REFINED_RUN_ZH.md",
+          "read_commit": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+          "git_blob": "b32d97be52a5fa9a914757a4c0f67d6218b78e90",
+          "review_level": "Full canonical run report read."
+        }
+      ],
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "B11.q77_doubleword_endpoint_consumer_v1",
+      "status": "qualified_old_endpoint_numeric_scope_event_retention_failed",
+      "title": "77 维双字 binary32 旧终点约束的实际消费者，保留全事件保持失败",
+      "canonical_entry": "../../tools/hcsn/quadratic_readout_fp32_20270101/RUN_ZH.md",
+      "source_capsule_tree": "7a12ece18b62b8204326f2c2d7245bd8f75e209e",
+      "execution_commit": "144a6be6ab67a2ec2c4ad76c35b22011097879a3",
+      "actual": {
+        "run_id": 53253031833,
+        "job_id": 164914469752,
+        "attempt": 1,
+        "producer_steps": 49985,
+        "old_trajectories": 768,
+        "cold_trajectories": 1,
+        "strict_constraints": 639,
+        "parent_correct": 637,
+        "candidate_correct": 643,
+        "lost_original_correct": 0,
+        "training_calls": 0,
+        "LP_calls": 0,
+        "QP_calls": 0,
+        "source_original_artifacts": 18
+      },
+      "closed_scope": "原 producer 逐步真实回放、冻结特征/teacher 核对、双字 native 与独立 binary32 位一致以及原 639 条严格终点约束。",
+      "failure_preserved": {
+        "event_margin_rmse": {
+          "cold": 2075.074749563439,
+          "other767": 1797.776972011861,
+          "target_nonterminal": 1433.3181281927327
+        },
+        "event_rmse_gate": 0.01,
+        "adopted": false,
+        "single_word_failure": "Original row6 and original-correct episode7 fail in single-word mode."
+      },
+      "not_closed": [
+        "原双字版的全事件保持（已失败）；后继投影为新身份，不覆盖此结果",
+        "新输入/跨任务泛化、完整成本与回滚",
+        "全模型 FP32、单字 checkpoint、HIA/设备资格"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/quadratic_readout_fp32_20270101/RUN_ZH.md",
+          "read_commit": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+          "git_blob": "d2002ea32fc333ef0b6c1aa508c48ba19ade8c66",
+          "review_level": "Full canonical execution and failure report read."
+        },
+        {
+          "path": "tools/hcsn/quadratic_readout_fp32_20270101/runs/github_v1/RESULT.json",
+          "read_commit": "9f5d88ae415e5b076537344ec6fe65048e33bfe5",
+          "git_blob": "946ccf42b77e599640c363703233587abdbbc45c",
+          "review_level": "Original result identity also fixed in the successor protocol; no repeated model execution."
+        }
+      ],
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "B11.terminal_projection_old_panel_v1",
+      "status": "qualified_old_panel_only_new192_acceptance_failed",
+      "title": "终端查询有界投影的旧面板实际保持，预注册新面板失败另记",
+      "canonical_entry": "../../tools/hcsn/terminal_projected_readout_20270101/RUN_ZH.md",
+      "source_commit": "b044214ffa1bd2321796d73d5f5827ce6ec5ab4d",
+      "evidence_commit": "c828843d9b736840aa70cbd897ddce52f4413bbe",
+      "protocol_blob": "c6dce59bb653be34231090e3c76063443777617d",
+      "result_blob": "d4eb94d8c6c8f0994f9df6cf105aa79874ed7aee",
+      "actual_execution": {
+        "run_id": 53254910938,
+        "job_id": 164920443205,
+        "attempt": 1,
+        "science_exit_code": 2,
+        "execution_complete": true,
+        "producer_steps_total": 62465,
+        "old_panel_steps": 49985,
+        "new192_steps": 12480,
+        "replay_readout_attempts": 961,
+        "total_native_predict_calls": 962,
+        "total_native_readout_rows": 1730,
+        "training_calls": 0,
+        "LP_calls": 0,
+        "QP_calls": 0,
+        "science_seconds": 21.943685674999983,
+        "scientific_original_artifacts": 19
+      },
+      "actual_old_panel": {
+        "trajectories": 768,
+        "cold_trajectories": 1,
+        "parent_correct": 637,
+        "candidate_correct": 643,
+        "lost_original_correct": 0,
+        "repaired_indices": [
+          0,
+          44,
+          285,
+          390,
+          490,
+          718
+        ],
+        "strict_constraints": 639,
+        "target_margin": 0.02000100165605545,
+        "min_strict_slack": 1.6560554490230306e-9,
+        "event_rmse": {
+          "other767": 0.0006092221075543238,
+          "cold": 0,
+          "target_nonterminal": 0
+        },
+        "nonquery_outputs_bitwise_unchanged": true,
+        "historical_state_array_comparison": false
+      },
+      "closed_scope": "同一固定旧集合上的严格终点条件、实际终端查询投影和原事件 RMSE 门；旧 finite-panel 条件证明，不是每轨迹或新集合普遍保证。",
+      "failure_scope_reference": "B11.terminal_projection_new192_v1",
+      "live_adopted": false,
+      "adoption_authorized": false,
+      "not_closed": [
+        "同一运行的新 192 分类保持失败；整个科学接受门未通过",
+        "纯函数时钟接口不保证跨进程持久 exactly-once",
+        "全模型 FP32、HIA、设备、完整 NDU 净收益和跨任务泛化"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/terminal_projected_readout_20270101/runs/github_v1/RESULT.json",
+          "read_commit": "c828843d9b736840aa70cbd897ddce52f4413bbe",
+          "git_blob": "d4eb94d8c6c8f0994f9df6cf105aa79874ed7aee",
+          "review_level": "Full structured original result read, including old/new failures, counts and non-adoption flags."
+        },
+        {
+          "path": "tools/hcsn/terminal_projected_readout_20270101/RUN_ZH.md",
+          "read_commit": "c828843d9b736840aa70cbd897ddce52f4413bbe",
+          "git_blob": "b3bb60991820beaaaed5d0839296a07cf6ccd11b",
+          "review_level": "Full canonical run/failure report read."
+        }
+      ],
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "CONTROL.continuous_enclosure_v4",
+      "status": "qualified_fixed_single_cell_single_event_continuous_enclosure",
+      "title": "连续单 Cell 有界反馈 V4 的固定风险与原目标包络",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc/runs/github_v4/RESULT_REVIEW_ZH.md",
+      "source_commit": "1eec29478941f142584031e5fde697aeed10728f",
+      "science_binding_commit": "b691c3bc80652e237875df76afdc7bd973a71c0a",
+      "actual": {
+        "run_id": 53264046943,
+        "validated_cells": 2584,
+        "time_slabs": 34,
+        "initial_trace_cells": 176,
+        "C1_checks": 11511,
+        "saved_original_readback_checks": 8285,
+        "delta": 1.2,
+        "epsilon": 0.35,
+        "risk_interval_display": [
+          0.2766203919635275,
+          0.3243182328966097
+        ],
+        "energy_interval_display": [
+          0.09588464365245995,
+          0.1302515896038318
+        ],
+        "original_objective_interval_display": [
+          0.1235466828488127,
+          0.1626834128934927
+        ],
+        "chance_constrained_optimum_lower_bound_display": 0.06464209570671381,
+        "optimality_gap_upper_bound_display": 0.0980413171867789,
+        "qualification_uses_original_exact_bounds_not_rounded_display": true,
+        "cpu_seconds": 32.993725,
+        "wall_seconds": 33.120727655,
+        "continuous_risk_verified": true,
+        "matched_risk_newton_gain_verified": false
+      },
+      "closed_scope": "固定单 Cell、全观测、单事件窗口及原反馈；T=.75、x=.6、beta=.2、D=.5、lambda=.8、c=.1、U=1、delta=1.2、epsilon=.35。V4 是连续包络版本，不是森林面板版本。",
+      "historical_predecessor": "CONTROL.continuous_risk_envelope_followup",
+      "not_closed": [
+        "同风险 Newton 约 .032% 微小原费用收益尚未被连续 J 区间分辨",
+        "多 reset、多 Cell 连续执行、部分观测和一般参数域",
+        "真实 owner/HIA/设备消费、外部求解与恢复费用、完整 NDU 净收益"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc/runs/github_v4/RESULT_REVIEW_ZH.md",
+          "read_commit": "27944c924debe7f03289d15b506e1bbffbb9ceaf",
+          "git_blob": "c3f7ffa24ce3c1a30de019577168ffd05f91e8ea",
+          "review_level": "Original finite-scope result and independent saved-original readback report; no science rerun for entry consolidation."
+        }
+      ],
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "CONTROL.forest_budget_feedback_20270102",
+      "status": "qualified_local_finite_forest_budget_feedback",
+      "title": "固定根 dual 与整数资源预算的森林反馈：本地面板 V5",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/README_ZH.md",
+      "source_sha256": {
+        "budget_messages.py": "8816306fbc60bb81ebe223bc8bfe9f1daa6984af18a9612defff1d8e2756068a",
+        "forest_budget_feedback.py": "8a4b7079a7075e6a89c6da577c862827231e41d4b23bb13781c634f06e2300c9"
+      },
+      "actual": {
+        "environment_scope": "local_cpu",
+        "panel": "local_v5",
+        "small_cases": 32,
+        "large_path_cells": [
+          16,
+          64,
+          128
+        ],
+        "refusals": 16,
+        "root_fits": 3,
+        "timing_pairs": 5,
+        "assertions_passed": 2110,
+        "maximum_scaled_error": 4.740999259844614e-15,
+        "candidate_evaluations": 69,
+        "old_enumerator_evaluations": 41,
+        "independent_enumerations": 32,
+        "independent_uncapped_transfers": 3,
+        "training_updates": 0,
+        "task_episodes": 0,
+        "independent_github_runner_confirmed": false,
+        "wall_seconds": 3.3192126220092177,
+        "cpu_seconds": 3.2853478469999997
+      },
+      "closed_scope": "研究参考的有限域：1–128 Cell 森林、每 Cell 至多 8 个未来事件、非负整数资源、全局 overflow 槽、固定根 delta/绝对端点及真实历史续接；小规模独立枚举与大规模未饱和路径 transfer。近首达边界的精度拒绝和资源/工作量门保留。",
+      "history_preserved": [
+        "local_v1: near-boundary input refusal",
+        "local_v2: original panel passed; later tiny-KL review found additional cancellation",
+        "local_v3_reference_failure: reference helper error",
+        "local_v3: infrastructure write failure",
+        "local_v4: 1977-assertion finite panel passed; later tiny-dual underflow gap found",
+        "local_v5: tiny-dual intermediate-underflow repair; 2110-assertion finite panel passed"
+      ],
+      "not_closed": [
+        "独立 pocket4 的 V5 有限科学执行与完整原件读回已通过。GitHub run 53279528160 的已读状态仍为 queued；本任务没有获得 Colab/Kaggle 科学资格，原 evaluate UNKNOWN 另行保留。",
+        "多 Cell 连续风险包络、连续有界执行器、部分观测",
+        "一般非森林图、所有森林线性时间或全进程峰值内存保证",
+        "跨进程生产 owner、HIA/native、设备、独立真实任务与完整费用净收益"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/SOURCE_FREEZE.json",
+          "git_blob": "13e2047c7be5b517252b958d80e1e592229152e3",
+          "sha256": "1e6e8f79bf394c29b67628f91f66011905844ebff515741ae9d22f8f34558d1a",
+          "origin": "local_v5_freeze_prepared_for_publication"
+        },
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/runs/local_v5/SUMMARY.json",
+          "origin": "local_original_prepared_for_publication",
+          "git_blob": "cf2ca97e7cca9d11cb3d9794a19875bd9236589d",
+          "sha256": "b186b9c1599ca7f624c4386fb6c2a5f99e5599fe8a0f46fc6207791c62406aa0",
+          "review_level": "V5 saved summary, source freeze and two current implementation hashes verified."
+        }
+      ],
+      "does_not_close_parent_blockers": true,
+      "initial_implementation_published_commit": "f77277696007462888bb1880ec41c938d67c3683",
+      "current_source_publication_state": "published_source_and_local_v5_originals",
+      "historical_qualifications": [
+        {
+          "panel": "local_v4",
+          "status": "original_finite_panel_passed_preserved",
+          "source_sha256": {
+            "budget_messages.py": "8816306fbc60bb81ebe223bc8bfe9f1daa6984af18a9612defff1d8e2756068a",
+            "forest_budget_feedback.py": "11e4c0b3b04d12eb037214b4b2ce5def8f0b74562d86f52e7579b6a5dbc2121d"
+          },
+          "actual": {
+            "environment_scope": "local_cpu",
+            "panel": "local_v4",
+            "small_cases": 29,
+            "large_path_cells": [
+              16,
+              64,
+              128
+            ],
+            "refusals": 15,
+            "root_fits": 3,
+            "timing_pairs": 5,
+            "assertions_passed": 1977,
+            "maximum_scaled_error": 4.740999259844614e-15,
+            "candidate_evaluations": 65,
+            "old_enumerator_evaluations": 38,
+            "independent_enumerations": 29,
+            "independent_uncapped_transfers": 3,
+            "wall_seconds": 6.006147913009045,
+            "cpu_seconds": 5.995558419000001,
+            "training_updates": 0,
+            "task_episodes": 0,
+            "independent_github_runner_confirmed": false
+          },
+          "evidence": [
+            {
+              "path": "tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/runs/local_v4/SUMMARY.json",
+              "git_blob": "865d152ab4e186385cb073f754586718a646406e",
+              "sha256": "8dc12b6e87c37eec0e50f9ef9db33f942f0e43304ae973567287b9172d1a499b",
+              "origin": "local_original_prepared_for_publication",
+              "review_level": "Saved summary and source freeze read; two active implementation hashes recomputed."
+            }
+          ],
+          "later_gap": "后续针对性独立 430 位审阅发现：V4 的正常 fee=.2 例掩盖极小 dual 导致的中间下溢。原 1,977 断言有限面板确实通过，后续反例不改写其实际执行结果；V5 修复后取得新面板资格。"
+        }
+      ],
+      "targeted_followup_review": {
+        "independent_precision_decimal_digits": 430,
+        "failure_scope": "V4 normal fee=.2 panel did not expose intermediate underflow at extremely small dual",
+        "fixed_in_current_source": true,
+        "prior_finite_pass_revoked": false
+      },
+      "publication_history_commit_prefixes": {
+        "initial_implementation": "f7727769",
+        "qualification_v4": "173981a",
+        "theory": "fd2c02fd",
+        "local_v4_results": "239b202a",
+        "source_v5": "a543b6bc",
+        "evidence_v5": "18e2911c"
+      },
+      "github_runner_observations": [
+        {
+          "run_id": 53278052494,
+          "source_commit_prefix": "173981a",
+          "last_reported_state": "queued",
+          "queued_more_than_minutes_when_observed": 10,
+          "artifacts_observed": 0,
+          "qualifies_current_v5_source": false,
+          "observation_scope": "Originating task report at this entry update; no completion or release inferred."
+        },
+        {
+          "run_id": 53279528160,
+          "source_commit": "a543b6bc613d00a302ebdaf8d91d63e56b502595",
+          "last_reported_state": "queued",
+          "qualifies_current_v5_source": false,
+          "observation_scope": "Single read by the independent runtime audit; no rerun or successful completion inferred."
+        }
+      ],
+      "new_source_runner_state": "independent_heptaruntime_execution_and_readback_passed_github_unqualified",
+      "current_source_commit": "a543b6bc613d00a302ebdaf8d91d63e56b502595",
+      "current_evidence_commit": "18e2911c183741c4e47b5ee1a1d3a1f06731defe",
+      "source_remote_readback": {
+        "commit": "a543b6bc613d00a302ebdaf8d91d63e56b502595",
+        "frozen_files": 9,
+        "matching_git_blobs": 9,
+        "local_sha256_matches_freeze": true
+      },
+      "independent_execution_qualifications": [
+        {
+          "platform": "HeptaRuntime pocket4 CPU",
+          "job_id": "1a2d5d993b9-2493-121c",
+          "status": "succeeded",
+          "exit_code": 0,
+          "scientific_jobs_submitted": 1,
+          "assertions_passed": 2110,
+          "readback_verification_checks": 102,
+          "readback_failures": 0,
+          "source_files_matched": 9,
+          "complete_bundle_files_matched": 10,
+          "python": "3.12.14",
+          "local_reference_python": "3.12.16",
+          "numpy": "2.3.5",
+          "scipy": "1.17.0",
+          "mpmath": "1.3.0",
+          "qualification_wall_seconds": 1.1078658429905772,
+          "qualification_cpu_seconds": 1.1065191810000001,
+          "wrapper_peak_rss_kib": 63140,
+          "raw_private_archive_sha256": "d5d9a29ba38ce8ecda6dfdc0a98371f9dc496b7ed19cfd4cfe8a8b30fa11b4d5",
+          "public_entry": "../hcsn_fbsde_review_20261231/forest_budget_20270102/remote_readback/PUBLIC_QUALIFICATION_V5_ZH.md",
+          "training_updates": 0,
+          "task_episodes": 0
+        }
+      ]
+    },
+    {
+      "id": "B11.causal_belief_local_memory_v1",
+      "status": "qualified_finite_causal_belief_confirmation_panel",
+      "title": "因果 belief 与局部记忆消费者的有限确认",
+      "canonical_entry": "../../tools/hcsn/causal_belief_readout_20270101/runs/github_v1/review/INDEPENDENT_REVIEW_ZH.md",
+      "source_commit": "9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e",
+      "actual": {
+        "run_id": 53262601137,
+        "job_id": 164944795407,
+        "old_trajectories": 768,
+        "old_parent_correct": 637,
+        "old_candidate_correct": 643,
+        "new_trajectories": 192,
+        "new_mirror_seed_pairs": 96,
+        "new_parent_correct": 153,
+        "new_candidate_correct": 156,
+        "observed_regressions": 0,
+        "saved_array_readback_checks": 4602,
+        "producer_steps": 62465,
+        "native_kernel_calls": 962,
+        "native_readout_rows": 1730
+      },
+      "closed_scope": "冻结候选的旧面板与预冻结新面板、实际因果生产者回放及保存数组复核；192 轨迹是 96 镜像种子对，如今已经暴露。",
+      "strong_baseline": {
+        "same_information_pure_bayes_posthoc_correct": 172,
+        "trajectories": 192,
+        "markov_parent_correct": 50,
+        "markov_bayes_correct": 48,
+        "scope": "事后诊断强基线；不满足原硬目标、637 点态保持及位移合同，后续须按同合同比较。"
+      },
+      "not_closed": [
+        "全模型 FP32、HIA/设备和 live adoption",
+        "新任务、未见确认集、encoder 校准和完整 NDU 净收益",
+        "原终端投影新 192 失败与双字全事件失败仍按各自身份保留"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/review/INDEPENDENT_REVIEW_ZH.md",
+          "read_commit": "27944c924debe7f03289d15b506e1bbffbb9ceaf",
+          "git_blob": "8893b2c87f6e2c3cabeb1c310f7238c8d2462939",
+          "review_level": "Independent saved-array review and finite scope read; no new replay for consolidation."
+        }
+      ],
+      "adoption_authorized": false,
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "STORE.qualified_research_v2_binding",
+      "status": "qualified_research_v2_binding_local_chain_only",
+      "title": "F2 独立 V2 profile 的真实 producer、绑定、冷读与采用回滚",
+      "canonical_entry": "../cell_system_review_20261231/composite_real_v2_binding_r0/F2_REAL_V2_QUALIFICATION_ZH.md",
+      "profile_sha256": "ac63255966930c2967208812147c5ca56b26c35e4c2dd23ccb3f4a3ebe5a21d8",
+      "actual": {
+        "producer_stages": 3,
+        "direct_commands": 11,
+        "expected_negative_exit_2": 2,
+        "bound_original_members": 18,
+        "cold_processes": 3,
+        "history_deliveries": 36,
+        "histories_per_cold_process": 12,
+        "safe_probabilities_changed": 12,
+        "safe_probabilities_checked": 12,
+        "saved_byte_checks": 758,
+        "reused_exposed_histories": 12000,
+        "compared_probability_scalars": 72000,
+        "maximum_probability_difference": 0,
+        "new_independent_samples": 0,
+        "training_calls": 0,
+        "HIA_native_calls": 0
+      },
+      "closed_scope": "Linux 本地真实三阶段 producer、FINAL V2 的 18 原件绑定及 FINAL 自身绑定、原 ResearchStore 0→1→2 revision 采用/冷读/重试/回滚链；回滚后重试不重新激活。",
+      "not_closed": [
+        "生产/CellJournal、HIA/native、设备与新真实任务采用",
+        "12,000 历史已暴露，不能记为本轮新独立确认样本",
+        "公开三份 consumer delta 是重组输入，不能覆盖 F1 或充当完整受测 V2 profile"
+      ],
+      "evidence": [
+        {
+          "path": "research/cell_system_review_20261231/composite_real_v2_binding_r0/F2_REAL_V2_QUALIFICATION_ZH.md",
+          "read_commit": "5be885e8dd2ab7aa4e1e90c202dc28e2cdf5badb",
+          "git_blob": "5e550d9f96246061597c8b54567d2e0f876ce8e5",
+          "review_level": "Public qualification report read and Git blob recomputed; private inputs are not copied into this entry."
+        }
+      ],
+      "does_not_close_parent_blockers": true
     }
   ],
   "blockers": [
@@ -2009,11 +2717,15 @@
       "status": "open",
       "priority": 2,
       "area": "shared_budget_clock_ndu",
-      "current_gap": "固定dual小图反馈已通过；joint state/WAIT、共同费用、有符号J/V与NDU Q32合同、实际owner/pending/receipt未闭合。",
-      "next_concrete_action_and_exit": "统一完整状态、原终点和真实费用单位，验收有符号值、joint risk和实际owner采用。",
+      "current_gap": "固定小图反馈、连续单 Cell V4 和本地及独立 pocket4 森林预算面板 V5 各有有限资格。连续单 Cell 固定风险上界已降至 .3243182328966097≤.35，旧 V2 宽界仍保留；森林资格不提供多 Cell 连续风险证明。同风险微小 J 收益、多 Cell 联合真实消费/WAIT、共同实际费用、有符号 J/V 与 NDU Q32、生产 owner/pending/receipt 和采用仍未闭合。",
+      "next_concrete_action_and_exit": "复用连续 V4、森林固定根预算及独立 pocket4 原件读回资格；下一步分别验证多 Cell 连续风险、同一真实因果 forecast/保持/ACT/owner 链、联合状态与 WAIT、实际观察/失败/回滚费用、J/V 与 Q32。同风险微小收益须被原 J 包络分辨，真实任务净收益须在同合同比较。",
       "closed_subscopes": [
         "B7.fixed_dual_feedback_v1",
-        "NDU.full_cost_acceptance_hia_r0"
+        "NDU.full_cost_acceptance_hia_r0",
+        "CONTROL.bounded_actuator_upwind_v3",
+        "CONTROL.central_midpoint_v1",
+        "CONTROL.continuous_enclosure_v4",
+        "CONTROL.forest_budget_feedback_20270102"
       ],
       "historical_snapshot_entry": {
         "path": "research/ndu_portfolio_continuation_20261229/hcsn_clock_ndu_interface_v2/ROOT_INTERFACE_V2_ZH.md",
@@ -2034,7 +2746,28 @@
           "Actual owner/NDU units, state/time/action/receipt integration and task benefit."
         ]
       },
-      "full_state_kernel_increment": "B2.full_state_kernel_v2"
+      "full_state_kernel_increment": "B2.full_state_kernel_v2",
+      "current_bounded_control_increment": {
+        "canonical_work_packages": [
+          "CONTROL.bounded_actuator_upwind_v3",
+          "CONTROL.central_midpoint_v1"
+        ],
+        "continuous_certificate": "CONTROL.continuous_enclosure_v4",
+        "does_not_close_parent_blocker": true,
+        "historical_continuous_certificate": "CONTROL.continuous_risk_envelope_followup"
+      },
+      "production_interface_limit": {
+        "entry": "../ndu_portfolio_continuation_20261229/cell_global_ndu_interface_20270101/AUDIT_ZH.md",
+        "reviewed_at": "1ed086d0fc7a21b2e63ea0dde5b4f4e40136d7bf",
+        "scope": "At the reviewed fixed source, the Cell/global NDU binder is advisory/DENY_ALL; identity digests are not terminal law or cost evaluation. Subsequent identity/interface checks do not by themselves qualify live global NDU consumption."
+      },
+      "current_forest_budget_increment": {
+        "canonical_work_package": "CONTROL.forest_budget_feedback_20270102",
+        "panel": "local_v5",
+        "independent_runner_confirmed": true,
+        "does_not_close_parent_blocker": true,
+        "runner_backend": "HeptaRuntime pocket4; not a GitHub/Colab/Kaggle qualification"
+      }
     },
     {
       "id": "B8",
@@ -2094,11 +2827,16 @@
       "status": "open_application_acceptance",
       "priority": 2,
       "area": "real_task_and_foundation",
-      "current_gap": "数学核、有限资格与采用分层；11维不可行、77维代数可行仍需真实消费者/精度/独立保持与完整成本。",
-      "next_concrete_action_and_exit": "明确真实观察/encoder校准与状态充分性，冻结同信息同任务同物理成本强基线、未暴露保持集、真实模型消费与回滚。",
+      "current_gap": "原双字全事件失败和终端投影新 192 的 150→148、static 10/50 回退均保留。后继 causal belief 在其独立身份下旧 768 为 637→643、新 192 为 153→156，零观察回退；这些新输入现已暴露且仅为 96 镜像 seed 对。全模型 FP32、未见任务/encoder 校准、完整 NDU 净收益与真实采用仍未闭合。",
+      "next_concrete_action_and_exit": "保留原失败与 causal belief 有限通过，冻结后继候选和新的隔离确认集；将同信息纯 Bayes 172/192 的事后强基线纳入同硬目标、点态保持、位移预算和真实费用比较，其 markov 50→48 回退不得省略。分类保持、回滚与 owner 消费分别验收；已暴露面板不再称为未见确认。",
       "closed_subscopes": [
-        "NDU.full_cost_acceptance_hia_r0"
-      ]
+        "NDU.full_cost_acceptance_hia_r0",
+        "B11.q77_doubleword_endpoint_consumer_v1",
+        "B11.terminal_projection_old_panel_v1",
+        "B11.causal_belief_local_memory_v1"
+      ],
+      "failed_confirmation_scope": "B11.terminal_projection_new192_v1",
+      "adoption_authorized": false
     },
     {
       "id": "B12",
@@ -2165,7 +2903,7 @@
   "all_project_blockers_closed": false,
   "all_proofs_semantically_audited": false,
   "twenty_hours_completed_claimed": false,
-  "consolidation_policy": "Preserve frozen source/schema/wire/runtime and failure identities; merge navigation and evidence scope, not silent loader fallback or qualification inheritance. README and the human blocker table index the same machine registry; original review/update proofs retain their paths and attribution.",
+  "consolidation_policy": "README is the unique human capability entry; this machine registry owns current scoped identities/results and the human blocker table summarizes its exits. Preserve all original 35 closed objects, failed confirmation objects and historical UNKNOWN/recovery fields. Four new packages close only their explicit finite scopes; continuous single-cell V4 and current forest local panel V5 are different qualifications; the historical forest V4 finite pass remains preserved. The frozen forest panel has one completed independent pocket4 run and full original readback; its separate GitHub run is not qualified, the original terminal-projection version remains non-adoptable, and F2 does not replace F1. Do not delete frozen proofs/source/schema/wire/runtime or failure identities; do not infer all-repository semantic audit from metadata coverage.",
   "in_progress_work_packages": [
     {
       "id": "B2.full_state_kernel_v2",
@@ -2212,6 +2950,93 @@
         "实际owner、HIA、任务与设备采用"
       ],
       "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "B11.terminal_projection_new192_v1",
+      "status": "executed_failed_preregistered_classification_retention",
+      "same_execution_as": "B11.terminal_projection_old_panel_v1",
+      "canonical_entry": "../../tools/hcsn/terminal_projected_readout_20270101/RUN_ZH.md",
+      "result_blob": "d4eb94d8c6c8f0994f9df6cf105aa79874ed7aee",
+      "actual": {
+        "trajectories": 192,
+        "mirror_seed_pairs": 96,
+        "parent_correct": 150,
+        "candidate_correct": 148,
+        "new_regressions": [
+          10,
+          50
+        ],
+        "regression_family": "static",
+        "static_parent_correct": 34,
+        "static_candidate_correct": 32,
+        "markov_correct_unchanged": 56,
+        "forced_switch_correct_unchanged": 60,
+        "aggregate_event_rmse": 0.0003993189588266476,
+        "rmse_gate_passed": true,
+        "no_classification_regression": false,
+        "strict_same_family_gain": false,
+        "fit_on_new192": false,
+        "live_adopted": false
+      },
+      "limits": [
+        "Inputs were frozen before the first candidate evaluation; this does not assert global repository-wide never-used provenance.",
+        "The 192 trajectories include 96 mirror seed pairs, not 192 independent random samples.",
+        "Completed replay and small event RMSE do not pass classification retention.",
+        "This panel is now exposed; changing the candidate requires a new isolated confirmation set."
+      ],
+      "next_concrete_action_and_exit": "分析两个 static 回退的因果观察、belief 与 continuation 判别；冻结新的候选和隔离输入，保持原门、完整成本、回滚及失败原件。不得用旧集合收益抵消新样本回退。",
+      "adoption_authorized": false,
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "CONTROL.continuous_risk_envelope_followup",
+      "status": "continuous_enclosure_computed_risk_bound_inconclusive",
+      "parent_work_package": "CONTROL.central_midpoint_v1",
+      "qualification_passed": false,
+      "input_export": {
+        "identity": "refined-full-fields-coarse-dual1p2-v1",
+        "npz_blob": "171ddb07cd6f55a513a54acb651b74b2268c438d",
+        "npz_bytes": 1818750,
+        "npz_sha256": "93617b6480b38ca27c03e20ca89bea24d40817e72c49a27379dcb9a445b3ff60",
+        "input_blob": "f3b0b8983a5fbadb101f8ef92338ab39a4a6d8c3",
+        "source": "The single existing full-field export, restored from its saved Library archive and uploaded unchanged; no new solve in this consolidation."
+      },
+      "next_concrete_action_and_exit": "保持同一阶段保持/空间插值反馈、原输入和epsilon=.35，针对risk上界中初始迹差.027405与残差运输.148122收缩实际动作范围和空间/时间包络；新协议预冻结并保留V2宽界。远场不是主要误差；只用精确有理q_upper<=epsilon判连续可行，再单独验证原J和同风险费用差。",
+      "does_not_close_parent_blockers": true,
+      "latest_execution": {
+        "protocol": "continuous_residual_full_field_coarse_v2",
+        "source_commit": "5db032e2308b1904bcbb4a3d7dff91daf459a08b",
+        "evidence_commit": "8ed2a19b47b0392ff24ebd92bea652241c35d729",
+        "run_id": 53256323081,
+        "job_id": 164924948438,
+        "run_attempt": 1,
+        "source_prefix": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102",
+        "result_blob": "71584b1ae286688ee642b87e782bf93d2996bceb",
+        "complete_validated_coverage": true,
+        "cells": 374,
+        "time_slabs": 17,
+        "full_interface_checks": 2127,
+        "elapsed_seconds": 9.972933229000319,
+        "continuous_risk_verified": false,
+        "error_bound_inconclusive": true,
+        "delta": 1.2,
+        "epsilon": 0.35,
+        "risk_interval_display": [
+          0.1670548088987178,
+          0.4751191755279726
+        ],
+        "original_objective_interval_display": [
+          0.05316995606636819,
+          0.2418385841552651
+        ],
+        "display_values_are_not_qualification_bounds": true,
+        "exact_rationals_in_original_result": true,
+        "new_pde_solves": 0,
+        "matched_risk_newton_gain_verified": false
+      },
+      "historical_record": true,
+      "superseded_within_fixed_scope_by": "CONTROL.continuous_enclosure_v4",
+      "current_scope_note": "以上 status、qualification_passed、next action 及 latest_execution 是原 V2 的历史事实；V4 已在固定单 Cell/全观测/单事件范围给出连续风险可行证据。原 V2 不重写为通过，其他范围与同风险微小增益仍未关闭。"
     }
   ],
   "mathematical_extensions": [

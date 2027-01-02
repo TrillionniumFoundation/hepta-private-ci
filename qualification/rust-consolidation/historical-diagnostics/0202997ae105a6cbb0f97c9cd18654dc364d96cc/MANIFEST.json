@@ -1,0 +1,117 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "0202997ae105a6cbb0f97c9cd18654dc364d96cc",
+  "source_tree": "7eac35f31790da335f9413b53600bb5bc4960797",
+  "source_refs": [
+    "test/hepta-normal-bazel-20261103"
+  ],
+  "original_execution_binding": {
+    "kind": "fixed-source scoped Bazel diagnostic",
+    "pins": {
+      "head": "5ee64a5e4840ae3de1ecac6ab7772e5657a7f629",
+      "base": "3a81000aae08c658276958d678874aca4db5eedd",
+      "prospective_merge": "eabab0b8f1d7abd3a983f8f80c95fdd57c2369aa",
+      "tested_tree": "088ab1b7809149d56af239ff167f42e55167d434",
+      "dependency_declaration": "dc69725d957c79d8737eb5fbedfe6f213252317a",
+      "dependency_workflow": "4a78bf9314197ef5a8ea97f67134fdac6795589f",
+      "dependency_run": "41664243615",
+      "dependency_artifact": "13245890316"
+    },
+    "tool_pin": "Bazel 9.3.0 and source-defined GNU/musl target platforms",
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "scope": "Two original Robrix entries and one exact IPC entry, separately for the pinned head and prospective merge on GNU and musl.",
+    "summary": "Historical fixed-source Bazel controls with a verified-by-the-original-script AWS-LC artifact import, exact source and tree guards, and native log/BEP readers. The source requests only three selected entries per matrix cell. No result from that workflow is asserted by this archive.",
+    "write_scope": "Runner-local dependency import, Bazel output and evidence files; Actions artifact upload. No Git ref or repository publication command.",
+    "reader_boundary": "The original reader checks one unsharded attempt, exact native names and completion counts, no ignored or measured entries, and records a discovered ELF identity. Preservation of the reader is not execution or independent validation of its runtime claims.",
+    "sha": "0202997ae105a6cbb0f97c9cd18654dc364d96cc",
+    "trigger": {
+      "event": "push",
+      "branch": "test/hepta-normal-bazel-20261103"
+    },
+    "declared_pins_are_historical_source_not_observed_current_artifacts": true
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-normal-bazel.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/0202997ae105a6cbb0f97c9cd18654dc364d96cc/.github/workflows/hepta-pinned-normal-bazel.yml",
+      "mode": "100644",
+      "blob_oid": "4f4e3b564e40b182d1daa9045bc1ca22ba1285b3",
+      "bytes": 14650,
+      "sha256": "8557f0a01a1ece2badb8a61a371e56756cd39414a607a852e374d3e377abd14a"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "0202997ae105a6cbb0f97c9cd18654dc364d96cc",
+      "parents": [
+        "5ee64a5e4840ae3de1ecac6ab7772e5657a7f629"
+      ],
+      "raw_bytes": 319,
+      "raw_sha256": "3c47df1371aaf99739630ef6265f2ccc57fd3c942bd13daac48aefc77df83143",
+      "raw_utf8": "tree 7eac35f31790da335f9413b53600bb5bc4960797\nparent 5ee64a5e4840ae3de1ecac6ab7772e5657a7f629\nauthor Tomasrgbsf <273673612+Tomasrgbsf@users.noreply.github.com> 1793722303 -0500\ncommitter Tomasrgbsf <273673612+Tomasrgbsf@users.noreply.github.com> 1793722303 -0500\n\nci: verify pinned normal Bazel fixtures on GNU and musl",
+      "parent_deltas": [
+        {
+          "parent": "5ee64a5e4840ae3de1ecac6ab7772e5657a7f629",
+          "paths": [
+            ".github/workflows/hepta-pinned-normal-bazel.yml"
+          ],
+          "patch_bytes": 15201,
+          "patch_sha256": "6dd4a0201621e9c3678e5411e48614581ef5986215c09a308fd70f88af23816b"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "89d7f3dceb483f068eecc1badaa8e9296f5ff200",
+    "tree": "5dc868cc284b53ad2b24fa812e8710495e69e75c",
+    "original_source_audit_commit": "c802bf9f152a2796a33042cdb95e5265ebc55a1f"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "external_old_dependency_fetched": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "production_rust_payload_changes": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": {
+          "mode": "100644",
+          "oid": "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        }
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": {
+          "mode": "100644",
+          "oid": "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        }
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": {
+          "mode": "100644",
+          "oid": "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": {
+          "mode": "100644",
+          "oid": "aadb637de4d5e402213eba45815bfab08d771449"
+        }
+      }
+    ]
+  }
+}

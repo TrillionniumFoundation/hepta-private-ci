@@ -27,6 +27,10 @@ hia-native = [
     "codex-utils-hia-native/types-fixed",
 ]
 
+[[bin]]
+name = "ndu-generation-rollout"
+path = "src/bin/ndu-generation-rollout.rs"
+
 [lints]
 workspace = true
 
@@ -35,10 +39,11 @@ codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
 codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-neuron = { path = "../hepta-neuron" }
 codex-hepta-types = { path = "../hepta-types" }
+ed25519-dalek = { workspace = true }
+rustix = { workspace = true, features = ["fs", "process"] }
 
 codex-utils-hia-native = { workspace = true, optional = true }
 
 [dev-dependencies]
-ed25519-dalek = { workspace = true }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }

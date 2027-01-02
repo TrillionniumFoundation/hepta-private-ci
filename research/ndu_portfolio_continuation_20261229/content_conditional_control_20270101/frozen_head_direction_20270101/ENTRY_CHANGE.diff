@@ -1,0 +1,120 @@
+--- reviewed-caba4ef9
++++ frozen/run_zero_direction.py
+@@ -37,11 +37,12 @@
+ MAX_EVENTS = 160
+ 
+ 
+-def control_read(path, expected, cap=131072):
++def control_read(path, expected, meter, cap=131072):
+     p = Path(path)
+     if p.resolve() != p or p.is_symlink() or not p.is_file() or not 1 <= p.stat().st_size <= cap:
+         raise ValueError("bounded canonical control file")
+     raw = p.read_bytes()
++    meter["files_read"] += 1; meter["bytes_read"] += len(raw)
+     if hashlib.sha256(raw).hexdigest() != expected:
+         raise ValueError("control file identity")
+     return raw
+@@ -88,14 +89,15 @@
+     bound = reports = ray = None
+     inputs_unchanged = False
+     error = None
+-    output_work = {"files_written":0,"bytes_written":0,"event_rows":0}
++    output_work = {"documents_written":0,"bytes_written":0,"event_rows":0}
++    profile_comparisons = reinterpretations_scheduled = reinterpretations_completed = 0
+     def write(name,value):
+         raw = (json.dumps(encoded(value),sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+         if len(raw)>4*1024**2:
+             raise ValueError("per-result byte cap")
+         with (root/name).open("xb") as f:
+             f.write(raw); f.flush(); os.fsync(f.fileno())
+-        output_work["files_written"]+=1; output_work["bytes_written"]+=len(raw)
++        output_work["documents_written"]+=1; output_work["bytes_written"]+=len(raw)
+         return identity(raw)
+     def event(phase,**detail):
+         if len(events)>=MAX_EVENTS:
+@@ -119,9 +121,7 @@
+             event("exact_integer_scan",heartbeat_count=heartbeat_count,work=dict(work))
+             last_reported_row=completed
+     def read_control(path,expected):
+-        raw=control_read(path,expected)
+-        control_io["files_read"]+=1;control_io["bytes_read"]+=len(raw)
+-        return raw
++        return control_read(path,expected,control_io)
+     bindings_raw=inputs_raw=freeze_raw=None
+     direction_status="NOT_COMPLETED"
+     try:
+@@ -132,19 +132,22 @@
+                 or tuple(freeze["support_order"])!=SUPPORT_ORDER
+                 or freeze["primary_support"]!=SUPPORT_ORDER[0]
+                 or freeze["numeric_scope"]!="stored_binary64_as_exact_reals"
+-                or freeze["entry"]!=Path(__file__).name):
++                or freeze["entry"]!=Path(__file__).name
++                or freeze["narrow_support_actual_qualification_enabled"] is not False
++                or freeze["narrow_report_is_conditional"] is not True):
+             raise ValueError("fixed mathematical execution scope")
+         bindings_raw=read_control(a.bindings,a.bindings_sha256)
+         if identity(bindings_raw)!=freeze["files"]["INPUT_BINDINGS.json"]:
+             raise ValueError("input bindings are in source closure")
+         bindings=decode_json(bindings_raw)
+         words=bindings["parameter_words"]
+-        if (BETA!=Fraction.from_float(float.fromhex(words["beta_hex"]))
+-                or A_H!=Fraction.from_float(float.fromhex(words["a_H_hex"]))
+-                or LAMBDA!=Fraction.from_float(float.fromhex(words["lambda_hex"]))
+-                or words["a_H_used_for_F_direction"] is not False
++        for value,key in ((BETA,"beta_hex"),(A_H,"a_H_hex"),(LAMBDA,"lambda_hex")):
++            profile_comparisons += 1
++            if value != Fraction.from_float(float.fromhex(words[key])):
++                raise ValueError("exact profile word")
++        if (words["a_H_used_for_F_direction"] is not False
+                 or words["a_H_used_for_U_direction_enclosure"] is not True):
+-            raise ValueError("exact profile words and derivative roles")
++            raise ValueError("exact derivative roles")
+         inputs_raw=read_control(a.inputs_map,a.inputs_map_sha256)
+         input_map=decode_json(inputs_raw)
+         if input_map["schema"]!="hepta.zerohead-direction-input-map.v1":
+@@ -154,7 +157,12 @@
+         event("input_binding_completed",io=input_meter.snapshot())
+         event("exact_train_ray_started")
+         # Reinterpret authenticated IEEE-754 words; no floating arithmetic.
+-        hidden,weight,bias=(x.float_values() for x in (bound.hidden,bound.weight,bound.bias))
++        values=[]
++        for array in (bound.hidden,bound.weight,bound.bias):
++            reinterpretations_scheduled += len(array.words)
++            values.append(array.float_values())
++            reinterpretations_completed += len(array.words)
++        hidden,weight,bias=values
+         speech_y,speech_dy,ray=construct_train_ray(
+             hidden,weight,bias,bound.pcm_int16,bound.lengths,work,heartbeat)
+         check_work(work)
+@@ -180,7 +188,9 @@
+             direction=bound_direction(speech_y,speech_dy,support_key,work)
+             step=bounded_step_certificate(direction,ray,work)
+             check_work(work)
+-            reports.append({"direction":direction,"mathematical_step_certificate":step})
++            reports.append({"direction":direction,"mathematical_step_certificate":step,
++                "actual_support_qualification_enabled":support_key==SUPPORT_ORDER[0],
++                "conditional_mathematical_report":support_key!=SUPPORT_ORDER[0]})
+             event("support_report_completed",support_key=support_key,
+                   decision=direction["decision"],step_status=step["status"],work=dict(work))
+         if (work.get("support_reports_completed")!=2 or work.get("step_certificates_completed")!=2
+@@ -218,6 +228,8 @@
+             "input_bindings_identity":None if bindings_raw is None else identity(bindings_raw),
+             "inputs_unchanged":inputs_unchanged,
+             "primary_support":SUPPORT_ORDER[0],"support_order":SUPPORT_ORDER,
++            "narrow_support_actual_qualification_enabled":False,
++            "narrow_report_is_conditional":True,
+             "direction_status":direction_status,"reports":reports,"ray":ray,
+             "numeric_scope":"exact-real empirical objective on saved F64 words, not rounded NumPy/Torch replay",
+             "readout_roundoff_or_backbone_real_arithmetic_certified":False,
+@@ -230,8 +242,9 @@
+             "encoder_pretrained_on_original_training_speakers":True,
+             "production_adoption_authorized":False,
+             "numpy_imported":"numpy" in sys.modules,"torch_imported":"torch" in sys.modules,
+-            "profile_word_exact_comparisons":3,
+-            "input_binary64_reinterpretations":0 if bound is None else 270336,
++            "profile_word_exact_comparisons":profile_comparisons,
++            "input_binary64_reinterpretations_scheduled_upper":reinterpretations_scheduled,
++            "input_binary64_reinterpretations_completed":reinterpretations_completed,
+             "work":dict(work),"work_caps":CAPS,"heartbeat_count":heartbeat_count,
+             "input_io":input_meter.snapshot(),"control_io":control_io,
+             "output_io_before_result":dict(output_work),

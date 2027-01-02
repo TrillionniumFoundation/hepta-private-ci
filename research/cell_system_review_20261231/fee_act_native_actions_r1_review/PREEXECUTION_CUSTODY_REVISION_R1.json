@@ -1,0 +1,49 @@
+{
+  "schema": "fee-act.actions-preexecution-custody-revision.r1",
+  "revision": "final_metadata_cap_and_early_AST",
+  "original_candidate_manifest": {
+    "bytes": 3165,
+    "sha256": "a39c24ef08f474aefb46470770e8c24a34fbf5dcb19166b3ff78c53db63b8cf3"
+  },
+  "current_manifest": {
+    "bytes": 3165,
+    "sha256": "23b8b0aec40643b8650ce016d7078c36d1ae7dfb356e8dff67a0cfae38abd897"
+  },
+  "original_workflow": {
+    "bytes": 6445,
+    "sha256": "06027cc3b632fe23e7e4737219d33d4627acdf377fe81e54cfbb0e51c5fc07b8"
+  },
+  "current_workflow": {
+    "bytes": 6691,
+    "sha256": "6cb6258e1d07db6601896c7c2c2e2039f5aaca9427076f52f20d667cf6913256"
+  },
+  "collector": {
+    "before": "    custody_raw = C.encode(custody)\n    FILES[\"ARTIFACT_CUSTODY_R1.json\"] = C.write_new(DEST / \"ARTIFACT_CUSTODY_R1.json\", custody_raw)\n    outer_manifest = {\"schema\": \"fee-act.actions-artifact-manifest.r1\",\n                      \"actions\": actions, \"files\": FILES}\n    C.save(DEST / \"ARTIFACT_MANIFEST_R1.json\", outer_manifest, 4 << 20)\n",
+    "after": "    custody_raw = C.encode(custody)\n    complete_files = dict(FILES)\n    complete_files[\"ARTIFACT_CUSTODY_R1.json\"] = C.pin(custody_raw)\n    outer_manifest = {\"schema\": \"fee-act.actions-artifact-manifest.r1\",\n                      \"actions\": actions, \"files\": complete_files}\n    manifest_raw = C.encode(outer_manifest)\n    C.need(TOTAL + len(custody_raw) + len(manifest_raw) <= CAP and\n           len(complete_files) + 1 <= 4096, \"complete artifact including final metadata cap\")\n    FILES[\"ARTIFACT_CUSTODY_R1.json\"] = C.write_new(DEST / \"ARTIFACT_CUSTODY_R1.json\", custody_raw)\n    C.write_new(DEST / \"ARTIFACT_MANIFEST_R1.json\", manifest_raw, 4 << 20)\n",
+    "original_git": "51133f6dde7173ed8e5b7a9001c117403f02e8ff",
+    "original_pin": {
+      "bytes": 7282,
+      "sha256": "eddd88c83889c9eb610d53ecd1f753799f38a8e9af1e738d64f365af64931c00"
+    },
+    "new_pin": {
+      "bytes": 7600,
+      "sha256": "ac3eeb808247d7e8862b9fb2c80a0270bd353b27235db51bfb03348e065dc303"
+    },
+    "scope": "Only includes final custody/manifest bytes and members in the already fixed 192MiB/4096 outer-artifact cap; all numerical sources/calls/budgets unchanged; zero dispatch."
+  },
+  "workflow_AST_guard_before": "          test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"\n          python -I -S -B -c 'import ast,sys; from pathlib import Path; root=Path(sys.argv[1]); names=sorted(root.rglob(\"*.py\")); assert len(names)==9; [ast.parse(p.read_bytes(), filename=str(p)) for p in names]' \"$GITHUB_WORKSPACE/$CAPSULE_REL\"",
+  "scope": {
+    "new_native_calls": 0,
+    "new_official_calls": 0,
+    "new_probe_calls": 0,
+    "all_numerical_algorithms_inputs_and_limits_unchanged": true,
+    "raw_and_ZIP_caps_unchanged": true
+  },
+  "static_check_history": {
+    "original_9_files_AST_actual_exit": 0,
+    "unchanged_Python_files_with_prior_AST": 8,
+    "updated_collector_AST_after_revision_not_locally_run_due_executor_offline": true,
+    "mandatory_all9_AST_on_exact_runner_before_probe_and_native": true
+  },
+  "old_candidate_objects_preserved": true
+}

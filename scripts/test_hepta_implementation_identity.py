@@ -73,6 +73,27 @@ class MigrationIntegrityTests(unittest.TestCase):
             self.subject.migrate(["alpha"])
         self.assertEqual(path.read_bytes(), before)
 
+    def test_profile_execution_claims_cannot_transfer_to_changed_source(self):
+        original = copy.deepcopy(self.fixture.rows["alpha"])
+        self.fixture.write(
+            "src/alpha/lib.rs", "pub fn calculate() { let changed = 1; }\n"
+        )
+        self.fixture.commit("changed source after profile execution evidence")
+        for key in (
+            "requestLocalReadOnlyProductExecutionProved",
+            "authenticatedProductionProductExecutionProved",
+            "productionWriterActivated",
+            "independentDecisionEvidenceProved",
+            "namedHostQualificationReceiptProved",
+        ):
+            with self.subTest(claim=key):
+                row = copy.deepcopy(original)
+                row["claimBoundary"][key] = True
+                with self.assertRaisesRegex(
+                    ValueError, "mapped source/evidence changed"
+                ):
+                    self.migrate_row(row)
+
     def test_caller_test_and_delegate_are_independently_bound(self):
         row = self.fixture.rows["alpha"]
         self.fixture.write("delegate/lib.rs", "pub fn delegate() {}\n")

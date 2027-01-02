@@ -8,7 +8,9 @@
         "deliver_final_use": "final_use_delivery",
         "dispatch_final_use": "final_use_dispatch",
         "deliver_final_use_with_witness": "final_use_delivery_witness",
-        "dispatch_final_use_with_witness": "final_use_dispatch_witness"
+        "dispatch_final_use_with_witness": "final_use_dispatch_witness",
+        "claim_streaming_final_use_guard": "final_use_owned_effect",
+        "effect_final_use_with_witness": "final_use_effect_witness"
       },
       "nonPrivilegedFunctions": []
     },
@@ -27,7 +29,8 @@
       "sourcePath": "codex-rs/hepta-contracts/src/final_use.rs",
       "additionalSourcePaths": [
         "codex-rs/hepta-contracts/src/final_use_claim.rs",
-        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+        "codex-rs/hepta-contracts/src/final_use_pq.rs"
       ],
       "privilegedMethods": {
         "open_state_dir": "final_use_open_state",
@@ -43,13 +46,19 @@
         "open_state_dir_with_issuer_keys": "final_use_open_state",
         "with_verified_effect": "final_use_guarded_effect",
         "with_verified_use_async": "final_use_async_dispatch_fence",
-        "enter_verified_use": "final_use_delivery_raw"
+        "enter_verified_use": "final_use_delivery_raw",
+        "open_pq_state_dir_with_issuer_keys": "final_use_pq_open_state"
       },
       "nonPrivilegedMethods": [
         "issuer_key_ids",
         "frontier",
         "capacity",
-        "revocation_head"
+        "revocation_head",
+        "observe_authority_time_unix_ms",
+        "shares_owner",
+        "authentication_profile",
+        "revocation_head_sha256",
+        "check_unclaimed_grant"
       ]
     },
     {
@@ -109,9 +118,16 @@
         "new_with_keys": "final_use_revocation_feed_trust",
         "apply": "final_use_revocation_feed_apply",
         "open_authority_from_feed": "final_use_revocation_feed_open_authority",
-        "refresh_authority_from_feed": "final_use_revocation_feed_refresh_authority"
+        "refresh_authority_from_feed": "final_use_revocation_feed_refresh_authority",
+        "new_pq_with_keys": "final_use_pq_revocation_feed_trust",
+        "apply_or_confirm_current": "final_use_pq_revocation_feed_confirm"
       },
-      "nonPrivilegedMethods": []
+      "nonPrivilegedMethods": [
+        "authenticate_fresh_head"
+      ],
+      "additionalSourcePaths": [
+        "codex-rs/hepta-contracts/src/final_use_control_pq.rs"
+      ]
     },
     {
       "typeName": "FinalUseRevocationConvergenceVerifier",
@@ -127,7 +143,8 @@
       "sourcePath": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
       "privilegedMethods": {
         "consume_kv_v2": "bao_final_use_consumer",
-        "consume_kv_v2_with_authbus": "bao_final_use_consumer"
+        "consume_kv_v2_with_authbus": "bao_final_use_consumer",
+        "consume_kv_v2_with_authbus_read": "bao_final_use_consumer"
       },
       "nonPrivilegedMethods": [
         "new",
@@ -168,7 +185,11 @@
       ],
       "allowedCallers": [
         "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "codex-rs/hepta-agentd/src/automation_effect_host_pon_config.rs",
         "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+        "codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs",
+        "codex-rs/hepta-agentd/src/production_authority.rs",
+        "codex-rs/hepta-agentd/src/root_production_inputs.rs",
         "codex-rs/hepta-contracts/src/final_use_control.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
       ]
@@ -181,8 +202,11 @@
         "\\bclaim_final_use\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-agentd/src/browser_servo.rs",
+        "codex-rs/hepta-agentd/src/neuron_generation_current.rs",
+        "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs",
         "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
-        "codex-rs/hepta-agentd/src/browser_servo.rs"
+        "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs"
       ]
     },
     {
@@ -197,6 +221,7 @@
         "codex-rs/hepta-automation/src/authorized_effect.rs",
         "codex-rs/hepta-contracts/src/final_use.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+        "codex-rs/hepta-memory/src/production_cognitive_entry.rs",
         "codex-rs/hepta-memory/src/production_writer.rs",
         "codex-rs/hepta-ndu/src/owner.rs",
         "codex-rs/hepta-operations/src/durable_store.rs",
@@ -263,8 +288,6 @@
         "FinalUseAuthority\\s*::\\s*(?:with_verified_use|enter_verified_use)\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-memory/src/production_writer.rs",
-        "codex-rs/hepta-ndu/src/owner.rs",
         "codex-rs/hepta-prompt-registry/src/admission.rs",
         "codex-rs/hepta-prompt-registry/src/durable.rs",
         "codex-rs/hepta-runtime/src/organs.rs"
@@ -288,7 +311,11 @@
       "callPatterns": [
         "\\bdispatch_final_use_with_witness\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/neuron_generation_current.rs",
+        "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs",
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs"
+      ]
     },
     {
       "id": "final_use_dispatch_raw",
@@ -311,8 +338,9 @@
         "FinalUseAuthority\\s*::\\s*update_revocations\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "codex-rs/hepta-agentd/src/root_authority_session.rs",
         "codex-rs/hepta-contracts/src/final_use_control.rs",
+        "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
       ]
     },
@@ -352,6 +380,7 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*new_with_keys\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs",
         "codex-rs/hepta-contracts/src/final_use_controlled.rs",
         "codex-rs/hepta-matrixd/src/final_use.rs"
       ]
@@ -389,7 +418,8 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*apply\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+        "codex-rs/hepta-ndu/src/owner_current.rs"
       ]
     },
     {
@@ -418,8 +448,8 @@
       "typeMarker": "BaoClient",
       "definitionPath": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
       "callPatterns": [
-        "\\.\\s*consume_kv_v2(?:_with_authbus)?\\s*\\(",
-        "BaoClient\\s*::\\s*consume_kv_v2(?:_with_authbus)?\\s*\\("
+        "\\.\\s*consume_kv_v2(?:_with_authbus(?:_read)?)?\\s*\\(",
+        "BaoClient\\s*::\\s*consume_kv_v2(?:_with_authbus(?:_read)?)?\\s*\\("
       ],
       "allowedCallers": []
     },
@@ -472,6 +502,7 @@
         "AuthorityLeaseRegistry\\s*::\\s*open_state_dir_with_trust\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-agentd/src/authority_host_runtime.rs",
         "codex-rs/hepta-agentd/src/objective_memory_canonical_generation_authority.rs"
       ]
     },
@@ -484,6 +515,10 @@
         "AuthorityLeaseRegistry\\s*::\\s*put_lease\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-agentd/src/authority_host_issuer_renewal.rs",
+        "codex-rs/hepta-agentd/src/authority_host_runtime.rs",
+        "codex-rs/hepta-agentd/src/deployment_calculator.rs",
+        "codex-rs/hepta-agentd/src/deployment_notes.rs",
         "codex-rs/hepta-agentd/src/generation_memory_authority.rs",
         "codex-rs/hepta-agentd/src/objective_memory_classification.rs"
       ]
@@ -527,7 +562,13 @@
         "AuthorityLeaseVerifier\\s*::\\s*verify_use\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-fleet/src/authority_port.rs"
+        "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs",
+        "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs",
+        "codex-rs/hepta-agentd/src/deployment_issuer_root.rs",
+        "codex-rs/hepta-agentd/src/deployment_writer.rs",
+        "codex-rs/hepta-contracts/src/authority_host_issuer.rs",
+        "codex-rs/hepta-fleet/src/authority_port.rs",
+        "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"
       ]
     },
     {
@@ -557,7 +598,11 @@
         "\\.\\s*with_dispatch_boundary\\s*\\(",
         "AuthorityLeaseVerifier\\s*::\\s*with_dispatch_boundary\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs",
+        "codex-rs/hepta-agentd/src/deployment_issuer_root.rs",
+        "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+      ]
     },
     {
       "id": "authority_lease_dispatch_witness",
@@ -567,7 +612,9 @@
         "\\bdispatch_authority_lease_with_witness\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-fleet/src/authority_port.rs"
+        "codex-rs/hepta-agentd/src/deployment_writer.rs",
+        "codex-rs/hepta-fleet/src/authority_port.rs",
+        "codex-rs/hepta-fleet/src/durable_authority_port_v2.rs"
       ]
     },
     {
@@ -579,8 +626,11 @@
         "FinalUseAuthority\\s*::\\s*with_verified_effect\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs",
         "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+        "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs",
+        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+        "codex-rs/hepta-ndu/src/owner.rs"
       ]
     },
     {
@@ -592,7 +642,66 @@
         "FinalUseAuthority\\s*::\\s*with_verified_use_async\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-automation/src/authorized_effect.rs"
+        "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "codex-rs/hepta-memory/src/production_cognitive_entry.rs",
+        "codex-rs/hepta-memory/src/production_writer.rs"
+      ]
+    },
+    {
+      "id": "final_use_owned_effect",
+      "typeMarker": "claim_streaming_final_use_guard",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
+      "callPatterns": [
+        "\\bclaim_streaming_final_use_guard\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-memory/src/production_streaming_effect_entry.rs"
+      ]
+    },
+    {
+      "id": "final_use_effect_witness",
+      "typeMarker": "effect_final_use_with_witness",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
+      "callPatterns": [
+        "\\beffect_final_use_with_witness\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"
+      ]
+    },
+    {
+      "id": "final_use_pq_open_state",
+      "typeMarker": "FinalUseAuthority",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_pq.rs",
+      "callPatterns": [
+        "FinalUseAuthority\\s*::\\s*open_pq_state_dir_with_issuer_keys\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs"
+      ]
+    },
+    {
+      "id": "final_use_pq_revocation_feed_trust",
+      "typeMarker": "FinalUseRevocationFeedVerifier",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
+      "callPatterns": [
+        "FinalUseRevocationFeedVerifier\\s*::\\s*new_pq_with_keys\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs"
+      ]
+    },
+    {
+      "id": "final_use_pq_revocation_feed_confirm",
+      "typeMarker": "FinalUseRevocationFeedVerifier",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
+      "callPatterns": [
+        "\\.\\s*apply_or_confirm_current\\s*\\(",
+        "FinalUseRevocationFeedVerifier\\s*::\\s*apply_or_confirm_current\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs",
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
       ]
     }
   ]

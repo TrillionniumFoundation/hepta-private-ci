@@ -19,11 +19,39 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use std::collections::BTreeSet;
 use std::fs;
+use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::sync::Arc;
 
 const Q: i64 = 1 << 24;
 const WEIGHTS: [i64; 4] = [Q, Q / 2, -Q / 4, Q];
+const MAX_FIXTURE_JOURNAL_BYTES: usize = 1024 * 1024;
+
+// Duplicate the supplied file object before the production writer takes
+// ownership. Fixture access is sequential and restores the shared cursor;
+// it never reopens the locked pathname or unlocks the owner.
+fn fixture_file_bytes(mut file: &File) -> std::io::Result<Vec<u8>> {
+    let position = file.stream_position()?;
+    let read = (|| {
+        let length = file.metadata()?.len();
+        if length > MAX_FIXTURE_JOURNAL_BYTES as u64 {
+            return Err(std::io::Error::other("fixture journal exceeds byte bound"));
+        }
+        file.rewind()?;
+        let mut bytes = vec![0; length as usize];
+        file.read_exact(&mut bytes)?;
+        let mut extra = [0];
+        if file.read(&mut extra)? != 0 || file.metadata()?.len() != length {
+            return Err(std::io::Error::other("fixture journal changed during read"));
+        }
+        Ok(bytes)
+    })();
+    file.seek(SeekFrom::Start(position))?;
+    read
+}
 
 fn id(name: &str) -> StableId {
     StableId::new(name).fixture_value("id")
@@ -249,32 +277,13 @@ impl Fixture {
     }
 }
 
-fn fixture_file_bytes(file: &fs::File) -> Vec<u8> {
-    use std::io::Read;
-    use std::io::Seek;
-    use std::io::SeekFrom;
-
-    let mut file = file.try_clone().fixture_value("fixture journal handle");
-    let position = file
-        .stream_position()
-        .fixture_value("fixture journal position");
-    let mut bytes = Vec::new();
-    let read = file
-        .seek(SeekFrom::Start(0))
-        .and_then(|_| file.read_to_end(&mut bytes));
-    let restored = file.seek(SeekFrom::Start(position));
-    restored.fixture_value("restore fixture journal position");
-    read.fixture_value("fixture journal bytes");
-    bytes
-}
-
 #[derive(Default)]
 enum Fault {
     #[default]
     None,
     Runtime,
     Numeric,
-    MetricsTail(fs::File),
+    MetricsTail(File),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -294,7 +303,9 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
         self.calls += 1;
         let began = std::time::Instant::now();
         let mut drive = WEIGHTS
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|row| {
                 row.iter()
                     .zip(&request.feature_vector_q24)
@@ -482,7 +493,7 @@ fn persisted_feature_intent_rejects_a_fresh_valid_grant_after_reopen() {
         .record_dispatch_intent(fixture.plan.digest(), /*request_count*/ 1)
         .fixture_value("durable worker intent");
     control
-        .begin_neuron_feature(fixture.now, fixture.plan.request().clone(), runtime())
+        .begin_neuron_feature_request(fixture.now, fixture.plan.request().clone(), runtime())
         .fixture_value("durable feature intent");
     drop(worker);
     drop(control);
@@ -515,7 +526,7 @@ fn persisted_feature_intent_rejects_a_fresh_valid_grant_after_reopen() {
     assert_eq!(control.get("request"), Some(&owner));
     assert!(
         control
-            .neuron_feature_record(fixture.plan.request())
+            .neuron_feature_request_record(fixture.plan.request())
             .fixture_value("intent lookup")
             .fixture_value("persisted intent")
             .receipt
@@ -606,3 +617,6 @@ fn matrix_receipt_and_metrics_survive_two_clean_reopens() {
     assert_eq!(backend.calls, 1);
     assert_eq!(receipt.drive_q24, vec![3 * Q / 4, -3 * Q / 4]);
 }
+
+#[path = "neuron_feature_execution_v2_tests.rs"]
+mod execution;

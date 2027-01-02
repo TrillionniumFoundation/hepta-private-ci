@@ -72,23 +72,68 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
+#[cfg(test)]
+#[path = "native_agent_output.rs"]
+mod agent_output;
+
 #[path = "native_turn_capture.rs"]
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
 #[path = "native_output.rs"]
 mod native_output;
+
+#[path = "native_control_backend.rs"]
+mod control_backend;
+#[path = "native_generation.rs"]
+mod generation;
+#[path = "native_reconciliation_history.rs"]
+mod reconciliation_history;
+#[path = "native_turn_replay.rs"]
+mod replay;
+use control_backend::NativeRunControl;
+#[path = "native_observation_validation.rs"]
+mod validation;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
+pub use control::NativeAuthorizedRunInput;
 pub use control::NativeIntelligenceRunBinding;
 use native_output::AgentMessageOutput;
 
 #[path = "native_retrieval_selector.rs"]
 mod retrieval_selector;
 pub use retrieval_selector::NativeRetrievalRelationV1;
+#[path = "native_retrieval_context.rs"]
+mod retrieval_context;
+pub use retrieval_context::NativeRetrievalExchangeErrorV1;
+pub use retrieval_context::NativeRetrievalFailureV1;
+pub use retrieval_context::NativeRetrievalObservationV1;
+pub use retrieval_context::NativeRetrievalReplyV1;
+
+#[path = "native_retrieval_execution.rs"]
+mod execution;
+pub use execution::NativeRetrievalExecutionErrorV1;
+pub use execution::NativeRetrievalExecutionV1;
+
+pub use generation::NativeGenerationActionV1;
+pub use generation::NativeGenerationAdmissionV1;
+pub use generation::NativeGenerationCompletionModeV2;
+pub use generation::NativeGenerationProfileV1;
+pub use generation::NativeGenerationProfileV2;
+pub use generation::NativeGenerationRunOutputV1;
+pub use generation::NativeGenerationRunOutputV2;
+pub use generation::NativeGenerationStatusV1;
+pub use generation::NativeGenerationStepV1;
+pub use generation::NativeGenerationStepV2;
+pub use replay::NativeDevOwnerRecordReceiptV1;
+pub use replay::NativeDevOwnerStoredTurnV1;
+pub use replay::NativeStoredTurnV1;
+pub use replay::NativeTurnRecordDestinationV1;
+pub use replay::NativeTurnRecordReceiptV1;
+pub use replay::NativeTurnReplayInputV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -135,6 +180,13 @@ use tokio::time::timeout;
 use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
+// Fixed semantics of the persistent-history admission domain, shared with
+// request construction. Embedding-owned policies retain their own authority.
+const PERSISTENT_HISTORY_POLICY: [(&str, bool); 2] = [
+    ("features.memories", false),
+    ("memories.generate_memories", false),
+];
+
 const MAX_PROMPT_BYTES: usize = 32 * 1024;
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 const MAX_STOP_REASON_BYTES: usize = 4096;
@@ -166,6 +218,7 @@ fn append_stop_reason(existing: Option<String>, note: String) -> String {
 
 #[cfg(test)]
 struct FinalRevalidationTestHook {
+    request_id: &'static str,
     reached: tokio::sync::Notify,
     release: tokio::sync::Notify,
 }
@@ -186,14 +239,23 @@ fn install_final_revalidation_test_hook(hook: std::sync::Arc<FinalRevalidationTe
 }
 
 #[cfg(test)]
-async fn pause_before_final_revalidation_for_test() {
+async fn pause_before_final_revalidation_for_test(request_id: &str) {
     use crate::tests::FixtureValue as _;
 
-    let hook = FINAL_REVALIDATION_TEST_HOOK
-        .get_or_init(|| std::sync::Mutex::new(None))
-        .lock()
-        .fixture_value("final revalidation test hook lock")
-        .take();
+    let hook = {
+        let mut installed = FINAL_REVALIDATION_TEST_HOOK
+            .get_or_init(|| std::sync::Mutex::new(None))
+            .lock()
+            .fixture_value("final revalidation test hook lock");
+        if installed
+            .as_ref()
+            .is_some_and(|hook| hook.request_id == request_id)
+        {
+            installed.take()
+        } else {
+            None
+        }
+    };
     if let Some(hook) = hook {
         hook.reached.notify_one();
         hook.release.notified().await;
@@ -220,13 +282,15 @@ pub struct NativeWorkerConfig {
     pub timeout: Duration,
 }
 
-/// A real provider client. Each new request uses a fresh ephemeral thread
-/// behind the exact Agent identity. The control journal owns dispatch identity,
-/// local slot admission and settlement; duplicate requests never start a turn.
+/// A real provider client. New requests use fresh ephemeral threads by default.
+/// Persistent thread history requires explicit local-owner opt-in. The control
+/// journal owns dispatch identity, local slot admission and settlement;
+/// duplicate requests never start a turn.
 pub struct AppServerModelDriver {
     config: NativeWorkerConfig,
     turn_start_authorizer: Option<Arc<dyn TurnStartAuthorizer>>,
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
+    persistent_thread_history: bool,
 }
 
 #[derive(Clone)]
@@ -259,7 +323,21 @@ impl AppServerModelDriver {
             config,
             turn_start_authorizer: None,
             observation_owner: None,
+            persistent_thread_history: false,
         })
+    }
+
+    /// Explicitly retain this driver's new thread histories in the exact Agent's
+    /// existing Codex history store for later reconciliation. Prompts, attached
+    /// context and responses may be retained; default drivers remain ephemeral.
+    /// This mode requests ordinary automatic memories be disabled. Independent
+    /// host policies still apply; it cannot guarantee no background work or fees.
+    /// It grants no Hepta capture, training, sharing, replay or payment authority.
+    /// Recovery still requires an actually readable, exactly correlated terminal;
+    /// a completed notification alone does not prove durable history.
+    pub fn with_persistent_thread_history(mut self) -> Self {
+        self.persistent_thread_history = true;
+        self
     }
 
     /// Attach the trusted-host final-use port. The production CLI requires this
@@ -452,13 +530,7 @@ impl AppServerModelDriver {
             .as_ref()
             .ok_or("reconciled terminal receipt omitted turn id")?
             .as_str();
-        let turn = observed
-            .response()
-            .thread
-            .turns
-            .iter()
-            .find(|turn| turn.id == turn_id)
-            .ok_or("reconciled terminal receipt turn disappeared")?;
+        let turn = validation::reconciled_turn(record, &observed.response().thread.turns, turn_id)?;
 
         let mut output_text = String::new();
         for item in &turn.items {
@@ -506,7 +578,10 @@ impl AppServerModelDriver {
                     .to_string(),
             ),
         };
-        retain_reconciled_native_facts(&mut output, record.observation.as_ref());
+        if let Err(error) = reconciliation_history::retain_local_history(record, &mut output) {
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err(error);
+        }
         let _ =
             verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT).await;
         downgrade_for_owner_loss(&mut output);
@@ -518,9 +593,25 @@ impl AppServerModelDriver {
     /// must never be automatically replayed as a fresh request.
     async fn run_once(
         &self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request: NativeRunRequest<'_>,
         pending_capture: &mut Option<PendingNativeTurn>,
+    ) -> Result<NativeRunOutput> {
+        self.run_once_with_profile(
+            control,
+            request,
+            pending_capture,
+            &mut execution::RunProfile::Legacy,
+        )
+        .await
+    }
+
+    async fn run_once_with_profile(
+        &self,
+        control: &mut NativeRunControl<'_>,
+        request: NativeRunRequest<'_>,
+        pending_capture: &mut Option<PendingNativeTurn>,
+        profile: &mut execution::RunProfile<'_>,
     ) -> Result<NativeRunOutput> {
         let NativeRunRequest {
             request_id,
@@ -540,12 +631,16 @@ impl AppServerModelDriver {
             self.config.agent_id.clone(),
             self.config.generation,
         )?;
-        let health = owner.health().await?;
+        let health = profile
+            .before_effect(async { Ok(owner.health().await?) })
+            .await?;
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
         let supports_owner_selector = if context_query.is_some() {
-            let capabilities = owner.capabilities().await?;
+            let capabilities = profile
+                .before_effect(async { Ok(owner.capabilities().await?) })
+                .await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
             });
@@ -562,29 +657,42 @@ impl AppServerModelDriver {
             false
         };
         let intelligence_handoff = match intelligence {
-            Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
+            Some(binding) => Some(
+                profile
+                    .before_effect(require_intelligence_handoff(&owner, binding))
+                    .await?,
+            ),
             None => None,
         };
         let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
-        let ingress = owner.session_ingress().await?;
+        let ingress = profile
+            .before_effect(async { Ok(owner.session_ingress().await?) })
+            .await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
-        let mut client = timeout(
-            RPC_TIMEOUT,
-            RemoteAppServerClient::connect_with_bounded_events(
-                RemoteAppServerConnectArgs {
-                    endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
-                    client_name: "hepta-infer-worker".to_string(),
-                    client_version: env!("CARGO_PKG_VERSION").to_string(),
-                    experimental_api: true,
-                    mcp_server_openai_form_elicitation: false,
-                    opt_out_notification_methods: Vec::new(),
-                    channel_capacity: 32,
-                },
-                /*event_channel_capacity*/ 256,
-            ),
-        )
-        .await??;
+        let mut client = profile
+            .before_effect(async {
+                Ok(timeout(
+                    RPC_TIMEOUT,
+                    RemoteAppServerClient::connect_with_bounded_events(
+                        RemoteAppServerConnectArgs {
+                            endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
+                            client_name: "hepta-infer-worker".to_string(),
+                            client_version: env!("CARGO_PKG_VERSION").to_string(),
+                            experimental_api: true,
+                            mcp_server_openai_form_elicitation: false,
+                            opt_out_notification_methods: Vec::new(),
+                            channel_capacity: 32,
+                        },
+                        /*event_channel_capacity*/ 256,
+                    ),
+                )
+                .await
+                .map_err(|error| {
+                    format!("App Server connect/initialize RPC timed out: {error}")
+                })??)
+            })
+            .await?;
         let codex_home = client
             .codex_home()
             .ok_or("App Server initialize response omitted codex home")?
@@ -599,36 +707,57 @@ impl AppServerModelDriver {
             .server_version()
             .ok_or("App Server initialize response omitted server version")?
             .to_string();
-        let started: ThreadStartResponse = timeout(
-            RPC_TIMEOUT,
-            client.request_typed(ClientRequest::ThreadStart {
-                request_id: RequestId::Integer(1),
-                params: ThreadStartParams {
-                    model: Some(self.config.model.clone()),
-                    cwd: health.workspace.to_str().map(str::to_string),
-                    approval_policy: Some(AskForApproval::Never),
-                    sandbox: Some(SandboxMode::ReadOnly),
-                    ephemeral: Some(true),
-                    environments: Some(Vec::new()),
-                    ..Default::default()
-                },
-            }),
-        )
-        .await??;
+        let started: ThreadStartResponse = profile
+            .before_effect(async {
+                Ok(timeout(
+                    RPC_TIMEOUT,
+                    client.request_typed(ClientRequest::ThreadStart {
+                        request_id: RequestId::Integer(1),
+                        params: ThreadStartParams {
+                            model: Some(self.config.model.clone()),
+                            cwd: health.workspace.to_str().map(str::to_string),
+                            approval_policy: Some(AskForApproval::Never),
+                            sandbox: Some(SandboxMode::ReadOnly),
+                            ephemeral: Some(!self.persistent_thread_history),
+                            config: self.persistent_thread_history.then(|| {
+                                PERSISTENT_HISTORY_POLICY
+                                    .into_iter()
+                                    .map(|(key, value)| {
+                                        (key.to_string(), serde_json::Value::Bool(value))
+                                    })
+                                    .collect()
+                            }),
+                            environments: Some(Vec::new()),
+                            ..Default::default()
+                        },
+                    }),
+                )
+                .await
+                .map_err(|error| format!("App Server thread/start RPC timed out: {error}"))??)
+            })
+            .await?;
+        profile.created_thread(&started.thread.id);
+        if started.thread.ephemeral == self.persistent_thread_history {
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err("provider substituted the requested thread history mode".into());
+        }
         if started.model != self.config.model {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("provider substituted the requested model".into());
         }
-        // Recheck the actual generation after connecting and creating the
-        // ephemeral thread. Only now acquire the retrieval result that will be
-        // attached to turn/start. Agentd performs exact owner-cut, candidate
-        // and retrieval-context revalidation before returning this value, so
-        // preparatory provider I/O cannot leave an older context parked across
-        // the final model-request attachment boundary.
-        owner.session_ingress().await?;
-        let context = match context_query {
-            Some(query) => Some(owner.cognitive_context(query, /*limit*/ 4).await?),
-            None => None,
+        // Both routes recheck the exact generation. The explicit retrieval
+        // route consumes its retained original Context; it never reads Memory
+        // again. Final-use revalidation below still checks the current owner cut.
+        profile
+            .before_effect(async { Ok(owner.session_ingress().await?) })
+            .await?;
+        let context = if profile.is_retrieval() {
+            profile.original_context(control)?
+        } else {
+            match context_query {
+                Some(query) => Some(owner.cognitive_context(query, /*limit*/ 4).await?),
+                None => None,
+            }
         };
         let owner_context_digest = context
             .as_ref()
@@ -655,7 +784,9 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
         if let Some(binding) = intelligence {
-            let current_handoff = require_intelligence_handoff(&owner, binding).await?;
+            let current_handoff = profile
+                .before_effect(require_intelligence_handoff(&owner, binding))
+                .await?;
             if Some(current_handoff) != intelligence_handoff {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err("intelligence handoff fence changed before dispatch".into());
@@ -675,14 +806,13 @@ impl AppServerModelDriver {
         let turn_payload = serde_json::to_vec(&turn_params)?;
         let payload_digest = Digest32::of_bytes(&turn_payload);
         let user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&turn_params.input)?);
-        let monotonic_deadline = Instant::now()
-            .checked_add(self.config.timeout)
-            .ok_or("native execution deadline overflow")?;
+        let monotonic_deadline = profile.execution_deadline(self.config.timeout)?;
         let adapted_at_ms = unix_time_ms()?;
-        let execution_timeout_ms = u64::try_from(self.config.timeout.as_millis())
-            .map_err(|_| "native execution timeout does not fit u64 milliseconds")?;
+        let execution_timeout_ms =
+            profile.execution_timeout_ms(self.config.timeout, monotonic_deadline)?;
         let source_admission_digest: Digest32 = control
             .native_record(request_id)
+            .await?
             .ok_or("missing durable native admission")?
             .request
             .payload_digest
@@ -696,9 +826,11 @@ impl AppServerModelDriver {
             method_id: StableId::new(TURN_START_METHOD_ID)?,
             payload_digest,
             lease_payload_digest: payload_digest,
-            deadline_ms: adapted_at_ms
-                .checked_add(execution_timeout_ms)
-                .ok_or("native execution deadline overflow")?,
+            deadline_ms: control.execution_deadline_ms(
+                adapted_at_ms
+                    .checked_add(execution_timeout_ms)
+                    .ok_or("native execution deadline overflow")?,
+            ),
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest,
                 agent_generation: Generation::new(self.config.generation)?,
@@ -723,9 +855,13 @@ impl AppServerModelDriver {
             .as_ref()
             .ok_or("runtime.codex turn/start final-use authorizer is required")?;
         let claim_budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?;
-        let verified_use = timeout(claim_budget, authorizer.claim(authority_binding.clone()))
-            .await
-            .map_err(|_| "final-use authority request exceeded runtime.codex deadline")??;
+        let verified_use = profile
+            .before_effect(async {
+                timeout(claim_budget, authorizer.claim(authority_binding.clone()))
+                    .await
+                    .map_err(|_| "final-use authority request exceeded runtime.codex deadline")?
+            })
+            .await?;
         let authority_epoch = verified_use.claimed_authority_epoch();
         let revocation_revision = verified_use.claimed_revocation_revision();
         let revocation_head_digest =
@@ -751,13 +887,27 @@ impl AppServerModelDriver {
             codex_revocation_head_sha256: Some(revocation_head_digest),
             codex_authority_witness_sha256: Some(authority_witness),
         };
-        let (_, pre_effect_abort) =
-            control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
-        verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
+        let mut pre_effect_abort = profile
+            .prepare(
+                control,
+                request_id,
+                expected_dispatch.clone(),
+                context.as_ref(),
+                &serde_json::to_vec(&turn_params.additional_context)?,
+                &turn_payload,
+            )
+            .await?;
+        control
+            .verify_dispatch(request_id, &expected_dispatch)
+            .await?;
 
         if let Some(binding) = intelligence {
-            let dispatched = match owner
-                .run_mark_dispatched(binding.run_id.clone(), binding.expected_revision)
+            let dispatched = match profile
+                .before_effect(async {
+                    Ok(owner
+                        .run_mark_dispatched(binding.run_id.clone(), binding.expected_revision)
+                        .await?)
+                })
                 .await
             {
                 Ok(receipt) => receipt,
@@ -768,11 +918,14 @@ impl AppServerModelDriver {
                     .chars()
                     .take(1024)
                     .collect();
-                    control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                    profile
+                        .abort(control, pre_effect_abort, reason.clone())
+                        .await?;
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     return Err(reason.into());
                 }
             };
+            profile.agentd_dispatch_ack(&dispatched);
             // Idempotent acknowledgement is reconciliation, not a second
             // physical-send permit. A competing worker must not redispatch.
             if dispatched.phase != AgentRunPhase::Dispatched
@@ -786,27 +939,39 @@ impl AppServerModelDriver {
             {
                 let reason =
                     "Agentd did not newly commit this exact intelligence dispatch".to_string();
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                profile
+                    .abort(control, pre_effect_abort, reason.clone())
+                    .await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
             intelligence_revision = Some(dispatched.revision);
         }
 
-        let post_health = match owner.health().await {
+        let post_health = match profile
+            .before_effect(async { Ok(owner.health().await?) })
+            .await
+        {
             Ok(health) => health,
             Err(error) => {
                 let reason = format!("owner health failed before final-use entry: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                profile
+                    .abort(control, pre_effect_abort, reason.clone())
+                    .await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
         };
-        let current_ingress = match owner.session_ingress().await {
+        let current_ingress = match profile
+            .before_effect(async { Ok(owner.session_ingress().await?) })
+            .await
+        {
             Ok(ingress) => ingress,
             Err(error) => {
                 let reason = format!("owner ingress failed before final-use entry: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                profile
+                    .abort(control, pre_effect_abort, reason.clone())
+                    .await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
@@ -820,37 +985,51 @@ impl AppServerModelDriver {
             adapter_intent.deadline_ms,
         ) {
             let reason: String = error.to_string().chars().take(1024).collect();
-            control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+            profile
+                .abort(control, pre_effect_abort, reason.clone())
+                .await?;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err(reason.into());
         }
         #[cfg(test)]
         if context.is_some() {
-            pause_before_final_revalidation_for_test().await;
+            pause_before_final_revalidation_for_test(request_id).await;
         }
         if let Some(snapshot) = context.as_ref() {
-            if supports_owner_selector
-                && let Err(error) = retrieval_selector::retain_acknowledged_selector(
-                    &owner,
-                    control,
-                    &pre_effect_abort,
-                    snapshot,
-                )
+            if supports_owner_selector {
+                let (returned_token, retained) = match profile
+                    .acknowledge_context(&owner, control, pre_effect_abort, snapshot)
+                    .await
+                {
+                    Ok(retained) => retained,
+                    Err(error) => {
+                        // The actor may have committed without returning the
+                        // original token. Never fabricate an abort proof or
+                        // continue to the physical model send in that case.
+                        let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                        return Err(error);
+                    }
+                };
+                pre_effect_abort = returned_token;
+                if let Err(error) = retained {
+                    let reason: String = format!("retrieval ACK retention failed: {error}")
+                        .chars()
+                        .take(1024)
+                        .collect();
+                    let stopped = profile.abort(control, pre_effect_abort, reason).await;
+                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                    stopped?;
+                    return Err(error);
+                }
+            }
+            // The legacy route retains its original publication selector; the
+            // typed route keeps its separate original assignment and requires
+            // no legacy selector. Reacquire the owner/lease/readiness fences
+            // after either ACK under the original continuation window.
+            let revalidated = match profile
+                .before_effect(async { Ok(owner.revalidate_cognitive_context(snapshot).await?) })
                 .await
             {
-                let reason: String = format!("retrieval ACK retention failed: {error}")
-                    .chars()
-                    .take(1024)
-                    .collect();
-                let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
-                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                stopped?;
-                return Err(error);
-            }
-            // Retaining a selector adds journal I/O. Reacquire the original
-            // owner/lease/readiness fences after that I/O. The shared publication
-            // reuses the original receipt and never appends another assignment.
-            let revalidated = match owner.revalidate_cognitive_context(snapshot).await {
                 Ok(revalidated) => revalidated,
                 Err(error) => {
                     let reason: String =
@@ -858,20 +1037,24 @@ impl AppServerModelDriver {
                             .chars()
                             .take(1024)
                             .collect();
-                    let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                    let stopped = profile.abort(control, pre_effect_abort, reason).await;
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     stopped?;
-                    return Err(error.into());
+                    return Err(error);
                 }
             };
             if revalidated.snapshot_digest != snapshot.snapshot_digest
                 || revalidated.read_digest != snapshot.read_digest
                 || usize::from(revalidated.verified_item_count) != snapshot.items.len()
             {
-                let stopped = control.abort_native_before_effect(
-                    pre_effect_abort,
-                    "cognitive final-use revalidation returned a mismatched receipt".to_string(),
-                );
+                let stopped = profile
+                    .abort(
+                        control,
+                        pre_effect_abort,
+                        "cognitive final-use revalidation returned a mismatched receipt"
+                            .to_string(),
+                    )
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 stopped?;
                 return Err(
@@ -880,10 +1063,13 @@ impl AppServerModelDriver {
             }
         }
         if cancellation.is_cancelled() {
-            let stopped = control.abort_native_before_effect(
-                pre_effect_abort,
-                "cancelled before model dispatch".to_string(),
-            );
+            let stopped = profile
+                .abort(
+                    control,
+                    pre_effect_abort,
+                    "cancelled before model dispatch".to_string(),
+                )
+                .await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             stopped?;
             return Err("cancelled before model dispatch".into());
@@ -892,39 +1078,61 @@ impl AppServerModelDriver {
         let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {
-                let stopped =
-                    control.abort_native_before_effect(pre_effect_abort, error.to_string());
+                let stopped = profile
+                    .abort(control, pre_effect_abort, error.to_string())
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 stopped?;
                 return Err(error);
             }
         };
+        // The signed resource lease remains live at the actual final-use entry.
+        // No new await occurs between this check and the authority token entry.
+        if let Err(error) = control.assert_execution_live() {
+            let stopped = profile
+                .abort(
+                    control,
+                    pre_effect_abort,
+                    error.to_string().chars().take(1024).collect(),
+                )
+                .await;
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            stopped?;
+            return Err(error);
+        }
         let entered_use = match verified_use.enter(&authority_binding) {
             Ok(entered) if entered.matches(&authority_binding) => entered,
             Ok(_) => {
                 let reason = "kernel.authority final-use binding mismatch at entry".to_string();
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                profile
+                    .abort(control, pre_effect_abort, reason.clone())
+                    .await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
             Err(error) => {
                 let reason = format!("kernel.authority final-use entry denied: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                profile
+                    .abort(control, pre_effect_abort, reason.clone())
+                    .await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
         };
         // From here on, a missing acknowledgement is reconcile-only. Recovery
         // cannot recreate the local pre-effect proof that is deliberately lost.
-        drop(pre_effect_abort);
-        let response = timeout(
-            send_budget,
-            send_authorized_turn_start(&mut client, entered_use, turn_params),
-        )
-        .await;
+        profile.consume_send(control, pre_effect_abort)?;
+        let response = profile
+            .await_send(
+                send_budget,
+                send_authorized_turn_start(&mut client, entered_use, turn_params),
+            )
+            .await;
         let turn = match response {
-            Ok(Ok(response)) => response.turn,
-            Ok(Err(RemoteObservedTypedRequestError::Server { observed })) => {
+            execution::SendResult::Ready(Ok(response)) => response.turn,
+            execution::SendResult::Ready(Err(RemoteObservedTypedRequestError::Server {
+                observed,
+            })) => {
                 let receipt = adapt_observed_server_rejection(&adapter_intent, &observed)?;
                 let reason: String = observed.error().message.chars().take(1024).collect();
                 match receipt.status {
@@ -939,15 +1147,18 @@ impl AppServerModelDriver {
                         let response_digest = receipt
                             .response_digest
                             .ok_or("server rejection receipt omitted response digest")?;
-                        control.reject_native_before_start(
-                            request_id,
-                            NativeDispatchRejection {
-                                status,
-                                reason: reason.clone(),
-                                response_digest: response_digest.to_string(),
-                                retry_safe_before_admission,
-                            },
-                        )?;
+                        profile
+                            .reject(
+                                control,
+                                request_id,
+                                NativeDispatchRejection {
+                                    status,
+                                    reason: reason.clone(),
+                                    response_digest: response_digest.to_string(),
+                                    retry_safe_before_admission,
+                                },
+                            )
+                            .await?;
                         let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                         return Err(format!("turn/start rejected by App Server: {reason}").into());
                     }
@@ -958,7 +1169,7 @@ impl AppServerModelDriver {
                             turn
                         } else {
                             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                            return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, indeterminate_start_output(
+                            return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, profile, indeterminate_start_output(
                                 started,
                                 format!(
                                     "turn/start returned an accepted-or-unknown JSON-RPC error ({reason}); reconciliation found no exact turn; do not replay"
@@ -969,12 +1180,12 @@ impl AppServerModelDriver {
                     _ => return Err("unexpected adapter server-error status".into()),
                 }
             }
-            Ok(Err(error)) => {
+            execution::SendResult::Ready(Err(error)) => {
                 if let Some(turn) = reconcile_turn_start(&mut client, &started.thread.id).await? {
                     turn
                 } else {
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, indeterminate_start_output(
+                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, profile, indeterminate_start_output(
                         started,
                         format!(
                             "turn/start transport outcome unknown ({error}); reconciliation found no exact turn; do not replay"
@@ -982,16 +1193,33 @@ impl AppServerModelDriver {
                     )).await);
                 }
             }
-            Err(_) => {
+            execution::SendResult::TimedOut => {
                 if let Some(turn) = reconcile_turn_start(&mut client, &started.thread.id).await? {
                     turn
                 } else {
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, indeterminate_start_output(
+                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, profile, indeterminate_start_output(
                         started,
                         "turn/start timed out; reconciliation found no exact turn; do not replay"
                             .to_string(),
                     )).await);
+                }
+            }
+            execution::SendResult::Cancelled => {
+                if let Some(turn) = reconcile_turn_start(&mut client, &started.thread.id).await? {
+                    turn
+                } else {
+                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                    return Ok(reconcile_intelligence_start_unknown(
+                        &owner,
+                        intelligence,
+                        intelligence_revision,
+                        profile,
+                        indeterminate_start_output(
+                            started,
+                            "original parent cancelled after local send handoff; outcome unknown; do not replay".to_string(),
+                        ),
+                    ).await);
                 }
             }
         };
@@ -1013,19 +1241,25 @@ impl AppServerModelDriver {
             stop_reason: None,
             codex_terminal_correlation_digest: None,
         };
-        if let Err(error) = control.native_started(request_id, output.turn_id.clone()) {
-            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision) {
-                let _ = owner
+        profile.observe_output(&output);
+        if let Err(error) = profile
+            .started(control, request_id, output.turn_id.clone())
+            .await
+        {
+            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
+                && let Ok(cancelled) = owner
                     .run_cancel(
                         binding.run_id.clone(),
                         revision,
                         "native start journal update failed".to_string(),
                     )
-                    .await;
+                    .await
+            {
+                profile.agentd_ack(&cancelled.receipt);
             }
             interrupt(&mut client, &output).await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-            return Err(error.into());
+            return Err(error);
         }
         let wall_now_ms = unix_time_ms()?;
         let now = Instant::now();
@@ -1049,6 +1283,7 @@ impl AppServerModelDriver {
                 &binding,
             )
             .await;
+        profile.observe_output(&output);
         if let Err(reason) = &result {
             output.boundary_status = classify_observation_failure(reason);
             output.stop_reason = Some(reason.clone());
@@ -1061,6 +1296,7 @@ impl AppServerModelDriver {
                     )
                     .await
             {
+                profile.agentd_ack(&cancelled.receipt);
                 intelligence_revision = Some(cancelled.receipt.revision);
             }
             // Persist cancellation intent, but still interrupt if that write
@@ -1069,13 +1305,14 @@ impl AppServerModelDriver {
             // a process crash must not erase it from a later settlement.
             let loss_recorded =
                 if matches!(output.owner_authority, NativeOwnerAuthority::Lost { .. }) {
-                    control
-                        .settle_native(request_id, output.clone())
+                    profile
+                        .settle_owner_loss(control, request_id, output.clone())
+                        .await
                         .map(|_| ())
                 } else {
                     Ok(())
                 };
-            let cancel_recorded = control.cancel_native(request_id);
+            let cancel_recorded = profile.cancel(control, request_id).await;
             interrupt(&mut client, &output).await;
             let grace = CancellationToken::new();
             let _ = self
@@ -1091,11 +1328,13 @@ impl AppServerModelDriver {
                     &binding,
                 )
                 .await;
+            profile.observe_output(&output);
             loss_recorded?;
             cancel_recorded?;
             if !output.terminal_observed
                 && let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
-                && let Err(error) = owner
+            {
+                match owner
                     .run_observe_terminal(
                         binding.run_id.clone(),
                         revision,
@@ -1103,9 +1342,14 @@ impl AppServerModelDriver {
                         /*terminal_observed*/ false,
                     )
                     .await
-            {
-                let note = format!("Agentd indeterminate reconciliation required: {error}");
-                output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
+                {
+                    Ok(receipt) => profile.agentd_ack(&receipt),
+                    Err(error) => {
+                        let note = format!("Agentd indeterminate reconciliation required: {error}");
+                        output.stop_reason =
+                            Some(append_stop_reason(output.stop_reason.take(), note));
+                    }
+                }
             }
         }
         if output.terminal_observed {
@@ -1130,7 +1374,7 @@ impl AppServerModelDriver {
             downgrade_for_owner_loss(&mut output);
             if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
                 && let Err(error) =
-                    commit_intelligence_terminal(&owner, binding, revision, &output).await
+                    commit_intelligence_terminal(&owner, binding, revision, &output, profile).await
             {
                 let note = format!("Agentd terminal reconciliation required: {error}");
                 output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
@@ -1147,6 +1391,7 @@ impl AppServerModelDriver {
                 event,
             });
         }
+        profile.observe_output(&output);
         Ok(output)
     }
 
@@ -1405,10 +1650,11 @@ async fn reconcile_intelligence_start_unknown(
     owner: &AgentdClient,
     binding: Option<&NativeIntelligenceRunBinding>,
     revision: Option<u64>,
+    profile: &mut execution::RunProfile<'_>,
     mut output: NativeRunOutput,
 ) -> NativeRunOutput {
-    if let (Some(binding), Some(revision)) = (binding, revision)
-        && let Err(error) = owner
+    if let (Some(binding), Some(revision)) = (binding, revision) {
+        match owner
             .run_observe_terminal(
                 binding.run_id.clone(),
                 revision,
@@ -1416,13 +1662,19 @@ async fn reconcile_intelligence_start_unknown(
                 /*terminal_observed*/ false,
             )
             .await
-    {
-        let reason = output.stop_reason.take().unwrap_or_default();
-        output.stop_reason = Some(append_stop_reason(
-            Some(reason),
-            format!("Agentd reconciliation remains required: {error}"),
-        ));
+        {
+            Ok(receipt) => profile.agentd_ack(&receipt),
+            Err(error) => {
+                let reason = output.stop_reason.take().unwrap_or_default();
+                output.stop_reason = Some(append_stop_reason(
+                    Some(reason),
+                    format!("Agentd reconciliation remains required: {error}"),
+                ));
+            }
+        }
     }
+    profile.restrict_unknown_start(&mut output);
+    profile.observe_output(&output);
     output
 }
 
@@ -1474,21 +1726,9 @@ async fn commit_intelligence_terminal(
     binding: &NativeIntelligenceRunBinding,
     expected_revision: u64,
     output: &NativeRunOutput,
+    profile: &mut execution::RunProfile<'_>,
 ) -> Result<()> {
-    if !output.terminal_observed
-        || !matches!(output.owner_authority, NativeOwnerAuthority::ObservedReady)
-        || output.codex_terminal_correlation_digest.is_none()
-    {
-        return Err("intelligence terminal publication requires exact observed correlation and current owner authority".into());
-    }
-    let phase = match output.status {
-        NativeRunStatus::Completed => AgentRunPhase::Succeeded,
-        NativeRunStatus::Failed => AgentRunPhase::Failed,
-        NativeRunStatus::Interrupted => AgentRunPhase::Cancelled,
-        NativeRunStatus::Indeterminate => {
-            return Err("cannot commit a nonterminal intelligence observation".into());
-        }
-    };
+    let phase = validation::intelligence_terminal_phase(output)?;
     let receipt = owner
         .run_observe_terminal(
             binding.run_id.clone(),
@@ -1497,6 +1737,7 @@ async fn commit_intelligence_terminal(
             /*terminal_observed*/ true,
         )
         .await?;
+    profile.agentd_ack(&receipt);
     if receipt.phase != phase
         || !receipt.terminal_observed
         || receipt.context_digest.as_deref() != Some(binding.context_digest.as_str())

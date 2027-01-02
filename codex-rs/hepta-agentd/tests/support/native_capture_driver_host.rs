@@ -1,10 +1,12 @@
 //! Public AgentdConfig/run composition; no private AgentdState test export.
 use std::fs::Permissions;
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
+use std::time::Instant;
 
 use codex_arg0::Arg0DispatchPaths;
 use codex_hepta_agentd::*;
@@ -30,6 +32,11 @@ use super::observer::Observer;
 use super::owners::Signing;
 use super::owners::digest;
 use super::owners::{self};
+
+use codex_hepta_agentd as recovery_api;
+
+#[path = "recovery.rs"]
+mod recovery;
 
 #[path = "native_capture_retrieval_profile.rs"]
 mod retrieval_profile;
@@ -75,6 +82,11 @@ pub struct DriverHost {
     retrieval_enabled: bool,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
+}
+
+fn observe_capture_host_phase(started: Instant, phase: &'static str) {
+    let elapsed_us = started.elapsed().as_micros();
+    eprintln!("CAPTURE_HOST_PHASE phase={phase} elapsed_us={elapsed_us}");
 }
 
 impl DriverHost {
@@ -232,34 +244,54 @@ impl ReadyHost {
             objective_entry,
             claims,
         } = profile;
+        let observed_start = Instant::now();
+        observe_capture_host_phase(observed_start, "start-enter");
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
+        let retain_fixture = std::env::var("HEPTA_CAPTURE_RETAIN_FIXTURE").as_deref() == Ok("1");
         let mut fixture = tempfile::Builder::new();
+        if retain_fixture {
+            fixture.disable_cleanup(/*disable_cleanup*/ true);
+        }
         fixture
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
         let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
-        let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from);
-        if socket_tmp.as_ref().is_some_and(|path| !path.is_absolute()) {
-            return Err("HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory".into());
-        }
-        // On Linux, Bazel may put TMPDIR under writable scratch ancestors
-        // that the production Observer correctly rejects. The root-owned
-        // sticky system directory also keeps the Darwin socket path short.
-        #[cfg(any(target_os = "linux", target_os = "macos"))]
+        let socket_tmp = if let Some(path) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+            let path = PathBuf::from(path);
+            if !path.is_absolute() {
+                return Err(
+                    "HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory".into(),
+                );
+            }
+            let path = path.canonicalize()?;
+            if !path.is_dir() {
+                return Err("HEPTA_TEST_SOCKET_TMPDIR must be a directory".into());
+            }
+            Some(path)
+        } else {
+            None
+        };
+        // An explicit short fixture directory can avoid a /tmp quota. Keep
+        // Bazel's existing private Linux root and all Observer ancestry checks.
+        #[cfg(target_os = "linux")]
         let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
             fixture.tempdir_in(socket_tmp)?
         } else {
-            // Keep the existing native-capture override when no common socket
-            // root was requested.
-            let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
-            #[cfg(target_os = "linux")]
-            let fixture_root =
-                fixture_root.or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"));
             fixture.tempdir_in(
-                fixture_root
-                    .as_deref()
-                    .map_or_else(|| Path::new("/tmp"), Path::new),
+                std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                    .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
+                    .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+            )?
+        };
+        // The root-owned sticky system directory keeps Darwin sockets short.
+        #[cfg(target_os = "macos")]
+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+            fixture.tempdir_in(socket_tmp)?
+        } else {
+            fixture.tempdir_in(
+                std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                    .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
             )?
         };
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
@@ -276,26 +308,34 @@ impl ReadyHost {
             }
         };
         let canonical = root.path().canonicalize()?;
+        if retain_fixture {
+            eprintln!("CAPTURE_HOST_RETAINED_ROOT path={}", canonical.display());
+        }
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
-        if socket_tmp.is_some() {
-            let layout = fleet.layout().agent(&agent);
-            let observer_socket = canonical.join("observer-timeout/observer.sock");
-            for socket in [
-                layout.agentd_control_socket(),
-                layout.matrixd_control_socket(),
-                layout.app_server_socket(),
-                observer_socket.as_path(),
-            ] {
-                std::os::unix::net::SocketAddr::from_pathname(socket).map_err(|error| {
-                    format!(
-                        "cannot use socket {}: {error}; select a shorter HEPTA_TEST_SOCKET_TMPDIR",
-                        socket.display(),
-                    )
-                })?;
+        let layout = fleet.layout().agent(&agent);
+        let observer_socket = canonical.join("observer-timeout/observer.sock");
+        for socket in [
+            layout.agentd_control_socket(),
+            layout.matrixd_control_socket(),
+            layout.app_server_socket(),
+            observer_socket.as_path(),
+        ] {
+            if socket.as_os_str().as_bytes().len() >= 104 {
+                return Err(format!(
+                    "fixture socket exceeds portable Unix limit: {}; select a shorter HEPTA_TEST_SOCKET_TMPDIR",
+                    socket.display()
+                ).into());
             }
+            std::os::unix::net::SocketAddr::from_pathname(socket).map_err(|error| {
+                format!(
+                    "cannot use socket {}: {error}; select a shorter HEPTA_TEST_SOCKET_TMPDIR",
+                    socket.display(),
+                )
+            })?;
         }
         let registry = FleetRegistry::initialize(fleet.clone())?;
+        observe_capture_host_phase(observed_start, "registry-initialized");
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace)?;
         let record = registry.register(AgentManifest::new(
@@ -303,6 +343,9 @@ impl ReadyHost {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        let (recovery_frontier, recovery_trust) =
+            recovery::stage_initial(&canonical, &fleet_path, &agent, record.lifecycle.generation)?;
+        observe_capture_host_phase(observed_start, "consumer-registered");
         registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
         // A cancelled pre-launch preparation has no provider or daemon effects.
         // Use only the original Fleet transition owner to allocate the next
@@ -322,7 +365,8 @@ impl ReadyHost {
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
             workspace,
-        )?;
+        )?
+        .with_evidence_recovery_frontier_files(recovery_frontier, recovery_trust);
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
         let objective_source = match objective_entry {
@@ -372,7 +416,9 @@ impl ReadyHost {
             WorkspaceBinding::new(&source_workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        observe_capture_host_phase(observed_start, "source-store-open-start");
         let source = Arc::new(CognitiveStore::open(&source_record.layout).await?);
+        observe_capture_host_phase(observed_start, "source-store-open-done");
         let consumer = FederationConsumerAccess::new(
             agent.clone(),
             workspace_binding_digest(&identity.workspace),
@@ -389,11 +435,12 @@ impl ReadyHost {
             replay,
             learning,
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
-            4,
+            /*capacity*/ 4,
         )?;
         let config = config
             .with_intuition_policy_host(Arc::clone(&policy_host))?
             .with_shared_terminal_runtime(bootstrap)?;
+        observe_capture_host_phase(observed_start, "seed-replay-start");
         let mut evaluated_ranker = None;
         let mut learned_context_order = Vec::new();
         let mut initial_recall_order = Vec::new();
@@ -468,6 +515,7 @@ impl ReadyHost {
                 (retained.policy_id().clone(), Some(retained))
             }
         };
+        observe_capture_host_phase(observed_start, "seed-replay-done");
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
         } else if codex_utils_cargo_bin::runfiles_available() {
@@ -487,11 +535,13 @@ impl ReadyHost {
                 "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n"
             ),
         )?;
+        observe_capture_host_phase(observed_start, "config-written");
         codex_utils_home_dir::set_process_codex_home_override(
             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
         )?;
         // Keep the real Agentd future on the fixture LocalSet; do not require
         // the test harness to move it between executor threads on ARM.
+        observe_capture_host_phase(observed_start, "runtime-spawn-start");
         let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(
             config,
             Arg0DispatchPaths {
@@ -499,12 +549,14 @@ impl ReadyHost {
                 ..Arg0DispatchPaths::default()
             },
         ));
+        observe_capture_host_phase(observed_start, "runtime-spawn-done");
         let client = AgentdClient::new(
             identity.control_socket.clone(),
             agent.clone(),
             body_generation,
         )?;
         let mut promoted = false;
+        let mut health_probe_count = 0_u64;
         let mut last_health = None;
         let mut last_health_error = None;
         tokio::time::timeout(Duration::from_secs(10), async {
@@ -516,6 +568,7 @@ impl ReadyHost {
                     )
                     .into());
                 }
+                health_probe_count += 1;
                 match client.health().await {
                     Ok(health) => {
                         last_health = Some(health.clone());
@@ -536,9 +589,15 @@ impl ReadyHost {
         .await
         .map_err(|error| {
             format!(
-                "actual Agentd readiness exceeded 10s: {error}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}"
+                "DriverHost::start readiness: {error}; control_socket={} ({} bytes); app_server_socket={} ({} bytes); runtime_finished={}; health_probe_count={health_probe_count}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}",
+                identity.control_socket.display(),
+                identity.control_socket.as_os_str().as_encoded_bytes().len(),
+                record.layout.app_server_socket().display(),
+                record.layout.app_server_socket().as_os_str().as_encoded_bytes().len(),
+                runtime.is_finished(),
             )
         })??;
+        observe_capture_host_phase(observed_start, "readiness-complete");
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), claims).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
@@ -1112,7 +1171,7 @@ async fn seed_replay(
                 },
                 expires_at_unix_seconds: seconds + 3_600,
             },
-            0,
+            /*expected_revision*/ 0,
         )
         .await?;
     Ok(granted)

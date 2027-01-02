@@ -17,10 +17,7 @@ mod original {
     use super::super::super::RunRecord;
     use super::super::super::RunSnapshot;
     use std::collections::BTreeMap;
-    include!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../hia/tests/fixtures/agent_run_start_cancel/original_owner.rs"
-    ));
+    include!("lane_b_start_cancel_original_owner_compat.rs");
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../hia/tests/fixtures/agent_run_start_cancel/original_remove_methods.rs"
@@ -53,6 +50,7 @@ fn owner() -> AgentRunCoordinator {
 fn record(phase: RunPhase, revision: u64) -> RunRecord {
     RunRecord {
         approved_memory_input: None,
+        incarnation: 1,
         snapshot: RunSnapshot {
             run_id: "run".to_string(),
             request_digest: "1".repeat(64),

@@ -87,12 +87,13 @@ impl Fixture {
             fence.now_unix_seconds,
         )
         .expect("original publication fence context");
-        reserve_publication(
+        let mutation = reserve_publication(
             &self.private_owner.metadata,
             &context,
             "current",
             &publication,
             NOW + 500,
+            &self.private_owner,
         )
         .await
         .expect("original admission reservation");
@@ -100,7 +101,7 @@ impl Fixture {
         // commit succeeded, but finalize_publication has not been called.
         self.private_owner
             .inner
-            .publish_verified_checkpoint("current", &publication, NOW + 500, fence)
+            .publish_verified_checkpoint("current", &publication, NOW + 500, fence, &mutation)
             .await
             .expect("original checkpoint commit before admission finalization")
     }
@@ -235,12 +236,25 @@ async fn current_read_preserves_claimed_outbox_and_all_owner_state() {
 async fn current_read_rejects_pending_admission_until_explicit_recovery() {
     let fixture = Fixture::new(NOW + 600).await;
     let receipt = fixture.publish_without_finalizing_admission().await;
-    fixture
+    let claim = fixture
         .reader
         .claim_next_outbox(NOW + 1, "interrupted-worker")
         .await
         .expect("claim publication event")
         .expect("publication event exists");
+    let claim_deadline: i64 = sqlx::query_scalar(
+        "SELECT claim_deadline_unix_seconds
+         FROM compaction_outbox_claim_leases_v3
+         WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(OWNER)
+    .bind(claim.event_id.to_string())
+    .fetch_one(&fixture.observer)
+    .await
+    .expect("the compatibility claim has a real worker lease");
+    let claim_deadline = u64::try_from(claim_deadline).expect("positive claim deadline");
+    assert!(claim_deadline > NOW + 4);
+    assert!(claim_deadline < NOW + 500);
     let before = snapshot(&fixture.observer).await;
     let error = fixture
         .reader
@@ -286,13 +300,17 @@ async fn current_read_rejects_pending_admission_until_explicit_recovery() {
             Some((NOW + 3) as i64)
         )
     );
-    let outbox: (String, Option<String>) =
+    // Admission recovery does not revoke a worker's unexpired V3 claim.
+    let live_outbox: (String, Option<String>) =
         sqlx::query_as("SELECT state, claim_token FROM compaction_outbox WHERE owner_id = ?")
             .bind(OWNER)
             .fetch_one(&fixture.observer)
             .await
-            .expect("explicit recovery reconciled the original claim");
-    assert_eq!(outbox, ("pending".to_string(), None));
+            .expect("explicit recovery preserved the active claim");
+    assert_eq!(
+        live_outbox,
+        ("claimed".to_string(), Some(claim.claim_token.clone()))
+    );
     let after_recovery = snapshot(&fixture.observer).await;
     let current = fixture
         .reader
@@ -302,6 +320,35 @@ async fn current_read_rejects_pending_admission_until_explicit_recovery() {
         .expect("CURRENT is now admitted");
     assert_eq!(current.checkpoint_digest(), receipt.checkpoint_digest);
     assert_eq!(snapshot(&fixture.observer).await, after_recovery);
+
+    // Advance only the original supplied-time API to the stored exclusive
+    // claim deadline. Owner and publication leases are still valid here.
+    let recovered_after_expiry = fixture
+        .reader
+        .recover_current_checkpoint("scope:e2e", "purpose:e2e", claim_deadline)
+        .await
+        .expect("explicit recovery requeues the expired worker claim")
+        .expect("the same checkpoint remains current");
+    assert_eq!(
+        recovered_after_expiry.checkpoint_digest(),
+        receipt.checkpoint_digest
+    );
+    let outbox: (String, Option<String>) =
+        sqlx::query_as("SELECT state, claim_token FROM compaction_outbox WHERE owner_id = ?")
+            .bind(OWNER)
+            .fetch_one(&fixture.observer)
+            .await
+            .expect("explicit recovery reconciled the original claim");
+    assert_eq!(outbox, ("pending".to_string(), None));
+    let after_expired_recovery = snapshot(&fixture.observer).await;
+    let current = fixture
+        .reader
+        .read_current_checkpoint("scope:e2e", "purpose:e2e", claim_deadline + 1)
+        .await
+        .expect("read after expired-claim recovery")
+        .expect("CURRENT remains admitted");
+    assert_eq!(current.checkpoint_digest(), receipt.checkpoint_digest);
+    assert_eq!(snapshot(&fixture.observer).await, after_expired_recovery);
 }
 
 #[tokio::test]

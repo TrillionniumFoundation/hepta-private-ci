@@ -83,6 +83,9 @@ impl RoleQualificationStepExecutorV1 for AdapterRoleQualificationExecutorV1 {
         if self.consumed {
             return Err(RoleQualificationExecutorErrorV1::Unavailable);
         }
+        definition
+            .validate()
+            .map_err(|_| RoleQualificationExecutorErrorV1::Binding("definition"))?;
         let capability_digest = definition
             .capability_digest()
             .map_err(|_| RoleQualificationExecutorErrorV1::Binding("capability"))?;

@@ -1,0 +1,54 @@
+{
+  "id": "continuous_enclosure_v4_exact_algebra_reuse_equivalence_v1",
+  "status_at_freeze": "Not executed",
+  "reference_support_blob": "99d7034bf3181de1ed6310ab225a2e9ab551fa14",
+  "common_exact_cell_blob": "f70079e1e65fa916349e9e725f671b78d9217a46",
+  "source_physics_changed": false,
+  "input_policy_changed": false,
+  "partition_changed": false,
+  "scope": "Finite independent old/new algebraic-operator checks, not a HCSN PDE or full continuous-risk panel.",
+  "case_count": 64,
+  "rectangles": [
+    [
+      "0",
+      "1/2",
+      "0",
+      "1/4"
+    ],
+    [
+      "1/2",
+      "1",
+      "3/4",
+      "1"
+    ],
+    [
+      "1/3",
+      "5/6",
+      "1/5",
+      "4/5"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "1"
+    ]
+  ],
+  "polynomial_matrices_per_case": 7,
+  "hull_inputs_per_case": 2,
+  "expected_checks": 1474,
+  "exact_equality": "Every affine-restriction power coefficient; every Bernstein coefficient; all four final hull endpoints. Branch-admissibility sets and the concave-energy vertex predicate are compared as well.",
+  "required_regimes": [
+    "zero",
+    "plus_U",
+    "minus_U",
+    "interior",
+    "energy_vertex_true",
+    "energy_vertex_false"
+  ],
+  "cpu_limit_seconds": 45,
+  "wall_target_seconds": 60,
+  "cost_accounting": "Record actual process CPU for old/new restriction, Bernstein transform and final-cell hull separately. Cache creation is included on first use; subsequent reuse is allowed by the algorithms. This is a local algebraic cost comparison, not hardware-model throughput.",
+  "failure_rule": "Keep frozen sources, explicit generated cases, all failures and partial counters. Do not modify the panel, tolerance or cases after execution.",
+  "no_full_panel": true
+}

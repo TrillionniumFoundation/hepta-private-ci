@@ -519,7 +519,11 @@ mod tests {
     }
 
     fn fence() -> ShadowRunFence {
-        ShadowRunFence::new(3, 4, 5, "fence-5", 9_999).expect("fence")
+        ShadowRunFence::new(
+            /*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 5, "fence-5",
+            /*lease_expires_at*/ 9_999,
+        )
+        .expect("fence")
     }
 
     fn snapshot_input(label: &str) -> RunStartSnapshotInput {
@@ -541,7 +545,10 @@ mod tests {
             rng_seed: 11,
             fence: fence(),
             privacy_profile: ShadowPrivacyProfile::PrivacyLocal,
-            resource_budget: ShadowResourceBudget::new(100, 512, 1_000).expect("budget"),
+            resource_budget: ShadowResourceBudget::new(
+                /*timeout_ms*/ 100, /*rss_kib*/ 512, /*energy_mj*/ 1_000,
+            )
+            .expect("budget"),
             revision: 1,
             execution_scope: ShadowExecutionScope::SandboxActivity,
         }
@@ -554,9 +561,9 @@ mod tests {
     ) -> ModelReceipt {
         ModelReceipt::qualification(
             "attempt-1",
-            1,
-            None,
-            None,
+            /*attempt_seq*/ 1,
+            /*parent_attempt_id*/ None,
+            /*parent_receipt_sha256*/ None,
             crate::ModelReceiptBindings {
                 input_digest,
                 output_digest: digest("output"),
@@ -699,7 +706,10 @@ mod tests {
             Err(ShadowModelRuntimeError::AuthorityBoundary)
         );
         assert_eq!(
-            ShadowRunFence::new(0, 1, 1, "fence", 10),
+            ShadowRunFence::new(
+                /*authority_epoch*/ 0, /*owner_epoch*/ 1, /*generation*/ 1, "fence",
+                /*lease_expires_at*/ 10
+            ),
             Err(ShadowModelRuntimeError::Invalid(
                 "run fence epochs, generation, and expiry must be non-zero".to_string()
             ))

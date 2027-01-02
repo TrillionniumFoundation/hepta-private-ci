@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-cell-head-partials-native-qualification-v1",
+  "date": "2026-12-11",
+  "base_commit": "ec70fb3a26f3639112c0467bbd89fc0006bdef36",
+  "scope": "isolated complete three-crate workspace; actual CellHeadV1 and SharedFeatureBatchV1",
+  "toolchain": "rustc 1.96.0",
+  "platform": "Linux",
+  "commands": [
+    "just fmt",
+    "just fix -p codex-hepta-neuron --offline",
+    "just test -p codex-hepta-neuron --locked --offline --config-file ../harness-nextest.toml",
+    "cargo run --locked --offline -p q48-native-driver"
+  ],
+  "crate_tests": {
+    "passed": 303,
+    "failed": 0,
+    "skipped": 0,
+    "new_tests": 7,
+    "partition_instances_in_one_new_test": 210
+  },
+  "differential": {
+    "native_full_output_equal": 219,
+    "successful_outputs": 217,
+    "action_digest_transcript": "bcd7ccd2ea70ecf8e403bae4e6b99ddc40080eb563573a39da3e679121df3ecf",
+    "new_model_calls": 0
+  },
+  "integer_oracle": {
+    "input_sha256": "f116d1de14a02c9fa746b46f0ffd4349779457142f252170d02677dbc7fcf0e6",
+    "stdout_sha256": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "expected_sha256": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "synthetic_cases": 70,
+    "archived_cases": 147,
+    "negative_output_cases": 2,
+    "archived_hidden_positions": 49,
+    "archived_vocab_rows": 36
+  },
+  "source_sha256": {
+    "cell_head.rs": "77e41bbcfc4e1caa90b7a429c3b613497beb16d57903843710fd02a0ff7ded6a",
+    "lib.rs": "a02366475a45844e777a812a44f86ef17f942614c458a8ca890c93b213caa878",
+    "cell_head_shards.rs": "974c0a0596d050c517a109bc8ee5e6785273662207a7808983769da74013fce8",
+    "cell_head_shards_tests.rs": "6750a63664938cbc2c5a001d45c5cf56436e3d37a1c457aa855e7e772bdd1e3e"
+  },
+  "head_and_action_digest_source_unchanged": true,
+  "source_hashes_equal_after_fmt_fix_and_tests": true,
+  "source_patch_sha256": "fdcf14faf98c8fc918d4c5ea78a6069dc8d6fd624828cfd6c0a7935d80048fca",
+  "retained_evidence_sha256": {
+    "junit.xml": "39e347d65501e901812031d520d78570ce1b2495d8a625991fd75b16ab8facd4",
+    "test.stderr": "f9a03311da4c9bd57f11d7dfa09a8905b172288da5662ba590ded4dbcd8f6d0b",
+    "fix.stderr": "442d836e57587558d42722609405cffea8b3f045c6f793697e5f0648fa1584fd",
+    "result.json": "309ad32301e3c9812b503422843340da0b15800fafb146202fb27cfb69e26a94",
+    "source_snapshot": "c3b29a99a647798db2926316155ab44a17dc56bf7343e23cd0f84703cb24969a"
+  },
+  "harness_lock": {
+    "packages_before": 68,
+    "packages_after": 28,
+    "new_versions": 0,
+    "checksum_changes": 0,
+    "prepared_sha256": "a5c8c46d0b41773deb29eaab541af759c57f25f47813552081c1cdabb246dc7f",
+    "final_sha256": "13d4106640c2ff3ad359203dc1b10ef33cd0dedc9c0fbca6f8ee64b1a6e51778"
+  },
+  "direct_versions": {
+    "serde": "1.0.229",
+    "serde_json": "1.0.157",
+    "sha2": "0.10.9",
+    "pretty_assertions": "1.4.1"
+  },
+  "clippy_fix_scope": "exit 0; existing unwrap/expect warnings in seven unchanged test files; no diagnostics in four changed files",
+  "limitations": [
+    "producer still holds the complete head and batch",
+    "no network decoder or remote-owner authentication",
+    "matching generation is not proof of current authorization",
+    "no new model training",
+    "no full-workspace, Bazel, or multi-platform qualification",
+    "no production activation or cross-host revocation qualification"
+  ]
+}

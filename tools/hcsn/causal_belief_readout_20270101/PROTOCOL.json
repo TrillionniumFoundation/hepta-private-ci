@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.hcsn.causal-belief-local-memory.protocol.v1",
+  "status": "SOURCE_CANDIDATE_AND_INPUTS_FIXED_BEFORE_PAIRS512_543_EVALUATION",
+  "prior_failures": {
+    "raw_polynomial_result_blob": "946ccf42b77e599640c363703233587abdbbc45c",
+    "terminal_projection_result_blob": "d4eb94d8c6c8f0994f9df6cf105aa79874ed7aee",
+    "terminal_projection_results_commit": "c828843d9b736840aa70cbd897ddce52f4413bbe",
+    "exposed_pairs384_415": "Development data after two regressions, never reused as unseen validation"
+  },
+  "sources": {
+    "base_binding_blob": "aeab0c3d9c3e35cee7d15787a8db3842dba6a776",
+    "reused_replay_driver_blob": "0d9a6cc63907e1f8192d5c4d7e4add461388e94d",
+    "original_generator_blob": "ecc1bb3bd38177faa6b8e3be84192db12eaf1a75",
+    "original_protocol_blob": "b648641ab1c73b9f098c2b41ef4783e7ff9fdf8e",
+    "parent_sha256": "53a6d90aed6aceca8b24a690330bc03b2a8bf217e13b84e7818d942df98972be"
+  },
+  "belief": {
+    "family_prior": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "initial_sign_prior": [
+      "1/2",
+      "1/2"
+    ],
+    "emission_correct": {
+      "static": "13/20",
+      "markov": "4/5",
+      "forced_switch": "4/5"
+    },
+    "markov_flip_probability": "1/8",
+    "forced_flip_before_zero_based_observation": 48,
+    "query_transition_or_emission": false,
+    "weights": "Six exact positive integers; common denominator40 per observation; sign comparisons exact, no float posterior threshold",
+    "carrier": "Python arbitrary-precision integers; <=321 bits per weight at64 observations; not an implemented fixed-width hardware carrier"
+  },
+  "memory": {
+    "supervised_examples": 2,
+    "old_indices_for_audit_only": [
+      0,
+      490
+    ],
+    "selection": "Exactly the two prior successful P3 old-panel repairs opposed by the fixed Bayes posterior",
+    "runtime_inputs": "Actual causal 64x32 vectors, original owner frontier and numeric model outputs",
+    "runtime_forbidden": [
+      "family",
+      "truth",
+      "label oracle",
+      "pair",
+      "episode index",
+      "row ID",
+      "seed",
+      "input hash",
+      "future observations"
+    ],
+    "responses_are": "Two fixed learned response parameters, not runtime ground truth",
+    "metric": "Unnormalized squared Euclidean distance across64x32 observed coordinates",
+    "radius_hex": "0x1p-3",
+    "radius_selection": "Fixed original dyadic1/8 constant; not selected by performance on exposed192",
+    "comparison": "Outward binary64 prefix bounds; include only upper<=1/64; lower>1/64 permanently prunes; uncertain boundary falls back to Bayes veto",
+    "parameter_sha256": "b04c03aaf1584acf4e46eac6e8f3945c0522ef8cf00f16c618ab0034a7ce05cf",
+    "raw_numeric_payload_bytes": 32770,
+    "npz_bytes": 30993
+  },
+  "policy": {
+    "owner": "numeric32-task-clock-65-v1",
+    "observations": 64,
+    "elapsed_each": 1,
+    "terminal_query": "Caller explicitly supplies terminal_query at original cursor64, time64, with an all-zero32-vector. Next original owner frontier is65/time65.",
+    "unsupported_profiles": "Reject before producer; skipped observations and other elapsed values are not qualified",
+    "observation_outputs": "Original parent bytes unchanged",
+    "local_ball": "Use fixed response sign, retain parent if same sign; otherwise use the same bounded projection",
+    "outside_local_ball": "Only adopt a nonzero P3 sign agreeing with the exact nonzero Bayes sign, otherwise retain parent",
+    "tau_hex": "0x1.47b248p-6",
+    "residual_radius_hex": "0x1p-3",
+    "admission": "abs(native_parent_margin)<=R-TAU, with an exact binary64 difference",
+    "heads": "Only antisymmetric PRED8/9 CTRL12/13 ACT20/21; original core state and other22 channels unchanged"
+  },
+  "probability_scope": {
+    "ideal_model": "A fresh independent family/sign draw and source-law latent/emission variables; independent real Uniform[-1,1] nuisance coordinates",
+    "unrounded_bad_domain_mass": "<=2^-5951",
+    "rounded_input_model": "Independent ideal real nuisance rounded correctly to binary64; ingress error bounded conservatively by2^-52",
+    "rounded_bad_domain_mass": "<2^-5950",
+    "positive_witness": "Old binary signal history44, distinct from prototypes by37/36 positions; exact positive joint signed mass recorded inTHEOREM_CHECK.json",
+    "guarantee": "Overall ideal-model expected0-1 risk improves by more than witness_mass-2^-5950; local conditional degradation is explicitly allowed",
+    "not_guaranteed": [
+      "Finite PCG64/floating distribution probability",
+      "Every-history risk nonincrease",
+      "Every-family improvement",
+      "Finite-panel no-regression",
+      "Practical-sized gain",
+      "Cross-task generalization",
+      "Changed latent law/prior",
+      "Downstream feedback/changed observation acquisition"
+    ]
+  },
+  "old_gates": {
+    "strict_rows": 639,
+    "target_rhs": 0.020001,
+    "other_rhs": 0.0001,
+    "protected_correct": 637,
+    "cold_retained": true,
+    "other767_and_cold_rmse_cap": 0.01,
+    "exact_component_reference": "Original639 Fraction polynomial values, quarter-slack precision reserve and software binary32 bits",
+    "actual_producer": "49985 real original Stem.step calls with49985 feature and49984 teacher byte comparisons; original target native margin also checked",
+    "positive_atom": "Actual new policy must flip44 by its Bayes consensus branch",
+    "owner_refusals": 16
+  },
+  "new_panel": {
+    "pairs": [
+      512,
+      543
+    ],
+    "families": [
+      "static",
+      "markov",
+      "forced_switch"
+    ],
+    "trajectories": 192,
+    "mirror_seed_pairs": 96,
+    "input_sha256": "f3b941d27c60d37cc2753664c71c2c634b43bc8b3680444b12715b532f1b1136",
+    "input_git_blob": "f15b0963886be005f35d6e222eeb811a39fb0ae1",
+    "actual_calls_expected_not_observed": 12480,
+    "forbidden": "Do not evaluate before full source/input freeze; do not retune this candidate based on these results",
+    "novelty_scope": "New relative to audited pairs0..127,128..255,384..415; no global repository non-use claim"
+  },
+  "accounting": {
+    "full_Stem_calls_expected_not_observed": 62465,
+    "replay_query_kernel_calls_expected": 961,
+    "replay_belief_updates_expected": 61504,
+    "finite_stage_kernel_calls": 1,
+    "finite_stage_kernel_rows": 769,
+    "total_kernel_calls_expected": 962,
+    "total_kernel_rows_expected": 1730,
+    "finite_stage_auxiliary_updates": 49216,
+    "unit_exposed_auxiliary_updates": 512,
+    "software_reference_rows": 639,
+    "normalized_reference_queries_expected": 969,
+    "normalized_reference_emission_updates_expected": 62016,
+    "new_optimization_calls": 0,
+    "new_supervised_memory_examples": 2,
+    "full_runtime_and_energy_costs": "Unknown until executed; instrumented parent/readout/auxiliary sections exclude some policy/validation/logging overhead; no independent speed claim"
+  },
+  "execution": {
+    "entry": "python tools/hcsn/causal_belief_readout_20270101/run_bounded.py --output <fresh-raw-directory> --artifacts <fresh-export-directory>",
+    "runtime": "Python3, NumPy2.3.5 SciPy1.17.0, little-endian x86_64, C11 cc; strict floating compile flags from unchanged baseline",
+    "preference": "HeptaRuntime Colab/Kaggle; root dispatches after source publication",
+    "resource_request": "CPU only, at least2GiB RAM and500MiB writable space excluding package environment; not a measured performance result",
+    "result_gate": "Return0 only if old qualification, completed new panel, zero new classification regressions, new aggregate RMSE<=.01, exact auxiliary references, source immutability and real call accounting all pass; strict positive finite-panel gain is separately reported",
+    "failure": "Preserve all raw arrays, partial receipts and failures. Any revised candidate receives a new identity.",
+    "bounded_contract": {
+      "cpu_soft_seconds": 480,
+      "cpu_hard_seconds": 500,
+      "aggregate_cpu_over_budget_is_failure": true,
+      "cloud_parent_cpu_seconds": [
+        550,
+        560
+      ],
+      "cloud_wall_seconds": 600,
+      "cloud_address_space_gib": 16,
+      "threads": 1,
+      "max_scientific_output_file_bytes": 3670016,
+      "export_files": 22,
+      "export_names": [
+        "ARTIFACTS.part00 through ARTIFACTS.part19",
+        "INDEX.json",
+        "STATUS.json"
+      ],
+      "unused_slots": "Empty with used=false; never presented as scientific results",
+      "transport": "NPZ generated in RAM, original complete bytes/hash preserved, fixed3.5MiB shards. All scientific raw files then packed into one tar.gz stream and20 fixed byte slots; INDEX includes whole and per-slot/member SHA256. Reassemble exact bytes; no arrays/results dropped.",
+      "readonly_input_plan": "Two tar.gz capsules: original34-file baseline and current candidate plus the2 pinned prior dependencies; each<4MiB, combined<8MiB. Bootstrap and external metadata remain within16 input files."
+    }
+  },
+  "local_status": {
+    "units": "8 exposed posterior histories,100 distance intervals,216 projection boundary cases and2 exact prototype hits passed;0 Stem calls;0 new512 evaluations",
+    "finite_math": "Exact premises and probability/gain arithmetic passed; full new consumer qualification remains pending",
+    "full_model_FP32": false,
+    "HIA_or_device_qualified": false,
+    "live_adopted": false,
+    "transport": "Synthetic byte fixture forced two NPZ parts and two archive slots; whole NPZ/tar and every member reassembled exactly;0 model/new512 evaluations"
+  }
+}

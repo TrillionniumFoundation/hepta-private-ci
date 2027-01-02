@@ -219,7 +219,7 @@ async fn assert_no_session_updates_for(
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_sorts_and_includes_indices() -> Result<()> {
     // Prepare a temporary Codex home and a separate root with test files.
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path())?;
     let root = TempDir::new()?;
 
@@ -301,7 +301,7 @@ async fn test_fuzzy_file_search_sorts_and_includes_indices() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_accepts_cancellation_token() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path())?;
     let root = TempDir::new()?;
 
@@ -353,7 +353,7 @@ async fn test_fuzzy_file_search_accepts_cancellation_token() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_streams_updates() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     let mut mcp = initialized_mcp(&codex_home).await?;
@@ -381,7 +381,7 @@ async fn test_fuzzy_file_search_session_streams_updates() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_update_is_case_insensitive() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     let mut mcp = initialized_mcp(&codex_home).await?;
@@ -406,7 +406,7 @@ async fn test_fuzzy_file_search_session_update_is_case_insensitive() -> Result<(
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_no_updates_after_complete_until_query_edited() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     let mut mcp = initialized_mcp(&codex_home).await?;
@@ -432,7 +432,7 @@ async fn test_fuzzy_file_search_session_no_updates_after_complete_until_query_ed
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_update_before_start_errors() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = initialized_mcp(&codex_home).await?;
     assert_update_request_fails_for_missing_session(&mut mcp, "missing", "alp").await?;
 
@@ -442,7 +442,7 @@ async fn test_fuzzy_file_search_session_update_before_start_errors() -> Result<(
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_update_works_without_waiting_for_start_response()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     let mut mcp = initialized_mcp(&codex_home).await?;
@@ -479,7 +479,7 @@ async fn test_fuzzy_file_search_session_update_works_without_waiting_for_start_r
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_multiple_query_updates_work() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     std::fs::write(root.path().join("alphabet.txt"), "contents")?;
@@ -513,7 +513,7 @@ async fn test_fuzzy_file_search_session_multiple_query_updates_work() -> Result<
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_update_after_stop_fails() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     let mut mcp = initialized_mcp(&codex_home).await?;
@@ -531,7 +531,7 @@ async fn test_fuzzy_file_search_session_update_after_stop_fails() -> Result<()> 
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_session_stops_sending_updates_after_stop() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     for i in 0..512 {
         let file_path = root.path().join(format!("file-{i:04}.txt"));
@@ -557,7 +557,7 @@ async fn test_fuzzy_file_search_session_stops_sending_updates_after_stop() -> Re
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_two_sessions_are_independent() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root_a = TempDir::new()?;
     let root_b = TempDir::new()?;
     std::fs::write(root_a.path().join("alpha.txt"), "contents")?;
@@ -596,7 +596,7 @@ async fn test_fuzzy_file_search_two_sessions_are_independent() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn test_fuzzy_file_search_query_cleared_sends_blank_snapshot() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let root = TempDir::new()?;
     std::fs::write(root.path().join("alpha.txt"), "contents")?;
     let mut mcp = initialized_mcp(&codex_home).await?;

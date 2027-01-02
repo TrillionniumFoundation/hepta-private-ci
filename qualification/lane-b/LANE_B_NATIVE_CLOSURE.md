@@ -39,7 +39,7 @@ External evidence gates:
 
 ## 3. `runtime.fleet`
 
-Owns coherent host enrollment and allocation-lease records; consumers enforce grants locally.
+Owns coherent in-memory host enrollment and allocation-lease records. With hia-native enabled, HIA computes lease and three-axis capacity decisions; Rust admits the echoed reply and mutates its existing maps only after every required decision succeeds. Consumers still enforce grants locally.
 
 Current-fence reconciliation records the observed holder disposition; pure allocation arithmetic cannot self-attest use.
 
@@ -77,12 +77,44 @@ Agentd preserves dispatch-boundary uncertainty and accepts terminal state only f
 | `shared_terminal_cell_train` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn train(` |
 | `shared_terminal_cell_load` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn load(` |
 | `shared_terminal_cell_predict` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_cell.rs` — `pub async fn predict(` |
+| `assemble_read_only_cognitive_context` | `owner_native` | `codex-rs/hepta-agentd/src/cognitive_context.rs` — `pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(` |
+| `compile_canonical_context_v1` | `owner_boundary` | `codex-rs/hepta-agentd/src/intelligence_owner_ports.rs` — `fn compile_context(` |
+| `evaluate_canonical_ndu` | `owner_boundary` | `codex-rs/hepta-agentd/src/intelligence_owner_ports.rs` — `fn evaluate_utility(` |
+| `collect_canonical_neural_signal` | `owner_boundary` | `codex-rs/hepta-agentd/src/intelligence_owner_ports.rs` — `fn collect_neural_signal(` |
+| `prepare_native_retrieval_terminal` | `owner_native` | `codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs` — `pub(in crate::shared_terminal_runtime) async fn prepare_native_retrieval_terminal(` |
+| `commit_native_retrieval_terminal` | `owner_native` | `codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs` — `pub(in crate::shared_terminal_runtime) async fn commit_native_retrieval_terminal(` |
+| `freeze_retrieval_dataset` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs` — `pub(super) fn freeze_retrieval_dataset(` |
+| `train_retrieval_bound` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs` — `pub(super) async fn train_retrieval_bound(` |
+| `revalidate_retrieval_candidate_from_owners` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs` — `pub(super) fn revalidate_candidate_from_owners(` |
+| `publish_retrieval_candidate_with_current_owners` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_runtime.rs` — `Request::Publish { candidate, request }` |
+| `load_retrieval_candidate_with_current_owners` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_runtime.rs` — `Request::Load {` |
+| `predict_retrieval_candidate_with_current_owners` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_runtime.rs` — `Request::Predict {` |
+| `decode_retrieval_dataset_history` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs` — `pub fn decode(bytes: &[u8]) -> Result<Self, SharedTerminalCellError> {` |
+| `export_retrieval_dataset_history` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs` — `pub fn export_history(&self) -> Result<Vec<u8>, SharedTerminalCellError> {` |
+| `restore_retrieval_dataset_from_current_owners` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_runtime.rs` — `Request::RestoreRetrieval { policy_id, history }` |
+| `decode_retrieval_publication_history` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs` — `pub fn decode(` |
+| `export_retrieval_publication_history` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs` — `pub fn export_retrieval_history(` |
+| `restore_retrieval_publication_without_republish` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs` — `pub(super) async fn restore_retrieval_publication(` |
+| `stable_learned_order_after_original_model_support` | `owner_native` | `codex-rs/hepta-agentd/src/cognitive_ranker.rs` — `pub(crate) fn rank(` |
+| `acknowledge_cognitive_context_with_original_retrieval_selector` | `owner_native` | `codex-rs/hepta-agentd/src/cognitive_context_publication.rs` — `pub(crate) async fn acknowledge_with_selector(` |
+| `bind_subsequent_retrieval_to_approved_run_input` | `owner_native` | `codex-rs/hepta-agentd/src/state_memory_request.rs` — `pub(crate) async fn response_with_memory_request(` |
+| `retrieve_before_run_or_prepared_context_exists` | `owner_native` | `codex-rs/hepta-agentd/src/state_objective_candidates.rs` — `pub(super) async fn objective_candidates_response(` |
+| `apply_existing_read_or_abstain_policy_to_actual_candidate_bytes` | `owner_native` | `codex-rs/hepta-agentd/src/cognitive_candidate_delivery.rs` — `pub(super) fn plan_verified_delivery(` |
+| `publish_signed_objective_then_read_current_candidates` | `owner_native` | `codex-rs/hepta-agentd/src/state_objective_submit.rs` — `pub(super) async fn submit_objective_candidates_response(` |
+| `restore_stored_retrieval_publication` | `owner_native` | `codex-rs/hepta-agentd/src/shared_terminal_runtime.rs` — `Request::RestoreStoredRetrievalPublication` |
+| `research_joint_portfolio_v1` | `owner_native` | `codex-rs/hepta-agentd/src/research_joint_portfolio.rs` — `pub struct ResearchJointPortfolioV1` |
 
 Remaining repository implementation gaps:
 
 - Compose the canonical caller through runtime.codex so physical turn start/interrupt and terminal observations are real invocation edges rather than design-only delegated targets.
 - Bind current AuthBus/trust revalidation to the durable RunStartRecordV1 before start_revalidated_run_start; raw journal records are not current authentication evidence. Post-dispatch recovery remains Indeterminate and non-redispatchable.
 - Compose AgentdNeuronOwner into the daemon-owned run lifecycle once the canonical runtime.agentd coordinator line converges, with selected-artifact/current inference.control/witness dependencies constructed by the registered owner composition rather than an ambient singleton.
+- Qualify the approved-run and published-Objective candidate control paths on the combined source in their complete default and native owner inventories, retaining every original authority, deadline, cancellation and failure gate.
+- Connect the published-Objective candidate response to the actual canonical production invocation with independently owned legal actions, task UtilityContribution, Neuron signal and Context profile; retrieval rank is not task utility.
+- Qualify the signed-submission owner and typed client through the complete original Agentd and Protocol inventories, including actual authentication, SQLite, replay and restart cases.
+- Execute all eight native DriverHost consumers and the original separately spawned cold-recovery child on the final source. Both actual Agentd start points use spawn_local and fixture-owned LocalSet; all original IDs, ignored-child selection, budgets and recovery rules are preserved.
+- Execute the three real signed-publication, SQLite and control-client delivery cases on the final combined tree, including empty-read abstention and actual publication withdrawal after NDU planning. Preserve every original Agentd test and budget.
+- Migrate and qualify the explicit ResearchJointPortfolioV1 path independently of ordinary daemon dispatch. Its joint-model declarations, source hashes and predicted table do not establish authenticated observations, physical execution or authority; preserve the seven original research regressions and separate execution acknowledgements.
 
 External evidence gates:
 
@@ -106,6 +138,10 @@ The App Server/client path supplies typed process-local terminal and request-lev
 Remaining repository implementation gaps:
 
 - current runtime.codex exact-head, deterministic synthetic-merge, focused product fault-matrix, and product E2E evidence are pending for this composed candidate
+- Qualify the actual Core, API, extension API and Memory extension owners at the combined source. The thirteen new source-defined regressions are required members of the complete compiled inventories, not replacements for those inventories.
+- Supply the selected model role with a verified exact tokenizer artifact and matching final-payload serializer/profile. The current byte-count estimator cannot provide ExactTokenizerV2, and the hosted configuration observation alone is not a complete ContextModelProfileV2.
+- The concrete exact-tokenizer artifact adapter admits the pinned MiniLM retrieval-encoder role on Linux x86_64. The selected hosted generation model requires its own matching qualified tokenizer and final serializer before composing a hosted Context model profile.
+- Execute the complete Core inventory in default and hia-native modes and the extension-api inventory in its existing default mode on the final combined tree. The repository validator retains these additional owners, requires native arithmetic-policy admission, and compares every executed JUnit identity against the freshly compiled inventory. Its Python controller regressions do not replace actual Rust consumer execution.
 
 External evidence gates:
 
@@ -128,6 +164,11 @@ The actual Agent-fenced App Server client supplies matching turn observations th
 | `schedule` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn dispatch_native(` |
 | `cancel` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn cancel_native(` |
 | `settle` | `owner_native` | `codex-rs/hepta-infer-core/src/native_control.rs` — `pub fn settle_native(` |
+| `retain_native_retrieval_selector` | `owner_native` | `codex-rs/hepta-infer-core/src/native_retrieval_selector.rs` — `pub fn retain_native_retrieval_selector(` |
+| `current_native_retrieval_assignment_terminal` | `owner_native` | `codex-rs/hepta-infer-core/src/native_retrieval_selector.rs` — `pub fn current_native_retrieval_assignment_terminal(` |
+| `begin_neuron_feature` | `owner_native` | `codex-rs/hepta-infer-core/src/neuron_feature_journal.rs` — `pub fn begin_neuron_feature(` |
+| `record_neuron_feature_observation` | `owner_native` | `codex-rs/hepta-infer-core/src/neuron_feature_request_journal.rs` — `pub fn record_neuron_feature_observation(` |
+| `read_neuron_feature_record` | `owner_native` | `codex-rs/hepta-infer-core/src/neuron_feature_readback.rs` — `pub fn neuron_feature_record<Q:` |
 
 Remaining repository implementation gaps:
 
@@ -152,11 +193,25 @@ The hosted native-app-server profile observes real matching turn events; the loc
 | `load_model` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_worker.rs` — `pub fn load_model(` |
 | `run` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_run_control.rs` — `pub async fn run(` |
 | `unload` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/model_worker.rs` — `pub fn unload_model(` |
+| `retained_retrieval_outcome_relation` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs` — `pub async fn retained_retrieval_outcome_relation(` |
+| `run_intelligence_with_retrieval_durable_learning` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs` — `pub async fn run_intelligence_with_retrieval_durable_learning(` |
+| `acquire_neuron_feature_grant_v2` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs` — `pub async fn acquire_neuron_feature_v2(` |
+| `run_authorized_neuron_feature_v2` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs` — `pub fn run_authorized_feature_v2<` |
+| `recover_neuron_feature_v2` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs` — `pub fn recover_neuron_feature_v2(` |
+| `load_sequence_reader_artifact` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1.rs` — `pub fn load(` |
+| `bootstrap_sequence_reader_runtime` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs` — `pub fn bootstrap(` |
+| `bind_sequence_reader_provider` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs` — `pub fn bind(` |
+| `run_existing_sequence_reader` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs` — `pub async fn run_existing(` |
+| `dispatch_prepared_cell_sequence` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs` — `pub async fn dispatch_prepared_cell<` |
+| `recover_cell_sequence` | `owner_native` | `codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs` — `pub fn recover_cell_step<` |
 
 Remaining repository implementation gaps:
 
-- Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference.
+- The bounded local CPU Sequence Reader now binds actual selected artifact bytes and the running executable, but isolated worker deployment and independent current model provenance, device and memory-grant authority remain required before claiming isolated local inference.
 - Implement trusted provider reconciliation for dispatch-unknown/reopened runs and later missing token usage; do not infer zero usage or safe replay from transport loss.
+- Compose the opt-in Sequence Reader and staged Cell bridge with the ordinary Agentd run lifecycle and real current principal/purpose, source, Cell/Circuit lease, reservation/assignment and eventual token-settlement owners; the new plan and host APIs do not establish those authorities.
+- Qualify the independent issuer, stable request-to-acquisition-file custody and original two-WAL reconciliation on the actual target process lifecycle; same-process fixture reopening and a software CPU profile are not deployed-process or hardware attestation.
+- Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference.
 
 External evidence gates:
 
@@ -263,6 +318,6 @@ External evidence gates:
 
 ## 13. Cross-module acceptance boundary
 
-All 52 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
+All 94 operations require an owner entrypoint, build target and test path. Owner entrypoints remain inside owner roots; delegated callees name their real owner. Exact-head and deterministic synthetic-merge validation must agree with all eleven maps and generated projections.
 
 Repository source closure does not self-issue real model/provider execution, Servo or Matrix effects, deployed Web/native artifacts, target-host measurements, hardware evidence, external-owner consent, independent acceptance, selection, promotion or release.

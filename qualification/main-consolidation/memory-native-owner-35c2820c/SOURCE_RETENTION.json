@@ -1,0 +1,2576 @@
+{
+  "active_rust_path_count": 18,
+  "actual_native_qualification": {
+    "authoritative_terminal_state": "succeeded",
+    "codex_rs_tree": "9f091b3ecb1dad71db059abc75230c57d74530cb",
+    "commands": [
+      {
+        "argv": [
+          "just",
+          "fix",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-agentd",
+          "--all-targets",
+          "--features",
+          "codex-hepta-agentd/qualification-cognitive-write"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040286444,
+        "last_free_bytes": 149468934144,
+        "last_new_allocated_bytes": 4984877056,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/original-scoped-just-fix.log",
+        "log_identity": {
+          "bytes": 66316,
+          "git_blob": "2163711ce4f33f59e56a524eef694f008291a084",
+          "sha256": "d0efcc21145c5035a727e5f2ee4d9ae3a6a50c0e5619d31bbbfe5e6be941665d"
+        },
+        "phase": "original-scoped-just-fix",
+        "process_group": 3683914,
+        "started_unix_ms": 1797040195717
+      },
+      {
+        "argv": [
+          "just",
+          "fmt"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040289579,
+        "last_free_bytes": 149468897280,
+        "last_new_allocated_bytes": 4984905728,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/original-just-fmt.log",
+        "log_identity": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phase": "original-just-fmt",
+        "process_group": 3687152,
+        "started_unix_ms": 1797040286459
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040292713,
+        "last_free_bytes": 149468872704,
+        "last_new_allocated_bytes": 4984909824,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/original-just-fmt-check.log",
+        "log_identity": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "phase": "original-just-fmt-check",
+        "process_group": 3687266,
+        "started_unix_ms": 1797040289603
+      },
+      {
+        "argv": [
+          "cargo",
+          "check",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-agentd",
+          "--all-targets"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040307843,
+        "last_free_bytes": 149469048832,
+        "last_new_allocated_bytes": 4984713216,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/default-all-targets.log",
+        "log_identity": {
+          "bytes": 35882,
+          "git_blob": "823e74e9d22f4954472d2ebe7fb8ee013563fc3b",
+          "sha256": "fbe3ec5789c9cee38aa74e884dee42f11c13adfe8ab6b316b5bf6d03b809a3b7"
+        },
+        "phase": "default-all-targets",
+        "process_group": 3687677,
+        "started_unix_ms": 1797040292731
+      },
+      {
+        "argv": [
+          "cargo",
+          "check",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-agentd",
+          "--all-targets",
+          "--features",
+          "codex-hepta-agentd/qualification-cognitive-write"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040325976,
+        "last_free_bytes": 149468540928,
+        "last_new_allocated_bytes": 4984766464,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/qualification-all-targets.log",
+        "log_identity": {
+          "bytes": 35560,
+          "git_blob": "7bbe874387e3aa6f925ddec6b837c4e09f98e30e",
+          "sha256": "40f7076f342079c03930b0d606c2f154da16efbcf63af8fa74f96f0399815703"
+        },
+        "phase": "qualification-all-targets",
+        "process_group": 3688321,
+        "started_unix_ms": 1797040307858
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-agentd",
+          "--all-targets",
+          "--features",
+          "codex-hepta-agentd/qualification-cognitive-write",
+          "--",
+          "-D",
+          "clippy::correctness"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040437906,
+        "last_free_bytes": 149216522240,
+        "last_new_allocated_bytes": 5014491136,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/strict-current-policy-clippy.log",
+        "log_identity": {
+          "bytes": 71059,
+          "git_blob": "bfd4c2fcd0f3352ce090eb12ab0c4b81a6321b6b",
+          "sha256": "56b3c4ae6efa3654bc9d7926b170ec1a2c8839e9c62ce96c0bd0e48490fbb1ae"
+        },
+        "phase": "strict-current-policy-clippy",
+        "process_group": 3689437,
+        "started_unix_ms": 1797040326001
+      },
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-agentd",
+          "--lib",
+          "--features",
+          "qualification-cognitive-write",
+          "-E",
+          "test(=native_memory::lifecycle::tests::normal_queue_drain_waits_for_completion_and_host_join) | test(=native_memory::lifecycle::tests::host_cancel_reaches_and_joins_cooperative_work) | test(=native_memory::lifecycle::tests::admission_in_progress_is_counted_until_its_call_finishes) | test(=native_memory::lifecycle::tests::generic_host_abort_cannot_supply_a_native_owner_acknowledgement) | test(=native_memory::lifecycle::tests::confirmed_rejections_keep_normal_owner_shutdown) | test(=native_memory::lifecycle::tests::unconfirmed_execution_keeps_indeterminate_and_no_acknowledgement)",
+          "--success-output",
+          "immediate",
+          "--test-threads",
+          "1",
+          "--no-tests",
+          "fail",
+          "--retries",
+          "0"
+        ],
+        "cwd": "/home/qq/hepta-private-ci-memory-native-7e588/repo/codex-rs",
+        "exit_code": 0,
+        "finished_unix_ms": 1797040471205,
+        "last_free_bytes": 149157273600,
+        "last_new_allocated_bytes": 5061033984,
+        "log": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/normal-in-memory-owner-controls.log",
+        "log_identity": {
+          "bytes": 46767,
+          "git_blob": "bb2e5f0b30a416e8450bad29db278a2ecfcae2d1",
+          "sha256": "1fc667e3df3b7275c4de64caa60fc9cea2752a5ebb777b72f251c047fb4e6a2f"
+        },
+        "phase": "normal-in-memory-owner-controls",
+        "process_group": 3693953,
+        "started_unix_ms": 1797040437935
+      }
+    ],
+    "controls_passed": 6,
+    "entire_workspace_or_model_qualification_claimed": false,
+    "exit_code": 0,
+    "job_id": "1a267f14499-10ced-b5bf",
+    "junit": {
+      "bytes": 1546,
+      "cases": [
+        {
+          "classname": "codex-hepta-agentd",
+          "error": false,
+          "failed": false,
+          "name": "native_memory::lifecycle::tests::admission_in_progress_is_counted_until_its_call_finishes",
+          "skipped": false,
+          "time": "0.005"
+        },
+        {
+          "classname": "codex-hepta-agentd",
+          "error": false,
+          "failed": false,
+          "name": "native_memory::lifecycle::tests::confirmed_rejections_keep_normal_owner_shutdown",
+          "skipped": false,
+          "time": "0.005"
+        },
+        {
+          "classname": "codex-hepta-agentd",
+          "error": false,
+          "failed": false,
+          "name": "native_memory::lifecycle::tests::generic_host_abort_cannot_supply_a_native_owner_acknowledgement",
+          "skipped": false,
+          "time": "0.015"
+        },
+        {
+          "classname": "codex-hepta-agentd",
+          "error": false,
+          "failed": false,
+          "name": "native_memory::lifecycle::tests::host_cancel_reaches_and_joins_cooperative_work",
+          "skipped": false,
+          "time": "0.005"
+        },
+        {
+          "classname": "codex-hepta-agentd",
+          "error": false,
+          "failed": false,
+          "name": "native_memory::lifecycle::tests::normal_queue_drain_waits_for_completion_and_host_join",
+          "skipped": false,
+          "time": "0.004"
+        },
+        {
+          "classname": "codex-hepta-agentd",
+          "error": false,
+          "failed": false,
+          "name": "native_memory::lifecycle::tests::unconfirmed_execution_keeps_indeterminate_and_no_acknowledgement",
+          "skipped": false,
+          "time": "0.004"
+        }
+      ],
+      "git_blob": "88815dbf9e152d3ef32b990d8124fa4a59ea4bbc",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/owner-controls.junit.xml",
+      "sha256": "752f1ef4dcc79e287cb1bfb89d8a8229527eab47c9724128243014b201b3344d"
+    },
+    "no_historical_process_or_security_tests_executed": true,
+    "no_models_or_scientific_programs_executed": true,
+    "platform": "Linux x86_64",
+    "receipt": {
+      "bytes": 12711,
+      "git_blob": "787b62b4acca6de66336371e8810c1f00818dc63",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-owner-qualification-v9/qualification-status.json",
+      "sha256": "916e0b08bca0ba8a4adea0ad8d1fa949acb55fd29607b2767eededfded97c9a6"
+    },
+    "requested_retries": 0,
+    "selected_errors_failures_skips": 0,
+    "tree": "7cf626de188face9900053d199d09c3b9851812b",
+    "windows_or_bazel_execution_claimed": false
+  },
+  "base": "e00b4e24dafc82176e01d4376c064ecb69da2488",
+  "base_tree": "7611a823f5c8c4519ac14bdf38961fb054c26b08",
+  "complete_novel_nodes": [
+    "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+    "873f53794471c9722f8fd011dce7444f1f10aec4",
+    "91b14855b84f7a350e1c37498392e706732a64f4",
+    "6aef036736314f347c78b68b929550aaa09a4d48",
+    "35c2820c0e1354b26f346bd252dbb9431ae6b127"
+  ],
+  "complete_parent_edges": [
+    {
+      "commit": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "message": "memory native: Pin native local model configuration and test source owner\n",
+      "parents": [
+        "4ff45f97ecc0ca5991792e75af0a20a71706e646"
+      ],
+      "raw_commit_identity": {
+        "bytes": 295,
+        "git_blob": "dfbd25a52c94ff42a36013f45c58d2c7d63e7f94",
+        "sha256": "f41cfba56150dd163aef46236a2e1b66fd1b8f02fd49948849267c418a3ea83b"
+      },
+      "tree": "342f70815d6187ce44679ed6f33484f894b2a8e6"
+    },
+    {
+      "commit": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "message": "memory native: Bound decoder subprocesses and expose measured CPU backend\n",
+      "parents": [
+        "6c038fb1a9ec065aa432009ca4769ea477b4f66f"
+      ],
+      "raw_commit_identity": {
+        "bytes": 295,
+        "git_blob": "f639af2967acccc2b8b7062f21dc10e1b78aa268",
+        "sha256": "ae30433f54718e42aff7a41702ba7df64b4e385673d665bc5358e7a9534d0b22"
+      },
+      "tree": "0b973b69dcb0a582db789cf492f8fabd93539b13"
+    },
+    {
+      "commit": "91b14855b84f7a350e1c37498392e706732a64f4",
+      "message": "memory native: Execute NeuronModelPort with verified source and runtime receipts\n",
+      "parents": [
+        "873f53794471c9722f8fd011dce7444f1f10aec4"
+      ],
+      "raw_commit_identity": {
+        "bytes": 302,
+        "git_blob": "9d06422ce86db34e465bfe6a7c9b80d54f8258b5",
+        "sha256": "7c52660c437a18a41272428826898c1d3905783c036e82b6ec1df8ba4bda95e2"
+      },
+      "tree": "5723d3eaccdc128ec6a7355938cf502217434d97"
+    },
+    {
+      "commit": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "message": "memory native: Add asynchronous native cell owner and lifecycle admission\n",
+      "parents": [
+        "91b14855b84f7a350e1c37498392e706732a64f4"
+      ],
+      "raw_commit_identity": {
+        "bytes": 295,
+        "git_blob": "7f76de20564a0891b38f4d3e3eb7d34befc6714b",
+        "sha256": "2e3559f02b2d3fb1e8390001bf946f2a649007ec37052054257d5831e8c347e7"
+      },
+      "tree": "37e8ae07f979e511cf22b2b137dc21c20ed694be"
+    },
+    {
+      "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "message": "memory native: Wire native memory into the existing Agentd control path\n",
+      "parents": [
+        "6aef036736314f347c78b68b929550aaa09a4d48"
+      ],
+      "raw_commit_identity": {
+        "bytes": 293,
+        "git_blob": "98d14e86d02ebf3e02f484e9340baccc3682c95c",
+        "sha256": "ab06b3769809e76ac9e9af858399ec3b40597dc556c86d5cecdea5f99a9a6aac"
+      },
+      "tree": "f2f85af2da220c191027e4c58ae13ec743a966a0"
+    }
+  ],
+  "current_contracts": {
+    "current_source_admission_fencing_and_marker_checks_preserved": true,
+    "feature_default_changed": false,
+    "generic_RuntimeTasks_policy_unchanged": true,
+    "native_owner_uses_same_recovered_writer_arc": true,
+    "normal_drain_requires_zero_in_flight_and_real_owner_acknowledgement": true,
+    "unchanged_policy_and_owner_files": {
+      "AGENTS.md": {
+        "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "bytes": 22519,
+        "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+      },
+      "MODULE.bazel": {
+        "blob": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+        "bytes": 25355,
+        "git_blob": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+        "sha256": "35c6ff1f5d8cade380a289d44358104a6feeedda75ee4b5eb7c03d0cd55fb421"
+      },
+      "MODULE.bazel.lock": {
+        "blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+        "bytes": 1750757,
+        "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+        "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+      },
+      "codex-rs/Cargo.lock": {
+        "blob": "060bc313bc820331f3307dbd7c13cd3ed74c320e",
+        "bytes": 419891,
+        "git_blob": "060bc313bc820331f3307dbd7c13cd3ed74c320e",
+        "sha256": "8ba2ae259fd6208f43337f74e58ebf8edca7ad3892ca1ff50bc8b22f705f734e"
+      },
+      "codex-rs/Cargo.toml": {
+        "blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+        "bytes": 23519,
+        "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+        "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+      },
+      "codex-rs/hepta-agentd/BUILD.bazel": {
+        "blob": "f619c842cf8d0ebecebab1d14a190fe2e02010ec",
+        "bytes": 6188,
+        "git_blob": "f619c842cf8d0ebecebab1d14a190fe2e02010ec",
+        "sha256": "25c0d10d71bee3d31521a646cc9ad2453c1c84dbdf2c472707761d5d73209729"
+      },
+      "codex-rs/hepta-agentd/Cargo.toml": {
+        "blob": "4eecf7a5a45c17262d9dc0fb68460784d9d401b5",
+        "bytes": 4976,
+        "git_blob": "4eecf7a5a45c17262d9dc0fb68460784d9d401b5",
+        "sha256": "c002ad52e3dc33a1553f7ab90fdb3d990d583d8c2dfa319276499de361f09df2"
+      },
+      "codex-rs/hepta-agentd/src/production_writer_host.rs": {
+        "blob": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91",
+        "bytes": 21266,
+        "git_blob": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91",
+        "sha256": "786f55ce2a77e8e990e1d8ca5a78e4731bf5df4cc4fe936feae32b92a6c13515"
+      },
+      "codex-rs/hepta-agentd/src/runtime_tasks.rs": {
+        "blob": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+        "bytes": 17929,
+        "git_blob": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+        "sha256": "456a21ce0b186dc664b2af3877a9c6fa0a376b1dceb445d50e0d721f9de1b655"
+      }
+    },
+    "unchanged_subtrees": {
+      ".github": "452ff07e94949196ad10811cd421c5c4667ce48d",
+      "codex-rs/hepta-memory": "4433f1bfafd65889dc679d5ed05b5e05ac0db8c6",
+      "codex-rs/hepta-neuron": "6722cf5223e015ec679bcfc1705dd16422595983",
+      "scripts": "b894449d6ea51609ba0b23b419e23701e0c5bf02"
+    },
+    "unconfirmed_shutdown_is_error_not_success": true
+  },
+  "exact_historical_runtime_path_count": 28,
+  "final_composition_with_new_main": "Requires independent before/after binding and source preservation review; this qualification remains pinned to e00.",
+  "frozen_ref_retirement_eligibility_claimed": false,
+  "intended_true_parents": [
+    "e00b4e24dafc82176e01d4376c064ecb69da2488",
+    "35c2820c0e1354b26f346bd252dbb9431ae6b127"
+  ],
+  "known_limits": [
+    "Joined certifies the direct child status and the three local pipe worker joins, not all possible external descendants.",
+    "Forced host abort and blocking task cancellation do not certify OS subprocess termination. Missing independent acknowledgement returns an error with unresolved work.",
+    "Backend receipts are local source-bound measurements, not remote attestation; reported RSS validation is not an OS memory quota.",
+    "These six controls use in-memory work only. No model inference, training, original process fixture, or historical security scenario was executed.",
+    "The later four original commits and their long-term development workflow are outside this five-node candidate and remain open.",
+    "The repository source guards are run separately on the exact candidate after this ledger is materialized; no result is inferred in this ledger."
+  ],
+  "later_four_original_nodes_not_closed": [
+    "b105686139e8b50c47150ee44ae284b059202ce0",
+    "503d2860b4b32b9bd09b13a668d92a2de5234d4a",
+    "d94a4922ea1f83850888094fe408dcb445e71cf1",
+    "3372093fdd65948f9426a21844272348c93a84e1"
+  ],
+  "original_introduced_postimage_count": 19,
+  "original_introduced_postimages": [
+    {
+      "candidate_blob": "a6772ac47f3cbcbe52ae6e8a182ea6082ba6da8e",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_test_support.rs",
+      "disposition": "Restore the original bounded test support and fixture data with current parameter comments/formatting. No model or process helper was executed in this qualification.",
+      "introduced_by": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "new_blob": "8ad6e25778061e9f267f869705e90bc7ed325d5e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "4ff45f97ecc0ca5991792e75af0a20a71706e646",
+      "path": "codex-rs/hepta-agentd/src/native_memory_test_support.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "63332e8adf44714d29ec7ecf2efd1e0008281167",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_types.rs",
+      "disposition": "Restore the original explicit model configuration, bounds, identity and error types. Add a typed Indeterminate error for unconfirmed physical completion while retaining existing known rejection semantics.",
+      "introduced_by": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "new_blob": "e98b9e22c9aae8a60b512a94b3a2f10e9fe07751",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "4ff45f97ecc0ca5991792e75af0a20a71706e646",
+      "path": "codex-rs/hepta-agentd/src/native_memory_types.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "e48c4d0fe836b8c5a49a99084c5448a6a7bd5a84",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_process.rs",
+      "disposition": "Restore the original process body and diagnostics. Add explicit NotStarted, Unconfirmed and Joined tracking; the old body is recovered exactly after removing the tracked parameter and two state assignments from the qualified preimage. Joined requires direct child status and all three non-panicking local pipe joins; it is not a certificate for arbitrary external descendants.",
+      "introduced_by": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "new_blob": "e541368a2f9b5c3d07517e49b551ed233be9ffae",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "path": "codex-rs/hepta-agentd/src/native_memory_process.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "b9a065cbb7a48bd0e9da85e13dd0b9aef441f056",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_process_tests.rs",
+      "disposition": "Retain the original process fixture payloads, test assertions and ordering. Adapt only the helper's five unwrap operations to Result propagation for current Clippy and add exact parameter comments; existing test boundaries retain their explicit expectations. Compiled only; no process fixture was executed.",
+      "introduced_by": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "new_blob": "1c45949785f168b40e3e0e4a59c643c49fd5b9ba",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "path": "codex-rs/hepta-agentd/src/native_memory_process_tests.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "e51d6d273dc69ccb7027251d05354cd0dc335ece",
+      "candidate_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_backend.py",
+      "disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "introduced_by": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "new_blob": "e51d6d273dc69ccb7027251d05354cd0dc335ece",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "path": "scripts/memory_cell_native/native_backend.py",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "b8e07aca7ebe7ffb264e67f082a1c8fe5bad2c5e",
+      "candidate_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_controls.py",
+      "disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "introduced_by": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "new_blob": "b8e07aca7ebe7ffb264e67f082a1c8fe5bad2c5e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "6c038fb1a9ec065aa432009ca4769ea477b4f66f",
+      "path": "scripts/memory_cell_native/native_controls.py",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "826cf782ff4a7b79beae02a3a8ad4f925deb6d5d",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_model.rs",
+      "disposition": "Restore the original source-bound decoder adapter and unchanged writer revalidation/receipt ordering. Carry the process terminal enum on the same adapter instance without replacing it with diagnostic-string inference or resetting an earlier unconfirmed state.",
+      "introduced_by": "91b14855b84f7a350e1c37498392e706732a64f4",
+      "new_blob": "6fd2d8ddd83e1ba8de6a0c349ba47956089dfc32",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "path": "codex-rs/hepta-agentd/src/native_memory_model.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "1bd9ec444ba573a6b0fe2a1c9828e6c8cce75f8a",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_model_tests.rs",
+      "disposition": "Retain the original model contract tests and assertions with current comments and formatting. These tests were compiled but not executed.",
+      "introduced_by": "91b14855b84f7a350e1c37498392e706732a64f4",
+      "new_blob": "574b9fe200699743a6dc79abd2bd176b1b31c1ee",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "873f53794471c9722f8fd011dce7444f1f10aec4",
+      "path": "codex-rs/hepta-agentd/src/native_memory_model_tests.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "38ec2bcc42cfbaf731698043bc01de477a8ea204",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory.rs",
+      "disposition": "Restore the original owner, admission, nonce, job record and writer flow, replacing detached task dispatch with the reviewed required owner queue. Preserve current admission/revalidation/finish semantics. Typed terminal certainty preserves known rejection but records Indeterminate and returns an error for an unconfirmed execution.",
+      "introduced_by": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "new_blob": "670e1d63804ae0e40bb22cb40ceda182fe81eae3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "91b14855b84f7a350e1c37498392e706732a64f4",
+      "path": "codex-rs/hepta-agentd/src/native_memory.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "fe7b7ebabe87d46f0ba9b1a680117994f59c6f47",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_control.rs",
+      "disposition": "Restore the original bounded start/status control bridge with only current argument comments and formatting changes.",
+      "introduced_by": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "new_blob": "15018c9fe25cdecd1b3d18e6168ea87983d05f8d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "91b14855b84f7a350e1c37498392e706732a64f4",
+      "path": "codex-rs/hepta-agentd/src/native_memory_control.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "12dc172ef299be407afdf233e6e1b2c973f678d3",
+      "candidate_destination": "codex-rs/hepta-agentd/src/native_memory_control_tests.rs",
+      "disposition": "Retain the original test payloads and assertions with current argument comments and formatting. Compiled with all targets; these historical controls were not executed in this qualification.",
+      "introduced_by": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "new_blob": "4f88161aed645c552dfcb3f5a4ca9c17d38affc7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "91b14855b84f7a350e1c37498392e706732a64f4",
+      "path": "codex-rs/hepta-agentd/src/native_memory_control_tests.rs",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "dbfd38221bfecf8ab07b44c089a5dcfa2932ca64",
+      "candidate_destination": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "disposition": "Add the original typed MemoryCellReadStart and MemoryCellReadStatus methods and MemoryCellRead payload. Preserve all existing current protocol variants and payload storage.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "0fa92a8283560eb10080f6131c15a7d64332be0e",
+      "new_mode": "100644",
+      "old_blob": "2379d7a33ac80ccb60fa381373537b5dcfac6b54",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "7b90ebf9e4b19f63386dd9d0158e4a559130076a",
+      "candidate_destination": "codex-rs/hepta-agentd/src/client.rs",
+      "disposition": "Add the original two client methods for native Memory start and status; preserve current transport, identity and request handling.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "3ac1e846d5256bee21362cda52d4ddaa0a5d61ee",
+      "new_mode": "100644",
+      "old_blob": "cbafcfb553ee8d7a2699878e12c7eda5f91a4a95",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agentd/src/client.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "82e60c9bae02cb4bd03bc0e088961a53210e6d9e",
+      "candidate_destination": "codex-rs/hepta-agentd/src/config.rs",
+      "disposition": "Add explicit native Memory owner configuration and registration with the same recovered writer Arc. Keep qualification-cognitive-write construction/registration gating, validation, and default None.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "7166997665ade04cff3acd3bec4873d5520a3897",
+      "new_mode": "100644",
+      "old_blob": "afb9cac35db1c57d58edb3b31c6beee31bab2560",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "2fdc7972d774c8a95bd8f1812654bc39e9d958e2",
+      "candidate_destination": "codex-rs/hepta-agentd/src/lib.rs",
+      "disposition": "Add private native Memory module registration and the required explicit public exports. Existing module registrations and current API remain.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "e4652170306b27ee74585938db828087ba4e561b",
+      "new_mode": "100644",
+      "old_blob": "c075e561eaa96820706ad98d20972eb5fd924b06",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "d25e47e9e46b911245069ddf69c5dc2f42ef2b01",
+      "candidate_destination": "codex-rs/hepta-agentd/src/runtime.rs",
+      "disposition": "Add native Memory owner startup as a required RuntimeTasks task, include native admission/queued/running work in drain, and verify independent owner acknowledgement after run_until. Keep the generic RuntimeTasks shutdown policy unchanged; generic timeout/abort success cannot certify native Memory completion.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "a88a5162c8cbb71d2338fd70648033e648004eeb",
+      "new_mode": "100644",
+      "old_blob": "b3d9131f5b07c7f3d1f61c82657512985e7033ad",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "521b22257aabb972ca986d686557cb30d80b52ab",
+      "candidate_destination": "codex-rs/hepta-agentd/src/state.rs",
+      "disposition": "Add the configured native Memory owner to daemon state while preserving existing state, runtime identity and owner fields.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "cd26ce5674232451e3b443f31405f738d469ae43",
+      "new_mode": "100644",
+      "old_blob": "0a17007f64bbbded6b8acfe9c1a79e7023b0054f",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "5c0c9b825e2ad4070eb06d440c212c6abf2e0e3c",
+      "candidate_destination": "codex-rs/hepta-agentd/src/state_control.rs",
+      "disposition": "Add the original native Memory typed control match arms and configured capability reporting behind the existing current request identity, readiness and generation fences. Existing authorization and durable source logic remain.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "464f7aa4484f5e3c0afb1d412cafeb284a0f6888",
+      "new_mode": "100644",
+      "old_blob": "e7c2f88a5dd4c4414ce13a3060b7b8ccea934e28",
+      "old_mode": "100644",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "b647b6a9a44a3d26c8a0c4f62cd2b41cc575caf1",
+      "candidate_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_worker.py",
+      "disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "introduced_by": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+      "new_blob": "b647b6a9a44a3d26c8a0c4f62cd2b41cc575caf1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "original_parent": "6aef036736314f347c78b68b929550aaa09a4d48",
+      "path": "scripts/memory_cell_native/native_worker.py",
+      "status": "A"
+    }
+  ],
+  "protected_novel_intersection": [],
+  "protected_union": {
+    "bytes": 86389,
+    "count": 2009,
+    "path": "/home/qq/hepta-private-ci-audit-7e588/frozen-protected-union-v5.json",
+    "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac"
+  },
+  "qualified_codex_rs_tree": "9f091b3ecb1dad71db059abc75230c57d74530cb",
+  "qualified_source_tree_before_this_ledger": "7cf626de188face9900053d199d09c3b9851812b",
+  "remote_refs_changed": false,
+  "runtime_source_layout": {
+    "default_model_enabled": false,
+    "entry_is_explicitly_configured": true,
+    "exact_bytes": 228497,
+    "exact_files": 28,
+    "later_four_runtime_files_not_mixed_into_this_fingerprint": true,
+    "local_import_bindings": [
+      {
+        "level": 0,
+        "line": 12,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/event_projection.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 11,
+        "local_target": "scripts/memory_cell/citation_audit.py",
+        "module": "citation_audit",
+        "names": [
+          "MARKER",
+          "sha"
+        ],
+        "source": "scripts/memory_cell/grounded_protocol.py",
+        "target_blob": "49d7c955e184e5dcfb55543eecefbe13a00f5499",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/citation_audit.py"
+      },
+      {
+        "level": 0,
+        "line": 12,
+        "local_target": "scripts/memory_cell/sessions.py",
+        "module": "sessions",
+        "names": [
+          "normalize_sessions",
+          "source_id"
+        ],
+        "source": "scripts/memory_cell/native.py",
+        "target_blob": "34a5eb8afdfed29b15abe7bd22df5431c7360b1e",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/sessions.py"
+      },
+      {
+        "level": 0,
+        "line": 9,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/parametric_cohort.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 16,
+        "local_target": "scripts/memory_cell/experience_inference.py",
+        "module": "experience_inference",
+        "names": [
+          "frozen_adapter_mode"
+        ],
+        "source": "scripts/memory_cell/parametric_evolution.py",
+        "target_blob": "f65a92e7d5ac14839a8ebb1298f763bce1ae9b49",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/experience_inference.py"
+      },
+      {
+        "level": 0,
+        "line": 17,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/parametric_evolution.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 18,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "FACT_FIELDS"
+        ],
+        "source": "scripts/memory_cell/parametric_evolution.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 19,
+        "local_target": "scripts/memory_cell/pretrained.py",
+        "module": "pretrained",
+        "names": [
+          "file_inventory",
+          "frozen_digest"
+        ],
+        "source": "scripts/memory_cell/parametric_evolution.py",
+        "target_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py"
+      },
+      {
+        "level": 0,
+        "line": 5,
+        "local_target": "scripts/memory_cell/parametric_cohort.py",
+        "module": "parametric_cohort",
+        "names": [
+          "fact",
+          "questions",
+          "score",
+          "TEST_TEMPLATE",
+          "VALUES"
+        ],
+        "source": "scripts/memory_cell/parametric_lifecycle_trial.py",
+        "target_blob": "ddc70f266643d1045aded15a48f20fc0d89e32ef",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_cohort.py"
+      },
+      {
+        "level": 0,
+        "line": 6,
+        "local_target": "scripts/memory_cell/parametric_owner.py",
+        "module": "parametric_owner",
+        "names": [
+          "Frontier",
+          "ParametricOwner"
+        ],
+        "source": "scripts/memory_cell/parametric_lifecycle_trial.py",
+        "target_blob": "d70a0dbbee8c128b37311fc0c2a9a866f6e60cf9",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_owner.py"
+      },
+      {
+        "level": 0,
+        "line": 64,
+        "local_target": "scripts/memory_cell/experience_inference.py",
+        "module": "experience_inference",
+        "names": [
+          "frozen_adapter_mode"
+        ],
+        "source": "scripts/memory_cell/parametric_metrics.py",
+        "target_blob": "f65a92e7d5ac14839a8ebb1298f763bce1ae9b49",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/experience_inference.py"
+      },
+      {
+        "level": 0,
+        "line": 65,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/parametric_metrics.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 66,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "adapter_digest"
+        ],
+        "source": "scripts/memory_cell/parametric_metrics.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 67,
+        "local_target": "scripts/memory_cell/pretrained.py",
+        "module": "pretrained",
+        "names": [
+          "frozen_digest"
+        ],
+        "source": "scripts/memory_cell/parametric_metrics.py",
+        "target_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py"
+      },
+      {
+        "level": 0,
+        "line": 21,
+        "local_target": "scripts/memory_cell/experience_inference.py",
+        "module": "experience_inference",
+        "names": [
+          "frozen_adapter_mode"
+        ],
+        "source": "scripts/memory_cell/parametric_model.py",
+        "target_blob": "f65a92e7d5ac14839a8ebb1298f763bce1ae9b49",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/experience_inference.py"
+      },
+      {
+        "level": 0,
+        "line": 22,
+        "local_target": "scripts/memory_cell/grounded_protocol.py",
+        "module": "grounded_protocol",
+        "names": [
+          "completion_ids"
+        ],
+        "source": "scripts/memory_cell/parametric_model.py",
+        "target_blob": "a33ee172d8104fb887b05dace59d67726151e62f",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/grounded_protocol.py"
+      },
+      {
+        "level": 0,
+        "line": 23,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/parametric_model.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 24,
+        "local_target": "scripts/memory_cell/pretrained.py",
+        "module": "pretrained",
+        "names": [
+          "LoRAReader",
+          "frozen_digest"
+        ],
+        "source": "scripts/memory_cell/parametric_model.py",
+        "target_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py"
+      },
+      {
+        "level": 0,
+        "line": 25,
+        "local_target": "scripts/memory_cell/source_binding_margin.py",
+        "module": "source_binding_margin",
+        "names": [
+          "binding_margin_loss"
+        ],
+        "source": "scripts/memory_cell/parametric_model.py",
+        "target_blob": "55ce7697532ed34b31be7408c77fbf0ea6053bc8",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/source_binding_margin.py"
+      },
+      {
+        "level": 0,
+        "line": 26,
+        "local_target": "scripts/memory_cell/source_completion_loss.py",
+        "module": "source_completion_loss",
+        "names": [
+          "completion_loss"
+        ],
+        "source": "scripts/memory_cell/parametric_model.py",
+        "target_blob": "7eb9e0ceb542ee8138085aa2c344fd05108a928f",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/source_completion_loss.py"
+      },
+      {
+        "level": 0,
+        "line": 5,
+        "local_target": "scripts/memory_cell/parametric_cohort.py",
+        "module": "parametric_cohort",
+        "names": [
+          "questions",
+          "score",
+          "TEST_TEMPLATE"
+        ],
+        "source": "scripts/memory_cell/parametric_network_trial.py",
+        "target_blob": "ddc70f266643d1045aded15a48f20fc0d89e32ef",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_cohort.py"
+      },
+      {
+        "level": 0,
+        "line": 6,
+        "local_target": "scripts/memory_cell/parametric_evolution.py",
+        "module": "parametric_evolution",
+        "names": [
+          "route_questions"
+        ],
+        "source": "scripts/memory_cell/parametric_network_trial.py",
+        "target_blob": "3e1d74d0292cc8e49a3071f1495b105b007a624a",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_evolution.py"
+      },
+      {
+        "level": 0,
+        "line": 7,
+        "local_target": "scripts/memory_cell/parametric_owner.py",
+        "module": "parametric_owner",
+        "names": [
+          "Frontier",
+          "ParametricOwner"
+        ],
+        "source": "scripts/memory_cell/parametric_network_trial.py",
+        "target_blob": "d70a0dbbee8c128b37311fc0c2a9a866f6e60cf9",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_owner.py"
+      },
+      {
+        "level": 0,
+        "line": 16,
+        "local_target": "scripts/memory_cell/tensor_contract.py",
+        "module": "tensor_contract",
+        "names": [
+          "bounded_read",
+          "sha256",
+          "strict_json",
+          "validate_tensor_bytes"
+        ],
+        "source": "scripts/memory_cell/parametric_owner.py",
+        "target_blob": "882841c08da63668b8e116c1c671e7cd41566f19",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/tensor_contract.py"
+      },
+      {
+        "level": 0,
+        "line": 20,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 21,
+        "local_target": "scripts/memory_cell/parametric_cohort.py",
+        "module": "parametric_cohort",
+        "names": [
+          "cohort",
+          "questions",
+          "score",
+          "TRAIN_TEMPLATES",
+          "TEST_TEMPLATE",
+          "SELECT_TEMPLATE",
+          "VALUES"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "ddc70f266643d1045aded15a48f20fc0d89e32ef",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_cohort.py"
+      },
+      {
+        "level": 0,
+        "line": 30,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "SourceMemoryCell",
+          "adapter_digest"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 31,
+        "local_target": "scripts/memory_cell/prepare_parametric.py",
+        "module": "prepare_parametric",
+        "names": [
+          "prepare"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "c98c39cbd722cc36c02b7e3c9618a2fb04b3bb18",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/prepare_parametric.py"
+      },
+      {
+        "level": 0,
+        "line": 221,
+        "local_target": "scripts/memory_cell/parametric_metrics.py",
+        "module": "parametric_metrics",
+        "names": [
+          "binding_specificity",
+          "exact_kv_baseline"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "fb9c2a86a15aeb38869227091117b580f143b620",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_metrics.py"
+      },
+      {
+        "level": 0,
+        "line": 171,
+        "local_target": "scripts/memory_cell/parametric_evolution.py",
+        "module": "parametric_evolution",
+        "names": [
+          "run_evolution"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "3e1d74d0292cc8e49a3071f1495b105b007a624a",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_evolution.py"
+      },
+      {
+        "level": 0,
+        "line": 253,
+        "local_target": "scripts/memory_cell/parametric_network_trial.py",
+        "module": "parametric_network_trial",
+        "names": [
+          "read_network"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "1cedb924c37745bfc70c22a318cf54459e5bc3b5",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_network_trial.py"
+      },
+      {
+        "level": 0,
+        "line": 254,
+        "local_target": "scripts/memory_cell/parametric_lifecycle_trial.py",
+        "module": "parametric_lifecycle_trial",
+        "names": [
+          "run_lifecycle"
+        ],
+        "source": "scripts/memory_cell/parametric_trial.py",
+        "target_blob": "2565c57c76225fa19a402487264033e8252904c6",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_lifecycle_trial.py"
+      },
+      {
+        "level": 0,
+        "line": 11,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "SourceMemoryCell",
+          "adapter_digest"
+        ],
+        "source": "scripts/memory_cell/parametric_worker.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 12,
+        "local_target": "scripts/memory_cell/tensor_contract.py",
+        "module": "tensor_contract",
+        "names": [
+          "strict_json"
+        ],
+        "source": "scripts/memory_cell/parametric_worker.py",
+        "target_blob": "882841c08da63668b8e116c1c671e7cd41566f19",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/tensor_contract.py"
+      },
+      {
+        "level": 0,
+        "line": 20,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "Document",
+          "Question",
+          "digest"
+        ],
+        "source": "scripts/memory_cell/pretrained.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 21,
+        "local_target": "scripts/memory_cell/tensor_contract.py",
+        "module": "tensor_contract",
+        "names": [
+          "canonical_config",
+          "read_candidate",
+          "sha256",
+          "strict_json",
+          "tensor_layout"
+        ],
+        "source": "scripts/memory_cell/pretrained.py",
+        "target_blob": "882841c08da63668b8e116c1c671e7cd41566f19",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/tensor_contract.py"
+      },
+      {
+        "level": 0,
+        "line": 11,
+        "local_target": "scripts/memory_cell/event_projection.py",
+        "module": "event_projection",
+        "names": [
+          "EventProjection"
+        ],
+        "source": "scripts/memory_cell/source_binding_margin.py",
+        "target_blob": "60270222678eccb94d521a277f2d8cb56ca7cad7",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/event_projection.py"
+      },
+      {
+        "level": 0,
+        "line": 12,
+        "local_target": "scripts/memory_cell/grounded_protocol.py",
+        "module": "grounded_protocol",
+        "names": [
+          "completion_ids"
+        ],
+        "source": "scripts/memory_cell/source_binding_margin.py",
+        "target_blob": "a33ee172d8104fb887b05dace59d67726151e62f",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/grounded_protocol.py"
+      },
+      {
+        "level": 0,
+        "line": 13,
+        "local_target": "scripts/memory_cell/source_completion_loss.py",
+        "module": "source_completion_loss",
+        "names": [
+          "completion_loss"
+        ],
+        "source": "scripts/memory_cell/source_binding_margin.py",
+        "target_blob": "7eb9e0ceb542ee8138085aa2c344fd05108a928f",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/source_completion_loss.py"
+      },
+      {
+        "level": 0,
+        "line": 10,
+        "local_target": "scripts/memory_cell/parametric_evolution.py",
+        "module": "parametric_evolution",
+        "names": [
+          "cluster_questions",
+          "route_questions",
+          "run_evolution"
+        ],
+        "source": "scripts/memory_cell/test_parametric_evolution.py",
+        "target_blob": "3e1d74d0292cc8e49a3071f1495b105b007a624a",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_evolution.py"
+      },
+      {
+        "level": 0,
+        "line": 11,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "SourceMemoryCell"
+        ],
+        "source": "scripts/memory_cell/test_parametric_evolution.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 12,
+        "local_target": "scripts/memory_cell/pretrained.py",
+        "module": "pretrained",
+        "names": [
+          "file_inventory"
+        ],
+        "source": "scripts/memory_cell/test_parametric_evolution.py",
+        "target_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py"
+      },
+      {
+        "line": 13,
+        "local_target": "scripts/memory_cell/test_parametric_model.py",
+        "module": "test_parametric_model",
+        "source": "scripts/memory_cell/test_parametric_evolution.py",
+        "target_blob": "db705376cbaffb8881495e14f1986332f844850b",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/test_parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 17,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "SourceMemoryCell",
+          "completion_loss",
+          "optimizer_module"
+        ],
+        "source": "scripts/memory_cell/test_parametric_model.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 18,
+        "local_target": "scripts/memory_cell/pretrained.py",
+        "module": "pretrained",
+        "names": [
+          "frozen_digest"
+        ],
+        "source": "scripts/memory_cell/test_parametric_model.py",
+        "target_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py"
+      },
+      {
+        "level": 0,
+        "line": 14,
+        "local_target": "scripts/memory_cell/parametric_owner.py",
+        "module": "parametric_owner",
+        "names": [
+          "Frontier",
+          "ParametricOwner"
+        ],
+        "source": "scripts/memory_cell/test_parametric_owner.py",
+        "target_blob": "d70a0dbbee8c128b37311fc0c2a9a866f6e60cf9",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_owner.py"
+      },
+      {
+        "level": 0,
+        "line": 15,
+        "local_target": "scripts/memory_cell/tensor_contract.py",
+        "module": "tensor_contract",
+        "names": [
+          "sha256",
+          "tensor_layout"
+        ],
+        "source": "scripts/memory_cell/test_parametric_owner.py",
+        "target_blob": "882841c08da63668b8e116c1c671e7cd41566f19",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/tensor_contract.py"
+      },
+      {
+        "line": 10,
+        "local_target": "scripts/memory_cell/test_parametric_model.py",
+        "module": "test_parametric_model",
+        "source": "scripts/memory_cell/test_parametric_transport.py",
+        "target_blob": "db705376cbaffb8881495e14f1986332f844850b",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/test_parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 11,
+        "local_target": "scripts/memory_cell/native.py",
+        "module": "native",
+        "names": [
+          "digest"
+        ],
+        "source": "scripts/memory_cell/test_parametric_transport.py",
+        "target_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py"
+      },
+      {
+        "level": 0,
+        "line": 12,
+        "local_target": "scripts/memory_cell/parametric_metrics.py",
+        "module": "parametric_metrics",
+        "names": [
+          "binding_specificity",
+          "exact_kv_baseline"
+        ],
+        "source": "scripts/memory_cell/test_parametric_transport.py",
+        "target_blob": "fb9c2a86a15aeb38869227091117b580f143b620",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_metrics.py"
+      },
+      {
+        "level": 0,
+        "line": 13,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "SourceMemoryCell",
+          "adapter_digest"
+        ],
+        "source": "scripts/memory_cell/test_parametric_transport.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "line": 14,
+        "local_target": "scripts/memory_cell/parametric_worker.py",
+        "module": "parametric_worker",
+        "source": "scripts/memory_cell/test_parametric_transport.py",
+        "target_blob": "158666d22a0637694a19afd3756480ffecd1ae10",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_worker.py"
+      },
+      {
+        "line": 15,
+        "local_target": "scripts/memory_cell/prepare_parametric.py",
+        "module": "prepare_parametric",
+        "source": "scripts/memory_cell/test_parametric_transport.py",
+        "target_blob": "c98c39cbd722cc36c02b7e3c9618a2fb04b3bb18",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/prepare_parametric.py"
+      },
+      {
+        "level": 0,
+        "line": 8,
+        "local_target": "scripts/memory_cell/parametric_worker.py",
+        "module": "parametric_worker",
+        "names": [
+          "run"
+        ],
+        "source": "scripts/memory_cell_native/native_controls.py",
+        "target_blob": "158666d22a0637694a19afd3756480ffecd1ae10",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_worker.py"
+      },
+      {
+        "level": 0,
+        "line": 15,
+        "local_target": "scripts/memory_cell_native/native_backend.py",
+        "module": "native_backend",
+        "names": [
+          "HEAD",
+          "ENCODER",
+          "features",
+          "inspect",
+          "prompt",
+          "sha"
+        ],
+        "source": "scripts/memory_cell_native/native_worker.py",
+        "target_blob": "e51d6d273dc69ccb7027251d05354cd0dc335ece",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_backend.py"
+      },
+      {
+        "level": 0,
+        "line": 87,
+        "local_target": "scripts/memory_cell/parametric_model.py",
+        "module": "parametric_model",
+        "names": [
+          "SourceMemoryCell",
+          "adapter_digest"
+        ],
+        "source": "scripts/memory_cell_native/native_worker.py",
+        "target_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py"
+      },
+      {
+        "level": 0,
+        "line": 88,
+        "local_target": "scripts/memory_cell/pretrained.py",
+        "module": "pretrained",
+        "names": [
+          "frozen_digest"
+        ],
+        "source": "scripts/memory_cell_native/native_worker.py",
+        "target_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "target_destination": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py"
+      }
+    ],
+    "models_downloaded_or_run": false,
+    "root": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree",
+    "scope_is_donor35c_only": true,
+    "semantics": "native_backend.inspect fingerprints every direct *.py file under scripts/memory_cell and scripts/memory_cell_native, plus scripts/memory_cell_network/model_child.py; includes non-imported peers as retained runtime identity"
+  },
+  "schema": "hepta.memory-native.first-five-source-retention.v11",
+  "scope": "Restore the first five original native Memory source commits with current lifecycle integration and exact historical Python source. This is a local reviewed candidate, not a claim of main integration or remote publication.",
+  "source_and_failure_evidence": {
+    "compiler_cache_and_original_clippy_failures_preserved": true,
+    "complete_source_binding": {
+      "bytes": 52880,
+      "git_blob": "3e136da0b7692f849d599e8e7e7c2fac20b86db4",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/first-five-complete-source-binding-v10/source-binding.json",
+      "sha256": "db0192623d847b337e06d9ffac76cd1ac31160266f91686b14d59eb8a0e6192a"
+    },
+    "later_four_contract_review": {
+      "bytes": 14520,
+      "git_blob": "0c7c97b5ff42fb62d5e96b42051bfe3aaa222679",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/later-four-longterm-contract-v1/review.json",
+      "sha256": "00b559d5c1c84b5ed6fab57cfc2b726750e629bd3dba2ec701baef329f46487e"
+    },
+    "old_000c_artifact_correction": {
+      "bytes": 3644,
+      "git_blob": "f99440efc43685547446432bd490d87b247baf60",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/four-controls-original-artifact-correction-v1/correction.json",
+      "sha256": "69fe052e5de6d1d9a8710274fca818630722a704e3ee86763280c827adb99674"
+    },
+    "old_000c_driver_failure_preserved": true,
+    "old_000c_results_not_used_as_typed_v8_execution": true,
+    "prior_source_reports": {
+      "current_policy_source_fix": {
+        "bytes": 15673,
+        "git_blob": "8d1e41e3e6a1a038ecfc864e2ed4a68e2b6831c2",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/current-policy-source-fix-v4/publication-source-proposal.json",
+        "sha256": "e92f593b577dbf4fb8ddc3b6cddd806de2c09c9e4ef5c0440886024a9a9772ef"
+      },
+      "initial_source_semantics": {
+        "bytes": 13385,
+        "git_blob": "b5d3ec24b1913c398a02ff132cb60313db71421e",
+        "path": "/home/qq/hepta-private-ci-global-coverage-7e588/memory-native-next-stack-source-v1/static-semantic-review-v1.json",
+        "sha256": "7a79bd4c320f1e7b57b52748e497eee639cfdb022992448422650e2b10423167"
+      },
+      "lifecycle_v2": {
+        "bytes": 4666,
+        "git_blob": "6fc0ebfe7121deba9f7a07c1aef5a267a1ca1485",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/lifecycle-adaptation-v2/publication-source-proposal.json",
+        "sha256": "b5f2f51fca19271cc5d8b1da9907d5412c772d92ff7a794e556bb424388deca6"
+      },
+      "old_000c_qualification": {
+        "bytes": 7570,
+        "git_blob": "3d9f3386be7259a8abe2c09360768298d0a10769",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/final-owner-qualification-v6/qualification-status.json",
+        "sha256": "36455c5f8d44638047762ffbf25ca584b04fb229521a9d07e16b9d8441bef016"
+      },
+      "original_additive_source": {
+        "bytes": 53935,
+        "git_blob": "bf0883f044fb9e7b9f617c3a6821768fe90e53b7",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/currente00-first-five-v1/preformat-to-current-qualification.json",
+        "sha256": "70018d4249f3440de2fb55dfc4e195341806d52bd54bcee1fa8e1244651e619b"
+      },
+      "original_cache_failure": {
+        "bytes": 1286,
+        "git_blob": "5d23106c9a451ad70b152c396fbb69889c1b3594",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/aws-lc-existing-compiler-cache-failure-v1/receipt.json",
+        "sha256": "62b112a8084b6df8eebdb02f14207115d64377c726c30ecc1c84238e37d5e980"
+      },
+      "original_compile_retry": {
+        "bytes": 4530,
+        "git_blob": "2537df9bd7885539c85dd6e9fd18afdba5f7c01c",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/currente00-first-five-compile-v2/compile-status.json",
+        "sha256": "650bc7db52b0c8e12cf67b6ea4ce1c13a4a89d00266bda7c0eee543f7e2e6c47"
+      },
+      "original_strict_policy_failure": {
+        "bytes": 5426,
+        "git_blob": "9bd310f10b841c3a8118c6303dbbf42e64ad19f9",
+        "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/lifecycle-qualification-v3/compile-status.json",
+        "sha256": "0670df32466f0ea4ca22636f079ed3482e46b71d03b40de3163523e0de35fa56"
+      }
+    }
+  },
+  "source_donor": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+  "source_path_count": 46,
+  "source_paths": [
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "0fa92a8283560eb10080f6131c15a7d64332be0e",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "postimage": {
+        "bytes": 50738,
+        "git_blob": "dbfd38221bfecf8ab07b44c089a5dcfa2932ca64",
+        "sha256": "fa0812e855bbfbc8769200af7a2dcd2bda24fd17815dc2e61550f45cb77ba3cc"
+      },
+      "preimage_blob": "1ab50c4e12d49bd623b700094af9709e9715255d",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add the original typed MemoryCellReadStart and MemoryCellReadStatus methods and MemoryCellRead payload. Preserve all existing current protocol variants and payload storage.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "3ac1e846d5256bee21362cda52d4ddaa0a5d61ee",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/client.rs",
+      "postimage": {
+        "bytes": 27301,
+        "git_blob": "7b90ebf9e4b19f63386dd9d0158e4a559130076a",
+        "sha256": "c71babf43ed9be8d7ab2c91ead2cd49f281c026981782f3833c44acee57df3e2"
+      },
+      "preimage_blob": "7a6a1dfb06aba186c39da8aa08d2696574251016",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add the original two client methods for native Memory start and status; preserve current transport, identity and request handling.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "7166997665ade04cff3acd3bec4873d5520a3897",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "postimage": {
+        "bytes": 26718,
+        "git_blob": "82e60c9bae02cb4bd03bc0e088961a53210e6d9e",
+        "sha256": "537bf2d7d525cb1628ae778365c55f63925ac024ac5a72e83ab21fa2a432a99f"
+      },
+      "preimage_blob": "7c51bc92e646b05f58392554431218e69817ac57",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add explicit native Memory owner configuration and registration with the same recovered writer Arc. Keep qualification-cognitive-write construction/registration gating, validation, and default None.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "e4652170306b27ee74585938db828087ba4e561b",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "postimage": {
+        "bytes": 18169,
+        "git_blob": "2fdc7972d774c8a95bd8f1812654bc39e9d958e2",
+        "sha256": "b4d5913ea5d8f9ffb1e93a93cc3162950567c391326785a54b3b8ec381acba16"
+      },
+      "preimage_blob": "46af8e40033e9b6f6cd5422239ba6079d67440b8",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add private native Memory module registration and the required explicit public exports. Existing module registrations and current API remain.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "670e1d63804ae0e40bb22cb40ceda182fe81eae3",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory.rs",
+      "postimage": {
+        "bytes": 14292,
+        "git_blob": "38ec2bcc42cfbaf731698043bc01de477a8ea204",
+        "sha256": "f82be1b8ecce47b59bcb8377774ec2f3ecf12ce296eca8cdc26a05911daeb6ef"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Restore the original owner, admission, nonce, job record and writer flow, replacing detached task dispatch with the reviewed required owner queue. Preserve current admission/revalidation/finish semantics. Typed terminal certainty preserves known rejection but records Indeterminate and returns an error for an unconfirmed execution.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "15018c9fe25cdecd1b3d18e6168ea87983d05f8d",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_control.rs",
+      "postimage": {
+        "bytes": 1834,
+        "git_blob": "fe7b7ebabe87d46f0ba9b1a680117994f59c6f47",
+        "sha256": "e33e2e607fb40d57463950cd78775b1164630ae1aaf7470cc9abf22a199e8911"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Restore the original bounded start/status control bridge with only current argument comments and formatting changes.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "4f88161aed645c552dfcb3f5a4ca9c17d38affc7",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_control_tests.rs",
+      "postimage": {
+        "bytes": 3592,
+        "git_blob": "12dc172ef299be407afdf233e6e1b2c973f678d3",
+        "sha256": "d7e8991fd04685e4b2e36b36f8701b8db6cc572d00915520bcb036e3d4b58795"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Retain the original test payloads and assertions with current argument comments and formatting. Compiled with all targets; these historical controls were not executed in this qualification.",
+      "status": "A"
+    },
+    {
+      "initial_port_kind": "new lifecycle adaptation",
+      "mode": "100644",
+      "path": "codex-rs/hepta-agentd/src/native_memory_lifecycle.rs",
+      "postimage": {
+        "bytes": 8260,
+        "git_blob": "f8e004a234dfccb18b4f365a6f8a5edceefff191",
+        "sha256": "b2891edf268fd7287e137b7a5a3c32b25f33262ea8e365c090ff1333bd873222"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "New current-runtime adaptation: one permit covers admission, queued and running work; closing rejects new admission and counts unfinished work; required RuntimeTasks owner propagates cancellation and awaits work. Independent acknowledgement requires a real completed owner with no unresolved work and is checked after run_until.",
+      "status": "A"
+    },
+    {
+      "initial_port_kind": "new lifecycle adaptation",
+      "mode": "100644",
+      "path": "codex-rs/hepta-agentd/src/native_memory_lifecycle_tests.rs",
+      "postimage": {
+        "bytes": 8803,
+        "git_blob": "af55c0a133933364d3268b6a4693eb95664ba57f",
+        "sha256": "dcbb4b47f42b7d83239e825c5e3d14cba80531b68669a88039ed750e74de209a"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Six pure in-memory controls exercise queue drain, cooperative cancellation, admission accounting, generic host abort, confirmed rejection, and unconfirmed execution. The original four new lifecycle control bodies are unchanged in the typed adaptation.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "6fd2d8ddd83e1ba8de6a0c349ba47956089dfc32",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_model.rs",
+      "postimage": {
+        "bytes": 10883,
+        "git_blob": "826cf782ff4a7b79beae02a3a8ad4f925deb6d5d",
+        "sha256": "b2b1ce7200b238a1587a70ee1695903060449027b4d8762113c661906b22c071"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Restore the original source-bound decoder adapter and unchanged writer revalidation/receipt ordering. Carry the process terminal enum on the same adapter instance without replacing it with diagnostic-string inference or resetting an earlier unconfirmed state.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "574b9fe200699743a6dc79abd2bd176b1b31c1ee",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_model_tests.rs",
+      "postimage": {
+        "bytes": 2774,
+        "git_blob": "1bd9ec444ba573a6b0fe2a1c9828e6c8cce75f8a",
+        "sha256": "796e651fff92ef6d7f7f6fe85d8fab719a84de8c2d0bdefc9674ee41915881fe"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Retain the original model contract tests and assertions with current comments and formatting. These tests were compiled but not executed.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "e541368a2f9b5c3d07517e49b551ed233be9ffae",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_process.rs",
+      "postimage": {
+        "bytes": 7221,
+        "git_blob": "e48c4d0fe836b8c5a49a99084c5448a6a7bd5a84",
+        "sha256": "fe2ffae1e1e3ac3c2968d4c4a4245047646bdb269b859f485b30177479c717cf"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Restore the original process body and diagnostics. Add explicit NotStarted, Unconfirmed and Joined tracking; the old body is recovered exactly after removing the tracked parameter and two state assignments from the qualified preimage. Joined requires direct child status and all three non-panicking local pipe joins; it is not a certificate for arbitrary external descendants.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "1c45949785f168b40e3e0e4a59c643c49fd5b9ba",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_process_tests.rs",
+      "postimage": {
+        "bytes": 3071,
+        "git_blob": "b9a065cbb7a48bd0e9da85e13dd0b9aef441f056",
+        "sha256": "4a6bb908388635424035a5cfbf40166e336355f155c1f4f8d116fcdc394c2f23"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Retain the original process fixture payloads, test assertions and ordering. Adapt only the helper's five unwrap operations to Result propagation for current Clippy and add exact parameter comments; existing test boundaries retain their explicit expectations. Compiled only; no process fixture was executed.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "8ad6e25778061e9f267f869705e90bc7ed325d5e",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_test_support.rs",
+      "postimage": {
+        "bytes": 8115,
+        "git_blob": "a6772ac47f3cbcbe52ae6e8a182ea6082ba6da8e",
+        "sha256": "28a5ed062498a1003b4c1f4c0bffbc7fd29ed02976d788689f1000b4ede7fd46"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Restore the original bounded test support and fixture data with current parameter comments/formatting. No model or process helper was executed in this qualification.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "exact_original_restore",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "e98b9e22c9aae8a60b512a94b3a2f10e9fe07751",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/native_memory_types.rs",
+      "postimage": {
+        "bytes": 7202,
+        "git_blob": "63332e8adf44714d29ec7ecf2efd1e0008281167",
+        "sha256": "510a44a1c6cf3adce4958b63bf88594c0067c99d1a1ee0644998e9b9b8d46b7b"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "active Rust",
+      "source_retention_disposition": "Restore the original explicit model configuration, bounds, identity and error types. Add a typed Indeterminate error for unconfirmed physical completion while retaining existing known rejection semantics.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "a88a5162c8cbb71d2338fd70648033e648004eeb",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "postimage": {
+        "bytes": 25553,
+        "git_blob": "d25e47e9e46b911245069ddf69c5dc2f42ef2b01",
+        "sha256": "86332dea02196df84566f4d2427ad5afc2f5f5f226338ce9de144275d642afc5"
+      },
+      "preimage_blob": "c931352893691050a1590b22a997b6ca27eb72bc",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add native Memory owner startup as a required RuntimeTasks task, include native admission/queued/running work in drain, and verify independent owner acknowledgement after run_until. Keep the generic RuntimeTasks shutdown policy unchanged; generic timeout/abort success cannot certify native Memory completion.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "cd26ce5674232451e3b443f31405f738d469ae43",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "postimage": {
+        "bytes": 38846,
+        "git_blob": "521b22257aabb972ca986d686557cb30d80b52ab",
+        "sha256": "1ce5d99d7878fd633ec79d79ce36dc9c599a76236a1f0ee2f3da4ee12e4d814d"
+      },
+      "preimage_blob": "82cf2f6c8a7d315484c0bf602f39e46c46a042fc",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add the configured native Memory owner to daemon state while preserving existing state, runtime identity and owner fields.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": false,
+      "initial_port_kind": "additive_current_wiring",
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "464f7aa4484f5e3c0afb1d412cafeb284a0f6888",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644"
+      },
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "postimage": {
+        "bytes": 61831,
+        "git_blob": "5c0c9b825e2ad4070eb06d440c212c6abf2e0e3c",
+        "sha256": "46ad150f27605366673dbad7a17e5cb32d15264d8950417e9fdbc39f5f104a0a"
+      },
+      "preimage_blob": "583b6e7ee53c3a0252558f8f5c679c75a48cb65d",
+      "preimage_mode": "100644",
+      "role": "active Rust",
+      "source_retention_disposition": "Add the original native Memory typed control match arms and configured capability reporting behind the existing current request identity, readiness and generation fences. Existing authorization and durable source logic remain.",
+      "status": "M"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "49d7c955e184e5dcfb55543eecefbe13a00f5499",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/citation_audit.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/citation_audit.py",
+      "postimage": {
+        "bytes": 9045,
+        "git_blob": "49d7c955e184e5dcfb55543eecefbe13a00f5499",
+        "sha256": "3438ed19b0dc6a5005511066e400234aea6a269da7c1eb8e0e6a0bae2a67a9d9"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "60270222678eccb94d521a277f2d8cb56ca7cad7",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/event_projection.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/event_projection.py",
+      "postimage": {
+        "bytes": 5843,
+        "git_blob": "60270222678eccb94d521a277f2d8cb56ca7cad7",
+        "sha256": "acded45612e6e5b39673fef62580cf3168ae59f4322bad19d169ded768fcd696"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "f65a92e7d5ac14839a8ebb1298f763bce1ae9b49",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/experience_inference.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/experience_inference.py",
+      "postimage": {
+        "bytes": 2141,
+        "git_blob": "f65a92e7d5ac14839a8ebb1298f763bce1ae9b49",
+        "sha256": "278d9e485544d31037482a6ecc49e4985dc5ec8a5f141293665bcd352bdcceaf"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "a33ee172d8104fb887b05dace59d67726151e62f",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/grounded_protocol.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/grounded_protocol.py",
+      "postimage": {
+        "bytes": 7383,
+        "git_blob": "a33ee172d8104fb887b05dace59d67726151e62f",
+        "sha256": "b1292d6974ba5644a9ea9bd39297d16c7c17be6a0546ae023b73c593fabb76de"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/native.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/native.py",
+      "postimage": {
+        "bytes": 13285,
+        "git_blob": "882a7ed4783fe98527536b0b9d0de0f81946f003",
+        "sha256": "523389c9df28280b8fffe070f02af38bbcf1a1507130c914ced4163295c4cbd1"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "ddc70f266643d1045aded15a48f20fc0d89e32ef",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_cohort.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_cohort.py",
+      "postimage": {
+        "bytes": 2084,
+        "git_blob": "ddc70f266643d1045aded15a48f20fc0d89e32ef",
+        "sha256": "fad36043c7273cbd33b34d8d6b2b4ec504016cc547907bd3eee0d573fca0624b"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "3e1d74d0292cc8e49a3071f1495b105b007a624a",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_evolution.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_evolution.py",
+      "postimage": {
+        "bytes": 15093,
+        "git_blob": "3e1d74d0292cc8e49a3071f1495b105b007a624a",
+        "sha256": "b3ccbf6725c63b87e424a2958f03d689f1e6448fdadf0381c4cbb91301760cbc"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "2565c57c76225fa19a402487264033e8252904c6",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_lifecycle_trial.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_lifecycle_trial.py",
+      "postimage": {
+        "bytes": 7053,
+        "git_blob": "2565c57c76225fa19a402487264033e8252904c6",
+        "sha256": "ae9a642bb8e10f4b4ac73628958a9c2822c51275ddaef11c96ac0471ad16fedc"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "fb9c2a86a15aeb38869227091117b580f143b620",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_metrics.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_metrics.py",
+      "postimage": {
+        "bytes": 9872,
+        "git_blob": "fb9c2a86a15aeb38869227091117b580f143b620",
+        "sha256": "e593dd4f2f765d3a38ab4cb34193ff7387f1fda58d66e2e144194fdc12c281de"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_model.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_model.py",
+      "postimage": {
+        "bytes": 20784,
+        "git_blob": "cd9e5f8f8ec368ff236fc0c71f889120728da519",
+        "sha256": "d3af2483ddcf66f830d1ea440405da8b03cca1f850069ffb5c5272c3d6c89760"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "1cedb924c37745bfc70c22a318cf54459e5bc3b5",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_network_trial.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_network_trial.py",
+      "postimage": {
+        "bytes": 3537,
+        "git_blob": "1cedb924c37745bfc70c22a318cf54459e5bc3b5",
+        "sha256": "ec2199b74bdf624e5697bca114a1f2572ef9fcce4a93b38c962b5fe67cb2d424"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "d70a0dbbee8c128b37311fc0c2a9a866f6e60cf9",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_owner.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_owner.py",
+      "postimage": {
+        "bytes": 11800,
+        "git_blob": "d70a0dbbee8c128b37311fc0c2a9a866f6e60cf9",
+        "sha256": "8525d074ee5cb817f8eb5f94d40039a2598c293c9f362653a04606b07e3ac672"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "2fc4f98fe065aba396db98942201c1a58cc49737",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_trial.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_trial.py",
+      "postimage": {
+        "bytes": 13628,
+        "git_blob": "2fc4f98fe065aba396db98942201c1a58cc49737",
+        "sha256": "60d7a8e25ac35921b12ba8ff3b14765b989e93ab73d5115d2aa973ab19fba942"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "158666d22a0637694a19afd3756480ffecd1ae10",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/parametric_worker.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/parametric_worker.py",
+      "postimage": {
+        "bytes": 3780,
+        "git_blob": "158666d22a0637694a19afd3756480ffecd1ae10",
+        "sha256": "8c06a1b6b18e98c92b4c09ddad80de2f5f3db9f140085618a8c1931a64e39366"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "c98c39cbd722cc36c02b7e3c9618a2fb04b3bb18",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/prepare_parametric.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/prepare_parametric.py",
+      "postimage": {
+        "bytes": 3510,
+        "git_blob": "c98c39cbd722cc36c02b7e3c9618a2fb04b3bb18",
+        "sha256": "ff0b1aa9b2eea7f6f1c3c64782a2b4118ef92bcbd6b8531651f15d723ced4ab2"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/pretrained.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/pretrained.py",
+      "postimage": {
+        "bytes": 17065,
+        "git_blob": "a9c92026015e53ddf6fb8b3e5ab7bbe3d4cb07a2",
+        "sha256": "bd01b8596f5158ae587c9535ef34fcf66d6ce1c76b679cfb78c329b3448ac03a"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "34a5eb8afdfed29b15abe7bd22df5431c7360b1e",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/sessions.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/sessions.py",
+      "postimage": {
+        "bytes": 5592,
+        "git_blob": "34a5eb8afdfed29b15abe7bd22df5431c7360b1e",
+        "sha256": "82ad3363cda9ed9d155487a96e0dc409ad66253cf0694498c807c4d1b10baec4"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "55ce7697532ed34b31be7408c77fbf0ea6053bc8",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/source_binding_margin.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/source_binding_margin.py",
+      "postimage": {
+        "bytes": 9687,
+        "git_blob": "55ce7697532ed34b31be7408c77fbf0ea6053bc8",
+        "sha256": "8fb1452baf2b17a501bd53fda6647546bde2607946a7ec4f2beb38798c902da8"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "7eb9e0ceb542ee8138085aa2c344fd05108a928f",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/source_completion_loss.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/source_completion_loss.py",
+      "postimage": {
+        "bytes": 3931,
+        "git_blob": "7eb9e0ceb542ee8138085aa2c344fd05108a928f",
+        "sha256": "c01b67f32fd5fa309dad15e055176fc17b4acae09c1e8315b45d9e991eb3430b"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "882841c08da63668b8e116c1c671e7cd41566f19",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/tensor_contract.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/tensor_contract.py",
+      "postimage": {
+        "bytes": 7856,
+        "git_blob": "882841c08da63668b8e116c1c671e7cd41566f19",
+        "sha256": "9060f62579de6ed0feea7b8ec9cbd066552308c6371ecbd2fb00309d9ddd244a"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "2bbb9e3fe17260662e2ce8e5e1059bae3ba196c6",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/test_parametric_evolution.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/test_parametric_evolution.py",
+      "postimage": {
+        "bytes": 7908,
+        "git_blob": "2bbb9e3fe17260662e2ce8e5e1059bae3ba196c6",
+        "sha256": "f7110f10ee8cbd60d454a1c26bd28be77f343c40187a01950fb2258aae1bda6a"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "db705376cbaffb8881495e14f1986332f844850b",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/test_parametric_model.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/test_parametric_model.py",
+      "postimage": {
+        "bytes": 14898,
+        "git_blob": "db705376cbaffb8881495e14f1986332f844850b",
+        "sha256": "96c40b58a86db45e0ab86891a22d3266c7a3ccea364f817d414ee55549ba6ea2"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "a64842ab433874498ad2aa6f7cb1bdc7c83076c7",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/test_parametric_owner.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/test_parametric_owner.py",
+      "postimage": {
+        "bytes": 11023,
+        "git_blob": "a64842ab433874498ad2aa6f7cb1bdc7c83076c7",
+        "sha256": "ed98463dd703ea143ec98b46a1bfe5e184a8aca821328e31d749f22ebaae4369"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "b54e4345666f52c616b7afe8b64b132343694050",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell/test_parametric_transport.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell/test_parametric_transport.py",
+      "postimage": {
+        "bytes": 6865,
+        "git_blob": "b54e4345666f52c616b7afe8b64b132343694050",
+        "sha256": "c1b19652d307771fc7577988e12ff437d7da9c791be4f26a49803bff471f460a"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "e51d6d273dc69ccb7027251d05354cd0dc335ece",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell_native/native_backend.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_backend.py",
+      "postimage": {
+        "bytes": 4723,
+        "git_blob": "e51d6d273dc69ccb7027251d05354cd0dc335ece",
+        "sha256": "a474a218a0b9f78ef27e19b42e84d21c439453e39458efe6255712b07b3a8c1a"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "b8e07aca7ebe7ffb264e67f082a1c8fe5bad2c5e",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell_native/native_controls.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_controls.py",
+      "postimage": {
+        "bytes": 1075,
+        "git_blob": "b8e07aca7ebe7ffb264e67f082a1c8fe5bad2c5e",
+        "sha256": "a1d17708db0702f5f3e401f5aaa8b985522349c5f2e3f411e9554faa925c337d"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "b647b6a9a44a3d26c8a0c4f62cd2b41cc575caf1",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell_native/native_worker.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_native/native_worker.py",
+      "postimage": {
+        "bytes": 7008,
+        "git_blob": "b647b6a9a44a3d26c8a0c4f62cd2b41cc575caf1",
+        "sha256": "fa7e335a60879a018429f4da1107d411c4d26ad2f7e79ca5ada9ace9f0383ab9"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    },
+    {
+      "exact_original_terminal_blob": true,
+      "mode": "100644",
+      "original_source_donor": {
+        "blob": "d8b437d95d6afac085863c97a61f1dbc6800ec6d",
+        "commit": "35c2820c0e1354b26f346bd252dbb9431ae6b127",
+        "mode": "100644",
+        "source_path": "scripts/memory_cell_network/model_child.py"
+      },
+      "path": "qualification/main-consolidation/memory-native-owner-35c2820c/original-tree/scripts/memory_cell_network/model_child.py",
+      "postimage": {
+        "bytes": 2028,
+        "git_blob": "d8b437d95d6afac085863c97a61f1dbc6800ec6d",
+        "sha256": "6b677006ae1c5b35260c6d439d43f6aca7d3cad3d1cbd7cc625c67965fc0c4d5"
+      },
+      "preimage_blob": null,
+      "preimage_mode": null,
+      "role": "exact historical runtime source, explicit configuration only",
+      "source_retention_disposition": "Exact original Git bytes and mode preserved in the original relative scripts layout. Explicit runtime configuration only; no default model, install, import, or program execution is performed by this restoration.",
+      "status": "A"
+    }
+  ],
+  "typed_terminal_certainty": {
+    "old_process_body_preservation_proof": true,
+    "original_four_lifecycle_bodies_unchanged": true,
+    "peer": {
+      "bytes": 7386,
+      "git_blob": "351f0189d8a8521344fb3f6755f713f79a396667",
+      "path": "/home/qq/hepta-private-ci-agentd-action-skill-7e588/driver-evidence/memory-typed-v8-independent-peer-review.json",
+      "sha256": "b73ecc7d1420121bef7379f09f1b0bedab1339303717a7e51e68cc375a1f56d7"
+    },
+    "peer_precision_limits": [
+      "Joined certifies the direct child status and the three local pipe worker joins in this implementation; it is not a universal certificate for arbitrary external descendants.",
+      "The final stdin join panic remains conservatively Unconfirmed even though that JoinHandle returned Err and prior joins succeeded. This is a fail-closed panic-path classification, not evidence that a remaining pipe worker necessarily exists. Normal non-panicking full joins, including stdin IO refusal, retain Rejected/completed semantics.",
+      "A failed spawn attempt is conservatively Unconfirmed; no errno-based no-child claim is introduced.",
+      "This peer review establishes static source behavior and preservation, not native execution, Windows qualification, model inference, durable writer outcomes or a complete original donor-history merge."
+    ],
+    "peer_verdict": "Source fix resolves the reviewed false-completion boundary. Approved for exact-source compilation and the six explicitly in-memory lifecycle controls; their execution results are owned by the separate qualification job, not inferred here.",
+    "return_site_map_evidence": {
+      "bytes": 5147,
+      "git_blob": "074e0f53b4ad90d926572b2b10022ddabcf26290",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-terminal-certainty-v8/typed-return-site-map.json",
+      "sha256": "1f5373f0ee76c297e9a2e9da84fefd5f2093c2b363c64ad409ec76fd56cc2d4a"
+    },
+    "reviewed_return_sites": [
+      {
+        "certainty": "NotStarted",
+        "phase": "Pre-spawn",
+        "semantics": "Known rejection, original diagnostic preserved; no process creation attempt has occurred.",
+        "sites": [
+          "first verify() file open, bounded digest and pin comparison",
+          "receipt directory creation",
+          "request.json write"
+        ]
+      },
+      {
+        "certainty": "Unconfirmed",
+        "phase": "Spawn boundary",
+        "semantics": "No errno or diagnostic text is used to infer reaping. A spawn attempt without a completed wait/join receipt stays unknown.",
+        "sites": [
+          "Command::spawn error",
+          "stdin/stdout/stderr pipe option extraction"
+        ]
+      },
+      {
+        "certainty": "Unconfirmed",
+        "phase": "Child wait",
+        "semantics": "The return occurs before complete reader/writer joins. No joined owner acknowledgement is issued.",
+        "sites": [
+          "try_wait error after best-effort kill/wait",
+          "wait failure after cancellation or timeout"
+        ]
+      },
+      {
+        "certainty": "Unconfirmed",
+        "phase": "Pipe workers",
+        "semantics": "Early errors remain Unconfirmed. The final stdin join panic is conservative even though that JoinHandle returned Err and prior joins succeeded; this does not assert that an additional worker necessarily remains.",
+        "sites": [
+          "stdout join panic or read error",
+          "stderr join panic or read error",
+          "stdin join panic"
+        ]
+      },
+      {
+        "certainty": "Joined",
+        "phase": "All joins completed",
+        "semantics": "The child status and all three thread joins have returned; these errors retain the existing Rejected invocation semantics and can complete owner work.",
+        "sites": [
+          "stdout.json/stderr.log/process.json persistence or JSON serialization errors",
+          "known process exit/timeout/stdin-result/size refusal",
+          "bootstrap parse or identity refusal",
+          "final verify() error"
+        ]
+      },
+      {
+        "certainty": "Joined",
+        "phase": "Process success",
+        "semantics": "The wrapper explicitly refuses any Ok value whose tracked terminal is not Joined.",
+        "sites": [
+          "Ok(output)"
+        ]
+      },
+      {
+        "certainty": "Unconfirmed",
+        "phase": "Blocking task cancellation/panic",
+        "semantics": "NativeMemoryError::Indeterminate, irrespective of diagnostic text. It does not prove OS child or pipe worker termination.",
+        "sites": [
+          "spawn_blocking JoinError"
+        ]
+      },
+      {
+        "certainty": "current typed model state, initially NotStarted",
+        "phase": "Model pre-dispatch validation",
+        "semantics": "No reset occurs on replay. A prior Unconfirmed state cannot be downgraded to NotStarted by a later error.",
+        "sites": [
+          "typed request, replay, cancellation, source revalidation, query/serialization refusal"
+        ]
+      },
+      {
+        "certainty": "Joined after process Ok",
+        "phase": "Model post-dispatch receipt/revalidation",
+        "semantics": "Known rejection remains Rejected; no original writer/revalidation/finish arguments or order change.",
+        "sites": [
+          "decode/verify execution receipt",
+          "cancellation after completed process",
+          "source revalidation and output/runtime digest construction"
+        ]
+      }
+    ],
+    "source_proposal": {
+      "bytes": 18362,
+      "git_blob": "1b100f4926a54b0d6a42e3e6b36f7ab0b3654248",
+      "path": "/home/qq/hepta-private-ci-memory-native-7e588/evidence/typed-terminal-certainty-v8/publication-source-proposal.json",
+      "sha256": "e3ded67f171a691a9b16714aa5b271676dc7750e743396a8a67d433f0aad25c6"
+    }
+  }
+}

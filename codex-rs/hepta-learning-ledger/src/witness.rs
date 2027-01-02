@@ -61,6 +61,8 @@ pub struct LedgerWitnessStore {
     poisoned: bool,
     #[cfg(any(test, feature = "qualification-legacy-write"))]
     qualification_append_file: Option<File>,
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
+    fail_next_advance_write: bool,
 }
 
 impl LedgerWitnessStore {
@@ -88,6 +90,8 @@ impl LedgerWitnessStore {
             poisoned: false,
             #[cfg(any(test, feature = "qualification-legacy-write"))]
             qualification_append_file: None,
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
+            fail_next_advance_write: false,
         })
     }
 
@@ -152,7 +156,17 @@ impl LedgerWitnessStore {
             poisoned: false,
             #[cfg(any(test, feature = "qualification-legacy-write"))]
             qualification_append_file: None,
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
+            fail_next_advance_write: false,
         })
+    }
+
+    // Reuse the existing unit-only failure boundary in dependent qualification
+    // crates. This can only refuse a future write; it cannot clear poisoning or
+    // create an acknowledged frontier.
+    #[cfg(feature = "qualification-legacy-write")]
+    pub(crate) fn qualification_fail_next_advance_write(&mut self) {
+        self.fail_next_advance_write = true;
     }
 
     #[must_use]
@@ -166,6 +180,26 @@ impl LedgerWitnessStore {
         } else {
             Ok(self.frontier)
         }
+    }
+
+    #[cfg(feature = "qualification-legacy-write")]
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<Vec<u8>, DurableLedgerError> {
+        if self.poisoned {
+            return Err(DurableLedgerError::Poisoned);
+        }
+        let bytes = self.file.qualification_bytes(maximum_bytes);
+        if matches!(&bytes, Err(DurableLedgerError::Io(_))) {
+            self.poisoned = true;
+        }
+        bytes
+    }
+
+    #[cfg(feature = "qualification-state-observation")]
+    pub(crate) fn bytes_for_qualification(&mut self) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_qualification()
     }
 
     /// Read-only membership in frontiers recovered and synced by this handle,
@@ -209,6 +243,10 @@ impl LedgerWitnessStore {
         let file = self.qualification_append_file.as_mut().unwrap_or(file);
         if file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
+        }
+        #[cfg(any(test, feature = "qualification-legacy-write"))]
+        if std::mem::take(&mut self.fail_next_advance_write) {
+            return Err(DurableLedgerError::Indeterminate);
         }
         crate::durable_io::write_all(file, &frame)
             .and_then(|()| file.sync_all())
@@ -357,3 +395,9 @@ mod current;
 #[cfg(test)]
 #[path = "witness_current_tests.rs"]
 mod current_tests;
+
+#[cfg(unix)]
+#[path = "witness_read_only.rs"]
+mod read_only;
+#[cfg(unix)]
+pub(crate) use read_only::inspect_ordinary_witness;

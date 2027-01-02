@@ -31,23 +31,48 @@
           "path": "codex-rs/hepta-fleet/src/lease_native.rs",
           "symbol": "pub(super) fn host_admission(",
           "role": "typed_reply_admission",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "buildTarget": "codex-hepta-fleet",
+          "ownerModule": "runtime.fleet"
         },
         {
           "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
           "role": "canonical_request_and_full_echo_admission",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "buildTarget": "codex-hepta-fleet",
+          "ownerModule": "runtime.fleet",
+          "symbol": "pub(super) fn admit("
         },
         {
           "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
           "role": "borrowed_buffer_abi_bridge",
-          "feature": "fleet-lease"
+          "feature": "fleet-lease",
+          "buildTarget": "codex-utils-hia-native",
+          "ownerModule": "runtime.fleet",
+          "symbol": "pub fn fleet_lease("
         },
         {
           "path": "hia/fleet_lease.hepta",
           "symbol": "fn host_admission(",
           "role": "opt_in_hia_decision_kernel",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "ownerModule": "runtime.fleet",
+          "buildTarget": "codex-utils-hia-native::fleet_lease",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-fleet/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "fleet-lease",
+            "module": "fleet_lease",
+            "bridge": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+            "bridgeSha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         }
       ],
       "tests": [
@@ -93,29 +118,71 @@
           "path": "codex-rs/hepta-fleet/src/lease_native.rs",
           "symbol": "pub(super) fn issue(",
           "role": "typed_reply_admission",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "buildTarget": "codex-hepta-fleet",
+          "ownerModule": "runtime.fleet"
         },
         {
           "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
           "role": "canonical_request_and_full_echo_admission",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "buildTarget": "codex-hepta-fleet",
+          "ownerModule": "runtime.fleet",
+          "symbol": "pub(super) fn admit("
         },
         {
           "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
           "role": "borrowed_buffer_abi_bridge",
-          "feature": "fleet-lease"
+          "feature": "fleet-lease",
+          "buildTarget": "codex-utils-hia-native",
+          "ownerModule": "runtime.fleet",
+          "symbol": "pub fn fleet_lease("
         },
         {
           "path": "hia/fleet_lease.hepta",
           "symbol": "fn issue_preflight(",
           "role": "opt_in_hia_decision_kernel",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "ownerModule": "runtime.fleet",
+          "buildTarget": "codex-utils-hia-native::fleet_lease",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-fleet/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "fleet-lease",
+            "module": "fleet_lease",
+            "bridge": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+            "bridgeSha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         },
         {
           "path": "hia/fleet_lease.hepta",
           "symbol": "fn commitment_fold(",
           "role": "ordered_full_ledger_capacity_fold_256_rows_per_transport_chunk",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "ownerModule": "runtime.fleet",
+          "buildTarget": "codex-utils-hia-native::fleet_lease",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-fleet/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "fleet-lease",
+            "module": "fleet_lease",
+            "bridge": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+            "bridgeSha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         }
       ],
       "tests": [
@@ -161,29 +228,71 @@
           "path": "codex-rs/hepta-fleet/src/lease_native.rs",
           "symbol": "pub(super) fn renew_or_revoke(",
           "role": "typed_reply_admission",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "buildTarget": "codex-hepta-fleet",
+          "ownerModule": "runtime.fleet"
         },
         {
           "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
           "role": "canonical_request_and_full_echo_admission",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "buildTarget": "codex-hepta-fleet",
+          "ownerModule": "runtime.fleet",
+          "symbol": "pub(super) fn admit("
         },
         {
           "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
           "role": "borrowed_buffer_abi_bridge",
-          "feature": "fleet-lease"
+          "feature": "fleet-lease",
+          "buildTarget": "codex-utils-hia-native",
+          "ownerModule": "runtime.fleet",
+          "symbol": "pub fn fleet_lease("
         },
         {
           "path": "hia/fleet_lease.hepta",
           "symbol": "fn renew_preflight(",
           "role": "opt_in_hia_decision_kernel",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "ownerModule": "runtime.fleet",
+          "buildTarget": "codex-utils-hia-native::fleet_lease",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-fleet/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "fleet-lease",
+            "module": "fleet_lease",
+            "bridge": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+            "bridgeSha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         },
         {
           "path": "hia/fleet_lease.hepta",
           "symbol": "fn commitment_fold(",
           "role": "ordered_full_ledger_capacity_fold_256_rows_per_transport_chunk",
-          "feature": "hia-native"
+          "feature": "hia-native",
+          "ownerModule": "runtime.fleet",
+          "buildTarget": "codex-utils-hia-native::fleet_lease",
+          "sourceInput": {
+            "kind": "hia-native-source-input-v1",
+            "hostManifest": "codex-rs/hepta-fleet/Cargo.toml",
+            "hostFeature": "hia-native",
+            "dependency": "codex-utils-hia-native",
+            "dependencyFeature": "fleet-lease",
+            "module": "fleet_lease",
+            "bridge": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+            "buildScript": "codex-rs/utils/hia-native/build.rs",
+            "buildHelper": "hia/cargo_build.rs",
+            "sourceSha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+            "bridgeSha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482",
+            "buildScriptSha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+            "buildHelperSha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+          }
         }
       ],
       "tests": [
@@ -252,8 +361,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "e2c6868aecb0c80bca85c475fa89481f8cf5feb5",
-    "tree": "f2072592375600cc0a9c3f46cfb3d521e1b9ef7b"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d"
   },
   "observedSourcePaths": [
     "codex-rs/hepta-fleet",
@@ -266,12 +375,30 @@
     "codex-rs/utils/hia-native/src/fleet_lease.rs",
     "docs/modules/runtime.fleet/TECHNICAL.md",
     "hia/fleet_lease.hepta",
-    "hia/tests/test_fleet_lease_abi.py"
+    "hia/tests/test_fleet_lease_abi.py",
+    "codex-rs/utils/hia-native/build.rs",
+    "hia/cargo_build.rs",
+    "hia/cargo_fd_build.rs",
+    "hia/cargo_fd_elf.rs",
+    "hia/cargo_native_archive.rs",
+    "hia/cargo_native_elf_naming.rs",
+    "hia/cargo_native_elf_remainders.rs",
+    "hia/cargo_native_elf_shared.rs",
+    "hia/cargo_native_elf_shared_fd.rs",
+    "hia/cargo_native_fd_link_receipt.rs",
+    "hia/cargo_native_link_receipt.rs",
+    "hia/cargo_native_producer.rs",
+    "hia/cargo_native_source_batches.rs",
+    "hia/cargo_native_source_transport.rs",
+    "hia/cargo_owned_build.rs",
+    "hia/cargo_owned_object.rs",
+    "hia/cargo_sqlite_durable_session_v6.rs",
+    "hia/cargo_sqlite_owned_resource_v7.rs"
   ],
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-fleet",
-      "object": "ee9828e39f792e02a5b09f7bc793ddc447756df9"
+      "object": "8baaafa079a9891e63be6c6aa514d494b930e55b"
     },
     {
       "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
@@ -279,7 +406,7 @@
     },
     {
       "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
-      "object": "fb22f233cc34c9faac021ebf272318e287adc673"
+      "object": "fb1a2768af442509c55fa8f62fbcf533847b1e64"
     },
     {
       "path": "codex-rs/hepta-fleet/src/lease_native.rs",
@@ -298,12 +425,84 @@
       "object": "ba7dc8e8f7bd029ba0131f4410544a9655d9d107"
     },
     {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "a041ef0d393a3e96349ee65e218a8b1599eaea73"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
       "object": "2ce8fc9604b7adccb141c2e180c57a896f1dbbe0"
     },
     {
       "path": "docs/modules/runtime.fleet/TECHNICAL.md",
       "object": "c61b6f463620d53f4b8c30e270eea599f16e894f"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "object": "3dd73ee702936c4ef8802aaf782bfd034b20940a"
+    },
+    {
+      "path": "hia/cargo_fd_build.rs",
+      "object": "f4283897a4a4139552b3e524cf225b29d97a5b2b"
+    },
+    {
+      "path": "hia/cargo_fd_elf.rs",
+      "object": "df640bc6a62f851bfb26a4f2c292b0ebb5765db5"
+    },
+    {
+      "path": "hia/cargo_native_archive.rs",
+      "object": "9f17f473f08149e06eadd1fdc906ef018d19f6a5"
+    },
+    {
+      "path": "hia/cargo_native_elf_naming.rs",
+      "object": "e74a054e6715878c54125d4f1ac9abcf627d5e0c"
+    },
+    {
+      "path": "hia/cargo_native_elf_remainders.rs",
+      "object": "d106e1ff6089f0db62ba999673223cf1a41af4f4"
+    },
+    {
+      "path": "hia/cargo_native_elf_shared.rs",
+      "object": "5912c8395489a977e79e94cc16b29030377bc129"
+    },
+    {
+      "path": "hia/cargo_native_elf_shared_fd.rs",
+      "object": "43bc424ed4235eeefb3fa8195ac79d7716a827ce"
+    },
+    {
+      "path": "hia/cargo_native_fd_link_receipt.rs",
+      "object": "aabd002496fdd4f17876293d04d52a172359cb6d"
+    },
+    {
+      "path": "hia/cargo_native_link_receipt.rs",
+      "object": "9ee352680702ff6f9025fb49fdade1d16757f706"
+    },
+    {
+      "path": "hia/cargo_native_producer.rs",
+      "object": "a4ba7f5606c5ac3770e02162ef9b8a4aae8088fb"
+    },
+    {
+      "path": "hia/cargo_native_source_batches.rs",
+      "object": "5ddedd9b0239d2060919190ae9e80bc280bb4b00"
+    },
+    {
+      "path": "hia/cargo_native_source_transport.rs",
+      "object": "01c8236ee9daf9700bd6d12b9b88643663af925a"
+    },
+    {
+      "path": "hia/cargo_owned_build.rs",
+      "object": "e91242f634e9e7d545854517f400ca4451b881be"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "object": "ae1a5318bc0e4a6f5b2f24a81c4b61cd3fbe7fc2"
+    },
+    {
+      "path": "hia/cargo_sqlite_durable_session_v6.rs",
+      "object": "40f41881cce803a47d72322be54a37ed02d7f517"
+    },
+    {
+      "path": "hia/cargo_sqlite_owned_resource_v7.rs",
+      "object": "2dcc6ebd1aff3bfab2f95a7bc7f4543b825adb77"
     },
     {
       "path": "hia/fleet_lease.hepta",

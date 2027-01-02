@@ -547,7 +547,7 @@ def main():
             source_inputs[source_path] = source
             checked = assemble_program(source)
             profile = entry_profile(lock, name, checked.as_dict())
-            owned = owned_profile and name == owned_backend.MODULE
+            owned = owned_profile and name in owned_backend.MODULES
             library = output / f"{name}.so"
             row = {"source_sha256": hashlib.sha256(source).hexdigest(), "core_sha256": checked.sha256,
                    "entry_profile": profile}
@@ -571,9 +571,12 @@ def main():
                 if owned:
                     row["object_inventory"] = inspect_owned_object(obj.read_bytes())
                     row["allocator_profile"] = owned_profile
-                    row["allocation_domain"] = {"maximum_live_payload_bytes": 62984,
+                    row["allocation_domain"] = ({"maximum_live_payload_bytes": 62984,
                         "maximum_seed_allocations": 3, "maximum_step_allocations": 4,
                         "scope": "source bound; allocator bookkeeping and call time measured separately"}
+                        if name == owned_backend.MODULE else
+                        {"maximum_live_payload_bytes": 36720, "maximum_forecast_allocations": 3,
+                         "scope": "source bound; allocator bookkeeping and call time measured separately"})
                 else:
                     row["object_inventory"] = (inspect_scalar_object(obj.read_bytes())
                                                if profile == "u64-pair-to-u64-v1"

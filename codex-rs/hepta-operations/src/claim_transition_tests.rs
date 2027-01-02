@@ -8,8 +8,8 @@ use sqlx::Row;
 
 use crate::DispatchClaim;
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1 as OperationIntentV1;
-use crate::DurableOperationStore;
+use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
+use crate::StandaloneSqliteOperationStore;
 
 #[path = "claim_transition_empty_tests.rs"]
 mod empty_tests;
@@ -20,9 +20,13 @@ enum ClaimKind {
     Next,
 }
 
-async fn setup() -> (tempfile::TempDir, DurableOperationStore, OperationIntentV1) {
+async fn setup() -> (
+    tempfile::TempDir,
+    StandaloneSqliteOperationStore,
+    OperationIntentV1,
+) {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("claims.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("claims.sqlite3"))
         .await
         .expect("open");
     let intent = OperationIntentV1 {
@@ -37,7 +41,7 @@ async fn setup() -> (tempfile::TempDir, DurableOperationStore, OperationIntentV1
     (directory, store, intent)
 }
 
-async fn alter_fixture(store: &DurableOperationStore, statements: &[&'static str]) {
+async fn alter_fixture(store: &StandaloneSqliteOperationStore, statements: &[&'static str]) {
     let mut connection = store.pool.acquire().await.unwrap();
     sqlx::query("PRAGMA ignore_check_constraints = ON")
         .execute(&mut *connection)
@@ -55,7 +59,7 @@ async fn alter_fixture(store: &DurableOperationStore, statements: &[&'static str
         .unwrap();
 }
 
-async fn snapshot(store: &DurableOperationStore) -> Vec<String> {
+async fn snapshot(store: &StandaloneSqliteOperationStore) -> Vec<String> {
     let row = sqlx::query(
         "SELECT quote(l.owner_generation), quote(l.revision), quote(l.writer_fence),
                 quote(l.state), quote(l.updated_at_ms), quote(l.terminal_at_ms),
@@ -72,7 +76,7 @@ async fn snapshot(store: &DurableOperationStore) -> Vec<String> {
 }
 
 async fn claim(
-    store: &DurableOperationStore,
+    store: &StandaloneSqliteOperationStore,
     intent: &OperationIntentV1,
     kind: ClaimKind,
     owner: u64,
@@ -353,9 +357,10 @@ async fn revision_bind_overflow_rolls_back_the_already_updated_outbox() {
         ));
         assert_eq!(snapshot(&store).await, before);
         store.pool.close().await;
-        let reopened = DurableOperationStore::open(&directory.path().join("claims.sqlite3"))
-            .await
-            .expect("reopen after rollback");
+        let reopened =
+            StandaloneSqliteOperationStore::open(&directory.path().join("claims.sqlite3"))
+                .await
+                .expect("reopen after rollback");
         assert_eq!(snapshot(&reopened).await, before);
     }
 }
@@ -400,10 +405,14 @@ async fn renew_revision_bind_failure_rolls_back_outbox_and_preserves_first_updat
             assert!(matches!(result, Err(DurableOperationError::Capacity)));
         }
         assert_eq!(snapshot(&store).await, before);
+        if refuse_first_update {
+            alter_fixture(&store, &["DROP TRIGGER renew_update_refused"]).await;
+        }
         store.pool.close().await;
-        let reopened = DurableOperationStore::open(&directory.path().join("claims.sqlite3"))
-            .await
-            .expect("reopen after failed renew");
+        let reopened =
+            StandaloneSqliteOperationStore::open(&directory.path().join("claims.sqlite3"))
+                .await
+                .expect("reopen after failed renew");
         assert_eq!(snapshot(&reopened).await, before);
         reopened.close().await;
     }

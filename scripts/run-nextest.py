@@ -235,6 +235,9 @@ def graph_free_config_document(document):
             "test-group": text,
             "slow-timeout": slow_timeout,
             "retries": nonnegative,
+            "threads-required": lambda value: (
+                positive(value) or value == "num-test-threads"
+            ),
         }
         return (
             isinstance(value, list)
@@ -378,10 +381,198 @@ def use_scoped_metadata(args, cwd):
     return graph_free_configuration(args, cwd)
 
 
+# This std-only workspace target shares the original proposer source and Cargo
+# profiles without introducing a Neuron -> worker -> Neuron dependency.
+JOINT_HELPER_PACKAGE = "codex-hepta-joint-propose-helper"
+JOINT_HELPER_BINARY = "hepta-joint-propose-qualification"
+MAX_HELPER_METADATA_BYTES = 4 * 1024 * 1024
+
+
+def native_helper_requested(args, cwd):
+    workspace = (Path(__file__).resolve().parents[1] / "codex-rs").resolve()
+    cargo_args = args[: args.index("--") if "--" in args else len(args)]
+    if any(
+        arg.split("=", 1)[0]
+        in {"--help", "-h", "--version", "--archive-file", "--binaries-metadata"}
+        for arg in cargo_args
+    ):
+        return False
+    manifest = None
+    targets = []
+    excluded = []
+    index = 0
+    while index < len(cargo_args):
+        arg = cargo_args[index]
+        if arg in {"--manifest-path", "--target", "--exclude"}:
+            index += 1
+            if index == len(cargo_args) or cargo_args[index].startswith("-"):
+                return False
+            value = cargo_args[index]
+        elif any(
+            arg.startswith(option + "=")
+            for option in ("--manifest-path", "--target", "--exclude")
+        ):
+            arg, value = arg.split("=", 1)
+        else:
+            index += 1
+            continue
+        if arg == "--manifest-path":
+            manifest = (cwd / value).resolve()
+        elif arg == "--target":
+            targets.append(value)
+        else:
+            excluded.append(value)
+        index += 1
+    if manifest is not None:
+        if not manifest.is_relative_to(workspace):
+            return False
+    elif not cwd.resolve().is_relative_to(workspace):
+        return False
+    if targets:
+        # An explicit target JSON may describe Linux; Cargo decides its target.
+        if all(
+            "linux" not in target and not target.endswith(".json") for target in targets
+        ):
+            return False
+    elif not sys.platform.startswith("linux"):
+        return False
+    packages = scoped_packages(args)
+    if not packages and "codex-hepta-neuron" in excluded:
+        return False
+    # Exact unrelated packages cannot run Neuron's unit suite. Opaque package
+    # IDs and globs conservatively build the helper; Cargo still selects tests.
+    return not packages or any(
+        package == "codex-hepta-neuron"
+        or re.fullmatch(r"[A-Za-z0-9_-]+", package) is None
+        for package in packages
+    )
+
+
+def native_helper_build_command(args, workspace):
+    command = [
+        "cargo",
+        "build",
+        "--manifest-path",
+        str(workspace / "Cargo.toml"),
+        "-p",
+        JOINT_HELPER_PACKAGE,
+        "--bin",
+        JOINT_HELPER_BINARY,
+        "--message-format=json-render-diagnostics",
+    ]
+    value_options = {
+        "--jobs": "--jobs",
+        "-j": "-j",
+        "--target": "--target",
+        "--target-dir": "--target-dir",
+        "--cargo-profile": "--profile",
+        "--config": "--config",
+        "--color": "--color",
+        "-Z": "-Z",
+    }
+    cargo_args = args[: args.index("--") if "--" in args else len(args)]
+    profile_selected = False
+    index = 0
+    while index < len(cargo_args):
+        arg = cargo_args[index]
+        option, separator, value = arg.partition("=")
+        if option in value_options:
+            if not separator:
+                index += 1
+                if index == len(cargo_args):
+                    raise ValueError(f"missing value for {arg}")
+                value = cargo_args[index]
+            command.extend([value_options[option], value])
+            profile_selected |= option == "--cargo-profile"
+        elif arg in {"--locked", "--offline", "--frozen", "--release"}:
+            command.append(arg)
+            profile_selected |= arg == "--release"
+        elif arg.startswith("-j") and arg != "-j":
+            command.extend(["-j", arg[2:]])
+        elif arg.startswith("-Z") and arg != "-Z":
+            command.append(arg)
+        index += 1
+    if not profile_selected:
+        command.extend(["--profile", "test"])
+    return command
+
+
+def native_helper_executable(metadata, source):
+    if len(metadata.encode("utf-8")) > MAX_HELPER_METADATA_BYTES:
+        raise ValueError("helper compiler metadata exceeds its bounded size")
+    artifacts = []
+    finished = []
+    for line in metadata.splitlines():
+        if not line.strip():
+            continue
+        message = json.loads(line)
+        if not isinstance(message, dict):
+            raise ValueError("invalid helper compiler message")
+        if message.get("reason") == "build-finished":
+            finished.append(message.get("success") is True)
+        if message.get("reason") != "compiler-artifact":
+            continue
+        target = message.get("target")
+        if not isinstance(target, dict):
+            raise ValueError("invalid helper artifact target")
+        if target.get("name") != JOINT_HELPER_BINARY:
+            continue
+        source_path = target.get("src_path")
+        profile = message.get("profile")
+        if (
+            target.get("kind") != ["bin"]
+            or not isinstance(source_path, str)
+            or not Path(source_path).is_absolute()
+            or Path(source_path).resolve() != source.resolve()
+            or not isinstance(profile, dict)
+            or profile.get("test") is not False
+        ):
+            raise ValueError(
+                "helper artifact does not identify the original binary source"
+            )
+        executable = message.get("executable")
+        if not isinstance(executable, str):
+            raise ValueError("helper compiler artifact has no executable")
+        executable = Path(executable)
+        if not executable.is_absolute() or not executable.is_file():
+            raise ValueError(
+                "helper compiler executable is not an existing absolute file"
+            )
+        artifacts.append(str(executable))
+    if finished != [True] or len(artifacts) != 1:
+        raise ValueError("expected one helper executable from a successful Cargo build")
+    return artifacts[0]
+
+
+def call_nextest(command, args):
+    if not native_helper_requested(args, Path.cwd()):
+        return subprocess.call(command)
+    workspace = Path(__file__).resolve().parents[1] / "codex-rs"
+    source = workspace / "hepta-infer-worker-host/src/bin/hepta-joint-propose.rs"
+    try:
+        build = native_helper_build_command(args, workspace)
+        with tempfile.TemporaryFile(mode="w+t", encoding="utf-8") as output:
+            status = subprocess.call(build, stdout=output)
+            if status:
+                return status
+            output.seek(0)
+            metadata = output.read(MAX_HELPER_METADATA_BYTES + 1)
+        executable = native_helper_executable(metadata, source)
+    except (OSError, ValueError) as error:
+        print(f"hepta-joint-propose build metadata: {error}", file=sys.stderr)
+        return 1
+    environment = os.environ.copy()
+    for prefix in ("CARGO_BIN_EXE_", "NEXTEST_BIN_EXE_"):
+        for binary in ("hepta-joint-propose", JOINT_HELPER_BINARY):
+            for name in (binary, binary.replace("-", "_")):
+                environment[prefix + name] = executable
+    return subprocess.call(command, env=environment)
+
+
 def run(args):
     command = ["cargo", "nextest", "run", "--no-fail-fast", *args]
     if not use_scoped_metadata(args, Path.cwd()):
-        return subprocess.call(command)
+        return call_nextest(command, args)
     metadata_command = ["cargo", "metadata", "--no-deps", "--format-version=1"]
     for index, arg in enumerate(args):
         if arg == "--":
@@ -402,7 +593,7 @@ def run(args):
         if not graph_free_configuration(
             args, Path.cwd(), Path(metadata["workspace_root"])
         ):
-            return subprocess.call(command)
+            return call_nextest(command, args)
         workspace_members = set(metadata["workspace_members"])
         names = {
             p["name"] for p in metadata["packages"] if p["id"] in workspace_members
@@ -410,7 +601,7 @@ def run(args):
         # Cargo package IDs, globs and external dependencies retain Cargo's
         # ordinary selection semantics rather than approximating them here.
         if not all(package in names for package in scoped_packages(args)):
-            return subprocess.call(command)
+            return call_nextest(command, args)
         # Nextest derives its build manifest from the supplied metadata and
         # rejects combining --manifest-path with --cargo-metadata. Keep the
         # original arguments for fallback; remove only this resolved selector.
@@ -427,7 +618,7 @@ def run(args):
         command = ["cargo", "nextest", "run", "--no-fail-fast", *build_args]
         separator = command.index("--") if "--" in command else len(command)
         command[separator:separator] = ["--cargo-metadata", str(metadata_path)]
-        return subprocess.call(command)
+        return call_nextest(command, args)
 
 
 if __name__ == "__main__":

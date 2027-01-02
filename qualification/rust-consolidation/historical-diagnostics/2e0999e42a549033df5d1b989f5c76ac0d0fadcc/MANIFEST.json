@@ -1,0 +1,44 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "2e0999e42a549033df5d1b989f5c76ac0d0fadcc",
+  "source_ref": "fix/hepta-sandbox-host-python3123-metadata-20261028-80ce9e5",
+  "original_parent": "80ce9e5a95e8f2195f82276cddc29068eebc03af",
+  "unique_history": [
+    "2e0999e42a549033df5d1b989f5c76ac0d0fadcc"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "2e0999e42a549033df5d1b989f5c76ac0d0fadcc",
+      "parents": [
+        "80ce9e5a95e8f2195f82276cddc29068eebc03af"
+      ],
+      "message": "fix(ci): retain exact Python 3.12.3 on new host and preserve failed preflight evidence",
+      "raw_sha256": "c49db7be868d9c102aa3b03b586193eec3ea58f0189c3b5d5e3facdbd253e98c",
+      "patch_sha256": "38adcb0f852b988a3c80c3a56d02dee3a18d59d837369ee498d5672d57c8f15a"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-original-sandbox-host-capability.yml",
+      "original_mode": "100644",
+      "original_git_blob": "b2867fe62dc772fbae93cb595fcbd11a9a7fed52",
+      "original_bytes": 5970,
+      "original_sha256": "6fc9fca666ffb9007136b6ed55dd70b891844635ccb7d65c9c394663bc8a9b54",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/2e0999e42a549033df5d1b989f5c76ac0d0fadcc/.github/workflows/hepta-original-sandbox-host-capability.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The original change preserves exact Python 3.12.3 on its two historical Ubuntu images and saves source metadata even after a failed preflight.",
+      "The original read-only workflow observes a bounded distribution sandbox capability; its recorded scope explicitly establishes no current native Rust or product qualification."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}

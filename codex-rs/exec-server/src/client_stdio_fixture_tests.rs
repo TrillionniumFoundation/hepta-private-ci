@@ -1,3 +1,7 @@
+//! A real native child process for stdio JSON-RPC initialization tests.
+//! The constructor dispatch retains the current test executable on every platform
+//! and keeps protocol deadlines independent of shell runtime startup.
+
 use std::collections::HashMap;
 use std::ffi::OsStr;
 use std::io;
@@ -12,7 +16,7 @@ use serde_json::json;
 
 use crate::client_api::StdioExecServerCommand;
 
-const ARGUMENT: &str = "--codex-test-stdio-initialize-fixture";
+pub(crate) const ARGUMENT: &str = "--codex-test-stdio-initialize-fixture";
 const MAX_FRAME_BYTES: usize = 4_096;
 
 pub(crate) fn command() -> anyhow::Result<StdioExecServerCommand> {

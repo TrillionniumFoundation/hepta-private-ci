@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.dev-memory-owner-preparation.v2",
+  "local_root": "/workspace/scratch/fadf42de35d0/dev-memory-current-owner-source",
+  "preparation_root": "/workspace/scratch/fadf42de35d0/dev-memory-current-owner-preparation",
+  "native_execution": false,
+  "tests_status": "NOT_RUN",
+  "bazel_lock_status": "PENDING actual hosted just bazel-lock-update; no dependency change, new Cargo binary metadata must still be verified",
+  "local_validation": {
+    "prior_source_epoch": {
+      "commit": "dcaaca2a2c63c1e254112eae625c6191775d19e7",
+      "fmt_exit_code": 0,
+      "diff_check_exit_code": 0,
+      "local_trees_matched": [
+        "f4f4dae9f966be96674703b542de913a28a6e8a7",
+        "4e58c1717fc854342cac46c7ae9258fcc1ab4c93"
+      ]
+    },
+    "effective_uid_correction": {
+      "fmt": "NOT_RUN after executor loss",
+      "native": "NOT_RUN",
+      "bazel_lock": "NOT_RUN",
+      "required_feature_change": "existing rustix features [\"fs\"] -> [\"fs\", \"process\"]; no new crate"
+    },
+    "later_lock_preparation_local_call": {
+      "function_cell": "g3:754",
+      "result": "exec-server transport disconnected; recovery timed out after 45s",
+      "command_execution_status": "UNKNOWN",
+      "restarted": false
+    },
+    "api_content_hashing": "Pure V8 SHA-256 and Git blob SHA-1 cross-checked against abc known vectors and all seven prior Python-hashed source files"
+  },
+  "boundary": {
+    "actual_consumer": "separate hepta-dev-memory-owner --initialize/--status CLI",
+    "ordinary_agentd_enabled": false,
+    "memory_mutation_permission": false,
+    "network_service": false,
+    "live_capture_rehydration": false,
+    "external_user_consent": false,
+    "training_or_reward": false,
+    "root_rollback_protection": false,
+    "operator_supplies": "owner-private raw configuration and signing key; initial current cut is operator-supplied, not independently verified against a database by this stage",
+    "state_secret": "OS-random stable token remains only in signed mode0600 private current.json; status omits it",
+    "next_stage": "Separate signed Unix service and concrete current-cut consumer; no deserialization of a live observation",
+    "running_effective_uid": "Actual rustix::process::geteuid().as_raw() must equal opened root owner UID before config/key/lock/state access.",
+    "client_uid_check": "Configuration-only separation; no real cross-UID socket request or Memory access has been tested.",
+    "expired_status": "Reopen/status is informational and can inspect an expired lease. No authority grant is emitted."
+  },
+  "stages": [
+    {
+      "stage": "source",
+      "suggested_branch": "feat/dev-memory-owner-state-20261201-fadf",
+      "proposed_pr_base": "a468dec1a7b91e39c82b82f989c292853ce87294",
+      "parent": "dcaaca2a2c63c1e254112eae625c6191775d19e7",
+      "parents": [
+        "dcaaca2a2c63c1e254112eae625c6191775d19e7"
+      ],
+      "base_tree": "f4f4dae9f966be96674703b542de913a28a6e8a7",
+      "commit": "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+      "tree": "dfeb1127043124f8ed5e428a92d15d64469584a5",
+      "entries": [
+        {
+          "path": "codex-rs/hepta-agentd/Cargo.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ec6a50e68e15ce829fba691dd68810be190c2050"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/dev_memory_owner_store.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26826b06d36a0c3efae471738c2276b3cb6a5c02"
+        }
+      ],
+      "complete_entries_from_proposed_pr_base": [
+        {
+          "path": "codex-rs/hepta-agentd/Cargo.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ec6a50e68e15ce829fba691dd68810be190c2050"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/lib.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7af920bd981ce35192fbc2c9fea5ca96a450af9"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/dev_memory_owner.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d0c18627775bf37e326cbc6f30eb635a1902c3e"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/dev_memory_owner_protocol.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7338f7a85274e0bb770b3cf3a180812286001f87"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/dev_memory_owner_store.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26826b06d36a0c3efae471738c2276b3cb6a5c02"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-dev-memory-owner.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "afef7125906e39b2680d5ae28eaa1c58b395bb3a"
+        }
+      ]
+    },
+    {
+      "stage": "physical",
+      "suggested_branch": "test/dev-memory-owner-state-20261201-fadf",
+      "proposed_pr_base": "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+      "parent": "6595a353e047aeaf3e97b4b462c5616afc1ba351",
+      "parents": [
+        "6595a353e047aeaf3e97b4b462c5616afc1ba351",
+        "dd24278b2769fa89569dd4c6e86bfe75688742ee"
+      ],
+      "base_tree": "4e58c1717fc854342cac46c7ae9258fcc1ab4c93",
+      "commit": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "tree": "08a06b7737d3e2a81fac118f05c1a718f57c301b",
+      "entries": [
+        {
+          "path": "codex-rs/hepta-agentd/Cargo.toml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ec6a50e68e15ce829fba691dd68810be190c2050"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/dev_memory_owner_store.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26826b06d36a0c3efae471738c2276b3cb6a5c02"
+        }
+      ],
+      "complete_entries_from_proposed_pr_base": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/dev_memory_current_owner.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "53319cf56b13af4bbb0821eeabaf5de3f23d4cc0"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "preimage": "841dc2cf33debdc38478c1e398de2e820c8a57a7",
+      "git_blob": "ec6a50e68e15ce829fba691dd68810be190c2050",
+      "bytes": 4765,
+      "sha256": "fb46510a80a3e80cfa664e2291fdc2b17b45041efffd3832a83487082f949745"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 14439,
+      "sha256": "11950cfe356636dd1a555111d61fd773961a80a1440c1b587f27c59d4765110b",
+      "git_blob": "f7af920bd981ce35192fbc2c9fea5ca96a450af9",
+      "preimage": "00587820af277cef054ed53735dc1b8266345cfc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dev_memory_owner.rs",
+      "bytes": 2188,
+      "sha256": "2d65a40fde57a69800a49bb50e5fa30fd3010faa493f289c3e7881a4f5ccd535",
+      "git_blob": "7d0c18627775bf37e326cbc6f30eb635a1902c3e",
+      "preimage": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dev_memory_owner_protocol.rs",
+      "bytes": 2618,
+      "sha256": "247862dc72bf7ae4d691f3dd075d71e03af5b3ebe07dbba4bf02f472e519ad3a",
+      "git_blob": "7338f7a85274e0bb770b3cf3a180812286001f87",
+      "preimage": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dev_memory_owner_store.rs",
+      "preimage": null,
+      "git_blob": "26826b06d36a0c3efae471738c2276b3cb6a5c02",
+      "bytes": 10574,
+      "sha256": "1ca12a0ca487aacf3fcb93a02ef68058d3a9164f6bc82989d6b95926216dfb30"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/bin/hepta-dev-memory-owner.rs",
+      "bytes": 983,
+      "sha256": "4a30a6448a4466ecc9fb2bad91a8a35169b16fb531be1b7b2aeee944a23df16a",
+      "git_blob": "afef7125906e39b2680d5ae28eaa1c58b395bb3a",
+      "preimage": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/dev_memory_current_owner.rs",
+      "bytes": 6337,
+      "sha256": "146855385a7fbb6af613fa7a8d8bcdf74be9c3a93a0340848c290ad74637b104",
+      "git_blob": "53319cf56b13af4bbb0821eeabaf5de3f23d4cc0",
+      "preimage": null
+    }
+  ],
+  "local_materialization": "Executor unavailable; local source directory still contains prior A epoch. API Git blobs and commits are authoritative for the effective-UID correction.",
+  "supersedes_manifest_git_blob": "efb757a72d8533e2249725a5cb5126769476746d",
+  "references": [
+    {
+      "repository": "bytecodealliance/rustix",
+      "ref": "v1.1.4",
+      "path": "src/lib.rs",
+      "git_blob": "8d4a5e5216d8648a0512f5b1083e7a6e3e3266e8",
+      "finding": "process module requires process feature"
+    },
+    {
+      "repository": "bytecodealliance/rustix",
+      "ref": "v1.1.4",
+      "path": "src/process/id.rs",
+      "git_blob": "2e9a228fac6798f90bc865f1a8b472b0e2d64a98",
+      "finding": "geteuid returns effective UID"
+    },
+    {
+      "repository": "bytecodealliance/rustix",
+      "ref": "v1.1.4",
+      "path": "src/ugid.rs",
+      "git_blob": "11edb19b30c1b94ec1c992cdf95bac6a818fd3cb",
+      "finding": "Uid::as_raw yields RawUid"
+    },
+    {
+      "repository": "bytecodealliance/rustix",
+      "ref": "v1.1.4",
+      "path": "Cargo.toml",
+      "git_blob": "bfacfeb9506f17e6d490a8b1060d2de0fb163f38",
+      "finding": "process enables existing linux-raw-sys/prctl; must run real lock generation"
+    }
+  ]
+}

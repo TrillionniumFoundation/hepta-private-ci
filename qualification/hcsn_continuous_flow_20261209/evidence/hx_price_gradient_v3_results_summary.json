@@ -1,0 +1,26 @@
+{
+  "version": "full-equity-parameter-gradient-v3",
+  "precision_digits": 80,
+  "implementation": "Forward-mode chain differentiation; no parameter finite differences",
+  "main_cases": 66,
+  "stress_cases": 18,
+  "main_parameter_comparisons": 594,
+  "stress_parameter_comparisons": 162,
+  "max_main_normalized_price_error": 1.0622368400119306e-11,
+  "max_main_normalized_x_derivative_error": 1.8879980349250555e-09,
+  "max_main_normalized_parameter_error": 1.942609539717175e-09,
+  "max_stress_normalized_parameter_error": 6.446246509406618e-11,
+  "max_fixed_V_chain_normalized_error": 2.730364011965597e-13,
+  "wall_seconds": 6.8306059420001475,
+  "source_sha256": {
+    "HX_PRICE_GRADIENT_V3_PROTOCOL.md": "fcf134a0fd5f634c3900cbf02fde6ba2ea746f16effd0e1e246f5643a7a9bdd6",
+    "hx_price_gradient_v3.py": "574c70882f45d8b5adaeb5edc0367754c00e867887b08bebb08512145618bc98",
+    "qualify_hx_price_gradient_v3.py": "2a6473d950663ad66eb5d7847c88f13569100d1b9e8d28772dcccfb09f6fcb93",
+    "hx_exact_reference.py": "076a03c558e1667c4ac68c3f2675b4d14bb056ac01610316018195963664ae18",
+    "verify_hx_stabilization.py": "e668a50514b10bee3cb44fc0c2acc7902c24eeaa20b8bb055958284f51398234"
+  },
+  "all_main_gates_pass": true,
+  "full_result_sha256": "1546e5a10627384e70e3e4d815185c0e2bb2e16f7d2db2fc989723c820f204d7",
+  "full_result_bytes": 467994,
+  "full_arrays_in_delivered_evidence": true
+}

@@ -1,0 +1,132 @@
+{
+  "actual_head_capture_calls": 0,
+  "actual_model_proof_calls": 0,
+  "aggregate_child_cpu_seconds": 6.278098,
+  "aggregate_wall_seconds": 6.480707123875618,
+  "commands": [
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--package",
+        "hepta-laya-act-reachability-native",
+        "--",
+        "--check"
+      ],
+      "cpu_seconds": 0.04801,
+      "exit_code": 0,
+      "index": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "00.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "00.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.06593145709484816
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--all-features"
+      ],
+      "cpu_seconds": 1.8291369999999998,
+      "exact_27_test_summary_verified": true,
+      "exit_code": 0,
+      "index": 1,
+      "stderr": {
+        "bytes": 419,
+        "path": "01.stderr",
+        "sha256": "03ad433c343b81ad30eb1e614a23444788dbd44fb6a5ccb15adfa250a0b54f4b"
+      },
+      "stdout": {
+        "bytes": 2491,
+        "path": "01.stdout",
+        "sha256": "8a932765fe2bd70b96744e018d702ca1cebb0bda602298ae157c14f022734cfa"
+      },
+      "timed_out": false,
+      "wall_seconds": 1.817312209866941
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--no-default-features"
+      ],
+      "cpu_seconds": 0.333097,
+      "exact_27_test_summary_verified": true,
+      "exit_code": 0,
+      "index": 2,
+      "stderr": {
+        "bytes": 238,
+        "path": "02.stderr",
+        "sha256": "4b21664eb73027f20ae03c2da59bdef7ccc3a4f5e7063f855e52f5fb2f1f6208"
+      },
+      "stdout": {
+        "bytes": 2491,
+        "path": "02.stdout",
+        "sha256": "8a932765fe2bd70b96744e018d702ca1cebb0bda602298ae157c14f022734cfa"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.3663251427933574
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cpu_seconds": 4.0678540000000005,
+      "exit_code": 101,
+      "index": 3,
+      "stderr": {
+        "bytes": 2889,
+        "path": "03.stderr",
+        "sha256": "e19027e696de8baf085b3d3aafb0c0b04c2d9adc2e460c1b7c7785e358817c05"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "03.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 4.221860161982477
+    }
+  ],
+  "dependency_pins_verified": true,
+  "error": "AssertionError: failed gate; no automatic retry",
+  "expected_unit_tests": 27,
+  "failed_attempts_preserved": true,
+  "final_aggregate_cost_gate_passed": true,
+  "full_runtime_build_claimed": false,
+  "measurement_scope": "Wall begins at main entry, includes source checks, all complete commands and binary copy. Full owner CPU includes startup/imports. Final result serialization/output excluded; child totals are waited complete processes, including compiler descendants.",
+  "named_source_binding_sha256": "229d72a424a8b13300b1f1906c15282a5faab4c211aa3ace9bd0b827932ed9ab",
+  "neural_forward_calls": 0,
+  "owner_cpu_seconds": 0.04544,
+  "per_process_rlimit_is_not_a_tree_cpu_meter": true,
+  "plan_sha256": "dc87d11809599bd967fdfaeb5291591104f8077af623edc11de2b4b7bec72138",
+  "prior_formatting_and_other_profile_costs_excluded_and_retained_separately": true,
+  "schema": "hepta.act.confidence-cube.offline-build-result.v2",
+  "source_parent_commit": "e2fd68d325ceb783010cfc66ba0e7e74c3c185d7",
+  "status": "FAILED_PRESERVED_NO_RETRY",
+  "toolchain": "1.95.0"
+}

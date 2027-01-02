@@ -9,6 +9,7 @@
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
+use std::path::Path;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
@@ -31,6 +32,10 @@ pub const CELL_SPLIT_SIGNED_TARGET_HOST_EVIDENCE_SCHEMA_V1: &str =
     "hepta.learning.cell-split.target-host-signed-evidence.v1";
 pub const CELL_SPLIT_TARGET_HOST_EVIDENCE_SIGNATURE_ALGORITHM_V1: &str =
     "ed25519-canonical-json-v1";
+pub const CELL_SPLIT_TARGET_HOST_EVIDENCE_STORE_SCHEMA_V1: &str =
+    "hepta.learning.cell-split.target-host-evidence-store.v1";
+pub const CELL_SPLIT_TARGET_HOST_TRUST_POLICY_SCHEMA_V1: &str =
+    "hepta.learning.cell-split.target-host-trust-policy.v1";
 
 const EVIDENCE_SCHEMA: &str = CELL_SPLIT_TARGET_HOST_EVIDENCE_SCHEMA_V1;
 const ENVELOPE_SCHEMA: &str = CELL_SPLIT_SIGNED_TARGET_HOST_EVIDENCE_SCHEMA_V1;
@@ -158,6 +163,70 @@ pub struct CellSplitTargetHostEvidenceTrustPolicyV1 {
     pub observer_keys: BTreeMap<String, VerifyingKey>,
 }
 
+/// JSON transport form for the externally pinned trust policy used by the
+/// target-host evidence ingest command.  The key material is supplied by the
+/// deployment owner; it is never inferred from an evidence envelope.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct CellSplitTargetHostEvidenceTrustPolicyFileV1 {
+    pub schema: String,
+    pub schema_version: u32,
+    pub host_keys: BTreeMap<String, String>,
+    pub observer_keys: BTreeMap<String, String>,
+}
+
+impl CellSplitTargetHostEvidenceTrustPolicyV1 {
+    /// Decode an externally supplied JSON trust policy.  The file contains
+    /// base64 encoded Ed25519 public keys and is intentionally independent of
+    /// the signed evidence envelope.
+    pub fn from_json_bytes(bytes: &[u8]) -> Result<Self, CellSplitTargetHostEvidenceErrorV1> {
+        if bytes.len() > crate::durable::MAX_SMALL_FILE_BYTES {
+            return Err(invalid("target-host trust policy exceeds its read bound"));
+        }
+        let file: CellSplitTargetHostEvidenceTrustPolicyFileV1 = serde_json::from_slice(bytes)?;
+        if file.schema != CELL_SPLIT_TARGET_HOST_TRUST_POLICY_SCHEMA_V1
+            || file.schema_version != 1
+            || file.host_keys.is_empty()
+            || file.observer_keys.is_empty()
+        {
+            return Err(invalid("target-host trust policy header"));
+        }
+        let host_keys = decode_trusted_keys(file.host_keys, "host")?;
+        let observer_keys = decode_trusted_keys(file.observer_keys, "observer")?;
+        Ok(Self {
+            host_keys,
+            observer_keys,
+        })
+    }
+
+    /// Decode a trust policy from a regular file using the same race and
+    /// symlink checks as the durable evidence store.
+    pub fn from_json_file(
+        path: impl AsRef<Path>,
+    ) -> Result<Self, CellSplitTargetHostEvidenceErrorV1> {
+        let bytes =
+            crate::durable::secure_read(path.as_ref(), crate::durable::MAX_SMALL_FILE_BYTES)
+                .map_err(|error| durable_error(error.to_string()))?;
+        Self::from_json_bytes(&bytes)
+    }
+
+    /// Serialize the transport form for deployment tooling that persists an
+    /// externally pinned policy.  This method never creates a signature or a
+    /// production receipt.
+    pub fn to_json_bytes(&self) -> Result<Vec<u8>, CellSplitTargetHostEvidenceErrorV1> {
+        if self.host_keys.is_empty() || self.observer_keys.is_empty() {
+            return Err(invalid("target-host trust policy is empty"));
+        }
+        let file = CellSplitTargetHostEvidenceTrustPolicyFileV1 {
+            schema: CELL_SPLIT_TARGET_HOST_TRUST_POLICY_SCHEMA_V1.to_string(),
+            schema_version: 1,
+            host_keys: encode_trusted_keys(&self.host_keys),
+            observer_keys: encode_trusted_keys(&self.observer_keys),
+        };
+        canonical(&file)
+    }
+}
+
 /// Adapter used by the durable acceptance owner to ingest a report exported by
 /// a real target host.  It carries the externally pinned trust policy and does
 /// not expose a way to elevate the source simulation harness.
@@ -184,6 +253,75 @@ impl CellSplitTargetHostEvidenceAdapterV1 {
         envelope: &CellSplitSignedTargetHostEvidenceV1,
     ) -> Result<CellSplitTargetHostProductionReceiptV1, CellSplitTargetHostEvidenceErrorV1> {
         verify_cell_split_target_host_evidence(envelope, &self.policy)
+    }
+}
+
+/// Durable owner for an already signed target-host evidence envelope.
+///
+/// The owner verifies the envelope against the externally pinned trust policy
+/// before writing it, uses the same private atomic-replace protocol as the
+/// operator acceptance sidecars, and verifies the exact persisted bytes on
+/// reopen.  It deliberately accepts no unsigned payload and never creates a
+/// production receipt from the source simulation harness.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct CellSplitTargetHostEvidenceStoreV1;
+
+impl CellSplitTargetHostEvidenceStoreV1 {
+    /// Verify an evidence byte stream without writing it.  This is the
+    /// command-line ingest/verify path and still issues a receipt only after
+    /// all signed lifecycle checks pass.
+    pub fn verify_bytes(
+        bytes: &[u8],
+        policy: &CellSplitTargetHostEvidenceTrustPolicyV1,
+    ) -> Result<CellSplitTargetHostProductionReceiptV1, CellSplitTargetHostEvidenceErrorV1> {
+        verify_cell_split_target_host_evidence_json(bytes, policy)
+    }
+
+    /// Read an evidence file through the same bounded, no-follow reader used
+    /// by the durable store.  The CLI uses `-` for stdin separately.
+    pub fn read_input(
+        path: impl AsRef<Path>,
+    ) -> Result<Vec<u8>, CellSplitTargetHostEvidenceErrorV1> {
+        crate::durable::secure_read(path.as_ref(), crate::durable::MAX_SMALL_FILE_BYTES)
+            .map_err(|error| durable_error(error.to_string()))
+    }
+
+    pub fn persist(
+        path: impl AsRef<Path>,
+        envelope: &CellSplitSignedTargetHostEvidenceV1,
+        policy: &CellSplitTargetHostEvidenceTrustPolicyV1,
+    ) -> Result<CellSplitTargetHostProductionReceiptV1, CellSplitTargetHostEvidenceErrorV1> {
+        let receipt = verify_cell_split_target_host_evidence(envelope, policy)?;
+        let bytes = envelope.canonical_bytes()?;
+        if bytes.len() > crate::durable::MAX_SMALL_FILE_BYTES {
+            return Err(invalid("target-host evidence exceeds its read bound"));
+        }
+        let path = path.as_ref();
+        let temporary = path.with_extension("target-host-evidence.tmp");
+        crate::durable::write_private_atomic_replace(path, &temporary, &bytes)
+            .map_err(|error| durable_error(error.to_string()))?;
+        Ok(receipt)
+    }
+
+    pub fn reopen(
+        path: impl AsRef<Path>,
+        policy: &CellSplitTargetHostEvidenceTrustPolicyV1,
+    ) -> Result<
+        (
+            CellSplitSignedTargetHostEvidenceV1,
+            CellSplitTargetHostProductionReceiptV1,
+        ),
+        CellSplitTargetHostEvidenceErrorV1,
+    > {
+        let bytes =
+            crate::durable::secure_read(path.as_ref(), crate::durable::MAX_SMALL_FILE_BYTES)
+                .map_err(|error| durable_error(error.to_string()))?;
+        let envelope: CellSplitSignedTargetHostEvidenceV1 = serde_json::from_slice(&bytes)?;
+        if envelope.canonical_bytes()? != bytes {
+            return Err(invalid("stored target-host evidence is not canonical JSON"));
+        }
+        let receipt = verify_cell_split_target_host_evidence(&envelope, policy)?;
+        Ok((envelope, receipt))
     }
 }
 
@@ -348,7 +486,7 @@ impl CellSplitTargetHostEvidenceRecorderV1 {
             || p.target_host_nonce.is_empty()
             || !digest_shape(&p.target_host_attestation_digest)
             || p.parent_generation == 0
-            || p.parent_generation.checked_add(1) != Some(p.child_generation)
+            || p.parent_generation.checked_add(/* rhs */ 1) != Some(p.child_generation)
             || !digest_shape(&p.parent_artifact_digest)
             || !digest_shape(&p.child_artifact_digest)
         {
@@ -386,6 +524,12 @@ impl CellSplitTargetHostEvidenceV1 {
             host_signature,
             observer_signatures,
         })
+    }
+}
+
+impl CellSplitSignedTargetHostEvidenceV1 {
+    pub fn canonical_bytes(&self) -> Result<Vec<u8>, CellSplitTargetHostEvidenceErrorV1> {
+        canonical(self)
     }
 }
 
@@ -478,6 +622,36 @@ fn sign_payload(
     }
 }
 
+fn decode_trusted_keys(
+    encoded: BTreeMap<String, String>,
+    role: &str,
+) -> Result<BTreeMap<String, VerifyingKey>, CellSplitTargetHostEvidenceErrorV1> {
+    let mut decoded = BTreeMap::new();
+    for (signer_id, value) in encoded {
+        if signer_id.is_empty() {
+            return Err(invalid(format!("duplicate or empty {role} signer id")));
+        }
+        let bytes = BASE64
+            .decode(value)
+            .map_err(|_| invalid(format!("malformed {role} verifying key")))?;
+        let bytes: [u8; 32] = bytes
+            .try_into()
+            .map_err(|_| invalid(format!("{role} verifying key must be 32 bytes")))?;
+        let key = VerifyingKey::from_bytes(&bytes)
+            .map_err(|_| invalid(format!("malformed {role} verifying key")))?;
+        if decoded.insert(signer_id, key).is_some() {
+            return Err(invalid(format!("duplicate {role} signer id")));
+        }
+    }
+    Ok(decoded)
+}
+
+fn encode_trusted_keys(keys: &BTreeMap<String, VerifyingKey>) -> BTreeMap<String, String> {
+    keys.iter()
+        .map(|(signer_id, key)| (signer_id.clone(), BASE64.encode(key.to_bytes())))
+        .collect()
+}
+
 fn verify_signature(
     signature: &CellSplitTargetHostSignatureV1,
     expected_key: &VerifyingKey,
@@ -519,7 +693,7 @@ fn replay_payload(
         || payload.target_host_nonce.is_empty()
         || !digest_shape(&payload.target_host_attestation_digest)
         || payload.parent_generation == 0
-        || payload.parent_generation.checked_add(1) != Some(payload.child_generation)
+        || payload.parent_generation.checked_add(/* rhs */ 1) != Some(payload.child_generation)
         || !digest_shape(&payload.parent_artifact_digest)
         || !digest_shape(&payload.child_artifact_digest)
         || payload.events.is_empty()
@@ -709,6 +883,13 @@ fn digest_shape(value: &str) -> bool {
 
 fn invalid(message: impl Into<String>) -> CellSplitTargetHostEvidenceErrorV1 {
     CellSplitTargetHostEvidenceErrorV1::Invalid(message.into())
+}
+
+fn durable_error(message: impl Into<String>) -> CellSplitTargetHostEvidenceErrorV1 {
+    CellSplitTargetHostEvidenceErrorV1::Invalid(format!(
+        "durable evidence store: {}",
+        message.into()
+    ))
 }
 
 #[cfg(test)]

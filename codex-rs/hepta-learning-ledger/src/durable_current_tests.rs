@@ -61,7 +61,7 @@ fn decision(support: &[u8]) -> TestResult<LedgerEvent> {
 }
 
 fn bytes(ledger: &mut DurableLedger) -> TestResult<Vec<u8>> {
-    Ok(ledger.bytes_for_test()?)
+    Ok(ledger.file.qualification_bytes(MAX_BYTES)?)
 }
 
 #[test]

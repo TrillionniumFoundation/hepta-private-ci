@@ -1,0 +1,10 @@
+{
+  "scope":"Historical follow-up after R17. Existing archives have been examined. All training and scaling only on T. No new prospective data.",
+  "clock_rule":"Before feature and quote access within each UTC hour, pick one scheduled four-slot clock minimizing SHA256 of first-r17/<UTC-hour-number>/<millisecond-offset>. Apply also to T. Order by hour and never replace an unavailable slot. Sensitivity to all 120 fixed panel priority lists, holding T frozen.",
+  "action":"At most one exercise per unique UTC hour. Call = +1, Put = -1. Nominal lag 250ms, fee 0.10bp, both quoted spreads included. Stress on fixed decisions for 1/250/1000ms and 0/0.10/0.25/0.50bp. No outcome required for the next hour's prediction.",
+  "training":"T only. Predict clipped net utility of each side; unpriced action maps to -4 for training. Linear ridge n/2 with unpenalized intercept. No validation tuning. Compare direct to 512 full batch gradient steps. Clock, liquidity, and their concatenation. The primary side is higher predicted net utility under concatenation.",
+  "timing":["first available input","first slot at or below T median spread and T median quote age (primary)","first eligible expected utility above the empirical continuation value without future visibility"],
+  "assessment":"All uniquely selected UTC hours including forced waits. Terminal value zero, discount 15/16, utility clipped at +/-4. Missing action scored at both utility bounds, cash only on priced actions. Any missing action prevents passing. Delete zero, one, or two UTC dates. No trading benchmark. Reversing the side and perfect future side are fixed-time diagnostics. Best time with fitted direction and best time with perfect direction may skip exercise and only use priced opportunities.",
+  "fit_control":"Compare same decisions to always Call, always Put, signed reversal and perfect direction. Decompose signed gross, spread, fee, discount, clipping and directional-weight threshold.",
+  "transfer":"Evaluate no future first-action selection. Separate sampling risk from posterior clock priority. No parameter adjustment after H outcomes."
+}

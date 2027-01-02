@@ -165,7 +165,10 @@ async fn route_aware_pool_sanitizes_redirected_failure_logs() {
         disabled_target_url.as_str(),
         "error=",
     ] {
-        assert!(!logs.contains(secret), "logs exposed {secret}:\n{logs}");
+        assert!(
+            !logs.contains(secret),
+            "sensitive fixture data appeared in captured logs"
+        );
     }
 }
 
@@ -209,7 +212,7 @@ fn spawn_failing_listener() -> (std::net::SocketAddr, std::thread::JoinHandle<()
             }
         };
         stream
-            .set_nonblocking(false)
+            .set_nonblocking(/*nonblocking*/ false)
             .expect("failing stream should become blocking");
         stream
             .set_read_timeout(Some(Duration::from_secs(2)))

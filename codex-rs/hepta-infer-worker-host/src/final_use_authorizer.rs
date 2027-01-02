@@ -393,7 +393,7 @@ fn capture_issuer_process_identity(pid: u32) -> Result<IssuerProcessSnapshot> {
     )?));
     let boot_id_sha256 = sha256_bytes(&canonical_proc_text(read_bounded(
         Path::new("/proc/sys/kernel/random/boot_id"),
-        256,
+        /*maximum*/ 256,
     )?));
     let final_stat =
         String::from_utf8(read_bounded(&proc_root.join("stat"), MAX_PROC_TEXT_BYTES)?)?;
@@ -485,7 +485,7 @@ fn read_private_config(path: &Path) -> Result<Vec<u8>> {
     }
     let mut file = std::fs::OpenOptions::new()
         .read(true)
-        .custom_flags(libc::O_NOFOLLOW)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
         .open(path)?;
     let metadata = file.metadata()?;
     let effective_uid = rustix::process::geteuid().as_raw();

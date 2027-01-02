@@ -32,6 +32,8 @@ fn publication(
         sink,
         assignment: assignment(label),
         acknowledgment: Mutex::new(LearningAcknowledgmentState::Pending),
+        dispatch_claimed: AtomicBool::new(false),
+        completed: tokio::sync::Notify::new(),
     }
 }
 

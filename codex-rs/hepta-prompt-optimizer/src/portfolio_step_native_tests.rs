@@ -395,6 +395,7 @@ fn reference_optimize(
         .checked_sub(remaining)
         .ok_or(Error::Arithmetic)?;
     let receipt_digest = digest_receipt(
+        DEFAULT_PORTFOLIO_RECEIPT_DOMAIN,
         &request,
         &selected,
         &decisions,

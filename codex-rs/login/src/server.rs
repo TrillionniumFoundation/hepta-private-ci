@@ -375,9 +375,10 @@ async fn process_request(
             if let Some(error_code) = params.get("error") {
                 let error_description = params.get("error_description").map(String::as_str);
                 let message = oauth_callback_error_message(error_code, error_description);
-                eprintln!("OAuth callback error: {message}");
+                eprintln!(
+                    "OAuth callback returned an error; see the sign-in response for details."
+                );
                 warn!(
-                    error_code,
                     has_error_description = error_description.is_some_and(|s| !s.trim().is_empty()),
                     "oauth callback returned error"
                 );

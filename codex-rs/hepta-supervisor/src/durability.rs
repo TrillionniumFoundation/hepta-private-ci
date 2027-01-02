@@ -1,7 +1,7 @@
 //! Shared durability primitives and qualification-only fault injection.
 //!
 //! Product builds always execute the real filesystem operation. The fault
-//! injector exists only in unit tests or when the explicit `qualification`
+//! state exists only in unit tests or when the explicit `qualification`
 //! feature is enabled; it is thread-local so parallel tests cannot corrupt
 //! unrelated writers.
 
@@ -40,7 +40,9 @@ pub(crate) fn check(component: &str, operation: &str) -> io::Result<()> {
     maybe_fail(&point)
 }
 
-#[cfg(any(test, feature = "qualification"))]
+// Only in-crate tests install synthetic filesystem faults. The separate
+// qualification crash-probe API does not expose this thread-local setter.
+#[cfg(test)]
 pub(crate) fn with_qualification_fault<R>(
     point: impl Into<String>,
     kind: io::ErrorKind,

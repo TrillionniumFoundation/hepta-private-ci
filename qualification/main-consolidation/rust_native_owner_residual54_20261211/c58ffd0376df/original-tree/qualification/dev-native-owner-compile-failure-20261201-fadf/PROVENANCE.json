@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.dev-native-owner.compile-failure-evidence.v1",
+  "evidence_parent": "674d37b241e814ec241f95dc234a355da1db7fe8",
+  "original": {
+    "run": 46708422809,
+    "source": "8378004dc472a8c556829104a23696b08856920d",
+    "tree": "117f18b5693996cea58b0c71b1ce78a7b491af01",
+    "product": "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64",
+    "ubuntu": {
+      "job": 142860912762,
+      "artifact": 15521626541,
+      "path": "ubuntu/ORIGINAL.zip",
+      "bytes": 2261266,
+      "git_blob": "5c78e397d0e4d9c9a10c564182c8626aa17b1de6",
+      "sha256": "1130d3c27327eda2cbe4da48f2476d22f0d5cf3c624698a456675b7902551b2f",
+      "readback": "eeba99746bb5c0fef8e7bb5d8e00ad6062f01a25"
+    },
+    "intel": {
+      "job": 142860912931,
+      "artifact": 15523178764,
+      "path": "intel/ORIGINAL.zip",
+      "bytes": 2260928,
+      "git_blob": "078a5d30b7e108c3d074930c927c9c545bb97c90",
+      "sha256": "c0ffcdd2af895a7d9e14a2caa19139b4ddfe6b3cd103358bc60f3f6b90a68612",
+      "readback": "76174d402b670f94c33a5a39d7176451c3fc1407"
+    },
+    "arm": {
+      "job": 142860912018,
+      "conclusion": "cancelled",
+      "runner_id": 0,
+      "steps": 0,
+      "cause": "UNKNOWN",
+      "native_execution": 0
+    },
+    "shared_outcome": {
+      "archive_members": 561,
+      "manifest_files": 558,
+      "selected_raw_git_sources": 541,
+      "preflight_format_exit": 0,
+      "fixture_build_exit": 101,
+      "error_code": "E0433",
+      "source_location": "hepta-agent-protocol/src/lib.rs:746",
+      "missing_production_dependency": "serde_json",
+      "native_tests_executed": false,
+      "explicit_parents_executed": false,
+      "fix_executed": false,
+      "final_format_executed": false,
+      "qualification_passed": false,
+      "pure_report_controls": 24,
+      "owned_temporary_controls": 8,
+      "temporary_cleanup": true
+    }
+  },
+  "original_readback": {
+    "job": "1a232d9b93e-50d7-685",
+    "exit_code": 0,
+    "reader": "ceb947c022adfb49271754dcbc97490369ed94d6",
+    "source_git_input": {
+      "bytes": 93561,
+      "sha256": "9a597b5c9bc4bcb35f61506175113d02d7a34c4958841deec2066b0fbb970cae",
+      "git_blob": "7515213787caebcbce0a618807a6a992c35e670b"
+    },
+    "all_original_zip_bytes_preserved": true,
+    "archive_code_executions": 0,
+    "native_or_model_executions": 0,
+    "start_response_available_in_recovered_record": false,
+    "complete_original_status_and_output_retained": true
+  },
+  "subsequent_source_changes": {
+    "dependency_fix": "514b657f3cdf0e02632952c194e184a075678982",
+    "positive_composition": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+    "qualification_epoch_2": "674d37b241e814ec241f95dc234a355da1db7fe8",
+    "native_results_included_in_this_evidence": false
+  },
+  "d2_prepublication": {
+    "binding_path": "D2_PREPUBLICATION/BINDING.json",
+    "product": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+    "published_commit": "674d37b241e814ec241f95dc234a355da1db7fe8",
+    "published_tree": "336dcdab2de3afe60c0719dc1f17dd9c637ebaed",
+    "candidate_files_exact_to_published_tree": 9,
+    "original_just_fmt_exit": 0,
+    "original_just_fmt_check_exit": 0,
+    "git_diff_check_exit": 0,
+    "selected_formatter_groups": [],
+    "candidate_bytes_changed": false,
+    "initial_preparation_failure_retained": true,
+    "initial_failure_before_project_fmt": true,
+    "driver_correction": "Disable Python bytecode emission while inspecting exact original formatter scope; preserve the first preparation failure.",
+    "native_executions": 0,
+    "full_repository_format_claimed": false,
+    "candidate_preparation_manifest_git_blob": "88824e82fabe0c977d808aa136ae8ddd47ac0aab"
+  },
+  "source_scope": "541 selected raw source files per original archive checked against the exact fixed Git tree; not a complete transitive dependency or executable distribution.",
+  "scope": {
+    "new_native_executions": 0,
+    "new_model_executions": 0,
+    "archive_code_executions": 0,
+    "memory_write_qualification": false,
+    "training_authority": false,
+    "reward_authority": false
+  }
+}

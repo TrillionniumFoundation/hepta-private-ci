@@ -30,8 +30,8 @@ fn request(candidates: Vec<PlanCandidate>) -> PlanningRequest {
 #[test]
 fn highest_eligible_candidate_is_selected_without_effect_authority() {
     let Ok(receipt) = compose(request(vec![
-        candidate("candidate:a", 10),
-        candidate("candidate:b", 20),
+        candidate("candidate:a", /*score*/ 10),
+        candidate("candidate:b", /*score*/ 20),
     ])) else {
         panic!("planning must succeed");
     };
@@ -42,8 +42,8 @@ fn highest_eligible_candidate_is_selected_without_effect_authority() {
 
 #[test]
 fn hard_veto_is_never_overridden() {
-    let allowed = candidate("candidate:allowed", 10);
-    let mut vetoed = candidate("candidate:vetoed", 100);
+    let allowed = candidate("candidate:allowed", /*score*/ 10);
+    let mut vetoed = candidate("candidate:vetoed", /*score*/ 100);
     vetoed.hard_veto = true;
     let Ok(receipt) = compose(request(vec![vetoed, allowed])) else {
         panic!("planning must succeed");
@@ -56,7 +56,7 @@ fn hard_veto_is_never_overridden() {
 
 #[test]
 fn no_eligible_candidate_abstains() {
-    let mut value = candidate("candidate:a", 10);
+    let mut value = candidate("candidate:a", /*score*/ 10);
     value.legal = false;
     let Ok(receipt) = compose(request(vec![value])) else {
         panic!("planning must succeed");
@@ -69,7 +69,7 @@ fn no_eligible_candidate_abstains() {
 
 #[test]
 fn duplicate_candidate_is_rejected() {
-    let value = candidate("candidate:a", 10);
+    let value = candidate("candidate:a", /*score*/ 10);
     assert_eq!(
         compose(request(vec![value.clone(), value])),
         Err(Error::DuplicateCandidate("candidate:a".to_string()))

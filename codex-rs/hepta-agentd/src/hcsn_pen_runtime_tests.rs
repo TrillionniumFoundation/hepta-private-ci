@@ -43,7 +43,7 @@ async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_
             .expect("raw rows SHA")
     );
     let mut maximum = 0.0_f32;
-    for row in ROWS[12..].chunks_exact(61) {
+    for row in ROWS[12..].as_chunks::<61>().0 {
         let points: [u8; 16] = row[2..18].try_into().expect("raw coordinates");
         let Reply::PenPhasePrediction(output) = fixture
             .handle

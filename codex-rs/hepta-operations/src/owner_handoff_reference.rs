@@ -5,9 +5,9 @@ use codex_hepta_types::StableId;
 use super::DurableOperationError;
 use super::DurableOperationRecord;
 use super::DurableOperationState;
-use super::DurableOperationStore;
 use super::DurableOutboxState;
 use super::OWNER_HANDOFF_UNKNOWN_DIGEST_DOMAIN;
+use super::StandaloneSqliteOperationStore;
 use super::encode_u64;
 use super::ensure_clock_not_behind;
 use super::load_operation_tx;
@@ -17,7 +17,7 @@ use super::now_millis;
 use super::sqlx_error;
 use super::to_i64;
 
-impl DurableOperationStore {
+impl StandaloneSqliteOperationStore {
     pub(super) async fn adopt_unsettled_generation_original(
         &self,
         scope_id: &StableId,

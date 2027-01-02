@@ -539,3 +539,123 @@ fn all_qualification_entrypoints_revalidate_public_configuration() {
         );
     }
 }
+
+struct MismatchedOwner {
+    inner: FixtureOwner,
+    field: usize,
+}
+
+impl RoleQualificationOwnerV1 for MismatchedOwner {
+    fn definition(&self) -> &CellDefinitionV2 {
+        &self.inner.definition
+    }
+
+    fn reload_artifact(
+        &mut self,
+    ) -> Result<RoleQualificationArtifactReceiptV1, RoleQualificationOwnerErrorV1> {
+        self.inner.reload_artifact()
+    }
+
+    fn step(
+        &mut self,
+        input_frontier_digest: Digest32,
+    ) -> Result<CellStepReceiptV1, RoleQualificationOwnerErrorV1> {
+        let mut step = self.inner.step(input_frontier_digest)?;
+        match self.field {
+            0 => step.scope_digest = digest(/*seed*/ 61),
+            1 => step.capability_digest = digest(/*seed*/ 62),
+            _ => {}
+        }
+        Ok(step)
+    }
+
+    fn exercise_fault(
+        &mut self,
+        kind: RoleQualificationFaultKindV1,
+    ) -> Result<RoleQualificationFaultReceiptV1, RoleQualificationOwnerErrorV1> {
+        let mut fault = self.inner.exercise_fault(kind)?;
+        if self.field == 2 {
+            fault.kind = RoleQualificationFaultKindV1::Rollback;
+        }
+        Ok(fault)
+    }
+}
+
+#[test]
+fn harness_rejects_step_scope_and_capability_drift() {
+    let definition = definition();
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    for field in 0..2 {
+        let mut owner = MismatchedOwner {
+            inner: FixtureOwner {
+                definition: definition.clone(),
+            },
+            field,
+        };
+        let result = harness.qualify(
+            &mut owner,
+            digest(/*seed*/ 50),
+            &metric_receipt(&definition),
+            RoleQualificationFaultKindV1::CheckpointRestart,
+            digest(/*seed*/ 51),
+        );
+        assert_eq!(
+            result,
+            Err(RoleQualificationErrorV1::Binding("step receipt"))
+        );
+    }
+}
+
+#[test]
+fn evidence_bundle_rejects_step_scope_and_capability_drift() {
+    let definition = definition();
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut owner = FixtureOwner {
+        definition: definition.clone(),
+    };
+    let artifact = owner.reload_artifact().expect("artifact");
+    let step = owner.step(digest(/*seed*/ 50)).expect("step");
+    let metric = metric_receipt(&definition);
+    let fault = owner
+        .exercise_fault(RoleQualificationFaultKindV1::CheckpointRestart)
+        .expect("fault");
+    harness
+        .evidence_bundle_digest(&artifact, &step, &metric, &fault)
+        .expect("matching records");
+    for field in 0..2 {
+        let mut other = step.clone();
+        if field == 0 {
+            other.scope_digest = digest(/*seed*/ 61);
+        } else {
+            other.capability_digest = digest(/*seed*/ 62);
+        }
+        other.validate().expect("valid step shape");
+        assert_eq!(
+            harness.evidence_bundle_digest(&artifact, &other, &metric, &fault),
+            Err(RoleQualificationErrorV1::Binding("step receipt"))
+        );
+    }
+}
+
+#[test]
+fn harness_rejects_a_different_fault_scenario() {
+    let definition = definition();
+    let harness = RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+    let mut owner = MismatchedOwner {
+        inner: FixtureOwner {
+            definition: definition.clone(),
+        },
+        field: 2,
+    };
+    let result = harness.qualify(
+        &mut owner,
+        digest(/*seed*/ 50),
+        &metric_receipt(&definition),
+        RoleQualificationFaultKindV1::CheckpointRestart,
+        digest(/*seed*/ 51),
+    );
+    assert_eq!(
+        result,
+        Err(RoleQualificationErrorV1::Binding("requested fault kind"))
+    );
+}

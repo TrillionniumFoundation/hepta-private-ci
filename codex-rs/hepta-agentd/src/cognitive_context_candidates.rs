@@ -33,6 +33,7 @@ use crate::ObjectiveMemoryCandidatesV1;
 use crate::ObjectiveMemoryFrontiersV1;
 use crate::ObjectiveMemoryInputIdentityV1;
 use crate::PinnedCognitiveRanker;
+use crate::retrieval_executor::RetrievalBlockingKind;
 
 use super::CognitiveContextError;
 use super::core::map_read_ids_error;
@@ -72,6 +73,7 @@ pub(crate) enum CandidateReadBoundary {
 /// owners after every awaited operation. It is not a caller-supplied provider.
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn read_objective_candidates<F, G>(
+    context_plans: &super::ContextPlanningHostV1,
     store: &CognitiveStore,
     owner: &codex_hepta_contracts::AgentId,
     body_generation: u64,
@@ -80,22 +82,50 @@ pub(crate) async fn read_objective_candidates<F, G>(
     limit: u16,
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
     authority_digest: Option<Digest32>,
+    execution: &crate::NeuralCognitiveExecutionV1,
     revalidate: F,
 ) -> Result<delivery::PlannedObjectiveCandidates, CandidateReadError>
 where
     F: Fn(CandidateReadBoundary) -> G,
     G: Future<Output = Result<(), CandidateReadError>>,
 {
+    let request_work = context_plans.begin_execution(execution);
+    let work = super::core::ContextReadExecution {
+        neural: execution,
+        executor: context_plans.executor(),
+        request: &request_work,
+    };
+    work.checkpoint()?;
     let now = now_seconds()?;
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
-    let policy = current_ranker_policy_digest(ranker, owner, body_generation).await?;
+    let policy = current_ranker_policy_digest(ranker, owner, body_generation, &work).await?;
     revalidate(CandidateReadBoundary::InitialPolicy).await?;
-    let cut = store.lane_c_snapshot(&access, &scope, now).await?;
+    let cut = work
+        .executor
+        .run_async(work.request, {
+            let store = store.clone();
+            let access = access.clone();
+            let scope = scope.clone();
+            async move { store.lane_c_snapshot(&access, &scope, now).await }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     revalidate(CandidateReadBoundary::Snapshot).await?;
-    let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new(query, now))
-        .await?;
+    let observation = work
+        .executor
+        .run_async(work.request, {
+            let store = store.clone();
+            let access = access.clone();
+            let query = query.to_string();
+            async move {
+                store
+                    .observe_memory_retrieval(&access, &RetrievalRequest::new(&query, now))
+                    .await
+            }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     revalidate(CandidateReadBoundary::Observation).await?;
     let observed_count = u16::try_from(observation.candidates().len())
         .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
@@ -173,13 +203,22 @@ where
         let ranker = Arc::clone(ranker);
         let rank_owner = owner.clone();
         let rank_query = query.to_string();
-        let (ranked, ranking) = tokio::task::spawn_blocking(move || {
-            let ranking = ranker.rank(&rank_owner, body_generation, &rank_query, &mut items)?;
-            Ok::<_, String>((items, ranking))
-        })
-        .await
-        .map_err(|_| CognitiveContextError::RankerUnavailable)?
-        .map_err(|_| CognitiveContextError::RankerUnavailable)?;
+        let rank_execution = execution.clone();
+        let (ranked, ranking) = work
+            .executor
+            .run(work.request, RetrievalBlockingKind::Ranker, move |_| {
+                rank_execution.check()?;
+                let ranking = ranker.rank_with_execution(
+                    &rank_owner,
+                    body_generation,
+                    &rank_query,
+                    &mut items,
+                    &rank_execution,
+                )?;
+                Ok::<_, String>((items, ranking))
+            })
+            .await
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?;
         if Some(ranking.policy_digest) != policy {
             return Err(CognitiveContextError::RankerUnavailable.into());
         }
@@ -198,9 +237,20 @@ where
                 })
         })
         .collect::<Result<Vec<_>, _>>()?;
-    let statuses = store
-        .revalidate_memory_candidates(&access, &ordered, now_seconds()?)
-        .await?;
+    let revalidation_now = now_seconds()?;
+    let statuses = work
+        .executor
+        .run_async(work.request, {
+            let store = store.clone();
+            let access = access.clone();
+            async move {
+                store
+                    .revalidate_memory_candidates(&access, &ordered, revalidation_now)
+                    .await
+            }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     revalidate(CandidateReadBoundary::Materialization).await?;
     if statuses.len() != items.len() {
         return Err(CognitiveStoreError::Corrupt(
@@ -309,14 +359,27 @@ where
         )
         .into());
     }
-    store
-        .revalidate_lane_c_snapshot(&access, &scope, &cut, now_seconds()?)
-        .await?;
+    let revalidation_now = now_seconds()?;
+    work.executor
+        .run_async(work.request, {
+            let store = store.clone();
+            let access = access.clone();
+            let scope = scope.clone();
+            let cut = cut.clone();
+            async move {
+                store
+                    .revalidate_lane_c_snapshot(&access, &scope, &cut, revalidation_now)
+                    .await
+            }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     revalidate(CandidateReadBoundary::FinalSnapshot).await?;
-    if current_ranker_policy_digest(ranker, owner, body_generation).await? != policy {
+    if current_ranker_policy_digest(ranker, owner, body_generation, &work).await? != policy {
         return Err(CognitiveContextError::RankerUnavailable.into());
     }
     revalidate(CandidateReadBoundary::FinalPolicy).await?;
+    work.checkpoint()?;
     delivery::plan_verified_delivery(
         response,
         owner,

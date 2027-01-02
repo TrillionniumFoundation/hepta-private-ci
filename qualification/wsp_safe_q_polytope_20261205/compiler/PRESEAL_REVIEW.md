@@ -1,0 +1,11 @@
+# Review before the single compiler execution
+
+The independent research agent statically reviewed THEOREM.md, PROTOCOL_DRAFT.md and PARAMETER_DOMAIN_DRAFT.json without running retained data or modifying this directory. It found no mathematical blocker in baseline-advantage safety, reverse-DAG policy improvement, unsafe-vs-baseline score constraints, fixed-terminal lexical ties, root-target dominance, or the coefficient17/2^-35 roundoff bound. It requested explicit legality, probability-simplex, source/hidden and native-versus-external-proof gates; these are preserved.
+
+The same agent then read safe_algebra.py and compile_once.py without execution. It verified the 49-coordinate Q row blocks and model payload indices, opponent-minus-winner inequality direction, exact F64 matrix coefficients, one-sided RHS conversion, internal2delta versus finaldelta, and protected model domains. Its state-hash naming suggestion was applied: canonical_state_json_sha256 is explicitly a Python canonical-JSON identity and is not represented as native b49::full_key hashing. Native dispatch requires the exact accepted status and eligible_for_native; ordinary process success does not qualify a candidate.
+
+Preparation also caught a source-identity mismatch before any final seal or data enumeration: the early draft referenced pre-format feature source8c7b..., while the actual feature extraction freeze binds post-format implementation052673.... The constant was corrected to the actual execution identity and a result-freeze/source-identity linkage check was added. No failed scientific run or source substitution is hidden by this correction; none had started.
+
+Final preparation added actual predecessor-audit SHA/status verification, NPZ flush/fsync, and failure propagation from every input-recheck exit path. The complete numerical solver output and exact final residuals are retained. Seven fixed pure-algebra control categories passed once under CONTROL_PLAN.json; no actual model, retained graph or optimizer was accessed by those controls.
+
+This review is static plus the identified algebra controls. It is not a claim that the safe polytope is feasible, that native qualification succeeded, or that a new model has been adopted.

@@ -46,6 +46,102 @@ pub struct PublicationFixture {
 }
 
 impl PublicationFixture {
+    /// Exercise the same signed owner with a complete Parameters V2 manifest.
+    /// Independent fixture head authority previews the actual owner transition.
+    #[allow(
+        dead_code,
+        reason = "shared fixture is also included by tabular-only tests"
+    )]
+    pub fn parameter_request(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        manifest: LearningArtifactManifestV2,
+        payload: Vec<u8>,
+        sequence: u64,
+    ) -> LearningArtifactPublishRequestV1 {
+        let operation_id = manifest.artifact_id.clone();
+        let predecessor = owner.registry().snapshot().head_digest;
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            owner.withdrawal_registry(),
+            owner.withdrawal_registry().head_digest(),
+            manifest,
+            /*now*/ 50,
+        )
+        .fixture();
+        let preview = ArtifactPublicationTransactionV1::begin(
+            operation_id.clone(),
+            admission.clone(),
+            owner.withdrawal_registry(),
+            owner.registry(),
+            predecessor,
+            /*now*/ 50,
+        )
+        .fixture();
+        let authority = LearningArtifactOwnerHost::open(
+            self.directory
+                .path()
+                .join(format!("qualification-preview-{sequence}")),
+            self.config.trust.clone(),
+            self.config.writer_lease.clone(),
+            /*now*/ 50,
+        )
+        .fixture();
+        let mut staged = owner.registry().clone();
+        authority
+            .stage_compatibility_registration(&preview, &mut staged, /*now*/ 50)
+            .fixture();
+        let mut signed = SignedCurrentArtifactHeadV1 {
+            withdrawal_scope_digest: self.config.trust.withdrawal_scope_digest,
+            binding: self.config.storage_binding,
+            witness: RegistryHeadWitnessV1 {
+                registry_id: self.config.trust.registry_id.clone(),
+                generation: Generation::new(sequence).fixture(),
+                head_digest: staged.snapshot().head_digest,
+                predecessor_head_digest: predecessor,
+                authority_epoch: 1,
+                signer_id: id("owner-authority"),
+                signing_key_digest: Digest32::of_bytes(&self.key.verifying_key().to_bytes()),
+                issued_at: 50,
+                expires_at: 1_000,
+            },
+            signature: [0; 64],
+        };
+        signed.signature = self.key.sign(&signed.signing_bytes()).to_bytes();
+        LearningArtifactPublishRequestV1 {
+            operation_id,
+            admission,
+            payload,
+            signed_current_head: signed,
+            expected_registry_predecessor_head: predecessor,
+            now: 50,
+        }
+    }
+
+    #[allow(
+        dead_code,
+        reason = "shared fixture is also included by tabular-only tests"
+    )]
+    pub fn parameter_files(
+        &self,
+        owner: &LearningArtifactOwnerService,
+        request: &LearningArtifactPublishRequestV1,
+    ) -> (File, File) {
+        let receipt = owner.current_registry_view(/*now*/ 50).fixture().receipt();
+        let manifest = &request.admission.validated_manifest.manifest;
+        (
+            File::open(self.directory.path().join("registries").join(format!(
+                "{}-{}.snapshot",
+                receipt.head_digest, receipt.file_digest,
+            )))
+            .fixture(),
+            File::open(self.directory.path().join("payloads").join(format!(
+                "{}-{}.bin",
+                manifest.artifact_id, manifest.bytes_digest,
+            )))
+            .fixture(),
+        )
+    }
+
     pub fn new(producer_id: StableId) -> Self {
         let directory = tempfile::tempdir().fixture();
         let key = SigningKey::from_bytes(&[9; 32]);
@@ -67,7 +163,7 @@ impl PublicationFixture {
         let trust = ArtifactOwnerTrustV1 {
             registry_id: id("learning-artifacts"),
             withdrawal_scope_digest: scope,
-            minimum_registry_generation: Generation::new(1).fixture(),
+            minimum_registry_generation: Generation::new(/*value*/ 1).fixture(),
             genesis_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             writer_signers: vec![signer.clone()],
@@ -140,7 +236,7 @@ impl PublicationFixture {
                 created_at: 50,
                 expires_at: 500,
             },
-            50,
+            /*now*/ 50,
         )
         .fixture();
         let predecessor = owner.registry().snapshot().head_digest;
@@ -151,7 +247,7 @@ impl PublicationFixture {
             owner.withdrawal_registry(),
             owner.registry(),
             predecessor,
-            50,
+            /*now*/ 50,
         )
         .fixture();
         // Independent head authority computes the existing documented registry
@@ -183,7 +279,7 @@ impl PublicationFixture {
             binding: self.config.storage_binding,
             witness: RegistryHeadWitnessV1 {
                 registry_id: self.config.trust.registry_id.clone(),
-                generation: Generation::new(1).fixture(),
+                generation: Generation::new(/*value*/ 1).fixture(),
                 head_digest: staged.snapshot().head_digest,
                 predecessor_head_digest: predecessor,
                 authority_epoch: 1,
@@ -210,7 +306,7 @@ impl PublicationFixture {
         owner: &LearningArtifactOwnerService,
         artifact: &TabularOperatorArtifactV1,
     ) -> (File, File) {
-        let view = owner.current_registry_view(50).fixture();
+        let view = owner.current_registry_view(/*now*/ 50).fixture();
         let receipt = view.receipt();
         let snapshot = self.directory.path().join("registries").join(format!(
             "{}-{}.snapshot",

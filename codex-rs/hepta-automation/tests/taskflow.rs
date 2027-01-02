@@ -82,7 +82,7 @@ fn fence(owner_id: &str, generation: u64) -> TaskFlowFence {
     TaskFlowFence::new(
         AgentId::parse(AGENT_ID).expect("agent id"),
         owner_id,
-        1,
+        /*owner_epoch*/ 1,
         generation,
         format!("fence-{owner_id}-{generation}"),
     )
@@ -108,7 +108,7 @@ async fn inspection_pool(fixture: &Fixture, store: &AutomationStore) -> sqlx::Sq
 fn invalid_graph_and_effect_contract_fail_closed() {
     let cycle = TaskFlowDefinition::new(
         "cycle",
-        1,
+        /*version*/ 1,
         "entry",
         vec![
             TaskFlowNodeSpec::new("entry", TaskFlowNodeKind::Activity),
@@ -127,7 +127,7 @@ fn invalid_graph_and_effect_contract_fail_closed() {
 
     let missing_effect_contract = TaskFlowDefinition::new(
         "effect",
-        1,
+        /*version*/ 1,
         "effect",
         vec![
             TaskFlowNodeSpec::new("effect", TaskFlowNodeKind::Effect),
@@ -151,16 +151,16 @@ fn invalid_graph_and_effect_contract_fail_closed() {
 async fn definition_registration_is_idempotent_and_generation_scoped() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let first = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let first = definition(/*version*/ 1);
 
     let receipt = store
-        .register_taskflow_definition(&first, &owner, 10)
+        .register_taskflow_definition(&first, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     assert!(receipt.inserted);
     let replay = store
-        .register_taskflow_definition(&first, &owner, 11)
+        .register_taskflow_definition(&first, &owner, /*registered_at_ms*/ 11)
         .await
         .expect("replay definition");
     assert!(!replay.inserted);
@@ -168,10 +168,10 @@ async fn definition_registration_is_idempotent_and_generation_scoped() {
 
     // A generation may register more than one workflow/version.  Only a
     // strictly older generation is stale.
-    let second = definition(2);
+    let second = definition(/*version*/ 2);
     assert!(
         store
-            .register_taskflow_definition(&second, &owner, 12)
+            .register_taskflow_definition(&second, &owner, /*registered_at_ms*/ 12)
             .await
             .expect("register second version")
             .inserted
@@ -179,7 +179,7 @@ async fn definition_registration_is_idempotent_and_generation_scoped() {
 
     let altered = TaskFlowDefinition::new(
         "memory-review",
-        1,
+        /*version*/ 1,
         "work",
         vec![
             TaskFlowNodeSpec::new("work", TaskFlowNodeKind::Activity),
@@ -196,7 +196,7 @@ async fn definition_registration_is_idempotent_and_generation_scoped() {
     .expect("altered definition");
     assert!(matches!(
         store
-            .register_taskflow_definition(&altered, &owner, 13)
+            .register_taskflow_definition(&altered, &owner, /*registered_at_ms*/ 13)
             .await,
         Err(TaskFlowError::Conflict(_))
     ));
@@ -206,10 +206,10 @@ async fn definition_registration_is_idempotent_and_generation_scoped() {
 async fn run_lifecycle_is_fenced_and_command_deduplicated() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     let created = store
@@ -219,12 +219,14 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-1", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-1", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     assert_eq!(claimed.state, TaskFlowRunState::Queued);
@@ -236,7 +238,7 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
         owner.clone(),
         claimed.revision,
         TaskFlowTransition::Start,
-        21,
+        /*now_ms*/ 21,
     )
     .expect("start command");
     let started = store
@@ -259,7 +261,7 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
         TaskFlowTransition::Fail {
             reason: "different bytes".to_string(),
         },
-        22,
+        /*now_ms*/ 22,
     )
     .expect("reused command");
     assert!(matches!(
@@ -270,12 +272,12 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
     let stale = TaskFlowCommand::new(
         "run-1",
         "command-stale",
-        fence("foreign-owner", 1),
+        fence("foreign-owner", /*generation*/ 1),
         started.revision,
         TaskFlowTransition::Fail {
             reason: "must not apply".to_string(),
         },
-        22,
+        /*now_ms*/ 22,
     )
     .expect("stale command");
     assert!(matches!(
@@ -292,7 +294,7 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
             token: "wait-1".to_string(),
             resume_node: Some("success".to_string()),
         },
-        23,
+        /*now_ms*/ 23,
     )
     .expect("wait command");
     let waiting = store.apply_taskflow_command(&wait).await.expect("wait run");
@@ -305,7 +307,7 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
         TaskFlowTransition::Resume {
             token: "wait-1".to_string(),
         },
-        24,
+        /*now_ms*/ 24,
     )
     .expect("resume command");
     let running = store
@@ -321,7 +323,7 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
         TaskFlowTransition::Cancel {
             reason: "operator requested".to_string(),
         },
-        25,
+        /*now_ms*/ 25,
     )
     .expect("cancel command");
     let cancelled = store
@@ -344,25 +346,30 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
 async fn indeterminate_requires_explicit_receipt_reconcile() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
         .create_taskflow_run(
             "run-indeterminate",
             &definition.workflow_id,
-            1,
+            /*workflow_version*/ 1,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-indeterminate", &owner, 20, 10)
+        .claim_taskflow_run(
+            "run-indeterminate",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 10,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -373,7 +380,7 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
                 owner.clone(),
                 claimed.revision,
                 TaskFlowTransition::Start,
-                21,
+                /*now_ms*/ 21,
             )
             .expect("start command"),
         )
@@ -389,7 +396,7 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
                 TaskFlowTransition::Indeterminate {
                     reason: "crash-after-send".to_string(),
                 },
-                22,
+                /*now_ms*/ 22,
             )
             .expect("indeterminate command"),
         )
@@ -398,7 +405,12 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
     assert_eq!(indeterminate.state, TaskFlowRunState::Indeterminate);
     assert!(matches!(
         store
-            .claim_taskflow_run("run-indeterminate", &fence("owner-a", 2), 23, 10)
+            .claim_taskflow_run(
+                "run-indeterminate",
+                &fence("owner-a", /*generation*/ 2),
+                /*now_ms*/ 23,
+                /*lease_duration_ms*/ 10
+            )
             .await,
         Err(TaskFlowError::Conflict(_))
     ));
@@ -416,7 +428,7 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
                     receipt_digest: Sha256Digest::for_bytes(b"provider-status-receipt"),
                     outcome: TaskFlowReconcileOutcome::Succeeded,
                 },
-                100,
+                /*now_ms*/ 100,
             )
             .expect("reconcile command"),
         )
@@ -429,25 +441,30 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
 async fn invalid_transition_does_not_advance_projection_or_event_tail() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     let run = store
         .create_taskflow_run(
             "run-invalid",
             "memory-review",
-            1,
+            /*workflow_version*/ 1,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-invalid", &owner, 20, 100)
+        .claim_taskflow_run(
+            "run-invalid",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 100,
+        )
         .await
         .expect("claim run");
     let before = store
@@ -465,7 +482,7 @@ async fn invalid_transition_does_not_advance_projection_or_event_tail() {
             token: String::new(),
             resume_node: None,
         },
-        21,
+        /*now_ms*/ 21,
     )
     .expect("command envelope");
     assert!(matches!(
@@ -484,10 +501,10 @@ async fn invalid_transition_does_not_advance_projection_or_event_tail() {
 async fn command_writer_enforces_graph_resume_target_and_advances_current_node() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -497,12 +514,17 @@ async fn command_writer_enforces_graph_resume_target_and_advances_current_node()
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-graph-writer", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-graph-writer",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -513,7 +535,7 @@ async fn command_writer_enforces_graph_resume_target_and_advances_current_node()
                 owner.clone(),
                 claimed.revision,
                 TaskFlowTransition::Start,
-                21,
+                /*now_ms*/ 21,
             )
             .expect("start command"),
         )
@@ -529,7 +551,7 @@ async fn command_writer_enforces_graph_resume_target_and_advances_current_node()
             token: "invalid-target".to_string(),
             resume_node: Some("detached".to_string()),
         },
-        22,
+        /*now_ms*/ 22,
     )
     .expect("invalid target command envelope");
     assert!(matches!(
@@ -557,7 +579,7 @@ async fn command_writer_enforces_graph_resume_target_and_advances_current_node()
                     token: "valid-target".to_string(),
                     resume_node: Some("success".to_string()),
                 },
-                23,
+                /*now_ms*/ 23,
             )
             .expect("valid wait command"),
         )
@@ -585,10 +607,10 @@ async fn command_writer_enforces_graph_resume_target_and_advances_current_node()
 async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     let created = store
@@ -598,12 +620,17 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-corrupt-events", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-corrupt-events",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     assert_eq!(claimed.revision, created.revision + 1);
@@ -642,7 +669,7 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            11,
+            /*created_at_ms*/ 11,
         )
         .await;
     assert!(matches!(
@@ -652,7 +679,12 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
     ));
 
     let replay_claim = store
-        .claim_taskflow_run("run-corrupt-events", &owner, 21, 1_000)
+        .claim_taskflow_run(
+            "run-corrupt-events",
+            &owner,
+            /*now_ms*/ 21,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await;
     assert!(matches!(
         replay_claim,
@@ -666,7 +698,7 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
         owner,
         claimed.revision,
         TaskFlowTransition::Start,
-        22,
+        /*now_ms*/ 22,
     )
     .expect("start command");
     let append_attempt = store.apply_taskflow_command(&command).await;
@@ -699,10 +731,10 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
 async fn taskflow_read_rejects_tampered_event_history() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -712,12 +744,17 @@ async fn taskflow_read_rejects_tampered_event_history() {
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-read-tamper", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-read-tamper",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
 
@@ -753,10 +790,10 @@ async fn taskflow_read_rejects_tampered_event_history() {
 async fn automation_opener_rejects_foreign_taskflow_rows() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     let pool = inspection_pool(&fixture, &store).await;
@@ -790,10 +827,10 @@ async fn automation_opener_rejects_foreign_taskflow_rows() {
 async fn automation_opener_rejects_uncomputed_persisted_definition_digest() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
 
@@ -836,10 +873,10 @@ async fn automation_opener_rejects_uncomputed_persisted_definition_digest() {
 async fn automation_opener_rejects_tampered_taskflow_event_history() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -849,12 +886,17 @@ async fn automation_opener_rejects_tampered_taskflow_event_history() {
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-opener-tamper", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-opener-tamper",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let pool = inspection_pool(&fixture, &store).await;
@@ -885,10 +927,10 @@ async fn automation_opener_rejects_tampered_taskflow_event_history() {
 async fn automation_opener_rejects_taskflow_event_generation_drift() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -898,12 +940,17 @@ async fn automation_opener_rejects_taskflow_event_generation_drift() {
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-generation-drift", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-generation-drift",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let pool = inspection_pool(&fixture, &store).await;
@@ -933,10 +980,10 @@ async fn automation_opener_rejects_taskflow_event_generation_drift() {
 async fn automation_opener_rejects_hash_valid_taskflow_event_fence_tamper() {
     let fixture = Fixture::new();
     let store = open_store(&fixture).await;
-    let owner = fence("owner-a", 1);
-    let definition = definition(1);
+    let owner = fence("owner-a", /*generation*/ 1);
+    let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -946,12 +993,17 @@ async fn automation_opener_rejects_hash_valid_taskflow_event_fence_tamper() {
             definition.version,
             definition.definition_digest(),
             "thread-1",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-fence-tamper", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "run-fence-tamper",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
 

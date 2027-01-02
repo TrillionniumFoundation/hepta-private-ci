@@ -27,6 +27,7 @@ fn record(
 ) -> RunRecord {
     RunRecord {
         approved_memory_input: None,
+        incarnation: 1,
         snapshot: RunSnapshot {
             run_id: "run:context".to_string(),
             request_digest: "1".repeat(64),

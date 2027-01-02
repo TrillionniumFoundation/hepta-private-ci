@@ -60,13 +60,11 @@ fn registry() -> ArtifactRegistry {
     registry
 }
 
-fn root(label: &str) -> std::path::PathBuf {
-    let root = std::env::temp_dir().join(format!(
-        "hepta-plasticity-owner-{label}-{}",
-        std::process::id()
-    ));
-    std::fs::create_dir_all(&root).expect("root");
-    root
+fn root(label: &str) -> tempfile::TempDir {
+    tempfile::Builder::new()
+        .prefix(label)
+        .tempdir()
+        .expect("private test root")
 }
 
 #[test]
@@ -92,7 +90,7 @@ fn materialize_retain_quarantine_and_rollback_bind_exact_candidate_bytes() {
         .materialize(
             &mut registry,
             &cas,
-            &root,
+            root.path(),
             "candidate.bin",
             payload,
             None,
@@ -187,7 +185,7 @@ fn materialize_retain_quarantine_and_rollback_bind_exact_candidate_bytes() {
     assert_eq!(rollback.predecessor_id, id("plasticity.parent"));
     assert!(registry.is_eligible(&id("plasticity.parent")));
     assert!(!registry.is_eligible(&id("plasticity.candidate")));
-    let _ = std::fs::remove_dir_all(root);
+    root.close().expect("cleanup");
 }
 
 #[test]
@@ -212,7 +210,7 @@ fn failed_payload_does_not_commit_registry_and_producer_cannot_evaluate() {
     let result = owner.materialize(
         &mut registry,
         &cas,
-        &root,
+        root.path(),
         "candidate.bin",
         b"wrong-payload",
         None,
@@ -225,5 +223,58 @@ fn failed_payload_does_not_commit_registry_and_producer_cannot_evaluate() {
         owner.retain(&registry, id("plasticity.producer"), digest("evidence")),
         Err(PlasticityCandidateOwnerErrorV1::EvaluatorIsProducer)
     );
-    let _ = std::fs::remove_dir_all(root);
+    root.close().expect("cleanup");
+}
+
+#[test]
+fn materialization_and_local_retention_keep_exact_payload_and_candidate_state() {
+    let payload = b"ordinary-plasticity-candidate";
+    let mut registry = registry();
+    let mut owner = PlasticityCandidateOwnerV1::begin(
+        id("plasticity.operation.ordinary"),
+        id("plasticity.producer"),
+        id("plasticity.evaluator"),
+        candidate(payload),
+        registry.snapshot().head_digest,
+    )
+    .expect("begin");
+    let cas = ArtifactCasOwnerV1::new(
+        id("plasticity.cas-owner.ordinary"),
+        SigningKey::from_bytes(&[73; 32]),
+    )
+    .expect("cas owner");
+    let root = root("ordinary-plasticity");
+    let materialized = owner
+        .materialize(
+            &mut registry,
+            &cas,
+            root.path(),
+            "candidate.bin",
+            payload,
+            None,
+            None,
+        )
+        .expect("exact materialization");
+    let registered = registry.snapshot();
+    assert_eq!(materialized.receipt_digest, materialized.content_digest());
+    assert_eq!(materialized.artifact_digest, Digest32::of_bytes(payload));
+    assert_eq!(
+        std::fs::read(root.path().join("candidate.bin")).expect("actual payload"),
+        payload.to_vec()
+    );
+    let retained = owner
+        .retain(
+            &registry,
+            id("plasticity.evaluator"),
+            digest("ordinary-local-evidence"),
+        )
+        .expect("local retain record");
+    assert_eq!(retained.receipt_digest, retained.content_digest());
+    assert_eq!(registry.snapshot(), registered);
+    assert_eq!(
+        registry.state(&id("plasticity.candidate")),
+        Some(ArtifactState::Candidate)
+    );
+    assert_eq!(owner.phase(), PlasticityCandidatePhaseV1::Retained);
+    root.close().expect("cleanup");
 }

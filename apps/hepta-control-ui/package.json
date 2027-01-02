@@ -1,8 +1,37 @@
 {
   "name": "@hepta/control-ui",
+  "version": "0.2.0",
   "private": true,
+  "description": "Robrix-derived Rust/Makepad chat UI for Hepta",
   "type": "module",
+  "files": [
+    "dist/",
+    "README.md",
+    "rust/robrix-ui/UPSTREAM.json"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "test": "node --test"
-  }
+    "build": "node tools/build.mjs",
+    "check": "npm run lint && npm run test:robrix:rust && npm test && npm run test:rust && npm run build && npm run test:tooling && npm run test:python",
+    "lint": "cargo +1.99.0 clippy --locked --manifest-path rust/Cargo.toml -p hepta-robrix-ui --target wasm32-unknown-unknown -- -D warnings",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test --config=playwright.robrix.config.mjs",
+    "dev": "node tools/build.mjs && node tools/serve-robrix.mjs",
+    "start": "node tools/serve-robrix.mjs",
+    "test:robrix": "playwright test --config=playwright.robrix.config.mjs",
+    "desktop": "python3 tools/run-desktop.py",
+    "prepare:fonts": "python3 tools/prepare-fonts.py",
+    "product": "python3 tools/run-product.py",
+    "test:robrix:rust": "rustup run 1.99.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml -p hepta-control-core -p hepta-robrix-ui --no-default-features --lib --retries 0",
+    "test:rust": "rustup run 1.99.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml --workspace --all-targets --retries 0",
+    "test:tooling": "node --test test/hold-owner-response-normal.test.mjs test/hold-owner-response.test.mjs test/font-diagnostic-browser-identity.test.mjs test/workspace-patch-relocation.test.mjs test/artifact-lifetime.test.mjs",
+    "test:python": "python3 test/test_group_robrix_evidence.py && python3 test/test_native_composition_junit.py"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0"
+  },
+  "exports": {}
 }

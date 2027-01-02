@@ -9,6 +9,7 @@ pub(super) enum PersistSessionIoStage {
     TemporaryCreate,
     TemporaryWrite,
     TemporarySync,
+    PublishSyncedFile,
     #[cfg(unix)]
     PublishRename,
     #[cfg(unix)]

@@ -1,0 +1,48 @@
+{
+  "schema": "hcsn_forest_shared_budget_frozen_v3",
+  "status": "failed",
+  "started_utc": "2027-01-02T09:20:43.242420+00:00",
+  "finished_utc": "2027-01-02T09:20:44.908686+00:00",
+  "wall_seconds": 1.6662627620098647,
+  "cpu_seconds": 1.6658159850000005,
+  "counts": {
+    "candidate_evaluations": 31,
+    "old_enumerator_evaluations": 29,
+    "independent_enumerations": 29,
+    "independent_uncapped_transfers": 0,
+    "assertions": 1876,
+    "training_updates": 0,
+    "task_episodes": 0
+  },
+  "error": {
+    "type": "NameError",
+    "message": "name 'probability' is not defined",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/4ef88f28e972/repo/tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/qualify.py\", line 117, in qualify\n    b=reference.path_reference(case['problem'],fit['dual'])\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4ef88f28e972/repo/tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/independent_reference.py\", line 367, in path_reference\n    good_base += probability*base_factor\n                 ^^^^^^^^^^^\nNameError: name 'probability' is not defined\n"
+  },
+  "source_sha256": {
+    "budget_messages.py": "8816306fbc60bb81ebe223bc8bfe9f1daa6984af18a9612defff1d8e2756068a",
+    "forest_budget_feedback.py": "11e4c0b3b04d12eb037214b4b2ce5def8f0b74562d86f52e7579b6a5dbc2121d",
+    "count_potential.py": "42c5a7ad242649a1b4cc212bdef1f7585820af180d078e17cdb73e4631165546",
+    "entropy_control.py": "241a63496ae962724be3568aacfdb91ad10b4e9782b610c2f9ea3157e13b7abb",
+    "fixed_budget_feedback.py": "e75cd4c0891d7c54b4720b02388dc25b0941f1e89bab33e17bc96311d9a6bbbe",
+    "transient_reference.py": "8cb1147c18e9562ee0926792226d8d9431e9d97091b32af4bdda6809f5544888",
+    "forest_budget_20270102/independent_reference.py": "4ee1355ba3c1832e229eeb218aa4a01f0a7a38006a54ec5dadd66e37c02120ff",
+    "forest_budget_20270102/qualify.py": "27f32f032f9fd147f74cf55b4781d6dee69036247208383b1609d56e0023f9f2",
+    "forest_budget_20270102/PROTOCOL.json": "b6d62db7d752620a08f54438a2f82452cb3ed09c35a5ded315387a9b1e5d7525"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "completed": {
+    "small": 29,
+    "large": 0,
+    "guards": 0,
+    "root_fits": 0,
+    "benchmarks": 0
+  },
+  "maximum_scaled_error": 6.486893114357801e-16,
+  "benchmark_medians": {}
+}

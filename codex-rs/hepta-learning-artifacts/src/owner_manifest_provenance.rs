@@ -32,12 +32,12 @@ impl LearningArtifactOwnerHost {
                     .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
             }
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let (file, existing) =
-                    open_small_record(&self.root.join(relative), MAX_PROVENANCE_BYTES)?;
+                let path = self.root.join(relative);
+                let (file, existing) = open_small_record(&path, MAX_PROVENANCE_BYTES)?;
                 if existing != bytes {
                     return Err(ArtifactOwnerHostError::ManifestProvenanceMismatch);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
             }
             Err(error) => return Err(error.into()),
         }

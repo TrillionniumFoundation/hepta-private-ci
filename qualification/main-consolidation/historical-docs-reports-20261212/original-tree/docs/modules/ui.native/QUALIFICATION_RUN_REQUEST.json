@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.ui-native-qualification-run-request.v1",
+  "requestedAt": "2026-09-30T07:20:00Z",
+  "canonicalBaseInfrastructureSha": "6f145464d9d58233c59aafe262a1250a5ea873a8",
+  "candidateReviewHeadBeforeRequest": "9be52d267d02a76f73e8a94fd086191c351d1c70",
+  "implementationSourceSha": "bfa63c9aec5f1cdc6c3a8b554cbaaabf11676f52",
+  "implementationSourceTree": "136c62bfe0cc0ca6c7455169162c3f5a1b951f8a",
+  "subjects": [
+    "linux-exact-head",
+    "linux-fixed-ordered-parent-merge",
+    "macos-exact-head",
+    "macos-fixed-ordered-parent-merge",
+    "windows-exact-head",
+    "windows-fixed-ordered-parent-merge",
+    "linux-exact-implementation-storage-scale"
+  ],
+  "policy": {
+    "missingCancelledSkippedIsFailure": true,
+    "repositoryWritesAllowed": false,
+    "sourceMutationAllowed": false,
+    "productionQualified": false,
+    "deploymentQualified": false,
+    "releaseAuthorized": false
+  },
+  "purpose": "Trigger the sole read-only qualification workflow against the post-convergence canonical exact head. This request is evidence routing only, changes no product implementation path, and does not promote any production, deployment, or release flag."
+}

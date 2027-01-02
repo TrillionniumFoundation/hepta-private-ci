@@ -48,6 +48,8 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use serde_json::json;
 
+use codex_hepta_agentd::DurableIterationJournalErrorV1;
+use codex_hepta_agentd::DurableIterationTerminalJournalV1;
 use codex_hepta_agentd::PlasticityDynamicSignalBindingV1;
 use codex_hepta_agentd::plasticity_modulator_broadcast_digest_v1;
 use codex_hepta_agentd::plasticity_modulator_digest_v1;
@@ -84,7 +86,7 @@ fn policy_manifest(
     Ok(ArtifactManifest {
         artifact_id: id(artifact_id)?,
         kind: ArtifactKind::Policy,
-        generation: generation(1)?,
+        generation: generation(/*value*/ 1)?,
         predecessor_id: None,
         content_digest,
         objective_digest,
@@ -114,6 +116,27 @@ fn hex32(value: [u8; 32]) -> String {
 #[tokio::test]
 async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor() -> Result<()>
 {
+    reconstruct_owner(ProcessJournalCase::Absent).await
+}
+
+#[tokio::test]
+async fn supervisor_exec_activates_new_iteration_journal_from_exact_descriptor() -> Result<()> {
+    reconstruct_owner(ProcessJournalCase::BootstrapNew).await
+}
+
+#[tokio::test]
+async fn supervisor_exec_reopens_exact_iteration_journal_from_descriptor() -> Result<()> {
+    reconstruct_owner(ProcessJournalCase::Reopen).await
+}
+
+#[derive(Clone, Copy)]
+enum ProcessJournalCase {
+    Absent,
+    BootstrapNew,
+    Reopen,
+}
+
+async fn reconstruct_owner(journal_case: ProcessJournalCase) -> Result<()> {
     let mut harness = FleetHarness::new()?;
     let agent = harness.register("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12", "plasticity-process")?;
 
@@ -170,8 +193,17 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated_trust = activate_learning_trust(&trust_root, distribution, None, 50)?;
-    let ledger = DurableLedger::create(new_rw(&ledger_path)?, ledger_binding, 32)?;
+    let activated_trust = activate_learning_trust(
+        &trust_root,
+        distribution,
+        /*previous*/ None,
+        /*now*/ 50,
+    )?;
+    let ledger = DurableLedger::create(
+        new_rw(&ledger_path)?,
+        ledger_binding,
+        /*max_records*/ 32,
+    )?;
     let witness_path = root.join("learning-ledger.witness");
     let witness = LedgerWitnessStore::create(new_rw(&witness_path)?, ledger_binding)?;
     let containing_directory = std::fs::File::open(&root)?;
@@ -229,7 +261,12 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
     tampered_evidence.signature[0] ^= 1;
     assert!(
         writer
-            .append_decision(Digest32::ZERO, decision.clone(), &tampered_evidence, 50)
+            .append_decision(
+                Digest32::ZERO,
+                decision.clone(),
+                &tampered_evidence,
+                /*now*/ 50
+            )
             .is_err(),
         "tampered generator signature must be rejected",
     );
@@ -238,7 +275,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         "rejected evidence must not advance the durable ledger",
     );
 
-    writer.append_decision(Digest32::ZERO, decision, &evidence, 50)?;
+    writer.append_decision(Digest32::ZERO, decision, &evidence, /*now*/ 50)?;
     let ledger_snapshot = writer.snapshot()?;
     let ledger_head = ledger_snapshot.head_digest;
     let ledger_records = u64::try_from(ledger_snapshot.records().len())?;
@@ -272,7 +309,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     )?;
 
     let signal_binding = PlasticityDynamicSignalBindingV1 {
@@ -293,7 +330,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             ArtifactManifest {
                 artifact_id: id("artifact:baseline")?,
                 kind: ArtifactKind::Model,
-                generation: generation(1)?,
+                generation: generation(/*value*/ 1)?,
                 predecessor_id: None,
                 content_digest: selected_artifact_digest,
                 objective_digest,
@@ -370,7 +407,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
     let neuron_config = SparseConfig {
         model_digest: selected_artifact_digest,
         normalization_digest: digest("plasticity-process-normalization"),
-        generation: generation(1)?,
+        generation: generation(/*value*/ 1)?,
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -390,7 +427,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             scope_digest: neuron_scope_digest,
             objective_digest,
         },
-        16,
+        /*max_records*/ 16,
     )?;
     neuron.commit(
         Digest32::ZERO,
@@ -448,7 +485,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
     let topology_anchor = root.join("topology-anchor");
 
     let descriptor_path = root.join("plasticity-bootstrap.json");
-    let descriptor = json!({
+    let mut descriptor = json!({
         "schema": "hepta.agentd.plasticity-bootstrap.v1",
         "agent_id": agent.agent_id.as_str(),
         "spawn_generation": 1,
@@ -562,6 +599,34 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             "maximum_records": 32,
         }
     });
+    let terminal_path = root.join("iteration-terminal");
+    let terminal_scope = digest("plasticity-process-terminal-scope");
+    let terminal_fence = 7;
+    let terminal_records = 8;
+    let journal_mode = match journal_case {
+        ProcessJournalCase::Absent => None,
+        ProcessJournalCase::BootstrapNew => Some("bootstrap_new"),
+        ProcessJournalCase::Reopen => {
+            let terminal = DurableIterationTerminalJournalV1::bootstrap_new(
+                new_rw(&terminal_path)?,
+                terminal_scope,
+                terminal_fence,
+                terminal_records,
+            )?;
+            assert_eq!(terminal.record_count(), 0);
+            drop(terminal);
+            Some("reopen")
+        }
+    };
+    if let Some(mode) = journal_mode {
+        descriptor["iteration_journal"] = json!({
+            "mode": mode,
+            "path": terminal_path,
+            "scope_digest": terminal_scope.to_string(),
+            "writer_fence": terminal_fence,
+            "maximum_records": terminal_records,
+        });
+    }
     let descriptor_bytes = serde_json::to_vec_pretty(&descriptor)?;
     let descriptor_digest = Digest32::of_bytes(&descriptor_bytes).to_string();
     fs::write(&descriptor_path, descriptor_bytes)?;
@@ -576,7 +641,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         &descriptor_path,
         &descriptor_digest,
     )?;
-    let (_control, health) = harness.wait_ready(&agent, 1).await?;
+    let (_control, health) = harness.wait_ready(&agent, /*generation*/ 1).await?;
     assert!(health.ready);
     assert!(!health.fenced);
 
@@ -587,6 +652,38 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         topology_anchor,
     ] {
         assert!(fs::metadata(path)?.len() > 0);
+    }
+    if matches!(journal_case, ProcessJournalCase::Absent) {
+        assert!(!terminal_path.exists());
+    } else {
+        // The ready child has retained the actual exclusive owner, not merely
+        // created a header and dropped the journal before runtime startup.
+        let attempted = DurableIterationTerminalJournalV1::reopen(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(&terminal_path)?,
+            terminal_scope,
+            terminal_fence,
+            terminal_records,
+        );
+        assert!(matches!(
+            attempted,
+            Err(DurableIterationJournalErrorV1::Busy)
+        ));
+        drop(harness);
+        let terminal = DurableIterationTerminalJournalV1::reopen(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(&terminal_path)?,
+            terminal_scope,
+            terminal_fence,
+            terminal_records,
+        )?;
+        assert_eq!(terminal.record_count(), 0);
+        assert_eq!(terminal.scope_digest(), terminal_scope);
+        assert_eq!(terminal.writer_fence(), terminal_fence);
     }
     Ok(())
 }

@@ -265,8 +265,8 @@ async fn parent_delete_drains_prefinalize_fork_and_exposes_child_for_store_clean
     config.codex_home = temp_dir.path().join("codex-home").abs();
     config.cwd = config.codex_home.abs();
     std::fs::create_dir_all(&config.codex_home).expect("create codex home");
-    let parent_id = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0008);
-    let child_id = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0009);
+    let parent_id = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0008);
+    let child_id = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0009);
     let next_id = AtomicUsize::new(0);
     let manager = Arc::new(
         hard_delete_test_manager(&config, /*state_db*/ None).with_thread_id_generator(move || {
@@ -378,8 +378,10 @@ async fn mismatched_explicit_and_session_source_parents_fail_before_startup_side
     config.cwd = config.codex_home.abs();
     std::fs::create_dir_all(&config.codex_home).expect("create codex home");
     let manager = hard_delete_test_manager(&config, /*state_db*/ None);
-    let explicit_parent = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0011);
-    let source_parent = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0012);
+    let explicit_parent =
+        ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0011);
+    let source_parent =
+        ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0012);
     let finalize_hook = manager.pause_next_startup_before_finalize();
 
     let error = manager
@@ -476,7 +478,7 @@ async fn same_id_resume_claims_runtime_before_original_delivery_is_cancelled() {
     config.codex_home = temp_dir.path().join("codex-home").abs();
     config.cwd = config.codex_home.abs();
     std::fs::create_dir_all(&config.codex_home).expect("create codex home");
-    let thread_id = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0020);
+    let thread_id = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0020);
     let manager = Arc::new(
         hard_delete_test_manager(&config, /*state_db*/ None)
             .with_thread_id_generator(move || thread_id),
@@ -535,7 +537,7 @@ async fn cancelled_unclaimed_new_startup_removes_runtime_and_materialized_store(
     config.codex_home = temp_dir.path().join("codex-home").abs();
     config.cwd = config.codex_home.abs();
     std::fs::create_dir_all(&config.codex_home).expect("create codex home");
-    let thread_id = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0021);
+    let thread_id = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0021);
     let manager = Arc::new(
         hard_delete_test_manager(&config, /*state_db*/ None)
             .with_thread_id_generator(move || thread_id),
@@ -606,7 +608,7 @@ async fn permanent_hard_delete_fence_survives_overlapping_unclaimed_cleanup() {
     config.codex_home = temp_dir.path().join("codex-home").abs();
     config.cwd = config.codex_home.abs();
     std::fs::create_dir_all(&config.codex_home).expect("create codex home");
-    let thread_id = ThreadId::from_u128(0x018f_0000_0000_7000_8000_0000_0000_0022);
+    let thread_id = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0022);
     let manager = Arc::new(
         hard_delete_test_manager(&config, /*state_db*/ None)
             .with_thread_id_generator(move || thread_id),

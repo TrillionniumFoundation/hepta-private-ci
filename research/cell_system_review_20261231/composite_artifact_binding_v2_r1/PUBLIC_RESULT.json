@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.complete-artifact-binding.public-result.v1",
+  "source_revision": "V2_candidate_R1",
+  "qualification": "bounded mechanical evidence only; no V2 scientific run or active frozen profile",
+  "first_gate": {
+    "outer_exit": 1,
+    "protocol_revision": "r1_final_pre_execution",
+    "unit": {
+      "exit": 0,
+      "methods_passed": 12,
+      "artifact_tamper_subcases": 18,
+      "manifest_negative_subcases": 8
+    },
+    "producer_fixture": {
+      "exit": 0,
+      "synthetic_stage_processes": 3,
+      "scientific_status": "NoUpdate",
+      "model_calls": 0,
+      "exact_retry_refused": true,
+      "legacy_protocol_rejected_before_stage": true,
+      "consumer_NoUpdate_rejected": true,
+      "freezer_rejected_before_bundle_construction": true
+    },
+    "saved_reader": {
+      "exit": 1,
+      "cause": "reader compared run-relative original manifest with archive names containing a fixed parent prefix"
+    },
+    "source_or_scientific_failure": false
+  },
+  "supplement": {
+    "outer_exit": 0,
+    "scope": "saved original archive only",
+    "original_files_matched": 19,
+    "all_paths_sizes_SHA_equal": true,
+    "original_archive_unchanged": true,
+    "V1_not_upgraded": true,
+    "prior_unit_or_producer_tests_repeated": 0,
+    "FAILURE_absent": true
+  },
+  "source_hashes": [
+    {
+      "path": "artifact_binding_v2.py",
+      "bytes": 9798,
+      "sha256": "748218892122afe98d5961ec4f682e8f33fc926062cea4aa577ecfc6aa472f42",
+      "public_source": true
+    },
+    {
+      "path": "quality_execution_v2.py",
+      "bytes": 7312,
+      "sha256": "6aa8f9f7e5b633b5c3ab18c1c0f36c35fdfe795c960c84622cc082f9e2dac564",
+      "public_source": false
+    },
+    {
+      "path": "run_quality_v2.py",
+      "bytes": 1024,
+      "sha256": "d0939c3f1882d91aba2c9cbe69d9b809ec0ab21fa600f32f9e1fbbbf1b89df7d",
+      "public_source": false
+    },
+    {
+      "path": "qualification.py",
+      "bytes": 9276,
+      "sha256": "20fc227e08efaf2fd80dd18e9188e5167e19c7c9bfc9d197bd9fb5b3d7999989",
+      "public_source": true
+    },
+    {
+      "path": "freeze_store.py",
+      "bytes": 5550,
+      "sha256": "b4a71f9bf064221365f14877b4e1f59b83bafe98b0547d7513e00348a26eb3b8",
+      "public_source": true
+    },
+    {
+      "path": "test_artifact_binding_v2.py",
+      "bytes": 9384,
+      "sha256": "8e6b77ff58cf88e0c295945f0b6033ebdc59ad80b34cf4024d882e8235772b2f",
+      "public_source": true
+    },
+    {
+      "path": "test_producer_binding_v2.private.py",
+      "bytes": 7697,
+      "sha256": "347ecc8974c0ea7ca9419d2454bcd0b74869de8846b7c998491235fd896b5d30",
+      "public_source": false
+    }
+  ],
+  "patch_application": {
+    "producer_additions_git_apply_check": 0,
+    "producer_additions_git_apply": 0,
+    "consumer_isolated_patch_git_apply_check": 0,
+    "consumer_isolated_patch_git_apply": 0,
+    "exact_candidate_bytes": true
+  },
+  "scope_counters": {
+    "scientific_model_calls": 0,
+    "new_scientific_episodes": 0,
+    "rescore": 0,
+    "store_adoptions": 0,
+    "CellJournal_mutations": 0,
+    "HIA_native_calls": 0,
+    "Rust_tests": 0,
+    "CI_dispatches": 0
+  },
+  "remaining": [
+    "Fresh quality V2 protocol/source freeze and future scientific run require a separate plan; no old V1 evidence upgrade",
+    "Future store profile must freeze new runtime and exact V2 QUALITY_PROTOCOL; existing frozen_v1/F1 unchanged",
+    "Local byte integrity is not provider authentication, current permission, physical observation, global NDU or continuous RSI",
+    "Original producer file-writing and process lifecycle semantics are not a new power-loss or multi-owner atomicity proof"
+  ]
+}

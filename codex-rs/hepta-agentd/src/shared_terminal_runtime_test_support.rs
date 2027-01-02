@@ -87,7 +87,22 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
-    let (writer, signing) = owners::learning(path, mode, now).expect("fixture learning owner");
+    // Windows cannot recover a read-only witness: its mandatory sync needs a
+    // writable handle. Bootstrap the real owner normally, then reuse the
+    // qualification-only write failure at its witness advance boundary. Unix
+    // keeps the original read-only handle control. All terminal receipt and
+    // poisoned-witness assertions run against the same actual durable writer.
+    let fail_witness_write = cfg!(windows) && matches!(&mode, WitnessMode::ReadOnly);
+    let bootstrap_mode = if fail_witness_write {
+        WitnessMode::Writable
+    } else {
+        mode
+    };
+    let (mut writer, signing) =
+        owners::learning(path, bootstrap_mode, now).expect("fixture learning owner");
+    if fail_witness_write {
+        writer.qualification_fail_next_witness_write();
+    }
     (
         Arc::new(IntuitionPolicyLearningSink::new(writer)),
         Signing(signing),
@@ -107,7 +122,7 @@ pub(crate) struct Fixture {
     pub config: AgentdConfig,
     pub state: Arc<AgentdState>,
     pub learning: Arc<IntuitionPolicyLearningSink>,
-    pub signing: Signing,
+    pub(crate) signing: Signing,
     pub source: Arc<CognitiveStore>,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub cancellation: CancellationToken,
@@ -233,10 +248,35 @@ impl Fixture {
         configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
         startup: Startup,
     ) -> (Self, T) {
+        // A real daemon binds Fleet sockets beneath this canonical root. Keep
+        // that root short on Unix without changing the process-wide TMPDIR.
+        #[cfg(unix)]
+        let root = {
+            let parent = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+                .map(std::path::PathBuf::from)
+                .unwrap_or_else(|| std::path::PathBuf::from("/tmp"));
+            assert!(parent.is_absolute(), "absolute fixture socket parent");
+            tempfile::Builder::new()
+                .prefix("hepta-st-")
+                .tempdir_in(parent)
+                .expect("short Unix fixture root")
+        };
+        #[cfg(not(unix))]
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
+        // The unregistered source is opened below through Memory's private
+        // ancestor contract. Prepare these fixture-owned ancestors before Fleet
+        // creates its ordinary directory layout.
+        #[cfg(windows)]
+        let _fleet_directory =
+            codex_utils_path::open_private_state_directory(fleet.layout().fleet_root().as_path())
+                .expect("private fixture fleet root");
+        #[cfg(windows)]
+        let _agents_directory =
+            codex_utils_path::open_private_state_directory(fleet.layout().agents_root())
+                .expect("private fixture agents root");
         let registry = FleetRegistry::initialize(fleet.clone()).expect("fleet");
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace).expect("workspace");
@@ -252,12 +292,16 @@ impl Fixture {
             )
             .expect("register");
         registry
-            .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 0,
+                AgentLifecycle::Starting,
+            )
             .expect("starting");
         let config = AgentdConfig::load(
             fleet_path,
             agent_id.clone(),
-            1,
+            /*spawn_generation*/ 1,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -265,12 +309,17 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
+        #[cfg(unix)]
+        for path in [&identity.control_socket, &identity.app_server_socket] {
+            std::os::unix::net::SocketAddr::from_pathname(path)
+                .expect("canonical fixture socket fits the platform path limit");
+        }
         let now = owners::now_ms().expect("native millisecond clock");
         let (learning, signing) = make(&canonical.join("learning"), now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
-            policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)
+            policy_generation: codex_hepta_intuition::PolicyGeneration::new(/*value*/ 1)
                 .expect("policy generation"),
             objective_class_digest: digest("native-objective-class"),
             model_artifact_digest: digest("native-model"),
@@ -283,7 +332,7 @@ impl Fixture {
         let host = Arc::new(
             AgentdIntuitionPolicyHostV1::new_product(
                 agent_id.clone(),
-                1,
+                /*spawn_generation*/ 1,
                 Arc::clone(&signing.verifier),
                 pins,
                 Arc::clone(&learning),
@@ -328,11 +377,11 @@ impl Fixture {
         let (artifacts, pins) = open(&canonical.join("artifacts"), now);
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             identity.agent_id.clone(),
-            1,
+            /*spawn_generation*/ 1,
             replay,
             Arc::clone(&learning),
             artifacts,
-            1,
+            /*capacity*/ 1,
         )
         .expect("native bootstrap");
         let bootstrap = configure(bootstrap);
@@ -346,7 +395,12 @@ impl Fixture {
             .expect("one owner transfer");
         assert!(config.take_shared_terminal_runtime().is_none());
         let state = Arc::new(
-            AgentdState::new(identity.clone(), registry.clone(), 16).expect("actual Agentd state"),
+            AgentdState::new(
+                identity.clone(),
+                registry.clone(),
+                /*event_capacity*/ 16,
+            )
+            .expect("actual Agentd state"),
         );
         state
             .intuition_policy
@@ -361,7 +415,11 @@ impl Fixture {
             .expect("runtime stores and revocation baseline");
         if matches!(startup, Startup::Running) {
             registry
-                .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
+                .compare_and_transition(
+                    &identity.agent_id,
+                    /*expected_generation*/ 1,
+                    AgentLifecycle::Running,
+                )
                 .expect("running");
         }
         state.refresh_generation().expect("current generation");

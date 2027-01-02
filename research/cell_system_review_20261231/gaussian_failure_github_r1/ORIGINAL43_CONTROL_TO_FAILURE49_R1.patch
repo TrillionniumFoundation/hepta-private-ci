@@ -1,0 +1,207 @@
+--- original43/source_guard.py
++++ failure49/source_guard.py
+@@ -122,13 +122,13 @@
+     raw = read(capsule_file, 4 * 1024**2)
+     require(sha(raw) == capsule_sha, "frozen capsule digest")
+     capsule = strict_json(raw)
+-    require(capsule["schema"] == "hepta.gaussian.original-owner-worker.combined-source.r0",
++    require(capsule["schema"] == "hepta.gaussian.original-owner-failure.combined-source.r1",
+             "original combined capsule schema")
+-    require(capsule["base_revision"] == "680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf",
++    require(capsule["base_revision"] == "256a033050fbd04d9d1f5143819140c8757b4ec8",
+             "fixed original baseline")
+     require(git(base, "rev-parse", "HEAD").decode().strip() == capsule["base_revision"], "fixed commit")
+     require(git(base, "rev-parse", "HEAD:codex-rs").decode().strip() ==
+-            "bc6bfdf1f5be91ebd688dc77a025228402d74afb", "fixed Rust tree")
++            "114778c92adf6716454e1096ef4db56bfb3f51b2", "fixed Rust tree")
+     require(not git(base, "status", "--porcelain", "--untracked-files=normal"),
+             "clean complete original checkout")
+     original = fixed_tree(base)
+@@ -144,12 +144,12 @@
+         require(len(data) == row["bytes"] and sha(data) == row["sha256"]
+                 and blob(data) == row["git_blob"], "full saved parent content")
+         parents[relative] = {k: row[k] for k in ("bytes", "sha256", "git_blob")}
+-    require(len(parents) == 26, "exact 26 complete original parents")
++    require(len(parents) == 43, "exact 43 complete production parents")
+     paths = []
+     for row in capsule["files"]:
+         relative = row["path"]
+         require(relative.startswith(("codex-rs/", "hia/")) and relative not in paths,
+-                "unique original 43 overlay scope")
++                "unique exact 49 overlay scope")
+         paths.append(relative)
+         path = canonical_path(base, relative)
+         predecessor = row["before"]
+@@ -165,7 +165,7 @@
+         candidate = row["candidate"]
+         require(len(data) == candidate["bytes"] and sha(data) == candidate["sha256"]
+                 and blob(data) == candidate["git_blob"], "full candidate identity")
+-    require(len(paths) == 43 and paths == sorted(paths), "canonical exact 43 overlay")
++    require(len(paths) == 49 and paths == sorted(paths), "canonical exact 49 overlay")
+     require(set(parents) == {r["path"] for r in capsule["files"] if r["before"] is not None},
+             "complete before namespace")
+     for row in capsule["files"]:
+@@ -183,8 +183,8 @@
+     save(output / "SOURCE_BINDING.json", {
+         "schema": "hepta.gaussian.owner.github-source-binding.v1", "capsule_sha256": sha(raw),
+         "fixed_commit": capsule["base_revision"],
+-        "fixed_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+-        "source_file_count": len(after), "initial_overlay_count": 43, "full_parent_count": 26,
++        "fixed_codex_tree": "114778c92adf6716454e1096ef4db56bfb3f51b2",
++        "source_file_count": len(after), "initial_overlay_count": 49, "full_parent_count": 43,
+         "source_bytes": sum(row["bytes"] for row in after),
+         "all_unlisted_tracked_paths_preserved": True,
+         "Rust_builds": 0, "tests": 0, "formal_B3_builds": 0,
+--- original43/qualify_ci.py
++++ failure49/qualify_ci.py
+@@ -1,4 +1,4 @@
+-"""Fixed 680b Gaussian owner gate; original held-leader supervision retained."""
++"""Fixed promoted-main Gaussian owner failure49 gate; original held-leader supervision retained."""
+ import hashlib
+ import difflib
+ import zipfile
+@@ -420,7 +420,7 @@
+     state = {'schema': 'hepta.gaussian.owner.formatted-source.v1', 'stage': label,
+              'fixed_source_commit': PLAN['fixed_source_commit'],
+              'input_capsule_sha256': PLAN['source_capsule_sha256'],
+-             'files': files, 'original_26_before_files': capsule['before_files'],
++             'files': files, 'original_43_before_files': capsule['before_files'],
+              'module_lock_original': BASE_MUTABLE_TEXT['MODULE.bazel.lock'].decode(),
+              'changed_paths_this_phase': deltas}
+     encoded = (json.dumps(state, sort_keys=True, indent=2) + '\n').encode()
+@@ -498,7 +498,7 @@
+     raw = read(ROOT / 'list_selected.stdout', 32 * MIB)
+     data = guard.strict_json(raw)
+     expected = {(row['binary_id'], row['name']) for row in PLAN['required_tests']}
+-    require(len(expected) == 28, '28 distinct required package/test identities')
++    require(len(expected) == 34, '34 distinct required package/test identities')
+     packages = {row[0] for row in expected}
+     require(set(data['rust-suites']) == packages, 'exact two library suites')
+     cases, ignored, excluded, products = [], [], [], []
+@@ -521,13 +521,13 @@
+             else:
+                 excluded.append(item)
+     actual = {(row['binary_id'], row['name']) for row in cases}
+-    require(actual == expected and len(cases) == 28, 'every exact required test discovered')
++    require(actual == expected and len(cases) == 34, 'every exact required test discovered')
+     require(data['test-count'] == len(cases) + len(ignored) + len(excluded),
+             'complete unfiltered library inventory separately accounted')
+     value = {'cases': sorted(cases, key=lambda r: (r['binary_id'], r['name'])),
+              'ignored_by_nextest': ignored, 'excluded_by_expression': excluded,
+              'summary_skipped_count': len(ignored) + len(excluded),
+-             'complete_inventory_count': data['test-count'], 'selected_count': 28,
++             'complete_inventory_count': data['test-count'], 'selected_count': 34,
+              'products': products, 'listing_sha256': sha(raw),
+              'listing_bytes': len(raw), 'not_test_execution': True}
+     save('list_selected.inventory.private.json', value)
+@@ -668,14 +668,14 @@
+             and os.environ.get('QUALIFICATION_KEY') == PLAN['qualification_key'],
+             'explicit original control identity')
+     require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'],
+-            'exact original 43-source capsule')
++            'exact current production plus failure49 source capsule')
+     require(not ROOT.exists() and not NATIVE.exists(), 'create-only evidence and native output')
+     ROOT.mkdir(mode=0o700)
+     save('INTENT.json', {'protocol_sha256': sha(read(PACKAGE / 'PROTOCOL.json', MIB)),
+          'runner_sha256': sha(read(Path(__file__), MIB)), 'commit': os.environ['GITHUB_SHA'],
+          'run_id': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+          'qualification_key': PLAN['qualification_key'],
+-         'scope': 'new fixed-680b Gaussian owner 43-source / required-28 CI; not an h retry',
++         'scope': 'new fixed-production Gaussian owner failure49 / required-34 CI; not a prior run retry',
+          'source': PLAN['fixed_source_commit']})
+     capsule = guard.strict_json(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB))
+     allowed = {row['path'] for row in capsule['files']} | {'MODULE.bazel.lock'}
+@@ -768,8 +768,8 @@
+     monitor(force=True)
+     save('CALLS.json', CALLS)
+     save('RESULT.json', {'schema': 'hepta.gaussian.owner.github-result.v1', 'status': 'passed',
+-         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 43,
+-         'required_selected_tests': 28, 'actual_selected_passes': result['passed_case_count'],
++         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 49,
++         'required_selected_tests': 34, 'actual_selected_passes': result['passed_case_count'],
+          'actual_complete_library_inventory': inventory['complete_inventory_count'],
+          'registration_tests': 4, 'formal_builds': FORMAL_REPORTS,
+          'formatted_states': FORMATTED_STATES, 'tests': TEST_RESULTS,
+--- original43/gaussian-owner-failure49-gate-20270102.yml
++++ failure49/gaussian-owner-failure49-gate-20270102.yml
+@@ -1,11 +1,11 @@
+-name: Gaussian original owner fixed 680b 43-source
++name: Gaussian original owner failure49 on promoted main
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/gaussian-owner-frozen-gate-20270101.yml"
+-      - "research/cell_system_review_20261231/gaussian_owner_github_r1/**"
++      - ".github/workflows/gaussian-owner-failure49-gate-20270102.yml"
++      - "research/cell_system_review_20261231/gaussian_failure_github_r1/**"
+   workflow_dispatch:
+     inputs:
+       expected_control_sha:
+@@ -17,7 +17,7 @@
+   contents: read
+ 
+ concurrency:
+-  group: gaussian-owner-frozen-${{ github.sha }}
++  group: gaussian-owner-failure49-${{ github.sha }}
+   cancel-in-progress: false
+ 
+ jobs:
+@@ -28,14 +28,14 @@
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+       EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-original-owner-680b43-r1
++      QUALIFICATION_KEY: a77714-gaussian-owner-failure49-main-r1
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_owner_github_r1
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_failure_github_r1
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+@@ -56,13 +56,13 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_owner_github_r1/
+-            /.github/workflows/gaussian-owner-frozen-gate-20270101.yml
++            /research/cell_system_review_20261231/gaussian_failure_github_r1/
++            /.github/workflows/gaussian-owner-failure49-gate-20270102.yml
+ 
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+-          ref: 680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf
++          ref: 256a033050fbd04d9d1f5143819140c8757b4ec8
+           path: source
+           fetch-depth: 1
+           persist-credentials: false
+@@ -88,10 +88,10 @@
+         run: |
+           set -euo pipefail
+           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+-          cmp "control/.github/workflows/gaussian-owner-frozen-gate-20270101.yml" \
+-            "control/$CAPSULE_REL/gaussian-owner-frozen-gate-20270101.yml"
++          cmp "control/.github/workflows/gaussian-owner-failure49-gate-20270102.yml" \
++            "control/$CAPSULE_REL/gaussian-owner-failure49-gate-20270102.yml"
+           python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/compiler"
+-          cp "control/.github/workflows/gaussian-owner-frozen-gate-20270101.yml" \
++          cp "control/.github/workflows/gaussian-owner-failure49-gate-20270102.yml" \
+             "$RUNNER_TEMP/gaussian-owner-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+ 
+       - name: Install exact Rust release and components
+@@ -179,7 +179,7 @@
+               'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+           PY
+ 
+-      - name: Execute bounded format, formal 193 modules, worker and required 28 tests
++      - name: Execute bounded format, formal 193 modules, worker and required 34 tests
+         timeout-minutes: 122
+         run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+ 

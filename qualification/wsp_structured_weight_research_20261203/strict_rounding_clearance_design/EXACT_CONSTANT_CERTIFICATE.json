@@ -1,0 +1,49 @@
+{
+  "NN_DP_QR_calls": 0,
+  "checks": {
+    "combined_error_below6570u": true,
+    "combined_error_below_2m40": true,
+    "dot_error_below1": true,
+    "gamma294_below295u": true,
+    "inverse_add_error_below_4u": true,
+    "positive_semantic_margin": true,
+    "proposal_norm_upper_below2": true,
+    "row_l2_squared_below100": true,
+    "sqrt147_below13": true,
+    "stored_feasibility_tol_below_2m33": true,
+    "underflow_factor_below295": true
+  },
+  "exact_positive_margin": {
+    "denominator": 1099511627776,
+    "numerator": 895
+  },
+  "exact_tol": {
+    "denominator": 77371252455336267181195264,
+    "numerator": 7737125245533627
+  },
+  "new_model_or_graph_reads": 0,
+  "new_weight_edits": 0,
+  "phase_CPU_seconds": 0.0003653630000000005,
+  "phase_wall_seconds": 0.00036483800067799166,
+  "schema": "hepta.strict.clearance.constant-proof.v1",
+  "scope": "Pure rational constant verification only; no modified planner execution. Timer starts after stdlib imports and excludes final JSON write.",
+  "source_pins": {
+    "kernels/planner/src/solver.rs": {
+      "bytes": 15845,
+      "sha256": "d9b6fd22b092a4b2502142e1c188edbba6dc75ce7eacfcc0fe321f18587a7d3a"
+    },
+    "src/full_network_planner.rs": {
+      "bytes": 17231,
+      "sha256": "b058867a64ab36d31dcf9edc4aed4b89f5daf53b7a7593c30dcd171624369f25"
+    },
+    "src/full_network_strict.rs": {
+      "bytes": 16871,
+      "sha256": "52ca90682c6648f9b4ed4ff8a32875fb42e4c3ce21d7556838b7bb2686c6547f"
+    },
+    "src/full_network_strict_rows.rs": {
+      "bytes": 10802,
+      "sha256": "52212e1e6a6b193083f50bf9b1ab9dbefda3b18a9b5684895d446e2a2fa2370d"
+    }
+  },
+  "status": "EXACT_CONSTANTS_PASS_SOURCE_PROFILE_PREMISES_STILL_REQUIRED"
+}

@@ -1,0 +1,12 @@
+diff --git a/qualification/hcsn_reset_identification_20261204/normalized_compression_v2/compress.py b/qualification/hcsn_reset_identification_20261204/normalized_compression_v2/compress.py
+--- a/qualification/hcsn_reset_identification_20261204/normalized_compression_v2/compress.py
++++ b/qualification/hcsn_reset_identification_20261204/normalized_compression_v2/compress.py
+@@ -187,7 +187,7 @@ def main():
+                    "eta_maximum": float(eta.max()),
+                    "moment_maximum_absolute_residual": float(np.max(abs(matrix@eta-moment_baseline))),
+                    "unit_row_normalization_error": float(np.max(abs(moment_baseline-1))),
+-                   "maximum_null_direction_residual": float(np.max(abs(null_residuals))) if null_residuals else None,
++                   "maximum_null_direction_residual": float(np.max(np.abs(np.asarray(null_residuals)))) if null_residuals else None,
+                    "maximum_removed_roundoff_weight": max(removals) if removals else None,
+                    "sum_removed_roundoff_weights": float(sum(removals)),
+                    "all_construction_gates_pass": bool(report["construction_gates"]

@@ -1,0 +1,99 @@
+{
+  "pricing": "live",
+  "examples": 256,
+  "rows": [
+    {
+      "mode": "all_fp32",
+      "maximum_logit_error": 0.0845009145888198,
+      "mean_logit_error": 0.01951296128027886,
+      "argmax_changed_fraction": 0.15625,
+      "feature_error_max": 1.7647497745354457e-06,
+      "feature_error_over_original_scale_max": 0.8314343031968372,
+      "maximum_step_mass_error_using_execution_dtype": 4.172325134277344e-07,
+      "final_stored_state_mass_error_measured_in_fp64": 3.910239336768484e-07,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.08977582199440803
+    },
+    {
+      "mode": "fp32_trunk_fp64_reduction",
+      "maximum_logit_error": 0.08433734454239493,
+      "mean_logit_error": 0.01900805410926743,
+      "argmax_changed_fraction": 0.17578125,
+      "feature_error_max": 1.6780227161117267e-06,
+      "feature_error_over_original_scale_max": 0.8117503568940428,
+      "maximum_step_mass_error_using_execution_dtype": 4.172325134277344e-07,
+      "final_stored_state_mass_error_measured_in_fp64": 3.910239336768484e-07,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.11058888600382488
+    },
+    {
+      "mode": "fp32_trunk_fp64_final_price",
+      "maximum_logit_error": 0.01922261952208651,
+      "mean_logit_error": 0.003984140013030218,
+      "argmax_changed_fraction": 0.04296875,
+      "feature_error_max": 3.31992445756768e-07,
+      "feature_error_over_original_scale_max": 0.2710912465351764,
+      "maximum_step_mass_error_using_execution_dtype": 4.172325134277344e-07,
+      "final_stored_state_mass_error_measured_in_fp64": 3.910239336768484e-07,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.10672597999655409
+    },
+    {
+      "mode": "fp64_law_price_fp32_controller",
+      "maximum_logit_error": 0.0008671136490567832,
+      "mean_logit_error": 0.0001801986879562352,
+      "argmax_changed_fraction": 0.0,
+      "feature_error_max": 5.8588354168165324e-08,
+      "feature_error_over_original_scale_max": 0.0066298292757904,
+      "maximum_step_mass_error_using_execution_dtype": 8.881784197001252e-16,
+      "final_stored_state_mass_error_measured_in_fp64": 8.881784197001252e-16,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.11779265299992403
+    },
+    {
+      "mode": "fp64_trunk_quantized_parameters",
+      "maximum_logit_error": 0.00015195290040681542,
+      "mean_logit_error": 6.517801527772917e-05,
+      "argmax_changed_fraction": 0.0,
+      "feature_error_max": 5.0086698122342455e-09,
+      "feature_error_over_original_scale_max": 0.0009519811603004953,
+      "maximum_step_mass_error_using_execution_dtype": 1.1102230246251565e-15,
+      "final_stored_state_mass_error_measured_in_fp64": 1.1102230246251565e-15,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.12450628799706465
+    },
+    {
+      "mode": "fp64_trunk_original_parameters_fp32_input",
+      "maximum_logit_error": 6.969312726923249e-08,
+      "mean_logit_error": 7.150597494957412e-09,
+      "argmax_changed_fraction": 0.0,
+      "feature_error_max": 1.801225835151854e-12,
+      "feature_error_over_original_scale_max": 1.1846254464971977e-07,
+      "maximum_step_mass_error_using_execution_dtype": 8.881784197001252e-16,
+      "final_stored_state_mass_error_measured_in_fp64": 8.881784197001252e-16,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.14746422199823428
+    },
+    {
+      "mode": "fp64_original_trunk_fp32_head",
+      "maximum_logit_error": 6.969312726923249e-08,
+      "mean_logit_error": 6.149452102808532e-09,
+      "argmax_changed_fraction": 0.0,
+      "feature_error_max": 0.0,
+      "feature_error_over_original_scale_max": 0.0,
+      "maximum_step_mass_error_using_execution_dtype": 8.881784197001252e-16,
+      "final_stored_state_mass_error_measured_in_fp64": 8.881784197001252e-16,
+      "minimum_state": 0.0,
+      "unoptimized_diagnostic_seconds": 0.149111783997796
+    }
+  ],
+  "interpretation": "Untrained initialization, unchanged prior fit-only calibration; no test/validation arrays or label-quality conclusions",
+  "source_sha256": {
+    "primal.py": "ead42e9e85446be791e52685b7bdd28a390d9f5b7d9628e3ed0b6c8f00cd72d8",
+    "mixed.py": "bf7dcbdc28454f77e4149fa0fc85a2c808cfefcdc05669efe1a36abf1f39078a",
+    "mixed_diagnose.py": "4612e504d1b88fbbdea9343e66534634ccec76ad3b9119e833238f763d89090a",
+    "diagnose.py": "c96627ad1f184f6503a463e4b72df4efd52ab0933eab2f9fd22c99bf7608e1d2"
+  },
+  "seed": 85103,
+  "checkpoint_sha256": "fb49aae09206df90fec444aa98ececd73c0f4d5679f72a1398c86b89dec84d89"
+}

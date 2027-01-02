@@ -1,0 +1,11 @@
+--- executed_v1/replay.py
++++ review_v2/replay.py
+@@ -222,7 +222,7 @@
+             work['model_representation_calls'] += 1
+             return original_represent(self, *args, **kw)
+         deployment['NumpyPolicy'].represent = represent
+-        ctx = SimpleNamespace(**task, deploy=deployment, checked_mm=checked_mm)
++        ctx = SimpleNamespace(**task, deploy=deployment)
+         model_archive_raw = read(base_protocol['model_archive'])
+         with zipfile.ZipFile(io.BytesIO(model_archive_raw)) as archive:
+             need(len(archive.namelist()) == len(set(archive.namelist())), 'unique model members')

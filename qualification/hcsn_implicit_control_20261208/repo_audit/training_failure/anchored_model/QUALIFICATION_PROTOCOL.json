@@ -1,0 +1,13 @@
+{
+  "scope": "Small synthetic-data qualification of the exact anchored coordinate change; no training run or official test access.",
+  "seed": 85101,
+  "pricing_arms": ["live", "frozen"],
+  "input_domain": "Fixed 16-step, five-feature sequences. The deterministic reference has zero xy and dxy, with linspace(-1,1,8) repeated twice in its position channel.",
+  "calibration": "32 synthetic sequences, using only their unlabelled features to reproduce the original fixed mean/std parameterization, scale floor 1e-9.",
+  "source_equivalence": "Feature primal must match the exact sealed reference; initial logits and inverse offset mapping must agree within 1e-10. CE chain-rule pullback and input derivatives must agree to scaled tolerance 1e-9.",
+  "finite_differences": "One independent direction for every trainable parameter group including readout and offset, one input direction and one anchor-input direction. All use a separately implemented forward-only longdouble oracle and central steps 0.002,0.001,0.0005.",
+  "finite_difference_gate": "For each direction max over steps of |FD-AD|/max(1,|AD|) <= 2e-5 and minimum <= 2e-6. Frozen initial_control must have exactly zero gradient. A longdouble format with at least four extra mantissa bits is required.",
+  "topology_gate": "Removing every lower-to-upper link must give input-independent logits with maximum spread <=1e-12 and exactly zero input and anchor-input VJP.",
+  "target_contract": "Non-simplex CE targets are rejected. Negative and arbitrary finite values are accepted only through the explicit logit/feature cotangent API.",
+  "failure_policy": "Retain failed results and investigate the source; do not change a gate to hide failure."
+}

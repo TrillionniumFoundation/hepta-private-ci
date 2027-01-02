@@ -1,7 +1,14 @@
 #![cfg(all(unix, feature = "real-synapse-e2e"))]
 
+#[cfg(target_os = "linux")]
+#[path = "fixtures/linux_qualification/mod.rs"]
+mod linux_qualification;
+
 #[path = "fixtures/real_synapse_process_diagnostics.rs"]
 mod process_diagnostics;
+
+#[path = "fixtures/real_synapse_message_projection.rs"]
+mod message_projection;
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -88,6 +95,7 @@ use codex_hepta_supervisor::Supervisor;
 use codex_hepta_supervisor::SupervisorConfig;
 use codex_hepta_supervisor::TickReport;
 use codex_hepta_supervisor::UnixProcessDriver;
+use codex_uds::OwnerLocalStream;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use core_test_support::responses;
 use core_test_support::responses::ResponseMock;
@@ -101,8 +109,9 @@ use matrix_sdk::ruma::OwnedUserId;
 use matrix_sdk::ruma::events::AnySyncMessageLikeEvent;
 use matrix_sdk::ruma::events::AnySyncTimelineEvent;
 use matrix_sdk::ruma::events::SyncMessageLikeEvent;
-use matrix_sdk::ruma::events::room::message::MessageType;
 use matrix_sdk::ruma::events::room::message::RoomMessageEventContent;
+use message_projection::DecryptedMatrixMessage;
+use message_projection::DecryptedMatrixTimeline;
 use reqwest::Client;
 use serde::Deserialize;
 use serde::Serialize;
@@ -155,6 +164,7 @@ const FINAL_USE_HOST_CONFIG_SCHEMA_VERSION: u32 = 2;
 const FINAL_USE_REVOCATION_DISTRIBUTOR_ID: &str = "matrix-qualification-feed";
 const FINAL_USE_BROKER_WIRE_SCHEMA_VERSION: u32 = MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION;
 const FINAL_USE_BROKER_MAX_FRAME_BYTES: usize = 128 * 1024;
+const FINAL_USE_REVOCATION_REFRESH_INTERVAL: Duration = Duration::from_secs(60);
 
 #[derive(Clone, Debug)]
 struct QualificationGrantIssue {
@@ -178,10 +188,70 @@ struct QualificationGrantBrokerResponse {
     grant: SignedFinalUseGrant,
 }
 
+struct QualificationRevocationFeed {
+    path: PathBuf,
+    head: FinalUseRevocations,
+}
+
+impl QualificationRevocationFeed {
+    fn signed_update(&self, now: u64) -> Result<SignedFinalUseRevocationUpdate> {
+        let distributor = SigningKey::from_bytes(&[84; 32]);
+        let expires_at = now
+            .checked_add(MAX_REVOCATION_FEED_LIFETIME_MS)
+            .context("qualification revocation feed expiry overflow")?;
+        let update = FinalUseRevocationUpdate::new(
+            FINAL_USE_REVOCATION_DISTRIBUTOR_ID.to_string(),
+            self.head.clone(),
+            now,
+            expires_at,
+        );
+        let signature = distributor
+            .sign(&update.signing_bytes()?)
+            .to_bytes()
+            .to_vec();
+        Ok(SignedFinalUseRevocationUpdate { update, signature })
+    }
+
+    fn refresh(&self, now: u64) -> Result<()> {
+        let signed = self.signed_update(now)?;
+        let bytes = serde_json::to_vec(&signed)?;
+        let parent = self
+            .path
+            .parent()
+            .context("qualification revocation feed has no parent")?;
+        let mut replacement = tempfile::NamedTempFile::new_in(parent)?;
+        replacement
+            .as_file()
+            .set_permissions(std::fs::Permissions::from_mode(0o600))?;
+        replacement.write_all(&bytes)?;
+        replacement.as_file().sync_all()?;
+        // The product reader rejects an in-place mutation of an accepted inode.
+        replacement
+            .persist(&self.path)
+            .map_err(|error| error.error)?;
+        std::fs::File::open(parent)?.sync_all()?;
+        Ok(())
+    }
+}
+
+fn refresh_qualification_revocation_feeds(
+    feeds: &Mutex<Vec<QualificationRevocationFeed>>,
+) -> Result<()> {
+    let feeds = feeds
+        .lock()
+        .map_err(|_| anyhow::anyhow!("qualification revocation feed lock poisoned"))?;
+    for feed in feeds.iter() {
+        feed.refresh(now_ms()?)?;
+    }
+    Ok(())
+}
+
 struct QualificationFinalUseBroker {
+    root: PathBuf,
     socket: PathBuf,
     verifying_key: [u8; 32],
     issued: Arc<Mutex<Vec<QualificationGrantIssue>>>,
+    revocation_feeds: Arc<Mutex<Vec<QualificationRevocationFeed>>>,
     shutdown: Option<oneshot::Sender<()>>,
     task: JoinHandle<Result<()>>,
 }
@@ -189,7 +259,7 @@ struct QualificationFinalUseBroker {
 impl QualificationFinalUseBroker {
     async fn start(runtime_root: &Path) -> Result<Self> {
         let root = runtime_root.join("matrix-final-use-broker");
-        std::fs::create_dir_all(&root)?;
+        std::fs::create_dir(&root)?;
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700))?;
         let root = root.canonicalize()?;
         let socket = root.join("broker.sock");
@@ -205,13 +275,20 @@ impl QualificationFinalUseBroker {
         let verifying_key = signer.verifying_key().to_bytes();
         let issued = Arc::new(Mutex::new(Vec::new()));
         let issued_task = Arc::clone(&issued);
+        let revocation_feeds = Arc::new(Mutex::new(Vec::new()));
+        let revocation_feeds_task = Arc::clone(&revocation_feeds);
         let sequence = Arc::new(AtomicU64::new(0));
         let sequence_task = Arc::clone(&sequence);
         let (shutdown_tx, mut shutdown_rx) = oneshot::channel();
         let task = tokio::spawn(async move {
+            let mut refresh = tokio::time::interval(FINAL_USE_REVOCATION_REFRESH_INTERVAL);
+            refresh.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
             loop {
                 tokio::select! {
                     _ = &mut shutdown_rx => return Ok(()),
+                    _ = refresh.tick() => {
+                        refresh_qualification_revocation_feeds(&revocation_feeds_task)?;
+                    }
                     accepted = listener.accept() => {
                         let (stream, _) = accepted?;
                         handle_final_use_broker_connection(
@@ -226,9 +303,11 @@ impl QualificationFinalUseBroker {
             }
         });
         Ok(Self {
+            root,
             socket,
             verifying_key,
             issued,
+            revocation_feeds,
             shutdown: Some(shutdown_tx),
             task,
         })
@@ -254,28 +333,26 @@ impl QualificationFinalUseBroker {
                 "request_timeout_ms": 5_000_u64,
             }),
         )?;
-        let now = now_ms()?;
-        let update = FinalUseRevocationUpdate::new(
-            FINAL_USE_REVOCATION_DISTRIBUTOR_ID.to_string(),
-            FinalUseRevocations {
+        let feed = QualificationRevocationFeed {
+            path: layout
+                .matrix_secrets_root()
+                .join("final-use-revocations.json"),
+            head: FinalUseRevocations {
                 authority_epoch: FINAL_USE_AUTHORITY_EPOCH,
                 revision: FINAL_USE_REVOCATION_REVISION,
                 revoked_grant_ids: BTreeSet::new(),
             },
-            now,
-            now + MAX_REVOCATION_FEED_LIFETIME_MS,
-        );
-        let signature = distributor
-            .sign(&update.signing_bytes()?)
-            .to_bytes()
-            .to_vec();
-        write_private_json(
-            &layout
-                .matrix_secrets_root()
-                .join("final-use-revocations.json"),
-            &SignedFinalUseRevocationUpdate { update, signature },
-        )?;
+        };
+        write_private_json(&feed.path, &feed.signed_update(now_ms()?)?)?;
+        self.revocation_feeds
+            .lock()
+            .map_err(|_| anyhow::anyhow!("qualification revocation feed lock poisoned"))?
+            .push(feed);
         Ok(())
+    }
+
+    fn refresh_revocations(&self) -> Result<()> {
+        refresh_qualification_revocation_feeds(&self.revocation_feeds)
     }
 
     fn issues_for(&self, stable_txn_id: &str) -> Result<Vec<QualificationGrantIssue>> {
@@ -301,6 +378,8 @@ impl QualificationFinalUseBroker {
         {
             return Err(error.into());
         }
+        std::fs::remove_dir(&self.root)
+            .context("failed to remove the final-use broker directory")?;
         Ok(())
     }
 }
@@ -422,9 +501,10 @@ impl Deref for QualificationMockServer {
     type Target = MockServer;
 
     fn deref(&self) -> &Self::Target {
-        self.server
-            .as_ref()
-            .expect("qualification mock server remained present")
+        match self.server.as_ref() {
+            Some(server) => server,
+            None => panic!("qualification mock server remained present"),
+        }
     }
 }
 
@@ -445,6 +525,9 @@ impl Drop for QualificationMockServer {
 /// in-process App Server is substituted.
 #[test]
 fn real_synapse_dual_agentd_dual_matrixd_restart_and_isolation() -> Result<()> {
+    #[cfg(target_os = "linux")]
+    let environment = linux_qualification::required()?;
+    #[cfg(not(target_os = "linux"))]
     let environment = E2eEnvironment::required()?;
     environment.scrub_qualification_environment_before_spawning_product_processes();
     let fleet = FleetHarness::new(
@@ -673,32 +756,82 @@ async fn run_real_synapse_qualification_inner(
         &environment.matrixd_sha256,
     )?;
     eprintln!("R4_STAGE paired_release_install:done");
+    final_use_broker.refresh_revocations()?;
     eprintln!("R4_STAGE agent_pair_start:start");
     let agent_a_generation = fleet.start(&agent_a)?;
     let agent_b_generation = fleet.start(&agent_b)?;
     eprintln!("R4_STAGE agent_pair_start:done");
     eprintln!("R4_STAGE agent_pair_ready:start");
-    let mut pair_a = fleet.wait_ready(&agent_a, agent_a_generation).await?;
+    let pair_a = fleet.wait_ready(&agent_a, agent_a_generation).await?;
     let peer_b = fleet.wait_ready(&agent_b, agent_b_generation).await?;
     eprintln!("R4_STAGE agent_pair_ready:done");
+    let post_ready_started = Instant::now();
+    eprintln!(
+        "R4_STAGE post_ready_record_a:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     fleet.record_release_copy_identity(&agent_a, "initial_pair_ready", Some(&pair_a))?;
+    eprintln!(
+        "R4_STAGE post_ready_record_a:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
+    eprintln!(
+        "R4_STAGE post_ready_record_b:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     fleet.record_release_copy_identity(&agent_b, "initial_pair_ready", Some(&peer_b))?;
+    eprintln!(
+        "R4_STAGE post_ready_record_b:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     // Refresh both human crypto clients only after the two distinct product
     // devices are online, so each outbound Megolm session targets the exact
     // product device rather than relying on encrypted-history replay.
+    eprintln!(
+        "R4_STAGE post_ready_sync_a:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     encrypted_matrix_a.sync_once(0).await?;
+    eprintln!(
+        "R4_STAGE post_ready_sync_a:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
+    eprintln!(
+        "R4_STAGE post_ready_sync_b:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     encrypted_matrix_b.sync_once(0).await?;
+    eprintln!(
+        "R4_STAGE post_ready_sync_b:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     // Synapse may return an empty long-poll without advancing `next_batch`.
     // Surviving multiple idle sync windows proves same-token commits do not
     // fence the product process.
     tokio::time::sleep(Duration::from_millis(2_500)).await;
+    eprintln!(
+        "R4_STAGE idle_ready_a:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     ensure!(
         fleet.wait_ready(&agent_a, agent_a_generation).await? == pair_a,
         "Agent A pair changed during idle sync"
     );
+    eprintln!(
+        "R4_STAGE idle_ready_a:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
+    eprintln!(
+        "R4_STAGE idle_ready_b:start elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
+    );
     ensure!(
         fleet.wait_ready(&agent_b, agent_b_generation).await? == peer_b,
         "Agent B pair changed during idle sync"
+    );
+    eprintln!(
+        "R4_STAGE idle_ready_b:done elapsed_ms={}",
+        post_ready_started.elapsed().as_millis()
     );
 
     let inbound_a_txn = format!("r4-{run_id}-inbound-a-1");
@@ -713,9 +846,16 @@ async fn run_real_synapse_qualification_inner(
         first_event == duplicate_event,
         "Synapse did not preserve transaction-id idempotency"
     );
-    let first_reply_event = encrypted_matrix_a
+    let first_reply_event = match encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-first")
-        .await?;
+        .await
+    {
+        Ok(event_id) => event_id,
+        Err(error) => {
+            fleet.dump_process_failure_diagnostics("first_encrypted_turn");
+            return Err(error);
+        }
+    };
     // A decrypted final can reach the human client slightly before the
     // product sidecar has published the terminal turn and drained its first
     // Matrix dispatch.  Do not admit the ACK-loss probe into that transition
@@ -728,7 +868,9 @@ async fn run_real_synapse_qualification_inner(
     // event ID, but that acknowledgement is deliberately hidden before the
     // durable outbox can mark the row sent. The retry must reuse the stable
     // transaction ID, obtain the same event ID, and create no second timeline
-    // event.
+    // event. The same non-default hook also holds the complete Agent A /sync
+    // response until the second real PUT returns that same event ID: otherwise
+    // the independent self-echo can legitimately settle attempt 1 first.
     eprintln!("R4_STAGE outbound_post_send_pre_mark:start");
     let ack_loss_receipt_path =
         arm_post_send_pre_mark_ack_drop_once(&agent_a.layout, OUTBOUND_ACK_LOSS_BODY.as_bytes())?;
@@ -943,10 +1085,16 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    pair_a = network_after_a;
-    encrypted_matrix_a
+    if let Err(error) = encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-network-recovered")
-        .await?;
+        .await
+    {
+        // Preserve the original deadline/error and only inspect snapshots
+        // from the last supervisor poll; this failure exit must not restart.
+        eprintln!("R4_DIAGNOSTIC stage=network_recovery_wait_for_body snapshot_cached=true");
+        fleet.dump_process_snapshot_diagnostics();
+        return Err(error);
+    }
     wait_matrix_store_drained(&agent_a.layout).await?;
     ensure!(
         model_a_mock.requests().len() == 3,
@@ -958,7 +1106,7 @@ async fn run_real_synapse_qualification_inner(
     // restart from the same per-Agent SDK/SQLite roots.  The durable SDK sync
     // token and stable event identity must prevent duplicate Core admission.
     eprintln!("R4_STAGE sidecar_recovery:start");
-    // `pair_a` is intentionally refreshed immediately before SIGKILL.  The
+    // The pair observation is refreshed immediately before SIGKILL.  The
     // authority probe above can take several minutes, and a Matrix sidecar
     // may have recovered from a transient transport fault in that interval.
     // Never signal a cached PID: a stale PID can be reused by the peer and
@@ -1008,7 +1156,6 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    pair_a = sidecar_after_a;
     eprintln!("R4_STAGE sidecar_recovery:restarted");
     encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-sidecar-recovered")
@@ -1074,9 +1221,8 @@ async fn run_real_synapse_qualification_inner(
     // cursor, inbox, and stable outbox authority belong to the Matrix plane,
     // not to the replaceable execution lease.
     eprintln!("R4_STAGE generation_rollover:start");
-    let upgraded_generation = fleet.restart(&agent_a)?;
+    let (upgraded_generation, generation_after_a) = fleet.restart(&agent_a).await?;
     ensure!(upgraded_generation > agent_a_generation);
-    let generation_after_a = fleet.wait_ready(&agent_a, upgraded_generation).await?;
     ensure!(generation_after_a.agent_pid != generation_before_a.agent_pid);
     ensure!(generation_after_a.matrix_pid != generation_before_a.matrix_pid);
     ensure!(generation_after_a.spawn_generation == upgraded_generation);
@@ -1130,8 +1276,8 @@ async fn run_real_synapse_qualification_inner(
     encrypted_matrix_a.sync_once(0).await?;
     encrypted_matrix_b.sync_once(0).await?;
     matrix.sync_once(0).await?;
-    let frozen_human_a_events = encrypted_matrix_a.seen.len();
-    let frozen_human_b_events = encrypted_matrix_b.seen.len();
+    let frozen_human_a_events = encrypted_matrix_a.timeline.observed_text_event_count();
+    let frozen_human_b_events = encrypted_matrix_b.timeline.observed_text_event_count();
     let frozen_raw_room_events = matrix.seen.len();
     for window in 1..=3 {
         tokio::time::sleep(Duration::from_millis(500)).await;
@@ -1147,11 +1293,11 @@ async fn run_real_synapse_qualification_inner(
             "Agent B provider count changed in freeze window {window}"
         );
         ensure!(
-            encrypted_matrix_a.seen.len() == frozen_human_a_events,
+            encrypted_matrix_a.timeline.observed_text_event_count() == frozen_human_a_events,
             "Agent A decrypted timeline changed in freeze window {window}"
         );
         ensure!(
-            encrypted_matrix_b.seen.len() == frozen_human_b_events,
+            encrypted_matrix_b.timeline.observed_text_event_count() == frozen_human_b_events,
             "Agent B decrypted timeline changed in freeze window {window}"
         );
         ensure!(
@@ -1383,7 +1529,7 @@ async fn matrixd_control_request(
     let request_id = request.request_id;
     let mut frame = serde_json::to_vec(&request)?;
     frame.push(b'\n');
-    let mut stream = UnixStream::connect(agent.layout.matrixd_control_socket()).await?;
+    let mut stream = OwnerLocalStream::connect(agent.layout.matrixd_control_socket()).await?;
     stream.write_all(&frame).await?;
     stream.shutdown().await?;
     let mut response_frame = Vec::new();
@@ -1451,11 +1597,11 @@ async fn wait_for_inbox_dispatch_completed(
     let store = MatrixDurableStore::open(layout, MatrixDurableConfig::default()).await?;
     let deadline = Instant::now() + MATRIX_REPLY_TIMEOUT;
     loop {
-        if let Some(record) = store.inbox_dispatch_for_turn(thread_id, turn_id).await? {
-            if record.state == InboxDispatchState::Completed {
-                store.close().await;
-                return Ok(());
-            }
+        if let Some(record) = store.inbox_dispatch_for_turn(thread_id, turn_id).await?
+            && record.state == InboxDispatchState::Completed
+        {
+            store.close().await;
+            return Ok(());
         }
         if Instant::now() >= deadline {
             let snapshot = store.snapshot(now_ms()?, 64).await?;
@@ -1770,10 +1916,7 @@ async fn wait_matrix_store_drained(layout: &HeptaAgentLayout) -> Result<()> {
         }
         if Instant::now() >= deadline {
             store.close().await;
-            bail!(
-                "Matrix durable queues did not drain before the fault step: {:?}",
-                snapshot
-            );
+            bail!("Matrix durable queues did not drain before the fault step: {snapshot:?}");
         }
         tokio::time::sleep(Duration::from_millis(25)).await;
     }
@@ -1903,6 +2046,8 @@ struct E2eEnvironment {
     candidate_sha: String,
     candidate_tree_sha: String,
     source_clean: bool,
+    #[cfg(not(target_os = "linux"))]
+    cargo_configs: CandidateCargoConfigs,
     homeserver: String,
     agentd_binary: PathBuf,
     matrixd_binary: PathBuf,
@@ -2053,6 +2198,8 @@ struct ReleaseCopyObservation {
 enum QualificationMode {
     Exact,
     Diagnostic,
+    #[cfg(target_os = "linux")]
+    LinuxExact,
 }
 
 impl QualificationMode {
@@ -2060,10 +2207,161 @@ impl QualificationMode {
         match self {
             Self::Exact => "exact",
             Self::Diagnostic => "diagnostic",
+            #[cfg(target_os = "linux")]
+            Self::LinuxExact => "linux_exact",
         }
     }
 }
 
+#[cfg(any(not(target_os = "linux"), test))]
+struct CandidateCargoConfigs {
+    source_root: PathBuf,
+    workspace_sha256: String,
+    root_sha256: String,
+}
+
+#[cfg(any(not(target_os = "linux"), test))]
+impl CandidateCargoConfigs {
+    fn verify(&self) -> Result<()> {
+        let workspace = self.source_root.join("codex-rs/.cargo/config.toml");
+        let root = self.source_root.join(".cargo/config.toml");
+        for (path, expected, label) in [
+            (
+                &workspace,
+                self.workspace_sha256.as_str(),
+                "workspace Cargo config",
+            ),
+            (&root, self.root_sha256.as_str(), "root Cargo config"),
+        ] {
+            let metadata = std::fs::symlink_metadata(path)?;
+            ensure!(
+                metadata.file_type().is_file() && path.canonicalize()? == *path,
+                "bound Cargo config must be a physical candidate file"
+            );
+            validate_file_sha256(path, expected, label)?;
+        }
+        let mut directory = self.source_root.join("codex-rs");
+        loop {
+            for name in ["config", "config.toml"] {
+                let path = directory.join(".cargo").join(name);
+                match std::fs::symlink_metadata(&path) {
+                    Ok(_) => ensure!(
+                        path == workspace || path == root,
+                        "qualification forbids an unbound Cargo config"
+                    ),
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error.into()),
+                }
+            }
+            if !directory.pop() {
+                break;
+            }
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod cargo_config_binding_tests {
+    use super::CandidateCargoConfigs;
+    use anyhow::Context;
+    use anyhow::Result;
+    use codex_hepta_contracts::Sha256Digest;
+
+    struct Fixture {
+        directory: tempfile::TempDir,
+        bindings: CandidateCargoConfigs,
+    }
+
+    impl Fixture {
+        fn new() -> Result<Self> {
+            let directory = tempfile::tempdir()?;
+            let source_root = directory.path().join("candidate");
+            std::fs::create_dir_all(source_root.join("codex-rs/.cargo"))?;
+            std::fs::create_dir_all(source_root.join(".cargo"))?;
+            let root_bytes = b"[env]\nBOUND_ROOT = \"one\"\n";
+            let workspace_bytes = b"[build]\njobs = 1\n";
+            std::fs::write(source_root.join(".cargo/config.toml"), root_bytes)?;
+            std::fs::write(
+                source_root.join("codex-rs/.cargo/config.toml"),
+                workspace_bytes,
+            )?;
+            let bindings = CandidateCargoConfigs {
+                source_root: source_root.canonicalize()?,
+                workspace_sha256: Sha256Digest::for_bytes(workspace_bytes).as_str().to_owned(),
+                root_sha256: Sha256Digest::for_bytes(root_bytes).as_str().to_owned(),
+            };
+            bindings.verify()?;
+            Ok(Self {
+                directory,
+                bindings,
+            })
+        }
+    }
+
+    #[test]
+    fn both_candidate_cargo_configs_are_required_and_revalidated() -> Result<()> {
+        let fixture = Fixture::new()?;
+        for relative in [".cargo/config.toml", "codex-rs/.cargo/config.toml"] {
+            let path = fixture.bindings.source_root.join(relative);
+            let original = std::fs::read(&path)?;
+            std::fs::write(&path, b"[env]\nCHANGED = \"yes\"\n")?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::write(&path, &original)?;
+            fixture.bindings.verify()?;
+            std::fs::remove_file(&path)?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::write(&path, original)?;
+        }
+        fixture.bindings.verify()
+    }
+
+    #[test]
+    fn additional_candidate_and_ancestor_cargo_configs_are_rejected() -> Result<()> {
+        let fixture = Fixture::new()?;
+        for path in [
+            fixture.bindings.source_root.join(".cargo/config"),
+            fixture.bindings.source_root.join("codex-rs/.cargo/config"),
+            fixture.directory.path().join(".cargo/config.toml"),
+        ] {
+            std::fs::create_dir_all(path.parent().context("config has no parent")?)?;
+            std::fs::write(&path, b"[env]\nUNBOUND = \"yes\"\n")?;
+            assert!(fixture.bindings.verify().is_err());
+            std::fs::remove_file(path)?;
+            fixture.bindings.verify()?;
+        }
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn cargo_config_file_and_parent_links_are_rejected() -> Result<()> {
+        use std::os::unix::fs::symlink;
+
+        let fixture = Fixture::new()?;
+        let root_config = fixture.bindings.source_root.join(".cargo/config.toml");
+        let original = std::fs::read(&root_config)?;
+        let other = fixture.bindings.source_root.join("other-config.toml");
+        std::fs::write(&other, &original)?;
+        std::fs::remove_file(&root_config)?;
+        symlink(&other, &root_config)?;
+        assert!(fixture.bindings.verify().is_err());
+        std::fs::remove_file(&root_config)?;
+        std::fs::write(&root_config, original)?;
+        fixture.bindings.verify()?;
+
+        let cargo_directory = fixture.bindings.source_root.join(".cargo");
+        let moved = fixture.directory.path().join("outside-cargo");
+        std::fs::rename(&cargo_directory, &moved)?;
+        symlink(&moved, &cargo_directory)?;
+        assert!(fixture.bindings.verify().is_err());
+        std::fs::remove_file(&cargo_directory)?;
+        std::fs::rename(&moved, cargo_directory)?;
+        fixture.bindings.verify()
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct E2eFixtureManifest {
@@ -2077,6 +2375,7 @@ struct E2eFixtureManifest {
     cargo_lock_sha256: String,
     workspace_manifest_sha256: String,
     cargo_config_sha256: String,
+    root_cargo_config_sha256: String,
     agentd_manifest_sha256: String,
     matrixd_manifest_sha256: String,
     matrix_sdk_manifest_sha256: String,
@@ -2209,6 +2508,7 @@ struct E2eFixtureManifest {
     homeserver_config_sha256: String,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CargoDependencySeedLedger {
@@ -2217,6 +2517,7 @@ struct CargoDependencySeedLedger {
     files: Vec<CargoDependencySeedFile>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CargoDependencySeedFile {
@@ -2225,6 +2526,7 @@ struct CargoDependencySeedFile {
     size_bytes: u64,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct HostToolLedger {
@@ -2232,6 +2534,7 @@ struct HostToolLedger {
     tools: Vec<HostToolLedgerEntry>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct HostToolLedgerEntry {
@@ -2241,6 +2544,7 @@ struct HostToolLedgerEntry {
     size_bytes: u64,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RunnerControlStaticScan {
@@ -2252,6 +2556,7 @@ struct RunnerControlStaticScan {
     runner_control_tools_absolute: bool,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct SynapseLoopbackProxyReady {
@@ -2264,6 +2569,7 @@ struct SynapseLoopbackProxyReady {
     target: String,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AppleBuildInputLedger {
@@ -2273,6 +2579,7 @@ struct AppleBuildInputLedger {
     entries: Vec<AppleBuildInputEntry>,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct AppleBuildInputRoot {
@@ -2280,6 +2587,7 @@ struct AppleBuildInputRoot {
     path: PathBuf,
 }
 
+#[cfg(not(target_os = "linux"))]
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 enum AppleBuildInputEntry {
@@ -2296,6 +2604,7 @@ enum AppleBuildInputEntry {
 }
 
 impl E2eEnvironment {
+    #[cfg(not(target_os = "linux"))]
     fn required() -> Result<Self> {
         let completion = QualificationCompletionAuthority::required()?;
         let manifest_path = std::env::var_os(FIXTURE_MANIFEST_ENV).with_context(|| {
@@ -2322,7 +2631,7 @@ impl E2eEnvironment {
         }
         let manifest: E2eFixtureManifest = serde_json::from_slice(&std::fs::read(&manifest_path)?)?;
         ensure!(
-            manifest.schema_version == 8,
+            manifest.schema_version == 9,
             "unsupported R4 fixture manifest"
         );
         let source_root = manifest.source_root.canonicalize()?;
@@ -2380,6 +2689,13 @@ impl E2eEnvironment {
             );
         }
 
+        let cargo_configs = CandidateCargoConfigs {
+            source_root: source_root.clone(),
+            workspace_sha256: manifest.cargo_config_sha256.clone(),
+            root_sha256: manifest.root_cargo_config_sha256.clone(),
+        };
+        cargo_configs.verify()?;
+
         for (relative, expected, label) in [
             (
                 "codex-rs/Cargo.lock",
@@ -2390,11 +2706,6 @@ impl E2eEnvironment {
                 "codex-rs/Cargo.toml",
                 manifest.workspace_manifest_sha256.as_str(),
                 "workspace Cargo.toml",
-            ),
-            (
-                "codex-rs/.cargo/config.toml",
-                manifest.cargo_config_sha256.as_str(),
-                "workspace Cargo config",
             ),
             (
                 "codex-rs/hepta-agentd/Cargo.toml",
@@ -3147,6 +3458,7 @@ impl E2eEnvironment {
             candidate_sha: manifest.candidate_sha,
             candidate_tree_sha: manifest.candidate_tree_sha,
             source_clean: actual_source_clean,
+            cargo_configs,
             homeserver: manifest.homeserver,
             agentd_binary,
             matrixd_binary,
@@ -3186,6 +3498,8 @@ impl E2eEnvironment {
         &self,
         evidence: &QualificationCompletionEvidence<'_>,
     ) -> Result<()> {
+        #[cfg(not(target_os = "linux"))]
+        self.cargo_configs.verify()?;
         self.completion.write(self, evidence)
     }
 }
@@ -3342,6 +3656,7 @@ fn validate_mode_0600_regular_file(path: &Path, label: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_dependency_seed_ledger(
     cargo_home: &Path,
     ledger: &CargoDependencySeedLedger,
@@ -3411,6 +3726,7 @@ fn validate_cargo_dependency_seed_ledger(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn collect_physical_seed_files(
     cargo_home: &Path,
     directory: &Path,
@@ -3453,6 +3769,7 @@ fn collect_physical_seed_files(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_databases(cargo_home: &Path, expected_count: usize) -> Result<()> {
     ensure!(
         expected_count > 0,
@@ -3488,6 +3805,7 @@ fn validate_cargo_git_databases(cargo_home: &Path, expected_count: usize) -> Res
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_database_authority(database: &Path) -> Result<()> {
     let metadata = std::fs::symlink_metadata(database)?;
     ensure!(
@@ -3497,6 +3815,7 @@ fn validate_cargo_git_database_authority(database: &Path) -> Result<()> {
     validate_cargo_git_database_tree(database, database)
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_cargo_git_database_tree(database: &Path, directory: &Path) -> Result<()> {
     for entry in std::fs::read_dir(directory)? {
         let entry = entry?;
@@ -3527,6 +3846,7 @@ fn validate_cargo_git_database_tree(database: &Path, directory: &Path) -> Result
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_host_tool_ledger(host_tool_bin: &Path, ledger: &HostToolLedger) -> Result<()> {
     const TOOL_NAMES: [&str; 47] = [
         "ar",
@@ -3616,6 +3936,7 @@ fn validate_host_tool_ledger(host_tool_bin: &Path, ledger: &HostToolLedger) -> R
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_runner_control_tool_ledger(ledger: &HostToolLedger) -> Result<()> {
     const TOOL_NAMES: [&str; 30] = [
         "awk", "basename", "bash", "cargo", "chmod", "cmp", "cp", "curl", "dirname", "docker",
@@ -3665,6 +3986,7 @@ fn validate_runner_control_tool_ledger(ledger: &HostToolLedger) -> Result<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_rust_tool_ledger(
     rust_tool_bin: &Path,
     ledger: &HostToolLedger,
@@ -3715,6 +4037,7 @@ fn validate_rust_tool_ledger(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_runner_control_static_scan(
     scan: &RunnerControlStaticScan,
     expected_runner_sha256: &str,
@@ -3738,6 +4061,7 @@ fn validate_runner_control_static_scan(
     Ok(())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn validate_apple_build_input_ledger(
     developer_dir: &Path,
     macos_sdk_path: &Path,
@@ -3895,7 +4219,26 @@ fn validate_bytes_sha256(bytes: &[u8], expected: &str, label: &str) -> Result<()
 }
 
 fn validate_file_sha256(path: &Path, expected: &str, label: &str) -> Result<()> {
-    validate_bytes_sha256(&std::fs::read(path)?, expected, label)
+    let diagnostic_started = matches!(
+        label,
+        "installed agentd release copy"
+            | "installed matrixd release copy"
+            | "release executable identity"
+            | "executed agentd release copy"
+            | "executed matrixd release copy"
+    )
+    .then(Instant::now);
+    if diagnostic_started.is_some() {
+        eprintln!("R4_HASH_START label={label:?}");
+    }
+    let bytes = std::fs::read(path)?;
+    let result = validate_bytes_sha256(&bytes, expected, label);
+    if let Some(started) = diagnostic_started {
+        let elapsed_ms = started.elapsed().as_millis();
+        let byte_count = bytes.len();
+        eprintln!("R4_HASH_DONE label={label:?} elapsed_ms={elapsed_ms} bytes={byte_count}");
+    }
+    result
 }
 
 fn capture_executable_file_identity(
@@ -3918,6 +4261,7 @@ fn capture_executable_file_identity(
     })
 }
 
+#[cfg(not(target_os = "linux"))]
 fn command_stdout(program: &str, args: &[&str], cwd: &Path) -> Result<Vec<u8>> {
     let output = Command::new(program)
         .args(args)
@@ -3947,6 +4291,7 @@ fn command_stdout_path(program: &Path, args: &[&str], cwd: &Path) -> Result<Vec<
     Ok(output.stdout)
 }
 
+#[cfg(not(target_os = "linux"))]
 fn command_text(program: &str, args: &[&str], cwd: &Path) -> Result<String> {
     let stdout = command_stdout(program, args, cwd)?;
     let text = std::str::from_utf8(&stdout)
@@ -3981,6 +4326,7 @@ fn command_text_path(program: &Path, args: &[&str], cwd: &Path) -> Result<String
     Ok(text.to_owned())
 }
 
+#[cfg(not(target_os = "linux"))]
 fn toolchain_field(output: &[u8], field: &str) -> Result<String> {
     let output = std::str::from_utf8(output).context("rustc -Vv emitted non-UTF-8 output")?;
     let prefix = format!("{field}: ");
@@ -4710,6 +5056,88 @@ fn percent_encode_path_segment(value: &str) -> String {
 }
 
 #[test]
+fn qualification_revocation_refresh_rotates_inode_and_preserves_authenticated_head() -> Result<()> {
+    use codex_hepta_contracts::FinalUseControlError;
+    use codex_hepta_contracts::FinalUseRevocationFeedVerifier;
+
+    let root = tempfile::tempdir()?;
+    let root_path = root.path().canonicalize()?;
+    let feed = QualificationRevocationFeed {
+        path: root_path.join("final-use-revocations.json"),
+        head: FinalUseRevocations {
+            authority_epoch: FINAL_USE_AUTHORITY_EPOCH,
+            revision: FINAL_USE_REVOCATION_REVISION,
+            revoked_grant_ids: BTreeSet::from(["previously-revoked-grant".to_string()]),
+        },
+    };
+    let issued_at = 1_000_u64;
+    let original = feed.signed_update(issued_at)?;
+    write_private_json(&feed.path, &original)?;
+    let mut original_file = std::fs::File::open(&feed.path)?;
+    let original_metadata = original_file.metadata()?;
+    let original_bytes = std::fs::read(&feed.path)?;
+    let distributor = SigningKey::from_bytes(&[84; 32]);
+    let verifier = FinalUseRevocationFeedVerifier::new(
+        FINAL_USE_REVOCATION_DISTRIBUTOR_ID.to_string(),
+        distributor.verifying_key().to_bytes(),
+    )?;
+    let signer = SigningKey::from_bytes(&[83; 32]);
+    let (authority, _) = verifier.open_authority_from_feed(
+        &root_path.join("authority"),
+        FINAL_USE_SIGNER_ID.to_string(),
+        signer.verifying_key().to_bytes(),
+        &original,
+        issued_at,
+    )?;
+    let refresh_at = original.update.expires_at_unix_ms;
+    assert!(matches!(
+        verifier.refresh_authority_from_feed(&authority, &original, refresh_at),
+        Err(FinalUseControlError::RevocationFeedStale)
+    ));
+
+    feed.refresh(refresh_at)?;
+    let renewed_metadata = std::fs::symlink_metadata(&feed.path)?;
+    assert_ne!(original_metadata.ino(), renewed_metadata.ino());
+    assert_eq!(original_metadata.dev(), renewed_metadata.dev());
+    assert_eq!(renewed_metadata.mode() & 0o777, 0o600);
+    assert_eq!(renewed_metadata.nlink(), 1);
+    assert_eq!(renewed_metadata.uid(), original_metadata.uid());
+    let mut retained_original_bytes = Vec::new();
+    original_file.read_to_end(&mut retained_original_bytes)?;
+    assert_eq!(retained_original_bytes, original_bytes);
+    let renewed_bytes = std::fs::read(&feed.path)?;
+    let renewed: SignedFinalUseRevocationUpdate = serde_json::from_slice(&renewed_bytes)?;
+    assert_eq!(renewed.update.head, original.update.head);
+    assert_eq!(
+        renewed.update.distributor_id,
+        original.update.distributor_id
+    );
+    assert_eq!(renewed.update.issued_at_unix_ms, refresh_at);
+    assert_eq!(
+        renewed.update.expires_at_unix_ms - renewed.update.issued_at_unix_ms,
+        MAX_REVOCATION_FEED_LIFETIME_MS,
+    );
+    let receipt = verifier.refresh_authority_from_feed(&authority, &renewed, refresh_at)?;
+    assert_eq!(receipt.authority_epoch(), FINAL_USE_AUTHORITY_EPOCH);
+    assert_eq!(receipt.revision(), FINAL_USE_REVOCATION_REVISION);
+    assert_eq!(authority.revocation_head()?, original.update.head);
+    let mut invalid_signature = renewed;
+    invalid_signature.signature[0] ^= 1;
+    assert!(matches!(
+        verifier.refresh_authority_from_feed(&authority, &invalid_signature, refresh_at),
+        Err(FinalUseControlError::InvalidSignature)
+    ));
+    assert_eq!(authority.revocation_head()?, original.update.head);
+    assert!(feed.refresh(u64::MAX).is_err());
+    assert_eq!(std::fs::read(&feed.path)?, renewed_bytes);
+    assert_eq!(
+        std::fs::symlink_metadata(&feed.path)?.ino(),
+        renewed_metadata.ino()
+    );
+    Ok(())
+}
+
+#[test]
 fn matrix_path_encoding_matches_ruma_path_set() {
     assert_eq!(
         percent_encode_path_segment("!room:localhost"),
@@ -4980,6 +5408,11 @@ struct PairedReleaseDigests {
     matrixd_sha256: String,
 }
 
+enum PairReadyDeadline {
+    Fresh,
+    Fixed(Instant),
+}
+
 impl FleetHarness {
     fn new(
         agentd_binary: PathBuf,
@@ -5188,6 +5621,10 @@ impl FleetHarness {
             "R4_DIAGNOSTIC stage={stage} supervisor_tick_faults={:?}",
             report.faults
         );
+        self.dump_process_snapshot_diagnostics();
+    }
+
+    fn dump_process_snapshot_diagnostics(&self) {
         for agent_id in self.agent_ids.clone() {
             let Some(snapshot) = self.supervisor.snapshot(&agent_id) else {
                 eprintln!("R4_DIAGNOSTIC agent={agent_id} snapshot=missing");
@@ -5670,25 +6107,79 @@ impl FleetHarness {
         Ok(spawn_generation)
     }
 
-    fn restart(&mut self, agent: &AgentFixture) -> Result<u64> {
+    async fn restart(&mut self, agent: &AgentFixture) -> Result<(u64, PairObservation)> {
         self.record_release_copy_identity(agent, "supervisor_restart_before", None)?;
-        let spawn_generation = self
+        let generation_before_restart = self
             .registry
             .load()?
             .agent(&agent.agent_id)
             .context("agent disappeared before restart")?
             .lifecycle
-            .generation
-            .checked_add(1)
-            .context("agent restart generation overflow")?;
+            .generation;
         self.supervisor.restart(&agent.agent_id, Instant::now())?;
-        Ok(spawn_generation)
+        let deadline = Instant::now() + READY_TIMEOUT;
+        let requested = self
+            .supervisor
+            .snapshot(&agent.agent_id)
+            .context("agent disappeared after restart was queued")?;
+        ensure!(
+            requested.restart_pending(),
+            "explicit restart was not queued"
+        );
+        let restart_attempt = requested.restart_attempt();
+        // A fault may already have queued and spawned an automatic restart.
+        // Bind this explicit request's attempt and its first later real spawn,
+        // rather than predicting the number of remaining stop transitions.
+        let mut last_detail = String::from("no replacement process observed");
+        let spawn_generation = loop {
+            ensure!(
+                Instant::now() < deadline,
+                "timed out waiting for restart spawn {} after generation {generation_before_restart}: {last_detail}",
+                agent.agent_id,
+            );
+            let report = self.supervisor.tick(Instant::now());
+            ensure!(
+                report.faults.is_empty(),
+                "supervisor fault while waiting for restart {}: {:?}",
+                agent.agent_id,
+                report.faults,
+            );
+            if let Some(snapshot) = self.supervisor.snapshot(&agent.agent_id) {
+                last_detail = format!("supervisor={snapshot:?}");
+                ensure!(
+                    snapshot.restart_attempt() == restart_attempt,
+                    "restart attempt changed before the requested replacement spawned: {last_detail}",
+                );
+                if let Some(generation) = snapshot.spawn_generation
+                    && generation > generation_before_restart
+                {
+                    break generation;
+                }
+            }
+            tokio::time::sleep(Duration::from_millis(25)).await;
+        };
+        // Preserve every exact-pair check under the same deadline. Readiness
+        // cannot renew the budget or retarget a later process incarnation.
+        let observation = self
+            .wait_ready_with_deadline(agent, spawn_generation, PairReadyDeadline::Fixed(deadline))
+            .await?;
+        Ok((spawn_generation, observation))
     }
 
     async fn wait_ready(
         &mut self,
         agent: &AgentFixture,
         generation: u64,
+    ) -> Result<PairObservation> {
+        self.wait_ready_with_deadline(agent, generation, PairReadyDeadline::Fresh)
+            .await
+    }
+
+    async fn wait_ready_with_deadline(
+        &mut self,
+        agent: &AgentFixture,
+        generation: u64,
+        ready_deadline: PairReadyDeadline,
     ) -> Result<PairObservation> {
         let control = AgentdClient::new(
             agent.layout.agentd_control_socket().to_path_buf(),
@@ -5701,7 +6192,10 @@ impl FleetHarness {
         let binding: MatrixBindingV1 =
             serde_json::from_slice(&std::fs::read(agent.layout.matrix_public_binding())?)?;
         let expected_binding_digest = matrix_binding_digest(&binding)?;
-        let deadline = Instant::now() + READY_TIMEOUT;
+        let deadline = match ready_deadline {
+            PairReadyDeadline::Fresh => Instant::now() + READY_TIMEOUT,
+            PairReadyDeadline::Fixed(deadline) => deadline,
+        };
         let mut last_detail = String::from("no pair observation yet");
         loop {
             let report = self.supervisor.tick(Instant::now());
@@ -6069,18 +6563,11 @@ struct PairObservation {
     fence: MatrixdFence,
 }
 
-#[derive(Clone)]
-struct DecryptedMatrixMessage {
-    event_id: String,
-    sender: String,
-    body: String,
-}
-
 struct EncryptedMatrixClient {
     client: MatrixE2eSdkClient,
     room_id: OwnedRoomId,
     access_token: String,
-    seen: Vec<DecryptedMatrixMessage>,
+    timeline: DecryptedMatrixTimeline,
 }
 
 impl EncryptedMatrixClient {
@@ -6113,7 +6600,7 @@ impl EncryptedMatrixClient {
             client,
             room_id: room.room_id().to_owned(),
             access_token: login.access_token,
-            seen: Vec::new(),
+            timeline: DecryptedMatrixTimeline::default(),
         };
         eprintln!("R4_STAGE human_initial_sync:start");
         matrix.sync_once(0).await?;
@@ -6126,7 +6613,7 @@ impl EncryptedMatrixClient {
             room.latest_encryption_state().await?.is_encrypted(),
             "Matrix SDK created a DM without the required encryption state"
         );
-        matrix.seen.clear();
+        matrix.timeline = DecryptedMatrixTimeline::default();
         Ok(matrix)
     }
 
@@ -6171,38 +6658,12 @@ impl EncryptedMatrixClient {
     }
 
     fn assert_body_count(&self, body: &str, expected: usize) -> Result<()> {
-        let actual = self.seen.iter().filter(|event| event.body == body).count();
-        ensure!(
-            actual == expected,
-            "decrypted body {body:?} appeared {actual} times"
-        );
-        Ok(())
+        self.timeline.assert_body_count(body, expected)
     }
 
     fn assert_response_not_token_fragmented(&self, sender: &str, final_body: &str) -> Result<()> {
-        let fragments: Vec<_> = self
-            .seen
-            .iter()
-            .filter(|event| {
-                event.sender == sender
-                    && !event.body.is_empty()
-                    && final_body.starts_with(&event.body)
-                    && event.body != final_body
-            })
-            .map(|event| format!("event_id={} body={:?}", event.event_id, event.body))
-            .collect();
-        if !fragments.is_empty() {
-            eprintln!(
-                "R4_TOKEN_FRAGMENT sender={} final={:?} matches={:?}",
-                sender, final_body, fragments
-            );
-        }
-        ensure!(
-            fragments.is_empty(),
-            "encrypted response {final_body:?} leaked {} token fragments",
-            fragments.len()
-        );
-        Ok(())
+        self.timeline
+            .assert_response_not_token_fragmented(sender, final_body)
     }
 
     async fn sync_once(&mut self, timeout_ms: u64) -> Result<Vec<DecryptedMatrixMessage>> {
@@ -6219,14 +6680,9 @@ impl EncryptedMatrixClient {
                 AnySyncTimelineEvent::MessageLike(AnySyncMessageLikeEvent::RoomMessage(
                     SyncMessageLikeEvent::Original(event),
                 )) => {
-                    let MessageType::Text(text) = event.content.msgtype else {
-                        continue;
-                    };
-                    messages.push(DecryptedMatrixMessage {
-                        event_id: event.event_id.to_string(),
-                        sender: event.sender.to_string(),
-                        body: text.body,
-                    });
+                    if let Some(message) = self.timeline.observe(event)? {
+                        messages.push(message);
+                    }
                 }
                 AnySyncTimelineEvent::MessageLike(AnySyncMessageLikeEvent::RoomEncrypted(_)) => {
                     bail!("human Matrix SDK left an encrypted timeline event undecrypted");
@@ -6234,7 +6690,6 @@ impl EncryptedMatrixClient {
                 _ => {}
             }
         }
-        self.seen.extend(messages.iter().cloned());
         Ok(messages)
     }
 }
@@ -6422,3 +6877,7 @@ fn now_ms() -> Result<u64> {
             .as_millis(),
     )?)
 }
+
+#[cfg(test)]
+#[path = "fixtures/real_synapse_broker_cleanup_tests.rs"]
+mod real_synapse_broker_cleanup_tests;

@@ -26,4 +26,4 @@ where
 
 #[cfg(test)]
 #[path = "neuron_runtime_tests.rs"]
-mod tests;
+pub(crate) mod tests;

@@ -1,0 +1,128 @@
+{
+  "schema": "hcsn.v5.public-resource-closure.v1",
+  "record_kind": "Explicit public field projection of preserved private cleanup receipts.",
+  "status": "closed",
+  "host": "pocket4",
+  "deleted_root": "/tmp/hcsn_forest_v5_4ef88_once",
+  "deletion_scope": "Only /tmp/hcsn_forest_v5_4ef88_once; no global cache or other task directory was a deletion target.",
+  "started_utc": "2027-01-02T10:44:37.794055+00:00",
+  "finished_utc": "2027-01-02T10:44:37.940810+00:00",
+  "finished_america_new_york": "2027-01-02T05:44:37.940810-05:00",
+  "root_identity_before": {
+    "device": 49,
+    "inode": 37563,
+    "uid": 1000,
+    "gid": 1000,
+    "mode": 448
+  },
+  "task_marker": {
+    "task": "hcsn-forest-4ef88-v5",
+    "source_bundle_sha256": "4d583654756b94b379319b1e012a8278a2d1e11924831e7c6b952af51ee981ab"
+  },
+  "marker_sha256": "93846490507a76b15e7456852cc3e57140aee0a383880b20eb01e25159991d05",
+  "original_results_sha256": "d5d9a29ba38ce8ecda6dfdc0a98371f9dc496b7ed19cfd4cfe8a8b30fa11b4d5",
+  "original_results_bytes": 153316,
+  "inventory_before": {
+    "directories": 337,
+    "regular_files": 3352,
+    "symbolic_links": 5,
+    "hard_linked_regular_entries": 0,
+    "logical_regular_bytes": 331001867,
+    "allocated_bytes": 338870272
+  },
+  "inventory_interpretation": "Logical regular-file sizes and allocated blocks measured before removal; not a measurement of net filesystem free-space change.",
+  "completed_task_process_check": {
+    "scope": "Only the explicitly identified completed task units; no inventory of unrelated host workloads.",
+    "units": [
+      {
+        "job_id": "1a2d5d993b9-2493-121c",
+        "unit": "hepta-runtime-job-1a2d5d993b9-2493-121c.service",
+        "load_state": "not-found",
+        "active_state": "inactive",
+        "sub_state": "dead",
+        "main_pid": 0,
+        "cgroup_pids": [],
+        "systemctl_exit_code": 0
+      },
+      {
+        "job_id": "1a2d5f5494f-2493-13da",
+        "unit": "hepta-runtime-job-1a2d5f5494f-2493-13da.service",
+        "load_state": "not-found",
+        "active_state": "inactive",
+        "sub_state": "dead",
+        "main_pid": 0,
+        "cgroup_pids": [],
+        "systemctl_exit_code": 0
+      },
+      {
+        "job_id": "1a2d5f48ca6-2493-13cd",
+        "unit": "hepta-runtime-job-1a2d5f48ca6-2493-13cd.service",
+        "load_state": "not-found",
+        "active_state": "inactive",
+        "sub_state": "dead",
+        "main_pid": 0,
+        "cgroup_pids": [],
+        "systemctl_exit_code": 0
+      },
+      {
+        "job_id": "1a2d5ff19b0-2493-1460",
+        "unit": "hepta-runtime-job-1a2d5ff19b0-2493-1460.service",
+        "load_state": "not-found",
+        "active_state": "inactive",
+        "sub_state": "dead",
+        "main_pid": 0,
+        "cgroup_pids": [],
+        "systemctl_exit_code": 0
+      }
+    ],
+    "no_live_task_unit_processes": true
+  },
+  "cleanup_job": {
+    "job_id": "1a2d6005b6f-2493-147f",
+    "idempotency_key": "hcsn-forest-4ef88-v5-exact-root-cleanup-v1",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "deletion_submissions": 1,
+  "deletion_attempted": true,
+  "deletion_performed": true,
+  "deletion_method": "fd-relative shutil.rmtree with avoids_symlink_attacks=True; symbolic links are unlinked without following",
+  "symbolic_links_followed": false,
+  "after_absent_in_cleanup_process": true,
+  "independent_absence_readback": {
+    "tool": "HeptaRuntime file_info",
+    "host": "pocket4",
+    "requested_path": "/tmp/hcsn_forest_v5_4ef88_once",
+    "tool_returned_error": true,
+    "tool_error_code": "INVALID_ARGUMENT",
+    "observed_exception": "FileNotFoundError",
+    "errno": 2,
+    "root_absent": true,
+    "interpretation": "Expected missing-root result from a separate read-only request after the successful deletion. No repeat deletion."
+  },
+  "preservation_prerequisites": {
+    "published_commit": "80a7dde4af7c60caabae9e292aa5620852168691",
+    "parent_reported_remote_git_blob_readbacks": 18,
+    "public_science_zip_sha256": "69f55de51f04dc6bb2fd1efdc0f9a26f89e21c4c1bd9f5664d715765ba5f7900",
+    "immutable_private_archive_sha256": "b054ed284ef720fb10c0651f1a04a5695d32c3f9388ccf14b41169e15d4cbc82",
+    "immutable_private_archive_bytes": 266329,
+    "parent_confirmed_private_library_save_and_hash_verified_recovery": true
+  },
+  "scientific_reruns": 0,
+  "frozen_public_files_modified": false,
+  "old_unknown_operations_replayed": false,
+  "additional_private_receipts": {
+    "files_count": 19,
+    "manifest_filename": "CLEANUP_RECEIPTS_MANIFEST.json",
+    "manifest_sha256": "df67851d33aab9f50cdf87ea9b8b683b1d3048f90c9cf61c0529edd9643c89ec",
+    "scope": "Recovery packaging originals plus preflight, exact deletion request/terminal/logs and independent absence readback. Original private archive unchanged."
+  },
+  "created_utc": "2027-01-02T10:46:28.517626+00:00"
+}

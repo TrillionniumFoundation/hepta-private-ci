@@ -34,6 +34,7 @@ class BuildProfileTests(unittest.TestCase):
             "build.py",
             "toolchain.json",
             "gaussian_pairwise_frame.hepta",
+            "gaussian_pairwise_forecast.hepta",
         ):
             shutil.copyfile(ROOT / "hia" / name, self.repo / "hia" / name)
         executable = self.repo / "hia/fixture-observer.py"
@@ -59,27 +60,27 @@ class BuildProfileTests(unittest.TestCase):
         digest = profiles.sha(profiles.canonical(record))
         return out, record, digest
 
-    def test_derived_lock_has_only_the_exact_registered_three_deletions(self):
+    def test_derived_lock_has_only_the_exact_registered_five_deletions(self):
         selected = profiles.decode(
             profiles.selected_lock(self.raw_lock, profiles.NATIVE_PROFILE)
         )
         expected = copy.deepcopy(self.lock)
-        self.assertEqual(expected["modules"].pop(), profiles.OWNED_MODULE)
-        self.assertEqual(
-            expected["entry_profiles"].pop(profiles.OWNED_MODULE),
-            "borrowed-buffers-u32-v1",
-        )
+        for name in reversed(profiles.OWNED_MODULES):
+            self.assertEqual(expected["modules"].pop(), name)
+            self.assertEqual(
+                expected["entry_profiles"].pop(name), "borrowed-buffers-u32-v1"
+            )
         self.assertEqual(
             expected.pop("gaussian_pairwise_allocator_profile"), profiles.OWNED_PROFILE
         )
         self.assertEqual(selected, expected)
-        self.assertEqual(selected["modules"], self.lock["modules"][:-1])
+        self.assertEqual(selected["modules"], self.lock["modules"][:-2])
         self.assertEqual(len(selected["modules"]), 191)
         self.assertEqual(selected["platform_components"], ["fd_transfer", "fd_sync"])
         self.assertEqual(
             profiles.selected_lock(self.raw_lock, profiles.GNU_PROFILE), self.raw_lock
         )
-        self.assertEqual(len(self.lock["modules"]), 192)
+        self.assertEqual(len(self.lock["modules"]), 193)
 
     def test_original_owned_profile_reader_stays_exact_and_separate(self):
         selected = profiles.decode(
@@ -115,7 +116,7 @@ class BuildProfileTests(unittest.TestCase):
         self.assertFalse(record["historical_qualification_transferred"])
         self.assertFalse(record["native_qualification_transferred"])
         self.assertFalse(record["whole_native_delivery_qualified"])
-        self.assertEqual(record["excluded_modules"], [profiles.OWNED_MODULE])
+        self.assertEqual(record["excluded_modules"], list(profiles.OWNED_MODULES))
 
     def test_complete_gnu_profile_retains_every_original_input(self):
         out, record, digest = self.prepare(profiles.GNU_PROFILE)
@@ -131,7 +132,15 @@ class BuildProfileTests(unittest.TestCase):
         )
 
     def test_unknown_profile_and_toolchain_drift_are_refused(self):
-        for profile in ("", "native", "seed-only", "skip-gaussian", "native-closed-v2"):
+        for profile in (
+            "",
+            "native",
+            "seed-only",
+            "skip-gaussian",
+            "native-closed-v1",
+            "native-closed-v3",
+            "full-selfhost-gnu-v1",
+        ):
             with self.subTest(profile=profile), self.assertRaises(ValueError):
                 profiles.selected_lock(self.raw_lock, profile)
         variants = [self.raw_lock + b"\n"]
@@ -139,6 +148,7 @@ class BuildProfileTests(unittest.TestCase):
             lambda x: x["modules"].reverse(),
             lambda x: x["modules"].remove("ndu_pareto"),
             lambda x: x["entry_profiles"].update(gaussian_pairwise_frame="unknown"),
+            lambda x: x["entry_profiles"].update(gaussian_pairwise_forecast="unknown"),
             lambda x: x.update(gaussian_pairwise_allocator_profile="unknown"),
             lambda x: x.update(extra_allocator_profile="unknown"),
             lambda x: x.update(revision="0" * 40),
@@ -186,15 +196,18 @@ class BuildProfileTests(unittest.TestCase):
             profiles.verify(self.repo, out, profiles.NATIVE_PROFILE, digest)
 
     def test_missing_and_wrong_owned_source_refuse_before_creating_output(self):
-        path = self.repo / "hia/gaussian_pairwise_frame.hepta"
-        original = path.read_bytes()
-        path.write_bytes(original + b"\n")
-        self.commit()
-        with self.assertRaises(ValueError):
-            profiles.prepare(self.repo, self.area / "absent", profiles.NATIVE_PROFILE)
-        self.assertFalse((self.area / "absent").exists())
-        path.write_bytes(original)
-        self.commit()
+        for name in profiles.OWNED_MODULES:
+            path = self.repo / "hia" / (name + ".hepta")
+            original = path.read_bytes()
+            path.write_bytes(original + b"\n")
+            self.commit()
+            with self.subTest(module=name), self.assertRaises(ValueError):
+                profiles.prepare(
+                    self.repo, self.area / "absent", profiles.NATIVE_PROFILE
+                )
+            self.assertFalse((self.area / "absent").exists())
+            path.write_bytes(original)
+            self.commit()
         self.run_git("rm", "-q", "hia/ndu_pareto.hepta")
         self.run_git("commit", "-qm", "Missing registered fixture")
         with self.assertRaisesRegex(ValueError, "missing registered"):

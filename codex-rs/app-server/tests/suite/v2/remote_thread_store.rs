@@ -64,7 +64,6 @@ use codex_thread_store::ThreadPersistenceMetadata;
 use codex_thread_store::ThreadStore;
 use codex_utils_absolute_path::test_support::PathExt;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use uuid::Uuid;
 
@@ -72,7 +71,7 @@ const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs
 
 #[tokio::test]
 async fn thread_section_operations_without_sqlite_return_method_not_found() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let store_id = Uuid::new_v4().to_string();
     create_config_toml_with_thread_store(codex_home.path(), "http://127.0.0.1:1", &store_id)?;
     let _in_memory_store = InMemoryThreadStoreId { store_id };
@@ -170,7 +169,7 @@ async fn thread_section_operations_without_sqlite_return_method_not_found() -> R
 #[tokio::test]
 async fn thread_start_rejects_paginated_history_without_list_support() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let store_id = Uuid::new_v4().to_string();
     create_config_toml_with_thread_store(codex_home.path(), &server.uri(), &store_id)?;
 
@@ -213,7 +212,7 @@ async fn thread_start_rejects_paginated_history_without_list_support() -> Result
 async fn thread_delete_with_non_local_thread_store_does_not_create_local_persistence() -> Result<()>
 {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let store_id = Uuid::new_v4().to_string();
     // Plugin startup warmups may create `.tmp` under codex_home. Disable them
     // here so this regression stays focused on thread persistence artifacts.
@@ -351,7 +350,7 @@ async fn thread_delete_with_non_local_thread_store_does_not_create_local_persist
 #[tokio::test]
 async fn cold_thread_resume_reuses_non_local_history_probe() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let store_id = Uuid::new_v4().to_string();
     create_config_toml_with_thread_store(codex_home.path(), &server.uri(), &store_id)?;
 

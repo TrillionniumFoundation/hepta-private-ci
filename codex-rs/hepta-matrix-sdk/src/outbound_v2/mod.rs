@@ -31,6 +31,7 @@ mod retry;
 mod settlement;
 mod telemetry;
 use admission::Admission;
+use admission::AdmissionContext;
 use admission::ClaimAdmission;
 use admission::admit_claim;
 use clock::DispatchClock;
@@ -267,6 +268,10 @@ async fn dispatch_pass<
         return Err(OutboxDispatchError::Invalid);
     }
     let clock = DispatchClock::new(now_ms);
+    let admission_context = AdmissionContext {
+        max_attempts: config.max_attempts,
+        clock: &clock,
+    };
     for _ in 0..config.claim_limit {
         if cancel.is_cancelled() {
             stats.cancelled = true;
@@ -289,8 +294,8 @@ async fn dispatch_pass<
             transport,
             authorizer,
             claim,
-            max_attempts: config.max_attempts,
-            clock: &clock,
+            max_attempts: admission_context.max_attempts,
+            clock: admission_context.clock,
             cancel,
             stats,
         })

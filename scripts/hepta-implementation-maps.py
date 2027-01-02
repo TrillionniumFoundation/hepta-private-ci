@@ -684,7 +684,9 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         op.setdefault("tests", [])
         source = op.get("sourcePath")
         op["sourcePathExists"] = bool(source and (ROOT / source).is_file())
-        if row.get("mappingSourceIdentityMode") == "exact_blob" and source:
+        if source and (
+            row.get("mappingSourceIdentityMode") == "exact_blob" or "sourceBlob" in op
+        ):
             op["sourceBlob"] = git("rev-parse", f"HEAD:{source}")
         operations.append(op)
     if not operations:
@@ -849,7 +851,10 @@ def migrate(selected_modules: list[str] | None = None):
                 # Preserve immutable integration provenance. Rebind only the
                 # explicit current-source observation and HEAD blob manifest.
                 migrated["sourceBase"] = anchor
-                migrated["observedAtHead"] = source_base
+                migrated["observedAtHead"] = {
+                    **row.get("observedAtHead", {}),
+                    **source_base,
+                }
             else:
                 migrated = migrate_map(row, by_id[mid], lanes, source_base)
             paths = verify_source_identity(
@@ -1431,7 +1436,7 @@ def verify(
                     and not checked_source_path(ROOT, source).is_file()
                 ):
                     raise ValueError(f"missing source: {source}")
-                if mapping_mode == "exact_blob":
+                if mapping_mode == "exact_blob" or "sourceBlob" in op:
                     source_blob = op.get("sourceBlob")
                     if (
                         not source

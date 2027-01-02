@@ -1,0 +1,23 @@
+Only historical path renamed: RETAINED_ACTIONS_R2_TERMINAL_FAILURE.json -> RETAINED_ACTIONS_R2_TERMINAL_REJECTION.json; contents unchanged.
+--- preexecution0/CAPSULE_MANIFEST_R3.json
++++ preexecution1/CAPSULE_MANIFEST_R3.json
+@@ -40,7 +40,7 @@
+       "bytes": 857,
+       "sha256": "12dee3b36fcc62a5bb7f5066e5250bf62c67867fc521153b2c7d1ef7baae1e83"
+     },
+-    "RETAINED_ACTIONS_R2_TERMINAL_FAILURE.json": {
++    "RETAINED_ACTIONS_R2_TERMINAL_REJECTION.json": {
+       "bytes": 2323,
+       "sha256": "d21a1f4c5c7e249d2c247024b457061c538dbfb0ba0434f49566c01ec7fb1320"
+     },
+--- preexecution0/workflow.yml
++++ preexecution1/workflow.yml
+@@ -21,7 +21,7 @@
+     timeout-minutes: 20
+     env:
+       CAPSULE_REL: research/cell_system_review_20261231/fee_act_native_actions_r3
+-      CAPSULE_SHA256: "771addae5b220d1c383d54f8ea8513c7ff3513f2ec3d4e39cee9aa12ec7655c1"
++      CAPSULE_SHA256: "3adca1af6b20cd8408bd15a8ff1c0562e5f2aa92fadce77ff05e4d53ebbdb48f"
+       PYTHONDONTWRITEBYTECODE: "1"
+     steps:
+       - name: Record original Actions identity

@@ -45,12 +45,14 @@ mod windows_tests;
 use windows_recovery::RetainedObject;
 #[cfg(windows)]
 use windows_recovery::RetainedOptionalObject;
+#[cfg(all(test, windows))]
+use windows_recovery::descriptor_io;
 
 #[cfg(unix)]
 use std::ffi::CString;
 #[cfg(unix)]
 use std::ffi::OsStr;
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 use std::fs::File;
 #[cfg(unix)]
 use std::fs::Metadata;
@@ -116,8 +118,25 @@ struct RecoveryGuardInner {
     sidecars: [RetainedOptionalObject; 3],
 }
 
+fn is_configured_home(parent: Option<&Path>, home: &Path) -> bool {
+    let Some(parent) = parent else {
+        return false;
+    };
+    #[cfg(windows)]
+    {
+        windows_recovery::same_directory_spelling(parent, home)
+    }
+    #[cfg(not(windows))]
+    {
+        parent == home
+    }
+}
+
 impl SqliteConfig {
     fn require_recovery_parent(&self, path: &Path) -> Result<(), SqliteRecoveryError> {
+        if !self.has_recovery_parent(path) {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
         let parent = path.parent().ok_or(SqliteRecoveryError::Indeterminate)?;
         #[cfg(windows)]
         if windows_recovery::canonical_parent(parent)?
@@ -149,6 +168,55 @@ impl SqliteConfig {
     ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
         self.require_recovery_parent(path)?;
         ExistingSqliteRecoveryGuard::bind(path)
+    }
+
+    // Match only the local drive namespace spellings accepted by the retained
+    // Windows backend. This is a path precondition, never a file-identity proof.
+    fn has_recovery_parent(&self, path: &Path) -> bool {
+        if !is_configured_home(path.parent(), self.home()) {
+            return false;
+        }
+        let Some(parent) = path.parent() else {
+            return false;
+        };
+        #[cfg(not(windows))]
+        {
+            parent == self.home()
+        }
+        #[cfg(windows)]
+        {
+            use std::path::Component;
+            use std::path::Prefix;
+
+            let mut actual = parent.components();
+            let mut expected = self.home().components();
+            let (Some(Component::Prefix(actual_drive)), Some(Component::Prefix(expected_drive))) =
+                (actual.next(), expected.next())
+            else {
+                return false;
+            };
+            let same_drive = matches!(
+                (actual_drive.kind(), expected_drive.kind()),
+                (
+                    Prefix::Disk(left) | Prefix::VerbatimDisk(left),
+                    Prefix::Disk(right) | Prefix::VerbatimDisk(right),
+                ) if left == right
+            );
+            if !same_drive
+                || !matches!(actual.next(), Some(Component::RootDir))
+                || !matches!(expected.next(), Some(Component::RootDir))
+            {
+                return false;
+            }
+            loop {
+                match (actual.next(), expected.next()) {
+                    (Some(Component::Normal(left)), Some(Component::Normal(right)))
+                        if left == right => {}
+                    (None, None) => return true,
+                    _ => return false,
+                }
+            }
+        }
     }
 
     /// Fail closed instead of returning a reconnect-capable inspection pool.

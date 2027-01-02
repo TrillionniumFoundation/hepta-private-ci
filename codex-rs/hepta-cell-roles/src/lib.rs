@@ -1,11 +1,22 @@
-//! Thin, typed adapters for the semantic cell roles.
+//! Semantic cell-role adapters and repository qualification owners.
 //!
-//! This crate deliberately owns no runtime, store, route, authority, artifact,
-//! or promotion lifecycle.  It converts receipts from existing owners into the
-//! shared [`codex_hepta_types::CellStepReceiptV1`] contract so a circuit can compose
-//! Representation, MemoryRead, Predictor, Value, and Evaluator roles without
-//! making each role a new process or persistence owner.
+//! Adapters convert receipts from existing owners into the shared
+//! [`codex_hepta_types::CellStepReceiptV1`] contract. The crate also includes deterministic
+//! qualification owners and bounded snapshot/WAL implementations for testing
+//! lifecycle, restart and fault contracts. Integrating these components does
+//! not connect them to product dispatch, grant authority or establish the
+//! external target-host evidence described in `ROLE_PRODUCTION.md`.
 #![forbid(unsafe_code)]
+
+mod action_proposal;
+mod circuit_roles;
+mod cognitive_closure;
+mod communication;
+mod control_backend;
+mod control_owner;
+mod decision_owner;
+mod plasticity;
+mod production_owner;
 
 mod adapter_context;
 mod decision;
@@ -117,3 +128,35 @@ pub use plasticity_receipt_verification::verify_plasticity_candidate_qualificati
 #[cfg(test)]
 #[path = "adapter_tests.rs"]
 mod tests;
+
+pub use action_proposal::ACTION_PROPOSAL_EXECUTION_ALLOWED_V1;
+pub use action_proposal::ACTION_PROPOSAL_SCHEMA_V1;
+pub use action_proposal::ActionProposalAdapterV1;
+pub use action_proposal::ActionProposalErrorV1;
+pub use action_proposal::ActionProposalExecutionModeV1;
+pub use action_proposal::ActionProposalQualificationReceiptV1;
+pub use action_proposal::ActionProposalResultV1;
+pub use action_proposal::ActionProposalV1;
+pub use circuit_roles::*;
+pub use cognitive_closure::*;
+pub use communication::COMMUNICATION_OWNER_MODULE;
+pub use communication::COMMUNICATION_SCHEMA_V1;
+pub use communication::CommunicationAdapterV1;
+pub use communication::CommunicationEnvelopeV1;
+pub use communication::CommunicationErrorV1;
+pub use communication::CommunicationMessageV1;
+pub use communication::CommunicationQualificationReceiptV1;
+pub use communication::CommunicationReplayReceiptV1;
+pub use communication::CommunicationResultV1;
+pub use communication::CommunicationRouteBindingV1;
+pub use control_backend::*;
+pub use control_owner::*;
+pub use decision_owner::DecisionCellExecutionV1;
+pub use decision_owner::DecisionCellOwnerErrorV1;
+pub use decision_owner::DecisionCellOwnerV1;
+pub use decision_owner::DecisionCellStateV1;
+pub use plasticity::*;
+pub use production_owner::*;
+
+use adapter_context::digest_bytes;
+use adapter_context::step_receipt;

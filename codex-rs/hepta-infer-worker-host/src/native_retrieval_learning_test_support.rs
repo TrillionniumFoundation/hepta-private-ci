@@ -2,6 +2,7 @@
 
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Write;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -16,11 +17,13 @@ use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceTrustV1;
 use codex_hepta_learning_ledger::LearningTrustDistributionV1;
 use codex_hepta_learning_ledger::LearningTrustRootV1;
+use codex_hepta_learning_ledger::LedgerSnapshot;
 use codex_hepta_learning_ledger::LedgerWitnessStore;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
 use codex_hepta_learning_ledger::TrustedLearningSignerV1;
 use codex_hepta_learning_ledger::activate_learning_trust;
+use codex_hepta_learning_ledger::inspect_ledger;
 use codex_hepta_memory::RetrievalExecutionContextV1;
 use codex_hepta_memory::sqlite_owner_cue_profile_digest;
 use codex_hepta_memory::sqlite_owner_retrieval_policy_v1;
@@ -37,6 +40,7 @@ use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use super::super::Result;
 
@@ -195,4 +199,48 @@ pub(super) fn ledger_writer(directory: &Path) -> Result<LedgerWriter> {
     Ok(LedgerWriter::from_durable(
         ledger, witness, activated, &parent, &parent,
     )?)
+}
+
+/// Inspect immutable copies at the test's quiescent hook. The production
+/// writer and witness remain locked by their original owner. These copies are
+/// historical test evidence only; they never grant current owner authority.
+pub(super) fn inspect_observed_ledger(directory: &Path) -> Result<LedgerSnapshot> {
+    let ledger_path = directory.join("ledger");
+    let witness_path = directory.join("witness");
+    let ledger_bytes = std::fs::read(&ledger_path)?;
+    let witness_bytes = std::fs::read(&witness_path)?;
+    let copies = tempfile::tempdir()?;
+    for (name, bytes) in [
+        ("ledger", ledger_bytes.as_slice()),
+        ("witness", witness_bytes.as_slice()),
+    ] {
+        let mut file = OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(copies.path().join(name))?;
+        file.write_all(bytes)?;
+    }
+    let witness = LedgerWitnessStore::recover(
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(copies.path().join("witness"))?,
+        binding(),
+    )?;
+    let anchor = witness.frontier()?.anchor;
+    drop(witness);
+    // Recovery may repair an incomplete writer tail. A copied observation must
+    // already be complete, so any repair invalidates this test's evidence.
+    assert_eq!(std::fs::read(copies.path().join("witness"))?, witness_bytes);
+    let snapshot = inspect_ledger(
+        File::open(copies.path().join("ledger"))?,
+        binding(),
+        MAX_RECORDS,
+        anchor,
+    )?;
+    assert_eq!(std::fs::read(copies.path().join("ledger"))?, ledger_bytes);
+    assert_eq!(std::fs::read(&ledger_path)?, ledger_bytes);
+    assert_eq!(std::fs::read(&witness_path)?, witness_bytes);
+    copies.close()?;
+    Ok(snapshot)
 }

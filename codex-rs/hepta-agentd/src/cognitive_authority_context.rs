@@ -101,6 +101,146 @@ impl CurrentMemoryRetrievalContext for ProductionAuthorityRetrievalContext {
     ) -> Option<Arc<crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1>> {
         self.external.compact_source()
     }
+    fn acquire_context(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        let writer = self.host.writer();
+        if writer.owner_agent_id() != owner || self.host.spawn_generation() != body_generation {
+            return Err("retrieval authority owner or Fleet spawn mismatch".to_string());
+        }
+        let result = self.external.acquire_context(owner, body_generation)?;
+        if result.0.generation_vector.authority_epoch != writer.authority().authority_epoch {
+            return Err("retrieval authority epoch differs from the attached writer".to_string());
+        }
+        Ok(result)
+    }
+
+    fn acquire_context_before(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        deadline: std::time::Instant,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        let writer = self.host.writer();
+        if writer.owner_agent_id() != owner || self.host.spawn_generation() != body_generation {
+            return Err("retrieval authority owner or Fleet spawn mismatch".to_string());
+        }
+        let result = self
+            .external
+            .acquire_context_before(owner, body_generation, deadline)?;
+        if result.0.generation_vector.authority_epoch != writer.authority().authority_epoch {
+            return Err("retrieval authority epoch differs from the attached writer".to_string());
+        }
+        crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        Ok(result)
+    }
+
+    fn acquire_context_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        let writer = self.host.writer();
+        if writer.owner_agent_id() != owner || self.host.spawn_generation() != body_generation {
+            return Err("retrieval authority owner or Fleet spawn mismatch".to_string());
+        }
+        let result = self
+            .external
+            .acquire_context_for_request(owner, body_generation, request)?;
+        if result.0.generation_vector.authority_epoch != writer.authority().authority_epoch {
+            return Err("retrieval authority epoch differs from the attached writer".to_string());
+        }
+        Ok(result)
+    }
+
+    fn acquire_context_for_request_before(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+        deadline: std::time::Instant,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        let writer = self.host.writer();
+        if writer.owner_agent_id() != owner || self.host.spawn_generation() != body_generation {
+            return Err("retrieval authority owner or Fleet spawn mismatch".to_string());
+        }
+        let result = self.external.acquire_context_for_request_before(
+            owner,
+            body_generation,
+            request,
+            deadline,
+        )?;
+        if result.0.generation_vector.authority_epoch != writer.authority().authority_epoch {
+            return Err("retrieval authority epoch differs from the attached writer".to_string());
+        }
+        crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        Ok(result)
+    }
+
+    fn delivers_hnmf(&self, owner: &AgentId) -> bool {
+        self.external.delivers_hnmf(owner)
+    }
+
+    fn canary_policy_version(&self) -> u8 {
+        self.external.canary_policy_version()
+    }
+
+    fn canary_threshold_ppm(&self) -> u32 {
+        self.external.canary_threshold_ppm()
+    }
+
+    fn canary_cohort_salt(&self) -> codex_hepta_types::Digest32 {
+        self.external.canary_cohort_salt()
+    }
+
+    fn shadow_maximum_channel_candidates(&self) -> u32 {
+        self.external.shadow_maximum_channel_candidates()
+    }
+
+    fn shadow_maximum_nodes(&self) -> usize {
+        self.external.shadow_maximum_nodes()
+    }
+
+    fn shadow_maximum_synapses(&self) -> usize {
+        self.external.shadow_maximum_synapses()
+    }
+
+    fn shadow_maximum_settling_steps(&self) -> u8 {
+        self.external.shadow_maximum_settling_steps()
+    }
 }
 
 /// One immutable grant binding, verified again around awaited owner work.
@@ -185,6 +325,8 @@ fn writer_error(error: ProductionWriterError) -> CognitiveContextError {
         | ProductionWriterError::StaleReceipt
         | ProductionWriterError::WriterBusy
         | ProductionWriterError::FinalUse(_)
+        | ProductionWriterError::ConsumerEntryRejected(_)
+        | ProductionWriterError::CheckpointFenced
         | ProductionWriterError::LiveVerifierRequired) => {
             CognitiveContextError::ProductionAuthority(error)
         }

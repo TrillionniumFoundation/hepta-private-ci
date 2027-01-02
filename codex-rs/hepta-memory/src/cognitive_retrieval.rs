@@ -687,8 +687,14 @@ impl CognitiveStore {
         fts_query: &str,
         now: i64,
     ) -> Result<ChannelOutput<EntitySeed>, CognitiveStoreError> {
-        self.entity_fts_channel_scoped_tx(transaction, access, fts_query, now, None)
-            .await
+        self.entity_fts_channel_scoped_tx(
+            transaction,
+            access,
+            fts_query,
+            now,
+            /*exact_scope*/ None,
+        )
+        .await
     }
 
     async fn entity_fts_channel_scoped_tx(

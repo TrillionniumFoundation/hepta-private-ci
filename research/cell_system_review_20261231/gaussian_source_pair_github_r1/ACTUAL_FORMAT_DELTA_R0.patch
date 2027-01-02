@@ -1,0 +1,528 @@
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
+@@ -15,7 +15,10 @@
+     second.scope = scope("run2");
+     specs.push(second);
+     let mut journal = checked(CellOwnerJournalV1::open(
+-        fixture.file("journal"), fixture.witness(), specs.clone(), /*max_records*/ 64,
++        fixture.file("journal"),
++        fixture.witness(),
++        specs.clone(),
++        /*max_records*/ 64,
+     ));
+     let seed_receipt = seed(&mut journal);
+     let seed_snapshot = checked(journal.snapshot(&scope("run1")));
+@@ -32,39 +35,65 @@
+         },
+         predecessor: None,
+     };
+-    assert_eq!(checked(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), seed_receipt.semantic_digest(),
+-    )), seeded);
+-
+-    let dispatch = checked(journal.admit_gaussian(input(
+-        "expired", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
+-    ), || 21));
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            seed_receipt.semantic_digest(),
++        )),
++        seeded
++    );
++
++    let dispatch = checked(journal.admit_gaussian(
++        input(
++            "expired",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    ));
+     let admission = dispatch.admission();
+     let expired = checked(journal.record_gaussian_return(
+-        &scope("run1"), &id("expired"), admission.semantic_digest(),
+-        first_return_fixture(admission, /*completed*/ 22), /*now_micros*/ 100,
++        &scope("run1"),
++        &id("expired"),
++        admission.semantic_digest(),
++        first_return_fixture(admission, /*completed*/ 22),
++        /*now_micros*/ 100,
+     ));
+     assert_eq!(expired.disposition(), CellGaussianDispositionV1::Expired);
+     let mut after_expiry = seeded.clone();
+     after_expiry.observed_current_head = journal.head.fixture_value("expired head");
+     after_expiry.current_revision += 1;
+-    assert_eq!(checked(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), seed_receipt.semantic_digest(),
+-    )), after_expiry);
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("expired"), expired.semantic_digest(),
+-    ), Err(CellExecutionError::OperationConflict));
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            seed_receipt.semantic_digest(),
++        )),
++        after_expiry
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("expired"),
++            expired.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
+ 
+     let mut first = input(
+-        "first", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        "first",
++        CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
+     );
+     first.monotonic_micros = 110;
+     first.deadline_micros = 200;
+     let dispatch = checked(journal.admit_gaussian(first, || 111));
+     let admission = dispatch.admission();
+     let receipt = checked(journal.record_gaussian_return(
+-        &scope("run1"), &id("first"), admission.semantic_digest(),
+-        first_return_fixture(admission, /*completed*/ 112), /*now_micros*/ 113,
++        &scope("run1"),
++        &id("first"),
++        admission.semantic_digest(),
++        first_return_fixture(admission, /*completed*/ 112),
++        /*now_micros*/ 113,
+     ));
+     let snapshot = checked(journal.snapshot(&scope("run1")));
+     let commit_anchor = journal.head.fixture_value("first anchor");
+@@ -87,29 +116,52 @@
+     };
+     checked(journal.file.seek(SeekFrom::Start(7)));
+     let before = (
+-        journal_bytes(&mut journal), checked(journal.witness.current()),
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
+         checked(journal.snapshot(&scope("run1"))),
+         checked(journal.pending_gaussian(&scope("run2"))),
+     );
+-    assert_eq!(checked(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("first"), receipt.semantic_digest(),
+-    )), expected);
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("first"),
++            receipt.semantic_digest(),
++        )),
++        expected
++    );
+     assert_eq!(checked(journal.file.stream_position()), 7);
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), seed_receipt.semantic_digest(),
+-    ), Err(CellExecutionError::OperationConflict));
+-    assert_eq!((
+-        journal_bytes(&mut journal), checked(journal.witness.current()),
+-        checked(journal.snapshot(&scope("run1"))),
+-        checked(journal.pending_gaussian(&scope("run2"))),
+-    ), before);
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            seed_receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current()),
++            checked(journal.snapshot(&scope("run1"))),
++            checked(journal.pending_gaussian(&scope("run2"))),
++        ),
++        before
++    );
+     drop(journal);
+     let mut journal = checked(CellOwnerJournalV1::open(
+-        fixture.file("journal"), fixture.witness(), specs, /*max_records*/ 64,
+-    ));
+-    assert_eq!(checked(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("first"), receipt.semantic_digest(),
+-    )), expected);
++        fixture.file("journal"),
++        fixture.witness(),
++        specs,
++        /*max_records*/ 64,
++    ));
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("first"),
++            receipt.semantic_digest(),
++        )),
++        expected
++    );
+ }
+ 
+ #[test]
+@@ -117,50 +169,103 @@
+     let fixture = Fixture::new();
+     let mut journal = open(&fixture);
+     let receipt = seed(&mut journal);
+-    let before = (journal_bytes(&mut journal), checked(journal.witness.current()));
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("absent"), receipt.semantic_digest(),
+-    ), Err(CellExecutionError::OperationConflict));
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), d("wrong-semantic"),
+-    ), Err(CellExecutionError::OperationConflict));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("absent"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(&scope("run1"), &id("seed"), d("wrong-semantic"),),
++        Err(CellExecutionError::OperationConflict)
++    );
+     let original_definition = journal.specs[0].definition.clone();
+     let mut changed = MODEL.to_vec();
+     changed[1448] ^= 1;
+     journal.specs[0].definition = gaussian_definition(&changed);
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(),
+-    ), Err(CellExecutionError::IncompatibleBundle));
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::IncompatibleBundle)
++    );
+     journal.specs[0].definition = original_definition;
+     assert!(journal.healthy);
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), before);
+-
+-    let dispatch = checked(journal.admit_gaussian(input(
+-        "pending", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
+-    ), || 21));
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
++
++    let dispatch = checked(journal.admit_gaussian(
++        input(
++            "pending",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    ));
+     let admission = dispatch.admission().clone();
+     drop(dispatch);
+     drop(journal);
+     let mut journal = open(&fixture);
+-    let before = (journal_bytes(&mut journal), checked(journal.witness.current()));
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(),
+-    ), Err(CellExecutionError::InferencePending));
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), before);
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::InferencePending)
++    );
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
+     checked(journal.record_gaussian_return_with_cancellation(
+-        &scope("run1"), &id("pending"), admission.semantic_digest(),
++        &scope("run1"),
++        &id("pending"),
++        admission.semantic_digest(),
+         first_return_fixture(&admission, /*completed*/ 22),
+-        /*now_micros*/ 23, /*cancelled*/ true,
+-    ));
+-    checked(journal.reset_at_frontier(
+-        &scope("run1"), d("new-frontier"), /*writer_epoch*/ 2,
+-    ));
+-    let before = (journal_bytes(&mut journal), checked(journal.witness.current()));
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(),
+-    ), Err(CellExecutionError::OperationConflict));
++        /*now_micros*/ 23,
++        /*cancelled*/ true,
++    ));
++    checked(journal.reset_at_frontier(&scope("run1"), d("new-frontier"), /*writer_epoch*/ 2));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
+     assert!(journal.healthy);
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), before);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
+ }
+ 
+ #[test]
+@@ -171,7 +276,10 @@
+     other.scope = scope("run2");
+     specs.push(other);
+     let mut journal = checked(CellOwnerJournalV1::open(
+-        fixture.file("journal"), fixture.witness(), specs, /*max_records*/ 64,
++        fixture.file("journal"),
++        fixture.witness(),
++        specs,
++        /*max_records*/ 64,
+     ));
+     let receipt = seed(&mut journal);
+     let mut pending = input("other-pending", CellGaussianTransitionV1::Seed);
+@@ -186,7 +294,11 @@
+         if end == bytes.len() {
+             bytes[offset + 4] = u8::MAX;
+         }
+-        let anchor = checked(next_anchor(&journal.header, head, &bytes[offset + 4..end - 32]));
++        let anchor = checked(next_anchor(
++            &journal.header,
++            head,
++            &bytes[offset + 4..end - 32],
++        ));
+         bytes[end - 32..end].copy_from_slice(anchor.checkpoint_digest.as_array());
+         head = Some(anchor);
+         offset = end;
+@@ -195,15 +307,31 @@
+     checked(journal.file.write_all(&bytes));
+     checked(journal.file.seek(SeekFrom::Start(9)));
+     let witness = checked(journal.witness.current());
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(),
+-    ), Err(CellExecutionError::JournalCorrupt));
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::JournalCorrupt)
++    );
+     assert!(!journal.healthy);
+     assert_eq!(checked(journal.file.stream_position()), 9);
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), (bytes, witness));
+-    assert_eq!(journal.reset_at_frontier(
+-        &scope("run1"), d("blocked-after-corruption"), /*writer_epoch*/ 2,
+-    ), Err(CellExecutionError::CommitUncertain));
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        (bytes, witness)
++    );
++    assert_eq!(
++        journal.reset_at_frontier(
++            &scope("run1"),
++            d("blocked-after-corruption"),
++            /*writer_epoch*/ 2,
++        ),
++        Err(CellExecutionError::CommitUncertain)
++    );
+ }
+ 
+ #[test]
+@@ -219,13 +347,21 @@
+     checked(journal.witness.compare_and_swap(Some(original), advanced));
+     let bytes = journal_bytes(&mut journal);
+     checked(journal.file.seek(SeekFrom::Start(11)));
+-    assert_eq!(journal.witnessed_gaussian_source_pair(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(),
+-    ), Err(CellExecutionError::CommitUncertain));
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::CommitUncertain)
++    );
+     assert!(!journal.healthy);
+     assert_eq!(checked(journal.file.stream_position()), 11);
+     assert_eq!(
+-        (journal_bytes(&mut journal), checked(journal.witness.current())),
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
+         (bytes, Some(advanced)),
+     );
+ }
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
+@@ -105,17 +105,23 @@
+             }
+         };
+         let replayed = (|| {
+-            let length = self.file.metadata()
+-                .map_err(|_| CellExecutionError::OwnerUnavailable)?.len();
++            let length = self
++                .file
++                .metadata()
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?
++                .len();
+             if length != self.length {
+                 return Err(CellExecutionError::CommitUncertain);
+             }
+             if !(self.header.len() as u64..=MAX_JOURNAL_BYTES).contains(&length) {
+                 return Err(CellExecutionError::JournalCorrupt);
+             }
+-            self.file.rewind().map_err(|_| CellExecutionError::OwnerUnavailable)?;
++            self.file
++                .rewind()
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+             let mut bytes = vec![0; length as usize];
+-            self.file.read_exact(&mut bytes)
++            self.file
++                .read_exact(&mut bytes)
+                 .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+             if bytes[..self.header.len()] != self.header {
+                 return Err(CellExecutionError::JournalCorrupt);
+@@ -127,14 +133,19 @@
+             let mut predecessor = None;
+             let mut material_bytes = 0_usize;
+             while offset < bytes.len() {
+-                let size_bytes = bytes.get(offset..offset + 4)
++                let size_bytes = bytes
++                    .get(offset..offset + 4)
+                     .ok_or(CellExecutionError::JournalCorrupt)?;
+-                let size = u32::from_be_bytes(size_bytes.try_into()
+-                    .map_err(|_| CellExecutionError::JournalCorrupt)?) as usize;
++                let size = u32::from_be_bytes(
++                    size_bytes
++                        .try_into()
++                        .map_err(|_| CellExecutionError::JournalCorrupt)?,
++                ) as usize;
+                 if !(1..=MAX_FRAME_BYTES).contains(&size) {
+                     return Err(CellExecutionError::JournalCorrupt);
+                 }
+-                let end = offset.checked_add(4 + size + 32)
++                let end = offset
++                    .checked_add(4 + size + 32)
+                     .filter(|end| *end <= bytes.len())
+                     .ok_or(CellExecutionError::JournalCorrupt)?;
+                 let payload = &bytes[offset + 4..end - 32];
+@@ -150,19 +161,29 @@
+                 } else {
+                     None
+                 };
+-                apply_frame(payload, &self.specs, &mut owner, &super::FrameContext {
+-                    header: &self.header,
+-                    previous: head,
+-                    anchor,
+-                }, self.genesis.as_ref())?;
++                apply_frame(
++                    payload,
++                    &self.specs,
++                    &mut owner,
++                    &super::FrameContext {
++                        header: &self.header,
++                        previous: head,
++                        anchor,
++                    },
++                    self.genesis.as_ref(),
++                )?;
+                 if let Some(admission) = admission
+                     && let Some(receipt) = owner.gaussian_receipt(
+-                        scope, &admission.input.operation_id, admission.semantic_digest,
++                        scope,
++                        &admission.input.operation_id,
++                        admission.semantic_digest,
+                     )?
+                     && receipt.disposition() == CellGaussianDispositionV1::Committed
+                 {
+                     let snapshot = owner.snapshot(scope)?;
+-                    let checkpoint = snapshot.checkpoint.as_ref()
++                    let checkpoint = snapshot
++                        .checkpoint
++                        .as_ref()
+                         .ok_or(CellExecutionError::JournalCorrupt)?;
+                     let digest = checkpoint.digest();
+                     if digest == current_digest || digest == predecessor_digest {
+@@ -216,7 +237,10 @@
+                     && checkpoint.sequence() == 1
+                     && checkpoint.numeric_frame().cursor() == 0 => {}
+                 Some(previous) => {
+-                    let previous_checkpoint = previous.partition_snapshot.checkpoint.as_ref()
++                    let previous_checkpoint = previous
++                        .partition_snapshot
++                        .checkpoint
++                        .as_ref()
+                         .ok_or(CellExecutionError::JournalCorrupt)?;
+                     if previous_checkpoint.digest() != predecessor_digest
+                         || previous_checkpoint.sequence().checked_add(1)
+@@ -228,7 +252,8 @@
+                         || previous.partition_snapshot.definition_digest != live.definition_digest
+                         || previous.partition_snapshot.source_frontier != live.source_frontier
+                         || previous.partition_snapshot.writer_epoch != live.writer_epoch
+-                        || previous.commit_frame_anchor.sequence >= current.commit_frame_anchor.sequence
++                        || previous.commit_frame_anchor.sequence
++                            >= current.commit_frame_anchor.sequence
+                     {
+                         return Err(CellExecutionError::JournalCorrupt);
+                     }
+@@ -249,10 +274,17 @@
+             }
+         };
+         let final_observation = (|| {
+-            if self.file.metadata()
+-                .map_err(|_| CellExecutionError::OwnerUnavailable)?.len() != self.length
+-                || self.witness.current()
+-                    .map_err(|_| CellExecutionError::OwnerUnavailable)? != Some(expected_head)
++            if self
++                .file
++                .metadata()
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?
++                .len()
++                != self.length
++                || self
++                    .witness
++                    .current()
++                    .map_err(|_| CellExecutionError::OwnerUnavailable)?
++                    != Some(expected_head)
+             {
+                 return Err(CellExecutionError::CommitUncertain);
+             }

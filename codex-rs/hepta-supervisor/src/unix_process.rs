@@ -4,8 +4,9 @@ use std::time::Instant;
 
 use super::UnixManagedProcess;
 use super::UnixProcessHandle;
-use super::poll_adopted_process;
+use super::process_ref::ProcessRef;
 use super::query_agent_drain_once;
+#[cfg(any(not(target_os = "macos"), test))]
 use super::send_signal;
 use crate::ManagedProcess;
 use crate::ProcessDriverError;
@@ -38,11 +39,27 @@ impl ManagedProcess for UnixManagedProcess {
         }
         if self.reaped_exit.is_none() {
             let exit = match &mut self.handle {
+                #[cfg(any(not(target_os = "macos"), test))]
                 UnixProcessHandle::Child(child) => child.try_wait()?.map(|status| ProcessExit {
                     success: status.success(),
                     code: status.code(),
                 }),
-                UnixProcessHandle::Adopted { process_id } => poll_adopted_process(*process_id)?,
+                #[cfg(target_os = "macos")]
+                UnixProcessHandle::OwnedChild(child) => {
+                    child.try_wait()?.map(|status| ProcessExit {
+                        success: status.success(),
+                        code: status.code(),
+                    })
+                }
+                #[cfg(target_os = "linux")]
+                UnixProcessHandle::Adopted(reference) => reference.poll_exit()?,
+                #[cfg(not(target_os = "linux"))]
+                UnixProcessHandle::Adopted(reference) => {
+                    reference.exited()?.then_some(ProcessExit {
+                        success: false,
+                        code: None,
+                    })
+                }
             };
             if let Some(exit) = exit {
                 self.reaped_exit = Some(ReapedExit {
@@ -66,7 +83,7 @@ impl ManagedProcess for UnixManagedProcess {
                 Some(identity) => {
                     let request_id = self.next_drain_request_id;
                     self.next_drain_request_id = self.next_drain_request_id.wrapping_add(1).max(1);
-                    query_agent_drain_once(identity, request_id)?
+                    query_agent_drain_once(identity, self.handle.reference(), request_id)?
                 }
                 None => false,
             }
@@ -95,7 +112,7 @@ impl ManagedProcess for UnixManagedProcess {
         };
         let request_id = self.next_drain_request_id;
         self.next_drain_request_id = self.next_drain_request_id.wrapping_add(1).max(1);
-        let _ = query_agent_drain_once(identity, request_id)?;
+        let _ = query_agent_drain_once(identity, self.handle.reference(), request_id)?;
         self.drain_requested = true;
         Ok(())
     }
@@ -104,13 +121,46 @@ impl ManagedProcess for UnixManagedProcess {
         if self.reaped_exit.is_some() {
             return Ok(());
         }
-        send_signal(self.handle.process_id(), libc::SIGTERM)
+        self.handle.signal(libc::SIGTERM)
     }
 
     fn kill(&mut self) -> Result<(), ProcessDriverError> {
         if self.reaped_exit.is_some() {
             return Ok(());
         }
-        send_signal(self.handle.process_id(), libc::SIGKILL)
+        self.handle.signal(libc::SIGKILL)
     }
 }
+
+impl UnixProcessHandle {
+    fn reference(&self) -> Option<&ProcessRef> {
+        match self {
+            #[cfg(any(not(target_os = "macos"), test))]
+            Self::Child(_) => None,
+            #[cfg(target_os = "macos")]
+            Self::OwnedChild(_) => None,
+            Self::Adopted(reference) => Some(reference),
+        }
+    }
+
+    fn signal(&mut self, signal: i32) -> Result<(), ProcessDriverError> {
+        match self {
+            #[cfg(any(not(target_os = "macos"), test))]
+            Self::Child(child) => {
+                // An unreaped owned child cannot have its PID reassigned. Once
+                // wait observes exit, there is no remaining signal authority.
+                if child.try_wait()?.is_some() {
+                    return Ok(());
+                }
+                send_signal(child.id(), signal)
+            }
+            #[cfg(target_os = "macos")]
+            Self::OwnedChild(child) => child.signal(signal),
+            Self::Adopted(reference) => reference.signal(signal).map_err(Into::into),
+        }
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "unix_process_adopted_exit_tests.rs"]
+mod adopted_exit_tests;

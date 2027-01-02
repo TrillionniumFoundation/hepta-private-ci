@@ -6,12 +6,15 @@ use std::sync::Arc;
 use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_intelligence::OutcomeCreditClosureRequestV2;
+use codex_hepta_intelligence::OutcomeCreditHistoryReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
+use codex_hepta_learning_artifacts::SignedArtifactSelectionV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
 use codex_hepta_learning_ledger::CreditAllocationBatchV1;
@@ -32,6 +35,9 @@ use crate::AgentdIntuitionPolicyError;
 use crate::AgentdPlasticityHostErrorV1;
 use crate::HcsnLatticeModelErrorV1;
 use crate::HcsnLatticeModelPredictionV1;
+use crate::HcsnNative24LoadV1;
+use crate::HcsnNative24ModelErrorV1;
+use crate::HcsnNative24ModelPredictionV1;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::HcsnStoppingComparisonV1;
@@ -167,6 +173,14 @@ pub enum SharedTerminalRuntimeRequestV1 {
         batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    /// Inspect the complete retained original request on the existing owner.
+    /// This process-local message is not durable request storage or new authority.
+    HistoricalOutcomeCredit {
+        decision_predecessor: Digest32,
+        decision: Box<ProductionDecisionV2>,
+        decision_evidence: Box<SignedLearningEvidenceV1>,
+        closure: Box<OutcomeCreditClosureRequestV2>,
+    },
     Freeze {
         plan: DatasetFreezePlanV2,
         evidence: Box<SignedLearningEvidenceV1>,
@@ -245,6 +259,12 @@ pub enum SharedTerminalRuntimeRequestV1 {
         model: SharedTerminalRuntimeModelV1,
         points: [u8; 16],
     },
+    /// Exact pre-published bytes and an external selection; no caller trust root.
+    LoadNative24(Box<HcsnNative24LoadV1>),
+    PredictNative24 {
+        model: SharedTerminalRuntimeModelV1,
+        selection: Box<SignedArtifactSelectionV1>,
+    },
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
@@ -258,6 +278,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Append(Box<AppendReceipt>),
     ParameterProposal(Box<ParameterPlasticityProductReceiptV1>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
+    HistoricalOutcomeCredit(Box<OutcomeCreditHistoryReceiptV1>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
     RetrievalDataset(Box<SharedRetrievalDatasetV1>),
     Candidate(Box<SharedTerminalCandidateV1>),
@@ -268,6 +289,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     LatticePrediction(HcsnLatticeModelPredictionV1),
     ThreeStepPrediction(HcsnThreeStepModelPredictionV1),
     StoppingComparison(Box<HcsnStoppingComparisonV1>),
+    Native24Prediction(Box<HcsnNative24ModelPredictionV1>),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete
@@ -279,6 +301,7 @@ pub enum SharedTerminalRuntimeRecoveryV1 {
     LedgerCommittedUnacknowledged(AppendReceipt),
     PublicationAcknowledged(ArtifactPublicationReceiptV1),
     HistoricalAppend(HistoricalAppendReceiptV1),
+    HistoricalOutcomeCredit(OutcomeCreditHistoryReceiptV1),
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -313,6 +336,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     Lattice(#[from] HcsnLatticeModelErrorV1),
     #[error("terminal HCSN three-step model: {0}")]
     ThreeStep(#[from] HcsnThreeStepModelErrorV1),
+    #[error("terminal native24 model: {0}")]
+    Native24(#[from] HcsnNative24ModelErrorV1),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -346,7 +371,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::Ledger(_)
             | Self::Parameter(_)
             | Self::ArtifactOwner(_) => None,
-            Self::PenPhase(_) | Self::Lattice(_) | Self::ThreeStep(_) => None,
+            Self::PenPhase(_) | Self::Lattice(_) | Self::ThreeStep(_) | Self::Native24(_) => None,
         }
     }
 }
@@ -441,6 +466,16 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             retrieval.validate(observation)?;
         }
+        if let SharedTerminalRuntimeRequestV1::HistoricalOutcomeCredit {
+            decision, closure, ..
+        } = &request
+            && (!(1..=128).contains(&decision.candidate_ids.len())
+                || !(1..=256).contains(&closure.credit.allocations.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "historical Outcome/Credit request bounds",
+            ));
+        }
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local and cannot be reconstructed from a JSON handle.
@@ -481,6 +516,15 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "lattice manifest bounds",
+            ));
+        }
+        if let SharedTerminalRuntimeRequestV1::LoadNative24(proposal) = &request
+            && (proposal.manifest.source_dataset_digests.len() > 64
+                || !(1..=1024).contains(&proposal.manifest.lineage_digests.len())
+                || proposal.manifest.predecessor_ids.len() > 1)
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "native24 manifest bounds",
             ));
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {

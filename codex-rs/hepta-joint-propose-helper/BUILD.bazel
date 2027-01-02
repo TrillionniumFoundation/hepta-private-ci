@@ -1,0 +1,12 @@
+# The worker target owns the shared proposer source and its original tests.
+alias(
+    name = "hepta-joint-propose-qualification",
+    actual = "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hepta-joint-propose-helper",
+    actual = ":hepta-joint-propose-qualification",
+    visibility = ["//visibility:public"],
+)

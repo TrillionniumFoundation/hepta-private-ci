@@ -52,23 +52,14 @@ unsafe fn token_has_restricting_sid(token: HANDLE, expected_sid: *mut c_void) ->
         .any(|entry| EqualSid(entry.Sid, expected_sid) != 0))
 }
 #[test]
-fn legacy_readonly_restrictions_use_the_capability_not_broad_identity_sids() -> Result<()> {
+fn legacy_readonly_factory_refuses_before_token_creation() -> Result<()> {
     let capability = LocalSid::from_string("S-1-5-21-10-20-30-40")?;
-    let everyone = LocalSid::from_string("S-1-1-0")?;
-    // SAFETY: the primary and restricted token handles are owned until the
-    // native queries complete; SID allocations outlive those calls.
-    unsafe {
-        let base = OwnedToken(get_current_token_for_restriction()?);
-        let mut logon_sid = get_logon_sid_bytes(base.0)?;
-        let (token, _) = create_readonly_token_with_cap_from(base.0, capability.as_ptr())?;
-        let token = OwnedToken(token);
-        assert!(token_has_restricting_sid(token.0, capability.as_ptr())?);
-        assert!(!token_has_restricting_sid(token.0, everyone.as_ptr())?);
-        assert!(!token_has_restricting_sid(
-            token.0,
-            logon_sid.as_mut_ptr().cast(),
-        )?);
-    }
+    let base = OwnedToken(unsafe { get_current_token_for_restriction()? });
+    // SAFETY: the live base token and capability allocation cover the public call.
+    crate::legacy_admission_tests::assert_unavailable(unsafe {
+        create_readonly_token_with_cap_from(base.0, capability.as_ptr())
+            .map(|(handle, _)| OwnedToken(handle))
+    });
     Ok(())
 }
 
@@ -97,23 +88,12 @@ fn elevated_token_includes_network_proxy_restricting_sid() -> Result<()> {
 }
 
 #[test]
-fn workspace_capability_token_has_no_broad_restricting_identity() -> Result<()> {
+fn legacy_workspace_factory_refuses_before_token_creation() -> Result<()> {
     let capability = LocalSid::from_string("S-1-5-21-51-61-71-81")?;
-    let everyone = LocalSid::from_string("S-1-1-0")?;
-    // SAFETY: token lifetime and SID allocations cover native metadata queries.
-    unsafe {
-        let base = OwnedToken(get_current_token_for_restriction()?);
-        let mut logon_sid = get_logon_sid_bytes(base.0)?;
-        let token = OwnedToken(create_workspace_write_token_with_caps_from(
-            base.0,
-            &[capability.as_ptr()],
-        )?);
-        assert!(token_has_restricting_sid(token.0, capability.as_ptr())?);
-        assert!(!token_has_restricting_sid(token.0, everyone.as_ptr())?);
-        assert!(!token_has_restricting_sid(
-            token.0,
-            logon_sid.as_mut_ptr().cast(),
-        )?);
-    }
+    let base = OwnedToken(unsafe { get_current_token_for_restriction()? });
+    // SAFETY: the live base token and capability allocation cover the public call.
+    crate::legacy_admission_tests::assert_unavailable(unsafe {
+        create_workspace_write_token_with_caps_from(base.0, &[capability.as_ptr()]).map(OwnedToken)
+    });
     Ok(())
 }

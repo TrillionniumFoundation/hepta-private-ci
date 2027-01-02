@@ -4,16 +4,13 @@ use codex_hepta_intelligence_eval::CrossFoldPartitionV1;
 use codex_hepta_intelligence_eval::CrossFoldPlanV1;
 use codex_hepta_intelligence_eval::EvaluationClaimScopeV1;
 use codex_hepta_intelligence_eval::EvaluationDirectionV1;
-use codex_hepta_intelligence_eval::EvaluationIntervalV1;
-use codex_hepta_intelligence_eval::FinalHoldoutRegistry;
-use codex_hepta_intelligence_eval::IndependentEvaluationBundleV1;
 use codex_hepta_intelligence_eval::MetricContractV1;
-use codex_hepta_intelligence_eval::MetricGateV1;
 use codex_hepta_intelligence_eval::MetricRoleContractV2;
 use codex_hepta_intelligence_eval::MetricRoleV2;
+use codex_hepta_intelligence_eval::ProductQualificationContextV1;
+use codex_hepta_intelligence_eval::ProductTimingEvidenceV1;
 use codex_hepta_intelligence_eval::SignedEvaluationEvidenceV1;
 use codex_hepta_intelligence_eval::evaluation_signing_payload_v2;
-use codex_hepta_intelligence_eval::freeze_cross_fold_plan_v2;
 use codex_hepta_learning_ledger::AuthenticatedPrincipalV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceTrustV1;
@@ -25,6 +22,9 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+
+#[path = "../../src/intelligence_qualification_test_support.rs"]
+mod qualification_support;
 
 fn id(value: &str) -> StableId {
     StableId::new(value.to_owned())
@@ -94,7 +94,7 @@ fn sign(
 
 use codex_hepta_agentd::AgentdEvaluationBindingV1;
 use codex_hepta_agentd::AgentdSignedEvaluationV1;
-use codex_hepta_agentd::intelligence_evaluation_binding_payload_v1;
+use codex_hepta_agentd::intelligence_evaluation_binding_payload_v2;
 use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
 use codex_hepta_learning_ledger::LearningTrustDistributionV1;
 use codex_hepta_learning_ledger::LearningTrustRootV1;
@@ -214,7 +214,7 @@ pub(super) fn evidence_fixture(
             minimum_improvement: FixedQ32::from_raw(5),
         },
     }];
-    let frozen_plan = freeze_cross_fold_plan_v2(
+    let (runner, temporal) = qualification_support::evaluate(
         CrossFoldPlanV1 {
             plan_id: id("qualification-plan"),
             claim_scope: EvaluationClaimScopeV1::Qualification,
@@ -235,48 +235,18 @@ pub(super) fn evidence_fixture(
             final_holdout_digest: digest("final-holdout"),
         },
         roles.clone(),
-    )
-    .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
-    let holdout_use = FinalHoldoutRegistry::new()
-        .consume(&frozen_plan)
-        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
-
-    let bundle = IndependentEvaluationBundleV1 {
-        evaluation_id: id("evaluation"),
-        candidate_id: binding.selected_candidate_id.clone(),
-        baseline_id: id("baseline"),
-        claim_scope: EvaluationClaimScopeV1::Qualification,
+        vec![id("snapshot-1")],
+        vec![id("holdout-window-2")],
+    );
+    let context = ProductQualificationContextV1 {
         generator: generator.clone(),
         evaluator: evaluator.clone(),
-        frozen_plan,
-        holdout_use,
-        objective_digest,
-        dataset_digest,
-        estimand_digest,
-        estimate_receipt_digest: digest("estimate"),
-        support_audit_digest: digest("support-audit"),
-        confidence_receipt_digest: digest("confidence"),
         retention_receipt_digests: Vec::new(),
         unlearning_receipt_digest: Digest32::ZERO,
-        snapshot_ids: vec![id("snapshot-1")],
-        future_window_ids: vec![id("future-window-1")],
-        family_alpha_ppm: 50_000,
-        simultaneous_comparisons: 1,
-        metrics: vec![MetricGateV1 {
-            metric_id: id("task-utility"),
-            direction: EvaluationDirectionV1::Maximize,
-            candidate: EvaluationIntervalV1 {
-                lower: FixedQ32::from_raw(100),
-                upper: FixedQ32::from_raw(110),
-            },
-            baseline: EvaluationIntervalV1 {
-                lower: FixedQ32::from_raw(80),
-                upper: FixedQ32::from_raw(90),
-            },
-            safety_floor: Some(FixedQ32::from_raw(80)),
-            support_digest: digest("metric-support"),
-        }],
     };
+    let bundle = runner
+        .qualification_bundle(&temporal, &context)
+        .unwrap_or_else(|error| panic!("qualified fixture bundle failed: {error:?}"));
 
     let trust = trust_fixture(objective_digest, now);
     let verifier = trust.verifier();
@@ -302,8 +272,27 @@ pub(super) fn evidence_fixture(
         ),
     };
 
-    let payload = intelligence_evaluation_binding_payload_v1(binding, &evidence)
-        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
+    // Use the same synthetic observation/CAS fixture as the existing owner tests.
+    // The production runner validates and binds this qualification publication;
+    // the test sink supplies no production evaluation or dispatch authority.
+    let qualification = runner
+        .qualify_and_persist(
+            &temporal,
+            &context,
+            &evidence,
+            ProductTimingEvidenceV1::Qualification,
+            verifier,
+            now,
+            &mut qualification_support::Sink(digest("agentd-evaluation-publication")),
+        )
+        .unwrap_or_else(|error| panic!("qualified fixture publication failed: {error:?}"));
+    assert_eq!(
+        qualification.decision.decision.disposition,
+        codex_hepta_intelligence_eval::IndependentEvaluationDispositionV1::EligibleForIndependentSelection,
+    );
+    assert!(!qualification.decision.decision.authority.grants_any());
+    let payload = intelligence_evaluation_binding_payload_v2(binding, &evidence, &qualification)
+        .unwrap_or_else(|error| panic!("qualified fixture use binding failed: {error:?}"));
     let use_attestation = sign(
         verifier,
         &evaluator,
@@ -315,6 +304,7 @@ pub(super) fn evidence_fixture(
     (
         trust,
         AgentdSignedEvaluationV1 {
+            qualification,
             bundle,
             roles,
             evidence,

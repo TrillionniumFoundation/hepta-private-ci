@@ -70,7 +70,7 @@ fn retry_stable_binding_has_fresh_physical_attempt_identity() {
         &logical,
         &websocket_wire,
         Some("prior"),
-        true,
+        /*generate*/ true,
     )
     .expect("first binding should succeed");
     let second = prepare_model_provider_policy(
@@ -81,8 +81,8 @@ fn retry_stable_binding_has_fresh_physical_attempt_identity() {
         "https://other:rotated@example.test/responses?api_key=rotated&region=two",
         &logical,
         &http_wire,
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("second binding should succeed");
 
@@ -126,8 +126,8 @@ fn routing_hint_is_physical_wire_semantics_not_logical_identity() {
         "https://example.test/responses",
         &logical,
         &with_hint,
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("hinted binding should succeed");
     let second = prepare_model_provider_policy(
@@ -138,8 +138,8 @@ fn routing_hint_is_physical_wire_semantics_not_logical_identity() {
         "https://example.test/responses",
         &logical,
         &without_hint,
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("unhinted binding should succeed");
 
@@ -193,8 +193,8 @@ fn recovery_fingerprint_binds_deployment_and_typed_routing_without_binding_crede
             endpoint,
             &logical,
             &serde_json::json!({"request": logical.clone()}),
-            None,
-            true,
+            /*previous_response_id*/ None,
+            /*generate*/ true,
         )
         .expect("prepared recovery request")
     };
@@ -411,8 +411,8 @@ fn two_phase_attempt_keeps_base_identity_and_binds_effective_input() {
         "https://example.test/v1/responses",
         &base,
         &serde_json::json!({ "request": base.clone() }),
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("legacy prepared attempt");
     let envelope = prepare_model_provider_attempt(
@@ -422,8 +422,8 @@ fn two_phase_attempt_keeps_base_identity_and_binds_effective_input() {
         ModelProviderTransport::Http,
         "https://example.test/v1/responses",
         &base,
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("attempt envelope");
     let attempt_id = envelope.attempt_id().to_string();
@@ -473,11 +473,11 @@ fn two_phase_attempt_keeps_base_identity_and_binds_effective_input() {
         ModelProviderTransport::Http,
         "https://example.test/v1/responses",
         &base,
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("attempt envelope")
-    .finalize(&effective, &effective_wire, None);
+    .finalize(&effective, &effective_wire, /*ephemeral_input*/ None);
     let missing_pair = match missing_pair {
         Ok(_) => panic!("changed effective input without a digest pair must fail"),
         Err(error) => error,
@@ -494,8 +494,8 @@ fn two_phase_attempt_keeps_base_identity_and_binds_effective_input() {
         ModelProviderTransport::Http,
         "https://example.test/v1/responses",
         &base,
-        None,
-        true,
+        /*previous_response_id*/ None,
+        /*generate*/ true,
     )
     .expect("attempt envelope")
     .finalize(
@@ -542,7 +542,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
         &logical,
         &wire,
         Some(&previous),
-        true,
+        /*generate*/ true,
         &binding,
     )
     .expect("witness");
@@ -560,7 +560,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             &logical,
             &wire,
             Some(&previous),
-            true,
+            /*generate*/ true,
             &binding,
         ),
         ephemeral_input_witness_sha256(
@@ -572,7 +572,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             &logical,
             &wire,
             Some(&previous),
-            true,
+            /*generate*/ true,
             &binding,
         ),
         ephemeral_input_witness_sha256(
@@ -583,8 +583,8 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             ModelProviderTransport::Http,
             &logical,
             &wire,
-            None,
-            true,
+            /*previous_response_id_sha256*/ None,
+            /*generate*/ true,
             &binding,
         ),
         ephemeral_input_witness_sha256(
@@ -596,7 +596,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             &logical,
             &digest("changed-wire"),
             Some(&previous),
-            true,
+            /*generate*/ true,
             &binding,
         ),
         ephemeral_input_witness_sha256(
@@ -608,7 +608,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             &logical,
             &wire,
             Some(&previous),
-            true,
+            /*generate*/ true,
             &EphemeralModelInputBinding::new(digest("input"), digest("changed-authority")),
         ),
         ephemeral_input_witness_sha256(
@@ -620,7 +620,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             &logical,
             &wire,
             Some(&previous),
-            true,
+            /*generate*/ true,
             &binding,
         ),
         ephemeral_input_witness_sha256(
@@ -632,7 +632,7 @@ fn ephemeral_witness_freezes_physical_attempt_semantics() {
             &logical,
             &wire,
             Some(&previous),
-            true,
+            /*generate*/ true,
             &binding,
         ),
     ] {

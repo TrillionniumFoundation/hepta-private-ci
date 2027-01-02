@@ -50,6 +50,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
+          toolchain: "1.96.0"
           components: rustfmt, clippy
 
       - name: Locked workspace metadata
@@ -111,6 +112,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
+          toolchain: "1.96.0"
           components: rustfmt, clippy
 
       - name: Initialize qualification-only posture record
@@ -191,6 +193,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
+          toolchain: "1.96.0"
           components: rustfmt
 
       - name: Format

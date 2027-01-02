@@ -39,8 +39,8 @@ fn http_401_waits_for_terminal_then_resolves_fresh_ephemeral_input() -> Result<(
         let auth_fixture =
             ProviderAuthCommandFixture::new(&["catalog-token", "first-token", "second-token"])?;
         let auth = auth_fixture.auth();
-        let policy = ProviderPolicyState::new(true, TestDecision::Allow);
-        let input = TestEphemeralInput::new(Arc::clone(&policy), false);
+        let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
+        let input = TestEphemeralInput::new(Arc::clone(&policy), /*deactivate_policy*/ false);
         let test = test_codex()
             .with_config(move |config| {
                 config.model_provider.auth = Some(auth);
@@ -58,7 +58,7 @@ fn http_401_waits_for_terminal_then_resolves_fresh_ephemeral_input() -> Result<(
         tokio::pin!(submit);
         tokio::select! {
             result = &mut submit => panic!("turn completed before rejected terminal entered: {result:?}"),
-            () = policy.wait_for_terminal_count(1) => {}
+            () = policy.wait_for_terminal_count(/*expected*/ 1) => {}
         }
         assert_eq!(input.calls(), 1);
         assert_eq!(response.requests().len(), 1);
@@ -79,7 +79,11 @@ fn http_401_waits_for_terminal_then_resolves_fresh_ephemeral_input() -> Result<(
         );
 
         policy.terminal_release.add_permits(1);
-        timeout(Duration::from_secs(5), policy.wait_for_terminal_count(2)).await?;
+        timeout(
+            Duration::from_secs(5),
+            policy.wait_for_terminal_count(/*expected*/ 2),
+        )
+        .await?;
         assert_eq!(input.calls(), 2);
         let requests = response.requests();
         assert_eq!(requests.len(), 2);

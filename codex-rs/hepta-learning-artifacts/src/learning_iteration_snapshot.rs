@@ -99,3 +99,7 @@ pub fn read_learning_iteration_snapshot(
 #[cfg(test)]
 #[path = "learning_iteration_snapshot_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "learning_iteration_snapshot_v2_tests.rs"]
+mod v2_tests;

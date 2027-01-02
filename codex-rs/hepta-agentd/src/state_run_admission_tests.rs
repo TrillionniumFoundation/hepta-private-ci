@@ -5,6 +5,7 @@ use codex_hepta_cognitive_store::DurableCognitiveStore;
 use super::*;
 use crate::state::plasticity_admission_test_support::MissingRuntimePrerequisite;
 use crate::state::plasticity_admission_test_support::close_runtime_prerequisite;
+use pretty_assertions::assert_eq;
 
 pub(super) async fn ready_fixture() -> (tempfile::TempDir, FleetRegistry, AgentdState) {
     let fixture = fixture_before_app_server_ready().expect("runtime fixture");

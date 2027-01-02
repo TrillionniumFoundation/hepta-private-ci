@@ -28,8 +28,7 @@ struct MemoryReaderProvider {
 impl AgentdIntelligenceInvocationProviderV1 for MemoryReaderProvider {
     fn build(
         &self,
-        _identity: &AgentdIdentity,
-        _record: &RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         panic!("the actual caller must provide its signed publication");
     }

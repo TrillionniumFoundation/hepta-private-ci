@@ -105,6 +105,9 @@ pub(super) fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
     Ok(file)
 }
 
+#[path = "windows_sandbox_helpers.rs"]
+mod helper_staging;
+
 pub(super) fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
     let test_exe = std::env::current_exe().context("resolve current Windows test executable")?;
     let test_exe_dir = test_exe
@@ -124,7 +127,7 @@ pub(super) fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
         let helper = codex_utils_cargo_bin::cargo_bin(helper_name)?;
         let file_name = Path::new(helper_name).with_extension("exe");
         let destination = resources_dir.join(file_name);
-        super::windows_sandbox_helpers::stage_helper(&helper, &destination).with_context(|| {
+        helper_staging::stage_helper(&helper, &destination).with_context(|| {
             format!(
                 "stage Windows sandbox helper {} at {}",
                 helper.display(),

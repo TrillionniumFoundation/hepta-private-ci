@@ -50,7 +50,9 @@ members = [
     "core-plugins",
     "diagnostics",
     "hooks",
+    "hepta-agent-loop",
     "hepta-agent-protocol",
+    "hepta-agent-components",
     "hepta-agentd",
     "hepta-automation",
     "hepta-compiled-use",
@@ -72,9 +74,11 @@ members = [
     "hepta-intelligence",
     "hepta-kg",
     "hepta-memory-federation",
+    "hepta-memory-federation-wire",
     "hepta-memory-retrieval",
     "hepta-bellman-operator",
     "hepta-infer-worker-host",
+    "hepta-joint-propose-helper",
     "hepta-intelligence-eval",
     "hepta-intuition",
     "hepta-native-journal",
@@ -105,12 +109,12 @@ members = [
     "http-client",
     "secrets",
     "exec",
+    "execution-core",
     "file-system",
     "exec-server-protocol",
     "exec-server",
     "exec-server/tests/support",
     "execpolicy",
-    "execution-core",
     "ext/agent",
     "ext/connectors",
     "ext/extension-api",
@@ -169,6 +173,7 @@ members = [
     "utils/image",
     "utils/json-to-toml",
     "utils/home-dir",
+    "utils/windows-private-state",
     "utils/pty",
     "utils/readiness",
     "utils/redacted-string",
@@ -185,6 +190,7 @@ members = [
     "utils/plugins",
     "utils/fuzzy-match",
     "utils/hia-native",
+    "utils/stable-hash",
     "utils/stream-parser",
     "utils/template",
     "utils/time",
@@ -199,6 +205,7 @@ members = [
     "codex-experimental-api-macros",
     "plugin",
     "model-provider",
+    "third_party/i18n-config-0.4.8",
 ]
 resolver = "2"
 
@@ -247,6 +254,7 @@ codex-code-mode-runtime = { path = "code-mode-runtime" }
 codex-home = { path = "codex-home" }
 codex-http-client = { path = "http-client" }
 codex-hepta-agent-protocol = { path = "hepta-agent-protocol" }
+codex-hepta-agent-components = { path = "hepta-agent-components" }
 codex-hepta-agentd = { path = "hepta-agentd" }
 codex-hepta-automation = { path = "hepta-automation" }
 codex-hepta-operations = { path = "hepta-operations" }
@@ -368,6 +376,7 @@ codex-utils-sleep-inhibitor = { path = "utils/sleep-inhibitor" }
 codex-utils-stream-parser = { path = "utils/stream-parser" }
 codex-utils-string = { path = "utils/string" }
 codex-utils-template = { path = "utils/template" }
+codex-utils-windows-private-state = { path = "utils/windows-private-state" }
 codex-v8-poc = { path = "v8-poc" }
 codex-workload-identity = { path = "workload-identity" }
 codex-windows-sandbox = { path = "windows-sandbox-rs" }
@@ -653,16 +662,69 @@ ignored = [
 # across local dev builds.
 debug = "limited"
 
-# Exact tokenizer input checks retain full hashing at every boundary. Keep the
-# locked implementation optimized in dev and inherited test/CI profiles.
-[profile.dev.package."sha2:0.10.9"]
+# Matrix store reopening performs the full passphrase KDF for four stores.
+# Optimize its generic consumer and SHA-256 implementation while retaining
+# debug checks. The test and ci-test profiles inherit these dev overrides.
+[profile.dev.package."matrix-sdk-store-encryption@0.20.1"]
 opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.dev.package."sha2@0.11.3"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+# Original content-digest callers resolve the separately locked sha2 0.10.9.
+# Keep that unchanged implementation optimized with the same dev checks.
+[profile.dev.package."sha2@0.10.9"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+# Original authority sessions verify signed inputs under fixed deadlines.
+# Optimize the unchanged library implementations while keeping dev checks.
+[profile.dev.package."curve25519-dalek@5.1.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.dev.package."ed25519-dalek@3.0.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+# Original bounded authority requests decode their full physical JSON records.
+# Keep those reads and checks unchanged while optimizing the JSON implementation.
+[profile.dev.package."serde_json@1.0.157"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
 
 [profile.dev-small]
 inherits = "dev"
 opt-level = 0
 debug = "none"
 strip = "symbols"
+
+# Keep full signature verification practical in test fixtures without changing
+# test assertions, overflow checks, CPU features, or any production profile.
+[profile.test.package."curve25519-dalek@5.1.0"]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+[profile.test.package."ed25519-dalek@3.0.0"]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+# Keep full image decoding and resampling practical in tests while preserving
+# debug assertions, overflow checks, CPU features, and production profiles.
+[profile.test.package.image]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
 
 [profile.release]
 lto = "thin"
@@ -689,6 +751,15 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Preserve typed Windows OS errors for strict TLS classification.
+native-tls = { path = "third_party/native-tls-0.2.14-source-chain" }
+# Preserve legacy token IDs and dump formats with maintained implementations.
+bm25 = { path = "third_party/bm25-2.3.2-stable-hash" }
+paste = { path = "third_party/paste-compat" }
+starlark_map = { path = "third_party/starlark_map-0.14.2-stable-hash" }
+starlark_syntax = { path = "third_party/starlark_syntax-0.14.2-maintained" }
+syntect = { path = "third_party/syntect-5.3.0-maintained-codec" }
+wasm_evt_listener = { path = "third_party/wasm_evt_listener-0.1.0-maintained" }
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
 getrandom = { path = "third_party/getrandom-0.2.17" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }
@@ -710,10 +781,14 @@ zip = { path = "third_party/zip-9.1.3" }
 # Matrix SDK/eyeball-im still require imbl 6.x. Backport the upstream 7.0.2
 # bitmap import and patched chunk dependency without changing their public API.
 imbl = { path = "third_party/imbl-6.1.0" }
-# Keep SQLx on libsqlite3-sys 0.39.1 with the existing compatibility patch.
-# Matrix 0.20.1 selects the published SQLite crate; verify the resolved lock.
-# The SQLx vendor also carries formatting and import-order changes; its Rust
-# syntax and comments were compared separately with the published 0.9.0 crate.
+# Preserve the source anymap2 facade backed by anymap3.
+anymap2 = { path = "third_party/anymap2-compat" }
+# Align Matrix's rusqlite and SQLx on libsqlite3-sys 0.39.1 with manifest
+# compatibility patches. The Matrix vendor also isolates cipher key derivation
+# from the async executor. The SQLx vendor carries formatting and import-order
+# changes; its Rust syntax and
+# comments were compared separately with the published 0.9.0 crate.
+matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.20.1" }
 sqlx-sqlite = { path = "third_party/sqlx-sqlite-0.9.0" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }

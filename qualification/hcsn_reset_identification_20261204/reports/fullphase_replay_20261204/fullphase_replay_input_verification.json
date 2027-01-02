@@ -1,0 +1,58 @@
+{
+  "source_sha256": "8842d2a7864199d5f37dd19da57cd12b7a32815d5eca6c3dbaf14d0b30de1f18",
+  "protocol_sha256": "8fcfd3eb6f2a2ffaa0f8a4d40f879e21c6d0c0ec75614069669dc76f1649e584",
+  "data_selection_changed": false,
+  "training_performed": false,
+  "fixtures": {
+    "train_fixture.npz": {
+      "bytes": 209126,
+      "sha256": "42ed87db71c9c3442e6593af3ddc327375003026c9c6cfe57167b3b74cc9434d",
+      "verified_arrays": [
+        "train_raw",
+        "train_label",
+        "test_raw",
+        "test_label",
+        "fit_index",
+        "val_index",
+        "mean",
+        "std",
+        "native_coeff32",
+        "inverse_coeff32"
+      ]
+    },
+    "gpu_math_fixture.npz": {
+      "bytes": 111515,
+      "sha256": "e99a3a0c0737cc3e417e2795e4ce7bf98be5c047ec52525e88c59c60acc6229a",
+      "verified_arrays": [
+        "native_coeff32",
+        "inverse_coeff32",
+        "native_x",
+        "native_gold",
+        "inverse_z",
+        "inverse_gold",
+        "phase",
+        "drive",
+        "state",
+        "exact_long",
+        "exact_d_long",
+        "price_long",
+        "price_d_long",
+        "exact_short",
+        "exact_d_short",
+        "price_short",
+        "price_d_short",
+        "plain_rk4_23",
+        "native_rk4_23"
+      ]
+    }
+  },
+  "split": {
+    "fit": 6744,
+    "validation": 750,
+    "official_test": 3498,
+    "disjoint": true,
+    "covers_original_train": true,
+    "historically_exposed_official_test": true
+  },
+  "all_identity_checks_pass": true
+}

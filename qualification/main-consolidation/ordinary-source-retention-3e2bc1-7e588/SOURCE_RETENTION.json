@@ -1,0 +1,171 @@
+{
+ "schema": "ordinary-source-retention-3e2bc1/v1",
+ "disposition": "Original generated Bazel9.3 lock retained only in genuine history; current9.0 configuration and current lock remain active. No runtime/build equivalence.",
+ "original": {
+  "commit": "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a",
+  "parent": "35262405b92b4108bb0f42ee07ae6acb32e6f96e",
+  "tree": "1dc80b3292d06c0b4464d7c51db78cbc63f76a4c",
+  "raw_commit_sha256": "6e60894188ce6d7800a96ffb1639042c146357fd320fbd5eeba41a78fe535eb8",
+  "changed_path": "MODULE.bazel.lock",
+  "mode": "100644",
+  "blob": "23305b724688d652dd9e344e0b1ace06e5430d8e",
+  "bytes": 1751056,
+  "sha256": "6ff7c4a5611a657a939d4158cad7a1121d15abf67ffa2e943076dd0370b6f1af",
+  "lockFileVersion": 28
+ },
+ "fixed_review": {
+  "commit": "0a4c95999b0b8b3791c3d08db4bc5866a35433ca",
+  "tree": "fbffbe543728ba060226b7e9ad527c85dca16b30",
+  "pending_tree": "2fc921ce05c350c2011edb52854393d142db9110",
+  "bazel_version": "9.0.0",
+  "current_lock_blob": "f9601fc206601fc9adbade12c65a6f5a9f5edbf0",
+  "current_lock_sha256": "f7d8cb5439517080133bae265b578501c07cb4e859f3d447de96ef6ffa876916",
+  "current_lock_format": 26,
+  "pending_exact_lock": true
+ },
+ "source_groups": [
+  {
+   "group": "schema",
+   "changes": "26 to28 plus empty factsVersions",
+   "handling": "original history only"
+  },
+  {
+   "group": "BCR records",
+   "changes": "9 additions/7 deletions; apple_support,buildozer,bazel_features,rules_cc,rules_java records",
+   "handling": "retain current records; registry entries are not proof of selected graph or downloads"
+  },
+  {
+   "group": "extension digests",
+   "changes": "6 bzlTransitiveDigest fields; all other fields in all8 extensions unchanged",
+   "handling": "retain current digests"
+  },
+  {
+   "group": "Git dependency facts",
+   "changes": "36 explicit req fields in5 existing facts; fact-key Git revs and all other fields unchanged",
+   "handling": "retain original metadata in history, no external source revalidation claim"
+  },
+  {
+   "group": "dependency ordering",
+   "changes": "ordered-stream0.2.0 and tokio-native-tls0.3.1 lists reordered; multisets equal",
+   "handling": "keep current order"
+  },
+  {
+   "group": "later current state",
+   "changes": "Original/current also differ by101 toolchain archive keys per side, Rust1.95/1.96; crate membership538 original-only/500 current-only,1025 shared exact plus7 original changes",
+   "handling": "preserve current complete lock and maintained dependencies"
+  }
+ ],
+ "original_claim_limits": {
+  "recorded_source": "35262405b92b4108bb0f42ee07ae6acb32e6f96e",
+  "recorded_run": "39380425491/job118488051588",
+  "recorded_artifact": "12245237445",
+  "recorded_zip_sha256": "da04bcf7cb5ef88738af917146c97ddb95c6e584c93535810d41288bde4f0958",
+  "verified": "Original native lock bytes/hash/sole parent/path only, plus static semantic deltas and full native ancestry.",
+  "not_transferred": [
+   "Cloud success or repeat reproducibility",
+   "12 claimed manifest/source bindings",
+   "Current lock freshness",
+   "Bazel9.3 crash-fix",
+   "71 historical tests or platform/security/product qualification"
+  ]
+ },
+ "ancestry": {
+  "full_original_nodes": 33876,
+  "novel_against_original_parent": [
+   "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a"
+  ],
+  "novel_against_fixed0a4": [
+   "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a",
+   "35262405b92b4108bb0f42ee07ae6acb32e6f96e",
+   "470d151afba8e264e9dd5e53fc471b79a5ba2696",
+   "98f3adcdaa7c3a95733ef23f51cb5820bfcc9160"
+  ],
+  "frozen_guard_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+  "whole_original_hits": {
+   "actual": [],
+   "pending": [],
+   "preserved": [],
+   "conservative": []
+  },
+  "counts": {
+   "actual": 784,
+   "pending": 101,
+   "preserved": 1213,
+   "conservative": 1825
+  },
+  "refs_preserved": true
+ },
+ "normal_merge": {
+  "fixed_base": "0a4c95999b0b8b3791c3d08db4bc5866a35433ca",
+  "exit": 1,
+  "conflicts": 11,
+  "all_differing_paths": 18,
+  "resolution": "All18 actual ordinary-merge differences explicitly resolve to current mode/blob or absence, reconstructing exact fixed current tree. Seventeen inherited paths use the complete prior352 review. This index is the only HEAD addition; the separately reviewed352 documentation must remain in later compositions."
+ },
+ "reconstruction": [
+  "git cat-file commit 3e2bc1a5651d8a0879a81346b55b71a0c903cd9a",
+  "git show 3e2bc1a5651d8a0879a81346b55b71a0c903cd9a:MODULE.bazel.lock",
+  "git show 35262405b92b4108bb0f42ee07ae6acb32e6f96e:MODULE.bazel.lock",
+  "git diff 35262405b92b4108bb0f42ee07ae6acb32e6f96e 3e2bc1a5651d8a0879a81346b55b71a0c903cd9a -- MODULE.bazel.lock"
+ ],
+ "evidence": [
+  {
+   "name": "complete-static-review.json",
+   "bytes": 29317,
+   "sha256": "a58c417f7fd42094ded49ac070b15df0320f28b571ed22b4bad0f237b93eb722"
+  },
+  {
+   "name": "complete-18-normal-merge-dispositions.json",
+   "bytes": 12730,
+   "sha256": "c028a4b611167d1c11e27e55c7fb56668f78f717ffe6195a9a06e2141b5fdd78"
+  },
+  {
+   "name": "merge-tree.stdout",
+   "bytes": 4880,
+   "sha256": "31f7f648e253aa5c2fc495699d75a20bda966423413427b6a7a151b2ba4bcf90"
+  },
+  {
+   "name": "sole-original-node-exact.pack",
+   "bytes": 233044,
+   "sha256": "b9dca5eadd770d70280da3d4746fe4b659854e83febb34ab17d3f82460a90aaa"
+  },
+  {
+   "name": "parent_original-complete-structural-delta.json",
+   "bytes": 20067,
+   "sha256": "db5e2b14cdc64d7f223a315c0e0e0bdadb1494dde3744ca42de04d07f60b8dd3"
+  },
+  {
+   "name": "original_current-complete-structural-delta.json",
+   "bytes": 1281411,
+   "sha256": "d70f6d9dfff39573f0bc956b5ed851fc9bf255f7bfbef819206b3ff78d1659dc"
+  },
+  {
+   "name": "all31-original-changes-current-binding.json",
+   "bytes": 55771,
+   "sha256": "a1736069b694ce2f424ed8dcd8b6754ebf978ad79c189c3e2a4ff64b4d0df561"
+  },
+  {
+   "name": "complete-fact-membership-and-shared-differences.json",
+   "bytes": 56135,
+   "sha256": "deca6a024be6474ec2e811ad241555e93a5da2874032303306760f55dca55106"
+  }
+ ],
+ "limits": [
+  "No generator/checker, Cargo/Bazel, historical scripts/tests/models/services or downloads were executed.",
+  "Current .bazelversion, MODULE.bazel, both locks, all workflows and guards remain unchanged.",
+  "Large original lock blob remains at its genuine ancestor, not copied under a new HEAD path or split to evade limits.",
+  "Source/CI evidence is fixed to0a4/pending2fc and does not approve a moving branch, fresh refs or deletion.",
+  "Reviewer's failed one-namespace assertion remains in the complete audit; corrected enumeration changed no source."
+ ],
+ "composition_base": {
+  "commit": "8367db7fa1abab19ec157d6ba4eafb1c4f7f2f3b",
+  "tree": "161858e7995322711b60843ab6526a93710652b6",
+  "sole_new_original_node": "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a",
+  "normal_merge_exit": 1,
+  "normal_changed_paths": [
+   "MODULE.bazel.lock"
+  ],
+  "resolution": "Retain the exact current Bazel9.0 format26 lock, including the later current toolchain/dependency facts. Preserve every other current mode/blob, including the 352 documentation and eight reviewed test fixes.",
+  "no_historical_pass_transfer": true
+ }
+}

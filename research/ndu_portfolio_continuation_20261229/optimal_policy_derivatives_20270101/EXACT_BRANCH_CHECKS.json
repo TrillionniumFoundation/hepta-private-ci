@@ -1,0 +1,441 @@
+{
+  "actual_data_or_prices_changed": false,
+  "automatic_retry": false,
+  "case_count": 8,
+  "cases": [
+    {
+      "known_active_derivative_interval": [
+        {
+          "denominator": "100",
+          "numerator": "49"
+        },
+        {
+          "denominator": "100",
+          "numerator": "51"
+        }
+      ],
+      "name": "exact_tie_direction",
+      "negative_direction": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      "passed": true,
+      "positive_t": [
+        {
+          "denominator": "16",
+          "numerator": "1"
+        },
+        {
+          "denominator": "256",
+          "numerator": "1"
+        },
+        {
+          "denominator": "65536",
+          "numerator": "1"
+        }
+      ],
+      "right_direction": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      "wrong_tie_break_branch_direction": {
+        "denominator": "2",
+        "numerator": "-1"
+      }
+    },
+    {
+      "name": "unique_root_nonsmooth_child",
+      "negative_direction": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      "passed": true,
+      "positive_direction": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      "root_action_count": 1,
+      "single_linear_gradient_exists": false
+    },
+    {
+      "actual_optimal_direction": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "binary64_points": {
+        "A": -0.5,
+        "B": -0.5
+      },
+      "binary64_value_conversions": 2,
+      "exact_gap": {
+        "denominator": "72057594037927936",
+        "numerator": "1"
+      },
+      "exact_values": {
+        "A": {
+          "denominator": "72057594037927936",
+          "numerator": "-36028797018963967"
+        },
+        "B": {
+          "denominator": "2",
+          "numerator": "-1"
+        }
+      },
+      "name": "rounded_point_argmax",
+      "passed": true,
+      "point_branch_direction": {
+        "denominator": "2",
+        "numerator": "-1"
+      },
+      "point_choice": "B"
+    },
+    {
+      "actual_direction": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "exact_active": [
+        "A"
+      ],
+      "name": "unknown_active_not_exact_tie",
+      "passed": true,
+      "possible_active": [
+        "A",
+        "B"
+      ],
+      "safe_hull": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "100"
+        }
+      ],
+      "value_intervals": {
+        "A": [
+          {
+            "denominator": "1",
+            "numerator": "-1"
+          },
+          {
+            "denominator": "1",
+            "numerator": "-1"
+          }
+        ],
+        "B": [
+          {
+            "denominator": "16",
+            "numerator": "-17"
+          },
+          {
+            "denominator": "1",
+            "numerator": "-1"
+          }
+        ]
+      },
+      "values": {
+        "A": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "B": {
+          "denominator": "16",
+          "numerator": "-17"
+        }
+      },
+      "wrong_max_possible": {
+        "denominator": "1",
+        "numerator": "100"
+      }
+    },
+    {
+      "assumed_lipschitz_sum": {
+        "denominator": "1",
+        "numerator": "5"
+      },
+      "certified_winner": "A",
+      "declared_inside_step": {
+        "denominator": "1000",
+        "numerator": "1"
+      },
+      "gap_lower": {
+        "denominator": "500",
+        "numerator": "49"
+      },
+      "name": "strict_interval_winner",
+      "open_radius_bound": {
+        "denominator": "2500",
+        "numerator": "49"
+      },
+      "passed": true,
+      "value_intervals": {
+        "A": [
+          {
+            "denominator": "1000",
+            "numerator": "-1001"
+          },
+          {
+            "denominator": "1000",
+            "numerator": "-999"
+          }
+        ],
+        "B": [
+          {
+            "denominator": "1000",
+            "numerator": "-1101"
+          },
+          {
+            "denominator": "1000",
+            "numerator": "-1099"
+          }
+        ]
+      }
+    },
+    {
+      "automatic_time_consistency": false,
+      "beta": 3,
+      "common_increasing_H_preserves_order": true,
+      "fixed_child": {
+        "denominator": "1",
+        "numerator": "-1"
+      },
+      "higher_child": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "local_child_prefers_zero": true,
+      "lower_child": {
+        "denominator": "10",
+        "numerator": "-1"
+      },
+      "name": "nonmonotone_continuation",
+      "passed": true,
+      "phi_gap_strict_lower": {
+        "denominator": "5000",
+        "numerator": "71"
+      },
+      "phi_higher_child_interval": [
+        {
+          "denominator": "8",
+          "numerator": "-7"
+        },
+        {
+          "denominator": "500",
+          "numerator": "-427"
+        }
+      ],
+      "phi_lower_child_interval": [
+        {
+          "denominator": "5000",
+          "numerator": "-4199"
+        },
+        {
+          "denominator": "2000",
+          "numerator": "-1679"
+        }
+      ],
+      "probabilities": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      "root_prefers_lower_child": true,
+      "square_root_evaluations": 0
+    },
+    {
+      "distinct_history_policies": [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ],
+      "naive_per_mark_assignments": [
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "10",
+            "numerator": "-1"
+          }
+        ],
+        [
+          {
+            "denominator": "10",
+            "numerator": "-1"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "10",
+            "numerator": "-1"
+          },
+          {
+            "denominator": "10",
+            "numerator": "-1"
+          }
+        ]
+      ],
+      "name": "legal_information_coupling",
+      "passed": true,
+      "same_observation_legal": [
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "10",
+            "numerator": "-1"
+          },
+          {
+            "denominator": "10",
+            "numerator": "-1"
+          }
+        ]
+      ],
+      "shared_state_compatible": [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ],
+      "unobserved_mark_policy_branching_allowed": false
+    },
+    {
+      "equal_upper_retained": {
+        "denominator": "1",
+        "numerator": "-1"
+      },
+      "incumbent_root_lower": {
+        "denominator": "1",
+        "numerator": "-1"
+      },
+      "name": "root_subset_pruning",
+      "passed": true,
+      "pruned_subset_root_upper": {
+        "denominator": "16",
+        "numerator": "-17"
+      },
+      "pruning_is_at_root_not_child_value": true
+    }
+  ],
+  "fatal": null,
+  "fraction_operations_individually_counted": false,
+  "full_policy_optimizer_executed": false,
+  "native_owner_hia_calls": 0,
+  "new_NDU_numeric_inverse_solves": 0,
+  "new_model_calls": 0,
+  "new_reference_inverse_solves": 0,
+  "passed": true,
+  "schema": "hepta.optimal-branch-exact-examples.v1",
+  "scope": "eight declared exact-rational and two binary64-point-conversion examples",
+  "seconds": 0.015716861002147198,
+  "source_after": {
+    "OPTIMAL_RECURSIVE_DIRECTIONAL_DERIVATIVES_ZH.md": {
+      "bytes": 14683,
+      "sha256": "4fb0bd6ae5bc94fd041bc9e9f5177ba64b3feeca5bc55db9ca90296da51d7452"
+    },
+    "verify_optimal_branch_cases.py": {
+      "bytes": 7633,
+      "sha256": "9b92bd01dd70785a0da472eac1512926d386a4d169b87f25957061632720a939"
+    }
+  },
+  "source_before": {
+    "OPTIMAL_RECURSIVE_DIRECTIONAL_DERIVATIVES_ZH.md": {
+      "bytes": 14683,
+      "sha256": "4fb0bd6ae5bc94fd041bc9e9f5177ba64b3feeca5bc55db9ca90296da51d7452"
+    },
+    "verify_optimal_branch_cases.py": {
+      "bytes": 7633,
+      "sha256": "9b92bd01dd70785a0da472eac1512926d386a4d169b87f25957061632720a939"
+    }
+  },
+  "source_freeze_sha256": "7a7562d083e2fd61f9325f0d78f2a3adc3301c763d025bbebe2727c235bf3fac",
+  "square_root_evaluations": 0,
+  "transcendental_evaluations": 0
+}

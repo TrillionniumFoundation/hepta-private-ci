@@ -1,0 +1,466 @@
+{
+  "jobs": {
+    "matches": [
+      {
+        "args_summary": [
+          "-c",
+          {
+            "bytes": 1170,
+            "prefix": "python3 - <<'PY'\nfrom pathlib import Path,PurePosixPath\nimport tarfile,hashlib,json,os,subprocess,time\np=Path('/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1')\na=Path(str(p)+'.tar.gz');raw=a.read_bytes()\nassert len(raw)==2267078 and hashlib.sha256(raw).hexdigest()=='72aee7b95a94eb89afb0af0cf",
+            "sha256": "55d5763fd1750ad7a32ee12390bb2476aa5d5d3eb9beb7aa07e299f6b5d7d738"
+          }
+        ],
+        "cwd": null,
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "52b891d8492fce4ce54e555850a28b2d3004ef589dbc5408d26e0d65f927f73e",
+          "value": {
+            "at_unix_ms": 1796422010405,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a24318828f-e37d-b8ef",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "91cb541669412dc18b21757fe36354cd6a868564c28e98bcb058344002897c4f",
+          "value": {
+            "exit_sha256": "52b891d8492fce4ce54e555850a28b2d3004ef589dbc5408d26e0d65f927f73e",
+            "job_id": "1a24318828f-e37d-b8ef"
+          }
+        },
+        "job_id": "1a24318828f-e37d-b8ef",
+        "request_digest": "291dbcef9cdcab290db590366de474af919b4d821f2be6864cbc3d26633f116b",
+        "request_sha256": "e1c9db678bdc3659d5ef6b79388c88246095627ec7b7250762c750a8ee620dbc",
+        "started.json": {
+          "sha256": "ff0b8f3b40077c0915d816e42c45ec9d68dd2aa6d56aea726b3545d65ee0be54",
+          "value": {
+            "at_unix_ms": 1796422010248,
+            "job_id": "1a24318828f-e37d-b8ef"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 90
+      },
+      {
+        "args_summary": [
+          "-c",
+          "/usr/bin/python3 sample_once.py draw --execution-freeze /home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/EXECUTION_FREEZE.json --expected-execution-freeze-sha256 6ba9e14b7b11137d9638605d38f42ba63522f40847b36933b2d0302dd49334ac --output /home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once"
+        ],
+        "cwd": "/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1",
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "ed63a24ef30fbe06bed1332c3d999c8111a7b06ae07d10fc4301dbc710f620e0",
+          "value": {
+            "at_unix_ms": 1796422030057,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a24318cf77-e37d-b8fb",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "dabf301a656dd0437cad4f7d0af3651ea1388760c4fdf28d46a57824c8b20491",
+          "value": {
+            "exit_sha256": "ed63a24ef30fbe06bed1332c3d999c8111a7b06ae07d10fc4301dbc710f620e0",
+            "job_id": "1a24318cf77-e37d-b8fb"
+          }
+        },
+        "job_id": "1a24318cf77-e37d-b8fb",
+        "request_digest": "5204416f6d396e37add777b3a5c6275ee8a164c8d7d3230074c9c02fc7f1a4eb",
+        "request_sha256": "93de25821122bcecd2d5b7fc10019040957f9a1b5ee7d6ce83e754cbcbae47ea",
+        "started.json": {
+          "sha256": "64938c8aec75d69fa9cbb6a089df1d1107e2efbd43b121ea7c94c442a0a8e86d",
+          "value": {
+            "at_unix_ms": 1796422029849,
+            "job_id": "1a24318cf77-e37d-b8fb"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 60
+      },
+      {
+        "args_summary": [
+          "-c",
+          "/usr/bin/nice -n 10 /usr/bin/python3 evaluate_once.py --execution-freeze /home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/EXECUTION_FREEZE.json --expected-execution-freeze-sha256 6ba9e14b7b11137d9638605d38f42ba63522f40847b36933b2d0302dd49334ac"
+        ],
+        "cwd": "/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1",
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "409474d358030d168ef57b2fdd2de8a5445e42e4383334a49c09361899910928",
+          "value": {
+            "at_unix_ms": 1796422093373,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a24318fda6-e37d-b8fe",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "210487bfdc9ca5a854c4959ec3193bf10b8ddfaa1923b76d7f34b16863d65264",
+          "value": {
+            "exit_sha256": "409474d358030d168ef57b2fdd2de8a5445e42e4383334a49c09361899910928",
+            "job_id": "1a24318fda6-e37d-b8fe"
+          }
+        },
+        "job_id": "1a24318fda6-e37d-b8fe",
+        "request_digest": "fdd12e72c1a2878239366ba7162e50c8394e036b29df748b09e1b9ec4a435de3",
+        "request_sha256": "ea9633f1c9519f5fdbecd5bfd32fe5117beead4ad9026abdf129c3fe2fef4ab0",
+        "started.json": {
+          "sha256": "ef0c7ca2f9b74dcc4679cad6391caf751af7fa242f3862c2c47632cf29d298c1",
+          "value": {
+            "at_unix_ms": 1796422041682,
+            "job_id": "1a24318fda6-e37d-b8fe"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 930
+      },
+      {
+        "args_summary": [
+          "-c",
+          "/usr/bin/python3 fixed_statistics.py --schedules /home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once/SCHEDULES.json --results /home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once/evaluation/RESULTS.json --expected-results-sha256 c97409c73fa2c4dd7b9448d4e234185279da240828f8e7a9ba3f18b4ade27f56 --output /home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once/STATISTICS.json"
+        ],
+        "cwd": "/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1",
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "b1cd917503f54a43c498d84f7584335942f1ece064667d1262a6aa9f36fccb79",
+          "value": {
+            "at_unix_ms": 1796422114681,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a2431a1a58-e37d-b91c",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "8c3f5796b7e76fb4814e32ce850cd1540ba59b04b25b8a658c77b98ebb2c0aec",
+          "value": {
+            "exit_sha256": "b1cd917503f54a43c498d84f7584335942f1ece064667d1262a6aa9f36fccb79",
+            "job_id": "1a2431a1a58-e37d-b91c"
+          }
+        },
+        "job_id": "1a2431a1a58-e37d-b91c",
+        "request_digest": "c529765042c3d368b015b78ac8aed75679a821a3c032110f1c6bcbab51e30880",
+        "request_sha256": "44c1f69476e6a4c5adf74b54fd7f20cc174adb19488edec771087e51782b5a28",
+        "started.json": {
+          "sha256": "314f090292502488f8cc5c635b59b616a16de6f746b22d949cb7230f4f8bb286",
+          "value": {
+            "at_unix_ms": 1796422114575,
+            "job_id": "1a2431a1a58-e37d-b91c"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 60
+      },
+      {
+        "args_summary": [
+          "-c",
+          "/usr/bin/python3 collect_fixed64.py"
+        ],
+        "cwd": "/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1",
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "900bae3a17ea9196136cbb21ba545e9ba42f8e57cbe2fd6dbddccef22eaa915a",
+          "value": {
+            "at_unix_ms": 1796422183313,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a2431b20eb-e37d-b937",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "8a450c87933a8b76a6959c4c1fdd5ccb65a23b2560c5c922429ca0e6eef206d5",
+          "value": {
+            "exit_sha256": "900bae3a17ea9196136cbb21ba545e9ba42f8e57cbe2fd6dbddccef22eaa915a",
+            "job_id": "1a2431b20eb-e37d-b937"
+          }
+        },
+        "job_id": "1a2431b20eb-e37d-b937",
+        "request_digest": "2c3bc9800fbd1e223b4ff350a129a5ca9522e0831d5d8674995327d70214d20a",
+        "request_sha256": "6dc42e4380069f6621d61692b636ddfe48f18cee886391df60b08738c4c1d0f2",
+        "started.json": {
+          "sha256": "a6d075b30e81521af476314dc6ceb0e5b8b7484d8371080075c03b19ded752f8",
+          "value": {
+            "at_unix_ms": 1796422181854,
+            "job_id": "1a2431b20eb-e37d-b937"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 60
+      },
+      {
+        "args_summary": [
+          "-c",
+          "python3 - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once/evaluation/batch_00_compiled_q_compiled_b.response.json')\nr=json.loads(p.read_bytes());w=r['worlds'][0]\nprint(json.dumps({'top_keys':list(r),'world_keys':list(w),'row_keys':list(w['rows'][0]),'root':w['rows'][0],'quality':r['quality']['worlds'][0]},allow_nan=False))\nPY"
+        ],
+        "cwd": null,
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "a5940eb74d689efefd50c9c68ad700446d073b6a58fb6f08d3b08391e0383622",
+          "value": {
+            "at_unix_ms": 1796422330802,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a2431d66c1-e37d-b96d",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "40e800a7bb787b0d1f7715a04c42f1f47eb7338368bd31bd8a5e425d7317c266",
+          "value": {
+            "exit_sha256": "a5940eb74d689efefd50c9c68ad700446d073b6a58fb6f08d3b08391e0383622",
+            "job_id": "1a2431d66c1-e37d-b96d"
+          }
+        },
+        "job_id": "1a2431d66c1-e37d-b96d",
+        "request_digest": "c32be08a61e03f168c1403b839e7c9756bfc6e22cde8ef4575f88ab144de715a",
+        "request_sha256": "1aa2721b2498790a6529a044ce907098ff4682a3363473e933d832966400447a",
+        "started.json": {
+          "sha256": "3fedfccadf645d8d02fb0f29218d7ee164448bbb997758ebbf378ec9dfebb25d",
+          "value": {
+            "at_unix_ms": 1796422330746,
+            "job_id": "1a2431d66c1-e37d-b96d"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 30
+      },
+      {
+        "args_summary": [
+          "-c",
+          {
+            "bytes": 525,
+            "prefix": "import pathlib,sys,json,os,hashlib; os.umask(0o077); p=pathlib.Path('/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1'); p.mkdir(mode=0o700); (p/'incoming').mkdir(mode=0o700); b=sys.stdin.buffer.read(); j=json.loads(b); assert j['archive']['sha256']=='ae70dd0adc54e176560cc31d06f97b323ef792b75f",
+            "sha256": "26ee829a2b837d9579c66676b33b476e3e1411f3a3e6f0071858753fa568c0aa"
+          }
+        ],
+        "cwd": null,
+        "executable": "/usr/bin/python3",
+        "exit.json": {
+          "sha256": "824d1b4225cc6267244cccdfda9ae45e4ae825b1e1238c9b6b01d48911600278",
+          "value": {
+            "at_unix_ms": 1796422345161,
+            "cancelled": false,
+            "exit_code": 1,
+            "job_id": "1a2431d9e1c-e37d-b975",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "fde597cf7b4feb897881314f923b16716600040161c2c0f2877642d0b940b62f",
+          "value": {
+            "exit_sha256": "824d1b4225cc6267244cccdfda9ae45e4ae825b1e1238c9b6b01d48911600278",
+            "job_id": "1a2431d9e1c-e37d-b975"
+          }
+        },
+        "job_id": "1a2431d9e1c-e37d-b975",
+        "request_digest": "4dee800cc12bc79eb0c1f9522bb1e60351d0b42a0a1de6898531899af30cc0f7",
+        "request_sha256": "8564a4db2386b5ad45ce73f52ff4a2fffd09e4fade0c249d8694f81df13755b3",
+        "started.json": {
+          "sha256": "f887d32ddd30f4713a0ce1222596679854f617bf56ce700b45885004320841be",
+          "value": {
+            "at_unix_ms": 1796422345054,
+            "job_id": "1a2431d9e1c-e37d-b975"
+          }
+        },
+        "stdin_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2431d9e1c-e37d-b975/stdin.bin",
+        "timeout_seconds": 20
+      },
+      {
+        "args_summary": [
+          "-c",
+          {
+            "bytes": 586,
+            "prefix": "import pathlib,json,datetime,hashlib; p=pathlib.Path('/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1'); rows=[]; print(json.dumps({'exists':p.exists(),'files':[{'path':str(f.relative_to(p)),'bytes':f.stat().st_size,'mtime_utc':datetime.datetime.fromtimestamp(f.stat().st_mtime,datetime.timezo",
+            "sha256": "9c3d2e5e05cda435e873a143739708a30794e7ce4eeea1029a79b5cf9d7b979d"
+          }
+        ],
+        "cwd": null,
+        "executable": "/usr/bin/python3",
+        "exit.json": {
+          "sha256": "cc9557639f8b5b6ba05377a2920959aad62652b685ca7dae5f5c26f472bc0691",
+          "value": {
+            "at_unix_ms": 1796422376918,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a2431e13ba-e37d-b986",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "aab5c260f941960acbd6ed2b2a37e1d4c24a8fcefa7f91d692cc1e3e7166f892",
+          "value": {
+            "exit_sha256": "cc9557639f8b5b6ba05377a2920959aad62652b685ca7dae5f5c26f472bc0691",
+            "job_id": "1a2431e13ba-e37d-b986"
+          }
+        },
+        "job_id": "1a2431e13ba-e37d-b986",
+        "request_digest": "5f4bebcabee36173181ed177fa05f6cd91c876203fcced33b477ff08deaf7cdc",
+        "request_sha256": "09c672e12f81c47e80f340176e86de4eb3851513b480d09898fc169e5c9fef9f",
+        "started.json": {
+          "sha256": "070ef221914bf2a49b82b2130e96cb93288f76abae2c587676b88ab5023272e3",
+          "value": {
+            "at_unix_ms": 1796422375007,
+            "job_id": "1a2431e13ba-e37d-b986"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 20
+      },
+      {
+        "args_summary": [
+          "-c",
+          {
+            "bytes": 868,
+            "prefix": "import pathlib,json,hashlib; p=pathlib.Path('/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1'); names=['draw_once/DRAW_STARTED.json','draw_once/DRAW_COMPLETE.json','draw_once/evaluation/RESULTS.json','draw_once/SUMMARY.json','draw_once/INDEPENDENT_SAMPLING_AUDIT.json']; out={};\nfor n in names",
+            "sha256": "63db58b90e0d1b1d7d4ea014438810223936cd807ecb595726fd33335166b342"
+          }
+        ],
+        "cwd": null,
+        "executable": "/usr/bin/python3",
+        "exit.json": {
+          "sha256": "2a2d196c4b2f92610c871aaf73f1e9804e49f75f6f360d353e03f47180dc8cd1",
+          "value": {
+            "at_unix_ms": 1796422431161,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a2431eee8b-e37d-b9a1",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "487db0eeeab54e732a895afe7ce4030a75b1dff6a33ec405b80c942a9f38ca7c",
+          "value": {
+            "exit_sha256": "2a2d196c4b2f92610c871aaf73f1e9804e49f75f6f360d353e03f47180dc8cd1",
+            "job_id": "1a2431eee8b-e37d-b9a1"
+          }
+        },
+        "job_id": "1a2431eee8b-e37d-b9a1",
+        "request_digest": "b9a23d1ea671c943c2ca34d202aca72b21ff49c1bfc3976013bcec3e320f4200",
+        "request_sha256": "bc9dac7a13f67807eb3e0592746db1977cdbf5b7a87364e2577a70a8970c94f3",
+        "started.json": {
+          "sha256": "b13a855ccbe88eab3ac1e24b3bda5cedcae02d95563387dab2b5dc251c168953",
+          "value": {
+            "at_unix_ms": 1796422431104,
+            "job_id": "1a2431eee8b-e37d-b9a1"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 20
+      },
+      {
+        "args_summary": [
+          "-c",
+          "python3 - <<'PY'\nimport json\np='/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once/evaluation/batch_00_compiled_q_compiled_b.response.json'\nr=json.load(open(p));w=r['worlds'][0]\nprint(json.dumps({'top_keys':list(r),'world_keys':list(w),'row_keys':list(w['rows'][0]),'root':w['rows'][0]},ensure_ascii=False))\nPY"
+        ],
+        "cwd": null,
+        "executable": "/bin/sh",
+        "exit.json": {
+          "sha256": "3187fcc357e4eeac0268d3ceeac69ced428fb138f1877e01f52017238e606828",
+          "value": {
+            "at_unix_ms": 1796422452231,
+            "cancelled": false,
+            "exit_code": 0,
+            "job_id": "1a2431f40fe-e37d-b9a7",
+            "output_complete": true,
+            "timed_out": false
+          }
+        },
+        "exit.witness.json": {
+          "sha256": "066a01418fc470ab4d478b7ba19bda2f5601d40eda80c5720bce56ff87127590",
+          "value": {
+            "exit_sha256": "3187fcc357e4eeac0268d3ceeac69ced428fb138f1877e01f52017238e606828",
+            "job_id": "1a2431f40fe-e37d-b9a7"
+          }
+        },
+        "job_id": "1a2431f40fe-e37d-b9a7",
+        "request_digest": "51e60c802c8ab1b765c15671bff4e1b33dcb2cfbac91466646c68c29b9703302",
+        "request_sha256": "54a481f665901b27f8e9d0248ea94fd8c6b6db3d82818eb069834cb854488c08",
+        "started.json": {
+          "sha256": "f459a36a9643a7467c6e689358625b07b75dc44a940fc704b784a6c7d0ec1739",
+          "value": {
+            "at_unix_ms": 1796422452174,
+            "job_id": "1a2431f40fe-e37d-b9a7"
+          }
+        },
+        "stdin_path": null,
+        "timeout_seconds": 30
+      }
+    ],
+    "prefix": "1a2431",
+    "scanned_requests": 143
+  },
+  "authoritative_status": {
+    "1a24318828f-e37d-b8ef": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796422010405,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24318828f-e37d-b8ef\",\n  \"launch_nonce\": \"27a37cb64f5201480b03e4f6fa4ed080\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 479,\n      \"stored\": 479\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "1a24318cf77-e37d-b8fb": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796422030057,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24318cf77-e37d-b8fb\",\n  \"launch_nonce\": \"6016365448314801c56044f85d83c913\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 805,\n      \"stored\": 805\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "1a24318fda6-e37d-b8fe": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796422093373,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24318fda6-e37d-b8fe\",\n  \"launch_nonce\": \"66945432663fd1542efe1caf326458c7\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 2317,\n      \"stored\": 2317\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "1a2431a1a58-e37d-b91c": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796422114681,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2431a1a58-e37d-b91c\",\n  \"launch_nonce\": \"daca188266c988f436a6f1d8333da7b8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "1a2431b20eb-e37d-b937": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796422183313,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2431b20eb-e37d-b937\",\n  \"launch_nonce\": \"143a145688b269eefd7d8d64e030171d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 31107,\n      \"stored\": 31107\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "evaluation_logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a24318fda6-e37d-b8fe\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2262617463685f636f6d706c65746564223a20302c2022776f726c64735f636f6d706c65746564223a20322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20312c2022776f726c64735f636f6d706c65746564223a20342c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20322c2022776f726c64735f636f6d706c65746564223a20362c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20332c2022776f726c64735f636f6d706c65746564223a20382c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20342c2022776f726c64735f636f6d706c65746564223a2031302c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20352c2022776f726c64735f636f6d706c65746564223a2031322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20362c2022776f726c64735f636f6d706c65746564223a2031342c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20372c2022776f726c64735f636f6d706c65746564223a2031362c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20382c2022776f726c64735f636f6d706c65746564223a2031382c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a20392c2022776f726c64735f636f6d706c65746564223a2032302c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031302c2022776f726c64735f636f6d706c65746564223a2032322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031312c2022776f726c64735f636f6d706c65746564223a2032342c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031322c2022776f726c64735f636f6d706c65746564223a2032362c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031332c2022776f726c64735f636f6d706c65746564223a2032382c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031342c2022776f726c64735f636f6d706c65746564223a2033302c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031352c2022776f726c64735f636f6d706c65746564223a2033322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031362c2022776f726c64735f636f6d706c65746564223a2033342c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031372c2022776f726c64735f636f6d706c65746564223a2033362c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031382c2022776f726c64735f636f6d706c65746564223a2033382c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2031392c2022776f726c64735f636f6d706c65746564223a2034302c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032302c2022776f726c64735f636f6d706c65746564223a2034322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032312c2022776f726c64735f636f6d706c65746564223a2034342c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032322c2022776f726c64735f636f6d706c65746564223a2034362c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032332c2022776f726c64735f636f6d706c65746564223a2034382c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032342c2022776f726c64735f636f6d706c65746564223a2035302c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032352c2022776f726c64735f636f6d706c65746564223a2035322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032362c2022776f726c64735f636f6d706c65746564223a2035342c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032372c2022776f726c64735f636f6d706c65746564223a2035362c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032382c2022776f726c64735f636f6d706c65746564223a2035382c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2032392c2022776f726c64735f636f6d706c65746564223a2036302c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2033302c2022776f726c64735f636f6d706c65746564223a2036322c20226661696c75726573223a20307d0a7b2262617463685f636f6d706c65746564223a2033312c2022776f726c64735f636f6d706c65746564223a2036342c20226661696c75726573223a20307d0a7b22737461747573223a2022434f4d504c455445222c2022776f726c6473223a2036342c20226e61746976655f63616c6c73223a203235362c20226661696c75726573223a20302c2022726573756c74223a207b2270617468223a20222f686f6d652f7169616e2d71692f776f726b2f7773702d66697435332d6e65772d7363686564756c65732d32303236313230342d76312f647261775f6f6e63652f6576616c756174696f6e2f524553554c54532e6a736f6e222c20226279746573223a203831383731332c2022736861323536223a202263393734303963373366613263346464376239343438643465323334313835323739646132343038323866386537613962613366313862346164653237663536227d2c202277616c6c5f7365636f6e6473223a2035312e35373331323838333830333338387d0a\",\n    \"eof\": true,\n    \"next_offset\": 2317,\n    \"offset\": 0,\n    \"size\": 2317,\n    \"text\": \"{\\\"batch_completed\\\": 0, \\\"worlds_completed\\\": 2, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 1, \\\"worlds_completed\\\": 4, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 2, \\\"worlds_completed\\\": 6, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 3, \\\"worlds_completed\\\": 8, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 4, \\\"worlds_completed\\\": 10, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 5, \\\"worlds_completed\\\": 12, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 6, \\\"worlds_completed\\\": 14, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 7, \\\"worlds_completed\\\": 16, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 8, \\\"worlds_completed\\\": 18, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 9, \\\"worlds_completed\\\": 20, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 10, \\\"worlds_completed\\\": 22, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 11, \\\"worlds_completed\\\": 24, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 12, \\\"worlds_completed\\\": 26, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 13, \\\"worlds_completed\\\": 28, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 14, \\\"worlds_completed\\\": 30, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 15, \\\"worlds_completed\\\": 32, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 16, \\\"worlds_completed\\\": 34, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 17, \\\"worlds_completed\\\": 36, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 18, \\\"worlds_completed\\\": 38, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 19, \\\"worlds_completed\\\": 40, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 20, \\\"worlds_completed\\\": 42, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 21, \\\"worlds_completed\\\": 44, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 22, \\\"worlds_completed\\\": 46, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 23, \\\"worlds_completed\\\": 48, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 24, \\\"worlds_completed\\\": 50, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 25, \\\"worlds_completed\\\": 52, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 26, \\\"worlds_completed\\\": 54, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 27, \\\"worlds_completed\\\": 56, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 28, \\\"worlds_completed\\\": 58, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 29, \\\"worlds_completed\\\": 60, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 30, \\\"worlds_completed\\\": 62, \\\"failures\\\": 0}\\n{\\\"batch_completed\\\": 31, \\\"worlds_completed\\\": 64, \\\"failures\\\": 0}\\n{\\\"status\\\": \\\"COMPLETE\\\", \\\"worlds\\\": 64, \\\"native_calls\\\": 256, \\\"failures\\\": 0, \\\"result\\\": {\\\"path\\\": \\\"/home/qian-qi/work/wsp-fit53-new-schedules-20261204-v1/draw_once/evaluation/RESULTS.json\\\", \\\"bytes\\\": 818713, \\\"sha256\\\": \\\"c97409c73fa2c4dd7b9448d4e234185279da240828f8e7a9ba3f18b4ade27f56\\\"}, \\\"wall_seconds\\\": 51.57312883803388}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

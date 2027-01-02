@@ -41,7 +41,7 @@ impl ClosedRetrievalEvidence {
         )
         .map_err(|error| format!("closed retrieval witness recover: {error}"))?;
         let anchor = witness.frontier()?.anchor;
-        assert_eq!(anchor.sequence, 2);
+        assert_eq!(anchor.sequence, 4);
         drop(witness);
         let snapshot = inspect_ledger(
             File::open(&ledger_path)?,
@@ -50,12 +50,54 @@ impl ClosedRetrievalEvidence {
             anchor,
         )
         .map_err(|error| format!("closed retrieval ledger inspection: {error}"))?;
-        assert_eq!(snapshot.records().len(), 2);
+        assert_eq!(snapshot.records().len(), 4);
         let mut facts = Vec::new();
-        for (record, expected_context) in snapshot.records().iter().zip(self.expected_contexts) {
-            let LedgerEvent::RetrievalAssignment(fact) = &record.event else {
+        for (pair, expected_context) in snapshot
+            .records()
+            .chunks_exact(2)
+            .zip(self.expected_contexts)
+        {
+            let LedgerEvent::RetrievalPrepared(prepared) = &pair[0].event else {
+                return Err("response preparation created an unexpected learning event".into());
+            };
+            let LedgerEvent::RetrievalAssignment(fact) = &pair[1].event else {
                 return Err("consumer ACK created an unexpected learning event".into());
             };
+            prepared.validate()?;
+            assert!(!prepared.assignment.context_exposed);
+            assert!(prepared.assignment.delivered_candidate_indices.is_empty());
+            assert_eq!(prepared.assignment.published_context_digest, None);
+            assert_eq!(prepared.prepared_context_digest, Some(expected_context));
+            assert!(
+                prepared
+                    .assignment
+                    .record_id
+                    .as_str()
+                    .starts_with("retrieval-preparation-v2:")
+            );
+            assert_eq!(
+                prepared
+                    .assignment
+                    .episode_id
+                    .as_str()
+                    .strip_prefix("retrieval-preparation-v2:")
+                    .ok_or("preparation omitted its owner publication identity")?,
+                fact.episode_id
+                    .as_str()
+                    .strip_prefix("retrieval-episode-v2:")
+                    .ok_or("ACK omitted its owner publication identity")?
+            );
+            let mut expected_assignment = prepared.assignment.clone();
+            expected_assignment.record_id = fact.record_id.clone();
+            expected_assignment.episode_id = fact.episode_id.clone();
+            expected_assignment.context_exposed = true;
+            expected_assignment.published_context_digest = prepared.prepared_context_digest;
+            expected_assignment.delivered_candidate_indices =
+                prepared.prepared_candidate_indices.clone();
+            expected_assignment
+                .delivered_candidate_indices
+                .sort_unstable();
+            assert_eq!(fact, &expected_assignment);
             assert!(fact.context_exposed);
             assert_eq!(fact.published_context_digest, Some(expected_context));
             assert!(!fact.delivered_candidate_indices.is_empty());
@@ -175,6 +217,7 @@ pub(super) async fn exercise(
         .count();
 
     let hook = Arc::new(FinalRevalidationTestHook {
+        request_id: CANCELLED,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -192,26 +235,32 @@ pub(super) async fn exercise(
     );
     let cancel_after_receipt = async {
         hook.reached.notified().await;
-        // The actual consumer already has the response, but has not echoed it.
-        // Merely returning from CognitiveContext must never append a delivery.
-        assert_eq!(
-            std::fs::read(directory.path().join("ledger"))?,
-            initial_ledger
-        );
-        assert_eq!(
-            std::fs::read(directory.path().join("witness"))?,
-            initial_witness
-        );
+        // The actual consumer has the response but has not echoed it. Its one
+        // durable tag-12 preparation must not become a tag-9 delivery or exposure.
+        let snapshot = fixture::inspect_observed_ledger(directory.path())?;
+        assert_eq!(snapshot.records().len(), 1);
+        let LedgerEvent::RetrievalPrepared(prepared) = &snapshot.records()[0].event else {
+            return Err("unacknowledged response appended a delivery".into());
+        };
+        prepared.validate()?;
+        assert!(!prepared.assignment.context_exposed);
+        assert!(prepared.assignment.delivered_candidate_indices.is_empty());
+        assert_eq!(prepared.assignment.published_context_digest, None);
+        assert!(!prepared.prepared_candidate_indices.is_empty());
+        assert!(prepared.prepared_context_digest.is_some());
+        assert_eq!(prepared.assignment.delivery_propensity, ProbabilityQ32::ONE);
+        assert!(std::fs::read(directory.path().join("ledger"))?.starts_with(&initial_ledger));
+        assert!(std::fs::read(directory.path().join("witness"))?.starts_with(&initial_witness));
+        let prepared = prepared.clone();
         cancellation.cancel();
         hook.release.notify_one();
-        Ok::<_, Box<dyn std::error::Error + Send + Sync>>(())
+        Ok::<_, Box<dyn std::error::Error + Send + Sync>>(prepared)
     };
     let coordinated = async {
         let (result, observed) = tokio::join!(pending, cancel_after_receipt);
-        observed?;
-        Ok::<_, Box<dyn std::error::Error + Send + Sync>>(result)
+        Ok::<_, Box<dyn std::error::Error + Send + Sync>>((result, observed?))
     };
-    let cancelled = timeout(Duration::from_secs(30), coordinated).await??;
+    let (cancelled, prepared_before_ack) = timeout(Duration::from_secs(30), coordinated).await??;
     assert!(cancelled.is_err());
     let stopped = durable
         .native_record(CANCELLED)
@@ -230,6 +279,25 @@ pub(super) async fn exercise(
         .and_then(|dispatch| dispatch.owner_context_digest.as_deref())
         .ok_or("cancelled consumer omitted its received context digest")?
         .parse()?;
+    assert_eq!(
+        prepared_before_ack.prepared_context_digest,
+        Some(cancelled_context)
+    );
+    let after_ack = fixture::inspect_observed_ledger(directory.path())?;
+    assert_eq!(after_ack.records().len(), 2);
+    assert_eq!(
+        after_ack.records()[0].event,
+        LedgerEvent::RetrievalPrepared(prepared_before_ack)
+    );
+    let LedgerEvent::RetrievalAssignment(cancelled_assignment) = &after_ack.records()[1].event
+    else {
+        return Err("consumer ACK omitted its distinct delivery event".into());
+    };
+    assert!(cancelled_assignment.context_exposed);
+    assert_eq!(
+        cancelled_assignment.published_context_digest,
+        Some(cancelled_context)
+    );
     assert!(capture.get(CANCELLED)?.is_none());
     let cancelled_binding = durable.native_retrieval_selector_binding_digest(CANCELLED)?;
     let cancelled_physical =
@@ -376,8 +444,8 @@ pub(super) async fn exercise(
         relation.ledger_observation().selector.ledger_binding_digest,
         fixture::binding().to_string()
     );
-    assert_eq!(relation.ledger_observation().selector.sequence, 2);
-    assert_eq!(relation.ledger_observation().witness_sequence, 2);
+    assert_eq!(relation.ledger_observation().selector.sequence, 4);
+    assert_eq!(relation.ledger_observation().witness_sequence, 4);
     assert_eq!(
         relation
             .ledger_observation()
@@ -423,8 +491,8 @@ pub(super) async fn exercise(
     let recovered_relation = driver
         .current_retrieval_relation_v1(&reopened, ACCEPTED, physical_digest, binding_digest)
         .await?;
-    assert_eq!(recovered_relation.native().selector().sequence, 2);
-    assert_eq!(recovered_relation.ledger_observation().witness_sequence, 2);
+    assert_eq!(recovered_relation.native().selector().sequence, 4);
+    assert_eq!(recovered_relation.ledger_observation().witness_sequence, 4);
     drop(recovered_relation);
     assert_eq!(std::fs::read(&journal)?, journal_before_relation);
     drop(reopened);

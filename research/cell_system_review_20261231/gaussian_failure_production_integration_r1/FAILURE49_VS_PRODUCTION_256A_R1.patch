@@ -1,0 +1,1672 @@
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_cell_failure_tests.rs
+@@ -0,0 +1,287 @@
++//! Real original-Child failure tests through the public journal/host adapter.
++//! The test-only interposer changes no production argv or environment contract.
++
++use super::*;
++use pretty_assertions::assert_eq;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::Ordering;
++
++struct CollectResumeOnDrop(Arc<DispatchTestEvents>);
++impl Drop for CollectResumeOnDrop {
++    fn drop(&mut self) {
++        self.0.resume_collect.notify_one();
++    }
++}
++
++fn install_fault_and_events(
++    port: &mut GaussianPairwiseCellPortV1,
++) -> (PathBuf, Digest32, Arc<DispatchTestEvents>) {
++    let fault = PathBuf::from(
++        std::env::var_os("HEPTA_TEST_GAUSSIAN_FAULT_SO").expect("pinned original C fixture"),
++    );
++    let pin = std::env::var("HEPTA_TEST_GAUSSIAN_FAULT_SHA256")
++        .expect("pinned original C fixture SHA256")
++        .parse::<Digest32>()
++        .unwrap();
++    assert_eq!(Digest32::of_bytes(&std::fs::read(&fault).unwrap()), pin);
++    let events = Arc::new(DispatchTestEvents::default());
++    let prepared = Arc::get_mut(&mut port.worker.prepared).unwrap();
++    prepared.failure_test_library = Some(fault.clone());
++    prepared.dispatch_test_events = Some(events.clone());
++    (fault, pin, events)
++}
++
++#[tokio::test]
++async fn actual_sigill_settles_original_failure_and_cold_reopen_keeps_checkpoint() {
++    let clock = Arc::new(Clock(Instant::now()));
++    let mut port = GaussianPairwiseCellPortV1::new(
++        worker(),
++        archive_pin(),
++        clock.clone(),
++        CancellationToken::new(),
++    )
++    .unwrap();
++    let binding = port.binding();
++    let dir = tempfile::tempdir().unwrap();
++    let mut journal = open(dir.path(), binding);
++    let seeded = journal
++        .execute_gaussian_terminal_with_worker(
++            input(&clock, "seed", CellGaussianTransitionV1::Seed),
++            &mut port,
++        )
++        .await
++        .unwrap();
++    let CellGaussianTerminalSettlementV1::Normal(seeded) = seeded else {
++        panic!("original normal seed did not take the normal path");
++    };
++    assert_eq!(seeded.receipt.returned_frame(), SEED);
++    let before = journal.snapshot(&scope()).unwrap();
++    let (fault, fault_pin, events) = install_fault_and_events(&mut port);
++    let resume = CollectResumeOnDrop(events.clone());
++    let request = input(
++        &clock,
++        "failed-observe",
++        CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++    );
++    let mut future =
++        Box::pin(journal.execute_gaussian_terminal_with_worker(request.clone(), &mut port));
++    tokio::time::timeout(MAX_WALL, async {
++        tokio::select! {
++            _ = events.spawned.notified() => {}
++            result = &mut future => panic!("settled before original child spawn: {result:?}"),
++        }
++    })
++    .await
++    .unwrap();
++    let original_pid = events.child_pid.load(Ordering::SeqCst);
++    assert_ne!(original_pid, 0);
++    drop(resume);
++    let result = tokio::time::timeout(MAX_WALL + CLEANUP_WALL, &mut future)
++        .await
++        .unwrap()
++        .unwrap();
++    drop(future);
++    let CellGaussianTerminalSettlementV1::Failed(failed) = result else {
++        panic!("injected allocator trap was not a failed original Child");
++    };
++    assert_eq!(failed.worker_release_error, None);
++    let receipt = &failed.receipt;
++    let facts = receipt.observation();
++    assert_eq!(facts.child_pid, original_pid);
++    assert_eq!(
++        facts.termination,
++        CellGaussianChildTerminationV1::UnixSignal(libc::SIGILL as u8)
++    );
++    assert_eq!(facts.reason, CellGaussianFailureReasonV1::ChildExit);
++    assert!(facts.stdout_prefix.is_empty());
++    assert!(String::from_utf8_lossy(&facts.stderr_prefix).contains("calloc(43560) returned NULL"));
++    assert_eq!(facts.cost.cpu_micros, None);
++    assert_eq!(facts.cost.peak_resident_bytes, None);
++    assert!(facts.cost.elapsed_micros > 0);
++    assert_eq!(receipt.authority(), AuthorityPosture::DENY_ALL);
++    assert_eq!(receipt.checkpoint_before(), receipt.checkpoint_after());
++    let after = journal.snapshot(&scope()).unwrap();
++    assert_eq!(after.checkpoint, before.checkpoint);
++    assert_eq!(after.revision, before.revision + 1);
++    assert_eq!(journal.pending_gaussian(&scope()).unwrap(), None);
++    assert!(matches!(
++        journal
++            .execute_gaussian_terminal_with_worker(request, &mut port)
++            .await,
++        Err(CellExecutionError::OperationAlreadyCommitted),
++    ));
++    assert_eq!(events.spawn_count.load(Ordering::SeqCst), 1);
++    assert_eq!(
++        Digest32::of_bytes(&std::fs::read(&fault).unwrap()),
++        fault_pin
++    );
++    drop(journal);
++    let mut journal = open(dir.path(), binding);
++    assert_eq!(journal.snapshot(&scope()).unwrap(), after);
++    let recovered = journal
++        .reconcile_gaussian_terminal_with_worker(
++            &scope(),
++            &id("failed-observe"),
++            receipt.semantic_digest(),
++            &mut port,
++        )
++        .await
++        .unwrap();
++    let CellGaussianTerminalSettlementV1::Failed(recovered) = recovered else {
++        panic!("cold replay replaced a failure with a normal frame");
++    };
++    assert_eq!(recovered.receipt, failed.receipt);
++    assert_eq!(recovered.worker_release_error, None);
++    assert_eq!(events.spawn_count.load(Ordering::SeqCst), 1);
++    assert_eq!(
++        journal
++            .gaussian_receipt(&scope(), &id("seed"), seeded.receipt.semantic_digest(),)
++            .unwrap(),
++        Some(seeded.receipt)
++    );
++}
++
++struct FailableClock {
++    original: Clock,
++    fail: AtomicBool,
++}
++impl CellGaussianHostClockV1 for FailableClock {
++    fn now_micros(&self) -> Result<u64, CellExecutionError> {
++        if self.fail.load(Ordering::SeqCst) {
++            Err(CellExecutionError::OwnerUnavailable)
++        } else {
++            self.original.now_micros()
++        }
++    }
++}
++
++#[tokio::test]
++async fn actual_spawn_drop_needs_wait_and_clock_before_durable_failure_release() {
++    let clock = Arc::new(FailableClock {
++        original: Clock(Instant::now()),
++        fail: AtomicBool::new(false),
++    });
++    let mut original_worker = worker();
++    let events = Arc::new(DispatchTestEvents::default());
++    Arc::get_mut(&mut original_worker.prepared)
++        .unwrap()
++        .dispatch_test_events = Some(events.clone());
++    let mut port = GaussianPairwiseCellPortV1::new(
++        original_worker,
++        archive_pin(),
++        clock.clone(),
++        CancellationToken::new(),
++    )
++    .unwrap();
++    let binding = port.binding();
++    let dir = tempfile::tempdir().unwrap();
++    let mut journal = open(dir.path(), binding);
++    let before = journal.snapshot(&scope()).unwrap();
++    let request = input(
++        &clock.original,
++        "cancelled-seed",
++        CellGaussianTransitionV1::Seed,
++    );
++    let resume = CollectResumeOnDrop(events.clone());
++    let mut future = Box::pin(journal.execute_gaussian_terminal_with_worker(request, &mut port));
++    tokio::time::timeout(MAX_WALL, async {
++        tokio::select! {
++            _ = events.spawned.notified() => {}
++            result = &mut future => panic!("returned before original child spawn: {result:?}"),
++        }
++    })
++    .await
++    .unwrap();
++    drop(future);
++    // The original child exists but no request bytes have been written. A
++    // dropped caller requests cleanup; only collect's real wait proves terminal.
++    drop(resume);
++    tokio::time::timeout(
++        CLEANUP_WALL + Duration::from_secs(1),
++        events.stored.notified(),
++    )
++    .await
++    .unwrap();
++    let admission = journal.pending_gaussian(&scope()).unwrap().unwrap();
++    let original = port
++        .read_original_process(admission.invocation_digest())
++        .await
++        .unwrap()
++        .unwrap();
++    assert!(original.observation.reaped);
++    assert!(!original.normal_frame_retained);
++    assert_eq!(
++        original.observation.child_pid,
++        Some(events.child_pid.load(Ordering::SeqCst))
++    );
++    assert!(matches!(
++        original.delivery_error,
++        Some(GaussianPairwiseWorkerErrorV1::Cancelled)
++    ));
++    let file_before = std::fs::read(dir.path().join("journal")).unwrap();
++    clock.fail.store(true, Ordering::SeqCst);
++    assert!(matches!(
++        journal
++            .reconcile_gaussian_terminal_with_worker(
++                &scope(),
++                &id("cancelled-seed"),
++                admission.semantic_digest(),
++                &mut port,
++            )
++            .await,
++        Err(CellExecutionError::OwnerUnavailable),
++    ));
++    assert_eq!(
++        std::fs::read(dir.path().join("journal")).unwrap(),
++        file_before
++    );
++    assert_eq!(journal.snapshot(&scope()).unwrap(), before);
++    assert_eq!(
++        journal.pending_gaussian(&scope()).unwrap(),
++        Some(admission.clone())
++    );
++    assert!(
++        port.read_original_process(admission.invocation_digest())
++            .await
++            .unwrap()
++            .is_some()
++    );
++    clock.fail.store(false, Ordering::SeqCst);
++    let settled = journal
++        .reconcile_gaussian_terminal_with_worker(
++            &scope(),
++            &id("cancelled-seed"),
++            admission.semantic_digest(),
++            &mut port,
++        )
++        .await
++        .unwrap();
++    let CellGaussianTerminalSettlementV1::Failed(failed) = settled else {
++        panic!("cancelled incomplete IO became a normal frame");
++    };
++    assert_eq!(failed.worker_release_error, None);
++    assert_eq!(
++        failed.receipt.observation().reason,
++        CellGaussianFailureReasonV1::Cancelled
++    );
++    assert_eq!(
++        failed.receipt.observation().child_pid,
++        original.observation.child_pid.unwrap()
++    );
++    assert_eq!(failed.receipt.cost().cpu_micros, None);
++    assert_eq!(failed.receipt.cost().peak_resident_bytes, None);
++    let after = journal.snapshot(&scope()).unwrap();
++    assert_eq!(after.checkpoint, before.checkpoint);
++    assert_eq!(after.revision, before.revision + 1);
++    assert_eq!(journal.pending_gaussian(&scope()).unwrap(), None);
++    assert_eq!(events.spawn_count.load(Ordering::SeqCst), 1);
++    drop(journal);
++    let journal = open(dir.path(), binding);
++    assert_eq!(journal.snapshot(&scope()).unwrap(), after);
++    assert_eq!(
++        journal
++            .gaussian_failure_receipt(&scope(), &id("cancelled-seed"), admission.semantic_digest(),)
++            .unwrap(),
++        Some(failed.receipt)
++    );
++}
+--- a/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_cell_port.rs
++++ b/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_cell_port.rs
+@@ -223,6 +223,54 @@
+             cancellation_observed: binding.cancellation.is_cancelled()
+                 || self.cancellation.is_cancelled(),
+         }))
++    }
++
++    async fn read_terminal_failure<'a>(
++        &'a mut self,
++        admission: &'a CellGaussianAdmissionV1<CellGaussianKernelV1>,
++    ) -> Result<Option<codex_hepta_neuron::CellGaussianWorkerFailureReadbackV1>, CellExecutionError>
++    {
++        let state = self.worker.prepared.completion.lock().await;
++        let Completion::Complete(attempt) = &*state else {
++            return Ok(None);
++        };
++        let binding = attempt
++            .cell_binding
++            .as_ref()
++            .ok_or(CellExecutionError::ModelBindingMismatch)?;
++        if binding.invocation_digest != admission.invocation_digest()
++            || attempt.observation.request_digest
++                != Digest32::of_bytes(admission.request().as_bytes())
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        self.retained_failure(attempt)
++    }
++
++    async fn release_failure_receipt<'a>(
++        &'a mut self,
++        receipt: &'a codex_hepta_neuron::CellGaussianFailureReceiptV1,
++    ) -> Result<(), CellExecutionError> {
++        if receipt.worker_binding() != self.binding() {
++            return Err(CellExecutionError::ModelBindingMismatch);
++        }
++        let mut state = self.worker.prepared.completion.lock().await;
++        match &*state {
++            Completion::Ready => return Ok(()),
++            Completion::Complete(attempt) => {
++                let original = self
++                    .retained_failure(attempt)?
++                    .ok_or(CellExecutionError::InferencePending)?;
++                if &original != receipt.observation() {
++                    return Err(CellExecutionError::OperationConflict);
++                }
++            }
++            Completion::Running | Completion::Unresolved => {
++                return Err(CellExecutionError::InferencePending);
++            }
++        }
++        *state = Completion::Ready;
++        Ok(())
+     }
+ 
+     async fn release_receipt<'a>(
+@@ -270,6 +318,82 @@
+     }
+ }
+ 
++impl GaussianPairwiseCellPortV1 {
++    fn retained_failure(
++        &self,
++        attempt: &GaussianPairwiseWorkerAttemptV1,
++    ) -> Result<Option<codex_hepta_neuron::CellGaussianWorkerFailureReadbackV1>, CellExecutionError>
++    {
++        use GaussianPairwiseWorkerErrorV1 as Error;
++        use codex_hepta_neuron::CellGaussianChildTerminationV1 as Termination;
++        use codex_hepta_neuron::CellGaussianFailureReasonV1 as Reason;
++        use codex_hepta_neuron::CellGaussianWorkerFailureReadbackV1;
++
++        let facts = &attempt.observation;
++        // Cancellation, kill-sent, missing IO and a PID alone prove no terminal.
++        // A complete normal frame must stay on its original normal-return route.
++        if attempt.normal_return().is_some() || !facts.reaped {
++            return Ok(None);
++        }
++        let Some(child_pid) = facts.child_pid.filter(|pid| *pid != 0) else {
++            return Ok(None);
++        };
++        let termination = match (facts.exit_code, facts.signal) {
++            (Some(code), None) => match u8::try_from(code) {
++                Ok(code) => Termination::ExitCode(code),
++                Err(_) => return Ok(None),
++            },
++            (None, Some(signal)) if signal > 0 => match u8::try_from(signal) {
++                Ok(signal) => Termination::UnixSignal(signal),
++                Err(_) => return Ok(None),
++            },
++            _ => return Ok(None),
++        };
++        let reason = match &attempt.result {
++            Err(Error::Cancelled) => Reason::Cancelled,
++            Err(Error::Deadline) => Reason::Deadline,
++            Err(Error::Io(_)) => Reason::Io,
++            Err(Error::ChildExit) => Reason::ChildExit,
++            Err(Error::Output(_)) => Reason::InvalidOutput,
++            Ok(_) | Err(Error::Unreaped | Error::PreviousCompletionPending | Error::Task(_)) => {
++                return Ok(None);
++            }
++        };
++        let binding = attempt
++            .cell_binding
++            .as_ref()
++            .ok_or(CellExecutionError::ModelBindingMismatch)?;
++        if binding.archive_digest != self.archive_digest
++            || facts.executable_digest != self.worker.prepared.digest
++            || facts.stdout_bytes != attempt.failure_stdout_prefix.len()
++            || facts.stdout_digest != Digest32::of_bytes(&attempt.failure_stdout_prefix)
++            || facts.stdout_bytes > codex_hepta_neuron::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1 + 1
++            || facts.stderr.len() > 4097
++        {
++            return Err(CellExecutionError::ModelBindingMismatch);
++        }
++        Ok(Some(CellGaussianWorkerFailureReadbackV1 {
++            invocation_digest: binding.invocation_digest,
++            request_digest: facts.request_digest,
++            worker_digest: facts.executable_digest,
++            archive_digest: binding.archive_digest,
++            completed_at_micros: binding.completed_at_micros.clone()?,
++            cost: CellGaussianWorkerCostV1 {
++                elapsed_micros: u64::try_from(facts.elapsed_nanos / 1000)
++                    .map_err(|_| CellExecutionError::CapacityExceeded)?,
++                cpu_micros: None,
++                peak_resident_bytes: None,
++            },
++            child_pid,
++            termination,
++            reason,
++            cleanup_signal_sent: facts.cleanup_signal_sent,
++            stdout_prefix: attempt.failure_stdout_prefix.clone().into_boxed_slice(),
++            stderr_prefix: facts.stderr.clone().into_boxed_slice(),
++        }))
++    }
++}
++
+ #[cfg(test)]
+ #[path = "gaussian_pairwise_cell_port_tests.rs"]
+ mod tests;
+--- a/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_cell_port_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_cell_port_tests.rs
+@@ -392,3 +392,6 @@
+     );
+     assert_eq!(journal.pending_gaussian(&scope()).unwrap(), None);
+ }
++
++#[path = "gaussian_pairwise_cell_failure_tests.rs"]
++mod failure;
+--- a/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker.rs
++++ b/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker.rs
+@@ -107,12 +107,14 @@
+ /// Delivery and original process facts. A normal return remains available even
+ /// if cancellation/deadline subsequently denies delivery. The two bounded frame
+ /// copies cost at most 35,168 bytes; they are not additional native executions.
++/// Without a normal frame, at most 17,585 captured stdout prefix bytes are retained.
+ #[derive(Debug)]
+ pub struct GaussianPairwiseWorkerAttemptV1 {
+     observation: GaussianPairwiseWorkerObservationV1,
+     result: Result<GaussianPairwiseFrameV1, GaussianPairwiseWorkerErrorV1>,
+     normal_return: Option<GaussianPairwiseWorkerNormalReturnV1>,
+     cell_binding: Option<CellCompletedBinding>,
++    failure_stdout_prefix: Vec<u8>,
+ }
+ 
+ impl GaussianPairwiseWorkerAttemptV1 {
+@@ -146,6 +148,8 @@
+     dispatch_test_events: Option<Arc<DispatchTestEvents>>,
+     #[cfg(test)]
+     return_test_events: Option<Arc<ReturnTestEvents>>,
++    #[cfg(test)]
++    failure_test_library: Option<PathBuf>,
+ }
+ 
+ #[cfg(test)]
+@@ -239,6 +243,8 @@
+                 dispatch_test_events: None,
+                 #[cfg(test)]
+                 return_test_events: None,
++                #[cfg(test)]
++                failure_test_library: None,
+             }),
+         })
+     }
+@@ -299,6 +305,7 @@
+                         observation: fallback,
+                         normal_return: None,
+                         cell_binding: None,
++                        failure_stdout_prefix: Vec::new(),
+                         result: Err(GaussianPairwiseWorkerErrorV1::Task(
+                             "original completion is missing".into(),
+                         )),
+@@ -315,6 +322,7 @@
+                     result: Err(GaussianPairwiseWorkerErrorV1::Task(error.to_string())),
+                     normal_return: None,
+                     cell_binding: None,
++                    failure_stdout_prefix: Vec::new(),
+                 }
+             }
+         };
+@@ -388,6 +396,7 @@
+         result: Err(Error::Cancelled),
+         normal_return: None,
+         cell_binding: None,
++        failure_stdout_prefix: Vec::new(),
+     };
+     let guard = tokio::select! {
+         biased;
+--- a/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_process.rs
++++ b/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_process.rs
+@@ -55,6 +55,11 @@
+         .stderr(Stdio::piped())
+         .process_group(0)
+         .kill_on_drop(true);
++    // Test parent only: production has no interposer field or environment path.
++    #[cfg(test)]
++    if let Some(library) = &prepared.failure_test_library {
++        command.env("LD_PRELOAD", library);
++    }
+     command
+ }
+ 
+@@ -184,10 +189,17 @@
+         }
+     };
+     facts.elapsed_nanos = started.elapsed().as_nanos();
++    // Retain actual failure bytes, never reconstruct them from a digest.
++    let failure_stdout_prefix = if normal_return.is_none() {
++        output
++    } else {
++        Vec::new()
++    };
+     GaussianPairwiseWorkerAttemptV1 {
+         observation: facts,
+         result,
+         normal_return,
+         cell_binding: None,
++        failure_stdout_prefix,
+     }
+ }
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_failure_codec.rs
+@@ -0,0 +1,171 @@
++//! Separate failed-Child record. Original normal tags 7/8 stay byte-identical.
++//! Replay verifies retained facts only; it never starts or queries a process.
++
++use super::Reader;
++use super::put_digest;
++use super::put_id;
++use super::put_u64;
++use crate::CellExecutionError;
++use crate::CellGaussianChildTerminationV1;
++use crate::CellGaussianFailureReasonV1;
++use crate::CellGaussianFailureReceiptV1;
++use crate::CellGaussianWorkerCostV1;
++use crate::CellGaussianWorkerFailureReadbackV1;
++use crate::CellKernelV1;
++use crate::cell_gaussian_failure_types::ReturnedGaussianFailureV1;
++use crate::cell_journal::CellJournalPartitionV1;
++use crate::cell_owner::CellPartitionOwnerV1;
++
++pub(crate) const FAILURE_TAG: u8 = 9;
++const FAILURE_DOMAIN: &[u8; 8] = b"HPTAGF01";
++
++pub(crate) fn encode(index: usize, r: &CellGaussianFailureReceiptV1) -> Vec<u8> {
++    let f = &r.returned.observation;
++    let mut b = vec![FAILURE_TAG];
++    put_u64(&mut b, index as u64);
++    b.extend_from_slice(FAILURE_DOMAIN);
++    put_id(&mut b, &r.operation_id);
++    for d in [
++        r.semantic_digest,
++        f.invocation_digest,
++        f.request_digest,
++        f.worker_digest,
++        f.archive_digest,
++        r.checkpoint_before,
++    ] {
++        put_digest(&mut b, d);
++    }
++    for v in [
++        f.completed_at_micros,
++        f.cost.elapsed_micros,
++        r.settled_at_micros,
++    ] {
++        put_u64(&mut b, v);
++    }
++    for value in [f.cost.cpu_micros, f.cost.peak_resident_bytes] {
++        b.push(u8::from(value.is_some()));
++        if let Some(v) = value {
++            put_u64(&mut b, v);
++        }
++    }
++    put_u64(&mut b, u64::from(f.child_pid));
++    let (tag, number) = match f.termination {
++        CellGaussianChildTerminationV1::ExitCode(n) => (0, n),
++        CellGaussianChildTerminationV1::UnixSignal(n) => (1, n),
++    };
++    b.push(tag);
++    b.push(number);
++    b.push(match f.reason {
++        CellGaussianFailureReasonV1::Cancelled => 0,
++        CellGaussianFailureReasonV1::Deadline => 1,
++        CellGaussianFailureReasonV1::Io => 2,
++        CellGaussianFailureReasonV1::ChildExit => 3,
++        CellGaussianFailureReasonV1::InvalidOutput => 4,
++    });
++    b.push(u8::from(f.cleanup_signal_sent));
++    for raw in [&f.stdout_prefix, &f.stderr_prefix] {
++        put_u64(&mut b, raw.len() as u64);
++        b.extend_from_slice(raw);
++    }
++    b
++}
++
++pub(crate) fn apply<K: CellKernelV1>(
++    bytes: &[u8],
++    specs: &[CellJournalPartitionV1<K>],
++    owner: &mut CellPartitionOwnerV1<K>,
++) -> Result<(), CellExecutionError> {
++    let mut read = Reader(bytes);
++    if read.byte()? != FAILURE_TAG {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    let index = read.usize()?;
++    let spec = specs.get(index).ok_or(CellExecutionError::JournalCorrupt)?;
++    if &read.take::<8>()? != FAILURE_DOMAIN {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    let operation_id = read.id()?;
++    let semantic_digest = read.digest()?;
++    let invocation_digest = read.digest()?;
++    let request_digest = read.digest()?;
++    let worker_digest = read.digest()?;
++    let archive_digest = read.digest()?;
++    let checkpoint_before = read.digest()?;
++    let completed_at_micros = read.u64()?;
++    let elapsed_micros = read.u64()?;
++    let settled_at_micros = read.u64()?;
++    let cpu_micros = optional(&mut read)?;
++    let peak_resident_bytes = optional(&mut read)?;
++    let child_pid = u32::try_from(read.u64()?).map_err(|_| CellExecutionError::JournalCorrupt)?;
++    let termination = match (read.byte()?, read.byte()?) {
++        (0, n) => CellGaussianChildTerminationV1::ExitCode(n),
++        (1, n) => CellGaussianChildTerminationV1::UnixSignal(n),
++        _ => return Err(CellExecutionError::JournalCorrupt),
++    };
++    let reason = match read.byte()? {
++        0 => CellGaussianFailureReasonV1::Cancelled,
++        1 => CellGaussianFailureReasonV1::Deadline,
++        2 => CellGaussianFailureReasonV1::Io,
++        3 => CellGaussianFailureReasonV1::ChildExit,
++        4 => CellGaussianFailureReasonV1::InvalidOutput,
++        _ => return Err(CellExecutionError::JournalCorrupt),
++    };
++    let cleanup_signal_sent = read.boolean()?;
++    let stdout_prefix = blob(&mut read, crate::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1 + 1)?;
++    let stderr_prefix = blob(&mut read, 4097)?;
++    read.finish()?;
++    let admission = owner
++        .pending_gaussian(&spec.scope)?
++        .ok_or(CellExecutionError::JournalCorrupt)?;
++    if admission.input.operation_id != operation_id || admission.semantic_digest != semantic_digest
++    {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    let returned = ReturnedGaussianFailureV1 {
++        observation: CellGaussianWorkerFailureReadbackV1 {
++            invocation_digest,
++            request_digest,
++            worker_digest,
++            archive_digest,
++            completed_at_micros,
++            cost: CellGaussianWorkerCostV1 {
++                elapsed_micros,
++                cpu_micros,
++                peak_resident_bytes,
++            },
++            child_pid,
++            termination,
++            reason,
++            cleanup_signal_sent,
++            stdout_prefix,
++            stderr_prefix,
++        },
++    };
++    let receipt = owner
++        .check_gaussian_failure(&spec.definition, &admission, &returned, settled_at_micros)
++        .map_err(|_| CellExecutionError::JournalCorrupt)?;
++    if receipt.checkpoint_before != checkpoint_before || encode(index, &receipt) != bytes {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    owner
++        .install_gaussian_failure(&admission, receipt)
++        .map_err(|_| CellExecutionError::JournalCorrupt)
++}
++
++fn optional(r: &mut Reader<'_>) -> Result<Option<u64>, CellExecutionError> {
++    match r.byte()? {
++        0 => Ok(None),
++        1 => Ok(Some(r.u64()?)),
++        _ => Err(CellExecutionError::JournalCorrupt),
++    }
++}
++
++fn blob(r: &mut Reader<'_>, bound: usize) -> Result<Box<[u8]>, CellExecutionError> {
++    let n = r.count(bound)?;
++    if r.0.len() < n {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    let (head, tail) = r.0.split_at(n);
++    r.0 = tail;
++    Ok(head.into())
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_failure_tests.rs
+@@ -0,0 +1,250 @@
++//! Structural failure records only; no child or native computation is executed.
++
++use super::*;
++use crate::cell_gaussian_failure_types::ReturnedGaussianFailureV1;
++use pretty_assertions::assert_eq;
++
++fn failure<K: CellKernelV1>(
++    admission: &CellGaussianAdmissionV1<K>,
++    completed_at_micros: u64,
++) -> ReturnedGaussianFailureV1 {
++    ReturnedGaussianFailureV1 {
++        observation: CellGaussianWorkerFailureReadbackV1 {
++            invocation_digest: admission.invocation_digest(),
++            request_digest: Digest32::of_bytes(admission.request().as_bytes()),
++            worker_digest: d("fixture-worker"),
++            archive_digest: d("fixture-static-archive"),
++            completed_at_micros,
++            cost: CellGaussianWorkerCostV1 {
++                elapsed_micros: 1,
++                cpu_micros: None,
++                peak_resident_bytes: None,
++            },
++            child_pid: 17,
++            termination: CellGaussianChildTerminationV1::UnixSignal(4),
++            reason: CellGaussianFailureReasonV1::ChildExit,
++            cleanup_signal_sent: false,
++            stdout_prefix: vec![1, 2, 3].into_boxed_slice(),
++            stderr_prefix: b"structural fixture, not an observed child"
++                .to_vec()
++                .into_boxed_slice(),
++        },
++    }
++}
++
++#[test]
++fn failed_observe_keeps_full_checkpoint_and_reopens_without_dispatch() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let seeded = seed(&mut journal);
++    let before = checked(journal.snapshot(&scope("run1")));
++    let dispatch = checked(journal.admit_gaussian(
++        input(
++            "failed-observe",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    ));
++    let admission = dispatch.admission().clone();
++    drop(dispatch);
++    let returned = failure(&admission, 22);
++    let receipt = checked(journal.record_gaussian_failure(
++        &scope("run1"),
++        &id("failed-observe"),
++        admission.semantic_digest(),
++        returned.clone(),
++        /*now_micros*/ 101,
++    ));
++    // Even after D, this is only failure cost: no numerical state or authority.
++    assert_eq!(receipt.observation(), &returned.observation);
++    assert_eq!(
++        receipt.authority(),
++        codex_hepta_types::AuthorityPosture::DENY_ALL
++    );
++    assert_eq!(receipt.cost().cpu_micros, None);
++    assert_eq!(receipt.cost().peak_resident_bytes, None);
++    assert_eq!(receipt.checkpoint_before(), receipt.checkpoint_after());
++    let after = checked(journal.snapshot(&scope("run1")));
++    assert_eq!(after.checkpoint, before.checkpoint);
++    assert_eq!(after.revision, before.revision + 1);
++    assert_eq!(checked(journal.pending_gaussian(&scope("run1"))), None);
++    assert_eq!(
++        journal.lookup(
++            &scope("run1"),
++            &id("failed-observe"),
++            admission.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    drop(journal);
++    let mut journal = open(&fixture);
++    assert_eq!(checked(journal.snapshot(&scope("run1"))), after);
++    assert_eq!(
++        checked(journal.gaussian_failure_receipt(
++            &scope("run1"),
++            &id("failed-observe"),
++            admission.semantic_digest(),
++        )),
++        Some(receipt)
++    );
++    assert_eq!(
++        checked(journal.gaussian_receipt(&scope("run1"), &id("seed"), seeded.semantic_digest(),)),
++        Some(seeded)
++    );
++    assert!(matches!(
++        journal.admit_gaussian(
++            input(
++                "failed-observe",
++                CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative)
++            ),
++            || 23,
++        ),
++        Err(CellExecutionError::OperationAlreadyCommitted)
++    ));
++}
++
++#[test]
++fn malformed_failure_preserves_original_pending_reserve_and_journal_bytes() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let dispatch = checked(
++        journal.admit_gaussian(input("failed-seed", CellGaussianTransitionV1::Seed), || 11),
++    );
++    let admission = dispatch.admission().clone();
++    drop(dispatch);
++    let before = journal_bytes(&mut journal);
++    let snapshot = checked(journal.snapshot(&scope("run1")));
++    let original = failure(&admission, 12);
++    for which in 0..6 {
++        let mut returned = original.clone();
++        match which {
++            0 => returned.observation.child_pid = 0,
++            1 => returned.observation.termination = CellGaussianChildTerminationV1::UnixSignal(0),
++            2 => returned.observation.invocation_digest = d("wrong-original-invocation"),
++            3 => returned.observation.termination = CellGaussianChildTerminationV1::ExitCode(0),
++            4 => {
++                returned.observation.stdout_prefix =
++                    vec![0; GAUSSIAN_PAIRWISE_FRAME_BYTES_V1 + 2].into_boxed_slice()
++            }
++            5 => returned.observation.completed_at_micros = 10,
++            _ => unreachable!(),
++        }
++        assert!(
++            journal
++                .record_gaussian_failure(
++                    &scope("run1"),
++                    &id("failed-seed"),
++                    admission.semantic_digest(),
++                    returned,
++                    /*now_micros*/ 13,
++                )
++                .is_err()
++        );
++        assert_eq!(journal_bytes(&mut journal), before);
++        assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
++        assert_eq!(
++            checked(journal.pending_gaussian(&scope("run1"))),
++            Some(admission.clone())
++        );
++    }
++    assert_eq!(
++        checked(journal.gaussian_failure_receipt(
++            &scope("run1"),
++            &id("failed-seed"),
++            admission.semantic_digest(),
++        )),
++        None
++    );
++}
++
++#[test]
++fn failed_terminal_lost_witness_ack_recovers_exact_cost_without_worker() {
++    let fixture = Fixture::new();
++    let fail = Arc::new(AtomicBool::new(false));
++    let witness = FailOnce {
++        inner: fixture.witness(),
++        fail: Arc::clone(&fail),
++    };
++    let mut journal = checked(CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        witness,
++        partitions(MODEL),
++        /*max_records*/ 64,
++    ));
++    let dispatch = checked(
++        journal.admit_gaussian(input("failed-seed", CellGaussianTransitionV1::Seed), || 11),
++    );
++    let admission = dispatch.admission().clone();
++    drop(dispatch);
++    let returned = failure(&admission, 12);
++    fail.store(true, Ordering::SeqCst);
++    assert_eq!(
++        journal.record_gaussian_failure(
++            &scope("run1"),
++            &id("failed-seed"),
++            admission.semantic_digest(),
++            returned.clone(),
++            /*now_micros*/ 13,
++        ),
++        Err(CellExecutionError::CommitUncertain)
++    );
++    checked(journal.recover());
++    let receipt = checked(journal.gaussian_failure_receipt(
++        &scope("run1"),
++        &id("failed-seed"),
++        admission.semantic_digest(),
++    ))
++    .fixture_value("recovered exact original failure");
++    assert_eq!(receipt.observation(), &returned.observation);
++    assert_eq!(checked(journal.pending_gaussian(&scope("run1"))), None);
++    assert!(matches!(
++        journal.admit_gaussian(input("failed-seed", CellGaussianTransitionV1::Seed), || 14,),
++        Err(CellExecutionError::OperationAlreadyCommitted)
++    ));
++    let expected = checked(journal.snapshot(&scope("run1")));
++    drop(journal);
++    let journal = open(&fixture);
++    assert_eq!(checked(journal.snapshot(&scope("run1"))), expected);
++    assert_eq!(
++        checked(journal.gaussian_failure_receipt(
++            &scope("run1"),
++            &id("failed-seed"),
++            admission.semantic_digest(),
++        )),
++        Some(receipt)
++    );
++}
++
++#[test]
++fn failed_terminal_uses_the_original_two_record_capacity_and_blocks_new_admission() {
++    let fixture = Fixture::new();
++    let mut journal = checked(CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        fixture.witness(),
++        partitions(MODEL),
++        /*max_records*/ 2,
++    ));
++    let dispatch = checked(
++        journal.admit_gaussian(input("failed-seed", CellGaussianTransitionV1::Seed), || 11),
++    );
++    let admission = dispatch.admission().clone();
++    drop(dispatch);
++    let _receipt = checked(journal.record_gaussian_failure(
++        &scope("run1"),
++        &id("failed-seed"),
++        admission.semantic_digest(),
++        failure(&admission, 12),
++        /*now_micros*/ 13,
++    ));
++    let before = journal_bytes(&mut journal);
++    let snapshot = checked(journal.snapshot(&scope("run1")));
++    assert!(matches!(
++        journal.admit_gaussian(
++            input("independent-new-seed", CellGaussianTransitionV1::Seed),
++            || 14,
++        ),
++        Err(CellExecutionError::CapacityExceeded)
++    ));
++    assert_eq!(journal_bytes(&mut journal), before);
++    assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_failure_types.rs
+@@ -0,0 +1,124 @@
++//! A retained, already-waited original Child failure. Not an execution permit.
++//! CPU/RSS remain optional; output buffers are captured prefixes, not claimed EOF.
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::CellExecutionError;
++use crate::CellGaussianWorkerBindingV1;
++use crate::CellGaussianWorkerCostV1;
++use crate::CellScopeV1;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum CellGaussianChildTerminationV1 {
++    ExitCode(u8),
++    UnixSignal(u8),
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum CellGaussianFailureReasonV1 {
++    Cancelled,
++    Deadline,
++    Io,
++    ChildExit,
++    InvalidOutput,
++}
++
++/// Public observation data from the trusted original host port, not an
++/// attestation or a journal write capability. The host must retain the same
++/// invocation and prove wait/reap before supplying this value.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellGaussianWorkerFailureReadbackV1 {
++    pub invocation_digest: Digest32,
++    pub request_digest: Digest32,
++    pub worker_digest: Digest32,
++    pub archive_digest: Digest32,
++    pub completed_at_micros: u64,
++    pub cost: CellGaussianWorkerCostV1,
++    pub child_pid: u32,
++    pub termination: CellGaussianChildTerminationV1,
++    pub reason: CellGaussianFailureReasonV1,
++    pub cleanup_signal_sent: bool,
++    pub stdout_prefix: Box<[u8]>,
++    pub stderr_prefix: Box<[u8]>,
++}
++
++impl CellGaussianWorkerFailureReadbackV1 {
++    pub(crate) fn validate(&self) -> Result<(), CellExecutionError> {
++        if self.child_pid == 0
++            || self.stdout_prefix.len() > crate::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1 + 1
++            || self.stderr_prefix.len() > 4097
++            || matches!(
++                self.termination,
++                CellGaussianChildTerminationV1::UnixSignal(0)
++            )
++            || (self.reason == CellGaussianFailureReasonV1::ChildExit
++                && self.termination == CellGaussianChildTerminationV1::ExitCode(0))
++            || (self.reason == CellGaussianFailureReasonV1::InvalidOutput
++                && self.termination != CellGaussianChildTerminationV1::ExitCode(0))
++        {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        Ok(())
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(crate) struct ReturnedGaussianFailureV1 {
++    pub observation: CellGaussianWorkerFailureReadbackV1,
++}
++
++/// This original journal fact settles only a failed computation. It retains the
++/// old checkpoint and grants no model-adoption, action or retry authority.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellGaussianFailureReceiptV1 {
++    pub(crate) operation_id: StableId,
++    pub(crate) semantic_digest: Digest32,
++    pub(crate) scope: CellScopeV1,
++    pub(crate) checkpoint_before: Digest32,
++    pub(crate) returned: ReturnedGaussianFailureV1,
++    pub(crate) settled_at_micros: u64,
++}
++
++impl CellGaussianFailureReceiptV1 {
++    pub fn operation_id(&self) -> &StableId {
++        &self.operation_id
++    }
++    pub fn semantic_digest(&self) -> Digest32 {
++        self.semantic_digest
++    }
++    pub fn scope(&self) -> &CellScopeV1 {
++        &self.scope
++    }
++    pub fn invocation_digest(&self) -> Digest32 {
++        self.returned.observation.invocation_digest
++    }
++    pub fn request_digest(&self) -> Digest32 {
++        self.returned.observation.request_digest
++    }
++    pub fn checkpoint_before(&self) -> Digest32 {
++        self.checkpoint_before
++    }
++    pub fn checkpoint_after(&self) -> Digest32 {
++        self.checkpoint_before
++    }
++    pub fn observation(&self) -> &CellGaussianWorkerFailureReadbackV1 {
++        &self.returned.observation
++    }
++    pub fn cost(&self) -> &CellGaussianWorkerCostV1 {
++        &self.returned.observation.cost
++    }
++    pub fn worker_binding(&self) -> CellGaussianWorkerBindingV1 {
++        CellGaussianWorkerBindingV1 {
++            worker_digest: self.returned.observation.worker_digest,
++            archive_digest: self.returned.observation.archive_digest,
++        }
++    }
++    pub fn settled_at_micros(&self) -> u64 {
++        self.settled_at_micros
++    }
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs
+@@ -594,3 +594,6 @@
+         reopened.checkpoint
+     );
+ }
++
++#[path = "cell_gaussian_failure_tests.rs"]
++mod failure;
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_worker_port.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_worker_port.rs
+@@ -59,6 +59,26 @@
+         &'a mut self,
+         admission: &'a CellGaussianAdmissionV1<CellGaussianKernelV1>,
+     ) -> impl Future<Output = Result<Option<CellGaussianWorkerReadbackV1>, CellExecutionError>> + Send + 'a;
++
++    /// Missing failure capability remains UNKNOWN. Cancellation alone is not
++    /// a failed terminal; only original completed wait/reap may supply one.
++    fn read_terminal_failure<'a>(
++        &'a mut self,
++        _admission: &'a CellGaussianAdmissionV1<CellGaussianKernelV1>,
++    ) -> impl Future<
++        Output = Result<Option<crate::CellGaussianWorkerFailureReadbackV1>, CellExecutionError>,
++    > + Send
++    + 'a {
++        async { Ok(None) }
++    }
++
++    /// Called only with this journal's durable failed-computation receipt.
++    fn release_failure_receipt<'a>(
++        &'a mut self,
++        _receipt: &'a crate::CellGaussianFailureReceiptV1,
++    ) -> impl Future<Output = Result<(), CellExecutionError>> + Send + 'a {
++        async { Err(CellExecutionError::OwnerUnavailable) }
++    }
+ 
+     fn release_receipt<'a>(
+         &'a mut self,
+@@ -172,3 +192,97 @@
+         Ok(())
+     }
+ }
++
++#[derive(Debug)]
++pub struct CellGaussianFailureSettlementV1 {
++    pub receipt: crate::CellGaussianFailureReceiptV1,
++    pub worker_release_error: Option<CellExecutionError>,
++}
++
++/// Either kind is a computation fact with DENY_ALL, never a business ACK.
++#[derive(Debug)]
++pub enum CellGaussianTerminalSettlementV1 {
++    Normal(CellGaussianSettlementV1),
++    Failed(CellGaussianFailureSettlementV1),
++}
++
++impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
++    /// Same original admission and one dispatch, now able to settle a proven
++    /// failed Child. An unknown/missing terminal still leaves pending intact.
++    pub async fn execute_gaussian_terminal_with_worker(
++        &mut self,
++        input: CellGaussianInputV1,
++        port: &mut impl CellGaussianWorkerPortV1,
++    ) -> Result<CellGaussianTerminalSettlementV1, CellExecutionError> {
++        self.check_gaussian_port(&input.scope, port)?;
++        if port.cancelled() {
++            return Err(CellExecutionError::StateTransitionRejected);
++        }
++        let dispatch = self.admit_gaussian_checked(input, || port.now_micros())?;
++        let admission = dispatch.admission().clone();
++        port.dispatch(dispatch).await?;
++        self.reconcile_gaussian_terminal_with_worker(
++            &admission.input().scope,
++            &admission.input().operation_id,
++            admission.semantic_digest(),
++            port,
++        )
++        .await
++    }
++
++    /// Inspect the original completion only. This method contains no dispatch,
++    /// inference or retry. A normal frame always keeps its original route.
++    pub async fn reconcile_gaussian_terminal_with_worker(
++        &mut self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        semantic: Digest32,
++        port: &mut impl CellGaussianWorkerPortV1,
++    ) -> Result<CellGaussianTerminalSettlementV1, CellExecutionError> {
++        self.check_gaussian_port(scope, port)?;
++        if let Some(receipt) = self.gaussian_failure_receipt(scope, operation, semantic)? {
++            let worker_release_error = port.release_failure_receipt(&receipt).await.err();
++            return Ok(CellGaussianTerminalSettlementV1::Failed(
++                CellGaussianFailureSettlementV1 {
++                    receipt,
++                    worker_release_error,
++                },
++            ));
++        }
++        match self
++            .reconcile_gaussian_with_worker(scope, operation, semantic, port)
++            .await
++        {
++            Ok(normal) => return Ok(CellGaussianTerminalSettlementV1::Normal(normal)),
++            Err(CellExecutionError::InferencePending) => {}
++            Err(error) => return Err(error),
++        }
++        let admission = self
++            .pending_gaussian(scope)?
++            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++        if &admission.input().operation_id != operation || admission.semantic_digest() != semantic {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        let observation = port
++            .read_terminal_failure(&admission)
++            .await?
++            .ok_or(CellExecutionError::InferencePending)?;
++        let now = port.now_micros()?;
++        let receipt = self.record_gaussian_failure(
++            scope,
++            operation,
++            semantic,
++            crate::cell_gaussian_failure_types::ReturnedGaussianFailureV1 { observation },
++            now,
++        )?;
++        // Durable acknowledgement precedes release; a release error does not
++        // discard the receipt or authorize another invocation.
++        let worker_release_error = port.release_failure_receipt(&receipt).await.err();
++        Ok(CellGaussianTerminalSettlementV1::Failed(
++            CellGaussianFailureSettlementV1 {
++                receipt,
++                worker_release_error,
++            },
++        ))
++    }
++}
+--- a/codex-rs/hepta-neuron/src/cell_journal.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal.rs
+@@ -54,6 +54,8 @@
+ 
+ #[path = "cell_journal_gaussian.rs"]
+ mod gaussian;
++#[path = "cell_journal_gaussian_failure.rs"]
++mod gaussian_failure;
+ #[path = "cell_gaussian_worker_port.rs"]
+ mod gaussian_worker;
+ #[path = "cell_journal_genesis.rs"]
+@@ -64,8 +66,10 @@
+ mod phase_clone;
+ #[path = "cell_journal_phase_forecast.rs"]
+ mod phase_forecast;
++pub use gaussian_worker::CellGaussianFailureSettlementV1;
+ pub use gaussian_worker::CellGaussianHostClockV1;
+ pub use gaussian_worker::CellGaussianSettlementV1;
++pub use gaussian_worker::CellGaussianTerminalSettlementV1;
+ pub use gaussian_worker::CellGaussianWorkerPortV1;
+ pub use gaussian_worker::CellGaussianWorkerReadbackV1;
+ 
+--- a/codex-rs/hepta-neuron/src/cell_journal_codec.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_codec.rs
+@@ -23,6 +23,8 @@
+ 
+ #[path = "cell_gaussian_journal_codec.rs"]
+ pub(crate) mod gaussian;
++#[path = "cell_gaussian_failure_codec.rs"]
++pub(crate) mod gaussian_failure;
+ 
+ pub(crate) fn encode_commit<K: CellKernelV1>(
+     index: usize,
+@@ -195,6 +197,9 @@
+     specs: &[CellJournalPartitionV1<K>],
+     owner: &mut CellPartitionOwnerV1<K>,
+ ) -> Result<(), CellExecutionError> {
++    if bytes.first() == Some(&gaussian_failure::FAILURE_TAG) {
++        return gaussian_failure::apply(bytes, specs, owner);
++    }
+     if matches!(
+         bytes.first(),
+         Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_failure.rs
+@@ -0,0 +1,67 @@
++//! A separate failed-Child record in the existing file, witness and reserve.
++//! This never treats cancellation, kill-sent or missing output as termination.
++
++use super::*;
++use crate::cell_gaussian_failure_types::ReturnedGaussianFailureV1;
++use crate::cell_journal_codec::gaussian_failure;
++
++impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
++    pub fn gaussian_failure_receipt(
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        semantic: Digest32,
++    ) -> Result<Option<crate::CellGaussianFailureReceiptV1>, CellExecutionError> {
++        self.require_gaussian_current()?;
++        self.owner
++            .gaussian_failure_receipt(scope, operation, semantic)
++    }
++
++    pub(super) fn record_gaussian_failure(
++        &mut self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        semantic: Digest32,
++        returned: ReturnedGaussianFailureV1,
++        now_micros: u64,
++    ) -> Result<crate::CellGaussianFailureReceiptV1, CellExecutionError> {
++        self.require_gaussian_current()?;
++        if let Some(original) = self
++            .owner
++            .gaussian_failure_receipt(scope, operation, semantic)?
++        {
++            return if original.returned == returned {
++                Ok(original)
++            } else {
++                Err(CellExecutionError::OperationConflict)
++            };
++        }
++        let index = self.partition_index(scope)?;
++        let admission = self
++            .owner
++            .pending_gaussian(scope)?
++            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++        if &admission.input.operation_id != operation || admission.semantic_digest != semantic {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        let receipt = self.owner.check_gaussian_failure(
++            &self.specs[index].definition,
++            &admission,
++            &returned,
++            now_micros,
++        )?;
++        let payload = gaussian_failure::encode(index, &receipt);
++        // The single original Gaussian pending reservation covers exactly one
++        // normal OR failed terminal record, not an additional owner or queue.
++        self.check_reserved_capacity(payload.len(), self.owner.pending_record_reservations() - 1)?;
++        self.persist(payload)?;
++        if let Err(error) = self
++            .owner
++            .install_gaussian_failure(&admission, receipt.clone())
++        {
++            self.healthy = false;
++            return Err(error);
++        }
++        Ok(receipt)
++    }
++}
+--- a/codex-rs/hepta-neuron/src/cell_owner.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner.rs
+@@ -15,6 +15,8 @@
+ mod fence;
+ #[path = "cell_owner_gaussian.rs"]
+ mod gaussian;
++#[path = "cell_owner_gaussian_failure.rs"]
++mod gaussian_failure;
+ 
+ struct Partition<K: CellKernelV1> {
+     snapshot: CellOwnerSnapshotV1<K>,
+@@ -22,6 +24,7 @@
+     pending: Option<CellInferenceAdmissionV1<K>>,
+     gaussian_pending: Option<crate::CellGaussianAdmissionV1<K>>,
+     gaussian_receipts: Vec<crate::CellGaussianReceiptV1>,
++    gaussian_failures: Vec<crate::CellGaussianFailureReceiptV1>,
+     external_gaussian: bool,
+     fence: Option<crate::cell_fence::RetainedParentFenceV1>,
+ }
+@@ -53,6 +56,7 @@
+                 || partition.snapshot.checkpoint.is_some()
+                 || !partition.receipts.is_empty()
+                 || !partition.gaussian_receipts.is_empty()
++                || !partition.gaussian_failures.is_empty()
+             {
+                 return Err(CellExecutionError::CommitConflict);
+             }
+@@ -117,6 +121,7 @@
+             pending: None,
+             gaussian_pending: None,
+             gaussian_receipts: Vec::new(),
++            gaussian_failures: Vec::new(),
+             external_gaussian: definition.native.gaussian_worker_binding().is_some(),
+             fence: None,
+         });
+@@ -198,6 +203,10 @@
+             .gaussian_receipts
+             .iter()
+             .any(|r| r.operation_id == admission.operation_id)
++            || partition
++                .gaussian_failures
++                .iter()
++                .any(|r| r.operation_id == admission.operation_id)
+         {
+             return Err(CellExecutionError::OperationConflict);
+         }
+@@ -224,7 +233,9 @@
+         {
+             return Err(CellExecutionError::InvalidInput);
+         }
+-        if partition.receipts.len() + partition.gaussian_receipts.len()
++        if partition.receipts.len()
++            + partition.gaussian_receipts.len()
++            + partition.gaussian_failures.len()
+             >= self.max_receipts_per_partition
+             || partition.snapshot.revision == u64::MAX
+         {
+@@ -289,7 +300,9 @@
+         {
+             return Err(CellExecutionError::OperationConflict);
+         }
+-        if partition.receipts.len() + partition.gaussian_receipts.len()
++        if partition.receipts.len()
++            + partition.gaussian_receipts.len()
++            + partition.gaussian_failures.len()
+             >= self.max_receipts_per_partition
+             || partition.snapshot.revision == u64::MAX
+         {
+@@ -419,7 +432,11 @@
+             None if partition
+                 .gaussian_receipts
+                 .iter()
+-                .any(|r| &r.operation_id == operation_id) =>
++                .any(|r| &r.operation_id == operation_id)
++                || partition
++                    .gaussian_failures
++                    .iter()
++                    .any(|r| &r.operation_id == operation_id) =>
+             {
+                 Err(CellExecutionError::OperationConflict)
+             }
+@@ -501,7 +518,11 @@
+             None if partition
+                 .gaussian_receipts
+                 .iter()
+-                .any(|r| &r.operation_id == operation_id) =>
++                .any(|r| &r.operation_id == operation_id)
++                || partition
++                    .gaussian_failures
++                    .iter()
++                    .any(|r| &r.operation_id == operation_id) =>
+             {
+                 Err(CellExecutionError::OperationConflict)
+             }
+--- a/codex-rs/hepta-neuron/src/cell_owner_gaussian.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner_gaussian.rs
+@@ -38,6 +38,12 @@
+             .find(|p| &p.snapshot.scope == scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
+         if p.receipts.iter().any(|r| &r.operation_id == operation) {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        if p.gaussian_failures
++            .iter()
++            .any(|r| &r.operation_id == operation && r.semantic_digest != semantic)
++        {
+             return Err(CellExecutionError::OperationConflict);
+         }
+         match p
+@@ -76,6 +82,9 @@
+         if self
+             .gaussian_receipt(&input.scope, &input.operation_id, semantic_digest)?
+             .is_some()
++            || self
++                .gaussian_failure_receipt(&input.scope, &input.operation_id, semantic_digest)?
++                .is_some()
+         {
+             return Err(CellExecutionError::OperationAlreadyCommitted);
+         }
+@@ -138,6 +147,17 @@
+                 Err(CellExecutionError::OperationConflict)
+             };
+         }
++        if let Some(r) = p
++            .gaussian_failures
++            .iter()
++            .find(|r| r.operation_id == admission.input.operation_id)
++        {
++            return if r.semantic_digest == admission.semantic_digest {
++                Err(CellExecutionError::OperationAlreadyCommitted)
++            } else {
++                Err(CellExecutionError::OperationConflict)
++            };
++        }
+         if p.pending.is_some() || p.gaussian_pending.is_some() {
+             return Err(CellExecutionError::InferencePending);
+         }
+@@ -166,7 +186,8 @@
+         {
+             return Err(CellExecutionError::InvalidInput);
+         }
+-        if p.receipts.len() + p.gaussian_receipts.len() >= self.max_receipts_per_partition
++        if p.receipts.len() + p.gaussian_receipts.len() + p.gaussian_failures.len()
++            >= self.max_receipts_per_partition
+             || p.snapshot.revision == u64::MAX
+         {
+             return Err(CellExecutionError::CapacityExceeded);
+@@ -360,7 +381,8 @@
+             || p.pending.is_some()
+             || p.fence.is_some()
+             || p.snapshot.revision == u64::MAX
+-            || p.receipts.len() + p.gaussian_receipts.len() >= self.max_receipts_per_partition
++            || p.receipts.len() + p.gaussian_receipts.len() + p.gaussian_failures.len()
++                >= self.max_receipts_per_partition
+             || receipt.scope != admission.input.scope
+             || receipt.operation_id != admission.input.operation_id
+             || receipt.semantic_digest != admission.semantic_digest
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_owner_gaussian_failure.rs
+@@ -0,0 +1,147 @@
++//! Failed original Child observations use the same partition, revision and
++//! receipt capacity as normal Gaussian returns. A failure never changes state.
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::CellPartitionOwnerV1;
++use crate::CellCheckpointV1;
++use crate::CellDefinitionV1;
++use crate::CellExecutionError;
++use crate::CellGaussianAdmissionV1;
++use crate::CellGaussianFailureReceiptV1;
++use crate::CellKernelV1;
++use crate::CellScopeV1;
++use crate::CellStateOwnerV1;
++use crate::cell_gaussian_failure_types::ReturnedGaussianFailureV1;
++
++impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
++    pub(crate) fn gaussian_failure_receipt(
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        semantic: Digest32,
++    ) -> Result<Option<CellGaussianFailureReceiptV1>, CellExecutionError> {
++        let p = self
++            .partitions
++            .iter()
++            .find(|p| &p.snapshot.scope == scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        if p.receipts.iter().any(|r| &r.operation_id == operation)
++            || p.gaussian_receipts
++                .iter()
++                .any(|r| &r.operation_id == operation && r.semantic_digest != semantic)
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        match p
++            .gaussian_failures
++            .iter()
++            .find(|r| &r.operation_id == operation)
++        {
++            Some(r) if r.semantic_digest == semantic => Ok(Some(r.clone())),
++            Some(_) => Err(CellExecutionError::OperationConflict),
++            None => Ok(None),
++        }
++    }
++
++    pub(crate) fn check_gaussian_failure(
++        &self,
++        definition: &CellDefinitionV1<K>,
++        admission: &CellGaussianAdmissionV1<K>,
++        returned: &ReturnedGaussianFailureV1,
++        now_micros: u64,
++    ) -> Result<CellGaussianFailureReceiptV1, CellExecutionError> {
++        self.require_writable(&admission.input.scope)?;
++        let p = self
++            .partitions
++            .iter()
++            .find(|p| p.snapshot.scope == admission.input.scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        if p.snapshot != admission.snapshot
++            || p.gaussian_pending.as_ref() != Some(admission)
++            || p.pending.is_some()
++            || definition.semantic_digest()? != admission.snapshot.definition_digest
++        {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        let expected = definition
++            .native
++            .gaussian_worker_binding()
++            .ok_or(CellExecutionError::IncompatibleBundle)?;
++        let facts = &returned.observation;
++        facts.validate()?;
++        if facts.invocation_digest != admission.invocation_digest
++            || facts.request_digest != Digest32::of_bytes(admission.request.as_bytes())
++            || facts.worker_digest != expected.worker_digest
++            || facts.archive_digest != expected.archive_digest
++        {
++            return Err(CellExecutionError::ModelBindingMismatch);
++        }
++        if facts.completed_at_micros < admission.admitted_at_micros
++            || now_micros < facts.completed_at_micros
++            || facts.cost.elapsed_micros > facts.completed_at_micros - admission.admitted_at_micros
++        {
++            return Err(CellExecutionError::DeadlineExceeded);
++        }
++        if p.receipts.len() + p.gaussian_receipts.len() + p.gaussian_failures.len()
++            >= self.max_receipts_per_partition
++            || p.snapshot.revision == u64::MAX
++        {
++            return Err(CellExecutionError::CapacityExceeded);
++        }
++        // D and cancellation do not erase a proven failed computation or cost.
++        // This receipt has no checkpoint update or final-use authorization.
++        Ok(CellGaussianFailureReceiptV1 {
++            operation_id: admission.input.operation_id.clone(),
++            semantic_digest: admission.semantic_digest,
++            scope: admission.input.scope.clone(),
++            checkpoint_before: admission
++                .snapshot
++                .checkpoint
++                .as_ref()
++                .map_or(Digest32::ZERO, CellCheckpointV1::digest),
++            returned: returned.clone(),
++            settled_at_micros: now_micros,
++        })
++    }
++
++    pub(crate) fn install_gaussian_failure(
++        &mut self,
++        admission: &CellGaussianAdmissionV1<K>,
++        receipt: CellGaussianFailureReceiptV1,
++    ) -> Result<(), CellExecutionError> {
++        receipt.returned.observation.validate()?;
++        let p = self
++            .partitions
++            .iter_mut()
++            .find(|p| p.snapshot.scope == admission.input.scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        if p.snapshot != admission.snapshot
++            || p.gaussian_pending.as_ref() != Some(admission)
++            || p.pending.is_some()
++            || p.fence.is_some()
++            || p.snapshot.revision == u64::MAX
++            || p.receipts.len() + p.gaussian_receipts.len() + p.gaussian_failures.len()
++                >= self.max_receipts_per_partition
++            || receipt.scope != admission.input.scope
++            || receipt.operation_id != admission.input.operation_id
++            || receipt.semantic_digest != admission.semantic_digest
++            || receipt.returned.observation.invocation_digest != admission.invocation_digest
++            || receipt.checkpoint_before
++                != admission
++                    .snapshot
++                    .checkpoint
++                    .as_ref()
++                    .map_or(Digest32::ZERO, CellCheckpointV1::digest)
++        {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        // Preserve complete checkpoint bytes and all old receipts. No fallible
++        // validation follows this original partition's publication.
++        p.snapshot.revision += 1;
++        p.gaussian_failures.push(receipt);
++        p.gaussian_pending = None;
++        Ok(())
++    }
++}
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -22,6 +22,7 @@
+ mod cell_evidence;
+ mod cell_fence;
+ mod cell_gaussian_checkpoint;
++mod cell_gaussian_failure_types;
+ mod cell_gaussian_journal_types;
+ mod cell_gaussian_kernel;
+ mod cell_head;
+@@ -130,6 +131,10 @@
+ pub use cell_fence::CellTemporalSplitFenceRequestV1;
+ pub use cell_gaussian_checkpoint::CellGaussianCheckpointV1;
+ pub use cell_gaussian_checkpoint::CellGaussianTransitionV1;
++pub use cell_gaussian_failure_types::CellGaussianChildTerminationV1;
++pub use cell_gaussian_failure_types::CellGaussianFailureReasonV1;
++pub use cell_gaussian_failure_types::CellGaussianFailureReceiptV1;
++pub use cell_gaussian_failure_types::CellGaussianWorkerFailureReadbackV1;
+ pub use cell_gaussian_journal_types::CellGaussianAdmissionV1;
+ pub use cell_gaussian_journal_types::CellGaussianDispatchV1;
+ pub use cell_gaussian_journal_types::CellGaussianDispositionV1;
+@@ -154,8 +159,10 @@
+ pub use cell_inference::infer_cell;
+ pub use cell_inference::infer_cell_with_clock;
+ pub use cell_inference::recover_cell_inference;
++pub use cell_journal::CellGaussianFailureSettlementV1;
+ pub use cell_journal::CellGaussianHostClockV1;
+ pub use cell_journal::CellGaussianSettlementV1;
++pub use cell_journal::CellGaussianTerminalSettlementV1;
+ pub use cell_journal::CellGaussianWorkerPortV1;
+ pub use cell_journal::CellGaussianWorkerReadbackV1;
+ pub use cell_journal::CellHistoricalCheckpointQueryV1;

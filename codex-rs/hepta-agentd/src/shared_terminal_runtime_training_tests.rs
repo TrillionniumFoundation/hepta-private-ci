@@ -226,7 +226,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
     let profile = TerminalCellProfileV1 {
         artifact_id: id("native-trained-terminal"),
         producer_id: id("native-cell-producer"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         sensor_id: id("native-qualified-state"),
         objective_digest: digest("native-objective"),
         run_snapshot_digest: digest("native-run-snapshot"),
@@ -513,7 +513,7 @@ pub(super) fn publication_request_until(
         binding: digest("native-artifact-binding"),
         witness: artifacts::RegistryHeadWitnessV1 {
             registry_id: id("native-artifacts"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,

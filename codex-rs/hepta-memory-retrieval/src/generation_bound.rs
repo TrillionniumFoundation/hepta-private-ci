@@ -1138,6 +1138,7 @@ pub(crate) fn contradiction_population_count(entries: &[&CandidateUnionEntryV1])
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum RecallErrorV1 {
+    Interrupted(crate::RecallInterruptionV1),
     Contract(LaneCContractError),
     CanonicalContract(HnmfContractError),
     CanonicalAdapter(&'static str),

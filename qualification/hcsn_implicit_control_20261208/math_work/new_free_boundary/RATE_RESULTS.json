@@ -1,0 +1,515 @@
+{
+  "schema": "hcsn.qvi-rate-compiler.v1",
+  "status": "PASS",
+  "source_hashes": {
+    "model.py": "fe73b82eb2c1d7bce5e033f4ae3937d1fe156322082bac536eb5d8691ef6a2e1",
+    "rate_compiler.py": "d365237ac3daeb746193871c2d5fcbf71b4254edf25a708385101e88043d3c0d",
+    "qualify_rates.py": "b151dd8881b39ebb77c8ab1cff30bbeafc54453f7466eb6098d9611f3deb3d5e"
+  },
+  "summary": {
+    "target_contracts": 24,
+    "direct_parameter_edits": 24,
+    "max_oracle_rate_error": 4.884981308350689e-15,
+    "max_boundary_residual": 2.220446049250313e-16
+  },
+  "cases": [
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.019999999999999962,
+      "target_rate": 3.7564957054935793,
+      "achieved_formula_rate": 3.756495705493583,
+      "oracle_first_passage_mean": 0.26620554857485335,
+      "oracle_rate": 3.756495705493583,
+      "oracle_rate_error": 3.552713678800501e-15,
+      "quadrature_error_estimate": 9.424425735994516e-14,
+      "boundary_residual": 1.6653345369377348e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.10000000000000009,
+      "target_rate": 1.6532893612017099,
+      "achieved_formula_rate": 1.6532893612017092,
+      "oracle_first_passage_mean": 0.6048547964242269,
+      "oracle_rate": 1.6532893612017092,
+      "oracle_rate_error": 6.661338147750939e-16,
+      "quadrature_error_estimate": 6.940747621796606e-13,
+      "boundary_residual": -1.1102230246251565e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.4999999999999999,
+      "target_rate": 0.7127385739349628,
+      "achieved_formula_rate": 0.7127385739349628,
+      "oracle_first_passage_mean": 1.4030389775020788,
+      "oracle_rate": 0.7127385739349628,
+      "oracle_rate_error": 0.0,
+      "quadrature_error_estimate": 6.874533287823437e-12,
+      "boundary_residual": 1.1102230246251565e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.02000000000000003,
+      "target_rate": 1.8731233027509944,
+      "achieved_formula_rate": 1.873123302750994,
+      "oracle_first_passage_mean": 0.4338676842743524,
+      "oracle_rate": 1.8731233027509944,
+      "oracle_rate_error": 0.0,
+      "quadrature_error_estimate": 1.8336889341543798e-13,
+      "boundary_residual": -5.551115123125783e-17
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.10000000000000005,
+      "target_rate": 1.3053298658951573,
+      "achieved_formula_rate": 1.3053298658951573,
+      "oracle_first_passage_mean": 0.6660898797517585,
+      "oracle_rate": 1.3053298658951573,
+      "oracle_rate_error": 0.0,
+      "quadrature_error_estimate": 4.272721725427667e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.5000000000000002,
+      "target_rate": 0.6728015702742103,
+      "achieved_formula_rate": 0.6728015702742102,
+      "oracle_first_passage_mean": 1.3863223336301598,
+      "oracle_rate": 0.6728015702742102,
+      "oracle_rate_error": 1.1102230246251565e-16,
+      "quadrature_error_estimate": 5.9699901082968515e-12,
+      "boundary_residual": -2.220446049250313e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.019999999999999955,
+      "target_rate": 3.467143921838825,
+      "achieved_formula_rate": 3.467143921838829,
+      "oracle_first_passage_mean": 0.2884218314968712,
+      "oracle_rate": 3.46714392183883,
+      "oracle_rate_error": 4.884981308350689e-15,
+      "quadrature_error_estimate": 1.4879245103178375e-12,
+      "boundary_residual": 2.220446049250313e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.1,
+      "target_rate": 1.5278816497395953,
+      "achieved_formula_rate": 1.5278816497395953,
+      "oracle_first_passage_mean": 0.6545009557320328,
+      "oracle_rate": 1.527881649739595,
+      "oracle_rate_error": 2.220446049250313e-16,
+      "quadrature_error_estimate": 2.857778554493225e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.49999999999999983,
+      "target_rate": 0.6606398954811628,
+      "achieved_formula_rate": 0.6606398954811629,
+      "oracle_first_passage_mean": 1.5136839401315167,
+      "oracle_rate": 0.6606398954811629,
+      "oracle_rate_error": 1.1102230246251565e-16,
+      "quadrature_error_estimate": 1.1055312095285048e-11,
+      "boundary_residual": 1.1102230246251565e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.019999999999999914,
+      "target_rate": 1.4610092816707463,
+      "achieved_formula_rate": 1.461009281670747,
+      "oracle_first_passage_mean": 0.5844583484483024,
+      "oracle_rate": 1.461009281670747,
+      "oracle_rate_error": 6.661338147750939e-16,
+      "quadrature_error_estimate": 4.266728213903375e-12,
+      "boundary_residual": 1.6653345369377348e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.1,
+      "target_rate": 1.1057899294950693,
+      "achieved_formula_rate": 1.1057899294950693,
+      "oracle_first_passage_mean": 0.804330898054592,
+      "oracle_rate": 1.1057899294950693,
+      "oracle_rate_error": 0.0,
+      "quadrature_error_estimate": 3.6081227069834607e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.6,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.4999999999999999,
+      "target_rate": 0.6096924004003863,
+      "achieved_formula_rate": 0.6096924004003864,
+      "oracle_first_passage_mean": 1.5401713377816382,
+      "oracle_rate": 0.6096924004003864,
+      "oracle_rate_error": 1.1102230246251565e-16,
+      "quadrature_error_estimate": 1.0376287581448727e-11,
+      "boundary_residual": 1.1102230246251565e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.020000000000000014,
+      "target_rate": 1.5887910540149035,
+      "achieved_formula_rate": 1.5887910540149028,
+      "oracle_first_passage_mean": 0.6294093848734751,
+      "oracle_rate": 1.5887910540149026,
+      "oracle_rate_error": 8.881784197001252e-16,
+      "quadrature_error_estimate": 5.728944422644884e-12,
+      "boundary_residual": -5.551115123125783e-17
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.10000000000000006,
+      "target_rate": 0.6911076123434337,
+      "achieved_formula_rate": 0.6911076123434334,
+      "oracle_first_passage_mean": 1.446952662855446,
+      "oracle_rate": 0.6911076123434332,
+      "oracle_rate_error": 4.440892098500626e-16,
+      "quadrature_error_estimate": 7.939372587005355e-13,
+      "boundary_residual": -5.551115123125783e-17
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.5000000000000001,
+      "target_rate": 0.2897242711080231,
+      "achieved_formula_rate": 0.2897242711080231,
+      "oracle_first_passage_mean": 3.451557566011279,
+      "oracle_rate": 0.28972427110802307,
+      "oracle_rate_error": 5.551115123125783e-17,
+      "quadrature_error_estimate": 2.3977173582674587e-12,
+      "boundary_residual": -1.1102230246251565e-16
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.020000000000000052,
+      "target_rate": 0.7486924499601266,
+      "achieved_formula_rate": 0.7486924499601264,
+      "oracle_first_passage_mean": 1.2356619264068414,
+      "oracle_rate": 0.7486924499601263,
+      "oracle_rate_error": 3.3306690738754696e-16,
+      "quadrature_error_estimate": 5.091473389943128e-12,
+      "boundary_residual": -5.551115123125783e-17
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.10000000000000007,
+      "target_rate": 0.5317585391718862,
+      "achieved_formula_rate": 0.5317585391718862,
+      "oracle_first_passage_mean": 1.7805527816390347,
+      "oracle_rate": 0.5317585391718861,
+      "oracle_rate_error": 1.1102230246251565e-16,
+      "quadrature_error_estimate": 7.963554609533548e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.3,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.5,
+      "target_rate": 0.27193543139809323,
+      "achieved_formula_rate": 0.27193543139809323,
+      "oracle_first_passage_mean": 3.5773435328332575,
+      "oracle_rate": 0.2719354313980932,
+      "oracle_rate_error": 5.551115123125783e-17,
+      "quadrature_error_estimate": 2.5462477568860725e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.020000000000000014,
+      "target_rate": 1.176127966732535,
+      "achieved_formula_rate": 1.1761279667325344,
+      "oracle_first_passage_mean": 0.8502476161485683,
+      "oracle_rate": 1.1761279667325344,
+      "oracle_rate_error": 6.661338147750939e-16,
+      "quadrature_error_estimate": 2.5446229348207897e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.09999999999999995,
+      "target_rate": 0.5154567948193738,
+      "achieved_formula_rate": 0.5154567948193739,
+      "oracle_first_passage_mean": 1.9400268073882303,
+      "oracle_rate": 0.5154567948193739,
+      "oracle_rate_error": 1.1102230246251565e-16,
+      "quadrature_error_estimate": 5.9124282022915826e-12,
+      "boundary_residual": 5.551115123125783e-17
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.0
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.5000000000000002,
+      "target_rate": 0.22001599193805402,
+      "achieved_formula_rate": 0.22001599193805402,
+      "oracle_first_passage_mean": 4.545124157527387,
+      "oracle_rate": 0.220015991938054,
+      "oracle_rate_error": 2.7755575615628914e-17,
+      "quadrature_error_estimate": 2.9274113175987414e-11,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.02,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.019999999999999973,
+      "target_rate": 0.4456508043030529,
+      "achieved_formula_rate": 0.4456508043030529,
+      "oracle_first_passage_mean": 2.143909335166322,
+      "oracle_rate": 0.4456508043030528,
+      "oracle_rate_error": 1.1102230246251565e-16,
+      "quadrature_error_estimate": 6.598315528157715e-12,
+      "boundary_residual": 0.0
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.1,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.09999999999999994,
+      "target_rate": 0.35142794635039765,
+      "achieved_formula_rate": 0.35142794635039765,
+      "oracle_first_passage_mean": 2.7455335165716495,
+      "oracle_rate": 0.35142794635039765,
+      "oracle_rate_error": 0.0,
+      "quadrature_error_estimate": 8.613772544195885e-12,
+      "boundary_residual": 5.551115123125783e-17
+    },
+    {
+      "reference_contract": {
+        "drift": -0.15,
+        "volatility": 0.8,
+        "discount": 0.3,
+        "reward_slope": 1.0,
+        "reset_cost": 0.5,
+        "reset_level": 0.5,
+        "delay": 0.1
+      },
+      "source_cost_before_edit": 0.8,
+      "compiled_cost": 0.4999999999999999,
+      "target_rate": 0.20002273525007808,
+      "achieved_formula_rate": 0.20002273525007808,
+      "oracle_first_passage_mean": 4.899431683352155,
+      "oracle_rate": 0.20002273525007802,
+      "oracle_rate_error": 5.551115123125783e-17,
+      "quadrature_error_estimate": 1.7259716647702496e-11,
+      "boundary_residual": 0.0
+    }
+  ],
+  "refused_targets": [
+    {
+      "case": "zero drift cannot sustain positive-gap tonic rate",
+      "message": "Positive-gap tonic compilation requires strictly negative drift"
+    },
+    {
+      "case": "positive drift can escape forever",
+      "message": "Positive-gap tonic compilation requires strictly negative drift"
+    },
+    {
+      "case": "refractory ceiling",
+      "message": "Rate target reaches or exceeds the refractory ceiling"
+    },
+    {
+      "case": "nonpositive cost required by requested rate",
+      "message": "Target boundary requires a nonpositive or unrepresentable reset cost"
+    }
+  ]
+}

@@ -152,21 +152,34 @@ fn command_slug_collisions_are_skipped() {
 #[test]
 fn yaml_description_contract_is_frozen_before_security_parser_migration() {
     for (raw, expected) in [
-        ("description: Review changes", Some("Review changes")),
-        ("description: '  Review changes  '", Some("Review changes")),
-        ("description: true", Some("true")),
-        ("description: 42", Some("42")),
-        ("description: null", None),
-        ("description: [read, write]", None),
-        ("description:\n  nested: text", None),
-        ("description: !secret text", None),
-        ("description: Review changes\nextra: !secret data", None),
+        ("description: Review changes", "Review changes"),
+        ("description: '  Review changes  '", "Review changes"),
+        ("description: true", "true"),
+        ("description: 42", "42"),
+        ("description: '!secret text'", "!secret text"),
+        ("description: \"!secret text\"", "!secret text"),
     ] {
-        let expected = expected
-            .map(str::to_owned)
-            .map(Some)
-            .ok_or(InvalidCommandFrontmatter);
-        assert_eq!(parse_command_description(raw), expected, "{raw}");
+        let description = parse_command_description(raw).expect("valid untagged YAML");
+        assert_eq!(description.as_deref(), Some(expected), "{raw}");
+    }
+    for raw in [
+        "description: null",
+        "description: [read, write]",
+        "description:\n  nested: text",
+        "description: !secret text",
+        "description: Review changes\nextra: !secret data",
+        "description: !!str Review changes",
+        "description: !!int 42",
+        "description: !<tag:yaml.org,2002:str> Review changes",
+        "description: !secret [read, write]",
+        "!secret {description: Review changes}",
+        "!<tag:yaml.org,2002:map> {description: Review changes}",
+    ] {
+        assert_eq!(
+            parse_command_description(raw),
+            Err(InvalidCommandFrontmatter),
+            "{raw}"
+        );
     }
 }
 

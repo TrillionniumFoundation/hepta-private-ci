@@ -50,7 +50,7 @@
           "role": "source_declaration"
         }
       ],
-      "sourceBlob": "33d0896bf3808a724b4036658226c2a78d317728"
+      "sourceBlob": "88700b0e78bf870c4060697a7b26d821fe589487"
     },
     {
       "operation": "inference_control_model_port",
@@ -71,7 +71,7 @@
           "role": "source_declaration"
         }
       ],
-      "sourceBlob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03"
+      "sourceBlob": "aa7e7b43bc13f8b03fb33d33d8f2e6479a9ad3b6"
     },
     {
       "operation": "sparse_journal",
@@ -87,7 +87,7 @@
       "designOperation": "sparse_journal",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "37222cef754551cd0434effbeb86feaba460e708"
+      "sourceBlob": "c495b8f4c677a5fac7c032c37f50579d3c3ce21b"
     },
     {
       "operation": "anchor_witness_store",
@@ -102,7 +102,7 @@
       "designOperation": "anchor_witness_store",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "bfb784aba723f464eabfc614cc98e17c61bdcf1b"
+      "sourceBlob": "49f38705e4023139e9a8f32591b27fb950a209aa"
     },
     {
       "operation": "plasticity_statistics",
@@ -177,7 +177,7 @@
       "designOperation": "population_sparse_v2",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "d175fdffadc49a3084962e6ebe67f742cca88c35"
+      "sourceBlob": "41e02f2a50b3f1628d4e975580c75f8a3e0abcc3"
     },
     {
       "operation": "sparse_tick",
@@ -548,7 +548,7 @@
         "hia/tests/test_memory_cell_q12_abi.py"
       ],
       "sourceSemantics": "The hia-native implementation of the existing MemoryCellArtifactV1::predict_q12 performs the complete two-layer int16/Q12 forward calculation. It preserves signed negative-half rounding, hard-tanh, exact i64 logits and little-bit-order readout across the original 512-input, 1024-hidden and 32-output-bit bounds. The typed host borrows the first-layer weight bytes, validates all input and returned fields, preserves read-only input prefixes and accounts for the native workspace and reply. A native failure returns NativeBoundary with no Rust algorithm fallback. Artifact/header/digest/manifest validation, Q24 input adaptation, the Neuron journal, independent witness and authoritative writer remain with their existing owners.",
-      "sourceBlob": "afaf97f02274a261917eb6caa5f5d70bddbe9ded"
+      "sourceBlob": "044ece47f409cfdcf3404823f430501ac95203aa"
     },
     {
       "operation": "sealed_cell_kernel_frontier_v1",
@@ -714,30 +714,34 @@
     },
     {
       "state": "existing_collect_neural_signal_partial_hia_opt_in_combined_product_gate_pending",
-      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
       "nativeSymbol": "collect_neural_signal"
     }
   ],
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+      "object": "3224fae78fe9ea748653215e9b85535d4c9a31e0"
     },
     {
       "path": "codex-rs/Cargo.toml",
-      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+      "object": "76dd1866f85108783746b8e80663dca48b04487d"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
-      "object": "30919b0fc7bfda31e1cc5b1a7d937cfa4f4fb63c"
+      "object": "a14a41b8aa219aeb843288619c80ae015410f8d7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_owner_ports.rs",
+      "object": "2a6b7401c5917ba7cf19c1f41c7ef82fde421bd0"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1e6f2ba44986bd7db14f61b64880f3ed62d96a5e"
+      "object": "078d5847c368307d2dd416525efb5bb298e02faf"
     },
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
-      "object": "c63bbc417ffead7f1ac3ac73caac0b0897e8e345"
+      "object": "0d42c8978d5942bc30686aa7ea06e6cf94fbc90e"
     },
     {
       "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
@@ -745,11 +749,11 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
-      "object": "d8ec317e73cf73b8e971654d977ca436053a018f"
+      "object": "583a37dd86c5fbec5d14c75201ac3d7e51f0794b"
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "cdaaa58b0640ff05c255d44e5bd3544a06e53b4e"
+      "object": "2b70412b1d36e13136fcfa96a8674846250e64b5"
     },
     {
       "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
@@ -765,15 +769,15 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/cell.rs",
-      "object": "6d73fd5a3aca796a641265f447b0e9567698573d"
+      "object": "ef0ede58c22cecda93a0750c1bb2e65cb4b97d16"
     },
     {
       "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
-      "object": "b81663a30ba6c5d684a43b7d83589a744bb32402"
+      "object": "5c819a7ff0008905b8a15b8379d4c2c8ed5e74d5"
     },
     {
       "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
-      "object": "b1ce54332cfcccf8b5de474eb38bd4469cd26faa"
+      "object": "46ccec54ac004d87fada5e58b9d6d36aae943c55"
     },
     {
       "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
@@ -837,7 +841,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/inference_control.rs",
-      "object": "4a18bed8ebb8299de2e23001f89924a14a6ecf03"
+      "object": "aa7e7b43bc13f8b03fb33d33d8f2e6479a9ad3b6"
     },
     {
       "path": "codex-rs/hepta-neuron/src/inference_control_tests.rs",
@@ -845,19 +849,19 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/journal.rs",
-      "object": "37222cef754551cd0434effbeb86feaba460e708"
+      "object": "c495b8f4c677a5fac7c032c37f50579d3c3ce21b"
     },
     {
       "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
-      "object": "d7d78af7b43adff2c4a52c6b49dd9150cda5af65"
+      "object": "2dd92aecba9c2db3c5230d69ff0e7d67224db9a7"
     },
     {
       "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
-      "object": "d2251f48d63db783a023482afe07ebba58920b40"
+      "object": "e25c0f578572792b02d826fcebd0c1f061aa4365"
     },
     {
       "path": "codex-rs/hepta-neuron/src/memory_model.rs",
-      "object": "afaf97f02274a261917eb6caa5f5d70bddbe9ded"
+      "object": "044ece47f409cfdcf3404823f430501ac95203aa"
     },
     {
       "path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
@@ -869,7 +873,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
-      "object": "2c2f3952f1cbc135075506594c0607365606f380"
+      "object": "312508bc3116d1692da4a0424478c88ef68de9a6"
     },
     {
       "path": "codex-rs/hepta-neuron/src/metrics.rs",
@@ -877,7 +881,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
-      "object": "cb10db77de04077498835db998558ba00e7d1202"
+      "object": "3019961c8c2f9afcaed734ae3220fa51e1ff1906"
     },
     {
       "path": "codex-rs/hepta-neuron/src/plasticity.rs",
@@ -889,11 +893,11 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/population_v2.rs",
-      "object": "d175fdffadc49a3084962e6ebe67f742cca88c35"
+      "object": "41e02f2a50b3f1628d4e975580c75f8a3e0abcc3"
     },
     {
       "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
-      "object": "5960103375642bda383ab7ee2033a92722cc861d"
+      "object": "2bab3e01cb47113ed1d5dc65cc04b3e64825bc7a"
     },
     {
       "path": "codex-rs/hepta-neuron/src/protocol.rs",
@@ -901,7 +905,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
-      "object": "d962e83b1ed3581145533cb0d03ce30c5bebcc31"
+      "object": "258272a698609c7a5ffb06e4437698a0120c170d"
     },
     {
       "path": "codex-rs/hepta-neuron/src/qualification.rs",
@@ -909,11 +913,11 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/qualification_tests.rs",
-      "object": "fbcdc46522e47b55476786ca09b88cc8c262c1ed"
+      "object": "49377e726d37b0d0fef0100a93534247ee59514c"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime.rs",
-      "object": "33d0896bf3808a724b4036658226c2a78d317728"
+      "object": "88700b0e78bf870c4060697a7b26d821fe589487"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_calibration_native.rs",
@@ -921,11 +925,11 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_tests.rs",
-      "object": "a8941148c0731dff873e6ee79ef82aa57d4e35a6"
+      "object": "710a4e56aa1fdafb22e348a12d78eefc28d5f36b"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
-      "object": "9aed72a5b19e81ea1c211b461ddce5ff7d222beb"
+      "object": "5394f268bb40d8a3285d6593d71e7807a6197aeb"
     },
     {
       "path": "codex-rs/hepta-neuron/src/sparse.rs",
@@ -961,11 +965,11 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/witness.rs",
-      "object": "bfb784aba723f464eabfc614cc98e17c61bdcf1b"
+      "object": "49f38705e4023139e9a8f32591b27fb950a209aa"
     },
     {
       "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
-      "object": "3929ffb851bae4aae25afd3d094aab642e911cbe"
+      "object": "eb233f066c95e6573835857dbc4d2ef1440d7ecf"
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
@@ -993,7 +997,7 @@
     },
     {
       "path": "docs/modules/neuron.runtime/TECHNICAL.md",
-      "object": "ef8d7e3b577137b50f5846fa83862bac216dafe9"
+      "object": "49efebb6e01c0d9ad0b00ef102f27c54666f46ca"
     },
     {
       "path": "hia/joint_module_roles.json",
@@ -1066,8 +1070,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "68cf163b96b8cf46c537652cea0fe6132e1b717e",
-    "tree": "d47304c4ab4905186aa4a6061baffa16459c29ff"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",

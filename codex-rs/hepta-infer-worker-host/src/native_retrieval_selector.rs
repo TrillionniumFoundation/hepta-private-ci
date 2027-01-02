@@ -16,23 +16,51 @@ use super::AgentdClient;
 use super::AppServerModelDriver;
 use super::Digest32;
 use super::DurableInferenceControl;
+use super::NativeRunControl;
 use super::Result;
 
 pub(super) async fn retain_acknowledged_selector(
     owner: &AgentdClient,
-    control: &mut DurableInferenceControl,
-    token: &NativePreEffectAbortToken,
+    control: &mut NativeRunControl<'_>,
+    token: NativePreEffectAbortToken,
     snapshot: &CognitiveContextSnapshot,
-) -> Result<Option<Digest32>> {
-    let acknowledgment = owner.acknowledge_cognitive_context_v1(snapshot).await?;
-    let selector = validated_selector(snapshot, acknowledgment)?;
-    selector
-        .map(|selector| {
-            control
+) -> Result<(NativePreEffectAbortToken, Result<Option<Digest32>>)> {
+    let selector = match owner.acknowledge_cognitive_context_v1(snapshot).await {
+        Ok(acknowledgment) => validated_selector(snapshot, acknowledgment),
+        Err(error) => Err(error.into()),
+    };
+    match selector {
+        Ok(Some(selector)) => {
+            let (token, retained) = control
                 .retain_native_retrieval_selector(token, native_selector(selector))
-                .map_err(Into::into)
-        })
-        .transpose()
+                .await?;
+            Ok((token, retained.map(Some)))
+        }
+        Ok(None) => Ok((token, Ok(None))),
+        Err(error) => Ok((token, Err(error))),
+    }
+}
+
+/// The explicit typed retrieval route already retained its original assignment
+/// ACK under its own operation identity. Its serving lease has no legacy
+/// publication-learning input, so this final-use ACK must not return a legacy
+/// selector. Never translate that selector into the typed delivery proof.
+pub(super) async fn acknowledge_typed_context(
+    owner: &AgentdClient,
+    snapshot: &CognitiveContextSnapshot,
+) -> Result<()> {
+    let acknowledgment = owner.acknowledge_cognitive_context_v1(snapshot).await?;
+    validate_typed_acknowledgment(snapshot, acknowledgment)
+}
+
+fn validate_typed_acknowledgment(
+    snapshot: &CognitiveContextSnapshot,
+    acknowledgment: CognitiveContextAcknowledgmentV1,
+) -> Result<()> {
+    if validated_selector(snapshot, acknowledgment)?.is_some() {
+        return Err("typed retrieval Context returned a legacy publication selector".into());
+    }
+    Ok(())
 }
 
 fn validated_selector(

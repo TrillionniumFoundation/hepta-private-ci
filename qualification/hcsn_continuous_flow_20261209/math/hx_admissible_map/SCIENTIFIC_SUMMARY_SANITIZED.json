@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.hcsn.hx-admissible-map.scientific-summary.v1",
+  "status": "composed_map_passed_and_independently_audited; separate_materialization_limitation_retained",
+  "scope": {
+    "input_coordinates": [
+      "C",
+      "zeta",
+      "z_alpha"
+    ],
+    "output_coordinates": [
+      "P",
+      "alpha",
+      "b",
+      "R"
+    ],
+    "fixed": [
+      "r",
+      "delta",
+      "sigma",
+      "maturity",
+      "tax",
+      "liquidity",
+      "epsilon"
+    ],
+    "full_physical_parameter_jacobian": false,
+    "candidate_autodiff": false,
+    "candidate_finite_differences": false,
+    "training_or_remote_compute": false,
+    "historical_seven_case_labels_changed": false
+  },
+  "summary": {
+    "main_cases": 45,
+    "main_passed": 45,
+    "main_admitted": 45,
+    "pressure_cases": 4,
+    "pressure_diagnostics_passed": 4,
+    "pressure_points_added_to_qualified_domain": 0,
+    "scalar_checks": 3735,
+    "scalar_checks_passed": 3735,
+    "maxima": {
+      "oracle_64_96_scaled": {
+        "name": "oracle_64_96_scaled",
+        "derivative": "zeta",
+        "output": "alpha",
+        "value": 1.593086307969868e-58,
+        "threshold": "1e-35"
+      },
+      "oracle_imaginary_scaled": {
+        "name": "oracle_imaginary_scaled",
+        "derivative": "C",
+        "output": "b",
+        "value": 2.2494414243012053e-70,
+        "threshold": "1e-35"
+      },
+      "value_relative": {
+        "name": "value_relative",
+        "output": "alpha",
+        "value": 1.1768665334303169e-11,
+        "threshold": "5e-10"
+      },
+      "jacobian_scaled": {
+        "name": "jacobian_scaled",
+        "output": "b",
+        "input": "C",
+        "value": 5.884754923858216e-12,
+        "threshold": "2e-9"
+      },
+      "jacobian_relative_meaningful": {
+        "name": "jacobian_relative_meaningful",
+        "output": "R",
+        "input": "zeta",
+        "reference_scaled_signal": 1.9227317531618114e-07,
+        "value": 1.844662994985698e-09,
+        "threshold": "2e-7"
+      },
+      "homogeneity_scaled": {
+        "name": "homogeneity_scaled",
+        "output": "b",
+        "value": 3.4653574202880207e-16,
+        "threshold": "5e-12"
+      },
+      "jvp_scaled": {
+        "name": "jvp_scaled",
+        "direction": 0,
+        "output": "b",
+        "value": 1.961584064815163e-12,
+        "threshold": "2e-9"
+      }
+    },
+    "main_failures": [],
+    "pressure_failures": [],
+    "finite_envelope": {
+      "scope": "These are finite-point sensitivity observations, not a whole-domain conditioning proof.",
+      "n_C_range": [
+        -0.7189542865013415,
+        0.5249681214344228
+      ],
+      "n_C_signs": [
+        "negative",
+        "positive"
+      ],
+      "safety_ratio_ranges": {
+        "R_over_M_h": [
+          5.842824851157344e-13,
+          0.9999999979363399
+        ],
+        "M_h_over_min_limit": [
+          0.5346595956381733,
+          0.9999999999995853
+        ],
+        "R_over_min_limit": [
+          5.238861055397792e-13,
+          0.9999999979359252
+        ]
+      },
+      "scaled_jacobian_row_sum_ranges": {
+        "P": [
+          1.0,
+          1.0
+        ],
+        "alpha": [
+          2.061154858883649e-09,
+          2.999664541648973
+        ],
+        "b": [
+          1.0,
+          2.3234270919631905
+        ],
+        "R": [
+          1.0000000001004379,
+          1.9999999976314387
+        ]
+      },
+      "float64_intermediate_equalities_or_reversals": [],
+      "separately_materialized_financial_parameter_diagnostic": {
+        "observed_cases": 45,
+        "diagnostic_only_not_a_gate": true,
+        "nonpositive_numerators": [],
+        "final_domain_failures": [],
+        "max_relative_difference_from_latent": {
+          "N": {
+            "case": "short_high_tax/cancellation_scale",
+            "value": 0.07910552990136639
+          },
+          "b": {
+            "case": "short_high_tax/cancellation_scale",
+            "value": 0.07910552990136638
+          },
+          "R": {
+            "case": "short_high_tax/cancellation_scale",
+            "value": 0.07910552990136639
+          }
+        }
+      }
+    }
+  },
+  "qualifier_wall_seconds": 5.6765911410002445,
+  "whole_process_wall_seconds": 6.615168782998808,
+  "source_manifest_sha256": "7d43acf3a161e3b12c0f24c8a1cf316054c196c57516faadec3788e93226dc51",
+  "result_sha256": "46bf811495e0b2cc0a5f3581f7d855492159752b104a044fe382787396a26502",
+  "post_execution_audit_sha256": "4be84ebac830d5f5d086e6b288b7bc91147f60d280a3cef6f4888cba48bc041c",
+  "separate_materialization_accuracy_goal_closed_in_v1": false,
+  "different_v2_family_has_maximum_same_coordinate_boundary_ratio": 3597156508.279698,
+  "v2_is_lossless_repair_of_v1": false,
+  "remote_compute_used": false,
+  "model_fitting_used": false
+}

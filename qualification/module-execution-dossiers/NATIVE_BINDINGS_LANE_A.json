@@ -2,7 +2,7 @@
   "schema": "hepta.native-source-observations.lane-a.v1",
   "schemaVersion": 1,
   "lane": "LANE-A-FOUNDATION",
-  "sourceCodeCommit": "ad135f4a674698b644afe8133fc664e515f4458a",
+  "sourceCodeCommit": "d30133358585b61749030771e8984fdf656ac6ef",
   "moduleCoverage": 7,
   "coverageScope": "registered primary source paths and historical observations; current source identity is generated for the actual Git HEAD and tree",
   "evidenceClass": "source_observation_only",
@@ -21,7 +21,7 @@
     {
       "module": "platform.types",
       "path": "codex-rs/hepta-types/src/lib.rs",
-      "blobSha": "388287159b3052df9311f670b6e1cb7db396d5d1",
+      "blobSha": "ae1d56ba2194126dc54150c59ecd315b6b101f65",
       "exports": [
         "validate_id",
         "AuthorityPosture",
@@ -38,7 +38,7 @@
     {
       "module": "platform.wire",
       "path": "codex-rs/hepta-wire/src/envelope.rs",
-      "blobSha": "00e767ccc12e1703296f8f73ef1f53da6996922a",
+      "blobSha": "1706aa1381426775e311c517d1673e03dccf01b3",
       "exports": [
         "WireEnvelope",
         "WireError",
@@ -49,14 +49,14 @@
     },
     {
       "module": "kernel.authority",
-      "path": "codex-rs/hepta-contracts/src/final_use.rs",
-      "blobSha": "989c4058e88a7966772a638f96b78b66c1ad1670",
+      "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+      "blobSha": "9b952109946bee1f673f2736816c72a3900229f2",
       "exports": [
         "FinalUseAuthority",
         "VerifiedUseToken",
-        "claim_final_use",
-        "deliver_final_use",
-        "with_verified_use"
+        "claim",
+        "claim_controlled",
+        "verify_exact_grant"
       ]
     },
     {
@@ -76,7 +76,7 @@
     {
       "module": "kernel.evidence",
       "path": "codex-rs/hepta-evidence/src/provider_effect_store.rs",
-      "blobSha": "45b1794ee80a8e4b1067b7b8fd86cb2f2d08c241",
+      "blobSha": "643e1b22f28572ca82fc15018330b499449a5e5c",
       "exports": [
         "StoredProviderEffect",
         "append_provider_effect_intent",
@@ -89,7 +89,7 @@
     {
       "module": "auth.authbus",
       "path": "codex-rs/hepta-authbus/src/lib.rs",
-      "blobSha": "e574cd82221e19136ac0a7c856f259ce1a9818a2",
+      "blobSha": "9b15176c75908f59b2458426f00159c21fd50fbc",
       "exports": [
         "PreverifiedAuthEnvelope",
         "TrustedReplayContext",
@@ -101,7 +101,7 @@
     {
       "module": "secrets.heptabao",
       "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
-      "blobSha": "624431af5f689cd71343463b5fff87a4ee6c8092",
+      "blobSha": "6ec9c1b50d568ccd2d386250a70bb5a35cf800c8",
       "exports": [
         "BaoToken",
         "BaoReadRequest",
@@ -115,6 +115,6 @@
   "interpretation": "Historical blobSha values record earlier source observations and do not freeze future implementations. Current verification checks registered module ownership, paths and observed source identifiers against committed checkout bytes, and emits actual sourceSha, sourceTree and per-file blobSha alongside historicalBlobSha. Lane A rows override the corresponding general rows. Source identity proves neither complete operation coverage nor production callers, activation, external effects, independent acceptance, promotion or release.",
   "sourceCodeCommitRole": "provenance_only_non_authoritative",
   "candidateBinding": "runtime_head_tree_and_source_blob_receipt",
-  "sourceObservationDigest": "d616f71af56404dc1f8b59320d5055c13ef08715e20e79ffd41ddc3d5966f9d8",
+  "sourceObservationDigest": "6e853492921dd7186017d00cae037951b0652df85dc4aac47aece08e608ad939",
   "blobShaRole": "historical_observation_only"
 }

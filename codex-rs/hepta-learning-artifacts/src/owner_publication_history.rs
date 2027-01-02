@@ -183,7 +183,7 @@ impl LearningArtifactOwnerHost {
                 if existing != bytes {
                     return Err(Error::IdentityConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 sync_owner_directory(&directory)?;
                 if let Some(orphan) = orphan {
                     fs::remove_file(orphan)?;
@@ -223,7 +223,7 @@ impl LearningArtifactOwnerHost {
         // copy fallback can turn a partial formal file into a published history.
         fs::hard_link(&temporary, &path)?;
         verify_history_file(&file, &path)?;
-        sync_recovered_owner_file(&file)?;
+        sync_recovered_owner_file(&file, &path)?;
         sync_owner_directory(&directory)?;
         let (_, published) = open_history_record(&path)?;
         if published != bytes {

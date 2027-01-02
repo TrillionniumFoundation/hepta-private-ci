@@ -1,0 +1,1279 @@
+{
+  "schema": "hepta.copy-task-alignment-readback.v1",
+  "scope": "read-only original source/receipt inspection and exact field comparisons; proposal A/B not executed",
+  "source_freezes": {
+    "rank8": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4",
+    "r5": "d21d06dd8e0566665b39b7b80226b746db402a0b6934236b199a42dd4c6830b8"
+  },
+  "original_commits": {
+    "selector": "1eae859c89457baaaa51ecaa8a1913b37c08a3ee",
+    "training": "82655405824dbd8bd56d55fd86ae0d11ae35d849"
+  },
+  "work": {
+    "model_calls": 0,
+    "scoring_calls": 0,
+    "fit_calls": 0,
+    "inverse_solves": 0,
+    "scientific_executions": 0,
+    "saved_receipt_checks": 44,
+    "source_identity_checks": 16,
+    "original_output_payloads_retrieved": 0
+  },
+  "source_pins": [
+    {
+      "bytes": 7533,
+      "frozen_match": true,
+      "lines": 143,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py",
+      "scope": "rank8_e470",
+      "sha256": "d4067bb522a4633dd9835bb40ab6fbc6b56c4690670161dff5cccee470c7ef9a",
+      "computed_git_blob_identity": "16d37c800fdb93aa09703ae37960de7023913f0e",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "bytes": 8586,
+      "frozen_match": true,
+      "lines": 190,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py",
+      "scope": "rank8_e470",
+      "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8",
+      "computed_git_blob_identity": "77a119db5359172231959ec154464404a806fa60",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "bytes": 2103,
+      "frozen_match": true,
+      "lines": 38,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py",
+      "scope": "rank8_e470",
+      "sha256": "b9ff6832aaab6ef677e87b95771ba72f295b571d1348559d27b5a4a6b8f305d4",
+      "computed_git_blob_identity": "bfcf27c87700871db07e5e018c441f1a3f041ee8",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "bytes": 5709,
+      "frozen_match": true,
+      "lines": 130,
+      "path": "research/ndu_portfolio_continuation_20261229/analytic_speech_readout_20270101/readout_math.py",
+      "scope": "rank8_e470",
+      "sha256": "b2b6146d90382a54464cedd4c77fa161d554a383ff607e5b87635e2bf2fa8d48",
+      "computed_git_blob_identity": "0987ba4c341b158a44becfc67d53346259abd2fb",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "bytes": 25098,
+      "frozen_match": true,
+      "lines": 429,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/run_rank8.py",
+      "scope": "rank8_e470",
+      "sha256": "4d3537d074197b23b3bd4eff975f121ae858f3464d73c2de61720c48122bc175",
+      "computed_git_blob_identity": "469335026b89f742590dc349b6cd3175c13ebbb9",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "bytes": 3836,
+      "lines": 84,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/known_image_copy.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "e2a97a92bfa553173d7d2de96d3139f3160ac0ad484b536b1d302c48eafd60bb",
+      "computed_git_blob_identity": "731ba4fed53bdb4655a8e8eb3414fd86fe79455c",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "731ba4fed53bdb4655a8e8eb3414fd86fe79455c"
+    },
+    {
+      "bytes": 6143,
+      "lines": 137,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/portfolio_catalog.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "a943a34a6451c0b7bdc53d6fd80fdbe24c358759c90c5f2805716da9f99b4d66",
+      "computed_git_blob_identity": "a8d50d808b3216cb0cc8aa008941bdac75028d02",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "a8d50d808b3216cb0cc8aa008941bdac75028d02"
+    },
+    {
+      "bytes": 4102,
+      "lines": 77,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/fixed_dispatch.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "23b4bc51cec804520a57b83e6ca98c17040f94c2a50f937581becbf5132bff96",
+      "computed_git_blob_identity": "69290c0990fb3da52cc7606bca4ee093a5a694c5",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "69290c0990fb3da52cc7606bca4ee093a5a694c5"
+    },
+    {
+      "bytes": 3208,
+      "lines": 59,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/joint_dispatch.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "4e5c57f0062da2ea8efdb79d2c54f26365e047f952e996ec66bb03e1be226939",
+      "computed_git_blob_identity": "d3ab74ad98604071d0365cb05f53d63618a79d58",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "d3ab74ad98604071d0365cb05f53d63618a79d58"
+    },
+    {
+      "bytes": 8032,
+      "lines": 122,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_data_v1/policy_inputs.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "b594b4e41ed14980ca8c1b1bc134015d11f586d74e579032c32c6fa53b221a77",
+      "computed_git_blob_identity": "ec59e142d7fb80f9e50eb394f66a0b0d26e1e52e",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "ec59e142d7fb80f9e50eb394f66a0b0d26e1e52e"
+    },
+    {
+      "bytes": 4798,
+      "lines": 75,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_data_v1/score_core.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "0835dc5b9b9527a14ea66833dff16f6abf968c9445da40219933e0be061852b2",
+      "computed_git_blob_identity": "e02cce6d5cdbbc12ce08af4d25534945ab39d1fb",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "e02cce6d5cdbbc12ce08af4d25534945ab39d1fb"
+    },
+    {
+      "bytes": 7204,
+      "lines": 160,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_selector_v1/return_contract.py",
+      "r5_frozen_match": true,
+      "scope": "selector_actual_at_1eae859",
+      "sha256": "d8a6cd3e6695cdcb01eebb0aae8f9820950206027f6acf507d895a16cf04dd69",
+      "computed_git_blob_identity": "61e3b7c1e0f3b698862a1c97bda5d8a6ebc21b34",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "61e3b7c1e0f3b698862a1c97bda5d8a6ebc21b34"
+    },
+    {
+      "bytes": 5838,
+      "lines": 110,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_critic_contract_v1/task_contract.py",
+      "r5_frozen_match": true,
+      "scope": "r5_d21d06",
+      "sha256": "1019fab1c8d2f85b5aaedc07b468022944007629f787532609a9a11d554da2ae",
+      "computed_git_blob_identity": "a0ee0fcb7584b131bc937ce537a5274edc4bff92",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "bytes": 14145,
+      "lines": 262,
+      "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/response_contract.py",
+      "r5_frozen_match": true,
+      "scope": "r5_d21d06",
+      "sha256": "b00e96c8cb87094e415ad091f215fdb126368b185491cfbcf4c03ea4a0d749d8",
+      "computed_git_blob_identity": "4491a03ccbe23fff6d5d2381214ceb5f4805dd7d",
+      "git_identity_method": "git-blob framing of original local source bytes"
+    },
+    {
+      "scope": "selector_actual_at_1eae859",
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_joint_v1/context_contract.py",
+      "bytes": 4704,
+      "sha256": "57be4bb1fac10c56fd02a0fdc0f0d6605dbca3cae37076eca9dfdaa16e78b532",
+      "lines": 96,
+      "r5_frozen_match": true,
+      "read_range": [
+        17,
+        65
+      ],
+      "computed_git_blob_identity": "c80114044e1302e58a7446fe46427c392e378022",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "c80114044e1302e58a7446fe46427c392e378022"
+    },
+    {
+      "scope": "selector_actual_at_1eae859",
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_conditional_data_v1/bank_contract.py",
+      "bytes": 7072,
+      "sha256": "c4a98dede956e318f91f5ef1021b225c882fc3b686ae8baeb3bca9413d3c8c12",
+      "lines": 207,
+      "r5_frozen_match": true,
+      "read_range": [
+        151,
+        163
+      ],
+      "computed_git_blob_identity": "47734fd3fbf0f7cc0897b6121c95c6068aeb1785",
+      "git_identity_method": "git-blob framing of original local source bytes",
+      "observed_fixed_tree_blob": "47734fd3fbf0f7cc0897b6121c95c6068aeb1785"
+    }
+  ],
+  "baseline_original": {
+    "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/actual/results/BASELINES.json",
+    "blob": "e09d4a18cc587c7fe32f11172693d5da0b10e722",
+    "bytes": 36854,
+    "sha256": "fc82b1ecb7f7d22e7d48c6f7cf22ce54ddec7fe29aea493a911729347a78e5b5",
+    "target_copy_upper_bound": {
+      "common_ndu_objective": {
+        "atoms": 128,
+        "beta": 0.1,
+        "denominator": 1.0187977861496933,
+        "fixed_task_probability_image": 0.5,
+        "fixed_task_probability_speech": 0.5,
+        "mean": -0.25,
+        "rhs": -0.25,
+        "scale": 1,
+        "value": -0.24524399808614883,
+        "variance": 0
+      },
+      "constant_distribution_scalar_reused_across_splits": true,
+      "meaning": "Identity reconstruction without a bottleneck; not a learned-model result.",
+      "neural_calls": 0,
+      "per_example_mse": 0
+    }
+  },
+  "actual_original_pins": [
+    {
+      "path": "results/0_known_image_copy_and_video/RESULT.json",
+      "blob": "7e88f5d04f0ad54fab83bf98f687f0bdc7b12bef",
+      "bytes": 12873,
+      "sha256": "b77aa4ef6b6ffa9ca98dd80b4bb7f4b8d193e9bd5dbd4711a9834ec40538bc5d"
+    },
+    {
+      "path": "results/0_ndu/RESULT.json",
+      "blob": "14156029757053fe3fca7b7f1bf5713f3bed9d23",
+      "bytes": 31316,
+      "sha256": "a2db9248873004cc026c6420fbb80e3a1a92a5bc5acfe2835102d7ccb105fa44"
+    },
+    {
+      "path": "results/0_original_full_parallel/RESULT.json",
+      "blob": "ffa543868ce461f41e6695738917e6e3e84151ef",
+      "bytes": 12862,
+      "sha256": "e434e8cb192e599256dd8cc0d098f78a4299c8e248edd0bd619ca8e3fe0249c7"
+    },
+    {
+      "path": "results/1_known_image_copy_and_video/RESULT.json",
+      "blob": "73af008ecf4d83e94a87ee377e019e72b1a210fb",
+      "bytes": 12898,
+      "sha256": "457f7dbb97c13965675021df35c22f650b5ee06b84e8f12811d471d478352164"
+    },
+    {
+      "path": "results/1_ndu/RESULT.json",
+      "blob": "2add3f5f78d3ef91e76d919259e493c39a1b6071",
+      "bytes": 31364,
+      "sha256": "55d607dcb406c964ac16975e511b965670f9ec0163eb71386445ccb72f88d775"
+    },
+    {
+      "path": "results/1_original_full_parallel/RESULT.json",
+      "blob": "d5562817629e2c2f09039ae180bfa82aac516f45",
+      "bytes": 12889,
+      "sha256": "74a7c49169ef40d6556a5c63a23f2793206310230a5b83015b6a82054c34a170"
+    },
+    {
+      "path": "results/2_known_image_copy_and_video/RESULT.json",
+      "blob": "fdf74560640d14f1cc997be824862aef84fcf841",
+      "bytes": 12887,
+      "sha256": "451a8af0d612e392076bdb2a31ea5d01f593039315c83ee0ed030904e5cfae8a"
+    },
+    {
+      "path": "results/2_ndu/RESULT.json",
+      "blob": "179390e8ba4795184d1bfb3ade8ea7bac393ba24",
+      "bytes": 29875,
+      "sha256": "293e65d77fa1a304bf9ff397d889d120a339e6fcf844c02720d8dcd816923493"
+    },
+    {
+      "path": "results/2_original_full_parallel/RESULT.json",
+      "blob": "3c38cba4e5fb611aa818877a5708e34704be6443",
+      "bytes": 12878,
+      "sha256": "5e2757564d5017a3d3d764e2e7dcd063137dd39d5ab1f0cb5593ea263449afeb"
+    },
+    {
+      "path": "results/3_known_image_copy_and_video/RESULT.json",
+      "blob": "4abe98b5b159a7503b6e83333e5268184649a535",
+      "bytes": 12897,
+      "sha256": "a791f64438760125a7ec4acd78f5b6c3cb349987295b361320ac42dccc43542a"
+    },
+    {
+      "path": "results/3_ndu/RESULT.json",
+      "blob": "7b552810738dd96de6c32b6ac29bfaf8ce375f2d",
+      "bytes": 31279,
+      "sha256": "cdbc8cffd635488479ee9cf569b29279d7bee263135f083517232ab8a7060eac"
+    },
+    {
+      "path": "results/3_original_full_parallel/RESULT.json",
+      "blob": "51b2b295832a84a9b1236e3cd4f8c98652b8ab60",
+      "bytes": 12888,
+      "sha256": "69cc3d25ae554a99140b5b6520830c49b7bfb8d726d6bafc809141b6b1c49860"
+    },
+    {
+      "path": "results/QUALIFICATION.json",
+      "blob": "573ddbb98bcea3a44da729fa49b2355ff2b6134d",
+      "bytes": 105414,
+      "sha256": "3d6c05867be0b2b24fdfcba90adc19715ab2550786cfd78bc5ea29b166f81a07"
+    },
+    {
+      "path": "results/TERMINAL_AUDIT.json",
+      "blob": "40021ae1a04382b19f4de3a0ceae8c32e8642031",
+      "bytes": 207135,
+      "sha256": "3470eb2bcace1656e6a41865801fb213c88f91f7704bc2dd4fae219df06bf46a"
+    }
+  ],
+  "actual": {
+    "checks": [
+      {
+        "name": "0.complete",
+        "passed": true
+      },
+      {
+        "name": "0.same_request",
+        "passed": true
+      },
+      {
+        "name": "0.no_future_policy_reads",
+        "passed": true
+      },
+      {
+        "name": "0.copy_image_loss_zero_word",
+        "passed": true
+      },
+      {
+        "name": "0.video_loss_words_identical",
+        "passed": true
+      },
+      {
+        "name": "0.video_output_sha_identical",
+        "passed": true
+      },
+      {
+        "name": "0.copy_costs",
+        "passed": true
+      },
+      {
+        "name": "0.neural_costs",
+        "passed": true
+      },
+      {
+        "name": "0.all_fees_nonnegative",
+        "passed": true
+      },
+      {
+        "name": "0.copy_final_actions",
+        "passed": true
+      },
+      {
+        "name": "0.negative_original_advantages",
+        "passed": true
+      },
+      {
+        "name": "1.complete",
+        "passed": true
+      },
+      {
+        "name": "1.same_request",
+        "passed": true
+      },
+      {
+        "name": "1.no_future_policy_reads",
+        "passed": true
+      },
+      {
+        "name": "1.copy_image_loss_zero_word",
+        "passed": true
+      },
+      {
+        "name": "1.video_loss_words_identical",
+        "passed": true
+      },
+      {
+        "name": "1.video_output_sha_identical",
+        "passed": true
+      },
+      {
+        "name": "1.copy_costs",
+        "passed": true
+      },
+      {
+        "name": "1.neural_costs",
+        "passed": true
+      },
+      {
+        "name": "1.all_fees_nonnegative",
+        "passed": true
+      },
+      {
+        "name": "1.copy_final_actions",
+        "passed": true
+      },
+      {
+        "name": "1.negative_original_advantages",
+        "passed": true
+      },
+      {
+        "name": "2.complete",
+        "passed": true
+      },
+      {
+        "name": "2.same_request",
+        "passed": true
+      },
+      {
+        "name": "2.no_future_policy_reads",
+        "passed": true
+      },
+      {
+        "name": "2.copy_image_loss_zero_word",
+        "passed": true
+      },
+      {
+        "name": "2.video_loss_words_identical",
+        "passed": true
+      },
+      {
+        "name": "2.video_output_sha_identical",
+        "passed": true
+      },
+      {
+        "name": "2.copy_costs",
+        "passed": true
+      },
+      {
+        "name": "2.neural_costs",
+        "passed": true
+      },
+      {
+        "name": "2.all_fees_nonnegative",
+        "passed": true
+      },
+      {
+        "name": "2.copy_final_actions",
+        "passed": true
+      },
+      {
+        "name": "2.negative_original_advantages",
+        "passed": true
+      },
+      {
+        "name": "3.complete",
+        "passed": true
+      },
+      {
+        "name": "3.same_request",
+        "passed": true
+      },
+      {
+        "name": "3.no_future_policy_reads",
+        "passed": true
+      },
+      {
+        "name": "3.copy_image_loss_zero_word",
+        "passed": true
+      },
+      {
+        "name": "3.video_loss_words_identical",
+        "passed": true
+      },
+      {
+        "name": "3.video_output_sha_identical",
+        "passed": true
+      },
+      {
+        "name": "3.copy_costs",
+        "passed": true
+      },
+      {
+        "name": "3.neural_costs",
+        "passed": true
+      },
+      {
+        "name": "3.all_fees_nonnegative",
+        "passed": true
+      },
+      {
+        "name": "3.copy_final_actions",
+        "passed": true
+      },
+      {
+        "name": "3.negative_original_advantages",
+        "passed": true
+      }
+    ],
+    "rows": [
+      {
+        "request_id": "davis:train:bear:w0000",
+        "image_loss_words": {
+          "copy": "0000000000000000",
+          "neural": "3fa0e70f67b18410"
+        },
+        "video_loss_words": [
+          "3f234919f07f88a5",
+          "3f4360f3020577b6",
+          "3f55aca6c8ee262b",
+          "3f629bceeca71e4c"
+        ],
+        "values": {
+          "copy": {
+            "estimated": "-0.004467461768218701909977454325516293750114864439484933938296878549151316374789505573243809369847362738",
+            "ex_post": "-0.003914553033262477914843824779970332581799058056429334481538136174536406433449083552077657275505205282"
+          },
+          "ndu": {
+            "estimated": "-0.01949242463686887859565171894087687547177437042037373648648164043362705473664436645301523411494605000",
+            "ex_post": "-0.01829781324748262220571857802645587591026183766352291273109059065944899440139007138288231859437936860"
+          },
+          "full_parallel": {
+            "estimated": "-0.01945355352480410407980814359423359701317154518696909485197510447897328624230792627447678098234354282",
+            "ex_post": "-0.01825894279202210378431999449242368017885372541245889101316785009896035874528404751114514443877235340"
+          }
+        },
+        "comparison": {
+          "best_reference": "known_image_copy_and_video",
+          "development_observation": true,
+          "estimated_setup_advantage_decimal": "-0.01502496286865017668567426461536058172165950598088880254818476188447573836185486087977142474509868726",
+          "ex_post_advantage_decimal": "-0.01438326021422014429087475324648554332846277960709357824955245448491258796794098783080466131887416332",
+          "positive_advantage_required": false,
+          "request_id": "davis:train:bear:w0000"
+        },
+        "observed_trajectory": [
+          {
+            "policy": "known_image_copy_and_video",
+            "physical": {
+              "dense_macs": 2193408,
+              "events": 448,
+              "neural_calls": 8
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              11050880,
+              3748000,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 37936960,
+            "used_operations": 20,
+            "host_whole_case_seconds": 0.14197034999961033,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "ndu",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1411036,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3916640
+            ],
+            "total_declared_ticks": 43856316,
+            "used_operations": 24,
+            "host_whole_case_seconds": 0.37139051999838557,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "original_full_parallel",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 43445280,
+            "used_operations": 21,
+            "host_whole_case_seconds": 0.149071849999018,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          }
+        ],
+        "copy_output_manifest": {
+          "bytes": 52288,
+          "entries": [
+            {
+              "bytes": 3136,
+              "encoding": "float32-little-endian-C",
+              "frame": 3,
+              "kind": "image",
+              "offset": 0,
+              "sha256": "55053b0b927869282e8fb55feb8c440308787f91722fa0272209b31042f5449f",
+              "shape": [
+                1,
+                28,
+                28
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 4,
+              "kind": "video",
+              "offset": 3136,
+              "sha256": "66f591ca7e0f09b7ad7fec8fa63067d054aafb655bec51506b81518cf4e76827",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 5,
+              "kind": "video",
+              "offset": 15424,
+              "sha256": "a36e3bd0deef62eb70f6d15ad135f1a5a5b99edb6308829dc9022e28f7876bc1",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 6,
+              "kind": "video",
+              "offset": 27712,
+              "sha256": "096dbc9d1efaae301751fc822d20048ce95d0cedfc013152f448e7640fd8927a",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 7,
+              "kind": "video",
+              "offset": 40000,
+              "sha256": "efea45999607ada94636bc7a6c1143f5922114c0e91cab09c351775273182a42",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "sha256": "046996c0f2511ffcfe8ce2e4a6bb9f6184c420f9a22bb25fc1b1f6213717f503"
+        }
+      },
+      {
+        "request_id": "davis:validation:blackswan:w0000",
+        "image_loss_words": {
+          "copy": "0000000000000000",
+          "neural": "3faf35f3366df29a"
+        },
+        "video_loss_words": [
+          "3f34a3d7ef8ab823",
+          "3f4e93bec3a8a697",
+          "3f5cb102d1424c77",
+          "3f65e1e416f79d64"
+        ],
+        "values": {
+          "copy": {
+            "estimated": "-0.004417198243235720622887813152944144882718157750068021807387024386893621543557200424554955258685608054",
+            "ex_post": "-0.004054459574109907534578296104427539905784968298984485376732363262535564036047247213776613753959715770"
+          },
+          "ndu": {
+            "estimated": "-0.01938385170846239082157811386142433509982284494471893534521049999582762872746423572495885966006774554",
+            "ex_post": "-0.03014202894590172601651310454208323778015338076302217575991114115454400983319401406040083375291465386"
+          },
+          "full_parallel": {
+            "estimated": "-0.01934495124152990678680066401257607445462782311598568760371948991648470795696421211202408894201212238",
+            "ex_post": "-0.03010312256505576029119932120421179385253046109765318790649786930657787751884375170799969610933842700"
+          }
+        },
+        "comparison": {
+          "best_reference": "known_image_copy_and_video",
+          "development_observation": true,
+          "estimated_setup_advantage_decimal": "-0.01496665346522667019869030070848019021710468719465091353782347560893400718390703530040390440138213749",
+          "ex_post_advantage_decimal": "-0.02608756937179181848193480843765569787436841246403769038317877789200844579714676684662421999895493809",
+          "positive_advantage_required": false,
+          "request_id": "davis:validation:blackswan:w0000"
+        },
+        "observed_trajectory": [
+          {
+            "policy": "known_image_copy_and_video",
+            "physical": {
+              "dense_macs": 2193408,
+              "events": 448,
+              "neural_calls": 8
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              11050880,
+              3748000,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 37936960,
+            "used_operations": 20,
+            "host_whole_case_seconds": 0.15048514200316276,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "ndu",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1411336,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3916640
+            ],
+            "total_declared_ticks": 43856616,
+            "used_operations": 24,
+            "host_whole_case_seconds": 0.3198969090008177,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "original_full_parallel",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 43445280,
+            "used_operations": 21,
+            "host_whole_case_seconds": 0.15926662100537214,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          }
+        ],
+        "copy_output_manifest": {
+          "bytes": 52288,
+          "entries": [
+            {
+              "bytes": 3136,
+              "encoding": "float32-little-endian-C",
+              "frame": 3,
+              "kind": "image",
+              "offset": 0,
+              "sha256": "e6405c8fbd265aa64f8443bf6545166ff454a3a8688c07694fc6283f92b24da4",
+              "shape": [
+                1,
+                28,
+                28
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 4,
+              "kind": "video",
+              "offset": 3136,
+              "sha256": "c7c179cd32e3d5d3f263609fc9acd9197cdf96d4c07916e5001564bc40777551",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 5,
+              "kind": "video",
+              "offset": 15424,
+              "sha256": "0b444c6a95545919acc3acf86bee8c944e03322f63a55e7face3de705ece04b8",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 6,
+              "kind": "video",
+              "offset": 27712,
+              "sha256": "9afe19ff3d2a0edc1ec4ccc828bdadb9839b3efe0d465db9068257e19e56b5d1",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 7,
+              "kind": "video",
+              "offset": 40000,
+              "sha256": "d667b566287f8938b67dc1b9106a1ab8c4c49af2fd4659070df8d3276848c6a6",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "sha256": "37dda0a07e6422390581a413475ca27bf00bb64fdfeb6f18d95e5f53580703ce"
+        }
+      },
+      {
+        "request_id": "davis:test:bmx-trees:w0000",
+        "image_loss_words": {
+          "copy": "0000000000000000",
+          "neural": "3fa83a2ef1dbcf6b"
+        },
+        "video_loss_words": [
+          "3f804f60897358b9",
+          "3f920ca32787353d",
+          "3f94eb70a723f8c9",
+          "3f9723ffe12a1ae9"
+        ],
+        "values": {
+          "copy": {
+            "estimated": "-0.01100744048706802641109773539609347708865305281251217508323866744050935208005272142473425807277501500",
+            "ex_post": "-0.01064016788778361575817533316062094219698569440031208602916034072633427840673753635504752705610647984"
+          },
+          "ndu": {
+            "estimated": "-0.02371622588328713422999630400504608058701713348917746339561642399945316115883426205468379181890955486",
+            "ex_post": "-0.03102038015070273503783890027393756659254021265284597770523223938032839225475693386006663963860219630"
+          },
+          "full_parallel": {
+            "estimated": "-0.02367761757847424884894297888839525399472406478169231869082299373857881800398297561994830447399050394",
+            "ex_post": "-0.03098176784152048315841772878309273120107946859284322260808473878590955975650810340303246266371686810"
+          }
+        },
+        "comparison": {
+          "best_reference": "known_image_copy_and_video",
+          "development_observation": true,
+          "estimated_setup_advantage_decimal": "-0.01270878539621910781889856860895260349836408067666528831237775655894380907878154062994953374613453986",
+          "ex_post_advantage_decimal": "-0.02038021226291911927966356711331662439555451825253389167607189865399411384801939750501911258249571646",
+          "positive_advantage_required": false,
+          "request_id": "davis:test:bmx-trees:w0000"
+        },
+        "observed_trajectory": [
+          {
+            "policy": "known_image_copy_and_video",
+            "physical": {
+              "dense_macs": 2193408,
+              "events": 448,
+              "neural_calls": 8
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              11050880,
+              3748000,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 37936960,
+            "used_operations": 20,
+            "host_whole_case_seconds": 0.13978254300309345,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "ndu",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1408332,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3916640
+            ],
+            "total_declared_ticks": 43853612,
+            "used_operations": 24,
+            "host_whole_case_seconds": 0.3171508599916706,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "original_full_parallel",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 43445280,
+            "used_operations": 21,
+            "host_whole_case_seconds": 0.14722157499636523,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          }
+        ],
+        "copy_output_manifest": {
+          "bytes": 52288,
+          "entries": [
+            {
+              "bytes": 3136,
+              "encoding": "float32-little-endian-C",
+              "frame": 3,
+              "kind": "image",
+              "offset": 0,
+              "sha256": "544c35a316fba1772234e05d9414167fc5181986d40869eb6210b4518ba43529",
+              "shape": [
+                1,
+                28,
+                28
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 4,
+              "kind": "video",
+              "offset": 3136,
+              "sha256": "0e2a9ae1fbcb3bd63bd162dc0872e1a00ecf36c38b1addbdb6326fdd04cac49d",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 5,
+              "kind": "video",
+              "offset": 15424,
+              "sha256": "112c4a4a7185f906a333b6c6a9eeb06bd68eafe4fe96906c6ee6c65997a19b00",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 6,
+              "kind": "video",
+              "offset": 27712,
+              "sha256": "7a922a39748765875822113e35e80a852585bf3cf2be38015e3a9a528455e632",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 7,
+              "kind": "video",
+              "offset": 40000,
+              "sha256": "28f041713f40dc73b27ddf74bfea1764c78af50e4105c10380806cf244014629",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "sha256": "c166a02db77167c739af14a0608ad451d4ddadef59b2764cd7e83b254d16151e"
+        }
+      },
+      {
+        "request_id": "davis:test:scooter-black:w0000",
+        "image_loss_words": {
+          "copy": "0000000000000000",
+          "neural": "3fa3fe7df45f1544"
+        },
+        "video_loss_words": [
+          "3f50c329bede6091",
+          "3f6c8616163d7e19",
+          "3f7a664856d55dc9",
+          "3f837e037443d42f"
+        ],
+        "values": {
+          "copy": {
+            "estimated": "-0.004311870080124971797264853835639965590779175025935745985363420282452939706959656809225552956967425864",
+            "ex_post": "-0.005602416014862178227323259703329322668543040512432712089986262455171659493171298469225676744259672685"
+          },
+          "ndu": {
+            "estimated": "-0.02917958864849001689861919806548138933173374877590277950166948475667772357819404179530769537896585984",
+            "ex_post": "-0.02251524115497553766778894710660670042021527951635247840640791018614022686272637335155693972400221898"
+          },
+          "full_parallel": {
+            "estimated": "-0.02914080202930429313810205744414936668406248595884638871724623335987189929431477442942702438968288058",
+            "ex_post": "-0.02247645819529299606843135693596529294820906028858870297569643135804005284624619216407093688860004920"
+          }
+        },
+        "comparison": {
+          "best_reference": "known_image_copy_and_video",
+          "development_observation": true,
+          "estimated_setup_advantage_decimal": "-0.02486771856836504510135434422984142374095457374996703351630606447422478387123438498608214242199843398",
+          "ex_post_advantage_decimal": "-0.01691282514011335944046568740327737775167223900391976631642164773096856736955507488233126297974254630",
+          "positive_advantage_required": false,
+          "request_id": "davis:test:scooter-black:w0000"
+        },
+        "observed_trajectory": [
+          {
+            "policy": "known_image_copy_and_video",
+            "physical": {
+              "dense_macs": 2193408,
+              "events": 448,
+              "neural_calls": 8
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              11050880,
+              3748000,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 37936960,
+            "used_operations": 20,
+            "host_whole_case_seconds": 0.1475811470008921,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "ndu",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1410120,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3916640
+            ],
+            "total_declared_ticks": 43855400,
+            "used_operations": 24,
+            "host_whole_case_seconds": 0.3226722380059073,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          },
+          {
+            "policy": "original_full_parallel",
+            "physical": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10
+            },
+            "output_bytes": 52288,
+            "setup_fee_ticks": 1100000,
+            "stage_fee_ticks": [
+              14975520,
+              5331680,
+              3662720,
+              3616640,
+              3662720,
+              3616640,
+              3662720,
+              3816640
+            ],
+            "total_declared_ticks": 43445280,
+            "used_operations": 21,
+            "host_whole_case_seconds": 0.1468848360091215,
+            "copy_is_separate_reference": "fixed canonical prefix plans; copy is a separately legal known-past reference"
+          }
+        ],
+        "copy_output_manifest": {
+          "bytes": 52288,
+          "entries": [
+            {
+              "bytes": 3136,
+              "encoding": "float32-little-endian-C",
+              "frame": 3,
+              "kind": "image",
+              "offset": 0,
+              "sha256": "e185883a223beb722ae4663993c7efb1c18f0b61d98fea794131683e79b258b5",
+              "shape": [
+                1,
+                28,
+                28
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 4,
+              "kind": "video",
+              "offset": 3136,
+              "sha256": "f19f027aa36a6cc503f320cdbb2940f11f323410340cf731ab07aa4a8f906f97",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 5,
+              "kind": "video",
+              "offset": 15424,
+              "sha256": "2e62451605810cdf8a3e80fc3d4286c81025bd163257042f598095c27371a263",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 6,
+              "kind": "video",
+              "offset": 27712,
+              "sha256": "24af2033cb36f78e809d955c8c849e2f9059fd8843c56f6bc77a7f9396a933d6",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            },
+            {
+              "bytes": 12288,
+              "encoding": "float32-little-endian-C",
+              "frame": 7,
+              "kind": "video",
+              "offset": 40000,
+              "sha256": "0249abc3675c75511ab86f3ed76221b8c2fca6ccaf271abf025f58a3535ac382",
+              "shape": [
+                1,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "sha256": "4240edb6fbdae48bde1f64beabc90716ea47d0aa5095a943ac487573c3e46dea"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Original output hashes and scores are recorded by the original execution/scorer; this readback did not retrieve private outputs.bin or score any target.",
+    "Static identity upper bound changes both modalities and is not an admitted e470 speech-only head.",
+    "Original conditional selector copy baseline is outside the ten selectable plans and was not selected by that catalog.",
+    "Historical Decimal point values and source receipts do not certify a conditional law or transfer numerical/economic results to R4/R5.",
+    "New A/B specifications do not restore the eleven missing R5 inputs, do not alter frozen science, and are not scientific executions."
+  ],
+  "proposals": {
+    "A": {
+      "status": "design_only",
+      "image_modes": [
+        "omit",
+        "neural",
+        "known_copy"
+      ],
+      "video_prefixes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "plans": 15,
+      "new_copy_plans": 5,
+      "old_all_plan_root_structure_if_reused": 121
+    },
+    "B": {
+      "status": "design_only",
+      "information_cutoff": "after frame3",
+      "image_target_frame": 4,
+      "video_target_frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "image_modes": [
+        "omit",
+        "original_neural",
+        "past_image_persistence"
+      ],
+      "video_modes": [
+        "omit",
+        "neural_prefix1..4",
+        "past_rgb_persistence_prefix1..4"
+      ],
+      "plans": 27,
+      "shared_semantic_all_modal_claim": false
+    }
+  }
+}

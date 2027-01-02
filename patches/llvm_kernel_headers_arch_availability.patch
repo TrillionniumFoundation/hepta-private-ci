@@ -1,0 +1,59 @@
+diff --git a/kernel/extension/kernel_headers.bzl b/kernel/extension/kernel_headers.bzl
+--- a/kernel/extension/kernel_headers.bzl
++++ b/kernel/extension/kernel_headers.bzl
+@@ -63,6 +63,12 @@
+ 
+     lines.append("}")
+     lines.append("")
++    lines.append("LINUX_KERNEL_AVAILABLE_ARCHS = {")
++    for version in sorted(decoded_index.keys(), reverse = True):
++        archs = sorted([arch for arch in decoded_index[version].keys() if arch in _SUPPORTED_ARCHS])
++        lines.append('    "{}": {},'.format(version, repr(archs)))
++    lines.append("}")
++    lines.append("")
+ 
+     return "\n".join(lines)
+ 
+diff --git a/kernel/extension/make_select_kernel_headers_repository_target.bzl b/kernel/extension/make_select_kernel_headers_repository_target.bzl
+--- a/kernel/extension/make_select_kernel_headers_repository_target.bzl
++++ b/kernel/extension/make_select_kernel_headers_repository_target.bzl
+@@ -1,4 +1,4 @@
+-load("@kernel_headers//:linux_kernel_version_map.bzl", "LINUX_KERNEL_VERSION_MAP")
++load("@kernel_headers//:linux_kernel_version_map.bzl", "LINUX_KERNEL_AVAILABLE_ARCHS", "LINUX_KERNEL_VERSION_MAP")
+ load("//constraints/kernel/linux:linux_kernel_versions.bzl", "LINUX_KERNEL_VERSIONS")
+ load("//constraints/libc:libc_versions.bzl", "LIBCS")
+ load("//platforms:common.bzl", "LIBC_SUPPORTED_TARGETS")
+@@ -25,10 +25,15 @@
+     selection = {}
+     full_kernel_version = _linux_kernel_headers_version(kernel_version)
+     for (target_os, target_arch) in LIBC_SUPPORTED_TARGETS:
++        if arch_to_kernel_arch(target_arch) not in LINUX_KERNEL_AVAILABLE_ARCHS.get(full_kernel_version, []):
++            continue
+         apparent_target = _kernel_headers_repository_target(target_arch, full_kernel_version, bazel_target)
+         selection["@llvm//platforms/config:{}_{}".format(target_os, target_arch)] = apparent_target
+ 
+-    return select(selection)
++    return select(
++        selection,
++        no_match_error = "Linux kernel headers {} are unavailable for the selected target architecture".format(full_kernel_version),
++    )
+ 
+ def _make_select_kernel_headers_repository_target_from_libc(bazel_target):
+     """Select the right kernel headers repository based on the target architecture and libc version."""
+@@ -36,10 +41,15 @@
+     for (target_os, target_arch) in LIBC_SUPPORTED_TARGETS:
+         for libc_version in LIBCS + ["unconstrained"]:
+             kernel_version = LIBC_KERNEL_VERSIONS[libc_version]
++            if arch_to_kernel_arch(target_arch) not in LINUX_KERNEL_AVAILABLE_ARCHS.get(kernel_version, []):
++                continue
+             apparent_target = _kernel_headers_repository_target(target_arch, kernel_version, bazel_target)
+             selection["@llvm//platforms/config:{}_{}_{}".format(target_os, target_arch, libc_version)] = apparent_target
+ 
+-    return select(selection)
++    return select(
++        selection,
++        no_match_error = "Linux kernel headers are unavailable for the selected target architecture and libc version",
++    )
+ 
+ def _make_select_kernel_headers_repository_target_from_linux_kernel(bazel_target):
+     """Select explicit Linux kernel constraints, falling back to the libc-derived default."""

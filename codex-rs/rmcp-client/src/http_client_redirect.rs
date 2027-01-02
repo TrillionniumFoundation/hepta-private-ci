@@ -178,6 +178,32 @@ impl SameOriginRedirectHttpClient {
 }
 
 impl HttpClient for SameOriginRedirectHttpClient {
+    fn supports_single_attempt_requests(&self) -> bool {
+        self.inner.supports_single_attempt_requests()
+    }
+
+    fn http_request_stream_once(
+        &self,
+        params: HttpRequestParams,
+    ) -> BoxFuture<'_, Result<(HttpRequestResponse, HttpResponseBodyStream), ExecServerError>> {
+        async move {
+            if params.redirect_policy != HttpRedirectPolicy::Stop {
+                return Err(ExecServerError::Protocol(
+                    "single-attempt HTTP requests must disable redirects".to_string(),
+                ));
+            }
+            if !self.inner.supports_single_attempt_requests() {
+                return Err(ExecServerError::Protocol(
+                    "HTTP transport does not support single-attempt requests".to_string(),
+                ));
+            }
+            // Keep the exact original transport and credentials. Never enter
+            // the redirect loop or fall back to an ordinary HTTP request.
+            self.inner.http_request_stream_once(params).await
+        }
+        .boxed()
+    }
+
     fn http_request(
         &self,
         mut params: HttpRequestParams,

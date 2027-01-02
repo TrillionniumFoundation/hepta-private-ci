@@ -57,7 +57,7 @@ fn stale_owner_cannot_publish_or_replay_over_a_newer_file() {
     original
         .publish(definition(/*generation*/ 1))
         .expect("first");
-    let mut stale = original.clone();
+    let mut stale = DurableCellDefinitionOwnerV1::open(&path).expect("second owner");
     let stale_snapshot = stale.snapshot();
     original
         .publish(definition(/*generation*/ 2))

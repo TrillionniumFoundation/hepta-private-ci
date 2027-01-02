@@ -415,7 +415,7 @@ mod tests {
                 principal_id: StableId::new(principal.to_owned()).fixture_value("principal"),
                 purpose_id: StableId::new("reasoning".to_owned()).fixture_value("purpose"),
                 scope_id: StableId::new("scope:stem-research".to_owned()).fixture_value("scope"),
-                generation: Generation::new(5).fixture_value("generation"),
+                generation: Generation::new(/*value*/ 5).fixture_value("generation"),
                 authority_epoch: 2,
                 encoder_digest: Digest32::of_bytes(b"frozen encoder"),
                 tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -434,9 +434,9 @@ mod tests {
     fn make(id: FeatureSequenceIdentityV3) -> ImmutableFeatureSequenceV3 {
         ImmutableFeatureSequenceV3::build(
             id,
-            100,
-            2,
-            2,
+            /*expires_at_ms*/ 100,
+            /*rows*/ 2,
+            /*width*/ 2,
             Arc::from([1_i64, 2, 3, 4]),
             Arc::from([1_u8, 1]),
             Arc::from([FeatureCoordinatesV3::default(); 2]),
@@ -464,11 +464,16 @@ mod tests {
 
     #[test]
     fn immutable_shared_rows_are_reused_in_scope_only() {
-        let mut cache = SequenceFeatureCacheV3::new(2, 100).fixture_value("cache");
+        let mut cache = SequenceFeatureCacheV3::new(
+            /*maximum_entries*/ 2, /*maximum_payload_bytes*/ 100,
+        )
+        .fixture_value("cache");
         let id = identity("principal-a", FeatureModalityV3::Text);
-        let item = cache.insert(10, make(id.clone())).fixture_value("insert");
+        let item = cache
+            .insert(/*now_ms*/ 10, make(id.clone()))
+            .fixture_value("insert");
         let hit = cache
-            .get(20, &id, item.content_digest())
+            .get(/*now_ms*/ 20, &id, item.content_digest())
             .fixture_value("get")
             .fixture_value("hit");
         assert!(Arc::ptr_eq(&hit, &item));
@@ -478,7 +483,7 @@ mod tests {
         assert!(
             cache
                 .get(
-                    20,
+                    /*now_ms*/ 20,
                     &identity("principal-b", FeatureModalityV3::Text),
                     item.content_digest()
                 )
@@ -511,9 +516,9 @@ mod tests {
         let base = make(id.clone());
         let changed = ImmutableFeatureSequenceV3::build(
             id.clone(),
-            100,
-            2,
-            2,
+            /*expires_at_ms*/ 100,
+            /*rows*/ 2,
+            /*width*/ 2,
             Arc::from([3_i64, 4, 1, 2]),
             Arc::from([1_u8, 1]),
             Arc::from([FeatureCoordinatesV3::default(); 2]),
@@ -522,9 +527,9 @@ mod tests {
         assert_ne!(base.content_digest(), changed.content_digest());
         let positioned = ImmutableFeatureSequenceV3::build(
             id,
-            100,
-            2,
-            2,
+            /*expires_at_ms*/ 100,
+            /*rows*/ 2,
+            /*width*/ 2,
             Arc::from([1_i64, 2, 3, 4]),
             Arc::from([1_u8, 1]),
             Arc::from([
@@ -549,9 +554,9 @@ mod tests {
         let id = identity("p", FeatureModalityV3::Audio);
         let bad_pad = ImmutableFeatureSequenceV3::build(
             id.clone(),
-            100,
-            2,
-            1,
+            /*expires_at_ms*/ 100,
+            /*rows*/ 2,
+            /*width*/ 1,
             Arc::from([1_i64, 7]),
             Arc::from([1_u8, 0]),
             Arc::from([FeatureCoordinatesV3::default(); 2]),
@@ -559,9 +564,9 @@ mod tests {
         assert_eq!(bad_pad, Err(SequenceFeatureErrorV3::InvalidMask));
         let regression = ImmutableFeatureSequenceV3::build(
             id,
-            100,
-            2,
-            1,
+            /*expires_at_ms*/ 100,
+            /*rows*/ 2,
+            /*width*/ 1,
             Arc::from([1_i64, 2]),
             Arc::from([1_u8, 1]),
             Arc::from([
@@ -582,17 +587,22 @@ mod tests {
 
     #[test]
     fn stale_expected_hash_cannot_resolve_replaced_expired_evidence() {
-        let mut cache = SequenceFeatureCacheV3::new(1, 100).fixture_value("cache");
+        let mut cache = SequenceFeatureCacheV3::new(
+            /*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100,
+        )
+        .fixture_value("cache");
         let id = identity("p", FeatureModalityV3::Text);
-        let first = cache.insert(1, make(id.clone())).fixture_value("first");
+        let first = cache
+            .insert(/*now_ms*/ 1, make(id.clone()))
+            .fixture_value("first");
         assert_eq!(
             cache.insert(
-                2,
+                /*now_ms*/ 2,
                 ImmutableFeatureSequenceV3::build(
                     id.clone(),
-                    150,
-                    1,
-                    1,
+                    /*expires_at_ms*/ 150,
+                    /*rows*/ 1,
+                    /*width*/ 1,
                     Arc::from([2_i64]),
                     Arc::from([1_u8]),
                     Arc::from([FeatureCoordinatesV3::default()]),
@@ -603,12 +613,12 @@ mod tests {
         );
         let second = cache
             .insert(
-                100,
+                /*now_ms*/ 100,
                 ImmutableFeatureSequenceV3::build(
                     id.clone(),
-                    200,
-                    1,
-                    1,
+                    /*expires_at_ms*/ 200,
+                    /*rows*/ 1,
+                    /*width*/ 1,
                     Arc::from([2_i64]),
                     Arc::from([1_u8]),
                     Arc::from([FeatureCoordinatesV3::default()]),
@@ -617,12 +627,12 @@ mod tests {
             )
             .fixture_value("insert");
         assert_eq!(
-            cache.get(101, &id, first.content_digest()),
+            cache.get(/*now_ms*/ 101, &id, first.content_digest()),
             Err(SequenceFeatureErrorV3::ContentMismatch)
         );
         assert!(
             cache
-                .get(101, &id, second.content_digest())
+                .get(/*now_ms*/ 101, &id, second.content_digest())
                 .fixture_value("get")
                 .is_some()
         );
@@ -631,18 +641,27 @@ mod tests {
 
     #[test]
     fn epoch_fence_and_capacity_cannot_evict_live_foreign_scope() {
-        let mut cache = SequenceFeatureCacheV3::new(1, 100).fixture_value("cache");
+        let mut cache = SequenceFeatureCacheV3::new(
+            /*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100,
+        )
+        .fixture_value("cache");
+        assert!(cache.is_empty());
         let a = identity("a", FeatureModalityV3::Text);
         let b = identity("b", FeatureModalityV3::Text);
-        cache.insert(1, make(a)).fixture_value("a");
+        cache.insert(/*now_ms*/ 1, make(a)).fixture_value("a");
+        assert!(!cache.is_empty());
         assert_eq!(
-            cache.insert(1, make(b)),
+            cache.insert(/*now_ms*/ 1, make(b)),
             Err(SequenceFeatureErrorV3::CapacityExceeded)
         );
         let p = StableId::new("a".to_owned()).fixture_value("p");
         let purpose = StableId::new("reasoning".to_owned()).fixture_value("purpose");
-        assert_eq!(cache.revoke_before_epoch(&p, &purpose, 3), 1);
+        assert_eq!(
+            cache.revoke_before_epoch(&p, &purpose, /*minimum_epoch*/ 3),
+            1
+        );
         assert_eq!(cache.len(), 0);
+        assert!(cache.is_empty());
         assert_eq!(cache.resident_payload_bytes(), 0);
     }
 }

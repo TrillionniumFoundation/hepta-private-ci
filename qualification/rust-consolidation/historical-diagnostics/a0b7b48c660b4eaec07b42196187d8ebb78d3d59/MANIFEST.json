@@ -1,0 +1,64 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "a0b7b48c660b4eaec07b42196187d8ebb78d3d59",
+  "source_ref": "dot/hepta-rustsec-lock-resolve-20261021",
+  "original_parent": "c17e9ae50bbec0b1cc5080eec6d3401e18cb626e",
+  "unique_history": [
+    "ebaf931a0c91caada5885132862d43997f01cd3f",
+    "c17e9ae50bbec0b1cc5080eec6d3401e18cb626e",
+    "a0b7b48c660b4eaec07b42196187d8ebb78d3d59"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "ebaf931a0c91caada5885132862d43997f01cd3f",
+      "parents": [
+        "5c13ec192924468d2a58220d61967602a88fbb08"
+      ],
+      "message": "ci(qualification): resolve patched TLS lock in a read-only GitHub runner",
+      "raw_sha256": "7cd4a5e6d2ce1b79ea5d5a338f8e4cd2b2fed03de1c9ec9612f1c1c65f75fffc",
+      "patch_sha256": "76af7d3f97cddd26f2484e27df6cfd47520b866b3475e38c3f5f26b5961e78d5"
+    },
+    {
+      "sha": "c17e9ae50bbec0b1cc5080eec6d3401e18cb626e",
+      "parents": [
+        "ebaf931a0c91caada5885132862d43997f01cd3f"
+      ],
+      "message": "ci(qualification): probe zip 9.0.1 API compatibility against core-plugins",
+      "raw_sha256": "1d769d6c2bcc70d3f5b7ae119e576307cedfbe255e2106fe66b12b340dfa8043",
+      "patch_sha256": "050f4b74095646486751ce13af19ac8978c768f298396250f121918d13b2376e"
+    },
+    {
+      "sha": "a0b7b48c660b4eaec07b42196187d8ebb78d3d59",
+      "parents": [
+        "c17e9ae50bbec0b1cc5080eec6d3401e18cb626e"
+      ],
+      "message": "ci(qualification): repair ZIP 9 read-only probe workflow",
+      "raw_sha256": "2015395f515821433aad0f1bf1adb32072eca02dfa59ef66b34af5699c310cfe",
+      "patch_sha256": "ec354f225800b619afe0862fea12f1729092dcf13830a3b9310455b378f66dd1"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-rustsec-lock-resolve.yml",
+      "original_mode": "100644",
+      "original_git_blob": "82af902c4de652010f7887cb30db7bb056430b45",
+      "original_bytes": 2106,
+      "original_sha256": "859cc96cfb61d2bffcb6afed669cb33d0a2dce732c44d3766b98074214cc223f",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/a0b7b48c660b4eaec07b42196187d8ebb78d3d59/.github/workflows/hepta-rustsec-lock-resolve.yml"
+    }
+  ],
+  "semantic_review": {
+    "full_source_reviewed": true,
+    "findings": [
+      "The three original commits only create and repair this source-branch-specific read-only workflow. The intermediate malformed shell/YAML edit remains in original Git history; the retained file is the final corrected source.",
+      "The workflow is restricted to its original branch, uses read-only repository permission and disables checkout credential persistence. It edits the ephemeral candidate manifest, pins ZIP 9.0.1 and four TLS/root-store versions, checks core-plugins and emits the resulting lockfile for review.",
+      "Those source-specific dependency probes are historical review inputs. The current manifest and lockfile are retained unchanged; this archive adds no active job and makes no claim that the pinned old probe ran on the current source."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false
+}

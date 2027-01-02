@@ -236,9 +236,31 @@ jobs:
             "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json" \
             --require-apparmor-profile
 
+      - name: Bind the separate native producer build profile
+        id: native_profile
+        run: |
+          python3 -B source/hia/build_profiles.py prepare --repo "${{ github.workspace }}/source" \
+            --profile native-closed-v2 \
+            --output "${{ runner.temp }}/hia-profile-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}" \
+            > "${{ runner.temp }}/hia-profile-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}.json"
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          name = "hia-profile-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          root = Path(os.environ["RUNNER_TEMP"])
+          report = json.loads((root / (name + ".json")).read_bytes())
+          if (report["profile"] != "native-closed-v2" or report["module_count"] != 191
+                  or report["excluded_modules"] != ["gaussian_pairwise_frame", "gaussian_pairwise_forecast"]
+                  or report["whole_native_delivery_qualified"] is not False):
+              raise ValueError("unexpected selected native build domain")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("profile=" + str(root / name), file=output)
+              print("sha256=" + report["manifest_sha256"], file=output)
+          PY
+
       - name: Prepare the pinned native source CLI from cold sources
         run: |
-          python3 -B source/hia/native_source_preparation.py \
+          python3 -B "${{ steps.native_profile.outputs.profile }}/hia/native_source_preparation.py" \
             --hepta-root "${{ github.workspace }}/compiler" \
             --output "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
 
@@ -247,6 +269,10 @@ jobs:
         run: |
           python3 scripts/test_hepta_ci_v8.py
           python3 .github/scripts/test_hepta_runner_disk.py
+          python3 hia/tests/test_build_profiles.py
+          python3 hia/tests/test_native_build_domains.py
+          python3 hia/tests/test_gaussian_forecast_registration.py
+          python3 hia/tests/test_gaussian_forecast_receipts.py
           python3 hia/tests/test_validate.py
           python3 hia/tests/test_neuron_f32_q24_source.py
           python3 hia/tests/test_timestamp_validation_discovery.py
@@ -335,7 +361,11 @@ jobs:
             qualifier_default_target="${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-owners-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
           fi
           # Preserve the original complete owner inventory and reserve CI evidence time.
-          timeout 12600s python3 source/hia/validate.py \
+          timeout 12600s python3 source/hia/native_build_domains.py qualify \
+            --repo "${{ github.workspace }}/source" \
+            --hepta-root "${{ github.workspace }}/compiler" \
+            --selected-profile "${{ steps.native_profile.outputs.profile }}" \
+            --selected-profile-sha256 "${{ steps.native_profile.outputs.sha256 }}" \
             --native-source-producer "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/selection.json" \
             --native-source-preparation "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}" \
             --native-archive source/hia/native_archive.selection.json \
@@ -511,6 +541,8 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/build-domains.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-selected-native/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-durable-session-v6.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-v6-container-controls-evidence.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-owned-resource-v7-evidence.tar.gz
@@ -549,6 +581,8 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/build-domains.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-selected-native/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-durable-session-v6.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-v6-container-controls-evidence.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-owned-resource-v7-evidence.tar.gz
@@ -623,16 +657,10 @@ jobs:
           MATRIX_RESULT: "${{ needs.consumers.result }}"
           EXPECTED_REVISION: "${{ github.sha }}"
         run: |
-          python3 source/hia/validation_matrix.py \
+          python3 -B source/hia/native_build_domains.py matrix \
             --repo source \
             --reports "${{ runner.temp }}/hia-native-matrix-reports" \
-            --native-source-producer \
             --hepta-root "${{ github.workspace }}/compiler" \
-            --native-archive \
-            --native-elf-naming \
-            --native-elf-shared \
-            --native-source-layout \
-            --native-link-receipt \
             --expected-revision "$EXPECTED_REVISION" \
             --job-result "$MATRIX_RESULT"
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1

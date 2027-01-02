@@ -17,6 +17,7 @@ workspace = true
 hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/compact-capacity", "codex-utils-hia-native/compact-retention", "codex-utils-hia-native/compact-loss-accounting"]
 
 [dependencies]
+codex-hepta-contracts = { workspace = true }
 codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }

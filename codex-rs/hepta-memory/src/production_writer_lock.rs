@@ -17,6 +17,8 @@ pub(super) struct DurableWriterLock {
     _lease_path: PathBuf,
     // Actual database identity, never the lock filename or a numeric scope.
     _database_identity: Option<PathBuf>,
+    pub(super) hos2_uses: super::Hos2OwnerGate,
+    pub(super) reauthorization_cursor: super::reconciliation_cursor::ReconciliationCursor,
 }
 
 impl DurableWriterLock {
@@ -29,6 +31,8 @@ impl DurableWriterLock {
             _database_path: PathBuf::from("cursor-database-identity-fixture"),
             _lease_path: PathBuf::from("cursor-lease-identity-fixture"),
             _database_identity: None,
+            hos2_uses: super::Hos2OwnerGate::default(),
+            reauthorization_cursor: super::reconciliation_cursor::ReconciliationCursor::default(),
         }))
     }
 
@@ -83,6 +87,8 @@ impl DurableWriterLock {
             _database_path: database_lock_path,
             _lease_path: lease_lock_path,
             _database_identity: Some(database_path.to_path_buf()),
+            hos2_uses: super::Hos2OwnerGate::default(),
+            reauthorization_cursor: super::reconciliation_cursor::ReconciliationCursor::default(),
         }))
     }
 

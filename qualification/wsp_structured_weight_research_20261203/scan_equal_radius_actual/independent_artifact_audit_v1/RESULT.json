@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.public-scan.independent-stored-artifact-check.v1",
+  "status": "PASS",
+  "source_sha256": "67baeaf911a6032447c93fc68e38a6a23160eee3b91f245cd5edad72db0e43af",
+  "protocol_sha256": "7d599d4504db7f4e6baabd0ffd8919bc2deacebe60fd514396d1a639541e7c09",
+  "actual_result_sha256": "b17c80569f5bce216bd93cff09766de1892fe1a3d8c4d77318e637d76b8b13b3",
+  "bound_files_checked": 86,
+  "original_model_anchor_checked": true,
+  "stored_candidate_norms_checked": 19,
+  "stored_trajectory_norms_checked_including_four_initial_rows": 1204,
+  "stored_train_sequence_metric_sets_checked": 19,
+  "stored_test_split_metric_sets_checked": 38,
+  "selection_reconstructed_from_stored_train_metadata": true,
+  "identical_cross_radius_trajectories": {
+    "0.001_theta": true,
+    "0.001_m": true,
+    "0.001_v": true,
+    "0.01_theta": true,
+    "0.01_m": true,
+    "0.01_v": true
+  },
+  "independent_forward_replay": false,
+  "gradient_replay": false,
+  "optimizer_replay": false,
+  "candidate_commit_wall_time_independently_attested": false,
+  "scope": "Checks original bound model/data and stored bytes, integer norms, metric aggregation and fixed selection. Does not replay inference/Adam or independently attest pretest execution order.",
+  "verification_cpu_seconds_after_imports": 0.22662717100000002,
+  "verification_wall_seconds_after_imports": 0.23075770000286866
+}

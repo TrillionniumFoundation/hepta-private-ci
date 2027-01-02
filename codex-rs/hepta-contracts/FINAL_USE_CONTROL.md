@@ -214,3 +214,36 @@ The repository-controlled candidate implements the primitives above but does
 
 The canonical target/current/product/evidence table is
 [`TRACEABILITY.md`](../../docs/modules/kernel.authority/TRACEABILITY.md).
+
+### Windows private-state storage composition
+
+The Windows adapters for `AuthorityLeaseRegistry`, FinalUse and
+`DurablePromptRegistry` use the retained `codex-utils-path` private-state
+directory and child-file helpers. They validate current-user ownership,
+protected access, file type and single-link regular files before trusting
+state bytes. Native directory creation supplies the owner and protected DACL
+in the same open operation. Existing unsafe state is rejected rather than
+re-owned or re-permissioned.
+
+The authority owner holds `authority-leases.lock`; its state replacement uses
+`authority-leases.next` and `authority-leases.json`. The FinalUse and Prompt
+Registry adapters keep their own fixed state names and owner locks. The
+common writers synchronize staged bytes before the Windows write-through
+replacement. These are source-level storage contracts, not an independently
+measured power-loss guarantee. Unsupported platforms still fail closed.
+
+Current lease validation reads authority time after acquiring the owner
+mutex. Prompt Runtime keeps its poison checks after that mutex, and Prompt
+Registry validates its current envelope and record bound before hydrating
+payloads. Restoring an older Windows adapter must not remove these current
+ordering and recovery checks.
+
+The retained Windows test source covers exact state/frontier reopen,
+revocation persistence, owner identity and alias rejection. Its original
+one-off workflow is preserved in Git history; it is not a current CI run or
+evidence that these controls passed on this source. No Windows execution,
+external clock/frontier deployment, signed downstream effect or production
+acceptance follows from this source integration. Production composition
+still requires its real `AuthorityClock` and external
+`AuthorityFrontierStore`, with uncertainty and failed persistence kept
+explicit.

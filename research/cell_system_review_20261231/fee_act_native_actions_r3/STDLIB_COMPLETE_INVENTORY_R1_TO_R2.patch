@@ -1,0 +1,95 @@
+--- R1/source/native_common.py
++++ R2/source/native_common.py
+@@ -95,6 +95,33 @@
+     return pin(read_regular(path, cap))
+ 
+ 
++
++def stream_file_pin(path, cap):
++    """Hash one complete regular file within a caller-owned remaining byte budget."""
++    path = Path(path)
++    need(type(cap) is int and 0 <= cap <= 192 * MiB, "bounded inventory remaining bytes")
++    before = path.lstat()
++    need(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= cap,
++         "inventory ordinary file size=" + str(before.st_size) +
++         " remaining_cap=" + str(cap) + ": " + str(path))
++    digest = hashlib.sha256()
++    total = 0
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
++    with os.fdopen(fd, "rb") as stream:
++        need(stat_identity(os.fstat(stream.fileno())) == stat_identity(before),
++             "inventory file changed before stream")
++        while total < before.st_size:
++            chunk = stream.read(min(MiB, before.st_size - total))
++            need(bool(chunk), "inventory stream ended early")
++            total += len(chunk)
++            digest.update(chunk)
++        need(stream.read(1) == b"" and total == before.st_size,
++             "inventory stream exact complete length")
++        need(stat_identity(os.fstat(stream.fileno())) == stat_identity(before),
++             "inventory file changed during stream")
++    need(stat_identity(path.lstat()) == stat_identity(before), "inventory path changed")
++    return {"bytes": total, "sha256": digest.hexdigest()}
++
+ def write_new(path, raw, cap=FILE_CAP):
+     path = Path(path)
+     need(type(raw) is bytes and len(raw) <= cap, "output file byte bound")
+@@ -231,6 +258,7 @@
+ def stdlib_inventory():
+     root = Path(sysconfig.get_path("stdlib")).resolve()
+     files = {}
++    total = 0
+     for current, ds, fs in os.walk(root, followlinks=False):
+         ds[:] = sorted(d for d in ds if d not in EXCLUDED_STDLIB_DIRS)
+         for name in ds:
+@@ -240,9 +268,12 @@
+             path = Path(current) / name
+             need(stat.S_ISREG(path.lstat().st_mode), "stdlib nonordinary file")
+             resolved = str(path.resolve())
+-            files[resolved] = file_pin(path, 32 * MiB)
+-    need(len(files) <= 4096 and sum(r["bytes"] for r in files.values()) <= 192 * MiB,
+-         "stdlib inventory envelope")
++            need(resolved not in files and len(files) < 4096, "stdlib unique bounded inventory")
++            identity = stream_file_pin(path, 192 * MiB - total)
++            files[resolved] = identity
++            total += identity["bytes"]
++    need(len(files) <= 4096 and total == sum(r["bytes"] for r in files.values()) and
++         total <= 192 * MiB, "stdlib inventory envelope")
+     return {"root": str(root), "excluded_directories": sorted(EXCLUDED_STDLIB_DIRS),
+             "files": files}
+ 
+@@ -287,6 +318,24 @@
+                       "dont_write_bytecode": sys.dont_write_bytecode},
+             "affinity": sorted(os.sched_getaffinity(0)), "loaded_modules": loaded,
+             "mappings": mapped}
++
++
++def audit_frozen_stdlib(catalog):
++    """Recheck every frozen stdlib byte under the same complete-catalog budget."""
++    files = catalog["files"]
++    need(type(files) is dict and len(files) <= 4096, "frozen stdlib file count")
++    total = 0
++    for path, wanted in files.items():
++        need(type(path) is str and Path(path).is_absolute() and
++             type(wanted) is dict and set(wanted) == {"bytes", "sha256"} and
++             type(wanted["bytes"]) is int and 0 <= wanted["bytes"] <= 192 * MiB and
++             type(wanted["sha256"]) is str and len(wanted["sha256"]) == 64 and
++             all(c in "0123456789abcdef" for c in wanted["sha256"]),
++             "frozen stdlib row identity")
++        total += wanted["bytes"]
++        need(total <= 192 * MiB, "frozen stdlib total byte envelope")
++    for path, wanted in files.items():
++        need(stream_file_pin(path, wanted["bytes"]) == wanted, "frozen stdlib file changed")
+ 
+ 
+ def audit_environment(frozen, compiler_root, controller_root, protocol):
+@@ -312,8 +361,7 @@
+          "unexpected deleted mapping outside the sealed-loader interval")
+     need(actual["mappings"]["files"] == frozen["observation"]["mappings"]["files"],
+          "mapped binary inventory")
+-    for path, wanted in frozen["stdlib"]["files"].items():
+-        need(file_pin(path, 32 * MiB) == wanted, "frozen stdlib file changed")
++    audit_frozen_stdlib(frozen["stdlib"])
+     need(not any(k.startswith("HEPTA_HIA_") and k.endswith("_MANIFEST")
+                  for k in os.environ), "late ambient HIA selector")
+     return actual

@@ -228,11 +228,19 @@ impl Fixture {
             }
         };
         let grant_a = source
-            .grant_shared_experience(&access, &make_grant(consumer_a.clone(), a_id.clone()), 0)
+            .grant_shared_experience(
+                &access,
+                &make_grant(consumer_a.clone(), a_id.clone()),
+                /*expected_revision*/ 0,
+            )
             .await
             .expect("explicit test A grant");
         let grant_b = source
-            .grant_shared_experience(&access, &make_grant(consumer_b.clone(), b_id.clone()), 0)
+            .grant_shared_experience(
+                &access,
+                &make_grant(consumer_b.clone(), b_id.clone()),
+                /*expected_revision*/ 0,
+            )
             .await
             .expect("independent explicit test B grant");
         let host_a = Arc::new(
@@ -318,7 +326,7 @@ impl Fixture {
         let profile = TerminalCellProfileV1 {
             artifact_id: id("cross-owner-terminal"),
             producer_id: id("generator"),
-            generation: Generation::new(2).expect("candidate generation"),
+            generation: Generation::new(/*value*/ 2).expect("candidate generation"),
             sensor_id: id("native-qualified-state"),
             objective_digest: context.objective_digest,
             run_snapshot_digest: context.run_snapshot_digest,

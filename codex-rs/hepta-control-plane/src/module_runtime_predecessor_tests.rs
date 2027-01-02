@@ -1,7 +1,8 @@
 //! A successor cannot erase the incumbent's handoff obligations.
 
-use super::*;
 use pretty_assertions::assert_eq;
+
+use super::*;
 
 #[derive(Clone, Copy, Debug)]
 enum Obligation {

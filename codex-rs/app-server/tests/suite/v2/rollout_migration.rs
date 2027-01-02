@@ -16,7 +16,6 @@ use codex_thread_store::RolloutMigrationStatus;
 use codex_utils_absolute_path::test_support::PathExt;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -40,7 +39,7 @@ async fn migrated_legacy_thread_cold_resume_preserves_model_context() -> Result<
         ],
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut primary = TestAppServer::builder()

@@ -22,7 +22,6 @@ use codex_features::Feature;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::ResponseTemplate;
 
@@ -46,7 +45,7 @@ async fn openai_model_header_mismatch_emits_model_rerouted_notification_v2() -> 
     let response = responses::sse_response(body).insert_header("OpenAI-Model", SERVER_MODEL);
     let _response_mock = responses::mount_response_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -104,7 +103,7 @@ async fn cyber_policy_response_emits_typed_error_notification_v2() -> Result<()>
     }));
     let _response_mock = responses::mount_response_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -172,7 +171,7 @@ async fn response_model_field_mismatch_emits_model_rerouted_notification_v2_when
     let response = responses::sse_response(body).insert_header("OpenAI-Model", REQUESTED_MODEL);
     let _response_mock = responses::mount_response_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -232,7 +231,7 @@ async fn model_verification_emits_typed_notification_and_warning_v2() -> Result<
     let response = responses::sse_response(body);
     let _response_mock = responses::mount_response_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -297,7 +296,7 @@ async fn turn_moderation_metadata_emits_typed_notification_v2() -> Result<()> {
     let response = responses::sse_response(body);
     let _response_mock = responses::mount_response_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()

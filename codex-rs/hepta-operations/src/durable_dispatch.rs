@@ -14,7 +14,7 @@ use sqlx::Transaction;
 
 use super::ACK_LOST_DIGEST_DOMAIN;
 use super::AUTHORITY_REJECTED_DIGEST_DOMAIN;
-use super::AuthorizedDispatch;
+use super::StandaloneAuthorizedDispatch;
 use super::load_operation_tx;
 use super::load_outbox_tx;
 use super::next_revision;
@@ -27,17 +27,17 @@ use super::validate_claim_snapshot;
 use crate::DispatchClaim;
 use crate::DispatchEffect;
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1 as OperationIntentV1;
 use crate::DurableOperationRecord;
 use crate::DurableOperationState;
-use crate::DurableOperationStore;
 use crate::DurableOutboxState;
 use crate::MAX_DURABLE_LEASE_MS;
+use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
+use crate::StandaloneSqliteOperationStore;
 
-impl DurableOperationStore {
+impl StandaloneSqliteOperationStore {
     pub(super) async fn execute_authorized_in_transaction<T>(
         &self,
-        mut authorized: AuthorizedDispatch,
+        mut authorized: StandaloneAuthorizedDispatch,
         effect: impl FnOnce(&OperationIntentV1) -> DispatchEffect<T>,
     ) -> Result<T, DurableOperationError> {
         if !Arc::ptr_eq(&self.dispatch_owner, &authorized.dispatch_owner) {

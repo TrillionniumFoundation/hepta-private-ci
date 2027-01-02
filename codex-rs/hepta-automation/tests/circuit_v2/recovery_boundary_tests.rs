@@ -13,7 +13,7 @@ async fn initial_and_recovery_leases_stop_at_fleet_expiry() -> TestResult {
     let mut fleet = fleet_lease(&definition);
     fleet.expires_at_ms = 120;
     store
-        .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+        .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
         .await?;
 
     for (run_id, initial_duration) in [("initial-bound", 1_000), ("recovery-bound", 5)] {
@@ -100,7 +100,7 @@ async fn concurrent_recovery_connections_choose_one_fence_without_dispatch() -> 
     let definition = definition();
     let input = digest("contended-original-input");
     first
-        .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+        .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
         .await?;
     first
         .start_circuit_run_v2(

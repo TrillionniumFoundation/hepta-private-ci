@@ -1,0 +1,209 @@
+{
+  "actual_prices_or_data_changed": false,
+  "automatic_retry": false,
+  "cases": [
+    {
+      "beta": 3,
+      "child_values": {
+        "negative": {
+          "denominator": "3",
+          "numerator": "-8"
+        },
+        "zero": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "declared_stage_costs": 0,
+      "exact_positive_sqrt_witnesses": {
+        "negative": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "zero": {
+          "denominator": "3",
+          "numerator": "5"
+        }
+      },
+      "h": 1,
+      "lambda": 0,
+      "name": "original_nonmonotone_plan",
+      "passed": true,
+      "rho": 1,
+      "root_gap": {
+        "denominator": "3",
+        "numerator": "1"
+      },
+      "root_values": {
+        "negative": {
+          "denominator": "3",
+          "numerator": "-4"
+        },
+        "zero": {
+          "denominator": "3",
+          "numerator": "-5"
+        }
+      },
+      "terminal_menu": {
+        "negative": {
+          "denominator": "3",
+          "numerator": "-16"
+        },
+        "zero": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      }
+    },
+    {
+      "context_composition_values": {
+        "negative": {
+          "denominator": "3",
+          "numerator": "-4"
+        },
+        "zero": {
+          "denominator": "3",
+          "numerator": "-5"
+        }
+      },
+      "local_scalar_choice": "zero",
+      "local_scalar_replanning_root_value": {
+        "denominator": "3",
+        "numerator": "-5"
+      },
+      "name": "context_update_root_value_preserved",
+      "passed": true,
+      "preserved_root_value": {
+        "denominator": "3",
+        "numerator": "-4"
+      },
+      "root_context_choice": "negative",
+      "unconditional_local_time_consistency_claimed": false
+    },
+    {
+      "declared_candidate_planning_fees": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "8",
+          "numerator": "1"
+        }
+      ],
+      "name": "changed_planning_fee_requires_larger_interface",
+      "one_scalar_interface_sufficient": false,
+      "passed": true,
+      "root_values": [
+        {
+          "denominator": "4",
+          "numerator": "-1"
+        },
+        {
+          "denominator": "16",
+          "numerator": "-5"
+        }
+      ],
+      "same_child_value": {
+        "denominator": "2",
+        "numerator": "-1"
+      },
+      "sufficient_vector_interface": [
+        "child_value",
+        "affected_planning_fee"
+      ],
+      "this_is_a_separate_declared_failure_example_not_a_price_change": true
+    },
+    {
+      "d_denominator": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "d_hc": {
+        "denominator": "320",
+        "numerator": "21"
+      },
+      "dmean": {
+        "denominator": "80",
+        "numerator": "19"
+      },
+      "dp": {
+        "denominator": "10",
+        "numerator": "1"
+      },
+      "dq": {
+        "denominator": "160",
+        "numerator": "11"
+      },
+      "fixed_total_physical_horizon_claimed": false,
+      "frozen_context_jvp": {
+        "denominator": "24",
+        "numerator": "1"
+      },
+      "full_jvp": {
+        "denominator": "144",
+        "numerator": "23"
+      },
+      "name": "full_context_jvp",
+      "omitted_context_jvp": {
+        "denominator": "144",
+        "numerator": "17"
+      },
+      "passed": true,
+      "point_root_value": {
+        "denominator": "24",
+        "numerator": "-13"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "two_sided_feasible_radius": {
+        "denominator": "16",
+        "numerator": "1"
+      }
+    }
+  ],
+  "fatal": null,
+  "native_owner_hia_calls": 0,
+  "new_iterative_or_interval_NDU_solves": 0,
+  "new_model_calls": 0,
+  "old_eight_cases_reexecuted": false,
+  "passed": true,
+  "predeclared_work": {
+    "closed_form_value_attempts": 11,
+    "closed_form_values_completed": 11,
+    "exact_square_witness_checks": 4
+  },
+  "production_replanner_executed": false,
+  "schema": "hepta.root-objective-context.exact-examples.v1",
+  "scope": "four declared rational examples; eleven exact closed-form node values",
+  "seconds": 0.007444279995979741,
+  "source_after": {
+    "ROOT_OBJECTIVE_CONTEXT_REPLANNING_ZH.md": {
+      "bytes": 10480,
+      "sha256": "c3b3f54dcab1278c9a38016aa80e761bbf9e17b4f4a25ce1ba9d2e92f6855662"
+    },
+    "verify_root_context.py": {
+      "bytes": 6857,
+      "sha256": "dfd5c242d26df43c3f4f7341dd245bf9fb54fdbeeb3c1c9a12724e4d4980b4e7"
+    }
+  },
+  "source_before": {
+    "ROOT_OBJECTIVE_CONTEXT_REPLANNING_ZH.md": {
+      "bytes": 10480,
+      "sha256": "c3b3f54dcab1278c9a38016aa80e761bbf9e17b4f4a25ce1ba9d2e92f6855662"
+    },
+    "verify_root_context.py": {
+      "bytes": 6857,
+      "sha256": "dfd5c242d26df43c3f4f7341dd245bf9fb54fdbeeb3c1c9a12724e4d4980b4e7"
+    }
+  },
+  "source_freeze_sha256": "802682a4f94325f5b229437fd9f7920a310e5fa6cced89133abfdbd2fc1b6d54",
+  "square_root_evaluations": 0,
+  "work": {
+    "closed_form_value_attempts": 11,
+    "closed_form_values_completed": 11,
+    "exact_square_witness_checks": 4
+  }
+}

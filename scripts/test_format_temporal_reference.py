@@ -28,6 +28,14 @@ class TemporalReferenceFormatTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix="temporal original format ")
         cls.root = Path(cls.temporary.name).resolve()
+        # Admit the complete immutable inputs before switching the fixture root.
+        # The original per-record drift and new-neighbor checks remain active.
+        for relative in (
+            FMT.verified_verbatim_fixture_paths() | FMT.verified_frozen_snapshot_paths()
+        ):
+            target = cls.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((FMT.REPO_ROOT / relative).read_bytes())
         shutil.copytree(FMT.REPO_ROOT / DIRECTORY, cls.root / DIRECTORY)
         cls.manifest = cls.root / DIRECTORY / "manifest.json"
         cls.original_manifest = cls.manifest.read_bytes()

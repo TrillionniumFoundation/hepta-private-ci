@@ -3,6 +3,7 @@ import hashlib
 import struct
 
 MODULE = "gaussian_pairwise_frame"
+MODULES = (MODULE, "gaussian_pairwise_forecast")
 PROFILE = "libc-calloc-free-v1"
 LOCK_FIELD = "gaussian_pairwise_allocator_profile"
 PROFILE_FIELDS = ("allocator_profile", "owned_build_helper_sha256", "owned_cargo_helper_sha256", "owned_object_helper_sha256")
@@ -10,7 +11,8 @@ PROFILE_FIELDS = ("allocator_profile", "owned_build_helper_sha256", "owned_cargo
 
 def admitted_profile(lock, *, seed_only):
     declared = lock.get(LOCK_FIELD)
-    if MODULE not in lock["modules"]:
+    present = [name for name in MODULES if name in lock["modules"]]
+    if not present:
         if declared is not None:
             raise ValueError("allocator profile names an absent locked module")
         return None
@@ -18,14 +20,16 @@ def admitted_profile(lock, *, seed_only):
         raise ValueError("Gaussian pairwise requires its explicit bounded allocator profile")
     if seed_only:
         raise ValueError("the allocator profile requires the actual complete B3 build")
-    if lock.get("entry_profiles", {}).get(MODULE) != "borrowed-buffers-u32-v1":
+    if any(lock["modules"].count(name) != 1
+           or lock.get("entry_profiles", {}).get(name) != "borrowed-buffers-u32-v1"
+           for name in present):
         raise ValueError("allocator profile requires the explicit borrowed-buffer ABI")
     return PROFILE
 
 
 def inspect_named_object(data, symbol):
     """Inspect GNU symbol-renamed ET_REL bytes; never repair an input object."""
-    if symbol != "codex_hia_" + MODULE or len(data) < 64:
+    if symbol not in {"codex_hia_" + name for name in MODULES} or len(data) < 64:
         raise ValueError("unexpected allocator module or truncated ELF")
     header = struct.unpack_from("<16sHHIQQQIHHHHHH", data)
     ident, kind, machine, version, entry, phoff, shoff, flags, ehsize, phsize, phnum, shsize, count, names = header
@@ -131,7 +135,7 @@ def require_same_relocations(original, named):
 
 
 def write_receipt(output, name, row, record, report_hash, link_fields):
-    if name != MODULE or row.get("allocator_profile") != PROFILE:
+    if name not in MODULES or row.get("allocator_profile") != PROFILE:
         raise ValueError("owned receipt requires the explicit module profile")
     abi = row["codex_link_abi"]
     values = {

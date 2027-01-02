@@ -35,10 +35,15 @@ The normative API classification is in
 | multi-writer fenced holdout owner | `FencedFinalHoldoutOwnerV1` / `FinalHoldoutCasStoreV1` | `src/fenced_holdout.rs` | implemented canonical owner |
 | concrete locked-file CAS + anti-rollback recovery | `LockedFileFinalHoldoutCasStoreV1` / `FinalHoldoutCasAnchorV1` / `HoldoutFenceIssuerV1` | `src/fenced_holdout_file.rs`, `src/fenced_holdout.rs` | implemented cross-process backend |
 | product preregistration/evaluation/qualification | `freeze_product_evaluation_plan_v1` / `ProductEvaluationRunnerV1` | `src/product_runner.rs` | implemented source product composition |
-| signed independent verification primitive | `decide_with_signed_evidence_v2` | `src/signed_evaluation.rs` | crate-internal; invoked by product runner |
-| signed observed-time longitudinal verification primitive | crate-internal `decide_with_signed_longitudinal_evidence_v3` | `src/longitudinal_time.rs` | crate-internal V3; invoked by product runner for `SystemLongitudinal` |
+| signed independent verification primitive | `decide_with_signed_evidence_v2` | `src/signed_evaluation.rs` | public signed verifier; product runner and attested-decision consumers use it with different provenance guarantees |
+| signed observed-time longitudinal verification primitive | crate-internal `decide_with_signed_longitudinal_evidence_v3` | `src/longitudinal_time.rs` | crate-internal V3; used by product runner and self-evolution selection preparation |
 | trusted direct compatibility | `trusted_inprocess::decide_independently{,_v2}` | `src/lib.rs` | feature-gated; not production ingress |
 | legacy threshold comparator | `trusted_inprocess::evaluate_legacy_inprocess_v1` | `src/lib.rs` | deprecated trusted-only compatibility |
+| CellSplit subject/estimand binding | `cell_split_bound_estimand_digest_v1` | `src/cell_split_evaluation.rs` | binds `CellSplitV1::evaluation_subject_digest()` before holdout |
+| CellSplit signed long-horizon adapter | `evaluate_cell_split_long_horizon_v1` | `src/cell_split_evaluation.rs` | reuses product runner/V3 timing/role-separated observer; evidence only |
+| CellSplit lifecycle gate | `CellSplitLifecycleJournalV1` | `src/cell_split_lifecycle.rs` | replayable proposal/evaluate/canary/retain/quarantine/retire/rollback boundary |
+| CellSplit autonomous proposal/driver | `CellSplitProposalSourceV1` / `run_cell_split_automation_v1` | `src/cell_split_automation.rs` | deterministic trigger-to-lifecycle driver; durable TaskFlow/ledger owner remains an external adapter |
+| CellSplit resource evidence | `CellSplitResourceReceiptV1` | `src/cell_split_resources.rs` | joint V2 host resource/evaluation observation; local simulation rejected |
 
 `freeze_cross_fold_plan_v2` retains the complete V1 lineage and holdout
 invariants while also binding preregistered metric roles and margins into the
@@ -61,7 +66,8 @@ journal history; a stale owner then conflicts on its next write. An
 accepted-or-unknown store commit returns `Indeterminate`, poisons the handle
 and requires reload/reconciliation.
 
-`ProductEvaluationRunnerV1::qualify_and_persist` invokes crate-internal `decide_with_signed_evidence_v2`, which authenticates the generator's frozen-plan
+`ProductEvaluationRunnerV1::qualify_and_persist` invokes the public signed V2
+verifier, which authenticates the generator's frozen-plan
 attestation and the evaluator's exact V2 request bytes against host-owned trust,
 then verifies principal/key/credential/controller separation before invoking the
 bound V2 statistical decision. `decide_with_signed_longitudinal_evidence_v3`
@@ -76,7 +82,16 @@ Ineligible
 InsufficientEvidence
 ```
 
-Even the first state has `DENY_ALL` authority. A separate selector must consume it together with all other gates. The repository's current consumer `codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1` consumes the sealed `ProductQualificationReceiptV1` and does not re-run the low-level evaluator; that composition is still not activation, promotion or release.
+Even the first state has `DENY_ALL` authority. A separate selector must consume
+it with all other gates. `hepta-intelligence/src/evaluated_shadow.rs` consumes a
+sealed `ProductQualificationReceiptV1` and authenticates actual candidate bytes
+and generation. Agentd's cross-owner-terminal consumer additionally binds the
+current selection, source/publication owners and actual terminal artifact.
+Ordinary Agentd action evaluation and plasticity instead use signed V2 bundles
+without that product receipt. Their signatures and current-use checks do not
+establish sealed estimator/holdout/publication provenance. An action/proposal ID
+must not be treated as a qualified policy artifact. None of these evaluation
+compositions alone authorizes activation, promotion or release.
 
 ## Identity, causal and statistical obligations
 
@@ -117,6 +132,13 @@ Focused tests live in:
 - `src/closure_tests.rs`;
 - `src/durable_holdout_tests.rs`, `src/fenced_holdout_tests.rs` and `src/fenced_holdout_file_tests.rs`;
 - `src/product_runner_tests.rs` and `src/longitudinal_time_tests.rs`.
+
+The restored `src/cell_split_lifecycle_tests.rs` retains its lifecycle
+controls. The source-only target-host fixture is in
+`../hepta-operator-acceptance/src/cell_split_target_host.rs`; its fixed
+`source-simulation` report is not target-host or production qualification.
+Actual execution scope and results belong to the fixed-tree qualification
+receipt, not to this source-location list.
 
 Cross-crate composition is exercised by
 `../hepta-shadow-qualification/src/lane_e_closure_tests.rs`. Exact dossier IDs,

@@ -17,10 +17,9 @@ pub enum Currentness {
     Unknown,
 }
 
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(tag = "state", rename_all = "snake_case", deny_unknown_fields)]
+#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
+#[serde(tag = "state", rename_all = "snake_case")]
 pub enum FinalUse {
-    #[serde(deserialize_with = "deserialize_not_granted")]
     NotGranted,
     Verified {
         grant_digest: String,
@@ -28,15 +27,34 @@ pub enum FinalUse {
     },
 }
 
-fn deserialize_not_granted<'de, D>(deserializer: D) -> Result<(), D::Error>
-where
-    D: serde::Deserializer<'de>,
-{
-    #[derive(Deserialize)]
-    #[serde(deny_unknown_fields)]
-    struct NotGrantedFields {}
+impl<'de> Deserialize<'de> for FinalUse {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        // An empty struct variant rejects fields that a unit variant discards.
+        // Keep the public unit variant and its serialized representation unchanged.
+        #[derive(Deserialize)]
+        #[serde(tag = "state", rename_all = "snake_case", deny_unknown_fields)]
+        enum Wire {
+            NotGranted {},
+            Verified {
+                grant_digest: String,
+                verifier_receipt_digest: String,
+            },
+        }
 
-    NotGrantedFields::deserialize(deserializer).map(|_| ())
+        Ok(match Wire::deserialize(deserializer)? {
+            Wire::NotGranted {} => Self::NotGranted,
+            Wire::Verified {
+                grant_digest,
+                verifier_receipt_digest,
+            } => Self::Verified {
+                grant_digest,
+                verifier_receipt_digest,
+            },
+        })
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]

@@ -2834,7 +2834,7 @@ async fn exec_command_routes_to_selected_remote_environment() -> Result<()> {
         &server,
         "call-multi-env",
         json!({
-            "shell": "/bin/sh",
+            "shell": "bash",
             "cmd": format!("cat {remote_marker_name}"),
             "login": false,
             "yield_time_ms": 1_000,
@@ -2867,6 +2867,10 @@ async fn exec_command_routes_to_selected_remote_environment() -> Result<()> {
     Ok(())
 }
 
+#[expect(
+    clippy::print_stderr,
+    reason = "retain the original test error before mock-drop verification can mask it"
+)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Result<()> {
     skip_if_no_network!(Ok(()));
@@ -2880,7 +2884,12 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
     const SECRET_FILE: &str = "secret.txt";
 
     let server = start_mock_server().await;
-    let test = unified_exec_test(&server).await?;
+    let mut builder = test_codex().with_config(|config| {
+        // The selected workspace is intentionally unreadable. Project-document
+        // discovery is outside this command-sandbox test's scope.
+        config.project_doc_max_bytes = 0;
+    });
+    let test = builder.build_with_remote_and_local_env(&server).await?;
     let local_cwd = TempDir::new()?;
     let remote_cwd = PathBuf::from(format!(
         "/tmp/codex-remote-target-roots-{}",
@@ -2995,8 +3004,14 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
                 ..Default::default()
             }),
         )
-        .await?;
+        .await
+        .inspect_err(|error| {
+            eprintln!("remote target-roots start_or_steer_turn failed: {error:#}");
+        })?;
     wait_for_event(&test.codex, |event| {
+        if let EventMsg::Error(error) = event {
+            eprintln!("remote target-roots task error before completion: {error:?}");
+        }
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
@@ -3117,7 +3132,7 @@ async fn remote_request_permissions_grant_unblocks_later_remote_exec() -> Result
                     "exec-call",
                     "exec_command",
                     &json!({
-                        "shell": "/bin/sh",
+                        "shell": "bash",
                         "cmd": command,
                         "login": false,
                         "yield_time_ms": 1_000,
@@ -3566,7 +3581,7 @@ async fn apply_patch_intercepted_exec_command_routes_to_selected_remote_environm
                     call_id,
                     "exec_command",
                     &serde_json::to_string(&json!({
-                        "shell": "/bin/sh",
+                        "shell": "bash",
                         "cmd": command,
                         "login": false,
                         "yield_time_ms": 5_000,

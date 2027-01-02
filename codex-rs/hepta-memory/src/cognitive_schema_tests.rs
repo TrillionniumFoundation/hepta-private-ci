@@ -55,7 +55,7 @@ async fn assert_original_schema_selection(pool: &SqlitePool) {
         .expect("bounded schema batch");
     assert_eq!(
         batched.len(),
-        131,
+        147,
         "the unchanged required schema inventory"
     );
     for ((name, _), row) in REQUIRED_SCHEMA_OBJECTS.iter().zip(batched) {

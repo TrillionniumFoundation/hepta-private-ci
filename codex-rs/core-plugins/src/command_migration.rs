@@ -318,7 +318,8 @@ fn frontmatter_end(rest: &str) -> Option<(usize, usize)> {
 fn parse_command_description(
     raw_frontmatter: &str,
 ) -> Result<Option<String>, InvalidCommandFrontmatter> {
-    let mapping = codex_utils_yaml::scalar_mapping_untrusted(raw_frontmatter)
+    codex_utils_yaml::validate_untrusted(raw_frontmatter).map_err(|_| InvalidCommandFrontmatter)?;
+    let mapping = codex_utils_yaml::strict_frontmatter_mapping(raw_frontmatter)
         .map_err(|_| InvalidCommandFrontmatter)?
         .ok_or(InvalidCommandFrontmatter)?;
     let mut descriptions = mapping

@@ -70,7 +70,7 @@ async fn request_user_input_round_trip_for_mode(
     enable_default_mode_feature: bool,
     expected_is_blocking: bool,
 ) -> Result<()> {
-    let codex_home = tempfile::TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let responses = vec![
         create_request_user_input_sse_response("call1")?,
         create_final_assistant_message_sse_response("done")?,

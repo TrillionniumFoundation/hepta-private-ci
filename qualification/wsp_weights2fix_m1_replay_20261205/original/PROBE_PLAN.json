@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.weights2fix.m1.unlabelled-probe.v1",
+  "status": "SEALED_BEFORE_FIRST_MODEL_FORWARD",
+  "scope": "Exactly10synthetic zero-image forwards and16unlabelled image preprocessing byte checks; no masks decoded/no accuracy/no training/no quality selection",
+  "inputs": [
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/probe.py",
+      "bytes": 8452,
+      "sha256": "b9163fce4a41f74896797502675e39b269a74a8021ee1b542c763d38b864183c"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/replay_common.py",
+      "bytes": 9008,
+      "sha256": "49f9d0a0b76da48c9a663701eb79c764a63a6c4e9ebfe107f120befd1fb1f3cc"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/PROTOCOL.md",
+      "bytes": 6147,
+      "sha256": "21fc75ee5d7d13d9cfa7d75603d896dd4b8f05668cdaab482ad0c45d4a06b703"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/capture_v3/RESULT.json",
+      "bytes": 783694,
+      "sha256": "185924e2593c83beef89f5cda28c2cf43124d438b7afc1bf77819974828bca4a"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/dependency/RESULT.json",
+      "bytes": 13420,
+      "sha256": "95acf967ccd05b2d47fd32a93f06253b3cca1083b0cb3e5dc6b2ebdcc970b1d4"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/CAPTURE_V3_PLAN.json",
+      "bytes": 15499,
+      "sha256": "e5b140420071adc2c12dd8f0ca9ea5eb5a581964989e05cf86d32db0bdfa02f2"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/DEPENDENCY_PLAN.json",
+      "bytes": 6674,
+      "sha256": "d4bfa0f4714dd8793be99e27f8a4bea2e2a682ce4b426cb0d93be3769325c03e"
+    }
+  ],
+  "capture_result": {
+    "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/capture_v3/RESULT.json",
+    "bytes": 783694,
+    "sha256": "185924e2593c83beef89f5cda28c2cf43124d438b7afc1bf77819974828bca4a"
+  },
+  "dependency_result": {
+    "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/dependency/RESULT.json",
+    "bytes": 13420,
+    "sha256": "95acf967ccd05b2d47fd32a93f06253b3cca1083b0cb3e5dc6b2ebdcc970b1d4"
+  },
+  "remote_root": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2",
+  "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+  "versions": {
+    "torch": "2.13.0+rocm7.14.0",
+    "numpy": "2.4.1",
+    "opencv": "5.1.0",
+    "pyyaml": "6.0.3"
+  },
+  "fixed_author_commit": "02ce9b42f194fda3c2d5d889fbd02bcf60b73940",
+  "public_model_git_blob": "b8b04dd67261b771396d5995518d3324e82c16c0",
+  "image_size": 448,
+  "batch_size": 1,
+  "torch_threads": 1,
+  "synthetic_forward_menu": {
+    "baseline_warmups": 3,
+    "baseline_timed": 5,
+    "noop_copy": 1,
+    "edited_shape": 1
+  },
+  "unlabelled_preprocessing_menu": {
+    "val": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "test": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "split_seed": {
+    "val": 0,
+    "train": 1,
+    "test": 2
+  },
+  "existing_parameter_count_expected": 157117,
+  "new_stem_bias_parameters_expected": 6,
+  "quality_scores_computed": 0,
+  "label_images_decoded": 0,
+  "training_steps": 0,
+  "optimizers": 0,
+  "future_fixed_quality_menu": {
+    "splits": {
+      "val": 348,
+      "test": 1124
+    },
+    "conditions": [
+      "clean",
+      "lowlight"
+    ],
+    "models": [
+      "original",
+      "fixed_author_edited"
+    ],
+    "started_real_image_forward_budget": 5888,
+    "thresholds": {
+      "original": [
+        0.5,
+        0.95
+      ],
+      "fixed_author_edited": [
+        0.5
+      ]
+    },
+    "conditional_quality_selection": false,
+    "quality_execution_requires_separate_plan_and_passed_probe": true
+  },
+  "cpu_seconds": 120,
+  "wall_seconds": 150,
+  "outer_seconds": 180,
+  "memory_max_bytes": 2147483648,
+  "nice": 19,
+  "cpu_quota_percent": 100,
+  "minimum_available_memory_bytes": 4294967296,
+  "maximum_full_psi_avg10": 2,
+  "total_retained_cap_bytes": 402653184,
+  "data_source_evidence_cap_bytes": 134217728,
+  "additional_retained_reserve_bytes": 4194304,
+  "limitations": [
+    "Public author-selected test-exposed fixed program, not a new GPT discovery or fresh blind test",
+    "Unpinned author dependency environment prevents claiming binary-identical author runtime",
+    "No actualquality or comparativecost claim follows from a shape probe",
+    "Source and installed-wheel manifests rechecked before and after; existing venv remains read-only"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.oof-output-readback-v2-failure.v1",
+  "source_blob": "dfb817cd9d1b060067e471fd9674c36242c02c34",
+  "source_sha256": "f55f2b4625c95a743a23dcda0543f207f7fae314698705f46bec661f8f3ea921",
+  "source_bytes": 13398,
+  "reader_version": 2,
+  "actual_program_executions_this_version": 1,
+  "total_numeric_reader_executions_so_far": 2,
+  "automatic_retries": 0,
+  "exit_code": 1,
+  "executor_wall_time_seconds": 0.272199842,
+  "exception": "KeyError: 'zero_is_global_max_on_declared_ray'",
+  "diagnosis": {
+    "kind": "reader_inherited_metadata_schema_error",
+    "actual_entry_behavior": "run_oof_direction.py explicitly removes inherited tanh-ray optimality label and adds output_path"
+  },
+  "completed_by_source_control_flow": "ray0.U_enclosure; not all four rays",
+  "saved_row_aggregate_reductions": 64,
+  "independent_direction_enclosures_completed": 1,
+  "work_evidence_scope": "semantic phase inferred from immutable source and traceback; no complete success check log was emitted",
+  "success": false,
+  "science_result_invalidated": false,
+  "new_coordinate_dot_products": 0,
+  "new_models": 0,
+  "new_inverse_roots": 0,
+  "traceback_excerpt": "Traceback (most recent call last):\n  File \"/workspace/scratch/288d085a0982/oof-output-independent-readback-v2/readback_oof.py\", line 257, in <module>\n    main()\n  File \"/workspace/scratch/288d085a0982/oof-output-independent-readback-v2/readback_oof.py\", line 203, in main\n    d[\"zero_is_global_max_on_declared_ray\"] is True and\nKeyError: 'zero_is_global_max_on_declared_ray'\n"
+}

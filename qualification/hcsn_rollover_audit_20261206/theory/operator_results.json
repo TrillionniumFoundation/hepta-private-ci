@@ -1,0 +1,209 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "internal_dtype": "float64",
+  "source_sha256": {
+    "OPERATOR_PROTOCOL.md": "3736e9bd899d75360352b4d78f7ad984c6c2f9ca67605a4db75e9e92e4e5c272",
+    "reset_operator.py": "ed5418a5e83d336fc74581d3931af3867a1b42f92702e79116a8165e07b25187",
+    "torch_operator.py": "d1ac3a4353f5711fec913799479075693baabd55d308c4491a28533f3b4f946b",
+    "test_reset_operator.py": "bc11281abb6cceb804df47ace3a4f1494494337033448ca239fc3457d703fe19"
+  },
+  "derivatives": {
+    "jvp_tolerance_fraction": 9.940053548881382e-05,
+    "vjp_by_input": {
+      "y": {
+        "max_abs": 6.331166702011615e-10,
+        "tolerance_fraction": 1.733204105035262e-05,
+        "input_shape": [
+          2,
+          3
+        ],
+        "gradient_shape": [
+          2,
+          3
+        ]
+      },
+      "mu": {
+        "max_abs": 1.5774146433500391e-09,
+        "tolerance_fraction": 1.06137581896719e-05,
+        "input_shape": [
+          2,
+          1
+        ],
+        "gradient_shape": [
+          2,
+          1
+        ]
+      },
+      "sigma": {
+        "max_abs": 1.6043699702095182e-09,
+        "tolerance_fraction": 0.0002625422357733861,
+        "input_shape": [
+          3
+        ],
+        "gradient_shape": [
+          3
+        ]
+      },
+      "r": {
+        "max_abs": 5.620961474051001e-10,
+        "tolerance_fraction": 1.166845302358346e-06,
+        "input_shape": [],
+        "gradient_shape": []
+      },
+      "kappa": {
+        "max_abs": 1.7847412436822196e-09,
+        "tolerance_fraction": 1.4533044076659157e-05,
+        "input_shape": [
+          3
+        ],
+        "gradient_shape": [
+          3
+        ]
+      },
+      "c": {
+        "max_abs": 6.875602309719397e-10,
+        "tolerance_fraction": 1.867723607270466e-05,
+        "input_shape": [],
+        "gradient_shape": []
+      },
+      "cost": {
+        "max_abs": 5.903855182509687e-10,
+        "tolerance_fraction": 4.01324823066616e-06,
+        "input_shape": [],
+        "gradient_shape": []
+      },
+      "delay": {
+        "max_abs": 4.248956742003429e-10,
+        "tolerance_fraction": 3.811401912011481e-06,
+        "input_shape": [],
+        "gradient_shape": []
+      },
+      "reset": {
+        "max_abs": 7.973288695950487e-10,
+        "tolerance_fraction": 5.888254975858295e-05,
+        "input_shape": [
+          2,
+          1
+        ],
+        "gradient_shape": [
+          2,
+          1
+        ]
+      }
+    },
+    "adjoint_identity_relative": 2.0360313564655348e-16,
+    "frozen_tape_change": 0.0
+  },
+  "equations": {
+    "root": 3.888364862443761e-17,
+    "ode_finite_difference_max_abs": 9.063912176365818e-09,
+    "matching_limit_max_abs": 2.531308496145357e-14,
+    "independent_renewal_max_abs": 8.881784197001252e-16,
+    "risk_min": 0.19530920413797956,
+    "risk_max": 0.35968745451204376,
+    "count_minus_risk_min": 0.16532247340839487,
+    "diagnostics": {
+      "minimum_reset_gap": 0.3313699819077246,
+      "minimum_renewal_denominator": 0.3320780833057867,
+      "maximum_normalized_root_residual": 3.888364862443761e-17,
+      "risk_underflow_count": 0
+    }
+  },
+  "precision": {
+    "forward_tolerance_fraction": 0.0009229490384693647,
+    "backward_tolerance_fraction": 0.0005508626843651015,
+    "output_dtype": "float32",
+    "gradient_dtype": "float32"
+  },
+  "domain_rejections": {
+    "expected": 15,
+    "rejected": [
+      "sigma_zero",
+      "r_zero",
+      "kappa_negative",
+      "cost_zero",
+      "delay_negative",
+      "nonfinite",
+      "absent_root",
+      "outside_active",
+      "empty",
+      "gap_floor",
+      "denominator_floor",
+      "risk_order",
+      "risk_ratio",
+      "zero_risk",
+      "discount_order"
+    ]
+  },
+  "local_identification": {
+    "observation_model": "value/risk/repeat at four states; analytic VJP and JVP",
+    "final_mu": -0.24999999999999975,
+    "final_sigma": 0.6500000000000049,
+    "final_loss": 2.0764548510507093e-29,
+    "history": [
+      {
+        "step": 0,
+        "loss": 1.3183299549833534,
+        "mu": 0.15,
+        "sigma": 1.05
+      },
+      {
+        "step": 1,
+        "loss": 0.02693537360903722,
+        "mu": -0.2564126881587727,
+        "sigma": 0.8261156023580913
+      },
+      {
+        "step": 2,
+        "loss": 0.0003751617955205935,
+        "mu": -0.24594916603150807,
+        "sigma": 0.6666558017061088
+      },
+      {
+        "step": 3,
+        "loss": 7.038371040847215e-08,
+        "mu": -0.24998938289128872,
+        "sigma": 0.650278675133914
+      },
+      {
+        "step": 4,
+        "loss": 4.369621706264976e-15,
+        "mu": -0.2499999919398238,
+        "sigma": 0.6500000650954566
+      },
+      {
+        "step": 5,
+        "loss": 2.0764548510507093e-29,
+        "mu": -0.24999999999999975,
+        "sigma": 0.6500000000000049
+      }
+    ],
+    "gradient_seconds": 0.021968568999000126,
+    "parameter_max_abs_error": 4.884981308350689e-15,
+    "direct_inverse_mu": -0.24999999999999972,
+    "direct_inverse_sigma": 0.6500000000000005,
+    "direct_inverse_seconds": 0.00013517399929696694,
+    "direct_inverse_parameter_max_abs_error": 4.440892098500626e-16,
+    "comparison": "different observation models; these timings are not a training speed comparison"
+  },
+  "optional_torch": {
+    "available": false,
+    "gradcheck": null,
+    "reason": "optional torch dependency is absent"
+  },
+  "gates": {
+    "jvp": true,
+    "vjp": true,
+    "adjoint_identity": true,
+    "frozen_tape": true,
+    "equations": true,
+    "risk_count": true,
+    "float32": true,
+    "domains": true,
+    "local_identification": true,
+    "direct_inverse": true
+  },
+  "all_available_gates_pass": true,
+  "seconds": 0.106696708000527
+}

@@ -16,16 +16,20 @@ import re
 import stat
 import subprocess
 
-NATIVE_PROFILE = "native-closed-v1"
-GNU_PROFILE = "full-selfhost-gnu-v1"
+NATIVE_PROFILE = "native-closed-v2"
+GNU_PROFILE = "full-selfhost-gnu-v2"
 PROFILES = (NATIVE_PROFILE, GNU_PROFILE)
 SCHEMA = "codex.hia.build-profile-source.v1"
 SOURCE_TOOLCHAIN_SHA256 = (
-    "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6"
+    "3dc68f59dc03ffe6572e1dbb79791b29f56cca1ea8d8a13285e570f7d61a98a5"
 )
 OWNED_MODULE = "gaussian_pairwise_frame"
+OWNED_MODULES = (OWNED_MODULE, "gaussian_pairwise_forecast")
+OWNED_SOURCE_IDENTITIES = {
+    OWNED_MODULE: "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+    "gaussian_pairwise_forecast": "38bd7789bd7da5d87bab0ffbfd2486f977bca6d0b74ccfa57a6d5ada6394a0a0",
+}
 OWNED_PROFILE = "libc-calloc-free-v1"
-OWNED_SOURCE_SHA256 = "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4"
 MANIFEST = "source-profile.json"
 
 
@@ -73,22 +77,25 @@ def selected_lock(raw, profile):
     require(sha(raw) == SOURCE_TOOLCHAIN_SHA256, "unreviewed source toolchain identity")
     lock = decode(raw)
     require(
-        len(lock["modules"]) == 192 and lock["modules"][-1] == OWNED_MODULE,
+        len(lock["modules"]) == 193
+        and lock["modules"][-len(OWNED_MODULES) :] == list(OWNED_MODULES),
         "profile requires the complete reviewed source inventory",
     )
     require(
         lock["gaussian_pairwise_allocator_profile"] == OWNED_PROFILE
-        and lock["entry_profiles"][OWNED_MODULE] == "borrowed-buffers-u32-v1"
-        and OWNED_MODULE not in lock["memory_profiles"],
+        and all(
+            lock["entry_profiles"][name] == "borrowed-buffers-u32-v1"
+            and name not in lock["memory_profiles"]
+            for name in OWNED_MODULES
+        ),
         "owned profile boundary differs",
     )
     if profile == GNU_PROFILE:
         return raw
     selected = copy.deepcopy(lock)
-    require(
-        selected["modules"].pop() == OWNED_MODULE, "closed profile exclusion differs"
-    )
-    del selected["entry_profiles"][OWNED_MODULE]
+    for name in reversed(OWNED_MODULES):
+        require(selected["modules"].pop() == name, "closed profile exclusion differs")
+        del selected["entry_profiles"][name]
     del selected["gaussian_pairwise_allocator_profile"]
     require(len(selected["modules"]) == 191, "closed profile module count differs")
     return (
@@ -177,11 +184,11 @@ def source_state(repo):
         rows["hia/build_profiles.py"]["sha256"] == sha(Path(__file__).read_bytes()),
         "profile driver differs from the tracked source",
     )
-    require(
-        rows.get("hia/" + OWNED_MODULE + ".hepta", {}).get("sha256")
-        == OWNED_SOURCE_SHA256,
-        "owned source identity differs",
-    )
+    for name, expected_sha256 in OWNED_SOURCE_IDENTITIES.items():
+        require(
+            rows.get("hia/" + name + ".hepta", {}).get("sha256") == expected_sha256,
+            "owned source identity differs: " + name,
+        )
     lock = decode(regular(repo / "hia/toolchain.json"))
     for name in [*lock["modules"], *lock.get("platform_components", [])]:
         require(
@@ -205,7 +212,7 @@ def manifest(source, selected, profile):
         "selected_toolchain": identity(selected),
         "modules": lock["modules"],
         "platform_components": lock.get("platform_components", []),
-        "excluded_modules": [OWNED_MODULE] if native else [],
+        "excluded_modules": list(OWNED_MODULES) if native else [],
         "expected_build_mode": "native-selfhost-source-bundle-v1"
         if native
         else "native-selfhost",
@@ -295,7 +302,7 @@ def verify_build(output, record, artifacts):
     if record["profile"] == NATIVE_PROFILE:
         require(
             "gaussian_pairwise_allocator_profile" not in build
-            and OWNED_MODULE not in build["modules"],
+            and not set(OWNED_MODULES).intersection(build["modules"]),
             "owned component entered the closed build",
         )
         for key, value in (

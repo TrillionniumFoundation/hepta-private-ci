@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.diag-parameter-boundary.cost.v1",
+  "provider": "colab",
+  "account": "tomas",
+  "requested_accelerator": "cpu",
+  "actual_accelerator": "NONE",
+  "request_id": "hepta-diag-parameter-boundary-043f-20261208-colab-v1",
+  "campaigns_attempted": 1,
+  "campaigns_completed": 1,
+  "automatic_retries": 0,
+  "independent_tasks": 0,
+  "actual_fit_steps": 2,
+  "fd_target_evaluations": 360,
+  "source_calls": {
+    "__init__": {
+      "attempted": 6,
+      "returned": 6,
+      "nonnull_returned": 0
+    },
+    "initial_state": {
+      "attempted": 195,
+      "returned": 195,
+      "nonnull_returned": 195
+    },
+    "_step": {
+      "attempted": 564,
+      "returned": 564,
+      "nonnull_returned": 564
+    },
+    "_head": {
+      "attempted": 375,
+      "returned": 375,
+      "nonnull_returned": 375
+    },
+    "_coarsened_loss_and_gradient": {
+      "attempted": 375,
+      "returned": 375,
+      "nonnull_returned": 375
+    },
+    "forward": {
+      "attempted": 185,
+      "returned": 185,
+      "nonnull_returned": 185
+    },
+    "loss_and_grads": {
+      "attempted": 5,
+      "returned": 5,
+      "nonnull_returned": 5
+    },
+    "fit_step": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 2
+    }
+  },
+  "science_wall_s": 0.705267885000012,
+  "bootstrap_wall_s": 0.8748545010000726,
+  "child_user_cpu_s": 0.802576,
+  "child_system_cpu_s": 0.040737999999999996,
+  "science_maxrss_KiB": 40300,
+  "child_maxrss_KiB": 40544,
+  "allocate_receipt_at_utc": "2026-12-08T21:36:28.665991+00:00",
+  "release_receipt_at_utc": "2026-12-08T21:40:32.588769+00:00",
+  "receipt_to_release_interval_s": 243.922778,
+  "resource_interval_scope": "Observed allocation receipt to release receipt; includes orchestration/collection and is not a billing record or pure model time",
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "provider_state": "COLLECTED",
+  "release_phase": "released",
+  "monetary_cost": null,
+  "monetary_cost_scope": "No monetary invoice exposed; not asserted zero",
+  "local_qa": {
+    "command": [
+      "python3",
+      "/hepta-audit-recovery/parameter-boundary-study/qa_readback.py",
+      "/hepta-audit-recovery/parameter-boundary-study"
+    ],
+    "returncode": 0,
+    "wall_s": 0.1914275609960896,
+    "scope": "Byte/array/journal QA only; no Model import/forward/optimizer or new finite-difference objective evaluation"
+  },
+  "new_model_calls_after_cloud_campaign": 0,
+  "source_identity_hashing_cost": "Included in measured campaign; no assertion that compact trace makes the entire identity/hash/logging API asymptotically optimal"
+}

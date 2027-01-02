@@ -209,7 +209,7 @@ impl ExecutionJournal {
         let next_output_budget = if let ExecutionRecord::ExecutionOutputChunk(chunk) = &event {
             let chunks = self
                 .output_chunks
-                .checked_add(1)
+                .checked_add(/*rhs*/ 1)
                 .ok_or(ExecutionError::Oversized)?;
             let bytes = self
                 .output_bytes

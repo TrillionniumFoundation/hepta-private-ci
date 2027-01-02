@@ -1,0 +1,380 @@
+{
+  "source": "7d321397fda8b06afda8f29d7ef71520995d5f12",
+  "source_ref": "diagnostic/a32-exec-authorized-read-native-20261022",
+  "review_target": "7bad7ea729d6fca6dccc9ec17b48c408a0f0599e",
+  "all_actual_bases": [
+    "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+  ],
+  "new_ancestors": [
+    "7d321397fda8b06afda8f29d7ef71520995d5f12"
+  ],
+  "source_scope_count": 14,
+  "outside_source_scope_unchanged": true,
+  "verified_historical_product_tree": "df4a7fc6d08258604ce0a0a1b03d024161470a83",
+  "archived": [
+    {
+      "source_path": ".github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/.github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+      "mode": "100644",
+      "blob": "fea1cbbd5fc89aa3a53f1a1f3308f3deab746963",
+      "bytes": 6739,
+      "sha256": "96d1af5ef78041a2dd563ca06a1a96cfe04cca0001171e9c30793fb7b0744baf"
+    },
+    {
+      "source_path": ".github/scripts/a32_exec_authorized_read_format.py",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/.github/scripts/a32_exec_authorized_read_format.py",
+      "mode": "100644",
+      "blob": "c17b569944bc158dcbce7fa529d47b103da2b99d",
+      "bytes": 18342,
+      "sha256": "266d391ef2a9f7ff7892307f2e278d558cf3f3263173e81ef99169ccb2b3b3cf"
+    },
+    {
+      "source_path": ".github/scripts/a32_exec_authorized_read_native.py",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/.github/scripts/a32_exec_authorized_read_native.py",
+      "mode": "100644",
+      "blob": "41baa63325d7cdfd10006a79e093949221dda84c",
+      "bytes": 33141,
+      "sha256": "dffb26bfd567592e24060ab655566ab854f2f66a6b98a9e76f39a4d3affa2490"
+    },
+    {
+      "source_path": ".github/workflows/a32-exec-authorized-read-native.yml",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/.github/workflows/a32-exec-authorized-read-native.yml",
+      "mode": "100644",
+      "blob": "71b2e37e9f01c287a5c162994e2f281fcdf66014",
+      "bytes": 4616,
+      "sha256": "1fbca94a2ea81c0194489c4baf29742e26338bb8f547bdc8c87d87b14e624fee"
+    },
+    {
+      "source_path": "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/codex-rs/exec-server/src/authorized_read_error_tests.rs",
+      "mode": "100644",
+      "blob": "9eba834eeb48afb14656bf48d6cd427c2fd1d93e",
+      "bytes": 2754,
+      "sha256": "562b7566c773bef94d82ed16e9eb9fbc4d7d3c26d9ee07d2a6ebb7fff083ff4f"
+    },
+    {
+      "source_path": "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/7d321397fda8b06afda8f29d7ef71520995d5f12/codex-rs/exec-server/tests/authorized_read_rpc.rs",
+      "mode": "100644",
+      "blob": "57f54e2b68d12ba0a80002b4578a90a89ca4cd00",
+      "bytes": 4823,
+      "sha256": "ee1e7812a638ba74bab65ba29ab2045198f2aaf612914140477cdb7421e6bb2f"
+    }
+  ],
+  "source_retention": [
+    {
+      "path": ".github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+      "base_state": null,
+      "source_state": [
+        "100644",
+        "blob",
+        "fea1cbbd5fc89aa3a53f1a1f3308f3deab746963"
+      ],
+      "current_state": null,
+      "source_delta_sha256": "b3abb03d17242c9a8912bfc0c254df0b6ec6a54f06302c7aeab21a62c90c7a0e",
+      "source_current_diff_sha256": "9446f7d10a1a92cb5a5795763bf086e686877e001e2bb091f6408219a873a678",
+      "review": "Retain the exact frozen manifest outside active workflow input paths. All ten product postimages, every base preimage and the complete product tree were verified against the real source commit. It pins a32 and cannot describe the current source.",
+      "exact_historical_copy": true
+    },
+    {
+      "path": ".github/scripts/a32_exec_authorized_read_format.py",
+      "base_state": null,
+      "source_state": [
+        "100644",
+        "blob",
+        "c17b569944bc158dcbce7fa529d47b103da2b99d"
+      ],
+      "current_state": null,
+      "source_delta_sha256": "999b6a4461d0237f08c031ae57d2a898646770724a616ba4806af84f1a875631",
+      "source_current_diff_sha256": "71de229b32e2e05f4f73ed8aff8f27e3e1cb509025737d787ba5fb582c21d971",
+      "review": "Retain the complete historical Rust 1.95 formatter collector. It checks all raw tracked bytes, index states, allowed paths and source parent/product identity, keeps live writers outside uploaded evidence, and rejects unsettled or unauthorized generated changes. Its pinned input and toolchain are historical; it is not a current native result.",
+      "exact_historical_copy": true
+    },
+    {
+      "path": ".github/scripts/a32_exec_authorized_read_native.py",
+      "base_state": null,
+      "source_state": [
+        "100644",
+        "blob",
+        "41baa63325d7cdfd10006a79e093949221dda84c"
+      ],
+      "current_state": null,
+      "source_delta_sha256": "c8514986f8c8648aa012f9f8828a74f69bcc0f7d03cb0a7a1b675a3805a29fd9",
+      "source_current_diff_sha256": "d7e292b0b5024931e1dd4ab36ac63b4afe2c6bbf117a68ea5a4fdc4faeaed633",
+      "review": "Retain the complete historical native macOS ARM collector. Its three owner suites, required executed cases, strict first-attempt BEP/log/native-Mach-O checks, generated-source binding and timeout evidence policy were read. It imports the sibling formatter and explicitly requires the historical source manifest and toolchain. No native run is claimed.",
+      "exact_historical_copy": true
+    },
+    {
+      "path": ".github/workflows/a32-exec-authorized-read-native.yml",
+      "base_state": null,
+      "source_state": [
+        "100644",
+        "blob",
+        "71b2e37e9f01c287a5c162994e2f281fcdf66014"
+      ],
+      "current_state": null,
+      "source_delta_sha256": "466ca6d8dab9d7d94fdd809a860b12f46a40275267caf670acba10177ba0d8a6",
+      "source_current_diff_sha256": "368168a0a0c00dd491605ff9ddfeab6441b5bebb2aaf667dc72d720c6ae7cd90",
+      "review": "Retain the exact historical source-branch-only workflow outside .github/workflows. Its setup, generated-source execution and immutable evidence upload remain reproducible through the preserved source commit; its historical trigger is not activated against the current tree.",
+      "exact_historical_copy": true
+    },
+    {
+      "path": "codex-rs/exec-server/src/authorized_read_error.rs",
+      "base_state": null,
+      "source_state": [
+        "100644",
+        "blob",
+        "b4b51dc9a77b799585740ae6090902dc5b565de7"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "b4b51dc9a77b799585740ae6090902dc5b565de7"
+      ],
+      "source_delta_sha256": "400c4abc97e5789ca9a04dd099191c5271e6a42abc3af3ae4f8177419ab61e23",
+      "source_current_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "review": "The full 101-line source postimage is exact in current, including strict method/version/kind metadata, exact legacy code matching, fixed redacted errors and the existing test module wiring.",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+      "base_state": null,
+      "source_state": [
+        "100644",
+        "blob",
+        "9eba834eeb48afb14656bf48d6cd427c2fd1d93e"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "652a8c5f9dac06e6d547ff16a45fc49b6d8eee16"
+      ],
+      "source_delta_sha256": "e20486645c643223b1e55f2dc7a602737f73590eaa6756e9ae6052f23b02b3a3",
+      "source_current_diff_sha256": "577ff5ae268c2a81b30fbc1344096b1330b25d862f0d736247309924503f2fa9",
+      "review": "All three portable metadata classifier regressions and their negative/mismatched-code cases remain with formatting changes only. The source also adds a diagnostic-only unconditional macOS ARM/capability sentinel. Preserve that exact source test file with the historical diagnostic rather than asserting that the portable current test still contains the sentinel. No current native capability pass is inferred.",
+      "exact_historical_copy": true
+    },
+    {
+      "path": "codex-rs/exec-server/src/client.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "329cd5a34cb35652fc6314507e80bcfe42c9649c"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "4417df29495880c89fbe299d560955d82383d2c1"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "65f48686971ad66560b3926bfcaa11da92d46a9b"
+      ],
+      "source_delta_sha256": "bf7adb1f618fff522ec6b4b8fed9e502f387fa1eceb3de62e7db4f099680fa07",
+      "source_current_diff_sha256": "7e6f46a29c197b136479c247a76b454eeeb0e9f422bb9fe98898698bd9d823d2",
+      "review": "All source authorized-read production additions remain: the internal classified RPC entry, per-call recognized metadata extraction, unclassified transport path, and unchanged public RPC API. Current formatting and additional reconnection coverage do not remove these changes. The unrelated old PowerShell stdio child fixture is now an actual native child process, with constructor dispatch, initialized response/notification and pipe EOF semantics; its module and ctor dependency were read and pinned.",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/src/lib.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "8a2616a2001bcbb06b2b9bd1420c274c1c73cb81"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "096f712446110133d3b77fe7179c18434de04ff2"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "11531cd0154b845845564fa17b268dec4997ee45"
+      ],
+      "source_delta_sha256": "8419933cdef1c2bc080fcb8f1a696369611612697369b1572dca0d76b7c1eee2",
+      "source_current_diff_sha256": "72e55cb999ec1429e25c6c301ff3cd3f116c815b9dd2e1cb99f935afe79a5fac",
+      "review": "The authorized_read_error module declaration is retained. The sole current-only declaration wires the Windows native stdio fixture under cfg(all(test,windows)).",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/src/local_file_system_authorized_read_tests.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "1f61a8f4546c33275a3db712f95db1ae71d0d9a7"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "96bb01ad55e75e932f9b4dba5603f6ddc4d03101"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "90eeca7bf027bd5f4dea393e64bb759199897f52"
+      ],
+      "source_delta_sha256": "6777a2e330b9049f69c34ee40a9cc6fd0e26795a9af22477a37a8cc49dbe9323",
+      "source_current_diff_sha256": "4f18bac7a969a20f3a2ae1c647ac8a5b15f1de235ee3d52961535cac86a8f295",
+      "review": "Every source fixture canonicalization of temporary roots and related symlink paths is retained. Current additionally canonicalizes the sandbox root and deny glob and checks a positive allowed read before the deny assertion; the original denial and race assertions are preserved.",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote_file_system.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "a578c0548e8b7437979e749dbcfa4d3f6a263835"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "da7b3bbfcc1c303686a088b4540bbe548492ed8f"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "d2e06d780e1a291dcf036114e0f8ef1b63b56093"
+      ],
+      "source_delta_sha256": "1d6ba6bc4911cc9e78a1dafbada48e7e9a084efa7398230c76fc937a096af995",
+      "source_current_diff_sha256": "88d47a31dbbdcd266755eca17b690737bd82214d73106d983c6f9126e4e3798b",
+      "review": "The source production classified RPC call and fixed-kind/redacted-message mapper are retained verbatim. Source/current differences are layout in test tuples and structures; all typed metadata, old-peer fallback, code mapping and transport assertions remain.",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "31a558947344e36b9eb3cabcc024639c169f0d47"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "5e558fa6bb21f9fcdb10c960e4942a4b1ddc0b11"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "80cd51ba2e4c535704f136fe9a64005edfe3bf66"
+      ],
+      "source_delta_sha256": "79e29aafe6b436a2985c56b497e57ccd671bef5146d4f4426e261db04a94fb83",
+      "source_current_diff_sha256": "c74d9fddc463efe23342e1afd54339f1b09ff252ccb0e8e07e79a7826c86a7d5",
+      "review": "All three added regressions remain: explicit false capability causes no authorized RPC, recognized framed metadata yields fixed error kind/message with exactly the expected calls, and malformed/unknown/wrong-method/version/code metadata uses the old redacted error path without read fallback. Current differences are parameter comments and formatting only.",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/file_system_handler.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "30bb796a06eb7c9b5ebb68f5ace501ce8a15aedf"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "f4ba6b28cf8726756fb24a8186d2e2d414561513"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "a4b7d79c46590d83d8e14c35b5658cf48b71b928"
+      ],
+      "source_delta_sha256": "53f19e14be867e150556c46fc707c5956fd2d744d8be089e244f31156edd4ade",
+      "source_current_diff_sha256": "d6da6fdcc9a023668fc8ea957d4827db362d9e146baa219bdfbda901b63d93d0",
+      "review": "The authorized-only server error mapper and its ordinary-FS isolation regression remain. Importing stable_handle_authorized_read_available replaces only its fully qualified call. The same pre-dispatch stable-handle gate is retained. The pinned local implementation confirms InvalidData is the overflow sentinel; access errors are redacted before classification.",
+      "exact_historical_copy": false
+    },
+    {
+      "path": "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "5ca50810629fa6debd6531e06866a197caf96a36"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "57f54e2b68d12ba0a80002b4578a90a89ca4cd00"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "94fefd00775785318e48c2743a903d2a838b2fec"
+      ],
+      "source_delta_sha256": "c563a2ce4ce26c9975c458ff4b92ab688e53064c28a82443b2bed47d32391c9a",
+      "source_current_diff_sha256": "6812fc0eb43a552e1abb49363d4564fe727af6b6b55b7be532205ceb638eb898",
+      "review": "The source native diagnostic asserted actual stable-handle capability unconditionally. Preserve its exact test postimage with that diagnostic. Current portable RPC coverage retains Unix physical-root canonicalization, supported reads and outside-root refusal, adds an over-bound refusal, and explicitly expects Unsupported when capability is absent. This is not represented as passing the historical native sentinel.",
+      "exact_historical_copy": true
+    },
+    {
+      "path": "codex-rs/exec-server/tests/file_system_unix.rs",
+      "base_state": [
+        "100644",
+        "blob",
+        "2ebd7e53986eb4cceaabaad4b8bc1b3f55ba1d64"
+      ],
+      "source_state": [
+        "100644",
+        "blob",
+        "542dbbf52283b03a360a9bf915b5330d3675604f"
+      ],
+      "current_state": [
+        "100644",
+        "blob",
+        "cf11b2fe10f1426b47ae8cf83e8e407b027137f4"
+      ],
+      "source_delta_sha256": "bdfeffd7bd03c351ccd9ab9c5f4adf5a6454d9c5bd8d2807fba1d561b18b84f4",
+      "source_current_diff_sha256": "2d2a18c9c67358a31452d80ece92a513cbcb493ec4e26e4f72915308a217fe38",
+      "review": "The only original source changes canonicalize both temporary roots; current retains both. Its current platform branches enforce Unsupported on non-Darwin remote endpoints, preserve exact/bounded success and refusal on supported endpoints, and assert redacted remote traversal errors. Current local stable-handle code is identical to source. No source fixture canonicalization is lost.",
+      "exact_historical_copy": false
+    }
+  ],
+  "current_witnesses": [
+    {
+      "path": "codex-rs/exec-server/src/local_file_system.rs",
+      "state": [
+        "100644",
+        "blob",
+        "d959d20b56356a6a910141f65b013ee183ab8ed5"
+      ]
+    },
+    {
+      "path": "codex-rs/exec-server/src/client_stdio_fixture.rs",
+      "state": [
+        "100644",
+        "blob",
+        "87c1cc1e71b13794a7048439ea0fab2d010a31d0"
+      ]
+    },
+    {
+      "path": "codex-rs/exec-server/src/lib.rs",
+      "state": [
+        "100644",
+        "blob",
+        "11531cd0154b845845564fa17b268dec4997ee45"
+      ]
+    },
+    {
+      "path": "codex-rs/exec-server/Cargo.toml",
+      "state": [
+        "100644",
+        "blob",
+        "f5afab943ad1b7944c106b164928a021df848329"
+      ]
+    },
+    {
+      "path": "codex-rs/exec-server/BUILD.bazel",
+      "state": [
+        "100644",
+        "blob",
+        "6c2354a4527437065b7960d5f9cef9dafd7cc9b1"
+      ]
+    }
+  ],
+  "current_native_capability_pass_claimed": false,
+  "historical_native_test_pass_claimed": false,
+  "active_product_changes": [],
+  "active_workflow_changes": []
+}

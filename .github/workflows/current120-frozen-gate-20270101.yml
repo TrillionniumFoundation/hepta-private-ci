@@ -5,7 +5,7 @@ name: Current120 fixed-source 4 plus 1
     branches: [main, "qualification/current120-*"]
     paths:
       - ".github/workflows/current120-frozen-gate-20270101.yml"
-      - "research/cell_system_review_20261231/current120_github_r0/**"
+      - "research/cell_system_review_20261231/current120_github_r1/**"
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_INCREMENTAL: "0"
       RUSTUP_TOOLCHAIN: "1.96.0"
-      CAPSULE_REL: research/cell_system_review_20261231/current120_github_r0
+      CAPSULE_REL: research/cell_system_review_20261231/current120_github_r1
     steps:
       - name: Create distinct CI evidence identity
         shell: bash
@@ -48,7 +48,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/cell_system_review_20261231/current120_github_r0/
+            /research/cell_system_review_20261231/current120_github_r1/
             /.github/workflows/current120-frozen-gate-20270101.yml
 
       - name: Checkout complete fixed production baseline

@@ -2389,11 +2389,20 @@ fn attach_live_thread_for_selection_rejects_empty_non_ephemeral_fallback_threads
             let app = make_test_app().await;
             app.chat_widget.config_ref().clone()
         };
-        let mut app_server = crate::start_embedded_app_server_for_picker(&config)
+        // Keep real thread reads and history, and explicitly fail only the resume request.
+        let (mut app_server, requests, proxy) =
+            session_lifecycle_requests::start_recording_app_server_with_history(
+                &config,
+                session_lifecycle_requests::HistoryCapabilities::ResumeFails,
+                /*blocked_thread_list*/ None,
+                /*failed_thread_name*/ None,
+            )
             .await
             .expect("embedded app server");
         let started = app_server.start_thread(&config).await?;
         let thread_id = started.session.thread_id;
+        assert!(started.turns.is_empty());
+        let request_start = requests.lock().expect("request recorder lock").len();
         let mut app = make_test_app().await;
         app.agent_navigation.upsert(
             thread_id,
@@ -2412,6 +2421,35 @@ fn attach_live_thread_for_selection_rejects_empty_non_ephemeral_fallback_threads
             format!("Agent thread {thread_id} is not yet available for replay or live attach.")
         );
         assert!(!app.thread_event_channels.contains_key(&thread_id));
+        let observed = {
+            let requests = requests.lock().expect("request recorder lock");
+            requests[request_start..]
+                .iter()
+                .filter(|request| {
+                    matches!(request.method.as_str(), "thread/resume" | "thread/read")
+                })
+                .map(|request| {
+                    (
+                        request.method.clone(),
+                        request
+                            .params
+                            .as_ref()
+                            .and_then(|params| params.get("threadId"))
+                            .cloned(),
+                    )
+                })
+                .collect::<Vec<_>>()
+        };
+        let expected_id = Some(serde_json::json!(thread_id.to_string()));
+        assert_eq!(
+            observed,
+            vec![
+                ("thread/resume".to_string(), expected_id.clone()),
+                ("thread/read".to_string(), expected_id),
+            ]
+        );
+        app_server.shutdown().await?;
+        proxy.await??;
         Ok(())
     })
 }

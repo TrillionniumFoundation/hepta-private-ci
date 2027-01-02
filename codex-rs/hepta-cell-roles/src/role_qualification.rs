@@ -15,7 +15,7 @@ use crate::RoleQualificationFaultKindV1;
 use crate::RoleQualificationFaultReceiptV1;
 use crate::RoleQualificationOwnerV1;
 use crate::RoleQualificationReceiptV1;
-use crate::qualification_records::digest_parts;
+use crate::qualification_records::qualification_evidence_digest;
 use crate::qualification_records::require_digest;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellDefinitionV2;
@@ -281,18 +281,12 @@ struct RoleQualificationComponentsV1 {
 
 impl RoleQualificationComponentsV1 {
     fn evidence_digest(&self) -> Digest32 {
-        digest_parts(
-            b"hepta.cell-role.qualification.evidence-bundle.v1",
-            &[
-                self.definition_digest.as_array(),
-                self.artifact.content_digest().as_array(),
-                self.step
-                    .content_digest()
-                    .unwrap_or(Digest32::ZERO)
-                    .as_array(),
-                self.metric_receipt_digest.as_array(),
-                self.fault.content_digest().as_array(),
-            ],
+        qualification_evidence_digest(
+            self.definition_digest,
+            self.artifact.content_digest(),
+            self.step.content_digest().unwrap_or(Digest32::ZERO),
+            self.metric_receipt_digest,
+            self.fault.content_digest(),
         )
     }
 }

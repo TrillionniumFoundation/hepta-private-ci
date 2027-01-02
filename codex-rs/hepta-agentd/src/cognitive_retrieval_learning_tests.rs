@@ -1,5 +1,7 @@
 use super::*;
 
+use std::assert_eq;
+
 use std::fs::File;
 use std::fs::OpenOptions;
 
@@ -69,31 +71,31 @@ pub(crate) fn activated_trust() -> ActivatedLearningTrustV1 {
             trusted(
                 "generator",
                 "generator-controller",
-                1,
+                /*seed*/ 1,
                 LearningEvidenceRoleV1::Generator,
             ),
             trusted(
                 "observer",
                 "observer-controller",
-                2,
+                /*seed*/ 2,
                 LearningEvidenceRoleV1::Observer,
             ),
             trusted(
                 "allocator",
                 "allocator-controller",
-                3,
+                /*seed*/ 3,
                 LearningEvidenceRoleV1::CreditAllocator,
             ),
             trusted(
                 "evaluator",
                 "evaluator-controller",
-                4,
+                /*seed*/ 4,
                 LearningEvidenceRoleV1::Evaluator,
             ),
             trusted(
                 "privacy-owner",
                 "privacy-controller",
-                5,
+                /*seed*/ 5,
                 LearningEvidenceRoleV1::UnlearningAuthority,
             ),
         ],
@@ -122,13 +124,13 @@ pub(crate) fn activated_trust() -> ActivatedLearningTrustV1 {
     signed.signature = key
         .sign(&signed.signing_bytes().expect("signing bytes"))
         .to_bytes();
-    activate_learning_trust(&root, signed, None, 50).expect("activate trust")
+    activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).expect("activate trust")
 }
 
 pub(crate) fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     let candidate = RetrievalCandidateIdentityV1 {
         record_id: id("memory:1"),
-        record_revision: Revision::new(1).expect("revision"),
+        record_revision: Revision::new(/*value*/ 1).expect("revision"),
         record_digest: digest("record"),
     };
     let mut value = RetrievalAssignmentObservationV1 {
@@ -151,7 +153,7 @@ pub(crate) fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     value
 }
 
-fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
+pub(super) fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
@@ -173,7 +175,7 @@ fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
     }
 }
 
-fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+pub(crate) fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     sink_with_capacity(128)
 }
 
@@ -228,7 +230,8 @@ fn sink_with_binding_and_file_probes(
         ledger: ledger_file.try_clone().expect("ledger probe"),
         witness: witness_file.try_clone().expect("witness probe"),
     };
-    let ledger = DurableLedger::create(ledger_file, binding, max_records).expect("ledger");
+    let ledger =
+        DurableLedger::create(ledger_file, binding, /*max_records*/ max_records).expect("ledger");
     let witness = LedgerWitnessStore::create(witness_file, binding).expect("witness");
     let ledger_directory = open_directory_for_sync(temp.path()).expect("ledger directory");
     let witness_directory = open_directory_for_sync(temp.path()).expect("witness directory");
@@ -252,11 +255,14 @@ impl LedgerFileProbes {
     pub(crate) fn bytes(&self, sink: &CognitiveRetrievalLearningSink) -> (Vec<u8>, Vec<u8>) {
         // The probes share the original owners' file positions. Serialize each
         // full read with the writer and restore both positions before release.
-        let _writer = sink.writer.lock().expect("test writer");
-        (
-            Self::file_bytes(&self.ledger),
-            Self::file_bytes(&self.witness),
-        )
+        sink.learning
+            .with_writer(|_writer| {
+                (
+                    Self::file_bytes(&self.ledger),
+                    Self::file_bytes(&self.witness),
+                )
+            })
+            .expect("test writer")
     }
 
     fn file_bytes(mut file: &File) -> Vec<u8> {
@@ -277,18 +283,16 @@ impl LedgerFileProbes {
 
 impl CognitiveRetrievalLearningSink {
     pub(crate) fn durable_bytes_for_test(&self) -> (Vec<u8>, Vec<u8>) {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(codex_hepta_learning_ledger::LedgerWriter::durable_bytes_for_qualification)
             .expect("original retrieval writer")
-            .durable_bytes_for_qualification()
             .expect("actual locked retrieval owner bytes")
     }
 
     pub(crate) fn truncate_witness_for_test(&self, length: u64) {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(|writer| writer.truncate_witness_for_qualification(length))
             .expect("original retrieval writer")
-            .truncate_witness_for_qualification(length)
             .expect("inject actual short witness through its owner");
     }
 
@@ -297,18 +301,16 @@ impl CognitiveRetrievalLearningSink {
     }
 
     pub(crate) fn snapshot_for_test(&self) -> codex_hepta_learning_ledger::LedgerSnapshot {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(|writer| writer.snapshot())
             .expect("test writer")
-            .snapshot()
             .expect("test ledger snapshot")
     }
 
     pub(crate) fn witness_for_test(&self) -> codex_hepta_learning_ledger::LedgerWitnessFrontier {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(|writer| writer.witness_frontier())
             .expect("test writer")
-            .witness_frontier()
             .expect("test witness")
     }
 
@@ -336,17 +338,28 @@ fn same_rpc_and_observation_replays_idempotently() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
     let first = sink
-        .append(&owner(), 1, 77, &observation)
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 77,
+            &observation,
+        )
         .expect("first append");
-    let second = sink.append(&owner(), 1, 77, &observation).expect("replay");
+    let second = sink
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 77,
+            &observation,
+        )
+        .expect("replay");
     assert_eq!(first.disposition, AppendDisposition::Appended);
     assert_eq!(second.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(first.event_digest, second.event_digest);
     let snapshot = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.snapshot())
         .expect("lock")
-        .snapshot()
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 1);
 }
@@ -354,17 +367,26 @@ fn same_rpc_and_observation_replays_idempotently() {
 #[test]
 fn same_rpc_with_different_assignment_is_identity_conflict() {
     let (_temp, sink) = sink();
-    sink.append(&owner(), 1, 88, &observation("packet-a"))
-        .expect("first append");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 88,
+        &observation("packet-a"),
+    )
+    .expect("first append");
     assert!(
-        sink.append(&owner(), 1, 88, &observation("packet-b"))
-            .is_err()
+        sink.append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 88,
+            &observation("packet-b")
+        )
+        .is_err()
     );
     let snapshot = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.snapshot())
         .expect("lock")
-        .snapshot()
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 1);
 }
@@ -373,13 +395,24 @@ fn same_rpc_with_different_assignment_is_identity_conflict() {
 fn different_rpc_ids_create_distinct_assignment_records() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
-    sink.append(&owner(), 1, 1, &observation).expect("first");
-    sink.append(&owner(), 1, 2, &observation).expect("second");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 1,
+        &observation,
+    )
+    .expect("first");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 2,
+        &observation,
+    )
+    .expect("second");
     let snapshot = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.snapshot())
         .expect("lock")
-        .snapshot()
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 2);
 }
@@ -388,47 +421,237 @@ fn different_rpc_ids_create_distinct_assignment_records() {
 fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
-    let first = sink.append(&owner(), 1, 1, &observation).expect("first");
+    let first = sink
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation,
+        )
+        .expect("first");
     for request in 2..=64 {
-        sink.append(&owner(), 1, request, &observation)
+        sink.append(&owner(), /*body_generation*/ 1, request, &observation)
             .expect("later");
     }
     let before = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.witness_frontier())
         .expect("lock")
-        .witness_frontier()
         .expect("frontier");
     let retry = sink
-        .append(&owner(), 1, 1, &observation)
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation,
+        )
         .expect("historical retry");
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(retry.sequence, first.sequence);
     assert_eq!(retry.event_digest, first.event_digest);
     assert_eq!(retry.chain_digest, first.chain_digest);
-    let writer = sink.writer.lock().expect("lock");
-    assert_eq!(writer.witness_frontier().expect("frontier"), before);
-    assert_eq!(writer.snapshot().expect("snapshot").records().len(), 64);
+    sink.learning
+        .with_writer(|writer| {
+            assert_eq!(writer.witness_frontier().expect("frontier"), before);
+            assert_eq!(writer.snapshot().expect("snapshot").records().len(), 64);
+        })
+        .expect("lock");
 }
 
 #[test]
 fn indexed_historical_identity_does_not_accept_changed_assignment() {
     let (_temp, sink) = sink();
-    sink.append(&owner(), 1, 1, &observation("packet-a"))
-        .expect("first");
-    sink.append(&owner(), 1, 2, &observation("packet-b"))
-        .expect("later");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 1,
+        &observation("packet-a"),
+    )
+    .expect("first");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 2,
+        &observation("packet-b"),
+    )
+    .expect("later");
     let before = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.witness_frontier())
         .expect("lock")
-        .witness_frontier()
         .expect("frontier");
     assert!(
-        sink.append(&owner(), 1, 1, &observation("replacement"))
+        sink.append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation("replacement")
+        )
+        .is_err()
+    );
+    sink.learning
+        .with_writer(|writer| {
+            assert_eq!(writer.witness_frontier().expect("frontier"), before);
+            assert_eq!(writer.snapshot().expect("snapshot").records().len(), 2);
+        })
+        .expect("lock");
+}
+
+#[tokio::test]
+async fn shared_adapter_replays_exact_assignment_after_signed_owner_progress() {
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::decision;
+
+    let fixture = Fixture::new(WitnessMode::Writable).await;
+    let sink = CognitiveRetrievalLearningSink::from_shared(Arc::clone(&fixture.learning));
+    assert!(Arc::ptr_eq(&sink.learning, &fixture.learning));
+    let observation = observation("shared-original");
+    let first = sink
+        .append(&fixture.identity.agent_id, 1, 77, &observation)
+        .expect("shared assignment");
+    let later = decision("shared-owner-later");
+    let evidence = fixture.signing.sign(
+        LearningEvidenceRoleV1::Generator,
+        &codex_hepta_learning_ledger::decision_signing_payload_v2(&later).expect("payload"),
+    );
+    fixture
+        .learning
+        .with_writer(|writer| {
+            writer.append_decision(first.chain_digest, later, &evidence, fixture.signing.now)
+        })
+        .expect("original sink")
+        .expect("original signed Decision");
+    let before = fixture
+        .learning
+        .with_writer(|writer| {
+            (
+                writer.snapshot().expect("snapshot"),
+                writer.witness_frontier().expect("witness"),
+            )
+        })
+        .expect("original writer");
+    let bytes_before = ["ledger", "witness"].map(|name| {
+        std::fs::read(fixture.root.path().join("learning").join(name)).expect("original bytes")
+    });
+    let replay = sink
+        .append(&fixture.identity.agent_id, 1, 77, &observation)
+        .expect("exact replay");
+    assert_eq!(
+        replay,
+        AppendReceipt {
+            disposition: AppendDisposition::IdempotentReplay,
+            ..first
+        }
+    );
+    assert!(
+        sink.append(
+            &fixture.identity.agent_id,
+            1,
+            77,
+            &self::observation("changed")
+        )
+        .is_err()
+    );
+    assert_eq!(
+        fixture
+            .learning
+            .with_writer(|writer| (
+                writer.snapshot().expect("snapshot"),
+                writer.witness_frontier().expect("witness"),
+            ))
+            .expect("original writer"),
+        before
+    );
+    assert_eq!(
+        ["ledger", "witness"].map(|name| std::fs::read(
+            fixture.root.path().join("learning").join(name)
+        )
+        .expect("unchanged bytes")),
+        bytes_before
+    );
+}
+
+#[tokio::test]
+async fn shared_adapter_error_does_not_erase_record_after_real_witness_failure() {
+    use crate::SharedTerminalRuntimeReplyV1 as Reply;
+    use crate::SharedTerminalRuntimeRequestV1 as Request;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
+
+    let mut fixture = Fixture::new(WitnessMode::ReadOnly).await;
+    let sink = CognitiveRetrievalLearningSink::from_shared(Arc::clone(&fixture.learning));
+    let original = observation("witness-failure");
+    let witness_before =
+        std::fs::read(fixture.root.path().join("learning/witness")).expect("original witness");
+    // The legacy String deliberately remains an error, not a no-commit claim
+    // or a structured ACK. Inspect the original writer and actual files below.
+    assert!(
+        sink.append(&fixture.identity.agent_id, 1, 78, &original)
             .is_err()
     );
-    let writer = sink.writer.lock().expect("lock");
-    assert_eq!(writer.witness_frontier().expect("frontier"), before);
-    assert_eq!(writer.snapshot().expect("snapshot").records().len(), 2);
+    let stored = fixture
+        .learning
+        .with_writer(|writer| writer.snapshot())
+        .expect("original writer")
+        .expect("actual durable record");
+    assert_eq!(stored.records().len(), 1);
+    assert!(matches!(
+        &stored.records()[0].event,
+        LedgerEvent::RetrievalAssignment(_)
+    ));
+    assert!(
+        fixture
+            .learning
+            .with_writer(|writer| writer.witness_frontier())
+            .expect("original writer")
+            .is_err()
+    );
+    let ledger_after =
+        std::fs::read(fixture.root.path().join("learning/ledger")).expect("committed ledger bytes");
+    assert_eq!(
+        std::fs::read(fixture.root.path().join("learning/witness")).expect("unadvanced witness"),
+        witness_before
+    );
+    assert!(
+        sink.append(&fixture.identity.agent_id, 1, 78, &original)
+            .is_err()
+    );
+    assert_eq!(
+        std::fs::read(fixture.root.path().join("learning/ledger")).expect("no second record"),
+        ledger_after
+    );
+    fixture
+        .state
+        .mark_app_server_ready()
+        .expect("fixture readiness");
+    let task = fixture.start();
+    let Reply::Snapshot(observed) = fixture
+        .handle
+        .call(Request::Snapshot)
+        .await
+        .expect("same native owner readback")
+    else {
+        panic!("snapshot");
+    };
+    assert_eq!(*observed, stored);
+    fixture.cancellation.cancel();
+    task.await.expect("join owner").expect("clean exit");
 }
+
+// Used by the legacy-format coexistence regression. Read the actual writer
+// snapshot; no fixture callback stands in for a durable ledger append.
+pub(crate) fn only_assignment(
+    sink: &CognitiveRetrievalLearningSink,
+) -> codex_hepta_learning_ledger::RetrievalAssignmentFact {
+    let writer = sink.learning.lock_writer_for_test().expect("writer lock");
+    let snapshot = writer.snapshot().expect("durable snapshot");
+    pretty_assertions::assert_eq!(snapshot.records().len(), 1);
+    let LedgerEvent::RetrievalAssignment(assignment) = &snapshot.records()[0].event else {
+        panic!("expected one actual retrieval assignment");
+    };
+    assignment.clone()
+}
+
+#[path = "cognitive_retrieval_recording_tests.rs"]
+mod recording;

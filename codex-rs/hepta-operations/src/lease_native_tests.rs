@@ -3,7 +3,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 
 fn snapshots() -> (OutboxStatusV1, DispatchClaim) {
-    let intent = DurableOperationIntentV1 {
+    let intent = StandaloneSqliteOperationIntentV1 {
         scope_id: StableId::new("scope").unwrap(),
         operation_id: StableId::new("operation").unwrap(),
         expected_predecessor: None,

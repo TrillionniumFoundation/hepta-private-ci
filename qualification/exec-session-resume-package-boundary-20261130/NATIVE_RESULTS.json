@@ -1,0 +1,492 @@
+{
+  "fix": {
+    "argv": [
+      "/usr/bin/systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "--property=MemoryMax=16G",
+      "--property=CPUQuota=200%",
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/home/qian-qi/.cargo/bin/just",
+      "fix",
+      "-p",
+      "codex-exec-server",
+      "--test",
+      "process",
+      "--locked",
+      "--offline"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo",
+    "elapsed_seconds": 117.00962615013123,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "a98e1c6e6c2c1165ee7a5c1d62735c7fafd2c94d",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/fix.stderr",
+        "sha256": "406aa2c1bf8d2db20d3a221ade2a89c71a9decab6ee2d032c4bfd77b2e0a9e7c",
+        "size": 34272
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/fix.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "f3bcf819482bdf9cbbd84615b29e97d5af1b3b16",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "a6f1edfd27a19999c45f0f27af08a2c99f2173d86b80668852c637ff390d1892",
+        "size": 26531
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/common/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "f3bcf819482bdf9cbbd84615b29e97d5af1b3b16",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "a6f1edfd27a19999c45f0f27af08a2c99f2173d86b80668852c637ff390d1892",
+        "size": 26531
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/common/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_unchanged": true,
+    "summary": [],
+    "tests_run": false
+  },
+  "fmt": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt",
+      "--base",
+      "7e1bba017888db783166a525d664d9de10936e88"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo",
+    "elapsed_seconds": 0.1383955478668213,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/fmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/fmt.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "f3bcf819482bdf9cbbd84615b29e97d5af1b3b16",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "a6f1edfd27a19999c45f0f27af08a2c99f2173d86b80668852c637ff390d1892",
+        "size": 26531
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/common/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "f3bcf819482bdf9cbbd84615b29e97d5af1b3b16",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "a6f1edfd27a19999c45f0f27af08a2c99f2173d86b80668852c637ff390d1892",
+        "size": 26531
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/common/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_unchanged": true,
+    "summary": [],
+    "tests_run": false
+  },
+  "native_bazel_run": false,
+  "native_process": {
+    "at_unix_ms": 1796024551924,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a22b63304f-ffbe-634f",
+    "launch_nonce": "59ec096c24be73a2aaaec553633e4f88",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3698,
+        "stored": 3698
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "new_hosted_bazel_result": "pending",
+  "original_ci": [
+    {
+      "git_blob_sha": "7241f23a86cdb9ece92a707de6187f70395d26de",
+      "job": 141689601704,
+      "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/ci-141689601704.log",
+      "sha256": "85dd7436d7ea79062dfd211479084d7dd6242cc2c4f2c50480127e13d1eba4b5",
+      "size": 984327
+    },
+    {
+      "git_blob_sha": "0c09acac4193b45bbdfa59e4555bf6bb3528e25d",
+      "job": 141689601651,
+      "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/ci-141689601651.log",
+      "sha256": "7acceb01729048258e5306e70072eb5c801a6eed881606912a8b6d477767d97c",
+      "size": 799620
+    },
+    {
+      "git_blob_sha": "6cec92a90b9bad5f9cce4c75f15da15711d8ceac",
+      "job": 141689601882,
+      "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/ci-141689601882.log",
+      "sha256": "52b5f1c7b69c609ec47542ab948f0afa4f4e4db5c26b50d60b1d682a9cb225a9",
+      "size": 1016622
+    },
+    {
+      "git_blob_sha": "2272e0159fb0aae822a2b099e72c515ea68cb2a8",
+      "job": 141689601801,
+      "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/ci-141689601801.log",
+      "sha256": "1df4dab0e253eb828ec9dcbd5b8ce222dc2d7751d6f7c2476013b8fff1898059",
+      "size": 1008004
+    }
+  ],
+  "original_ci_checkout": "caa9191bbc8a7dd3c05ef44acf38e3cbda932dd3",
+  "original_ci_checkout_tree": "5723e0eef6e383a2234adbc6e14d7d2933b1e291",
+  "source_commit": "c39ccb2cc022551c0aaa86b5e260f757089d25d3",
+  "source_tree": "7f4cf5be579497caa36c302db1512610a61c69db",
+  "test": {
+    "argv": [
+      "/usr/bin/systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "--property=MemoryMax=16G",
+      "--property=CPUQuota=200%",
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-exec-server",
+      "--test",
+      "process",
+      "--success-output=immediate",
+      "--locked",
+      "--offline"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo",
+    "elapsed_seconds": 183.35813546180725,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "1295f45c9de74ea173e981015de6c6ccee821e09",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/test.stderr",
+        "sha256": "0861331ecc1dcf9c59fa15353a253c7e197c0419f70cb3dd2f917643715c8dd8",
+        "size": 50396
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/package-boundary-v1/test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "f3bcf819482bdf9cbbd84615b29e97d5af1b3b16",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "a6f1edfd27a19999c45f0f27af08a2c99f2173d86b80668852c637ff390d1892",
+        "size": 26531
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/common/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "f3bcf819482bdf9cbbd84615b29e97d5af1b3b16",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "a6f1edfd27a19999c45f0f27af08a2c99f2173d86b80668852c637ff390d1892",
+        "size": 26531
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/common/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_unchanged": true,
+    "summary": [
+      "     Summary [   0.650s] 6 tests run: 6 passed, 0 skipped"
+    ],
+    "tests_run": true
+  },
+  "tests_after_fix_fmt": false
+}

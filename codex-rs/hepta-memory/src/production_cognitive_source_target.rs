@@ -14,7 +14,6 @@ use crate::LedgerSourceKind;
 use crate::SourceDraft;
 use crate::SourceEventId;
 use crate::SourceRevisionId;
-use crate::cognitive_store::CognitiveWriteTransaction;
 use crate::production_writer::FinalUseProductionOutboxTarget;
 use crate::production_writer::ProductionDispatchFuture;
 use crate::production_writer::ProductionDispatchRequest;
@@ -31,10 +30,18 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 pub const COGNITIVE_SOURCE_DESTINATION_V1: &str = "cognitive.store.source-ledger";
 pub const COGNITIVE_SOURCE_TOPIC_V1: &str = "hepta.cognitive.source.append.v1";
 pub const COGNITIVE_SOURCE_OPERATION_SCHEMA_VERSION: u32 = 1;
+#[path = "production_cognitive_source_write.rs"]
+mod source_write;
+pub(crate) use source_write::CognitiveSourceWriteTransaction;
+
+const PREDECESSOR_MISMATCH: &str =
+    "destination predecessor/CAS mismatch: source identity has no predecessor";
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct CognitiveSourceOperationV1 {
@@ -92,6 +99,7 @@ pub enum CognitiveSourceTerminalObservation {
     Applied { receipt: String },
     NotApplied,
     Quarantined { reason: String },
+    Indeterminate { reason: String },
     Unavailable { reason: String },
 }
 
@@ -112,6 +120,11 @@ impl std::fmt::Debug for CognitiveSourceOutboxTarget {
 }
 
 impl CognitiveSourceOutboxTarget {
+    pub(crate) fn shares_store_generation(&self, store: &CognitiveStore) -> bool {
+        self.store.is_same_local_store(store)
+            && self.store.commit_gate.shares_generation(&store.commit_gate)
+    }
+
     pub fn new(store: CognitiveStore, access: CognitiveAccess) -> Result<Self, String> {
         if access.agent_id() != store.owner_agent_id() {
             return Err(
@@ -216,66 +229,92 @@ impl CognitiveSourceOutboxTarget {
         format!("{}:{}", id.source_id.as_str(), id.revision)
     }
 
-    async fn complete_append(
-        transaction: CognitiveWriteTransaction,
-        appended: Result<SourceRevisionId, CognitiveStoreError>,
-    ) -> ProductionTargetOutcome {
-        let id = match appended {
-            Ok(id) => id,
-            Err(
-                CognitiveStoreError::Invalid(reason)
-                | CognitiveStoreError::AccessDenied(reason)
-                | CognitiveStoreError::Conflict(reason),
-            ) => {
-                return Self::complete_rollback(
-                    transaction,
-                    ProductionTargetOutcome::Rejected { reason },
-                )
-                .await;
+    fn append_error_outcome(error: CognitiveStoreError) -> ProductionTargetOutcome {
+        match error {
+            CognitiveStoreError::Invalid(reason)
+            | CognitiveStoreError::AccessDenied(reason)
+            | CognitiveStoreError::Conflict(reason) => ProductionTargetOutcome::Rejected { reason },
+            CognitiveStoreError::Corrupt(reason) | CognitiveStoreError::Unavailable(reason) => {
+                ProductionTargetOutcome::Indeterminate { reason }
             }
-            Err(
-                CognitiveStoreError::Corrupt(reason) | CognitiveStoreError::Unavailable(reason),
-            ) => {
-                return Self::complete_rollback(
-                    transaction,
-                    ProductionTargetOutcome::Indeterminate { reason },
-                )
-                .await;
+            error @ CognitiveStoreError::NativeBoundary(_) => {
+                // Native integrity failures must roll back without creating a
+                // deterministic destination result or terminal proof.
+                ProductionTargetOutcome::Indeterminate {
+                    reason: error.to_string(),
+                }
             }
-            Err(error @ CognitiveStoreError::NativeBoundary(_)) => {
-                // Preserve the native integrity failure without committing the
-                // transaction or claiming a deterministic destination result.
-                return Self::complete_rollback(
-                    transaction,
-                    ProductionTargetOutcome::Indeterminate {
-                        reason: error.to_string(),
-                    },
-                )
-                .await;
-            }
-        };
-        if let Err(error) = transaction.commit().await {
-            return ProductionTargetOutcome::Indeterminate {
-                reason: error.to_string(),
-            };
-        }
-        ProductionTargetOutcome::Committed {
-            receipt: Self::receipt(&id),
         }
     }
 
-    async fn complete_rollback(
-        transaction: CognitiveWriteTransaction,
-        outcome: ProductionTargetOutcome,
-    ) -> ProductionTargetOutcome {
-        match transaction.rollback().await {
-            Ok(()) => outcome,
-            Err(error) => ProductionTargetOutcome::Indeterminate {
-                reason: format!(
-                    "SQLite rollback was not acknowledged after destination outcome ({outcome:?}): {error}"
-                ),
+    fn decode_terminal_proof(
+        request: &ProductionDispatchRequest,
+        semantic_sha256: &str,
+        disposition: &str,
+        evidence: String,
+    ) -> CognitiveSourceTerminalObservation {
+        if semantic_sha256 != request.operation_semantic_sha256.as_str() {
+            return CognitiveSourceTerminalObservation::Quarantined {
+                reason: "destination terminal identity exists with different semantics".to_string(),
+            };
+        }
+        match disposition {
+            "applied" => CognitiveSourceTerminalObservation::Applied { receipt: evidence },
+            "not_applied" => CognitiveSourceTerminalObservation::NotApplied,
+            _ => CognitiveSourceTerminalObservation::Unavailable {
+                reason: format!("invalid destination terminal disposition {disposition:?}"),
             },
         }
+    }
+
+    async fn terminal_proof<'e>(
+        executor: impl sqlx::Executor<'e, Database = sqlx::Sqlite>,
+        request: &ProductionDispatchRequest,
+    ) -> Result<Option<CognitiveSourceTerminalObservation>, sqlx::Error> {
+        let row: Option<(String, String, String)> = sqlx::query_as(
+            "SELECT semantic_sha256, disposition, evidence
+             FROM cognitive_operation_destination_terminal
+             WHERE destination_id = ? AND operation_scope_sha256 = ? AND operation_id = ?",
+        )
+        .bind(COGNITIVE_SOURCE_DESTINATION_V1)
+        .bind(request.operation_scope_sha256.as_str())
+        .bind(&request.occurrence_key)
+        .fetch_optional(executor)
+        .await?;
+        Ok(row.map(|(semantic, disposition, evidence)| {
+            Self::decode_terminal_proof(request, &semantic, &disposition, evidence)
+        }))
+    }
+
+    async fn insert_terminal_proof_tx(
+        transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+        request: &ProductionDispatchRequest,
+        disposition: &str,
+        evidence: &str,
+    ) -> Result<(), String> {
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_err(|error| error.to_string())?
+            .as_millis();
+        let recorded_at =
+            i64::try_from(now).map_err(|_| "terminal proof clock overflow".to_string())?;
+        sqlx::query(
+            "INSERT INTO cognitive_operation_destination_terminal (
+                destination_id, operation_scope_sha256, operation_id, semantic_sha256,
+                disposition, evidence, recorded_at_unix_ms
+             ) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(COGNITIVE_SOURCE_DESTINATION_V1)
+        .bind(request.operation_scope_sha256.as_str())
+        .bind(&request.occurrence_key)
+        .bind(request.operation_semantic_sha256.as_str())
+        .bind(disposition)
+        .bind(evidence)
+        .bind(recorded_at)
+        .execute(&mut **transaction)
+        .await
+        .map_err(|error| error.to_string())?;
+        Ok(())
     }
 
     async fn exact_count(
@@ -316,6 +355,15 @@ impl CognitiveSourceOutboxTarget {
                 reason: error.to_string(),
             };
         }
+        match Self::terminal_proof(&self.store.pool, request).await {
+            Ok(Some(observation)) => return observation,
+            Ok(None) => {}
+            Err(error) => {
+                return CognitiveSourceTerminalObservation::Unavailable {
+                    reason: error.to_string(),
+                };
+            }
+        }
         let source_id = SourceEventId::for_event(
             self.store.owner_agent_id(),
             &draft.scope,
@@ -343,7 +391,9 @@ impl CognitiveSourceOutboxTarget {
         .fetch_one(&self.store.pool)
         .await;
         match same_identity {
-            Ok(0) => CognitiveSourceTerminalObservation::NotApplied,
+            Ok(0) => CognitiveSourceTerminalObservation::Indeterminate {
+                reason: "destination has no terminal proof for this operation".to_string(),
+            },
             Ok(_) => CognitiveSourceTerminalObservation::Quarantined {
                 reason: "destination source identity exists with different semantics".to_string(),
             },
@@ -357,130 +407,30 @@ impl CognitiveSourceOutboxTarget {
 impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
     fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
         Box::pin(async move {
-            let (draft, expected_predecessor) = match self.decode_request(&request) {
-                Ok(value) => value,
-                Err(reason) => return ProductionTargetOutcome::Rejected { reason },
+            // Preserve the original pre-acquisition schema/identity rejection.
+            if let Err(reason) = self.decode_request(&request) {
+                return ProductionTargetOutcome::Rejected { reason };
+            }
+            let mut write = match CognitiveSourceWriteTransaction::begin(&self.store).await {
+                Ok(write) => write,
+                Err(reason) => return ProductionTargetOutcome::Indeterminate { reason },
             };
-            let mut transaction = match self.store.begin_write_transaction().await {
-                Ok(transaction) => transaction,
-                Err(error) => {
-                    return ProductionTargetOutcome::Indeterminate {
-                        reason: error.to_string(),
-                    };
-                }
-            };
-            if let Err(error) = self.store.authorize(&self.access, &draft.scope) {
-                return Self::complete_rollback(
-                    transaction,
-                    ProductionTargetOutcome::Rejected {
-                        reason: error.to_string(),
-                    },
-                )
+            let result = self
+                .apply_transaction(write.transaction.transaction(), &request)
                 .await;
+            match write.finish(result).await {
+                Ok(outcome) => outcome,
+                Err(reason) => ProductionTargetOutcome::Indeterminate { reason },
             }
-
-            let source_id = SourceEventId::for_event(
-                self.store.owner_agent_id(),
-                &draft.scope,
-                draft.kind,
-                &draft.event_key,
-            );
-            let content_sha256 = Sha256Digest::for_bytes(&draft.content);
-            let (scope_kind, workspace_sha256) = draft.scope.database_parts();
-            let exact: Result<i64, sqlx::Error> = sqlx::query_scalar(
-                "SELECT COUNT(*) FROM source_ledger
-                 WHERE source_id = ? AND source_revision = 1 AND owner_agent_id = ?
-                   AND scope_kind = ? AND workspace_sha256 IS ? AND source_kind = ?
-                   AND content = ? AND content_sha256 = ? AND observed_at_unix_seconds = ?",
-            )
-            .bind(source_id.as_str())
-            .bind(self.store.owner_agent_id().as_str())
-            .bind(scope_kind)
-            .bind(workspace_sha256)
-            .bind(draft.kind.as_str())
-            .bind(&draft.content)
-            .bind(content_sha256.as_str())
-            .bind(draft.observed_at_unix_seconds)
-            .fetch_one(transaction.connection())
-            .await;
-            match exact {
-                Ok(1) => {
-                    if let Err(error) = transaction.commit().await {
-                        return ProductionTargetOutcome::Indeterminate {
-                            reason: error.to_string(),
-                        };
-                    }
-                    return ProductionTargetOutcome::Committed {
-                        receipt: Self::receipt(&SourceRevisionId::new(source_id)),
-                    };
-                }
-                Ok(_) => {}
-                Err(error) => {
-                    return Self::complete_rollback(
-                        transaction,
-                        ProductionTargetOutcome::Indeterminate {
-                            reason: error.to_string(),
-                        },
-                    )
-                    .await;
-                }
-            }
-
-            let same_identity: Result<i64, sqlx::Error> = sqlx::query_scalar(
-                "SELECT COUNT(*) FROM source_ledger WHERE source_id = ? AND source_revision = 1",
-            )
-            .bind(source_id.as_str())
-            .fetch_one(transaction.connection())
-            .await;
-            match same_identity {
-                Ok(0) => {}
-                Ok(_) => {
-                    return Self::complete_rollback(
-                        transaction,
-                        ProductionTargetOutcome::Rejected {
-                            reason: "destination source identity exists with different semantics"
-                                .to_string(),
-                        },
-                    )
-                    .await;
-                }
-                Err(error) => {
-                    return Self::complete_rollback(
-                        transaction,
-                        ProductionTargetOutcome::Indeterminate {
-                            reason: error.to_string(),
-                        },
-                    )
-                    .await;
-                }
-            }
-
-            // source_ledger is create-only: the authoritative predecessor for
-            // an absent source identity is None. Compare the operation CAS
-            // expectation while holding the same BEGIN IMMEDIATE transaction
-            // that will publish the destination row.
-            if expected_predecessor.is_some() {
-                return Self::complete_rollback(
-                    transaction,
-                    ProductionTargetOutcome::NotApplied {
-                        reason:
-                            "destination predecessor/CAS mismatch: source identity has no predecessor"
-                                .to_string(),
-                    },
-                )
-                .await;
-            }
-
-            let appended = self
-                .store
-                .append_source_tx(transaction.transaction(), &self.access, &draft)
-                .await;
-            Self::complete_append(transaction, appended).await
         })
     }
 }
 
 impl FinalUseProductionOutboxTarget for CognitiveSourceOutboxTarget {
+    fn protected_entry(&self) -> crate::ProductionTargetEntry<'_> {
+        crate::ProductionTargetEntry::cognitive(self)
+    }
+
     fn destination_id(&self) -> &str {
         COGNITIVE_SOURCE_DESTINATION_V1
     }
@@ -496,11 +446,14 @@ impl FinalUseProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 }
                 CognitiveSourceTerminalObservation::NotApplied => {
                     ProductionTerminalObservation::NotApplied {
-                        reason: "destination has no committed source row".to_string(),
+                        reason: PREDECESSOR_MISMATCH.to_string(),
                     }
                 }
                 CognitiveSourceTerminalObservation::Quarantined { reason } => {
                     ProductionTerminalObservation::Quarantined { reason }
+                }
+                CognitiveSourceTerminalObservation::Indeterminate { reason } => {
+                    ProductionTerminalObservation::Indeterminate { reason }
                 }
                 CognitiveSourceTerminalObservation::Unavailable { reason } => {
                     ProductionTerminalObservation::Unavailable { reason }

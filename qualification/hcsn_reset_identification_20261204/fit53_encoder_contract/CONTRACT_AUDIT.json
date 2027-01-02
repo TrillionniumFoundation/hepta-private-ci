@@ -1,0 +1,45 @@
+{
+  "schema": "fit53-read-only-input-contract-v1",
+  "model_sha256": "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937",
+  "lib_rs_sha256": "eb8c2b9bea955f105fde7b9363dcb34c45c37c3e65ce1d64618f85f7e903a1c2",
+  "head_dimensions": [
+    85,
+    48,
+    4
+  ],
+  "public_dimensions": 43,
+  "mass_dimensions": 33,
+  "bank_dimensions": 9,
+  "complete_input_dimensions": 85,
+  "bank_semantics_matches_source": true,
+  "bank_semantics": "no-new-observation predictive state probability at next boundary, two boundaries and deadline6; thresholds normalized(-.5,0,.5), strict>; actual scheduled future drives and durations",
+  "target_matches_source": true,
+  "target": "sign(X_deadline6)>0, including early submit; learned belief is not privileged posterior",
+  "full_mass_input_range_inclusive": [
+    43,
+    75
+  ],
+  "bank_input_range_inclusive": [
+    76,
+    84
+  ],
+  "endpoint_positive_input_index": 83,
+  "mass_coordinate_zero_input_index": 58,
+  "refractory_mass_input_indices": [
+    74,
+    75
+  ],
+  "w1_shape": [
+    48,
+    85
+  ],
+  "b1_length": 48,
+  "w2_shape": [
+    4,
+    48
+  ],
+  "b2_length": 4,
+  "model_forward_calls": 0,
+  "scope": "metadata/source layout only; no model evaluation",
+  "input_layout_sha256": "289322a28ff6c25dbfb27322c8c4828ee981794d02874bf610953d9345795572"
+}

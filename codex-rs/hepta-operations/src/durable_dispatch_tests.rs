@@ -2,21 +2,22 @@
 //! Local fixture signatures exercise control flow, not deployment custody.
 
 use super::*;
+use pretty_assertions::assert_eq;
 
 struct DispatchFixture {
     directory: tempfile::TempDir,
-    store: DurableOperationStore,
+    store: StandaloneSqliteOperationStore,
     operation: OperationIntentV1,
     claim: DispatchClaim,
     authority: FinalUseAuthority,
     signed: SignedFinalUseGrant,
     _authority_directory: tempfile::TempDir,
-    authorized: AuthorizedDispatch,
+    authorized: StandaloneAuthorizedDispatch,
 }
 
 async fn dispatch_fixture(nonce: u8) -> DispatchFixture {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let operation = intent(b"final-entry-fence");
@@ -141,7 +142,7 @@ async fn concurrent_recovery_cannot_interleave_with_dispatch_and_receipt() {
     let fixture = dispatch_fixture(42).await;
     // An independent native connection makes writer contention observable
     // without timing a sleep or weakening the production busy timeout.
-    let contender = DurableOperationStore::open(fixture.store.path())
+    let contender = StandaloneSqliteOperationStore::open(fixture.store.path())
         .await
         .expect("independent recovery owner");
 
@@ -273,7 +274,7 @@ async fn old_database_copy_cannot_consume_another_store_owners_dispatch() {
         .execute(&fixture.store.pool)
         .await
         .expect("consistent old database copy");
-    let old_owner = DurableOperationStore::open(&snapshot)
+    let old_owner = StandaloneSqliteOperationStore::open(&snapshot)
         .await
         .expect("old copy");
     let before = old_owner
@@ -434,6 +435,17 @@ async fn callback_success_commit_failure_recovers_without_resending() {
             .claim(&fixture.signed, &fixture.operation.final_use_binding()),
         Err(codex_hepta_contracts::FinalUseError::AlreadyClaimed)
     ));
+    // Remove the injected fault objects before the original strict schema admission.
+    for statement in [
+        "DROP TRIGGER reject_dispatch_commit",
+        "DROP TABLE dispatch_commit_child",
+        "DROP TABLE dispatch_commit_parent",
+    ] {
+        sqlx::query(statement)
+            .execute(&fixture.store.pool)
+            .await
+            .expect("remove the commit-only fault");
+    }
     // Expire only this fixture lease. Cold-open recovery must classify the
     // committed pre-entry row without replaying the successful callback.
     sqlx::query("UPDATE cross_owner_outbox SET lease_until_ms = ?")
@@ -443,7 +455,7 @@ async fn callback_success_commit_failure_recovers_without_resending() {
         .expect("expire fixture lease");
     let path = fixture.store.path().to_path_buf();
     fixture.store.close().await;
-    let reopened = DurableOperationStore::open(&path)
+    let reopened = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("cold recovery");
     let recovered = reopened

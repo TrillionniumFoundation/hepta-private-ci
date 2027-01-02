@@ -11,12 +11,12 @@ use super::super::owner_handoff_native::codec::REQUEST_BYTES;
 use super::generation;
 use super::intent;
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1 as OperationIntentV1;
 use crate::DurableOperationRecord;
 use crate::DurableOperationState;
-use crate::DurableOperationStore;
 use crate::DurableOutboxState;
 use crate::OutboxStatusV1;
+use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
+use crate::StandaloneSqliteOperationStore;
 use codex_hepta_types::Digest32;
 
 // These are explicit SQLite fixtures, not accepted authority or dispatch
@@ -25,8 +25,8 @@ async fn seeded(
     path: &Path,
     operation_state: DurableOperationState,
     outbox_state: DurableOutboxState,
-) -> (DurableOperationStore, OperationIntentV1) {
-    let store = DurableOperationStore::open(path)
+) -> (StandaloneSqliteOperationStore, OperationIntentV1) {
+    let store = StandaloneSqliteOperationStore::open(path)
         .await
         .expect("open fixture");
     let mut operation = intent(b"owner-handoff-real-store-oracle");
@@ -81,7 +81,7 @@ async fn seeded(
 }
 
 async fn snapshot(
-    store: &DurableOperationStore,
+    store: &StandaloneSqliteOperationStore,
     operation: &OperationIntentV1,
 ) -> (DurableOperationRecord, OutboxStatusV1) {
     let record = store

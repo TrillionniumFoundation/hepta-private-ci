@@ -1,0 +1,116 @@
+{
+  "schema": "pft.gate-check.v1",
+  "passed": true,
+  "scope": "Deterministic generated features, not Pythia activations. Two logical owners, no physical messages.",
+  "seed": "0xbbe10549",
+  "rank": 49,
+  "compatible_deficient_rank": 2,
+  "rows": 49,
+  "dim": 512,
+  "active": 13,
+  "protected": 36,
+  "stored_bytes": 2048,
+  "score_terms": 25088,
+  "owner_gram_entries": 1225,
+  "min_edit": 0.9999999939140096,
+  "max_protected": 5.5776894214432104e-9,
+  "max_abs_error": 1.2542148652983087e-8,
+  "max_abs_error_numerator": "6387202006665415656562938624174311402848545002110867951079080441886245773140557824",
+  "denominator_exponent": 298,
+  "fallback": [
+    {
+      "rank": 49,
+      "owner_bits": [
+        {
+          "max_bits": 1340,
+          "byte_sum": 42910
+        },
+        {
+          "max_bits": 1340,
+          "byte_sum": 42905
+        }
+      ],
+      "exact_verified_scores": 49
+    },
+    {
+      "rank": 2,
+      "owner_bits": [
+        {
+          "max_bits": 48,
+          "byte_sum": 262
+        },
+        {
+          "max_bits": 48,
+          "byte_sum": 262
+        }
+      ],
+      "exact_verified_scores": 49
+    },
+    {
+      "rank": 2,
+      "owner_bits": [
+        {
+          "max_bits": 2,
+          "byte_sum": 257
+        },
+        {
+          "max_bits": 151,
+          "byte_sum": 275
+        }
+      ],
+      "exact_verified_scores": 49
+    }
+  ],
+  "gainCases": [
+    {
+      "gain": 1,
+      "ok": false,
+      "min_edit": -174761.75,
+      "max_protected": -174762.6875,
+      "words": [
+        1424199230,
+        3571682873
+      ]
+    },
+    {
+      "gain": 9,
+      "ok": true,
+      "min_edit": 9,
+      "max_protected": 0,
+      "words": [
+        1451229187,
+        3598712832
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "tag": "contradictory prefixes",
+      "reason": "incompatible panel or invalid witness"
+    },
+    {
+      "tag": "unrepresentable gate",
+      "reason": "gate overflow"
+    },
+    {
+      "tag": "repeated owner",
+      "reason": "bad scores"
+    },
+    {
+      "tag": "out-of-range local",
+      "reason": "bad scores"
+    },
+    {
+      "tag": "finite but separation lost",
+      "reason": "stored float32 gate failed exact separation"
+    },
+    {
+      "tag": "rational conflict",
+      "reason": "incompatible panel or invalid witness"
+    }
+  ],
+  "zeroed_gate_accepted": false,
+  "model_loads": 0,
+  "neural_forward_calls": 0,
+  "backward_calls": 0
+}

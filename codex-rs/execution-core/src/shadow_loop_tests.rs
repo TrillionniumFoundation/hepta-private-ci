@@ -19,9 +19,9 @@ fn base() -> AgentStepRequestV1 {
             organ_id: None,
             operation_id: "op-1".into(),
             principal: "agent-1".into(),
-            objective_digest: h(1),
-            policy_digest: h(2),
-            candidate_digest: h(3),
+            objective_digest: h(/*i*/ 1),
+            policy_digest: h(/*i*/ 2),
+            candidate_digest: h(/*i*/ 3),
             host: "local".into(),
             generation: 1,
             idempotency_key: "idem-1".into(),
@@ -32,7 +32,7 @@ fn base() -> AgentStepRequestV1 {
         },
         step: 0,
         max_steps: 3,
-        state_digest: h(4),
+        state_digest: h(/*i*/ 4),
         deadline_unix_ms: 100,
     }
 }
@@ -67,9 +67,9 @@ fn response(req: &AgentStepRequestV1, disposition: AgentStepDisposition) -> Agen
     AgentStepObservationV1 {
         request_digest: req.digest().unwrap(),
         disposition,
-        next_state_digest: continues.then(|| h(5)),
-        action_digest: action.then(|| h(6)),
-        observation_digest: h(7),
+        next_state_digest: continues.then(|| h(/*i*/ 5)),
+        action_digest: action.then(|| h(/*i*/ 6)),
+        observation_digest: h(/*i*/ 7),
     }
 }
 fn commit(req: &AgentStepRequestV1, proposal: &AgentStepObservationV1) -> ShadowStepCommitV1 {
@@ -79,9 +79,9 @@ fn commit(req: &AgentStepRequestV1, proposal: &AgentStepObservationV1) -> Shadow
         observation_digest: proposal.observation_digest.clone(),
         action_digest: proposal.action_digest.clone(),
         observed_terminal: action.then_some(PortTerminal::Succeeded),
-        outcome_digest: action.then(|| h(8)),
+        outcome_digest: action.then(|| h(/*i*/ 8)),
         committed_state_digest: proposal.next_state_digest.clone(),
-        owner_receipt_digest: h(9),
+        owner_receipt_digest: h(/*i*/ 9),
     }
 }
 #[test]
@@ -98,7 +98,7 @@ fn action_waits_for_independent_commit_and_never_executes_by_staging() {
     ));
     assert_eq!(s.phase(), ShadowLoopPhaseV1::AwaitingCommit);
     let mut mismatched = witness.clone();
-    mismatched.request_digest = h(30);
+    mismatched.request_digest = h(/*i*/ 30);
     assert!(s.commit(mismatched, &Accept).is_err());
     s.commit(witness, &Accept).unwrap();
     assert_eq!(s.next_request().unwrap().step, 1);
@@ -129,11 +129,11 @@ fn waiting_needs_authorized_wake() {
     s.commit(witness, &Accept).unwrap();
     assert_eq!(s.phase(), ShadowLoopPhaseV1::Waiting);
     assert!(
-        s.resume_verified_wait(&h(5), &|_, _| Err(PortError::Denied))
+        s.resume_verified_wait(&h(/*i*/ 5), &|_, _| Err(PortError::Denied))
             .is_err()
     );
     assert!(s.next_request().is_err());
-    s.resume_verified_wait(&h(5), &|_, _| Ok(())).unwrap();
+    s.resume_verified_wait(&h(/*i*/ 5), &|_, _| Ok(())).unwrap();
     assert_eq!(s.next_request().unwrap().step, 1);
 }
 #[test]

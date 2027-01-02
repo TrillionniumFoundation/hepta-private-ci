@@ -55,6 +55,11 @@ pub(super) fn command(prepared: &Prepared, purpose: GaussianPairwiseLocalPurpose
         .stderr(Stdio::piped())
         .process_group(0)
         .kill_on_drop(true);
+    // Test parent only: production has no interposer field or environment path.
+    #[cfg(test)]
+    if let Some(library) = &prepared.failure_test_library {
+        command.env("LD_PRELOAD", library);
+    }
     command
 }
 
@@ -117,6 +122,8 @@ pub(super) async fn collect(
     } else {
         Err(Error::Io("missing child pipes".into()))
     };
+    let complete_io = received.is_ok();
+    let normal_observed_at = complete_io.then(Instant::now);
     let mut failure = None;
     let status = match received {
         Ok(status) => Some(status),
@@ -150,6 +157,21 @@ pub(super) async fn collect(
     facts.stdout_bytes = output.len();
     facts.stdout_digest = Digest32::of_bytes(&output);
     facts.stderr = stderr;
+    // A cancellation can win select after bytes were partially read. Only the
+    // completed try_join proves EOF on both pipes, request write completion and
+    // the original successful wait. Prefixes never become retained frames.
+    let decoded_normal = if complete_io && status.as_ref().is_some_and(ExitStatus::success) {
+        Some(request.decode_output(&output))
+    } else {
+        None
+    };
+    let normal_return = match (&decoded_normal, normal_observed_at) {
+        (Some(Ok(frame)), Some(observed_at)) => Some(GaussianPairwiseWorkerNormalReturnV1 {
+            frame: frame.clone(),
+            observed_at,
+        }),
+        _ => None,
+    };
     let result = if !facts.reaped {
         Err(Error::Unreaped)
     } else if cancellation.is_cancelled() {
@@ -161,11 +183,23 @@ pub(super) async fn collect(
     } else if !status.as_ref().is_some_and(ExitStatus::success) {
         Err(Error::ChildExit)
     } else {
-        request.decode_output(&output).map_err(Error::Output)
+        match decoded_normal {
+            Some(decoded) => decoded.map_err(Error::Output),
+            None => Err(Error::Io("normal IO was not completely observed".into())),
+        }
     };
     facts.elapsed_nanos = started.elapsed().as_nanos();
+    // Retain actual failure bytes, never reconstruct them from a digest.
+    let failure_stdout_prefix = if normal_return.is_none() {
+        output
+    } else {
+        Vec::new()
+    };
     GaussianPairwiseWorkerAttemptV1 {
         observation: facts,
         result,
+        normal_return,
+        cell_binding: None,
+        failure_stdout_prefix,
     }
 }

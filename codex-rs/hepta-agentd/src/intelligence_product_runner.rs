@@ -6,23 +6,41 @@ impl AgentdIntelligenceProductRunnerV1 {
     pub fn new(
         authority_file: PathBuf,
         authority_verifier: IntelligenceAuthorityVerifierV1,
+        authority_rollback: std::sync::Arc<IntelligenceAuthorityRollbackGuardV1>,
     ) -> Result<Self, AgentdIntelligenceProductError> {
         if !authority_file.is_absolute()
             || authority_verifier.signer_id.is_empty()
             || authority_verifier.signer_id.len() > 128
             || authority_verifier.signer_id.as_bytes().contains(&0)
-            || VerifyingKey::from_bytes(&authority_verifier.verifying_key).is_err()
+            || authority_verifier.signer_key_epoch == 0
+            || !VerifyingKey::from_bytes(&authority_verifier.verifying_key)
+                .is_ok_and(|key| !key.is_weak())
+            || authority_file == authority_rollback.path()
+            || authority_rollback.current().is_err()
         {
             return Err(AgentdIntelligenceProductError::InvalidAuthorityVerifier);
         }
+        let telemetry = std::sync::Arc::new(crate::AgentdIntelligenceTelemetryV1::new(
+            MAX_CANONICAL_OWNER_WORKERS,
+        ));
         Ok(Self {
             worker_slots: std::sync::Arc::new(tokio::sync::Semaphore::new(
                 MAX_CANONICAL_OWNER_WORKERS,
             )),
             authority_file,
             authority_verifier,
+            authority_rollback,
             evaluation_trust: None,
+            hard_timeout_process_exit_grace: None,
+            worker_telemetry: std::sync::Arc::clone(&telemetry.worker),
+            telemetry,
         })
+    }
+
+    /// Advisory observations of actual work. This never supplies authority or cached currentness.
+    #[must_use]
+    pub fn telemetry(&self) -> std::sync::Arc<crate::AgentdIntelligenceTelemetryV1> {
+        std::sync::Arc::clone(&self.telemetry)
     }
 
     /// Configure trust that the host has already authenticated against its root.
@@ -36,44 +54,6 @@ impl AgentdIntelligenceProductRunnerV1 {
         }
         self.evaluation_trust = Some(std::sync::Arc::new(trust));
         Ok(self)
-    }
-
-    // The permit belongs to the worker, not the request future. Aborting a
-    // running spawn_blocking task cannot stop its computation; releasing its
-    // permit on request timeout would allow unbounded abandoned work. A
-    // preparation may hand the same permit to its final post-await read phase.
-    pub(super) fn spawn_owner_work<F, T>(
-        &self,
-        work: F,
-    ) -> Result<tokio::task::JoinHandle<T>, AgentdIntelligenceProductError>
-    where
-        F: FnOnce(tokio::sync::OwnedSemaphorePermit) -> T + Send + 'static,
-        T: Send + 'static,
-    {
-        let permit = std::sync::Arc::clone(&self.worker_slots)
-            .try_acquire_owned()
-            .map_err(|_| AgentdIntelligenceProductError::Busy)?;
-        Ok(tokio::task::spawn_blocking(move || work(permit)))
-    }
-
-    pub(super) async fn await_owner_work<T>(
-        deadline: tokio::time::Instant,
-        mut worker: tokio::task::JoinHandle<T>,
-    ) -> Result<T, AgentdIntelligenceProductError> {
-        let remaining = deadline.saturating_duration_since(tokio::time::Instant::now());
-        let outcome = timeout(remaining, &mut worker)
-            .await
-            .map_err(|_| {
-                worker.abort();
-                AgentdIntelligenceProductError::TimedOut
-            })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?;
-        // A ready JoinHandle may be polled before an already-expired timer.
-        // It must not return a late preparation or restart a phase's budget.
-        if tokio::time::Instant::now() >= deadline {
-            return Err(AgentdIntelligenceProductError::TimedOut);
-        }
-        Ok(outcome)
     }
 
     pub async fn prepare(
@@ -147,12 +127,33 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence, None)
+        self.prepare_with_run_fence(request, inputs, generation, fence, None, None)
             .await
     }
 
     /// The signed ObjectiveStart path supplies the previously revalidated durable
     /// RunStart. Its Running epoch may differ from the daemon's process spawn.
+    fn validate_original_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: &CanonicalIntelligenceRunRequestV1,
+    ) -> Result<crate::intelligence_run_start::RunStartProvenance, AgentdIntelligenceProductError>
+    {
+        let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)
+            .inspect_err(|_| self.telemetry.record_run_identity_rejection())?;
+        if request.run_id != record.snapshot.run_id
+            || request.snapshot.objective_digest() != record.snapshot.objective_digest
+            || request.snapshot.authority_epoch() != record.snapshot.authority_epoch
+            || request.snapshot.body_generation().get() != record.snapshot.generation
+        {
+            self.telemetry.record_run_identity_rejection();
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ));
+        }
+        Ok(original)
+    }
+
     #[cfg(test)]
     pub(crate) async fn prepare_for_run_start(
         &self,
@@ -160,11 +161,13 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let original = self.validate_original_run_start(record, &request)?;
         self.prepare_with_run_fence(
             request,
             AgentdIntelligenceOwnerInputsV2::Legacy(Box::new(inputs)),
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            Some(original),
             None,
         )
         .await
@@ -179,255 +182,17 @@ impl AgentdIntelligenceProductRunnerV1 {
         inputs: AgentdIntelligenceOwnerInputsV2,
         budget: AgentdInvocationBudgetV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let original = self.validate_original_run_start(record, &request)?;
+        budget.require_provenance(&original)?;
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            Some(original),
             Some(budget),
         )
         .await
-    }
-
-    async fn prepare_with_run_fence(
-        &self,
-        request: CanonicalIntelligenceRunRequestV1,
-        mut inputs: AgentdIntelligenceOwnerInputsV2,
-        generation: u64,
-        fence_digest: String,
-        invocation_budget: Option<AgentdInvocationBudgetV1>,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
-        let candidate_ids = request
-            .legal_candidates
-            .candidates
-            .iter()
-            .map(|candidate| candidate.candidate_id.clone())
-            .collect::<Vec<_>>();
-        let intuition_ids = inputs
-            .intuition_request()
-            .candidates
-            .iter()
-            .map(|candidate| candidate.candidate_id.clone())
-            .collect::<Vec<_>>();
-        if candidate_ids != intuition_ids {
-            return Err(AgentdIntelligenceProductError::CandidateSetMismatch);
-        }
-
-        let snapshot = request.snapshot.clone();
-        let timeout_micros = request.budget.total_micros;
-        let invocation_budget = invocation_budget
-            .map(|budget| budget.constrain(timeout_micros))
-            .transpose()?;
-        let (deadline, deadline_ms) = match &invocation_budget {
-            Some(budget) => (budget.deadline, budget.deadline_ms()),
-            None => {
-                let deadline = tokio::time::Instant::now()
-                    .checked_add(Duration::from_micros(timeout_micros))
-                    .ok_or(AgentdIntelligenceProductError::Clock)?;
-                let started_ms = wall_clock_ms()?;
-                let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
-                let deadline_ms = started_ms
-                    .checked_add(timeout_ms.max(1))
-                    .ok_or(AgentdIntelligenceProductError::Clock)?;
-                (deadline, deadline_ms)
-            }
-        };
-        let authority_file = self.authority_file.clone();
-        let authority_verifier = self.authority_verifier.clone();
-        let signed_evaluation = match &mut inputs {
-            AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => inputs.signed_evaluation.take(),
-            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => {
-                inputs.signed_evaluation.take()
-            }
-            AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
-                inputs.signed_evaluation.take()
-            }
-        };
-        let evaluation_trust = match &signed_evaluation {
-            None => None,
-            Some(_) => Some(std::sync::Arc::clone(
-                self.evaluation_trust
-                    .as_ref()
-                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?,
-            )),
-        };
-        let memory_route = !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_));
-        let current_prompt = matches!(
-            &inputs,
-            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(_)
-        );
-        let current_utility = match &inputs {
-            AgentdIntelligenceOwnerInputsV2::Legacy(_) => false,
-            AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => matches!(
-                &inputs.utility,
-                AgentdMemoryUtilityInputsV1::CurrentOwner(_)
-            ),
-            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => matches!(
-                &inputs.utility,
-                AgentdMemoryUtilityInputsV1::CurrentOwner(_)
-            ),
-        };
-        let body_generation = snapshot.body_generation().get();
-        let work = move |permit| {
-            let evaluation_session = match signed_evaluation {
-                None => None,
-                Some(signed) => {
-                    let trust = evaluation_trust
-                        .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                    let mut oracle = FileBackedFreshnessOracleV1::new(
-                        authority_file.clone(),
-                        authority_verifier.clone(),
-                    );
-                    let owner_id = StableId::new("learning.eval")
-                        .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                    let current_owner = oracle
-                        .current(&owner_id)
-                        .map_err(AgentdIntelligenceProductError::Canonical)?;
-                    Some(AgentdEvaluationSessionV1 {
-                        run_id: request.run_id.clone(),
-                        current_owner,
-                        trust,
-                        signed,
-                    })
-                }
-            };
-            let mut ports = match inputs {
-                AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => {
-                    AgentdOwnerPortsV1::new(*inputs, evaluation_session)
-                }
-                AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => {
-                    AgentdOwnerPortsV1::new_memory_context(
-                        *inputs,
-                        evaluation_session,
-                        body_generation,
-                        deadline_ms,
-                    )
-                }
-                AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
-                    AgentdOwnerPortsV1::new_memory(
-                        *inputs,
-                        evaluation_session,
-                        body_generation,
-                        deadline_ms,
-                    )
-                }
-            };
-            let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)
-                .map_err(AgentdIntelligenceProductError::Canonical)?;
-            Ok::<_, AgentdIntelligenceProductError>((
-                outcome,
-                ports.memory_observation,
-                ports.utility_observation,
-                ports.prompt_observation,
-                permit,
-            ))
-        };
-        let worker = match invocation_budget {
-            Some(budget) => tokio::task::spawn_blocking(move || work(budget.permit)),
-            None => self.spawn_owner_work(work)?,
-        };
-        let (outcome, memory_observation, utility_observation, prompt_observation, permit) =
-            Self::await_owner_work(deadline, worker).await??;
-
-        match outcome {
-            CanonicalRunOutcomeV1::Ready(envelope) => {
-                let authority_file = self.authority_file.clone();
-                let authority_verifier = self.authority_verifier.clone();
-                let final_snapshot = snapshot.clone();
-                let worker = tokio::task::spawn_blocking(move || {
-                    let _permit = permit;
-                    let mut oracle =
-                        FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-                    validate_current_snapshot(&final_snapshot, &mut oracle)
-                        .map_err(AgentdIntelligenceProductError::Canonical)?;
-                    if memory_route {
-                        memory_observation
-                            .as_ref()
-                            .ok_or(AgentdIntelligenceProductError::CurrentNeuron(
-                                AgentdMemoryNeuronErrorV1::MissingObservation,
-                            ))?
-                            .revalidate()
-                            .map_err(AgentdIntelligenceProductError::CurrentNeuron)?;
-                    }
-                    if current_prompt {
-                        prompt_observation
-                            .as_ref()
-                            .ok_or_else(|| {
-                                AgentdIntelligenceProductError::CurrentContext(
-                                    crate::AgentdPromptPipelineError::CandidateSource(
-                                        "missing current prompt observation".to_owned(),
-                                    ),
-                                )
-                            })?
-                            .revalidate()
-                            .map_err(AgentdIntelligenceProductError::CurrentContext)?;
-                    }
-                    if current_utility {
-                        utility_observation
-                            .as_ref()
-                            .ok_or(AgentdIntelligenceProductError::CurrentUtility(
-                                AgentdNduOwnerErrorV1::MissingObservation,
-                            ))?
-                            .revalidate()
-                            .map_err(AgentdIntelligenceProductError::CurrentUtility)?;
-                    }
-                    Ok::<_, AgentdIntelligenceProductError>(prompt_observation)
-                });
-                let prompt_observation = Self::await_owner_work(deadline, worker).await??;
-                let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
-                bytes.extend_from_slice(envelope.envelope_digest.as_array());
-                bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
-                let dispatch_proposal_digest = Digest32::of_bytes(&bytes);
-                let mut body = b"hepta.agentd.intelligence-body.v1\0".to_vec();
-                body.extend_from_slice(snapshot.digest().as_array());
-                body.extend_from_slice(&snapshot.body_generation().get().to_be_bytes());
-                let body_digest = Digest32::of_bytes(&body);
-                let run_snapshot = crate::AgentRunSnapshot {
-                    run_id: envelope.run_id.to_string(),
-                    request_digest: envelope.trace_digest.to_string(),
-                    objective_digest: envelope.objective_digest.to_string(),
-                    body_digest: body_digest.to_string(),
-                    artifact_set_digest: snapshot.digest().to_string(),
-                    authority_epoch: snapshot.authority_epoch(),
-                    generation,
-                    fence_digest,
-                    deadline_ms,
-                };
-                let context_attachment = crate::AgentContextAttachment {
-                    run_id: run_snapshot.run_id.clone(),
-                    request_digest: run_snapshot.request_digest.clone(),
-                    objective_digest: run_snapshot.objective_digest.clone(),
-                    body_digest: run_snapshot.body_digest.clone(),
-                    artifact_set_digest: run_snapshot.artifact_set_digest.clone(),
-                    authority_epoch: run_snapshot.authority_epoch,
-                    generation: run_snapshot.generation,
-                    fence_digest: run_snapshot.fence_digest.clone(),
-                    deadline_ms: run_snapshot.deadline_ms,
-                    context_digest: envelope.context_receipt_digest.to_string(),
-                    compilation_receipt_digest: envelope.envelope_digest.to_string(),
-                };
-                if tokio::time::Instant::now() >= deadline {
-                    return Err(AgentdIntelligenceProductError::TimedOut);
-                }
-                Ok(AgentdIntelligenceProductOutcomeV1::Ready(Box::new(
-                    PreparedAgentdIntelligenceRunV1 {
-                        original_envelope: envelope.clone(),
-                        envelope,
-                        dispatch_proposal_digest,
-                        snapshot,
-                        candidate_ids,
-                        run_snapshot,
-                        context_attachment,
-                        prompt_observation,
-                    },
-                )))
-            }
-            CanonicalRunOutcomeV1::Abstained(_) => {
-                Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
-            }
-            CanonicalRunOutcomeV1::SlowPath(_) => Ok(AgentdIntelligenceProductOutcomeV1::SlowPath),
-        }
     }
 
     /// Execute the canonical seven-owner composition and immediately admit the
@@ -442,10 +207,14 @@ impl AgentdIntelligenceProductRunnerV1 {
     ) -> Result<AgentdIntelligenceAdmittedOutcomeV1, AgentdIntelligenceProductError> {
         match self.prepare(coordinator, request, inputs).await? {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+                prepared
+                    .validate_integrity()
+                    .map_err(AgentdIntelligenceProductError::Canonical)?;
                 let snapshot = prepared.run_snapshot();
+                let admitted_at = wall_clock_ms()?;
                 let admitted = coordinator
                     .start_run(
-                        wall_clock_ms()?,
+                        admitted_at,
                         crate::RunSnapshot {
                             run_id: snapshot.run_id,
                             request_digest: snapshot.request_digest,
@@ -459,10 +228,12 @@ impl AgentdIntelligenceProductRunnerV1 {
                         },
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
+                self.telemetry.observe_run_receipt(&admitted, admitted_at);
                 let attachment = prepared.context_attachment();
+                let attached_at = wall_clock_ms()?;
                 let run_receipt = coordinator
                     .attach_context(
-                        wall_clock_ms()?,
+                        attached_at,
                         admitted.revision,
                         crate::ContextAttachment {
                             run_id: attachment.run_id,
@@ -479,6 +250,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                         },
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
+                self.telemetry
+                    .observe_run_receipt(&run_receipt, attached_at);
                 Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -509,6 +282,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         else {
             return Err(AgentdIntelligenceLedgerError::NotSelected);
         };
+        prepared
+            .validate_integrity()
+            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         let event = LedgerEvent::Decision(EpisodeDecision {
             record_id: prepared.envelope.run_id.clone(),
             episode_id,
@@ -546,6 +322,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         if support_digest.is_zero() {
             return Err(AgentdIntelligenceLedgerError::InvalidOutcome);
         }
+        prepared
+            .validate_integrity()
+            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         let event = LedgerEvent::Outcome(OutcomeObservation {
             record_id: outcome_record_id,
             outcome_id,
@@ -574,8 +353,11 @@ impl AgentdIntelligenceProductRunnerV1 {
         let mut oracle = FileBackedFreshnessOracleV1::new(
             self.authority_file.clone(),
             self.authority_verifier.clone(),
-        );
+            std::sync::Arc::clone(&self.authority_rollback),
+        )
+        .with_telemetry(std::sync::Arc::clone(&self.telemetry));
         validate_current_snapshot(&snapshot, &mut oracle)
+            .inspect_err(|error| self.telemetry.record_canonical_error(error))
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         match journal.append_qualification(expected_predecessor, event.clone()) {
             Ok(receipt) => Ok(receipt),
@@ -601,11 +383,59 @@ impl AgentdIntelligenceProductRunnerV1 {
         let mut oracle = FileBackedFreshnessOracleV1::new(
             self.authority_file.clone(),
             self.authority_verifier.clone(),
-        );
+            std::sync::Arc::clone(&self.authority_rollback),
+        )
+        .with_telemetry(std::sync::Arc::clone(&self.telemetry));
         validate_current_snapshot(&pending.snapshot, &mut oracle)
+            .inspect_err(|error| self.telemetry.record_canonical_error(error))
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         journal
             .append_qualification(pending.expected_predecessor, pending.event)
             .map_err(AgentdIntelligenceLedgerError::Ledger)
+    }
+}
+
+impl PreparedAgentdIntelligenceRunV1 {
+    /// Consume the exact original projection after the caller has revalidated its
+    /// live authority. This checks time, provenance and the retained canonical
+    /// result; it grants no authority.
+    /// Call with the run-coordinator lock held and no further State/Fleet/AuthBus lock.
+    pub(crate) fn admit_revalidated_run_start(
+        &self,
+        coordinator: &mut crate::AgentRunCoordinator,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        minimum_now_ms: u64,
+    ) -> Result<crate::RunReceipt, AgentdIntelligenceProductError> {
+        self.require_run_start(record)?;
+        let final_micros = crate::intelligence_run_start::require_original_run_start_time(record)?;
+        if final_micros / 1_000 < minimum_now_ms {
+            return Err(AgentdIntelligenceProductError::Clock);
+        }
+        let now_ms = final_micros / 1_000;
+        let attachment = self.context_attachment();
+        // Neither the lock wait nor any preceding authentication can reset this cutoff.
+        self.require_run_start_budget()?;
+        let admitted = coordinator
+            .start_revalidated_run_start(now_ms, record)
+            .map_err(AgentdIntelligenceProductError::Run)?;
+        coordinator
+            .attach_context(
+                now_ms,
+                admitted.revision,
+                crate::ContextAttachment {
+                    run_id: attachment.run_id,
+                    request_digest: attachment.request_digest,
+                    objective_digest: attachment.objective_digest,
+                    body_digest: attachment.body_digest,
+                    artifact_set_digest: attachment.artifact_set_digest,
+                    authority_epoch: attachment.authority_epoch,
+                    generation: attachment.generation,
+                    fence_digest: attachment.fence_digest,
+                    deadline_ms: attachment.deadline_ms,
+                    context_digest: attachment.context_digest,
+                    compilation_receipt_digest: attachment.compilation_receipt_digest,
+                },
+            )
+            .map_err(AgentdIntelligenceProductError::Run)
     }
 }

@@ -12,6 +12,7 @@ use codex_hepta_types::StableId;
 use super::ArtifactOwnerHostError as Error;
 use super::ArtifactOwnerPublicationCheckpointV1;
 use super::LearningArtifactOwnerHost;
+use super::MAX_HEAD_RECORDS;
 use super::MAX_SMALL_RECORD_BYTES;
 use super::decode_checkpoint;
 use super::publication_history::operation_digest;
@@ -31,14 +32,28 @@ impl LearningArtifactOwnerHost {
     pub(super) fn publication_inventory(&self) -> Result<PublicationInventory, Error> {
         let mut operations = BTreeSet::new();
         let mut reserved_operations = BTreeSet::new();
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
+        let entries = fs::read_dir(self.root.join("transactions"))?
+            .take(MAX_HEAD_RECORDS * 5 + 1)
+            .collect::<Result<Vec<_>, _>>()?;
+        if entries.len() > MAX_HEAD_RECORDS * 5 {
+            return Err(Error::Capacity);
+        }
+        for entry in entries {
             let path = entry.path();
             let metadata = fs::symlink_metadata(&path)?;
             if metadata.file_type().is_symlink() || !metadata.is_file() {
                 return Err(Error::CheckpointMismatch);
             }
-            if path.extension().and_then(|value| value.to_str()) == Some("pft-contract-v1") {
+            if matches!(
+                path.extension().and_then(|value| value.to_str()),
+                Some(
+                    "pft-contract-v1"
+                        | "retired"
+                        | "current-closed"
+                        | "current-withdrawn"
+                        | "retiring"
+                )
+            ) {
                 let stem = path
                     .file_stem()
                     .and_then(|value| value.to_str())
@@ -47,8 +62,9 @@ impl LearningArtifactOwnerHost {
                 if operation.to_string() != stem {
                     return Err(Error::CheckpointMismatch);
                 }
-                // This original marker can be durable before Prepared. Its
-                // full contract is still validated only by the original PFT path.
+                // Auxiliary records reserve their canonical operation slot.
+                // Their producing path still validates their full contract;
+                // inventory recognition never grants publication authority.
                 reserved_operations.insert(operation);
                 if reserved_operations.len() > MAX_DURABLE_ARTIFACT_RECORDS {
                     return Err(Error::Capacity);
@@ -109,10 +125,9 @@ impl LearningArtifactOwnerHost {
         for record in registry.records() {
             if let ArtifactEvent::Register { event_id, .. } = &record.event
                 && let Some(operation) = publication_events.get(event_id.as_str())
+                && !matched.insert(*operation)
             {
-                if !matched.insert(*operation) {
-                    return Err(Error::IdentityConflict);
-                }
+                return Err(Error::IdentityConflict);
             }
         }
         let occupied = registry

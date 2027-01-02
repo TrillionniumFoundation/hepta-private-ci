@@ -154,7 +154,7 @@ fn begin(
             assignment_digest: hash(&format!("a.{id}")).to_string(),
         },
     ))?;
-    checked(control.begin_neuron_feature(1, request.clone(), runtime.clone()))?;
+    checked(control.begin_neuron_feature_request(1, request.clone(), runtime.clone()))?;
     Ok((request, runtime))
 }
 
@@ -223,7 +223,7 @@ fn sequence_files_to_q24_receipts_reopen_without_reexecution() -> io::Result<()>
     {
         let restored = checked(dc::DurableInferenceControl::open(&path, CAPACITY))?;
         for (request, runtime, receipt) in expected {
-            let row = checked(restored.neuron_feature_record(&request))?
+            let row = checked(restored.neuron_feature_request_record(&request))?
                 .ok_or_else(|| io::Error::other("missing numerical receipt"))?;
             assert_eq!(row.request, request);
             assert_eq!(row.runtime, runtime);

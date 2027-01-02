@@ -9,8 +9,10 @@
 use std::sync::Arc;
 
 use codex_hepta_context_compiler::CompilationRequest;
+use codex_hepta_intelligence::CanonicalIntelligenceError;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intelligence_eval::EvaluationRequest;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
@@ -36,61 +38,12 @@ use crate::AgentdIdentity;
 use crate::AgentdIntelligenceMemoryInputsV1;
 use crate::AgentdIntelligenceMemoryInputsV2;
 use crate::AgentdIntelligenceOwnerInputsV1;
+use crate::AgentdPublishedRunStartV1;
 use crate::AgentdSignedEvaluationV1;
 use crate::intelligence_product::AgentdIntelligenceOwnerInputsV2;
 
 #[path = "intelligence_ingress_authoritative.rs"]
 mod authoritative;
-
-type RequestOwnerV1 = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<CanonicalIntelligenceRunRequestV1, AgentdError>
-    + Send
-    + Sync;
-type ObjectiveOwnerV1 = dyn Fn(
-        &AgentdIdentity,
-        &RunStartRecordV1,
-    ) -> Result<
-        (
-            ObjectiveSourceEnvelopeV1,
-            ObjectiveAdmissionProfileV1,
-            ObjectiveAdmissionContextV1,
-        ),
-        AgentdError,
-    > + Send
-    + Sync;
-type UtilityOwnerV1 = dyn Fn(
-        &AgentdIdentity,
-        &RunStartRecordV1,
-    ) -> Result<
-        (
-            ContributionSet,
-            UtilityProfile,
-            Option<ScalarizationProfile>,
-            EvaluationPolicyV1,
-        ),
-        AgentdError,
-    > + Send
-    + Sync;
-type NeuronOwnerV1 = dyn Fn(
-        &AgentdIdentity,
-        &RunStartRecordV1,
-    ) -> Result<(SparseConfig, SparseTick, Option<SparseCheckpoint>), AgentdError>
-    + Send
-    + Sync;
-type PromptOwnerV1 = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<OptimizationRequest, AgentdError>
-    + Send
-    + Sync;
-type IntuitionOwnerV1 = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<CalibratedDecisionRequestV1, AgentdError>
-    + Send
-    + Sync;
-type ContextOwnerV1 = dyn Fn(&AgentdIdentity, &RunStartRecordV1) -> Result<CompilationRequest, AgentdError>
-    + Send
-    + Sync;
-type EvaluationOwnerV1 = dyn Fn(
-        &AgentdIdentity,
-        &RunStartRecordV1,
-    ) -> Result<(EvaluationRequest, Option<AgentdSignedEvaluationV1>), AgentdError>
-    + Send
-    + Sync;
 
 /// Host-owned authenticated product material for the intuition stage.
 ///
@@ -105,6 +58,9 @@ pub struct AgentdIntuitionProductInvocationV1 {
     pub profile_qualification_evidence: SignedLearningEvidenceV1,
     pub runtime_evidence: SignedLearningEvidenceV1,
     pub expected_ledger_head: Digest32,
+    /// The ObjectiveStart Generator signs the original Decision payload using
+    /// agentd_intelligence_decision_snapshot_digest_v1(record, request.snapshot.digest()).
+    /// A canonical-only or different RunStart signature is refused, never rewritten.
     pub decision_evidence: Option<SignedLearningEvidenceV1>,
 }
 
@@ -215,16 +171,18 @@ impl AgentdIntelligenceInvocationV1 {
             + Sync
             + 'static,
     {
-        Arc::new(AuthoritativeInvocationProviderV1 {
-            request_owner: Arc::new(request_owner),
-            objective_owner: Arc::new(objective_owner),
-            utility_owner: Arc::new(utility_owner),
-            neuron_owner: Arc::new(neuron_owner),
-            prompt_owner: Arc::new(prompt_owner),
-            intuition_owner: Arc::new(intuition_owner),
-            context_owner: Arc::new(context_owner),
-            evaluation_owner: Arc::new(evaluation_owner),
-        })
+        Self::authoritative_provider_with_product(
+            request_owner,
+            objective_owner,
+            utility_owner,
+            neuron_owner,
+            prompt_owner,
+            move |identity, record| {
+                intuition_owner(identity, record).map(|request| (request, None))
+            },
+            context_owner,
+            evaluation_owner,
+        )
     }
 
     pub(crate) fn validate(
@@ -409,70 +367,18 @@ fn validate_request_identity(
     Ok(())
 }
 
-struct AuthoritativeInvocationProviderV1 {
-    request_owner: Arc<RequestOwnerV1>,
-    objective_owner: Arc<ObjectiveOwnerV1>,
-    utility_owner: Arc<UtilityOwnerV1>,
-    neuron_owner: Arc<NeuronOwnerV1>,
-    prompt_owner: Arc<PromptOwnerV1>,
-    intuition_owner: Arc<IntuitionOwnerV1>,
-    context_owner: Arc<ContextOwnerV1>,
-    evaluation_owner: Arc<EvaluationOwnerV1>,
-}
-
-impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV1 {
-    fn build(
-        &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        let request = (self.request_owner)(identity, record)?;
-        let (objective_envelope, objective_profile, objective_context) =
-            (self.objective_owner)(identity, record)?;
-        let (utility_contributions, utility_profile, utility_scalarization, utility_policy) =
-            (self.utility_owner)(identity, record)?;
-        let (neural_config, neural_tick, neural_previous) = (self.neuron_owner)(identity, record)?;
-        let prompt_request = (self.prompt_owner)(identity, record)?;
-        let intuition_request = (self.intuition_owner)(identity, record)?;
-        let context_request = (self.context_owner)(identity, record)?;
-        let (evaluation_request, signed_evaluation) = (self.evaluation_owner)(identity, record)?;
-        let invocation = AgentdIntelligenceInvocationV1 {
-            request,
-            inputs: AgentdIntelligenceOwnerInputsV1 {
-                objective_envelope,
-                objective_profile,
-                objective_context,
-                utility_contributions,
-                utility_profile,
-                utility_scalarization,
-                utility_policy,
-                neural_config,
-                neural_tick,
-                neural_previous,
-                prompt_request,
-                intuition_request,
-                context_request,
-                evaluation_request,
-                signed_evaluation,
-            },
-            intuition_product: None,
-        };
-        invocation.validate(identity, record)?;
-        Ok(invocation)
-    }
-}
-
 /// Composition seam for the seven canonical intelligence owners.
 ///
 /// Implementations are host-owned and must derive current stage inputs from
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// Providers receive the host's exact record and original publication receipt.
+/// External adapters must accept this borrowed view; it supplies no authority.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
 
     /// Called by the signed ObjectiveStart route after publication and current
@@ -489,7 +395,8 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        self.build(identity, objective.record())
+        let published = objective.run_start_view(identity)?;
+        self.build(&published)
     }
 
     /// Actual ObjectiveStart caller entry. A host with a live model owner may
@@ -529,3 +436,32 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
 #[cfg(test)]
 #[path = "intelligence_ingress_tests.rs"]
 mod tests;
+
+/// Commit to the exact owner request without granting admission or effect authority.
+/// Candidate order is canonicalized by the existing bounded legal-set validator.
+pub(crate) fn canonical_intelligence_request_digest_v1(
+    request: &CanonicalIntelligenceRunRequestV1,
+) -> Result<Digest32, CanonicalIntelligenceError> {
+    let legal = build_legal_candidates(request.legal_candidates.clone())?;
+    let run_id = request.run_id.as_str().as_bytes();
+    let run_id_len =
+        u32::try_from(run_id.len()).map_err(|_| CanonicalIntelligenceError::Arithmetic)?;
+    let mut bytes = b"hepta.agentd.canonical-intelligence-request.v1\0".to_vec();
+    bytes.extend_from_slice(&run_id_len.to_be_bytes());
+    bytes.extend_from_slice(run_id);
+    bytes.extend_from_slice(request.snapshot.digest().as_array());
+    bytes.extend_from_slice(legal.candidate_set_digest.as_array());
+    for value in [
+        request.budget.total_micros,
+        request.budget.objective_micros,
+        request.budget.utility_micros,
+        request.budget.neural_micros,
+        request.budget.prompt_micros,
+        request.budget.intuition_micros,
+        request.budget.context_micros,
+        request.budget.evaluation_micros,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    Ok(Digest32::of_bytes(&bytes))
+}

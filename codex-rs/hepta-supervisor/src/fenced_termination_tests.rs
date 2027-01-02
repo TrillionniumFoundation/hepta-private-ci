@@ -164,6 +164,11 @@ fn fenced_termination_retries_failed_kill_without_admitting_health_or_respawning
         phase: RuntimePhase::Stopping { deadline: limit },
         healthy: true,
         fenced: true,
+
+        #[cfg(unix)]
+        pending_exit: None,
+        #[cfg(unix)]
+        pending_launch_ack: false,
     });
 
     supervisor.tick_slot(&agent, &mut slot, now)?;

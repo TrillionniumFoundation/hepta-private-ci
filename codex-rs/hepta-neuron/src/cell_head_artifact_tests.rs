@@ -24,7 +24,7 @@ impl SharedEncoderDriver for IdentityEncoder {
 fn head() -> Result<CellHeadV1, Box<dyn std::error::Error>> {
     let q = 1_i64 << 24;
     let cell = StableId::new("cell:dense-artifact")?;
-    let generation = Generation::new(1)?;
+    let generation = Generation::new(/*value*/ 1)?;
     let encoder = Digest32::of_bytes(b"identity-artifact");
     let weights = vec![0, q, q / 2, 0, 0, 0];
     let bias = vec![q / 4, 0, q / 2];

@@ -734,7 +734,7 @@ async fn recovery_rejects_and_consumes_candidate_after_execution_context_drift()
     };
     let drifted_mode = session.collaboration_mode().await.with_updates(
         Some(drifted_model.to_string()),
-        /*reasoning_effort*/ None,
+        /*effort*/ None,
         /*developer_instructions*/ None,
     );
     session

@@ -97,9 +97,16 @@ impl ObjectiveOwner {
         root: &Path,
     ) -> TestResult<AgentdConfig> {
         let key = SigningKey::from_bytes(&[7; 32]);
+        let not_before_ms = owners::now_ms()?;
+        let expires_at_ms = not_before_ms
+            .checked_add(60_000)
+            .ok_or("authority fixture expiry overflow")?;
         let mut authority = IntelligenceAuthorityFileV1 {
-            schema_version: 1,
+            schema_version: 2,
             authority_epoch: 11,
+            not_before_ms,
+            expires_at_ms,
+            signer_key_epoch: 1,
             revocation_frontier_digest: owners::digest("revocation-frontier").to_string(),
             owners: self
                 .owners
@@ -115,16 +122,8 @@ impl ObjectiveOwner {
             signer_id: "qualification.intelligence-authority".into(),
             signature: Vec::new(),
         };
-        // Exact existing authority-file signing grammar; no production export
-        // or request-supplied trust is added for this integration fixture.
-        let payload = serde_json::to_vec(&(
-            "hepta.agentd.intelligence-authority.v1",
-            authority.schema_version,
-            authority.authority_epoch,
-            &authority.revocation_frontier_digest,
-            &authority.owners,
-            &authority.signer_id,
-        ))?;
+        // Use the exact production schema-2 signing grammar with host-owned trust.
+        let payload = intelligence_authority_signing_payload_v2(&authority)?;
         authority.signature = key.sign(&payload).to_bytes().to_vec();
         let path = root.join("objective-intelligence-authority.json");
         use std::io::Write;
@@ -136,12 +135,25 @@ impl ObjectiveOwner {
             .open(&path)?;
         file.write_all(&serde_json::to_vec(&authority)?)?;
         file.sync_all()?;
+        use std::os::unix::fs::DirBuilderExt;
+        let floor_directory = root.join("objective-intelligence-authority-floor");
+        std::fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&floor_directory)?;
+        // Independent host checkpoint; never seed trust from the candidate JSON.
+        let floor = Arc::new(IntelligenceAuthorityRollbackGuardV1::provision(
+            &floor_directory.join("floor.json"),
+            1,
+            owners::digest("objective.host-provisioned-authority-floor.v1"),
+        )?);
         let runner = AgentdIntelligenceProductRunnerV1::new(
             path,
             IntelligenceAuthorityVerifierV1 {
                 signer_id: authority.signer_id,
                 verifying_key: key.verifying_key().to_bytes(),
+                signer_key_epoch: 1,
             },
+            floor,
         )?
         .with_evaluation_trust(evaluation::trust_fixture(
             self.source.objective_digest,
@@ -233,7 +245,10 @@ impl ObjectiveOwner {
                 runtime: &runtime_evidence,
             },
             record.snapshot.run_id.clone(),
-            value.expected.snapshot_digest,
+            agentd_intelligence_decision_snapshot_digest_v1(
+                record,
+                value.expected.snapshot_digest,
+            )?,
             now,
         )?;
         let decision = prepared
@@ -283,9 +298,10 @@ impl ObjectiveOwner {
 impl AgentdIntelligenceInvocationProviderV1 for ObjectiveOwner {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &codex_hepta_agentd::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        let identity = published.identity();
+        let record = published.record();
         self.build_actual(identity, record)
             .map_err(|error| AgentdError::Invalid(format!("Objective product fixture: {error}")))
     }

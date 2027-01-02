@@ -1,0 +1,258 @@
+{
+  "schema": "hepta.gaussian.live-source-pair.github-protocol.r0",
+  "status": "frozen_for_root_review_and_single_execution",
+  "qualification_key": "a77714-gaussian-live-source-pair-github-r0",
+  "fixed_source_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
+  "fixed_codex_tree": "09685eb4dd9406292e68cfda8b061de6a141f94c",
+  "source_capsule_sha256": "e180af16880d72fcb3f839486f950bb5e7cce16773c76a8ff573859add14079e",
+  "source_parent_requirement": "Latest root-reviewed production main including original qualified failure49 final; exact three wiring merges retained.",
+  "initial_overlay_count": 6,
+  "full_original_parents": 4,
+  "new_paths": 2,
+  "allowed_overlay_paths": [
+    "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "required_tests": [
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair"
+    }
+  ],
+  "required_selected_count": 4,
+  "tools": {
+    "rust": "1.96.0",
+    "just": "1.58.0",
+    "nextest": "0.9.143",
+    "dotslash": "0.5.9",
+    "python": "Ubuntu system Python; actual identity retained"
+  },
+  "resources": {
+    "runner": "ubuntu-24.04",
+    "memory_max_bytes": 12884901888,
+    "cpu_quota_percent": 200,
+    "cpu_affinity": 2,
+    "wall_trigger_seconds": 7185,
+    "systemd_seconds": 7200,
+    "outer_wait_seconds": 7240,
+    "initial_min_free_bytes": 64424509440,
+    "remaining_min_free_bytes": 8589934592,
+    "target_max_bytes": 48318382080,
+    "cargo_home_max_bytes": 6442450944,
+    "total_evidence_max_bytes": 536870912,
+    "test_product_max_bytes": 2147483648,
+    "test_product_archive_max_bytes": 268435456,
+    "original_stream_max_bytes": 33554432,
+    "automatic_retries": 0
+  },
+  "commands": {
+    "rustc_version": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "timeout_seconds": 60
+    },
+    "cargo_version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "just_version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "nextest_version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "fmt_initial": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "metadata": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--locked",
+        "--offline",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "timeout_seconds": 300
+    },
+    "scoped_fix": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "fmt_final": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_check": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "timeout_seconds": 600
+    },
+    "scoped_clippy": {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "build_library": {
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--message-format",
+        "json"
+      ],
+      "timeout_seconds": 1200
+    },
+    "list_selected": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "-E",
+        "test(=cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes) | test(=cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair)"
+      ],
+      "timeout_seconds": 1200
+    },
+    "selected_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(=cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes) | test(=cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair)"
+      ],
+      "timeout_seconds": 300
+    }
+  },
+  "source_mutations": {
+    "allowed": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "phases": [
+      "fmt_initial",
+      "scoped_fix",
+      "fmt_final"
+    ],
+    "all_other_tracked_and_unignored_paths_immutable": true,
+    "semantic_changes_require_separate_root_review_before_promotion": true,
+    "locks_unchanged": true
+  },
+  "registration": {
+    "rust_private_module_and_public_reexports_compiled": true,
+    "no_Cargo_or_HIA_registration_change": true,
+    "no_Bazel_lock_update_trigger": "No Cargo.toml/Cargo.lock dependency change; existing model/seed/t1 fixtures already declared in Neuron BUILD.bazel."
+  },
+  "scope": {
+    "original_File_and_witness_operations": true,
+    "new_Rust_structural_tests": 4,
+    "new_HIA_compile": 0,
+    "new_HIA_VM": 0,
+    "new_HIA_native": 0,
+    "new_worker_dispatch": 0,
+    "new_migration_install": 0,
+    "fixture_bytes": "Original model/native_seed/native_t1; existing structural helper rebinds echoed nonce; no fresh native provenance.",
+    "nonclaims": [
+      "no Gaussian parent fence",
+      "no single-target migration/genesis permission",
+      "no business adoption",
+      "no old34/28/full2395 rerun"
+    ]
+  },
+  "acceptance": [
+    "exact original push attempt1 and fixed control/source identities",
+    "all thirteen commands successful with original held leader and complete streams",
+    "all six final files plus complete fmt/fix diff retained; unlisted paths unchanged",
+    "four exact discovered tests; complete inventory separate; four matching JUnit passes; no selected skip/retry",
+    "original test ELF SHA unchanged before/after and full archived bytes",
+    "cgroup closed/empty; outer0+RESULT+noFAILURE+artifact upload success"
+  ]
+}
+

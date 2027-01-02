@@ -13,6 +13,7 @@ use codex_hepta_agentd::native_terminal_capture_payload_v1;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRequestV1;
 use codex_hepta_neuron::FileAnchorWitnessStore;
 use codex_hepta_neuron::JournalScope;
+use pretty_assertions::assert_eq;
 use std::fs::OpenOptions;
 use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::fs::PermissionsExt;
@@ -27,7 +28,10 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
-    let directory = tempfile::tempdir().unwrap();
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()
+        .unwrap();
     let root = directory.path().canonicalize().unwrap();
     let config = UnixNativeObserverConfigV1 {
         socket: root.join("observer.sock"),
@@ -106,8 +110,8 @@ fn fixture() -> Fixture {
             },
         ))),
         /*connection_id*/ 7,
-        Some("fixture-server".into()),
-        Some("/fixture/home".into()),
+        /*server_version*/ Some("fixture-server".into()),
+        /*codex_home*/ Some("/fixture/home".into()),
     );
     let mut output = NativeRunOutput {
         thread_id: "thread-a".into(),
@@ -403,6 +407,72 @@ async fn observer_serves_original_bytes_and_cold_query_never_invokes_authority()
     assert_eq!(cold_calls.load(Ordering::SeqCst), 0);
     cancellation.cancel();
     task.await.unwrap().unwrap();
+}
+
+#[tokio::test]
+async fn observer_response_retains_peer_until_close_and_rejects_extra_bytes() {
+    for send_extra_byte in [false, true] {
+        let f = fixture();
+        let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
+        let mut running = server(&f, calls.clone(), Mode::SignedClaim);
+        let mut client = UnixStream::connect(&f.config.socket).await.unwrap();
+        let (peer, _) = running.listener.accept().await.unwrap();
+        let original = request(&f.payload);
+        let incoming = NativeObserverRequestV1 {
+            schema_version: NATIVE_OBSERVER_SCHEMA_V1,
+            operation: NativeObserverOperationV1::Query,
+            attempt_id: original.attempt_id,
+            request_digest: original.request_digest,
+            request_json: None,
+        };
+        let request_bytes = serde_json::to_vec(&incoming).unwrap();
+        let mut exchange = std::pin::pin!(running.exchange(peer));
+        let read_reply = async {
+            client
+                .write_all(&u32::try_from(request_bytes.len()).unwrap().to_be_bytes())
+                .await
+                .unwrap();
+            client.write_all(&request_bytes).await.unwrap();
+            let mut prefix = [0_u8; 4];
+            client.read_exact(&mut prefix).await.unwrap();
+            let mut bytes = vec![0; usize::try_from(u32::from_be_bytes(prefix)).unwrap()];
+            client.read_exact(&mut bytes).await.unwrap();
+            assert_eq!(client.peer_cred().unwrap().uid(), f.config.uid);
+            bytes
+        };
+        let response = tokio::time::timeout(f.config.timeout, async {
+            tokio::select! {
+                biased;
+                result = &mut exchange => {
+                    panic!("Observer closed before the caller checked its peer: {result:?}");
+                }
+                response = read_reply => response,
+            }
+        })
+        .await
+        .unwrap();
+        let response: NativeObserverResponseV1 = serde_json::from_slice(&response).unwrap();
+        assert!(matches!(
+            response.result,
+            NativeObserverResponseStateV1::Pending
+        ));
+        assert_eq!(calls.load(Ordering::SeqCst), 0);
+        if send_extra_byte {
+            client.write_all(b"x").await.unwrap();
+            assert!(
+                tokio::time::timeout(f.config.timeout, exchange)
+                    .await
+                    .unwrap()
+                    .is_err()
+            );
+        } else {
+            drop(client);
+            tokio::time::timeout(f.config.timeout, exchange)
+                .await
+                .unwrap()
+                .unwrap();
+        }
+    }
 }
 
 #[tokio::test]

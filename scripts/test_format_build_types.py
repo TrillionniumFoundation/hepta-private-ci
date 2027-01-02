@@ -25,6 +25,14 @@ class BuildLanguageTypeTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="build type space' ")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
+        # Admit the complete immutable inputs before switching the fixture root.
+        # The original per-record drift and new-neighbor checks remain active.
+        for relative in (
+            FMT.verified_verbatim_fixture_paths() | FMT.verified_frozen_snapshot_paths()
+        ):
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((FMT.REPO_ROOT / relative).read_bytes())
         (self.root / "tools").mkdir()
         shutil.copyfile(BUILDIFIER, self.root / "tools" / "buildifier")
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)

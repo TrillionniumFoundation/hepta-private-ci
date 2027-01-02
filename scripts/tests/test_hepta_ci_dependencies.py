@@ -664,6 +664,16 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.runtime = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.runtime)
         owners = [
+            (
+                "hepta-agentd",
+                "codex-hepta-agentd",
+                [
+                    "codex-hepta-agentd",
+                    "hepta-authority-host",
+                    "hepta-dev-memory-owner",
+                ],
+            ),
+            ("arg0", "codex-arg0", ["test_arg0_preflight"]),
             ("cli", "codex-cli", ["codex"]),
             ("code-mode-host", "codex-code-mode-host", ["codex-code-mode-host"]),
             (
@@ -686,6 +696,8 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.fixture.write(".gitignore", "/build artifacts/\n")
         packages = []
         for folder, name, binaries in owners + consumers:
+            if name == "codex-hepta-infer-worker-host":
+                binaries = ["hepta-infer-worker", "hepta-joint-propose"]
             manifest = self.root / "codex-rs" / folder / "Cargo.toml"
             self.fixture.write(
                 str(manifest.relative_to(self.root)),
@@ -872,6 +884,260 @@ class RuntimeBinaryTests(unittest.TestCase):
             )
         )
 
+    def test_arg0_preflight_build_precedes_original_suite_and_binds_actual_output(self):
+        self.select("codex-arg0")
+        status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["packages"], ["codex-arg0"])
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-arg0"])
+        self.assertFalse(result["full_workspace"])
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-arg0",
+                    "--bin",
+                    "test_arg0_preflight",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-arg0"]
+        )
+        artifacts = result["runtime_binary_artifacts"]
+        self.assertEqual(len(artifacts), 1)
+        artifact = artifacts[0]
+        self.assertEqual(
+            (artifact["package"], artifact["target"]),
+            ("codex-arg0", "test_arg0_preflight"),
+        )
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_test_arg0_preflight"],
+            artifact["path"],
+        )
+        self.assertEqual(
+            artifact["sha256"], self.runtime.file_digest(Path(artifact["path"]))
+        )
+        self.assertEqual(
+            [cmd[:2] for cmd in self.calls],
+            [["cargo", "metadata"], ["cargo", "build"], ["just", "test"]],
+        )
+
+    def test_arg0_preflight_wrong_or_missing_build_output_cannot_start_tests(self):
+        self.select("codex-arg0")
+        for corruption in ("owner", "source", "harness", "missing", "outside"):
+            with self.subTest(corruption=corruption):
+                self.corrupt = corruption
+                with self.assertRaises(ValueError):
+                    self.dispatch()
+                self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+
+    def test_agentd_complete_runtime_plan_precedes_unchanged_package_suite(self):
+        self.select("codex-hepta-agentd")
+        expected = [
+            {
+                "package": "codex-cli",
+                "manifest": "cli/Cargo.toml",
+                "binaries": ["codex"],
+            },
+            {
+                "package": "codex-hepta-agentd",
+                "manifest": "hepta-agentd/Cargo.toml",
+                "binaries": [
+                    "codex-hepta-agentd",
+                    "hepta-authority-host",
+                    "hepta-dev-memory-owner",
+                ],
+            },
+            {
+                "package": "codex-hepta-infer-worker-host",
+                "manifest": "hepta-infer-worker-host/Cargo.toml",
+                "binaries": ["hepta-infer-worker", "hepta-joint-propose"],
+            },
+        ]
+        self.assertEqual(self.runtime.binary_plan(["codex-hepta-agentd"]), expected)
+        status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-hepta-agentd"])
+        self.assertFalse(result["full_workspace"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-hepta-agentd"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"], self.runtime.build_commands(expected)
+        )
+        artifacts = result["runtime_binary_artifacts"]
+        self.assertEqual(
+            {(row["package"], row["target"]) for row in artifacts},
+            {
+                (row["package"], binary)
+                for row in expected
+                for binary in row["binaries"]
+            },
+        )
+        self.assertEqual(len(artifacts), 6)
+        for artifact in artifacts:
+            for name in {artifact["target"], artifact["target"].replace("-", "_")}:
+                self.assertEqual(
+                    self.test_environment["CARGO_BIN_EXE_" + name], artifact["path"]
+                )
+            self.assertEqual(
+                artifact["sha256"], self.runtime.file_digest(Path(artifact["path"]))
+            )
+        codex = next(row for row in artifacts if row["target"] == "codex")
+        self.assertEqual(
+            self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], codex["path"]
+        )
+        self.assertEqual(
+            [command[:2] for command in self.calls],
+            [["cargo", "metadata"]] + [["cargo", "build"]] * 3 + [["just", "test"]],
+        )
+
+    def test_agentd_each_wrong_runtime_artifact_prevents_test_dispatch(self):
+        self.select("codex-hepta-agentd")
+        original_native = self.native
+        required = (
+            "codex",
+            "codex-hepta-agentd",
+            "hepta-authority-host",
+            "hepta-dev-memory-owner",
+            "hepta-infer-worker",
+            "hepta-joint-propose",
+        )
+        for binary in required:
+            for corruption in ("owner", "source", "harness", "missing", "outside"):
+                with self.subTest(binary=binary, corruption=corruption):
+
+                    def native(command, **kwargs):
+                        result = original_native(command, **kwargs)
+                        if command[:2] != ["cargo", "build"]:
+                            return result
+                        records = []
+                        for line in result.stdout.splitlines():
+                            artifact = json.loads(line)
+                            if artifact["target"]["name"] == binary:
+                                if corruption == "missing":
+                                    continue
+                                if corruption == "owner":
+                                    artifact["package_id"] = "unrelated-owner"
+                                elif corruption == "source":
+                                    artifact["target"]["src_path"] += ".unrelated"
+                                elif corruption == "harness":
+                                    artifact["profile"]["test"] = True
+                                elif corruption == "outside":
+                                    outside = (
+                                        self.root / "outside-agentd-target" / binary
+                                    )
+                                    outside.parent.mkdir(exist_ok=True)
+                                    outside.write_bytes(b"outside compiler output")
+                                    artifact["executable"] = str(outside)
+                            records.append(json.dumps(artifact))
+                        return subprocess.CompletedProcess(
+                            command, result.returncode, "\n".join(records) + "\n"
+                        )
+
+                    with patch.object(self, "native", side_effect=native):
+                        with self.assertRaises(ValueError):
+                            self.dispatch()
+                    self.assertFalse(
+                        any(cmd[:2] == ["just", "test"] for cmd in self.calls)
+                    )
+
+    def test_agentd_declared_owner_manifest_cannot_move_outside_workspace(self):
+        self.select("codex-hepta-agentd")
+        for owner in (
+            "codex-cli",
+            "codex-hepta-agentd",
+            "codex-hepta-infer-worker-host",
+        ):
+            with self.subTest(owner=owner):
+                package = next(
+                    row for row in self.metadata["packages"] if row["name"] == owner
+                )
+                original = package["manifest_path"]
+                package["manifest_path"] = str(
+                    self.root / "unrelated" / owner / "Cargo.toml"
+                )
+                try:
+                    with self.assertRaises(ValueError):
+                        self.dispatch()
+                    self.assertFalse(
+                        any(cmd[:2] == ["just", "test"] for cmd in self.calls)
+                    )
+                finally:
+                    package["manifest_path"] = original
+
+    def test_agentd_environment_rebinds_original_alias_and_rechecks_every_binary(self):
+        plan = self.runtime.binary_plan(["codex-hepta-agentd"])
+        with (
+            patch.object(subprocess, "run", side_effect=self.native),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            artifacts = self.runtime.build_binaries(self.root / "codex-rs", plan)
+        self.assertEqual(len(artifacts), 6)
+        inherited = {
+            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex",
+            "CARGO_BIN_EXE_codex": "/unverified/codex",
+            "UNRELATED": "retained",
+        }
+        environment = self.runtime.test_environment(
+            artifacts, ["codex-hepta-agentd"], inherited
+        )
+        codex = next(row for row in artifacts if row["target"] == "codex")
+        self.assertEqual(environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], codex["path"])
+        self.assertEqual(environment["CARGO_BIN_EXE_codex"], codex["path"])
+        self.assertEqual(environment["UNRELATED"], "retained")
+        self.assertEqual(
+            inherited["HEPTA_COGNITIVE_TEST_CODEX_EXE"], "/unverified/codex"
+        )
+        for artifact in artifacts:
+            with self.subTest(binary=artifact["target"]):
+                path = Path(artifact["path"])
+                original = path.read_bytes()
+                path.write_bytes(original + b"\nchanged after the build")
+                try:
+                    with self.assertRaises(ValueError):
+                        self.runtime.test_environment(
+                            artifacts, ["codex-hepta-agentd"], inherited
+                        )
+                finally:
+                    path.write_bytes(original)
+
+    def test_agentd_and_existing_consumers_deduplicate_only_runtime_builds(self):
+        plan = self.runtime.binary_plan(
+            ["codex-hepta-agentd", "codex-hepta-infer-worker-host", "codex-core"]
+        )
+        actual = [
+            (row["package"], binary) for row in plan for binary in row["binaries"]
+        ]
+        self.assertEqual(len(actual), len(set(actual)))
+        self.assertEqual(
+            set(actual),
+            {
+                ("codex-cli", "codex"),
+                ("codex-code-mode-host", "codex-code-mode-host"),
+                ("codex-hepta-agentd", "codex-hepta-agentd"),
+                ("codex-hepta-agentd", "hepta-authority-host"),
+                ("codex-hepta-agentd", "hepta-dev-memory-owner"),
+                ("codex-hepta-infer-worker-host", "hepta-infer-worker"),
+                ("codex-hepta-infer-worker-host", "hepta-joint-propose"),
+                ("codex-rmcp-client", "test_stdio_server"),
+                ("codex-rmcp-client", "test_streamable_http_server"),
+            },
+        )
+        self.assertTrue(
+            all(
+                "--tests" not in command and "--all-targets" not in command
+                for command in self.runtime.build_commands(plan)
+            )
+        )
+
     def test_full_workspace_keeps_the_intact_test_command_and_binds_infer(self):
         self.select("codex-core")
         status, result = self.dispatch(full=True)
@@ -1011,14 +1277,15 @@ class RuntimeBinaryTests(unittest.TestCase):
     def test_recorded_builds_keep_separate_records_and_the_original_test_command(self):
         self.select("codex-core")
         output = self.root.parent / "runtime-test-record.json"
+        record_path = output.resolve()
         status, result = self.dispatch(record_output=output)
         self.assertEqual(status, 0)
         commands = [cmd for cmd in self.calls if cmd[0] == sys.executable]
         self.assertEqual(len(commands), 4)
         self.assertEqual(
             [cmd[3] for cmd in commands],
-            [str(output) + f".runtime-build-{index}" for index in range(3)]
-            + [str(output)],
+            [str(record_path) + f".runtime-build-{index}" for index in range(3)]
+            + [str(record_path)],
         )
         self.assertEqual(
             [cmd[cmd.index("--") + 1 :] for cmd in commands[:-1]],
