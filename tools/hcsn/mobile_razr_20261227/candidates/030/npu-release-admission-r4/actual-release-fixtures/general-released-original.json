@@ -1,0 +1,735 @@
+{
+  "schema": "hepta.ordinary-owned-ui.v1",
+  "session_id": "4b36144c64d446a58f7cee3cadc7d340",
+  "apk_sha256": "ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e",
+  "version_code": 568766030,
+  "version_name": "0.568766030.0-hcsn-local-bg",
+  "controller_protocol": "hepta.ordinary-owned-ui.edit1gpu-030-functional.cohort1.v1",
+  "controller_evidence_route": "hepta.edit1gpu.jd-ctrip-030-functional-cohort1-evidence-route.v1",
+  "controller_product_binding_sha256": "4820b4892ecc8cce569f50ac4a9571b6af85ac65cbc2083c6f160ee7c00fcc62",
+  "host_boot": "3109d6b9-26d5-41de-bdd4-cc4d33db41b0",
+  "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+  "host_started_monotonic": 54839.435199021,
+  "remote": "/data/local/tmp/hepta-vdisplay-profile-4a0581b8b0404dda855872f3450a51cd",
+  "instruction": "在携程查询2027年1月15日北京到上海的单程机票，1位成人，经济舱，读取真实航班和价格。只查询，不预订、不提交订单、不支付。",
+  "instruction_sha256": "b725ddba01baf99b059c9630e57244fb7126aabcf04138cec5995cd8095da3a5",
+  "target_package": "ctrip.android.view",
+  "target_user": 10,
+  "selection_mode": "general",
+  "expected_profile": "hepta-hcsn-razr-edit1-gles",
+  "expected_compute": "gpu",
+  "hepta_ui_inputs": 5,
+  "used_inspections": [
+    "ed865811b5424b178a562688a7de47ba17182008d14dfc14b3bf1ed8ab1a11eb",
+    "34f0213ef97e894173027c184ce7a6f2ff5b855b5f95effe093bc982e911edbe",
+    "6258fd38584aeb67ca8380c59bb108bb3c3416fb051c7bc957a2342853dab294",
+    "924a03e441237d7e327b53a5dd0a9eed2fa9c72f0c3c300b0fe642925a3d3a3a",
+    "e8f87103e83ee1c0861a05f0c43f8939f337d314958f7c6989cb1b16a2df8a05"
+  ],
+  "physical_change_latched": false,
+  "physical_observation_policy": "hepta.ordinary-physical-observation.v2",
+  "start_refusal_protocol": "hepta.ordinary-start-attempt-edit1gpu-030-functional.cohort1.v1",
+  "start_attempted": true,
+  "business_start_observed": false,
+  "business_task_id": null,
+  "status": "OWN_HELPER_DISPLAY_TASK_ABSENCE_VERIFIED",
+  "released": true,
+  "controller_entry_mode": "ordinary_main_vd_v1",
+  "observed_control_task_id": "f99873eb413d4316b5267ead26593b27",
+  "precreate_busy_domain_census": {
+    "schema": "hepta.ordinary-owned-ui.v1.precreate-busy-domain.v1",
+    "shared_guard": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/deps/admission/CURRENT_DOMAIN_GUARD.py",
+      "bytes": 29368,
+      "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+    },
+    "census": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/precreate-busy-domains/precreate-domain.json",
+      "bytes": 9646,
+      "sha256": "6aaa71e465b92c7200286015ce67c19886b51f16d08492dbfa77323b5af9a2ff"
+    },
+    "census_function": "readonly_census",
+    "canonical_lock_held_by_original_caller": true,
+    "helper_not_yet_created": true,
+    "marker_count": 10,
+    "marker_users": [
+      0,
+      10
+    ],
+    "contacts_complete_service_census": true,
+    "current_action_input_authority": false,
+    "automatic_retry": false,
+    "original_deadline_host_monotonic": 55739.435199021
+  },
+  "physical_baseline": {
+    "schema": "hepta.fresh-recovery-physical-census.v1",
+    "tasks_known": true,
+    "focus_known": true,
+    "focus": "Window{55c497b u10 com.ss.android.lark/com.ss.android.lark.main.app.MainActivity}",
+    "escaped_identity_rows": [],
+    "physical_screens": {
+      "known": true,
+      "physical": {
+        "0": {
+          "display": {
+            "display_id": 0,
+            "group_id": 0,
+            "enabled": true,
+            "type": "INTERNAL",
+            "unique_id": "local:4630947043778501779",
+            "state": "ON",
+            "committed_state": "ON"
+          },
+          "window": {
+            "focus": "Window{55c497b u10 com.ss.android.lark/com.ss.android.lark.main.app.MainActivity}",
+            "focused_app": "ActivityRecord{91256229 u10 com.ss.android.lark/.main.app.MainActivity t1327}"
+          },
+          "tasks": [
+            {
+              "task_id": 1327,
+              "dump_task_token": "22b992b",
+              "affinity": "1010408:com.ss.android.lark",
+              "display_id": 0,
+              "user_id": 10,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "91256229",
+                  "user_id": 10,
+                  "component": "com.ss.android.lark/com.ss.android.lark.main.app.MainActivity",
+                  "task_id": 1327
+                }
+              ],
+              "observed_fragments": [
+                {
+                  "token": "a3482ae",
+                  "uid": 1010408,
+                  "process": "com.ss.android.lark"
+                }
+              ]
+            },
+            {
+              "task_id": 1,
+              "dump_task_token": "1e30ac2",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": []
+            },
+            {
+              "task_id": 154,
+              "dump_task_token": "4160abe",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": 1,
+              "activities": [
+                {
+                  "dump_activity_token": "196953318",
+                  "user_id": 0,
+                  "component": "com.motorola.launcher3/com.android.launcher3.CustomizationPanelLauncher",
+                  "task_id": 154
+                }
+              ]
+            },
+            {
+              "task_id": 1328,
+              "dump_task_token": "84909d1",
+              "affinity": "1010151:com.zui.browser",
+              "display_id": 0,
+              "user_id": 10,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "39060734",
+                  "user_id": 10,
+                  "component": "com.zui.browser/com.lenovo.browser.LeMainActivity",
+                  "task_id": 1328
+                }
+              ]
+            },
+            {
+              "task_id": 1311,
+              "dump_task_token": "f6dbbbb",
+              "affinity": "10143:com.android.messaging",
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "195457780",
+                  "user_id": 0,
+                  "component": "com.android.messaging/com.android.messaging.ui.conversation.ConversationActivity",
+                  "task_id": 1311
+                },
+                {
+                  "dump_activity_token": "90018229",
+                  "user_id": 0,
+                  "component": "com.android.messaging/com.android.messaging.ui.conversationlist.ConversationListActivity",
+                  "task_id": 1311
+                }
+              ]
+            },
+            {
+              "task_id": 1307,
+              "dump_task_token": "970889a",
+              "affinity": "1000:com.android.settings.root",
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "77084581",
+                  "user_id": 0,
+                  "component": "com.motorola.msimsettings/com.motorola.msimsettings.core.spa.SpaActivity",
+                  "task_id": 1307
+                },
+                {
+                  "dump_activity_token": "34761008",
+                  "user_id": 0,
+                  "component": "com.android.settings/com.android.settings.SubSettings",
+                  "task_id": 1307
+                },
+                {
+                  "dump_activity_token": "84870588",
+                  "user_id": 0,
+                  "component": "com.android.settings/com.android.settings.Settings",
+                  "task_id": 1307
+                }
+              ]
+            },
+            {
+              "task_id": 3,
+              "dump_task_token": "3597560",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": []
+            },
+            {
+              "task_id": 5,
+              "dump_task_token": "8864351",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": 3,
+              "activities": []
+            },
+            {
+              "task_id": 4,
+              "dump_task_token": "d0878c",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": 3,
+              "activities": []
+            }
+          ]
+        },
+        "1": {
+          "display": {
+            "display_id": 1,
+            "group_id": 1,
+            "enabled": true,
+            "type": "INTERNAL",
+            "unique_id": "local:4630947043778501780",
+            "state": "OFF",
+            "committed_state": "OFF"
+          },
+          "window": {
+            "focus": "null",
+            "focused_app": "null"
+          },
+          "tasks": [
+            {
+              "task_id": 152,
+              "dump_task_token": "8fd9f9e",
+              "affinity": null,
+              "display_id": 1,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": []
+            },
+            {
+              "task_id": 153,
+              "dump_task_token": "4faf5d6",
+              "affinity": null,
+              "display_id": 1,
+              "user_id": 0,
+              "parent_task_id": 152,
+              "activities": [
+                {
+                  "dump_activity_token": "59225704",
+                  "user_id": 0,
+                  "component": "com.motorola.launcher.secondarydisplay/com.motorola.launcher.secondarydisplay.SecondaryDisplayLauncher",
+                  "task_id": 153
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "raw_sha256": {
+      "activities": "8c240323b1c3cdfa6afe5d6be07c032e9e7558dca3aa26b2a296474ea64d2db7",
+      "windows": "90232debe190eae33ac13aaefb2b071a3f0a031fc14b8e34dc0d9610616c7a89",
+      "displays": "271d404c3c468898211f4be6dda65dde0e63886a5aa3297eae3c62427ad0bd6d",
+      "power": "8f1c002a47ec2d3a2b488cde90261e9b8eeb7881c0f203b87fce5af52e8add67",
+      "recents": "1d9dffbe55cbcaf5770a69450b71662e8f55799ca1ec9611461801524a5e4b02"
+    },
+    "unrelated_tasks_preserved": true,
+    "whole_physical_ui_frozen": false
+  },
+  "idle_subject_at_create": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/before-create-control.json",
+    "bytes": 19918,
+    "sha256": "8696c417e5b2a56a601bf2c82a949fa2ac604da16b4778d602ad074ad22bd2da"
+  },
+  "ordinary_dex_mode_attempted": true,
+  "ordinary_dex_mode_verified": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/NEW-DEX-MODE.json",
+    "bytes": 655,
+    "sha256": "f9d163bf903a9dad5fc6926814b35f34cffadbb9b32226acd828ab3748e52aad"
+  },
+  "capability_remote": "/data/local/tmp/hepta-vdisplay-cap-c7dbafd801df4535ade12a7e973e23de",
+  "fresh_capabilities": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/fresh-capabilities.json",
+    "bytes": 3581,
+    "sha256": "d417e069711a3aa8775ea8ae1ed98db250234ef6108e0d54dfe68e5204ee99d0"
+  },
+  "helper_create_receipt_budget": {
+    "schema": "hepta.ordinary-owned-ui.v1.helper-create-receipt-budget.v1",
+    "session_id": "4b36144c64d446a58f7cee3cadc7d340",
+    "helper_dex_sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489",
+    "seconds": 25.0,
+    "started_host_monotonic": 54850.300320141,
+    "deadline_host_monotonic": 54875.300320141,
+    "automatic_retry": false,
+    "phone_lifetime_extended": false
+  },
+  "helper_launch_attempted": true,
+  "ordinary_activation_observed": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/power-activation-create.json",
+    "bytes": 13627,
+    "sha256": "5dc72b29d1bdbc4a74509b33b46eabe341222a45618b8c1c6dfcc698e7088bec"
+  },
+  "bound_display_readback": {
+    "profile": "hepta.public-own-group-display-unlocked-insecure.probe.v1",
+    "requested_flags": 89417,
+    "display_flags": 7040,
+    "display_group_id": 2,
+    "physical_main_group_id": 0,
+    "physical_cover_group_id": 1,
+    "display_owner_uid": 0,
+    "display_owner_package": "com.android.shell",
+    "display_unique_id": "virtual:com.android.shell,0,Hepta public own-group probe-f7963329-69c8-4abb-92c5-6c108867cfe6,1051",
+    "display_name": "Hepta public own-group probe-f7963329-69c8-4abb-92c5-6c108867cfe6",
+    "state": 2,
+    "private": false,
+    "remove_mode": 1,
+    "destroy_content_remove_mode": 1,
+    "always_unlocked": true,
+    "capture_secure": false,
+    "can_show_with_insecure_keyguard": false,
+    "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+    "display_id": 1054,
+    "uptime_ms": 933984879
+  },
+  "display_id": 1054,
+  "display_group_id": 2,
+  "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+  "pid": 4124,
+  "display_name": "Hepta public own-group probe-f7963329-69c8-4abb-92c5-6c108867cfe6",
+  "bound_screen_power_lease": {
+    "schema": "hepta.owned-display-screen-power-lease.v1",
+    "display_id": 1054,
+    "display_group_id": 2,
+    "display_unique_id": "virtual:com.android.shell,0,Hepta public own-group probe-f7963329-69c8-4abb-92c5-6c108867cfe6,1051",
+    "group_members": [
+      1054
+    ],
+    "wake_lock_level": 10,
+    "wake_lock_tag": "HeptaOuterDisplay:f7963329-69c8-4abb-92c5-6c108867cfe6:1054",
+    "wake_lock_held": true,
+    "acquired_elapsed_ms": 941744497,
+    "requested_timeout_ms": 899960,
+    "deadline_elapsed_ms": 942644457,
+    "display_state": 2,
+    "wake_up_called": false,
+    "on_after_release": false,
+    "default_display_fallback": false,
+    "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+    "uptime_ms": 933984878
+  },
+  "ordinary_activation": {
+    "schema": "hepta.ordinary-helper-activation-consumer.v1.binding",
+    "evidence": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/power-activation-create.json",
+      "bytes": 13627,
+      "sha256": "5dc72b29d1bdbc4a74509b33b46eabe341222a45618b8c1c6dfcc698e7088bec"
+    },
+    "summary": {
+      "schema": "hepta.ordinary-helper-activation-consumer.v1",
+      "helper_dex_sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489",
+      "apk_sha256": "ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e",
+      "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+      "session_root": "/data/local/tmp/hepta-vdisplay-profile-4a0581b8b0404dda855872f3450a51cd",
+      "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+      "display_id": 1054,
+      "group_id": 2,
+      "handle_proof_sha256": "5b3d596231e568828e421c938d389cd3cc8f25f672a1afc85cc05baecd13b278",
+      "intent_key_sha256": "fe8b9a130fad075dbbad5a875d084000280ab7a0fe07e470516d3835ed354af6",
+      "stage": "ALREADY_ON_AWAIT_ORIGINAL_LEASE",
+      "actual_scoped_wake_calls": 0,
+      "initial_unknown_reads": 0,
+      "lifetime_deadline_elapsed_ms": 942644457,
+      "whole_census_identity_verified": true,
+      "original_created_and_held_lease_verified": true,
+      "activation_is_current_lease_authority": false,
+      "activation_is_input_authority": false,
+      "peer_display_authority": false,
+      "cleanup_authority": false,
+      "business_success": false,
+      "automatic_retry": false
+    },
+    "created": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/created.json",
+      "bytes": 2816,
+      "sha256": "12671dd00d6e57a753166340a39d49be302fcfc1e3f41de682849a1ba9ebdd8e"
+    },
+    "precreate": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/before-create-parsed.json",
+      "bytes": 19799,
+      "sha256": "c7e39d375dae771e79b8cdd1983bd16b03e066c38cb5eb1cfe6a9182d3865dd3"
+    }
+  },
+  "ordinary_activation_live_verified": {
+    "evidence": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847488184231939-tap/policy-input-activation.json",
+      "bytes": 13627,
+      "sha256": "5dc72b29d1bdbc4a74509b33b46eabe341222a45618b8c1c6dfcc698e7088bec"
+    },
+    "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+    "display_id": 1054,
+    "pid": 4124,
+    "verified_host_monotonic": 55507.570902376,
+    "helper_dex_sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489",
+    "original_live_policy_still_required": true
+  },
+  "keyguard_locked_before": false,
+  "created_host_monotonic": 54851.191769374,
+  "helper_process_identity": {
+    "pid": 4124,
+    "starttime_ticks": 94174411,
+    "uid": 0,
+    "argv_sha256": "83892a59630c9c740e1b0ecb80f7093c5c829fcc7997a80347dcaeb160a9fd5a"
+  },
+  "ordinary_main_vd_admission": {
+    "schema": "hepta.ordinary-main-vd-admission.v1",
+    "session_id": "4b36144c64d446a58f7cee3cadc7d340",
+    "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+    "display_id": 1054,
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "before_create": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/before-create-parsed.json",
+      "bytes": 19799,
+      "sha256": "c7e39d375dae771e79b8cdd1983bd16b03e066c38cb5eb1cfe6a9182d3865dd3"
+    },
+    "before_launch": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798846825915190961-create/before-launch-parsed.json",
+      "bytes": 20326,
+      "sha256": "899ad5a2c7c7b6e7b9c7a275d955a37f7d3c490e6fb2d0dc47c6297c45a91733"
+    },
+    "preexisting_main_or_background_tasks": 0,
+    "existing_task_moved_or_removed": false
+  },
+  "ui_launch_attempted": true,
+  "task": {
+    "task_id": 1338,
+    "dump_task_token": "7435481",
+    "activity_token": "101294426",
+    "display_id": 1054,
+    "user_id": 0,
+    "uid": 10481,
+    "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.MainActivity",
+    "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade"
+  },
+  "general_pre_start_task_ids": [],
+  "latest_inspection": null,
+  "last_input": {
+    "target": {
+      "window_id": 4101,
+      "package": "org.trillionnium.hepta.local",
+      "class": "android.widget.Button",
+      "id": null,
+      "text": "清理上一次通用任务",
+      "description": "null",
+      "bounds": "24 757 696 829",
+      "clickable": true,
+      "checkable": false,
+      "checked": false,
+      "selected": null,
+      "enabled": true,
+      "visible": true
+    },
+    "x": 360,
+    "y": 793,
+    "inspection": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847480749960217-capture/review/INSPECTION.json",
+      "bytes": 1657,
+      "sha256": "e8f87103e83ee1c0861a05f0c43f8939f337d314958f7c6989cb1b16a2df8a05"
+    },
+    "dispatch_outcome": "INPUT_COMMAND_RETURNED_ZERO"
+  },
+  "start_refusal_expectation": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847122375297275-tap/START-ATTEMPT-BASELINE.json",
+    "bytes": 17912,
+    "sha256": "21fd908e890d214c6733c19573576d91aa98e8e43b7ee802a88d7837d806e7df"
+  },
+  "pre_start_task_id": "f99873eb413d4316b5267ead26593b27",
+  "start_settings": {
+    "mode": "general",
+    "general_automatic": false,
+    "task_budget": {
+      "schema": "hepta.general-app-budget.v1",
+      "budget_id": "standard_5m_20r",
+      "budget_sha256": "0f2d06dd1b3099a0e95348dead9f11158c1f60fd76e29674f819560f9f19ebad",
+      "lease_ttl_ms": 300000,
+      "max_model_rounds": 20
+    },
+    "target_package": "ctrip.android.view",
+    "target_user": 10,
+    "selected_entry": {
+      "kind": "profile-v1",
+      "choice_wire": "ABtoZXB0YS5nZW5lcmFsLWFwcC10YXJnZXQudjEACnByb2ZpbGUtdjEBqEFCZG9aWEIwWVM1d2NtOW1hV3hsTFhSaGNtZGxkQzUyTVFBQUFBb0FBQUFBQUFBQUNnQUFBQUFBSTJGdVpISnZhV1F1YjNNdWRYTmxjblI1Y0dVdWNISnZabWxzWlM1TlFVNUJSMFZFQUE5cXZ3QVNZM1J5YVhBdVlXNWtjbTlwWkM1MmFXVjNBRHhqZEhKcGNDNWhibVJ5YjJsa0xuWnBaWGN2WTNSeWFYQXVZblZ6YVc1bGMzTXVjM0JzWVhOb0xrTjBjbWx3VTNCc1lYTm9RV04wYVhacGRIa0FBQUFBQUFBRzh3QUFBQUVBQkdKaGMyVUFRRFkyTm1ObE1XVTRNak0wTmpneVl6ZzVNalEzWkRVeE1EbGpOV05tWVRNMk5EVXhZelpsTmpjeU16aGxaVE00WVRVME5XTXlaRGcwWXpnNE16WXdabUVBQUFBQkFFQTRNVFUxWkdNd05qUTBabVZrTlRFM1pUaGxaalppWldZNU56RTRZek0yTTJRd1pXSXpaV0l5WXpJeVl6QTJORFUxTURRMFpEZzRNalk0WW1SalpqQmgAAA",
+      "target_wire": "ABdoZXB0YS5wcm9maWxlLXRhcmdldC52MQAAAAoAAAAAAAAACgAAAAAAI2FuZHJvaWQub3MudXNlcnR5cGUucHJvZmlsZS5NQU5BR0VEAA9qvwASY3RyaXAuYW5kcm9pZC52aWV3ADxjdHJpcC5hbmRyb2lkLnZpZXcvY3RyaXAuYnVzaW5lc3Muc3BsYXNoLkN0cmlwU3BsYXNoQWN0aXZpdHkAAAAAAAAG8wAAAAEABGJhc2UAQDY2NmNlMWU4MjM0NjgyYzg5MjQ3ZDUxMDljNWNmYTM2NDUxYzZlNjcyMzhlZTM4YTU0NWMyZDg0Yzg4MzYwZmEAAAABAEA4MTU1ZGMwNjQ0ZmVkNTE3ZThlZjZiZWY5NzE4YzM2M2QwZWIzZWIyYzIyYzA2NDU1MDQ0ZDg4MjY4YmRjZjBh",
+      "target": {
+        "schema": "hepta.profile-target.v1",
+        "user": 10,
+        "serial": 10,
+        "parent_user": 0,
+        "user_type": "android.os.usertype.profile.MANAGED",
+        "uid": 1010367,
+        "package": "ctrip.android.view",
+        "component": "ctrip.android.view/ctrip.business.splash.CtripSplashActivity",
+        "version_code": 1779,
+        "wire_bytes_sha256": "9942e17c0f4526996f2d88dc8c52d4c54fe409715814d14e5ebf8d303e6f2e13",
+        "apk_hashes": {
+          "base": "666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa"
+        },
+        "signer_sha256": [
+          "8155dc0644fed517e8ef6bef9718c363d0eb3eb2c22c06455044d88268bdcf0a"
+        ]
+      },
+      "target_sha256": "9942e17c0f4526996f2d88dc8c52d4c54fe409715814d14e5ebf8d303e6f2e13",
+      "selected_label": "携程"
+    },
+    "selected_profile_target_wire": "ABdoZXB0YS5wcm9maWxlLXRhcmdldC52MQAAAAoAAAAAAAAACgAAAAAAI2FuZHJvaWQub3MudXNlcnR5cGUucHJvZmlsZS5NQU5BR0VEAA9qvwASY3RyaXAuYW5kcm9pZC52aWV3ADxjdHJpcC5hbmRyb2lkLnZpZXcvY3RyaXAuYnVzaW5lc3Muc3BsYXNoLkN0cmlwU3BsYXNoQWN0aXZpdHkAAAAAAAAG8wAAAAEABGJhc2UAQDY2NmNlMWU4MjM0NjgyYzg5MjQ3ZDUxMDljNWNmYTM2NDUxYzZlNjcyMzhlZTM4YTU0NWMyZDg0Yzg4MzYwZmEAAAABAEA4MTU1ZGMwNjQ0ZmVkNTE3ZThlZjZiZWY5NzE4YzM2M2QwZWIzZWIyYzIyYzA2NDU1MDQ0ZDg4MjY4YmRjZjBh",
+    "preferred_profile": "hepta-hcsn-razr-edit1-gles",
+    "preferred_compute": "gpu",
+    "current_runtime": {
+      "schema": "hepta.local-runtime.hcsn.v1",
+      "model_profile": "hepta-hcsn-razr-edit1-gles",
+      "compute": "gpu",
+      "checkpoint_sha256": "cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced",
+      "edit_epoch": 1,
+      "feature_abi": "hepta.razr.hcsn.features32.v1",
+      "input_features": 32,
+      "state_values": 64,
+      "output_heads": 28,
+      "worker_threads": 1
+    },
+    "files": {
+      "general": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847122375297275-tap/final-general-preferences.xml",
+        "bytes": 222,
+        "sha256": "c8bcc2ce5bf23cb977af4ab765885150d3413b5290ad7107682464ab7c9e745d"
+      },
+      "general_journal_absence": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847122375297275-tap/final-general-journal-absence.json",
+        "bytes": 75,
+        "sha256": "8680c3bda7cebe7b252befc028e6457c00e7fc8cc6584a02360d691b221c41b0"
+      },
+      "runtime": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847122375297275-tap/final-runtime-config.json",
+        "bytes": 365,
+        "sha256": "de7fae87a15164f7372e50b5c05525bdac961ff4cb8395a28a9342a5cda9843e"
+      },
+      "general_choice": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/sessions/flight030-cohort031-g1/entry-1798847122375297275-tap/final-general-choice.json",
+        "bytes": 773,
+        "sha256": "17c3a377636179044e2424b331a72e3d04e144221a5770f24a1c7bd1e7879a0d"
+      }
+    },
+    "target_resolution": "saved_exact_GeneralApp_choice",
+    "App_still_performs_installation_scope_and_runtime_validation": true
+  },
+  "start_attempted_at_host_monotonic": 55140.455156337,
+  "general_start_dispatch_attempted": true,
+  "general_start_host_quiet": {
+    "schema": "hepta.ordinary-owned-ui.v1.general-start-host-quiet.v1",
+    "subject": {
+      "session_id": "4b36144c64d446a58f7cee3cadc7d340",
+      "host_boot": "3109d6b9-26d5-41de-bdd4-cc4d33db41b0",
+      "instruction_sha256": "b725ddba01baf99b059c9630e57244fb7126aabcf04138cec5995cd8095da3a5",
+      "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+      "display_id": 1054
+    },
+    "duration_seconds": 30.0,
+    "started_host_monotonic": 55140.92596021,
+    "deadline_host_monotonic": 55170.92596021,
+    "reason": "INPUT_COMMAND_RETURNED_ZERO",
+    "completed": true,
+    "finished_host_monotonic": 55170.926042447,
+    "automatic_retry": false,
+    "input_authority_extended": false
+  },
+  "general_task_id": "e6c4b1453d944271846013245f11b551",
+  "general_start_observed": true,
+  "general_last_observation": {
+    "domain": "hepta.general-app-controller-state.v1",
+    "task_id": "e6c4b1453d944271846013245f11b551",
+    "owner_sha256": "b725ddba01baf99b059c9630e57244fb7126aabcf04138cec5995cd8095da3a5",
+    "phase": "recovered",
+    "start_observed": true,
+    "business_started": false,
+    "business_launch_attempted": true,
+    "active": false,
+    "cleanup_known": true,
+    "goal_verified": false,
+    "model_reported_complete": false,
+    "recovered_current_absence": true,
+    "runtime_verified": false,
+    "target_verified": false,
+    "target": {
+      "schema": "hepta.profile-target.v1",
+      "user": 10,
+      "serial": 10,
+      "parent_user": 0,
+      "user_type": "android.os.usertype.profile.MANAGED",
+      "uid": 1010367,
+      "package": "ctrip.android.view",
+      "component": "ctrip.android.view/ctrip.business.splash.CtripSplashActivity",
+      "version_code": 1779,
+      "wire_bytes_sha256": "9942e17c0f4526996f2d88dc8c52d4c54fe409715814d14e5ebf8d303e6f2e13",
+      "apk_hashes": {
+        "base": "666ce1e8234682c89247d5109c5cfa36451c6e67238ee38a545c2d84c88360fa"
+      },
+      "signer_sha256": [
+        "8155dc0644fed517e8ef6bef9718c363d0eb3eb2c22c06455044d88268bdcf0a"
+      ]
+    },
+    "error": "后台响应提前结束",
+    "sources": [
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/RESULT.json",
+        "bytes": 2033,
+        "sha256": "b00ac99a050e691eb5132d9ff4d514f814114a2eb4324728da8e5604c54e71ac"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/RESOURCE-RESULT.json",
+        "bytes": 7949,
+        "sha256": "a35c03f5531a4ad8a4b682aa23b932f4d3447f76cff11ed558e7f05754c96d70"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/recovery-6549dffa-3a05-467d-ae7f-ef88635e052d/retired-owner-origin.json",
+        "bytes": 1551,
+        "sha256": "7125c0f4018f4c4f884fc6b662d4d9d9cb0ef0e04e74413e496c890d9b49b5ba"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/GENERAL-PERMISSION-START.json",
+        "bytes": 2618,
+        "sha256": "88cccfb8980e433d3ebe12ea9393a4dfa69e52deac08404e7d85b2c9e4c5a6cf"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/GENERAL-PERMISSION-RESULT.json",
+        "bytes": 4073,
+        "sha256": "915619406a45ef2f2195ecb49846c36843b1dfc50703db1c9f33733c10b3f463"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/recovery-6549dffa-3a05-467d-ae7f-ef88635e052d/original-journal.json",
+        "bytes": 19993,
+        "sha256": "cf817beb06d91916fe455b09c351608a059a9e721667764f228e02d32cef2b62"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/recovery-6549dffa-3a05-467d-ae7f-ef88635e052d/RESULT.json",
+        "bytes": 566,
+        "sha256": "d09dc29620b48077090f65bafdf092e968fcb928958fcf979117e180a9b72e9c"
+      },
+      {
+        "path": "files/general-app-v1/e6c4b1453d944271846013245f11b551/recovery-6549dffa-3a05-467d-ae7f-ef88635e052d/absence-proof.json",
+        "bytes": 135625,
+        "sha256": "4ab586d52b23ef2ec838e18eb905311f54f602b625f05e4c9e1721bcbd24f4b8"
+      }
+    ],
+    "legacy_control_synthesized": false,
+    "tool_workflow_claimed_complete": false,
+    "tool_workflow_complete": false,
+    "tool_workflow_proof": null,
+    "tool_workflow_proof_error": null,
+    "single_ax_read_goal_verified": false,
+    "single_ax_read_proof": null,
+    "single_ax_read_proof_error": null,
+    "generation": "f381a930-a269-4dc1-97c9-aa84902b0d7c",
+    "target_wire": "ABdoZXB0YS5wcm9maWxlLXRhcmdldC52MQAAAAoAAAAAAAAACgAAAAAAI2FuZHJvaWQub3MudXNlcnR5cGUucHJvZmlsZS5NQU5BR0VEAA9qvwASY3RyaXAuYW5kcm9pZC52aWV3ADxjdHJpcC5hbmRyb2lkLnZpZXcvY3RyaXAuYnVzaW5lc3Muc3BsYXNoLkN0cmlwU3BsYXNoQWN0aXZpdHkAAAAAAAAG8wAAAAEABGJhc2UAQDY2NmNlMWU4MjM0NjgyYzg5MjQ3ZDUxMDljNWNmYTM2NDUxYzZlNjcyMzhlZTM4YTU0NWMyZDg0Yzg4MzYwZmEAAAABAEA4MTU1ZGMwNjQ0ZmVkNTE3ZThlZjZiZWY5NzE4YzM2M2QwZWIzZWIyYzIyYzA2NDU1MDQ0ZDg4MjY4YmRjZjBh",
+    "scope_sha256": "6e3c0c1d1c300151aca46cd4c372867a1d890787fe589045a04bc09c3898eb89",
+    "flight_calendar_proof": null,
+    "flight_calendar_proof_error": "not evaluated during cleanup-only runtime observation",
+    "controller_runtime_handoff": null,
+    "controller_handoff_evidence_error": null,
+    "owner_preselection": null,
+    "owner_preselection_evidence_error": null
+  },
+  "general_recovery_dispatch": {
+    "schema": "hepta.ordinary-owned-ui.v1.general-recovery-dispatch.v1",
+    "subject": {
+      "session_id": "4b36144c64d446a58f7cee3cadc7d340",
+      "host_boot": "3109d6b9-26d5-41de-bdd4-cc4d33db41b0",
+      "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+      "apk_sha256": "ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e",
+      "instruction_sha256": "b725ddba01baf99b059c9630e57244fb7126aabcf04138cec5995cd8095da3a5",
+      "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+      "display_id": 1054,
+      "task": {
+        "task_id": 1338,
+        "dump_task_token": "7435481",
+        "activity_token": "101294426",
+        "display_id": 1054,
+        "user_id": 0,
+        "uid": 10481,
+        "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.MainActivity",
+        "generation": "f7963329-69c8-4abb-92c5-6c108867cfe6",
+        "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade"
+      },
+      "general_task_id": "e6c4b1453d944271846013245f11b551"
+    },
+    "inspection_sha256": "e8f87103e83ee1c0861a05f0c43f8939f337d314958f7c6989cb1b16a2df8a05",
+    "button": "清理上一次通用任务",
+    "automatic_retry": false,
+    "input_authority_extended": false
+  },
+  "general_recovery_host_quiet": {
+    "schema": "hepta.ordinary-owned-ui.v1.general-recovery-host-quiet.v1",
+    "dispatch_sha256": "927b5451903258dd5375ecbddb9bcb0967ead57a957558354b01f3153e965491",
+    "duration_seconds": 30.0,
+    "started_host_monotonic": 55508.956558263,
+    "deadline_host_monotonic": 55538.956558263,
+    "reason": "INPUT_COMMAND_RETURNED_ZERO",
+    "completed": true,
+    "finished_host_monotonic": 55538.956642872,
+    "automatic_retry": false,
+    "input_authority_extended": false
+  },
+  "general_recovery_ids": [
+    "6549dffa-3a05-467d-ae7f-ef88635e052d"
+  ],
+  "outer_release_observation_mode": "ALREADY_ABSENT_TWO_FRESH_CENSUSES_NO_STOP",
+  "cleanup030_observer_evidence": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/cleanup-envelope030-r1/observation-1798848306842326880/OUTER-ABSENCE.json",
+    "bytes": 1146,
+    "sha256": "e544d7b375e0063157332d7a589619ff1754bb5049067faf7d4714bf8946b3c3"
+  }
+}

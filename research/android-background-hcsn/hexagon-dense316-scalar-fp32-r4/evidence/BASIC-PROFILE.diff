@@ -1,0 +1,11 @@
+--- r2/lsq_qnn_bank.c
++++ r4/lsq_qnn_bank.c
+@@ -292,7 +292,7 @@
+   else {in.h[i]=lsq_float_to_half((float)input[i]);if(!isfinite(lsq_half_to_float(in.h[i])))rc=LSQ_NONFINITE;}
+  }
+  if(rc==LSQ_OK&&scope(b,deadline)&&!b->profile){
+-  Qnn_ErrorHandle_t qr=b->api.profileCreate(b->backend,QNN_PROFILE_LEVEL_DETAILED,&b->profile);
++  Qnn_ErrorHandle_t qr=b->api.profileCreate(b->backend,QNN_PROFILE_LEVEL_BASIC,&b->profile);
+   if(!qnn_ok(b,"profile_create",slot,qr)||!b->profile){
+    r.profile_rc=qr;rc=LSQ_QNN_FAILURE;
+    if(!b->profile)record_failure(b,"profile_create_null",slot,rc,1,qr);

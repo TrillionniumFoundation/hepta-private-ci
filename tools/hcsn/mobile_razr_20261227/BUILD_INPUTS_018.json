@@ -1,0 +1,407 @@
+{
+  "schema": "hepta018.public-incremental-jar-inputs.v1",
+  "publication_freeze_pending": false,
+  "parent_jar": {
+    "bytes": 8060403,
+    "sha256": "c0eaf9e87833c9d796aa6a18723d4694fd2a1dcb1b86b4fa2752a53e096d120f"
+  },
+  "final_jar": {
+    "bytes": 8122781,
+    "sha256": "3ecdd3bcb73614e482ab0879d7ccc2556cc3ba56a0c7f544563b74480f18bcdf"
+  },
+  "java_sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f",
+  "javac_sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441",
+  "android_jar_sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a",
+  "aosp_json_fixture_sha256": "1a17f2ecbdae2f8107367d687e123f5e02abad2d5e3a6ad59519c71e03160d2b",
+  "compiler_dependencies": [
+    {
+      "name": "kotlin-stdlib-2.1.0.jar",
+      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+    },
+    {
+      "name": "annotations-23.0.0.jar",
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    {
+      "name": "onnxruntime-android-1.21.1.jar",
+      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+    },
+    {
+      "name": "compile-only-window-infos.jar",
+      "sha256": "ee67cdc43b1991a536271a920392fc845c3fbcab7763875626bf18dffaee188d"
+    },
+    {
+      "name": "ocr-dex-derived-host-only.jar",
+      "sha256": "3aa925ddc9264cccb05d0aba3bfbf8cb594d8c64d3683b80ade7112b2492bba1"
+    },
+    {
+      "name": "opencv-dex-derived-host-only.jar",
+      "sha256": "82b9ed5bbe377a42cf771456753f2f03e0561edfc81b61b43fb7df87a0a5b3f7"
+    }
+  ],
+  "lambda_verifier": {
+    "path": "tools/018/Verify018PrivateLambdaClosure.java",
+    "sha256": "da4dafbe1340040276ba52920f8326d63635362328c2194d41c72abfea854345"
+  },
+  "missing_source_families": [
+    "org/trillionnium/hepta/local/GeneralAppActionPolicy",
+    "org/trillionnium/hepta/local/GeneralAppFlightResult",
+    "org/trillionnium/hepta/local/GeneralAppJdHomeProjection",
+    "org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest",
+    "org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation",
+    "org/trillionnium/hepta/local/GeneralAppObservation",
+    "org/trillionnium/hepta/local/GeneralAppReadTaskResult",
+    "org/trillionnium/hepta/local/VlmInputDiagnostic"
+  ],
+  "source_groups": [
+    {
+      "id": "flight_monitor_deadline",
+      "sources": [
+        {
+          "path": "source/src/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+          "sha256": "d46fc3d72a33d33d192b1474278779bfc48acf2ad42baed0ca4f58d4c77e78f0",
+          "frozen_source_sha256": "d46fc3d72a33d33d192b1474278779bfc48acf2ad42baed0ca4f58d4c77e78f0"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/background/GeneralAppPrepareStageTiming.java",
+          "sha256": "813fdb4c10aee9f6d964b7ccea5bd26ee9dc7cb101bbfc9c5ef6e1f6d183cc15",
+          "frozen_source_sha256": "813fdb4c10aee9f6d964b7ccea5bd26ee9dc7cb101bbfc9c5ef6e1f6d183cc15"
+        }
+      ],
+      "method_hooks": [],
+      "selected_class_delta": {
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit.class": {
+          "bytes": 43254,
+          "sha256": "c5a0a05dcc30a8613f91d82b9488ebab4c3a4f7a38800eda34ab928a4af93533",
+          "parent_sha256": "272311cab4c41dbd08cd7ff883a7a9ee9cadc1ca1b6b3eb52ee21fc88e01e842"
+        },
+        "org/trillionnium/hepta/background/BackgroundDisplayBroker.class": {
+          "bytes": 270215,
+          "sha256": "5ff6c9d27f817fccfeb396da493e9842ace0187740fade9bc8b7aa47d48f5aa2",
+          "parent_sha256": "9809bb00071e57bfb68c033c14bb939a07fbe6c920b77362db873a871feb0dbc"
+        },
+        "org/trillionnium/hepta/background/GeneralAppPrepareStageTiming.class": {
+          "bytes": 4532,
+          "sha256": "f63c8179e309392b871c0a275a471da1e671dcc9e978acd95960cdd1f40e7fde",
+          "parent_sha256": null
+        }
+      },
+      "compile_mode": "source8_target8_debug"
+    },
+    {
+      "id": "jd_authentication_close",
+      "sources": [
+        {
+          "path": "source/src/org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.java",
+          "sha256": "aa982ed541f04dbcc087552aadb125cc1b01456c5af371de129a9401f68fcdd6",
+          "frozen_source_sha256": "aa982ed541f04dbcc087552aadb125cc1b01456c5af371de129a9401f68fcdd6"
+        }
+      ],
+      "method_hooks": [],
+      "selected_class_delta": {
+        "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Kind.class": {
+          "bytes": 1469,
+          "sha256": "2b4aa77b21f820ade100859bc41a5be3cd032268da139e8ccdd942de9ed9f470",
+          "parent_sha256": "799d65082eb6589c41f3cecda42ccc85691092ed9775daa2c035687f0b696711"
+        },
+        "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeReadAttempt.class": {
+          "bytes": 1348,
+          "sha256": "84e61dce240baa76954e5e8115115bef8353725f5281a04529b76ea3df4eaae9",
+          "parent_sha256": "4dcfdda4156ad3ae15e9a480d73ca9509f8ee9ddd115aa649f7a66404e54407a"
+        },
+        "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request.class": {
+          "bytes": 52119,
+          "sha256": "66c7c516ae465de7405733fde826e6783bfb3a76045757f4a07e3a2dd865973d",
+          "parent_sha256": "73f281ecfc22ab7f7262df02c40c77f93e2e8f390e479f855745703bf99618d4"
+        },
+        "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.class": {
+          "bytes": 8223,
+          "sha256": "9a72cf70c1cd34097ba8d2bbff6d26c0f080de7dc24701de7091b5748d8c2ba7",
+          "parent_sha256": "3a2a925878c4de3844367c2d3ce53bf636deafa67eed6a356f5135c0c99ff13f"
+        }
+      },
+      "compile_mode": "release8_no_implicit"
+    },
+    {
+      "id": "notes_geometry_ui",
+      "sources": [
+        {
+          "path": "source/src/org/trillionnium/hepta/local/GeneralAppRecoveredPresentation.java",
+          "sha256": "2de8d7eab79006bcb05afdca367443dd97da3584b2d4fff1db2f32e3b6565dde",
+          "frozen_source_sha256": "2de8d7eab79006bcb05afdca367443dd97da3584b2d4fff1db2f32e3b6565dde"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/NotallyPreProofStability.java",
+          "sha256": "ad81eb3789b5a06ae2bbc2d7251445f025b119ae31f200573f22d31a62b885ac",
+          "frozen_source_sha256": "ad81eb3789b5a06ae2bbc2d7251445f025b119ae31f200573f22d31a62b885ac"
+        }
+      ],
+      "method_hooks": [
+        {
+          "id": "known-recovery-presentation",
+          "class": "org/trillionnium/hepta/local/GeneralAppSession$1.class",
+          "tool": "tools/018/PatchRecoveredPresentation.java",
+          "tool_sha256": "15161dc1e23baa8487955b7818cc90bf23f12defa8c8cee6a8df3e992fe4396a",
+          "main_class": "PatchRecoveredPresentation",
+          "input_sha256": "3e6edac04b9a0c8f52635ab93701e37ba15761e77746e7b18956efb629ca3b23",
+          "output_sha256": "9baa5bf5bb15c8069f5f9bf65ec4fef40a1f36eaab557007d09854f554e9ce76",
+          "pass_preimage_argument": false,
+          "separate_inverse": false
+        }
+      ],
+      "selected_class_delta": {
+        "org/trillionnium/hepta/local/GeneralAppRecoveredPresentation.class": {
+          "bytes": 1329,
+          "sha256": "06f6e84ced4f6d9d780c64a4529a1f461d625718c34e8d293286ee03a6e44fc0",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/GeneralAppSession$1.class": {
+          "bytes": 5196,
+          "sha256": "9baa5bf5bb15c8069f5f9bf65ec4fef40a1f36eaab557007d09854f554e9ce76",
+          "parent_sha256": "3e6edac04b9a0c8f52635ab93701e37ba15761e77746e7b18956efb629ca3b23"
+        },
+        "org/trillionnium/hepta/local/NotallyPreProofStability$1.class": {
+          "bytes": 3066,
+          "sha256": "435e1640b272312bfa0d25b329899d5ddbf96cce737310533d5e6ac35e00e12e",
+          "parent_sha256": "924dd05ffbc3ccefb54c08504be67f6a81ef065e63dca04daab464cbf8516cc3"
+        },
+        "org/trillionnium/hepta/local/NotallyPreProofStability$2.class": {
+          "bytes": 1163,
+          "sha256": "66e5ceef23c6692a24ac3d0f4afe856739b3b2b292801fc5512b2f378e7f1d70",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/NotallyPreProofStability$GeometryRead.class": {
+          "bytes": 687,
+          "sha256": "ec991d400468010e552a7c2e86c045cd6884a50385050c81e6bfe0fd2a727f2b",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/NotallyPreProofStability$GraphProbe.class": {
+          "bytes": 2306,
+          "sha256": "1092a400fea6d347bec1238b89a06107d848f04557c440137e65484434955244",
+          "parent_sha256": "a961699a4493067ec270d1b626c299f3e0a604e06329fd94cde30168f8f452e0"
+        },
+        "org/trillionnium/hepta/local/NotallyPreProofStability$Viewport.class": {
+          "bytes": 714,
+          "sha256": "ab61a5ed0f6e4518a089ed239cd77eec33012c6c5434110786f78b1672fead81",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/NotallyPreProofStability.class": {
+          "bytes": 8757,
+          "sha256": "5353228e775164c53597742b284edd9080764fd25473a6670df3f5749af6db12",
+          "parent_sha256": "5db2c200066e3dadf42981cccc181035e8cc7e12ce66fa19748d89928e4a7c0b"
+        }
+      },
+      "compile_mode": "release8_no_implicit"
+    },
+    {
+      "id": "npu_explicit_mode",
+      "sources": [
+        {
+          "path": "source/src/org/trillionnium/hepta/hcsn/HcsnQnnNative.java",
+          "sha256": "9a0d634f50c3b8e0e5fd103fb87fdc5c846027dba4677a02430a19c0ec038c4c",
+          "frozen_source_sha256": "9a0d634f50c3b8e0e5fd103fb87fdc5c846027dba4677a02430a19c0ec038c4c"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/hcsn/HcsnQnnRetireDrainReceipts.java",
+          "sha256": "3d60610374417f32238b24adbbbe426b2001a31d5f15f8c916872483b14702f5",
+          "frozen_source_sha256": "3d60610374417f32238b24adbbbe426b2001a31d5f15f8c916872483b14702f5"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/hcsn/HcsnRetireDrainNpuSelector.java",
+          "sha256": "6dc6b52bc0fa2c4e83a7fc04c13c28d15acd3c701ffd9dfdf3085fd8cdc478a7",
+          "frozen_source_sha256": "6dc6b52bc0fa2c4e83a7fc04c13c28d15acd3c701ffd9dfdf3085fd8cdc478a7"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuProvider.java",
+          "sha256": "3448ab83f4a7bc3282d70325ed774c73c8eb6caef6040dd3ffc6f43a11966d80",
+          "frozen_source_sha256": "3448ab83f4a7bc3282d70325ed774c73c8eb6caef6040dd3ffc6f43a11966d80"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/HcsnLocalInferenceAdapter.java",
+          "sha256": "aa55b5f805ec2c53faf6359b40cc3ea8ba26f0517a2478d4797dec641a962aba",
+          "frozen_source_sha256": "aa55b5f805ec2c53faf6359b40cc3ea8ba26f0517a2478d4797dec641a962aba"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/HcsnQnnDiagnosticFactory.java",
+          "sha256": "241a2c72a15af5bc49a19fbf80ee87e36f2acd5b5eccba97b5989e111b47c784",
+          "frozen_source_sha256": "241a2c72a15af5bc49a19fbf80ee87e36f2acd5b5eccba97b5989e111b47c784"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/HcsnQnnDiagnosticSelection.java",
+          "sha256": "86647d1ba4ec9597b25919a1b36814feec91e78aa51a4a6a5b0cbe956873790f",
+          "frozen_source_sha256": "86647d1ba4ec9597b25919a1b36814feec91e78aa51a4a6a5b0cbe956873790f"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/HcsnQnnFailureSummary.java",
+          "sha256": "54e7a9ed556e9efa796b1d2b846a43dcb3e774c75a353e194689c9861feb7512",
+          "frozen_source_sha256": "54e7a9ed556e9efa796b1d2b846a43dcb3e774c75a353e194689c9861feb7512"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/HcsnQnnRetireDrainAppDiagnostic.java",
+          "sha256": "52ad6c07aab64e131ab54b60cd773cfd9ddd4914438f8127fcb04e8632a2a3c0",
+          "frozen_source_sha256": "52ad6c07aab64e131ab54b60cd773cfd9ddd4914438f8127fcb04e8632a2a3c0"
+        },
+        {
+          "path": "source/src/org/trillionnium/hepta/local/HcsnQnnRetireDrainAppProvider.java",
+          "sha256": "0dfdc3c545c7aa27e596356fb8f7f4c9c6b4cbce01f2bb537d339d9457da7575",
+          "frozen_source_sha256": "0dfdc3c545c7aa27e596356fb8f7f4c9c6b4cbce01f2bb537d339d9457da7575"
+        }
+      ],
+      "method_hooks": [],
+      "selected_class_delta": {
+        "org/trillionnium/hepta/hcsn/HcsnQnnNative.class": {
+          "bytes": 685,
+          "sha256": "986c9c261d0bc9c2eadfca17a79dda2618033461700c14f365f910e8868b91b3",
+          "parent_sha256": "8a8459f30121578770839140dbd7ccc84907c21f0867c19cae9527e44652a132"
+        },
+        "org/trillionnium/hepta/hcsn/HcsnQnnRetireDrainReceipts.class": {
+          "bytes": 12297,
+          "sha256": "6ce7a2f4e1e4afd7d0a788bffc5cab064fc0f707a2a6ea39d52eefce103a352a",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/hcsn/HcsnRetireDrainNpuSelector.class": {
+          "bytes": 5701,
+          "sha256": "c6f7433769d33e5c4d78f1c5a7e29466ea827e5b61df614fb5a3c578326ecd1e",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuProvider$CurrentTask.class": {
+          "bytes": 444,
+          "sha256": "5f6d975156efc13e46504af8add311e83a4beb5c44e60558f532a96a1ba3be7e",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuProvider$Identity.class": {
+          "bytes": 1293,
+          "sha256": "4c6c4e853f17827b2713de18fd5ac16242e1147150488eeb3e75cb3652db7005",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuProvider$NativeEngine.class": {
+          "bytes": 756,
+          "sha256": "9ca933a5c65cd6200905cf03f83b1888fbc74c59e8fd1ba1bc0e704c2b322330",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuProvider$Result.class": {
+          "bytes": 585,
+          "sha256": "d4b353ad436b2fe0f3f75ebededeb73d3931cd8e4f20b651353e99f802b60205",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuProvider.class": {
+          "bytes": 5287,
+          "sha256": "6c50c221b447cc185af61315ff1efbdf71c4d16206eb01a21dfb1c7236e2176d",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$1.class": {
+          "bytes": 3028,
+          "sha256": "3c7bca411929aec939f9118f360ea60161254c5ca0735485a6f196f72d8628f5",
+          "parent_sha256": "a1ff0229a1a4a711c68a989e051a01bf0fa738ca6777b03f27ca42e7ef4f71f6"
+        },
+        "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$2.class": {
+          "bytes": 2672,
+          "sha256": "b352faed1a68c7bbd9d9eea69048c7626770f862e06aafadc0b3172e5ba81181",
+          "parent_sha256": "be40e6a59a0f8b6ef01c0b479bb3b2ad30125a231d1d4d7217f07b68fd584319"
+        },
+        "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$Binding.class": {
+          "bytes": 1995,
+          "sha256": "5be8c4d99f8d15d82fe409a8577401e8fabb886bcfef1cb1db04edd72fcd9d04",
+          "parent_sha256": "99b6333a018dfe1aa4d961cbde7593eb68e00d190cb75f639ba79ab4df592132"
+        },
+        "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter.class": {
+          "bytes": 20433,
+          "sha256": "bde51fe24ec8cbd07fbed5a5a917adf16b10f0119ebe0d514161540e92442b8b",
+          "parent_sha256": "fe8437a3507c50937902cb4759c646e71bd28bd7b0fb23f5c11d8c62e4bebfca"
+        },
+        "org/trillionnium/hepta/local/HcsnQnnDiagnosticFactory.class": {
+          "bytes": 1397,
+          "sha256": "e60167e9197301670364fd83d71b9b71d1dfdda031caa1a36873bc344b23c877",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnQnnDiagnosticSelection$1.class": {
+          "bytes": 1851,
+          "sha256": "bd50d608e75444c20579f6cf4c7ee2ad5f4c93b7f78cb34a2ec20ed835872b3a",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnQnnDiagnosticSelection$Route.class": {
+          "bytes": 1314,
+          "sha256": "774243c1ae93890aefee95926d6589496631933049863f3a5e090d27f267b462",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnQnnDiagnosticSelection.class": {
+          "bytes": 9774,
+          "sha256": "48b8a4bd6a0aab06867021dbfbadda8d8b889d517546cf53a429554447d2a0fb",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnQnnFailureSummary.class": {
+          "bytes": 2458,
+          "sha256": "af6ca3077998971351ef1ebefdbf5eed2a01bc36b26bbc527201b26549c0644d",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnQnnRetireDrainAppDiagnostic.class": {
+          "bytes": 18083,
+          "sha256": "e771c55aa512c039fbe48879de19913473d75256ff9f51196aca04d1f86e9579",
+          "parent_sha256": null
+        },
+        "org/trillionnium/hepta/local/HcsnQnnRetireDrainAppProvider.class": {
+          "bytes": 10087,
+          "sha256": "f471428d8f8a36f8a361c883d875bbb74d4c12d30595b4fb8f12ac514e39766c",
+          "parent_sha256": null
+        }
+      },
+      "compile_mode": "release8_no_implicit"
+    },
+    {
+      "id": "unadmitted_permission_join",
+      "sources": [
+        {
+          "path": "source/src/org/trillionnium/hepta/background/GeneralAppUnadmittedPermissionRecovery.java",
+          "sha256": "dd1cf550418f78b21feca9fe48e90bb43d87223f6f46665dda8390409e64ed9c",
+          "frozen_source_sha256": "dd1cf550418f78b21feca9fe48e90bb43d87223f6f46665dda8390409e64ed9c"
+        }
+      ],
+      "method_hooks": [
+        {
+          "id": "never-admitted-retired-permission",
+          "class": "org/trillionnium/hepta/background/GeneralAppCompletedRecovery.class",
+          "tool": "tools/018/PatchUnadmittedPermissionRecovery.java",
+          "tool_sha256": "9e4937f0336b5971e82356c0f7796d474b188931a96143e6f23039b870db95fa",
+          "main_class": "PatchUnadmittedPermissionRecovery",
+          "input_sha256": "a4e35ac8c6bda1a0ce4c98c4ddf67ab3ea18b6e3f202c3585408233a4f327abe",
+          "output_sha256": "e8d443c5fd87539226451e3071b57752615a607404929c393ba81ecd341800ba",
+          "pass_preimage_argument": true,
+          "separate_inverse": true
+        }
+      ],
+      "selected_class_delta": {
+        "org/trillionnium/hepta/background/GeneralAppCompletedRecovery.class": {
+          "bytes": 28754,
+          "sha256": "e8d443c5fd87539226451e3071b57752615a607404929c393ba81ecd341800ba",
+          "parent_sha256": "a4e35ac8c6bda1a0ce4c98c4ddf67ab3ea18b6e3f202c3585408233a4f327abe"
+        },
+        "org/trillionnium/hepta/background/GeneralAppUnadmittedPermissionRecovery.class": {
+          "bytes": 5347,
+          "sha256": "a91f6ac3818541e9044d58294f9cf9985e91dfef50f1ac30322f11163b69d1b4",
+          "parent_sha256": null
+        }
+      },
+      "compile_mode": "release8_no_implicit"
+    }
+  ],
+  "exact_overlay_checker": {
+    "path": "tools/018/synthetic_accessor_closure_exact_overlay.py",
+    "sha256": "55812f18b428a481593738533447189115e20b5ac94ea9a2cde8d3626a49c847"
+  },
+  "flight_method_verifier": {
+    "path": "tools/018/PrepareClassDelta.java",
+    "sha256": "3a795691dc91694f2a7875560b2a9ecd9dc59c64dde3ffcc0c8a7c1fbffbfdfb"
+  },
+  "full_source_build": false,
+  "whole_apk_rebuild_included": false,
+  "third_party_binaries_distributed": false,
+  "baseline_binary_distributed": false,
+  "parent_class_count": 2719,
+  "final_class_count": 2739,
+  "frozen_record_sha256": {
+    "freeze018": "2a4e2df60b8205a6cbb22a117a8588eb2f34454326a27d29d131c7fdb61d1889",
+    "final_source_manifest018": "718330380ded5b7c085b0cd69009c7917875e99b7dc7304cc119d9cd14e7c846",
+    "original_inputs018": "80b1602869141549f43f2038be756c0fef3a627e2a5e6c94dde6b10fcfdc0b5a",
+    "original_builder018": "54c82cfa2753a8eb9462c66494f1bd530b5c6b409ed82359a32cf7290cf287cf"
+  }
+}

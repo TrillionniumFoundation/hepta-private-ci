@@ -1,0 +1,86 @@
+--- frozen019
++++ isolated-home-supplement
+@@ -333,11 +333,83 @@
+ def _queries(ax):
+     byid,_=JD.nodes(ax);return [n for n in byid.values() if n['id'] in ax.get('editable_nodes',[]) and _query_node(n)]
+ 
++def _home_passive_supplement(region,byid,displayed):
++    """Data-only mirror of the typed two-leaf layout; never supplies input authority."""
++    import unicodedata
++    try:
++        def plain(n,window):
++            return (type(n) is dict and n['window']==window and JD.usable(n)
++              and all(n[k] is False for k in ('editable','password','scrollable','checkable','checked','showing_hint_text'))
++              and len(n['bounds'])==4 and all(integer(x) for x in n['bounds'])
++              and min(n['bounds'][:2])>=0 and n['bounds'][0]<n['bounds'][2] and n['bounds'][1]<n['bounds'][3])
++        def empty(n,*keys):return all(n[k]=='' for k in keys)
++        def child(parent,index):
++            if parent is None:return None
++            direct=[n for n in byid.values() if n['parent']==parent['id']]
++            found=[n for n in direct if n['path']==parent['path']+'/'+str(index)]
++            return (found[0] if len(direct)==parent['children'] and len(found)==1
++              and JD.inside(parent['bounds'],found[0]['bounds']) else None)
++        def group(n,count):
++            return (plain(n,window) and n['class']=='android.view.ViewGroup' and n['clickable'] is True
++              and 16 in n['actions'] and n['children']==count and empty(n,'text','description','hint','resource'))
++        def button(n,label,count):
++            return (plain(n,window) and n['class']=='android.widget.Button' and n['description']==label
++              and n['clickable'] is True and 16 in n['actions'] and n['children']==count and empty(n,'text','hint','resource'))
++        def leaf(n):
++            return (plain(n,window) and n['class']=='android.widget.TextView' and n['clickable'] is False
++              and n['children']==0 and n['resource']=='')
++        def valid_text(s):
++            return (type(s) is str and 0<len(s.encode('utf-16-le','surrogatepass'))//2<=128
++              and all(unicodedata.category(c) not in ('Cc','Cf') for c in s))
++        def passive(n):
++            return (leaf(n) and all(n[k] is False for k in ('heading','collection','focused','selected'))
++              and valid_text(n['text']) and type(n['actions']) is list and len(n['actions'])<=8
++              and all(integer(a) for a in n['actions']) and len(set(n['actions']))==len(n['actions'])
++              and set(n['actions'])<={1,4,8,64,256,512,131072,16908342})
++        def no_descendants(n):
++            return not any(x['parent']==n['id'] or x['path'].startswith(n['path']+'/') for x in byid.values())
++        if (type(byid) is not dict or not 1<=len(byid)<=512 or type(region) is not dict
++          or byid.get(region['id']) is not region or region['children']!=2):return False
++        window=region['window']
++        if not integer(window) or window<0:return False
++        paths=set()
++        for key,n in byid.items():
++            if (type(n) is not dict or key!=n['id'] or re.fullmatch(r'n[0-9]{1,5}',n['id']) is None
++              or n['path'] in paths or n['window']!=window or n['editable'] is not False or n['password'] is not False):return False
++            paths.add(n['path'])
++        row=byid.get(region['parent']);bar=None if row is None else byid.get(row['parent'])
++        root=None if bar is None else byid.get(bar['parent'])
++        if not (plain(root,window) and root['class']=='android.widget.FrameLayout'
++          and plain(bar,window) and bar['class']=='android.widget.RelativeLayout'
++          and bar['resource']==PACKAGE+':id/bwe' and bar['description']=='搜索栏'
++          and bar['clickable'] is False and empty(bar,'text','hint') and bar['children']==1
++          and JD.inside(root['bounds'],bar['bounds']) and group(row,4) and group(region,2)
++          and child(bar,0) is row and child(row,1) is region):return False
++        bars=[n for n in byid.values() if n['resource']==PACKAGE+':id/bwe']
++        homes=[n for n in byid.values() if n['class']=='android.view.View' and n['description']=='首页' and n['selected'] is True]
++        if not (len(bars)==1 and len(homes)==1 and plain(homes[0],window) and homes[0]['clickable'] is True
++          and 16 in homes[0]['actions'] and homes[0]['parent']==root['id'] and JD.inside(root['bounds'],homes[0]['bounds'])):return False
++        scan,camera,search=child(row,0),child(row,2),child(row,3)
++        if not (button(scan,'扫啊扫',0) and button(camera,'拍照购',0) and button(search,'搜索',1)):return False
++        search_text=child(search,0)
++        if not (leaf(search_text) and search_text['text']=='搜索' and empty(search_text,'description','hint')):return False
++        primary,extra=child(region,0),child(region,1)
++        if not (passive(primary) and passive(extra) and primary['text']==primary['description']
++          and empty(extra,'description','hint') and primary['hint']=='' and primary['text']!=extra['text']
++          and no_descendants(primary) and no_descendants(extra)):return False
++        p,s=primary['bounds'],extra['bounds']
++        return (primary['text']==displayed and p[2]<=s[0] and p[1]<=s[1] and s[3]<=p[3]
++          and region['bounds'][2]<=camera['bounds'][0] and region['bounds'][2]<=search['bounds'][0]
++          and scan['bounds'][2]<=region['bounds'][0])
++    except (KeyError,TypeError,ValueError,AttributeError,IndexError):
++        return False
++
+ def _home_displayed_text(region,byid,displayed):
+     # The installed JD exposes a clickable text container and one TextView leaf.
+     # This data-only check binds the displayed label to that exact complete subtree.
+     if type(displayed) is not str or not displayed or not JD.usable(region):return False
+     if region['text']==displayed:return True
++    if region['children']==2:return _home_passive_supplement(region,byid,displayed)
+     if region['text'] or region['description'] or region['class']!='android.view.ViewGroup' or region['children']!=1:return False
+     children=[n for n in byid.values() if n['parent']==region['id']]
+     if len(children)!=1:return False

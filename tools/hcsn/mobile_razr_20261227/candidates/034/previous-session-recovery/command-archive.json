@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/lib/android-sdk/platform-tools/adb",
+    "-H",
+    "127.0.0.1",
+    "-P",
+    "5037",
+    "-s",
+    "192.168.0.3:45001",
+    "shell",
+    "-T",
+    "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec run-as org.trillionnium.hepta.local su -c 'set -eu; [ \"$(id -u)\" = 0 ] || exit 71; [ \"$(sha256sum /data/local/tmp/hepta-calculator032-retained1059-emergency-r1/owner | cut -d \" \" -f 1)\" = f8effb39ba99892e325e4a3ef0dac8059e55b0a64ce4abdec4819e3964879507 ] || exit 72; unset LD_PRELOAD LD_AUDIT LD_LIBRARY_PATH; exec /data/local/tmp/hepta-calculator032-retained1059-emergency-r1/owner --archive-original-journal-once 6573abe8801b455ab02ee2d50ece31e8 987945620 4d7e571f6fce7c114beb09d4f15d291fa34f8fd16f8aed70fe172cb75ac541b1'"
+  ],
+  "exit_code": 0,
+  "host_started_monotonic": 101047.058762963,
+  "host_finished_monotonic": 101047.267319396,
+  "automatic_retry": false
+}

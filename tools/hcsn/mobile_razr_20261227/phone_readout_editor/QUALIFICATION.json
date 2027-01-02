@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.phone-readout-editor.canonical-host-qualification.v2",
+  "passed": true,
+  "base_commit": "6e9f04f982ded2696281fae86627946d45a00d6f",
+  "base_editor_git_blob": "0eceabe0e5aece16791ff74c8290a9e9110c548c",
+  "canonical_path": "tools/hcsn/mobile_razr_20261227/phone_readout_editor",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "test_command": "OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tests -v",
+  "test_groups": {
+    "numerical_and_proposal": 14,
+    "actual_cli_processes": 8
+  },
+  "tests": 22,
+  "skipped_tests": 0,
+  "test_returncode": 0,
+  "test_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_stderr_sha256": "ff2ec655d1da6f0035a542c44329c3e706a0626bf0145d9f0c8db426db2e2cca",
+  "canonical_default_baseline_resolved": true,
+  "standalone_cli_cases": [
+    {
+      "case": "accepted",
+      "exit_code": 0,
+      "candidate_written": true,
+      "candidate_sha256": "2924e6c8909eb51c09a0a8c5b71ad610d5539578a3c9560d8e5ed2b7085db8af",
+      "rejection_code": null,
+      "report_sha256": "e20e735800f4c0f3a3c326cb7ab291e11091c1277a3b64a22c999119381dd2ba",
+      "request_sha256": "8c75f76ebcc943499950a07706ab7a164663450d3bdca462488f19296f9dbf60",
+      "original_bytes_unchanged": true,
+      "source_modified_by_explicit_test_barrier": false
+    },
+    {
+      "case": "rejected",
+      "exit_code": 2,
+      "candidate_written": false,
+      "candidate_sha256": null,
+      "rejection_code": "HELDOUT_ACTION_FAILED",
+      "report_sha256": "8e108ad24390a85c14cc09996f682f2a697880b473aae9a34ecfa4b0e5904a7a",
+      "request_sha256": "3c39ec3c9e77ea8fca12792c39e33057c64492feec694ae4ba9f4ad1a6161674",
+      "original_bytes_unchanged": true,
+      "source_modified_by_explicit_test_barrier": false
+    }
+  ],
+  "review_controls": [
+    {
+      "case": "nested_duplicate",
+      "exit_code": 2,
+      "candidate_written": false,
+      "candidate_sha256": null,
+      "rejection_code": "DUPLICATE_JSON_KEY",
+      "report_sha256": "00d5a7e35f9f65fd041fe390ae060f63db24ac36e2b03b9c9f6200f6910a85a0",
+      "request_sha256": "70db9fa898f12bef91932cf23ba916fc269ed2535dd0e6f4f71b36985efd09ae",
+      "original_bytes_unchanged": true,
+      "source_modified_by_explicit_test_barrier": false
+    },
+    {
+      "case": "original_changed",
+      "exit_code": 2,
+      "candidate_written": false,
+      "candidate_sha256": null,
+      "rejection_code": "ORIGINAL_CHANGED_DURING_PROPOSAL",
+      "report_sha256": "dd2b8ec8fb3601d065c8338a9d87254057eba35bc1d9d0f411c7cfbe69ee3fd6",
+      "request_sha256": "8c75f76ebcc943499950a07706ab7a164663450d3bdca462488f19296f9dbf60",
+      "original_bytes_unchanged": false,
+      "source_modified_by_explicit_test_barrier": true
+    }
+  ],
+  "release_review": {
+    "suggested_original_change_exit_zero_bug_reproduced": false,
+    "actual_bug": "Candidate existed after successful hard link plus real temporary-cleanup permission failure, but prior receipt said candidate_written=false.",
+    "fixed_behavior": "Exit3 preserves candidate_written=true, candidate SHA and residual temporary name; original unchanged.",
+    "new_regression": "test_published_candidate_reported_when_temp_cleanup_loses_permission",
+    "permission_fault": "Real directory chmod after successful os.link; no mocked failure return",
+    "regression_portability": "POSIX non-root; skips where permission semantics differ",
+    "no_other_production_changes": true
+  },
+  "accepted_fixture_changed_heads": [
+    21
+  ],
+  "fixture_kind": "authored synthetic numerical examples; no actual mobile episodes",
+  "actual_phone_calls": 0,
+  "real_training_episodes_added": 0,
+  "business_adoption_allowed": false,
+  "device_validated": false,
+  "dependency_lock": "requirements.txt: numpy==2.3.5",
+  "files": [
+    {
+      "path": "README.zh.md",
+      "bytes": 5079,
+      "sha256": "5632c8cda9b9a678af1797a176558371aa3e38d811ec786fec9d6a0d5469990f"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 13,
+      "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+    },
+    {
+      "path": "source/checked_edit.py",
+      "bytes": 5768,
+      "sha256": "5a9bb531c15f607919c2b38c545c269ddb0a6dd66d9de3d6ef22a1ef5c704b69"
+    },
+    {
+      "path": "source/masked_readout.py",
+      "bytes": 12248,
+      "sha256": "39919c5be52324cc6e77d387b05cebf3f2bed6bf9b7ea7646b2972c3e6e87f0c"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "bytes": 6436,
+      "sha256": "ca3f61d4c73887f5dd0d26f238dade519f1ad2a9ebc09fe3206b49587efb42e3"
+    },
+    {
+      "path": "tests/test_multi_example_edit.py",
+      "bytes": 8144,
+      "sha256": "b1bc148c9e982d45e717ac6483c7ebab9488dbf2e22cf80e9e13da0a41609291"
+    },
+    {
+      "path": "tools/propose_edit.py",
+      "bytes": 6196,
+      "sha256": "fdd04e2ad25e7acd746cd84571d78a12c6b313e27f40de713a332b215acf9d37"
+    }
+  ]
+}

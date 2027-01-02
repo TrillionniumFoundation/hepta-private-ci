@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.fixed-n1-continuation-host-build.v1",
+  "passed": true,
+  "phone_calls": 0,
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/empty-source",
+        "-classpath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/hepta-recovery035-additions.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/launch035-r1/patch-r1/launch035-replacements.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/classes",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/source/org/trillionnium/hepta/background/N1Recovery035Continuation.java"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7f5e73a5e47d9b2efde620aeee256fa2ca7bf6e9186bf5e42f6349c94a55b83b"
+    },
+    {
+      "label": "d8",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xmx768m",
+        "-cp",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar",
+        "com.android.tools.r8.D8",
+        "--release",
+        "--min-api",
+        "31",
+        "--lib",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "--classpath",
+        "/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+        "--output",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/dex",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/continuation-classes.jar"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+      "bytes": 8383529,
+      "sha256": "d2328b8ec6014b6e0eb4236f419c7c7837f3831e352e5cf0e2c7f246036ebaba"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/hepta-recovery035-additions.jar",
+      "bytes": 41578,
+      "sha256": "545330ac1eaf5d090ac227a62ea91fbd79aac94ec5258649685f6d3d4e02859e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/launch035-r1/patch-r1/launch035-replacements.jar",
+      "bytes": 13216,
+      "sha256": "3a75c3067b358839287d7dbcdf21a3bc3ec0162e5f1ac557c146f4d601246672"
+    }
+  ],
+  "source": {
+    "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/source/org/trillionnium/hepta/background/N1Recovery035Continuation.java",
+    "bytes": 25969,
+    "sha256": "70c5611bc6b5cd20f303242e0e926c5966a1d43654e3495cb7394b31bc33e700"
+  },
+  "program_classes": [
+    {
+      "entry": "org/trillionnium/hepta/background/GeneralAppHcsnPreNativeEvidence.class",
+      "sha256": "42ce723479d66ecd257ecceaa8e6b8ec102d70a881c453f239a7d8bbfbf8bf23",
+      "bytes": 8965
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/GeneralAppNeverEffectiveOrigin$1.class",
+      "sha256": "d68a0060325c1cbc1edf4295bf12d613fa14460f1511b4c074fdade2044303f7",
+      "bytes": 306
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/GeneralAppNeverEffectiveOrigin$Originals.class",
+      "sha256": "165b9db55b23f4a814210814a0bf1872394c4a1078dc90712820912001080a99",
+      "bytes": 387
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/GeneralAppNeverEffectiveOrigin$Recognition.class",
+      "sha256": "45b4707045f0ba7161f00afd3cdbc40fd50385c015f161197cf4f48fb144fab7",
+      "bytes": 932
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/GeneralAppNeverEffectiveOrigin.class",
+      "sha256": "2c6d6e66fe0eda1fc6525ab2c93e6c2fb807a20e22c4bc0da197fca60e5575e6",
+      "bytes": 24270
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/GeneralAppRecoveryMain.class",
+      "sha256": "164b0e4ec124d94859a2532c70774252410f45de2915dfd9f4a13a9c058e7675",
+      "bytes": 30363
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/N1Recovery035Continuation$Child.class",
+      "sha256": "a83ba63b44aa02f290fada7b563a6e77da34e44a30650c6c67e2967b1bc4d90b",
+      "bytes": 592
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/N1Recovery035Continuation$Read.class",
+      "sha256": "930a7f46e8a897c31b7acbd3a777f3a972a4374730d690fb00af421c1eac8a57",
+      "bytes": 998
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/N1Recovery035Continuation$Scope.class",
+      "sha256": "a71e3d558bc73e98134e02e57fdcaa590c9f6fe76eae37a1dc614c0858d13aee",
+      "bytes": 10996
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/N1Recovery035Continuation.class",
+      "sha256": "4786b50dfb18c995c74eb8b313b05f32d8891d99dc2fcdbe5ed93f25acb62b32",
+      "bytes": 22084
+    },
+    {
+      "entry": "org/trillionnium/hepta/background/PublicRetiredForeignWindows.class",
+      "sha256": "52d404d61ed7db8dfb28fbea1d940c0ac46b7c6ded3055325356d2ea5459a175",
+      "bytes": 28928
+    },
+    {
+      "entry": "org/trillionnium/hepta/local/GeneralAppRecoveryClient$Capture.class",
+      "sha256": "acc1d79413e5c9b51d00b500a27fc9f1900d95f4764f57b4d3ec5968aa0fc6f1",
+      "bytes": 1502
+    },
+    {
+      "entry": "org/trillionnium/hepta/local/GeneralAppRecoveryClient.class",
+      "sha256": "0f85399e9fb4fbbc8ebb6616a6f13c62ef0151b181bcf914c3480b628367e279",
+      "bytes": 27675
+    }
+  ],
+  "launch_parser_included": true,
+  "dex": {
+    "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/probe.dex",
+    "bytes": 115768,
+    "sha256": "a32f38e96ce27391ad91a8497e04ad6ed9598940cd9df5c0a84f79702b3973ef"
+  },
+  "program_jar": {
+    "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/continuation-classes.jar",
+    "bytes": 72662,
+    "sha256": "24c9c45f9f9907b581cb5ec4008ef5e1fd98172fc138ba935858ba9e7b9845f9"
+  }
+}

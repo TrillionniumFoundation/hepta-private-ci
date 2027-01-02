@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.leased-qnn.actual-two-profile-assessment.v1",
+  "status": "hardware-executed-numerical-gate-failed",
+  "profiles": [
+    {
+      "profile": "FP32_IO_FP16_MATH",
+      "summary": {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-r5-device-root-r1/fp32io-a2/PUBLIC-SUMMARY.json",
+        "bytes": 5288,
+        "sha256": "07e2ace9f9a1c96b2ef8a7005900bd31d36cf5218fdaa18dad1a82017dc90fb0"
+      },
+      "exit_code": 2,
+      "events": 1344,
+      "hardware_dense_receipts": 14784,
+      "original_scalar_violations": 88790,
+      "phone_head_scalar_violations": 2574,
+      "max_abs_errors": [
+        0.0001423043635833121,
+        0.0008669108224970135,
+        0.000726216556604542,
+        0.0009525030854424799
+      ],
+      "original_exit_before_deadline": true,
+      "owned_cleanup_verified": true,
+      "app_config_and_accessibility_unchanged": true
+    },
+    {
+      "profile": "FP16_IO_FP16_MATH",
+      "summary": {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-r5-device-root-r1/fp16io-a1/PUBLIC-SUMMARY.json",
+        "bytes": 5288,
+        "sha256": "cba6a35490f6b9a5cd1e21df1fcfd7312bd1b29eea06b1b33b43b162dc18df57"
+      },
+      "exit_code": 2,
+      "events": 1344,
+      "hardware_dense_receipts": 14784,
+      "original_scalar_violations": 88790,
+      "phone_head_scalar_violations": 2574,
+      "max_abs_errors": [
+        0.0001423043635833121,
+        0.0008669108224970135,
+        0.000726216556604542,
+        0.0009525030854424799
+      ],
+      "original_exit_before_deadline": true,
+      "owned_cleanup_verified": true,
+      "app_config_and_accessibility_unchanged": true
+    }
+  ],
+  "unchanged_error_rule": "abs(actual-reference) <= 3e-5 + 3e-5 * abs(reference)",
+  "same_fixture_and_weights": true,
+  "profile_results_are_not_independent_training_examples": true,
+  "ordinary_app_admission_qualified": false,
+  "hardware_fp32_math_claimed": false,
+  "arithmetic_precision_directly_observed": false,
+  "cpu_dense_fallback": false,
+  "model_weights_edited_for_test": false,
+  "main_or_cover_screen_inputs": 0,
+  "business_state_committed": false,
+  "foundation_model_qualified": false,
+  "production_decision": "Keep the independently qualified GLES path; do not register either failing QNN numerical profile as the new stem App backend."
+}

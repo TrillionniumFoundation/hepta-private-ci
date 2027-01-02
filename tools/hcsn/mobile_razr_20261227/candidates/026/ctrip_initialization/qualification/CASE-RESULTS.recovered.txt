@@ -1,0 +1,136 @@
+This file is a derived extraction from the complete cached HOST job stdout.
+It is not the original RUN.json or RESULT.json.
+No test was rerun while making this publication package.
+
+[actual025 baseline]
+PASS actual025_first_permission_exit_reproduces_original_refusal
+QUALIFICATION ACTUAL025_BASELINE 1 PASS
+
+[actual candidate]
+PASS original_owner_exact_cookie_exit_one_full_replacement
+PASS candidate_legacy_initialization_unchanged
+PASS non_general_initialization_unchanged
+PASS already_retained_pair_uses_unchanged_sampler
+PASS changed_signal_private_final_not_text_authority
+PASS null_config
+PASS owner_prepared_false
+PASS owner_dispatchMarked_false
+PASS owner_startAccepted_false
+PASS owner_retiring_true
+PASS owner_identityUnknown_true
+PASS owner_leafRemoveAttempted_true
+PASS owner_leafRemoved_true
+PASS owner_rootDeleteAttempted_true
+PASS owner_rootRemoved_true
+PASS null_request
+PASS null_scope
+PASS null_history
+PASS physical_display
+PASS null_permission_context
+PASS request_requestId_changed
+PASS request_generation_changed
+PASS request_operation_changed
+PASS request_packageName_changed
+PASS request_profileTargetSha256_changed
+PASS request_displayScopeSha256_changed
+PASS config_generation_changed
+PASS config_target_missing
+PASS original_request_deadline_cannot_grow
+PASS platform_deadline_differs
+PASS config_expiry_shorter
+PASS expired_before_read
+PASS clock_before_scope
+PASS scope_read_reentry
+PASS fixed_owner_read_deadline_changed
+PASS shared_read_budget_already_used
+PASS after_root_id_changed
+PASS after_root_display_changed
+PASS after_root_user_changed
+PASS after_root_parent_changed
+PASS after_root_uid_changed
+PASS after_leaf_id_changed
+PASS after_leaf_display_changed
+PASS after_leaf_user_changed
+PASS after_leaf_parent_changed
+PASS after_leaf_uid_changed
+PASS after_root_binder_changed
+PASS after_leaf_binder_changed
+PASS before_root_missing_owned_cookie
+PASS before_leaf_wrong_launch_cookie
+PASS after_root_wrong_cookie
+PASS after_root_kept_launch_cookie
+PASS after_leaf_kept_launch_cookie
+PASS root_and_leaf_tokens_alias
+PASS before_global_leaf_missing
+PASS before_root_permission_uid_changed
+PASS before_leaf_permission_uid_changed
+PASS after_root_target_uid_changed
+PASS after_leaf_target_uid_changed
+PASS after_root_activities_changed
+PASS after_leaf_activities_changed
+PASS after_root_running_changed
+PASS after_leaf_running_changed
+PASS after_root_visible_changed
+PASS after_leaf_visible_changed
+PASS after_leaf_intentComponent_changed
+PASS after_leaf_base_changed
+PASS after_leaf_real_changed
+PASS after_leaf_orig_changed
+PASS after_root_home_changed
+PASS after_leaf_home_changed
+PASS before_root_base_changed
+PASS before_leaf_base_changed
+PASS fresh_root_binder_changed
+PASS fresh_leaf_binder_changed
+PASS fresh_global_foreign_root
+PASS fresh_global_missing_leaf
+PASS fresh_children_empty
+PASS retirement_after_rejection
+PASS identity_unknown_after_rejection
+PASS retained_leaf_replaced
+PASS expired_during_pause
+PASS clock_rollback_during_pause
+PASS only_20ms_remains_no_pause
+PASS installation_identity_changed
+PASS first_stable_target_read_has_no_retry
+PASS unverified_permission_proof_still_refused
+PASS fresh_original_refusal_no_second_replacement
+PASS fresh_history_refusal_no_bypass
+PASS current_guard_failure_preserved
+PASS new_request_cannot_reissue_original_owner_budget
+QUALIFICATION CANDIDATE 91 PASS
+
+[original EarlyLaunchCookie regression]
+PASS actual original cookie captured before same-token Home transition
+PASS no observed cookie grants no custody
+PASS different cookie grants no custody
+PASS foreign original root token
+PASS capture on main display
+PASS capture with another full UID
+PASS capture with another user
+PASS capture in another parent
+PASS capture with foreign package component
+PASS capture with multiple leaves
+PASS capture after original deadline
+PASS capture deadline cannot be extended
+PASS capture at shortened deadline
+PASS capture blocks past original interval
+PASS capture read exception creates no custody
+PASS same UID new task binder is never adopted
+PASS same UID new task id is never adopted
+PASS same token moved to cover display is refused
+PASS same token reparenting is refused
+PASS evidence keeps current cookie absent and records original observation
+PASS capture bridge refuses pre-dispatch or retired state
+PASS actual accepted callback captures before later complete global read
+PASS actual admission accepts real historical cookie on same Binder pair
+PASS actual admission still requires observed cookie
+PASS actual admission rejects same UID with a new Binder
+PASS actual admission rejects same Binder with different UID
+PASS actual prelaunch task-id exclusion is preserved
+PASS actual global snapshot match remains mandatory
+PASS actual dispatch marker remains mandatory
+PASS actual retained token mismatch remains mandatory
+PASS actual current-cookie legacy path is unchanged
+PASS early observation precedes original expensive snapshot without claiming success
+RESULT checks=32 passed=true

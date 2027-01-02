@@ -1,0 +1,402 @@
+{
+  "schema": "hepta.568765-original-cancellation-queue-source-location.v1",
+  "scope": "Read-only archived 568765 source; not an actual 026 source/class identity claim",
+  "archive": {
+    "path": "release027/original-library-inputs/Hepta_Razr_568765_Source_Evidence_20261226.tar.xz",
+    "bytes": 3122744,
+    "sha256": "a1b749824cf1055ec2e52498cd3549332f7d670ef8e76c3b76b2c17ab27cbeac",
+    "actual_hash_matched": true,
+    "members": 923
+  },
+  "original_queue": {
+    "path": "source/src/org/trillionnium/hepta/local/TaskCancellationQueue.java",
+    "bytes": 8063,
+    "sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b",
+    "regular_file": true,
+    "full_text_read": true
+  },
+  "tests_executed": 0,
+  "phone_operations": 0,
+  "git_ref_updates": 0,
+  "queue_findings": [
+    {
+      "function": "Ticket.awaitDrain",
+      "lines": [
+        44,
+        48
+      ],
+      "observation": "Rejects negative budget. Snapshots Work under Ticket monitor, then releases it before CountDownLatch.await(millis,MILLISECONDS). Zero is a nonblocking completion check; absent Work returns true."
+    },
+    {
+      "function": "TaskCancellationQueue.request",
+      "lines": [
+        81,
+        128
+      ],
+      "observation": "One immutable requested Ticket/Work reservation, process active slot CAS. Signal runs after ticket/work monitor release. A real worker finally marks drained, clears the same active Work, then counts down the latch."
+    },
+    {
+      "function": "TaskCancellationQueue.request rejected/busy",
+      "lines": [
+        88,
+        91,
+        118,
+        122
+      ],
+      "observation": "Slot-busy and explicit RejectedExecutionException mark this Work drained and signal its latch without calling native cancellation."
+    },
+    {
+      "function": "TaskCancellationQueue.request uncertain submission",
+      "lines": [
+        123,
+        127
+      ],
+      "observation": "Non-rejection RuntimeException records submissionUnknown and keeps the active slot until actual worker finally. No automatic retry or fabricated native cleanup."
+    },
+    {
+      "function": "TaskCancellationQueue.processQueue/admissionMonitor",
+      "lines": [
+        11,
+        23
+      ],
+      "observation": "Production queue has its own newSingleThreadExecutor. The shared admission monitor only protects reservation/flags. Current engine uses this same admissionMonitor and a separate model executor."
+    },
+    {
+      "function": "Ticket.evidence/observeNativeCleanup",
+      "lines": [
+        41,
+        69
+      ],
+      "observation": "Native cleanup is a separately monotonic observation. Worker drain and signal return do not prove native exit."
+    }
+  ],
+  "exact_caller_comparison": {
+    "engine_old": {
+      "bytes": 152203,
+      "sha256": "262442c3af187c800bbb89ef3422da442861caea0bbdcd034a8ef25e9dd805ed"
+    },
+    "engine_current": {
+      "blob": "89fb6735b6f8b586d5a761a50991b50694e24992",
+      "bytes": 156180,
+      "sha256": "d83c70bc8e730636c1ccbee61633e08ee347b218b5fd4022f2885b5fd71408c9"
+    },
+    "engineCompare": [
+      {
+        "marker": "public static final class RunHandle {",
+        "old_lines": [
+          144,
+          174
+        ],
+        "current_lines": [
+          144,
+          174
+        ],
+        "exact_equal": true,
+        "old_bytes": 2324,
+        "current_bytes": 2324,
+        "old_sha256": "bd918693b13f02c16fe02c0288b9178e173ae0d237a0bbebc4052e960929a7a6",
+        "current_sha256": "bd918693b13f02c16fe02c0288b9178e173ae0d237a0bbebc4052e960929a7a6"
+      },
+      {
+        "marker": "private void claimProcess(RunHandle handle,AtomicReference<RunHandle> local)",
+        "old_lines": [
+          1159,
+          1166
+        ],
+        "current_lines": [
+          1182,
+          1189
+        ],
+        "exact_equal": true,
+        "old_bytes": 505,
+        "current_bytes": 505,
+        "old_sha256": "792051f98897257efe9e35dc68b6b9aa16d556e2837e593db5598e9bd0aba1ab",
+        "current_sha256": "792051f98897257efe9e35dc68b6b9aa16d556e2837e593db5598e9bd0aba1ab"
+      },
+      {
+        "marker": "private void cancelActive(boolean explicitUserStop,Runnable presentationChanged)",
+        "old_lines": [
+          1173,
+          1183
+        ],
+        "current_lines": [
+          1196,
+          1206
+        ],
+        "exact_equal": true,
+        "old_bytes": 752,
+        "current_bytes": 752,
+        "old_sha256": "14dcbe537e62c899eca2b6b449349dbc392e7b2c7adce48bdf84fb8b068b1434",
+        "current_sha256": "14dcbe537e62c899eca2b6b449349dbc392e7b2c7adce48bdf84fb8b068b1434"
+      },
+      {
+        "marker": "private void queueRetainedReconciliation(final RunHandle captured,final Runnable presentationChanged)",
+        "old_lines": [
+          1184,
+          1203
+        ],
+        "current_lines": [
+          1207,
+          1226
+        ],
+        "exact_equal": true,
+        "old_bytes": 1398,
+        "current_bytes": 1398,
+        "old_sha256": "4edab218211f930ac4cce9b2de0d256354379e5e0526eb85eba904590de97b06",
+        "current_sha256": "4edab218211f930ac4cce9b2de0d256354379e5e0526eb85eba904590de97b06"
+      },
+      {
+        "marker": "interface RetainedTaskReconciliation {",
+        "old_lines": [
+          589,
+          592
+        ],
+        "current_lines": [
+          590,
+          593
+        ],
+        "exact_equal": true,
+        "old_bytes": 185,
+        "current_bytes": 185,
+        "old_sha256": "b8fa889e1c4f9e60c35a37e130203ecfebac42aec91274fd0c79ad2839aaf2be",
+        "current_sha256": "b8fa889e1c4f9e60c35a37e130203ecfebac42aec91274fd0c79ad2839aaf2be"
+      },
+      {
+        "marker": "synchronized boolean retainedReconciliationCurrent()",
+        "old_lines": [
+          655,
+          657
+        ],
+        "current_lines": [
+          658,
+          660
+        ],
+        "exact_equal": true,
+        "old_bytes": 159,
+        "current_bytes": 159,
+        "old_sha256": "d721b199e3cd64b1de24098f6f8276dfb08585dcb8599f963be5bde334cafb05",
+        "current_sha256": "d721b199e3cd64b1de24098f6f8276dfb08585dcb8599f963be5bde334cafb05"
+      },
+      {
+        "marker": "@Override public synchronized void close()",
+        "old_lines": [
+          2105,
+          2116
+        ],
+        "current_lines": [
+          2159,
+          2170
+        ],
+        "exact_equal": true,
+        "old_bytes": 427,
+        "current_bytes": 427,
+        "old_sha256": "cd10e136de33e0dc0437ef5f41b2d3fc126b936416f95a6562cb028f3bd5bf3a",
+        "current_sha256": "cd10e136de33e0dc0437ef5f41b2d3fc126b936416f95a6562cb028f3bd5bf3a"
+      }
+    ],
+    "session_old": {
+      "bytes": 213642,
+      "sha256": "67ead5cf8042f24cf7cf0785c5240618b511b5490376e79c6e0af521eebdccd6"
+    },
+    "session_parent": {
+      "blob": "7236eaab47067780f0d64cd17dce0877753b88a3",
+      "bytes": 232697,
+      "sha256": "3b808282b10a5b0750a2413bb452808671dc8a4519616b78d11b39823289ef37"
+    },
+    "sessionCompare": [
+      {
+        "marker": "private void startWorker(Operation operation,String name)",
+        "old_lines": [
+          433,
+          436
+        ],
+        "parent_lines": [
+          435,
+          438
+        ],
+        "exact_equal": true,
+        "old_bytes": 290,
+        "parent_bytes": 290,
+        "old_sha256": "6691caf8c6ee77f837681b56a1061e9fa7e99ccd61089b7926fe3aa1b57a878c",
+        "parent_sha256": "6691caf8c6ee77f837681b56a1061e9fa7e99ccd61089b7926fe3aa1b57a878c"
+      },
+      {
+        "marker": "void stop(){Operation operation=active;",
+        "old_lines": [
+          437,
+          442
+        ],
+        "parent_lines": [
+          439,
+          444
+        ],
+        "exact_equal": true,
+        "old_bytes": 477,
+        "parent_bytes": 477,
+        "old_sha256": "bf48b3ccdc1328542e523e21b3fe37b2c876c03eb8e8bc51d81540c08d2a2e32",
+        "parent_sha256": "bf48b3ccdc1328542e523e21b3fe37b2c876c03eb8e8bc51d81540c08d2a2e32"
+      },
+      {
+        "marker": "private synchronized void require(Operation operation)",
+        "old_lines": [
+          400,
+          400
+        ],
+        "parent_lines": [
+          402,
+          402
+        ],
+        "exact_equal": true,
+        "old_bytes": 179,
+        "parent_bytes": 179,
+        "old_sha256": "9af9f3c97807e1d5cd417c92d3b0dc37509e95cfa4bdc3aaba6e7853a89947f9",
+        "parent_sha256": "9af9f3c97807e1d5cd417c92d3b0dc37509e95cfa4bdc3aaba6e7853a89947f9"
+      },
+      {
+        "marker": "private <T>T modelCall(ModelCall<T> work)",
+        "old_lines": [
+          1040,
+          1044
+        ],
+        "parent_lines": [
+          1178,
+          1182
+        ],
+        "exact_equal": true,
+        "old_bytes": 342,
+        "parent_bytes": 342,
+        "old_sha256": "93d6994995b0908054f2930ac2aaf3979ed1bf9da012aead5690f14e933de114",
+        "parent_sha256": "93d6994995b0908054f2930ac2aaf3979ed1bf9da012aead5690f14e933de114"
+      },
+      {
+        "marker": "public boolean cancelled(){return stopped()||session.active!=this;}",
+        "old_lines": [
+          1024,
+          1024
+        ],
+        "parent_lines": [
+          1158,
+          1158
+        ],
+        "exact_equal": true,
+        "old_bytes": 67,
+        "parent_bytes": 67,
+        "old_sha256": "255753a32c26b1c920e7bf7865a1287137185d5324cf9e596da98ea84f6f7722",
+        "parent_sha256": "255753a32c26b1c920e7bf7865a1287137185d5324cf9e596da98ea84f6f7722"
+      },
+      {
+        "marker": "abstract static class Operation implements Runnable {",
+        "old_lines": [
+          483,
+          514
+        ],
+        "parent_lines": [
+          540,
+          572
+        ],
+        "exact_equal": false,
+        "old_bytes": 2137,
+        "parent_bytes": 2194,
+        "old_sha256": "583de9bf799c6dbc49988861ff8b2c38936b3306cf70e2ff38386d27d907a7d1",
+        "parent_sha256": "31ab4c4bd9f773fe2a36ce63fa0fe9bd33143fe44f89d9e71b2e59cc45ee460a"
+      }
+    ]
+  },
+  "session_operation_differences": [
+    {
+      "method": "void sealCancellation()",
+      "exact_equal": false,
+      "old": "void sealCancellation(){synchronized(cancellationLock){terminalizing=true;dispatchGate.stop();}}",
+      "parent": "void sealCancellation(){synchronized(cancellationLock){terminalizing=true;dispatchGate.stop();\n            dispatchGate.retireUninvokedOnOwnerThread();}}"
+    },
+    {
+      "method": "boolean awaitCancellationDrain(long deadline)",
+      "exact_equal": true
+    },
+    {
+      "method": "boolean cancelWorkerDrained()",
+      "exact_equal": true
+    },
+    {
+      "method": "void stop()",
+      "exact_equal": true
+    }
+  ],
+  "current_026_queue_identity_verified": false,
+  "current_026_jar_verified": false,
+  "full_current_stop_chain_qualified": false,
+  "remaining": "Need actual 026 queue source/class identity and original 026 classes-JAR worker preservation. Matching older caller blocks establishes interface continuity only.",
+  "full_archive_extracted": false,
+  "targeted_original_source_copy": "source/TaskCancellationQueue.java",
+  "copy_is_actual_026_source": false,
+  "related_archive_sources": [
+    {
+      "path": "source/src/org/trillionnium/hepta/local/TaskCancellationQueue.java",
+      "bytes": 8063,
+      "sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "bytes": 152203,
+      "sha256": "262442c3af187c800bbb89ef3422da442861caea0bbdcd034a8ef25e9dd805ed"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/local/GeneralAppSession.java",
+      "bytes": 213642,
+      "sha256": "67ead5cf8042f24cf7cf0785c5240618b511b5490376e79c6e0af521eebdccd6"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/local/LocalInference.java",
+      "bytes": 15940,
+      "sha256": "bd10e176e848cb74096eb9f64167e3bfff584f6d2720f6b65252e9f2c532010a"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/local/MainActivity.java",
+      "bytes": 231033,
+      "sha256": "207681252fdad6fac6851716c188587ecae884a4c580266c40d710d27861f942"
+    }
+  ],
+  "main_comparison": {
+    "details": [
+      {
+        "method": "void sealCancellation()",
+        "exact_equal": false,
+        "old": "void sealCancellation(){synchronized(cancellationLock){terminalizing=true;dispatchGate.stop();}}",
+        "parent": "void sealCancellation(){synchronized(cancellationLock){terminalizing=true;dispatchGate.stop();\n            dispatchGate.retireUninvokedOnOwnerThread();}}"
+      },
+      {
+        "method": "boolean awaitCancellationDrain(long deadline)",
+        "exact_equal": true
+      },
+      {
+        "method": "boolean cancelWorkerDrained()",
+        "exact_equal": true
+      },
+      {
+        "method": "void stop()",
+        "exact_equal": true
+      }
+    ],
+    "main_stop_listener_exact_equal": true,
+    "main_old_lines": [
+      448,
+      457
+    ],
+    "main_published_lines": [
+      445,
+      454
+    ],
+    "old_source": {
+      "path": "source/src/org/trillionnium/hepta/local/MainActivity.java",
+      "bytes": 231033,
+      "sha256": "207681252fdad6fac6851716c188587ecae884a4c580266c40d710d27861f942"
+    },
+    "published_source": {
+      "name": "published-main-parent",
+      "blob": "f7e19f882bd80ace99e53ddd016d90b0689c7225",
+      "bytes": 215432,
+      "sha256": "3f8c01baa5863786dddad6146f4281151e30c34c26f64b08da42488a5b6ae229"
+    }
+  },
+  "current_review_scope": "Source provenance and exact text comparison only. No compilation, SDK execution, phone use, or 026 integration qualification."
+}

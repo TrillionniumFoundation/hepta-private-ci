@@ -1,0 +1,72 @@
+--- 030/ProfileOwnedTask.java
++++ 031/ProfileOwnedTask.java
+@@ -2994,10 +2994,13 @@
+             BackgroundOwnedSingleTask.Task currentLeaf,ProfilePermissionTransient.Proof permission,
+             boolean initialization,long began,long deadline)throws Exception{
+         need(platform.now()>=began&&platform.now()-began<1500&&platform.now()<deadline,"PROFILE_PHYSICAL_READ_DEADLINE");
+-        ProfileTaskPolicy.Snapshot current=platform.currentHistorySnapshot();String raw=platform.publicRecentsDump();
+-        try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
+-            publicHistory.observeCurrentParsed(raw,parsed,target,currentRoot,currentLeaf,current,permission,display,
+-                    began,deadline,platform::now,initialization);return parsed.result();
++        try(PublicCurrentHistoryRead sameRead=PublicCurrentHistoryRead.open(platform,began,deadline)){
++            ProfileTaskPolicy.Snapshot current=sameRead==null?platform.currentHistorySnapshot():sameRead.snapshot();
++            String raw=platform.publicRecentsDump();
++            try(ProfileTaskPolicy.Recents.Observation parsed=ProfileTaskPolicy.Recents.parseObservation(raw)){
++                publicHistory.observeCurrentParsed(raw,parsed,target,currentRoot,currentLeaf,current,permission,display,
++                        began,deadline,platform::now,initialization);return parsed.result();
++            }
+         }
+     }
+     /** Runtime only: one complete read, original interval and the existing
+--- 030/ProfileTaskPlatform.java
++++ 031/ProfileTaskPlatform.java
+@@ -163,6 +163,26 @@
+                 "PROFILE_RETIRE_FIRST_CLAIM_DEADLINE");
+         return current;
+     }
++
++    /** Reuse only this new raw Binder read as its own retained-before prefix.
++     * The original caller begins the 1500 ms interval before PM and Binder I/O. */
++    PublicCurrentHistoryRead openCurrentHistoryRead(long began,long originalDeadline)throws Exception{
++        if(!publicForeground)return null;
++        long now=SystemClock.elapsedRealtime();
++        ProfileTaskPolicy.need(began>=0&&began<=Long.MAX_VALUE-1500
++                &&now>=began&&now-began<1500&&now<originalDeadline,
++                "PROFILE_CURRENT_HISTORY_SNAPSHOT_DEADLINE");
++        recheck(false);ProfilePackages.Readback current=last;
++        BackgroundTaskOrganizer.PublicTaskRead read=BackgroundTaskOrganizer.currentHistoryTaskRead(
++                activityTasks,began,originalDeadline,deadline);
++        boolean returned=false;
++        try{
++            ProfileTaskPolicy.Snapshot live=read.snapshot(true).withResolvedActivity(current.target,current.activity);
++            PublicCurrentHistoryRead result=new PublicCurrentHistoryRead(read,live,began,originalDeadline);
++            returned=true;return result;
++        }finally{if(!returned)read.close();}
++    }
++
+     @Override public ProfileTaskPolicy.Snapshot currentHistorySnapshot()throws Exception{
+         if(!publicForeground)return snapshot();
+         final long began=SystemClock.elapsedRealtime(),until=deadline.getAsLong();
+--- 030/BackgroundTaskOrganizer.java
++++ 031/BackgroundTaskOrganizer.java
+@@ -342,6 +342,20 @@
+             closed=true;raw=null;retiredRaw=null;retiredPrefix=null;
+         }
+     }
++
++    /** The caller's existing current-history interval is never rebased here. */
++    static PublicTaskRead currentHistoryTaskRead(Object activityTasks,long began,
++            long originalDeadline,LongSupplier deadline)throws Exception{
++        if(deadline==null||began<0||began>Long.MAX_VALUE-1500||originalDeadline<=began)
++            throw new IOException("PROFILE_CURRENT_HISTORY_PREFIX_BINDING");
++        long now=SystemClock.elapsedRealtime();
++        long until=Math.min(Math.min(originalDeadline,began+1500),deadline.getAsLong());
++        if(now<began||now>=until)throw new IOException("PROFILE_FOREGROUND_READ_DEADLINE");
++        Object raw=Class.forName("android.app.IActivityTaskManager")
++                .getMethod("getAllRootTaskInfos").invoke(activityTasks);
++        return new PublicTaskRead(raw,began,until,deadline,SystemClock::elapsedRealtime,null);
++    }
++
+     static PublicTaskRead publicTaskRead(Object activityTasks,LongSupplier deadline)throws Exception{
+         return publicTaskRead(activityTasks,deadline,null);
+     }

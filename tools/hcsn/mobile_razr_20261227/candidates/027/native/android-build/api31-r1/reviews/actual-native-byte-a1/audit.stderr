@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/verify_actual_native_bundle.py", line 330, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/verify_actual_native_bundle.py", line 156, in main
+    need(sha(history_raw) == known["historical_manifest"]["sha256"], "original historical manifest identity")
+  File "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/verify_actual_native_bundle.py", line 26, in need
+    raise ValueError(reason)
+ValueError: original historical manifest identity

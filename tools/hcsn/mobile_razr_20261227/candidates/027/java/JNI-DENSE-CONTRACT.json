@@ -1,0 +1,363 @@
+{
+  "schema": "hepta027.app-dense-jni-contract.v2",
+  "status": "SOURCE_IMPLEMENTATIONS_EXIST_ANDROID_BUILD_AND_EXECUTION_NOT_QUALIFIED",
+  "app_integrated": false,
+  "phone_operations": 0,
+  "owner": "android_execution_v2: Java; hexagon_backend_v2: native; root: phone/build promotion",
+  "class_name": "org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpNative",
+  "nested_dense_result": {
+    "class_name": "org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpNative$NativeDense",
+    "constructor": "([DLjava/lang/String;)V",
+    "fields": {
+      "values": "double[]",
+      "evidenceJson": "String"
+    },
+    "values_contract": "64 or 28 actual FP32-exact widened values on accepted success; empty on failure; same-call actual receipt, never old bank last"
+  },
+  "methods": [
+    {
+      "name": "nativeAllocate",
+      "returns": "long",
+      "parameters": [
+        [
+          "String",
+          "nativeDir"
+        ],
+        [
+          "String",
+          "dspDir"
+        ],
+        [
+          "float[]",
+          "weights39368"
+        ],
+        [
+          "String",
+          "stemSha"
+        ],
+        [
+          "String",
+          "headSha"
+        ],
+        [
+          "String",
+          "runtimeBindingSha"
+        ],
+        [
+          "int",
+          "expectedAppUid"
+        ],
+        [
+          "String",
+          "taskId"
+        ],
+        [
+          "String",
+          "workerGeneration"
+        ],
+        [
+          "long",
+          "originalTaskDeadlineElapsedMillis"
+        ]
+      ],
+      "effect": "Allocate owner-bound opaque registry ID without QNN start. Check actual UID/PID/TID, exact parameter bits and model/head SHA. Java retains handle before open."
+    },
+    {
+      "name": "nativeOpen",
+      "returns": "String",
+      "parameters": [
+        [
+          "long",
+          "id"
+        ],
+        [
+          "long",
+          "originalOpenMonoNanos"
+        ],
+        [
+          "long",
+          "originalOpenElapsedMillis"
+        ]
+      ],
+      "effect": "One actual scoped open and affine check; immutable task lifetime distinct from immutable original open bound."
+    },
+    {
+      "name": "nativeBeginEvent",
+      "returns": "String",
+      "parameters": [
+        [
+          "long",
+          "id"
+        ],
+        [
+          "long",
+          "originalEventMonoNanos"
+        ],
+        [
+          "long",
+          "originalEventElapsedMillis"
+        ]
+      ],
+      "effect": "Bind one actual Java model step to both unchanged original deadline values; reject open/pending/reordered/replayed/retired event. Start no dense operation."
+    },
+    {
+      "name": "nativeDense",
+      "returns": "NativeDense",
+      "parameters": [
+        [
+          "long",
+          "id"
+        ],
+        [
+          "int",
+          "weightIndex"
+        ],
+        [
+          "double[]",
+          "input"
+        ],
+        [
+          "long",
+          "originalEventMonoNanos"
+        ]
+      ],
+      "effect": "Consume exact next business slot and same event bounds. Copy numerical result and that call's native receipt before any next dense operation."
+    },
+    {
+      "name": "nativeRetire",
+      "returns": "String",
+      "parameters": [
+        [
+          "long",
+          "id"
+        ]
+      ],
+      "effect": "Cross-thread retirement gate only; no free, abort-bound or cleanup claim."
+    },
+    {
+      "name": "nativeClose",
+      "returns": "String",
+      "parameters": [
+        [
+          "long",
+          "id"
+        ]
+      ],
+      "effect": "Original owner only: retire, actual drain/bank cleanup, control lifecycle close, runtime close. Unknown/pending retains registry/resources and original model slot."
+    }
+  ],
+  "clocks": {
+    "task": {
+      "source": "LocalInference.CurrentTask.taskDeadlineElapsedMillis",
+      "native_domain": "CLOCK_BOOTTIME",
+      "conversion": "checked exact original milliseconds * 1000000, once, immutable"
+    },
+    "open": {
+      "source": "GeneralAppHcsnNoteProposal.Request.propose",
+      "original_bound": "min(originalTask.taskDeadlineElapsedMillis, SystemClock.elapsedRealtime()+20000)",
+      "mono_source": "actual HcsnLocalInferenceAdapter.nanoDeadline, nano sampled before elapsed",
+      "native_bound": "originalOpenElapsedMillis * 1000000, <= original task bound; mono deadline retained separately"
+    },
+    "event": {
+      "sources": [
+        "GeneralAppLeasedStemState.evaluate: r.nanoDeadline and r.deadline",
+        "GeneralAppLeasedStemState.acceptEffect: nanoDeadline(e.numericDeadline) and e.numericDeadline"
+      ],
+      "native_bound": "originalEventElapsedMillis * 1000000, <= original task bound",
+      "scope": "One model step uses one begin-event and eleven unchanged per-dense bounds; multiple candidates share the same original round deadline, no per-candidate budget grant"
+    },
+    "forbidden": [
+      "Pass a System.nanoTime deadline directly as CLOCK_BOOTTIME",
+      "Renew deadline at each dense call",
+      "Initialize runtime with open deadline then extend it to task deadline",
+      "Substitute now+remaining for original stored task/open/event bound"
+    ],
+    "original_java_helper_order": "System.nanoTime() before SystemClock.elapsedRealtime(): intervening scheduling delay shortens the original conversion",
+    "deadline_guarantees_call_return": false
+  },
+  "dense_slots": [
+    {
+      "slot": 0,
+      "weight_index": 0,
+      "input_values": 32,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 1,
+      "weight_index": 2,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 2,
+      "weight_index": 4,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 3,
+      "weight_index": 6,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 4,
+      "weight_index": 8,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 5,
+      "weight_index": 10,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 6,
+      "weight_index": 12,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 7,
+      "weight_index": 14,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 8,
+      "weight_index": 16,
+      "input_values": 64,
+      "output_values": 64,
+      "bias": "matching Java array at weight_index+1"
+    },
+    {
+      "slot": 9,
+      "weight_index": 18,
+      "input_values": 71,
+      "output_values": 28,
+      "bias": "all explicit zero"
+    },
+    {
+      "slot": 10,
+      "weight_index": 20,
+      "input_values": 71,
+      "output_values": 28,
+      "bias": "all explicit zero"
+    }
+  ],
+  "weights": {
+    "flattened_values": 39368,
+    "stem_f32_values": 37380,
+    "phone_f32_values": 1988,
+    "excluded": "arrays 19/20 are 30 F64 memory coefficients used only by existing Java recurrence",
+    "stem_sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+    "head_sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929",
+    "requirement": "All Java factory W/b values and independent phone head must match the native bank constants bitwise as FP32 before QNN execution; strings alone do not bind passed array values"
+  },
+  "evidence": {
+    "final_schema": "hepta.htp-dense-jni.receipt.v1",
+    "required": [
+      "opaque id",
+      "strict per-session call id",
+      "task id and worker generation",
+      "actual UID/PID/owner TID/caller TID",
+      "runtime artifact binding SHA",
+      "immutable task/open/event deadline values with clock domains",
+      "actual before/after samples bracketed by Java call",
+      "event and dense ordinal",
+      "same-call outcome",
+      "no stale bank receipt on early failure",
+      "actual execute/profile receipts",
+      "hardware_precision_observed=false",
+      "backend and math contract identity",
+      "retired and cleanup-known/pending state"
+    ],
+    "serialized_json_grants_authority": false,
+    "hardware_precision_observed": false,
+    "standalone_trace_is_app_receipt": false,
+    "candidate_app_receipts_executed": false,
+    "native_producer_implemented": true,
+    "java_same_call_decoder_implemented": true
+  },
+  "immutable_java_contract": [
+    "input32",
+    "F64 state316",
+    "features71",
+    "original output28",
+    "independent phone output28",
+    "Java StrictMath recurrence",
+    "same committed parent for candidate alternatives",
+    "original HIA guards",
+    "independent verified effect required for state commit",
+    "original worker/task/runtime/virtual-display ownership"
+  ],
+  "lifecycle_requirements": [
+    "Registry references protect cross-thread retire calls including pre-entry handle races",
+    "No raw pointer cast as disposable Java handle",
+    "No free/dlclose/context destruction while calls or retirees can still enter",
+    "Process-global ADSP_LIBRARY_PATH and QNN library lease exclusive across all old/new NPU entry paths",
+    "Pending/unknown cleanup cannot release original App model slot",
+    "Java must retain an allocated partial-open owner even when a factory or constructor fails",
+    "No CPU dense fallback",
+    "No old LLM route"
+  ],
+  "known_library_count": 8,
+  "implementation_and_qualification_remaining": [
+    "Bind exact current 026 TaskCancellationQueue identity and finish its Stop/drain call-chain review",
+    "Actual pinned 026 classes JAR worker-method amendment and preservation proof",
+    "Complete Android compilation against the real original App/SDK classpath",
+    "Actual ARM64 JNI build with real NDK/QNN and observed ELF identities",
+    "Actual signed APK artifact binding and original installed-state gates",
+    "Real App UID/owner lifecycle, numerical and original 64-candidate deadline qualification",
+    "Root-only actual virtual-display Notes acceptance and cleanup",
+    "Separate broader flight/shopping authority and App qualification"
+  ],
+  "native_agent_agreed_explicit_dual_clock_abi": true,
+  "source_integration": "JAVA_APP_PROFILE_ARTIFACT_BINDING_PARTIAL_OPEN_HOLDER_AND_ORIGINAL_OWNER_CANDIDATES_IMPLEMENTED",
+  "owner_retirement": {
+    "source_candidate": true,
+    "actual_android_verified": false,
+    "original_numerical_thread_retained": true,
+    "retained_engine_executor": "signals original worker only",
+    "original_task_and_inference_deadlines_unchanged": true,
+    "cleanup_request_window_nanos": 5000000000,
+    "pending_cleanup_releases_original_slot": false,
+    "original_child_process_retention_predicate_unchanged": true,
+    "actual_026_worker_method_amendment_executed": false,
+    "missing_frozen_r5_session_source_reconstructed": false,
+    "actual_original_run_classes_must_remain_byte_identical": true,
+    "host_protocol_actual_cases_passed": 21,
+    "host_source_and_fixture_gates_passed": 8,
+    "raw_owner_result_readback_completed": true,
+    "original_full_parent_anchor_verified": true,
+    "actual_frozen_r5_source_available": false,
+    "task_cancellation_queue_source_retrieved": false,
+    "host_owner_run": "host-owner-full-r2-a1",
+    "host_owner_raw_result_blob": "02bdecd386947267bb1e380162f46075f2dd5ec9",
+    "host_owner_raw_result_sha256": "2145aef1e44ca6595098ae02d086de9e6e8ba9766221b6625027ce5574135723",
+    "production_native_close_exercised_by_owner_host_tests": false,
+    "actual_app_slot_exercised_by_owner_host_tests": false,
+    "previous_console_only_run": {
+      "observed_stdout_blob": "72d6b824fca2fd0233d8f96113a06885bd0320b8",
+      "raw_result_missing_after_environment_return": true,
+      "reconstructed": false
+    },
+    "task_cancellation_queue_source_scope": "EXACT_CURRENT_026",
+    "historical_568765_queue_review": {
+      "reported_by": "hcsn_model_v2",
+      "source_bytes": 8063,
+      "source_sha256": "fe9b0717a548735d0e576dfad675deb9b91b41f0c17b3adfd310ed453a664c7b",
+      "current_026_identity_verified": false,
+      "android_execution": false
+    }
+  }
+}

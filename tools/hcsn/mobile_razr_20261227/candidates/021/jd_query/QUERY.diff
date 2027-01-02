@@ -1,0 +1,139 @@
+--- parent020/GeneralAppHcsnJdQuery.java
++++ candidate021/GeneralAppHcsnJdQuery.java
+@@ -69,6 +69,8 @@
+         private boolean homeFrameRecoveryUsed;
+         private long homeRecoveryDecisionDeadline;
+         private HomeReadAttempt originalHomeRead;
++        private boolean preparedHomeUsed;
++        private GeneralAppHcsnJdPreparedInput preparedHome;
+         private static final class HomeReadAttempt {
+             final Selected selected;final GeneralAppSession.DispatchGate.UnclaimedBoundary boundary;
+             final long started,deadline;boolean claimStamped;JSONObject stampedAttempt;String claimSha256;
+@@ -140,7 +142,7 @@
+                             &&current.jdHomeProjection.search.contractSha256.equals(owner.contractSha256)
+                             &&!current.jdHomeProjection.diagnostic,"ORIGINAL_HOME_SEARCH_ROLE_REQUIRED");
+                     GeneralAppObservation previous=current;
+-                    current=dispatchHome(current);
++                    current=dispatchPreparedHome(current);
+                     if(previous!=entry&&previous!=current)previous.close();
+                     current=awaitEffect(entry,current,Kind.OPEN_SEARCH);commit(current);
+                 }
+@@ -166,6 +168,91 @@
+                 if(entry!=initial)entry.close();
+             }
+         }
++        /** Complete the original read-only ACTION preparation before creating
++         * any OPEN_SEARCH proposal. Its 16s clock is never restarted. */
++        private GeneralAppObservation dispatchPreparedHome(GeneralAppObservation source)throws Exception{
++            requireObservation(source);
++            need(!preparedHomeUsed&&preparedHome==null&&originalHomeRead==null&&homeRetirement==null
++                    &&!homeFrameRecoveryUsed&&pending==null&&returned==null&&!dispatchInFlight
++                    &&homeVerifiedPrefixCurrent(source)&&decisions==verifiedInputs
++                    &&forwards==decisions*2&&run.modelRounds==decisions,
++                    "ONE_UNSELECTED_HOME_PREPARATION");
++            preparedHomeUsed=true;
++            final int oldActions=run.actions,oldDecisions=decisions,oldForwards=forwards;
++            final int oldInputs=verifiedInputs,oldConsumed=run.consumedAttempts.size();
++            final String parent=HcsnModel.floatHash(state);
++            final GeneralAppSession.DispatchGate.UnclaimedBoundary boundary=run.dispatchGate.unclaimedBoundary();
++            final long start=SystemClock.elapsedRealtime();
++            final long deadline=GeneralAppObservation.actionPreparationDeadline(start,source.started,
++                    originalTask.taskDeadlineElapsedMillis,resource.expires);
++            GeneralAppObservation fresh=GeneralAppHcsnJdPreparedInput.prepare(run,deadline);
++            boolean keep=false;
++            try{
++                requireObservation(fresh);sameHomeTask(source,fresh.evidence);
++                need(boundary.unchanged()&&pending==null&&returned==null&&!dispatchInFlight
++                        &&homeVerifiedPrefixCurrent(source)&&run.actions==oldActions&&decisions==oldDecisions
++                        &&forwards==oldForwards&&verifiedInputs==oldInputs&&run.modelRounds==oldDecisions
++                        &&run.consumedAttempts.size()==oldConsumed&&parent.equals(HcsnModel.floatHash(state))
++                        &&fresh.started>=start&&fresh.completed<deadline,
++                        "HOME_PREPARATION_CHANGED_BEFORE_MODEL");
++                preparedHome=new GeneralAppHcsnJdPreparedInput(this,source,fresh,boundary,start,deadline,
++                        oldActions,oldDecisions,oldForwards,oldInputs,oldConsumed,parent);
++                boolean ready=fresh.jdHomeProjection!=null&&fresh.jdHomeProjection.search!=null
++                        &&!fresh.jdHomeProjection.diagnostic
++                        &&fresh.jdHomeProjection.search.contractSha256.equals(owner.contractSha256)
++                        &&queries(fresh).isEmpty();
++                events.put(preparedHome.evidence().put("kind","home_prepared_before_model").put("home_ready",ready)
++                        .put("prior_verified_effect_role",lastVerifiedEffectKind==null?JSONObject.NULL:lastVerifiedEffectKind.name())
++                        .put("prior_verified_effect_attempt_id",lastVerifiedEffectAttemptId==null?JSONObject.NULL:lastVerifiedEffectAttemptId)
++                        .put("prior_verified_effect_observation_id",lastVerifiedEffectObservation==null?JSONObject.NULL:lastVerifiedEffectObservation.id)
++                        .put("prior_verified_effect_state_sha256",lastVerifiedEffectStateSha==null?JSONObject.NULL:lastVerifiedEffectStateSha));
++                need(ready,"PREPARED_HOME_CURRENT_ROLE_REQUIRED");
++                List<Choice> choices=new ArrayList<>();
++                choices.add(choice(fresh,Kind.OPEN_SEARCH,fresh.jdHomeProjection.textId));
++                Selected selected=choose(fresh,Kind.OPEN_SEARCH,choices);
++                need(preparedHomeProgressCurrent(selected),"PREPARED_HOME_SELECTION_CHANGED");
++                preparedHome.select(selected.action,selected.modelRunId);
++                events.put(preparedHome.evidence().put("kind","prepared_home_proposal_selected")
++                        .put("model_run_id",selected.modelRunId).put("numeric_proposal_sha256",selected.receiptSha)
++                        .put("model_rounds",run.modelRounds).put("selection_deadline_elapsed_ms",selected.deadline));
++                dispatch(selected);keep=true;return fresh;
++            }finally{
++                if(preparedHome!=null){preparedHome.close();preparedHome=null;}
++                if(!keep)fresh.close();
++            }
++        }
++        private boolean preparedHomeProgressCurrent(Selected selected){
++            GeneralAppHcsnJdPreparedInput p=preparedHome;
++            return p!=null&&selected!=null&&p.request==this&&p.source==selected.source&&p.anchor!=p.source
++                    &&Thread.currentThread()==thread&&!cancelled&&homeVerifiedPrefixCurrent(p.anchor)
++                    &&p.boundary.unchanged()&&pending==selected&&returned==null
++                    &&selected.choice.kind==Kind.OPEN_SEARCH&&run.actions==p.actions
++                    &&verifiedInputs==p.verifiedInputs&&run.consumedAttempts.size()==p.consumedAttempts
++                    &&decisions==p.decisions+1&&run.modelRounds==decisions&&forwards==p.forwards+2
++                    &&p.stateSha.equals(HcsnModel.floatHash(state));
++        }
++        GeneralAppHcsnJdPreparedInput requirePreparedHomeSelection(GeneralAppObservation source,
++                ActionDecision action,String model)throws Exception{
++            if(preparedHome==null)return null;
++            requireOrigin(source,action,model,true);
++            need(pending!=null&&preparedHomeProgressCurrent(pending)&&preparedHome.source==source
++                    &&source.before==preparedHome.before&&source.after==preparedHome.after,
++                    "PREPARED_HOME_ORIGINAL_SELECTION_REQUIRED");
++            return preparedHome;
++        }
++        private void recordPreparedHomeAdmission(Selected selected)throws Exception{
++            if(preparedHome==null)return;
++            requirePreparedHomeSelection(selected.source,selected.action,selected.modelRunId);
++            need(dispatchPreparationDeadline==preparedHome.lease.inputDeadline
++                    &&dispatchPreparationStarted>=selected.source.completed
++                    &&dispatchPreparationStarted<selected.deadline,"PREPARED_HOME_ORIGINAL_ADMISSION");
++            events.put(preparedHome.evidence().put("kind","prepared_home_dispatch_admitted")
++                    .put("model_run_id",selected.modelRunId).put("numeric_proposal_sha256",selected.receiptSha)
++                    .put("selection_deadline_elapsed_ms",selected.deadline)
++                    .put("dispatch_started_elapsed_ms",dispatchPreparationStarted)
++                    .put("dispatch_deadline_elapsed_ms",dispatchPreparationDeadline));
++        }
++
+         private GeneralAppObservation dispatchHome(GeneralAppObservation source)throws Exception{
+             need(originalHomeRead==null&&!homeFrameRecoveryUsed,"ONE_ORIGINAL_HOME_READ");
+             List<Choice> open=new ArrayList<>();open.add(choice(source,Kind.OPEN_SEARCH,source.jdHomeProjection.textId));
+@@ -644,6 +731,8 @@
+                     &&actual.size()<=16&&run.modelRounds<run.intent.budget.maxRounds,"BOUNDED_NEW_DECISION");
+             long now=SystemClock.elapsedRealtime(),deadline=Math.min(originalTask.taskDeadlineElapsedMillis,view.completed+AGE_MS);
+             if(homeRecoveryDecisionDeadline>0)deadline=Math.min(deadline,homeRecoveryDecisionDeadline);
++            if(preparedHome!=null){need(role==Kind.OPEN_SEARCH&&view==preparedHome.source,
++                    "PREPARED_HOME_MODEL_SOURCE_REQUIRED");deadline=Math.min(deadline,preparedHome.lease.inputDeadline);}
+             need(now>=view.completed&&now<deadline,"OBSERVATION_EXPIRED");
+             String modelRun=UUID.randomUUID().toString().replace("-","");
+             float[] parent=state.clone();List<Choice> options=new ArrayList<>(actual);options.add(new Choice(Kind.OBSERVE,null));
+@@ -719,6 +808,8 @@
+             HomeReadAttempt home=originalHomeRead;
+             if(home!=null&&home.selected==selected)deadline=Math.min(deadline,home.deadline);
+             if(homeRecoveryDecisionDeadline>0)deadline=Math.min(deadline,homeRecoveryDecisionDeadline);
++            if(preparedHome!=null){need(preparedHomeProgressCurrent(selected),"PREPARED_HOME_ADMISSION_SOURCE");
++                deadline=Math.min(deadline,preparedHome.lease.inputDeadline);}
+             need(now<deadline,"DISPATCH_PREPARATION_EXPIRED");
+             dispatchPreparationStarted=now;dispatchPreparationDeadline=deadline;dispatchInFlight=true;
+         }
+@@ -727,7 +818,7 @@
+         }
+         private void dispatch(Selected selected)throws Exception{
+             requireScope();admitDispatch(selected,SystemClock.elapsedRealtime());JSONObject receipt;
+-            try{recordNewHomeAdmission(selected);receipt=selected.source.dispatch(selected.action,selected.modelRunId);}
++            try{recordPreparedHomeAdmission(selected);recordNewHomeAdmission(selected);receipt=selected.source.dispatch(selected.action,selected.modelRunId);}
+             finally{retireDispatch();}
+             requireScope();requireReturned(selected,receipt);
+             returned=new JSONObject(receipt.toString());returnedAt=receipt.getLong("finished_elapsed_ms");

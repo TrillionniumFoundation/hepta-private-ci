@@ -1,0 +1,28 @@
+--- r2/package027.py
++++ r3/package027.py
+@@ -30,11 +30,11 @@
+ PARENT_BUILDER = (27958, "beccf3d2958785e2dd3b0d8635fe3b47ff5118e76be2e481809ec573f07444d7")
+ TOOLCHAIN_SHA = "80b1602869141549f43f2038be756c0fef3a627e2a5e6c94dde6b10fcfdc0b5a"
+ SUPPORT018_SHA = "54c82cfa2753a8eb9462c66494f1bd530b5c6b409ed82359a32cf7290cf287cf"
+-OVERLAY_ENTRY = (19722, "a4d42350bfcf248fb16cc0a6a779a332d2a68c45c8765497eed3fd2924092c3f")
++OVERLAY_ENTRY = (19722, "a17f5033e5319d764e5e82bf29fbc8368107d5a20877489a14c18040f0f25cca")
+ NATIVE_ENTRY = (37407, "1fc711429d388f088030c3f3ca6a3a6a56794892d230ade04efa0420a54f5791")
+ NATIVE_TARGET = "aarch64-none-linux-android31"
+ MIN_ANDROID_API = 31
+-SOURCE_MANIFEST = (11702, "d8c878275f0a628e831e21afa3a5ccc7aadde16ea686b80f6deb13f241815f55")
++SOURCE_MANIFEST = (12049, "5eb54a073fc0f54a31a553f48c592ea3fbc479f2ab26933a8b5d58f998470871")
+ SOURCE_PREFIX = "tools/hcsn/mobile_razr_20261227/candidates/027/java/"
+ VERSION_CODE = 568766027
+ VERSION_NAME = "0.568766027.0-hcsn-local-bg"
+@@ -300,9 +300,9 @@
+     inputs.sibling(root / "bootstrap-probe-classes", "HtpJava8BootstrapProbe.class", probe["class"])
+     need(inputs.sibling(root / "commands", "execute-java8-bootstrap-probe.stdout", probe["stdout"]) == b"JDK8_BOOTSTRAP_UTF8_OK\n",
+          "actual bootstrap runtime assertion output differs")
+-    source_raw = inputs.sibling(root / "sources", "APP-INTEGRATION-SOURCE-r5.json", report["inputs"]["source_manifest"])
++    source_raw = inputs.sibling(root / "sources", "APP-INTEGRATION-SOURCE-r6.json", report["inputs"]["source_manifest"])
+     source_manifest = parse(source_raw)
+-    need(source_manifest.get("schema") == "hepta.027-app-owner-integration-source.v5" and len(source_manifest["files"]) == 21,
++    need(source_manifest.get("schema") == "hepta.027-app-owner-integration-source.v6" and len(source_manifest["files"]) == 21,
+          "fixed 21-source manifest required")
+     sources = {}
+     for row in source_manifest["files"] + source_manifest["build_tools"]:

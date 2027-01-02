@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.030.monitor-completion-overlay-host-build.v1",
+  "passed": false,
+  "phone_operations": 0,
+  "new_foundation_capability_claimed": false,
+  "actual029": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+    "bytes": 8340281,
+    "sha256": "92da1ebad495f51325fa10a629474bb04abfd85e753b7ebf16d75eca12885183"
+  },
+  "commands": [
+    {
+      "name": "compile-audit-baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/audit-baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/audit-baseline-source/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/compile-audit-baseline.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/compile-audit-baseline.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "name": "compile-overlay-tool",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/tool-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/source-r3/ApplyMonitorCompletionOverlay.java"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/compile-overlay-tool.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/compile-overlay-tool.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "name": "apply-exact-029-overlay",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/tool-classes",
+        "ApplyMonitorCompletionOverlay",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/candidate-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/audit-baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/audit-classes",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/hepta-actual029-monitor-completion-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/OVERLAY-PROOF.json"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/apply-exact-029-overlay.stdout",
+        "bytes": 2543,
+        "sha256": "0d5ba0a8f2d1cd084fc58e93e079b292d77a2e3a8616e80df44bab5dd2f8bc7d"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/apply-exact-029-overlay.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "name": "compile-actual-tests",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/hepta-actual029-monitor-completion-candidate.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/test-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/tests/org/trillionnium/hepta/background/MonitorCompletionTest.java"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/compile-actual-tests.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/compile-actual-tests.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "name": "baseline-f1-reproduction",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/test-classes:/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar:/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/candidate-classes:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.MonitorCompletionTest",
+        "baseline",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/fixtures/TARGET-WIRE.txt",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/fixtures/SCOPE-WIRE.txt"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/baseline-f1-reproduction.stdout",
+        "bytes": 137,
+        "sha256": "ceff8018fd5e63ab5c8f4aa196bf65ac7cdae3733d5f495c4a6863d2fb1a9d94"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/baseline-f1-reproduction.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "name": "fixed-actual-regression",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/test-classes:/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/hepta-actual029-monitor-completion-candidate.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.MonitorCompletionTest",
+        "fixed",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/fixtures/TARGET-WIRE.txt",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/fixtures/SCOPE-WIRE.txt"
+      ],
+      "returncode": 1,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/fixed-actual-regression.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/overlay-r3/fixed-actual-regression.stderr",
+        "bytes": 613,
+        "sha256": "37754a3d840abbd236cb6f090408a168c579bea17f0081b0db1619e364e9c37f"
+      },
+      "timed_out": false
+    }
+  ],
+  "error": "RuntimeError: fixed-actual-regression exited 1: Exception in thread \"main\" org.trillionnium.hepta.background.BrokerProtocol$Refusal: PROFILE_SCOPE_MISMATCH\n\tat org.trillionnium.hepta.background.BrokerProtocol$Request.authenticate(BrokerProtocol.java:520)\n\tat org.trillionnium.hepta.background.MonitorCompletionTest$Fixture.<init>(MonitorCompletionTest.java:56)\n\tat org.trillionnium.hepta.background.MonitorCompletionTest$Fixture.<init>(MonitorCompletionTest.java:54)\n\tat org.trillionnium.hepta.background.MonitorCompletionTest.fixed(MonitorCompletionTest.java:87)\n\tat org.trillionnium.hepta.background.MonitorCompletionTest.main(MonitorCompletionTest.java:144)\n"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.jd021.prepared-home.source-manifest.v1",
+  "parent": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/combined020-r1/build-r1/combined-app.jar",
+    "bytes": 8163445,
+    "sha256": "e77ec93aaf71abdac6536a4a18e757cde15df49f2823152a202835a749a56731"
+  },
+  "source_files": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/source/GeneralAppHcsnJdQuery.java",
+      "bytes": 85547,
+      "sha256": "08e67b1db64ccff6c699e15bd91c7d19611defe058603f1f6cbb8060d6162e90",
+      "relative_path": "source/GeneralAppHcsnJdQuery.java",
+      "role": "production-java"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/source/GeneralAppHcsnJdPreparedInput.java",
+      "bytes": 13986,
+      "sha256": "46998092d6aacfde38cf00c419f4a9d679c0258526dbbce46fa98bc2da9064cf",
+      "relative_path": "source/GeneralAppHcsnJdPreparedInput.java",
+      "role": "production-java"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/source/ordinary_hcsn_jd_workflow.py",
+      "bytes": 97714,
+      "sha256": "ab86f0283a1094951ca501a253d38d1b55fccb4c100c0a8561628dbbd0917fca",
+      "relative_path": "source/ordinary_hcsn_jd_workflow.py",
+      "role": "controller-consumer"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/tools/PatchJdPreparedHome.java",
+      "bytes": 4978,
+      "sha256": "a6674544a56172c837fad1b75bc7eabf26232fbbb28e9979025d4bccd631eac1",
+      "relative_path": "tools/PatchJdPreparedHome.java",
+      "role": "exact-asm-transform"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/tools/VerifyJdPreparedHomeBoundary.java",
+      "bytes": 13389,
+      "sha256": "ae8426f35f64856d5eca124344870cf57c6a98c67fb6596ad05520ffee1e5a3c",
+      "relative_path": "tools/VerifyJdPreparedHomeBoundary.java",
+      "role": "boundary-regression"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/tests/JdPreparedHomeRegression.java",
+      "bytes": 22043,
+      "sha256": "c3075c62586c0afe58a0429afcce895a8fe57e641e0a7de8fe820ece513caba7",
+      "relative_path": "tests/JdPreparedHomeRegression.java",
+      "role": "actual-jar-regression"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/tests/test_prepared_home_r2.py",
+      "bytes": 18679,
+      "sha256": "648e37aee38b80e47ac45f56ca60ed57d1564e2431a8fd616fd51c109abfb0f4",
+      "relative_path": "tests/test_prepared_home_r2.py",
+      "role": "consumer-regression"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/build_candidate_r4.py",
+      "bytes": 6767,
+      "sha256": "8369306bb831fab3410d17994c4ced7443f073c55fad728173e2a81d16fd41fd",
+      "relative_path": "build_candidate_r4.py",
+      "role": "builder"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/qualify_final_jar_r2.py",
+      "bytes": 7962,
+      "sha256": "6cdc319a7daccefde4b67df7ac0dcc3d9cd09e47112a5ed5ebfd95facc04eee0",
+      "relative_path": "qualify_final_jar_r2.py",
+      "role": "actual-final-jar-runner"
+    }
+  ],
+  "asm_parent_class_sha256": "80694925a4aa0fb47d3b03523e524ca7622eeb0ffbfd667cff48fa3b56f259ab",
+  "observation_recompiled_from_source": false,
+  "recovered_005_source_used_for_analysis_only": true,
+  "actual_class_delta": {
+    "changed": [
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeProposalRetirement.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeReadAttempt.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.class",
+      "org/trillionnium/hepta/local/GeneralAppObservation.class"
+    ],
+    "added": [
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput$Lease.class",
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput.class"
+    ],
+    "retained_count": 2757,
+    "classes": {
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput$Lease.class": {
+        "bytes": 3472,
+        "sha256": "b79eec76eeb6e42aad8ba6a80b4eec79025ea6634b1080b3052a1f8af0ec1e8b"
+      },
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput.class": {
+        "bytes": 11977,
+        "sha256": "f974c85ff9d56a68a75065531bb5a4aff083a82266f5b4e1e901fd90342bf3ed"
+      },
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeProposalRetirement.class": {
+        "bytes": 1596,
+        "sha256": "f935596f9ae32ea807aaf32548697a9c0ca3d31f9be90332dc045f54951bfc08"
+      },
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeReadAttempt.class": {
+        "bytes": 1348,
+        "sha256": "242f1b46925bd1efb6c051438cf88b7cf658bcc9789e00a9590bd2f748049f3d"
+      },
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request.class": {
+        "bytes": 63350,
+        "sha256": "7ba97a114880f4b34aefb96013746c675fd9d4ae6d9073d3f5685ebb4d2a7a71"
+      },
+      "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.class": {
+        "bytes": 8223,
+        "sha256": "4b3d4045bc6c01790e9aa4187b062c008aaac327ee84bfc2a56c2f1e3545be66"
+      },
+      "org/trillionnium/hepta/local/GeneralAppObservation.class": {
+        "bytes": 183622,
+        "sha256": "44e8ad6fc738b81e4dca07c05b37a07d3c32ab36044e3f80480d03cfa42b9d4c"
+      }
+    }
+  },
+  "overlay_members": [
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput$Lease.class",
+      "bytes": 3472,
+      "sha256": "b79eec76eeb6e42aad8ba6a80b4eec79025ea6634b1080b3052a1f8af0ec1e8b",
+      "declared_delta": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnJdPreparedInput.class",
+      "bytes": 11977,
+      "sha256": "f974c85ff9d56a68a75065531bb5a4aff083a82266f5b4e1e901fd90342bf3ed",
+      "declared_delta": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeProposalRetirement.class",
+      "bytes": 1596,
+      "sha256": "f935596f9ae32ea807aaf32548697a9c0ca3d31f9be90332dc045f54951bfc08",
+      "declared_delta": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeReadAttempt.class",
+      "bytes": 1348,
+      "sha256": "242f1b46925bd1efb6c051438cf88b7cf658bcc9789e00a9590bd2f748049f3d",
+      "declared_delta": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request.class",
+      "bytes": 63350,
+      "sha256": "7ba97a114880f4b34aefb96013746c675fd9d4ae6d9073d3f5685ebb4d2a7a71",
+      "declared_delta": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.class",
+      "bytes": 8223,
+      "sha256": "4b3d4045bc6c01790e9aa4187b062c008aaac327ee84bfc2a56c2f1e3545be66",
+      "declared_delta": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppObservation.class",
+      "bytes": 183622,
+      "sha256": "44e8ad6fc738b81e4dca07c05b37a07d3c32ab36044e3f80480d03cfa42b9d4c",
+      "declared_delta": true
+    }
+  ]
+}

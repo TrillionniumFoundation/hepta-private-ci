@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.renewal-gles.public-host-qualification-summary.v1",
+  "host_pass": true,
+  "device_gpu_qualified": false,
+  "model_weights_trained": false,
+  "semantic_phone_policy_qualified": false,
+  "selected_for_business": false,
+  "model_parameter_counts": {
+    "float32": 37380,
+    "float64": 30
+  },
+  "numeric_shape": {
+    "inputs": 32,
+    "layers": 2,
+    "width": 64,
+    "features": 71,
+    "outputs": 28,
+    "state": 316
+  },
+  "numeric_profiles": [
+    {
+      "profile": "HOST_F32_SEPARATE",
+      "events": 1344,
+      "scalars": 557760,
+      "dense_calls": 13440,
+      "max_state_abs_error": 7.524128564639909e-08,
+      "max_feature_abs_error": 4.680712675231291e-07,
+      "max_output_abs_error": 4.044109704892662e-07
+    },
+    {
+      "profile": "HOST_F32_FMA",
+      "events": 1344,
+      "scalars": 557760,
+      "dense_calls": 13440,
+      "max_state_abs_error": 8.556543973359254e-08,
+      "max_feature_abs_error": 4.841550731438105e-07,
+      "max_output_abs_error": 3.698036294963458e-07
+    }
+  ],
+  "predeclared_atol": 3e-05,
+  "predeclared_rtol": 3e-05,
+  "exact_receipt_and_clock_checked": true,
+  "F64_source_preservation_invariants": 20,
+  "actual_new_and_old_lease_classes_under_mock_GL_checks": 107,
+  "actual_device_and_GPU_calls": 0,
+  "probe_HOST_mock_entry_events": 1344,
+  "probe_HOST_mock_dense_dispatches": 13440,
+  "core_jar_sha256": "759e0e809d1d799fb6cb863e6d24ae8d52c17a2dfc6eeb4c1a6f26235c91d48f",
+  "standalone_dex_jar_sha256": "275fbfb7ba8dd639c904c407051becf592475bad45766c94b5bb2c9862528360",
+  "shader_sha256": "7cd69f9b1ab4667b0104fad0ef92bcf0d940f8e6fd5b17afeac6abf90f8e2acb",
+  "DEX_CAS_backport": "one exact canonical D8 class, 16 code units / 10 instructions, six corruptions rejected",
+  "retained_failures": [
+    "build-r1 Android bootclasspath missing lambda metafactory; fixed by explicit anonymous factories in source-r2",
+    "probe-build-r1 strict class inventory rejected canonical D8 CAS backport",
+    "probe-build-r2 checker misspelled the generated double-dollar class name; actual product bytes unchanged"
+  ],
+  "reports": [
+    {
+      "path": "build-r2/BUILD-RESULT.json",
+      "bytes": 6596,
+      "sha256": "880b2a91b37cd9ed07443ca2f76ccec5ad66c0c68ac00d1d5c9dda1b7ff3f712"
+    },
+    {
+      "path": "qualification-numeric-r1/RESULT.json",
+      "bytes": 5320,
+      "sha256": "7732f1a19c52e42ebcab9317959b517b6796fd8b4d3562a48d5edd5394b7ad05"
+    },
+    {
+      "path": "qualification-gl-lifecycle-r1/RESULT.json",
+      "bytes": 2737,
+      "sha256": "f089172123d663a827c9136b5bf5413d563a8e24dbb127a50e57fcb47591617e"
+    },
+    {
+      "path": "probe-build-r3/RESULT.json",
+      "bytes": 4781,
+      "sha256": "704701088dd852de4765bef8bdef23bc16810647964f3f8e8e50ef059f836fee"
+    }
+  ],
+  "all_blockers_closed": false
+}

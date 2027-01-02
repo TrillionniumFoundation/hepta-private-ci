@@ -1,0 +1,186 @@
+--- frozen/operator_common.py
++++ wireless032/operator_common.py
+@@ -1,6 +1,7 @@
+ """Shared HOST evidence and the original pinned read-only phone census."""
+ from pathlib import Path
+ import hashlib,json,os,re,shlex,stat,subprocess,time,types
++from wireless_transport import guarded_shell
+ PKG='org.trillionnium.hepta.local'
+ TEST='org.trillionnium.hepta.npuqualification'
+ COMPONENT=TEST+'/'+TEST+'.NumericQualification'
+@@ -36,7 +37,7 @@
+  def call(self,label,args,timeout=30,allowed=(0,)):
+   self.lock_check();self.admit_call(label,args)
+   need(re.fullmatch('[a-z0-9-]+',label)is not None,'bounded command label required')
+-  argv=[self.cfg['adb'],'-s',self.cfg['serial'],'shell','-T',shlex.join(args)]
++  argv=guarded_shell(self.cfg,args)
+   intent={'argv':argv,'started_host_monotonic':time.monotonic()};put(self.out/(label+'.intent.json'),encoded(intent))
+   with(self.out/(label+'.stdout')).open('xb')as stdout,(self.out/(label+'.stderr')).open('xb')as stderr:
+    child=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,start_new_session=True);self.last_pid=child.pid
+--- frozen/install_test_v3.py
++++ wireless032/install_test_v3.py
+@@ -6,6 +6,7 @@
+ from qualification_contract import ROOT,MAIN,TEST_SHA,host_contract,verify_inputs
+ from recovery_protocol import decode as load_json
+ from accessibility_contract import snapshot,before_required,final_required
++from wireless_transport import guarded_shell,install_command,verified_apk_input
+ OLD_TEST='7ae23e2f2855fdaba1fe321cb1f7ae33029ca236629641a125d2b2c98cc69ac3'
+ 
+ def settings(phone,label):
+@@ -37,9 +38,9 @@
+   need(absent(ROOT/'INSTRUMENTATION-UNKNOWN-CLEANUP.json'),'global NPU cleanup latch unresolved')
+   fd=os.open(cfg['lock']['path'],os.O_RDWR|os.O_NOFOLLOW|os.O_CLOEXEC);phone=Phone(cfg,out,fd,r)
+   phone.lock_check();fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);phone.lock_check()
+-  r['latest030_release']=cfg['latest_release'];r['installed030']=cfg['main_install_result'];r['signed_test_result']=cfg['signed_test_result']
++  r['latest_original030_emergency_release']=cfg['latest_release'];r['installed032']=cfg['main_install_result'];r['signed_test_result']=cfg['signed_test_result']
+   boot,_=phone.call('boot-before',['cat','/proc/sys/kernel/random/boot_id']);need(boot.decode().strip()==cfg['phone_boot'],'same boot before test upgrade')
+-  phone.package(PKG,'main030-before',MAIN);phone.package(TEST,'old-test-v2-before',OLD_TEST)
++  phone.package(PKG,'main032-before',MAIN);phone.package(TEST,'old-test-v2-before',OLD_TEST)
+   phone.load_observers();physical,prefs=phone.census('before');access=settings(phone,'accessibility-before');choice=selections(phone,'selection-before')
+   r['selection_before']=choice
+   binding_before,binding_ref=snapshot(phone,'service-binding-before');before_required(binding_before);r['service_binding_before']=binding_ref
+@@ -49,16 +50,17 @@
+   verify_inputs(phone,cfg['canonical_candidate'],contract,'staged-before')
+   _,prefs_now=phone.census('preinstall',physical);need(prefs_now==prefs,'preferences changed before install')
+   need(settings(phone,'accessibility-preinstall')==access and selections(phone,'selection-preinstall')==choice,'settings/selection changed before install')
+-  phone.package(PKG,'main030-preinstall',MAIN);phone.package(TEST,'old-test-v2-preinstall',OLD_TEST);checked(apk)
++  phone.package(PKG,'main032-preinstall',MAIN);phone.package(TEST,'old-test-v2-preinstall',OLD_TEST);checked(apk)
+   phone.lock_check();need(absent(ROOT/'INSTRUMENTATION-UNKNOWN-CLEANUP.json'),'global NPU cleanup latch before install')
+   intent={'schema':'hepta.test-apk-v2-to-v3-once.v1','package':TEST,'user':0,'source_apk_sha256':OLD_TEST,
+    'destination_apk':apk,'production_apk_sha256':MAIN,'maximum_install_invocations':1,'automatic_retry':False,
+-   'latest030_release':cfg['latest_release'],'ordinary_hia_admission':False,'native_execution_requested':False}
++   'latest_original030_emergency_release':cfg['latest_release'],'ordinary_hia_admission':False,'native_execution_requested':False}
+   put(out/'INSTALL-INTENT.json',encoded(intent));r.update(install_attempted=True,install_outcome='UNKNOWN_UNTIL_OBSERVED')
+-  argv=[cfg['adb'],'-s',cfg['serial'],'install','-t','-r','--user','0',apk['path']]
++  command=install_command(apk);phone.lock_check();phone.admit_call('install-test-v3-stream',command)
++  argv=guarded_shell(cfg,command)
+   began=time.monotonic()
+-  with(out/'install.stdout').open('xb')as stdout,(out/'install.stderr').open('xb')as stderr:
+-   child=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,start_new_session=True);r['adb_install_transport_pid']=child.pid
++  with verified_apk_input(apk)as source,(out/'install.stdout').open('xb')as stdout,(out/'install.stderr').open('xb')as stderr:
++   child=subprocess.Popen(argv,stdin=source,stdout=stdout,stderr=stderr,start_new_session=True);r['adb_install_transport_pid']=child.pid
+    try:child.wait(timeout=150)
+    except subprocess.TimeoutExpired:
+     r['install_outcome']='UNKNOWN_TRANSPORT_RETAINED';r['install_timed_out']=True
+@@ -69,7 +71,7 @@
+    'stdout':pin(out/'install.stdout'),'stderr':pin(out/'install.stderr')}
+   need(child.returncode==0 and sum(line.strip()==b'Success'for line in(out/'install.stdout').read_bytes().splitlines())==1,'package manager success required')
+   r['install_outcome']='PACKAGE_MANAGER_SUCCESS_IDENTITY_UNVERIFIED'
+-  phone.package(TEST,'new-test-v3-after',TEST_SHA);phone.package(PKG,'main030-after',MAIN);checked(apk)
++  phone.package(TEST,'new-test-v3-after',TEST_SHA);phone.package(PKG,'main032-after',MAIN);checked(apk)
+   for user in [0,10]:
+    raw,_=phone.call('test-user-after-'+str(user),['pm','list','packages','--user',str(user),'-U',TEST]);need(raw==test_users[str(user)],'test package user/UID scope changed')
+   _,prefs_after=phone.census('after',physical);need(prefs_after==prefs,'test upgrade changed production preferences')
+@@ -96,7 +98,7 @@
+  try:
+   if a.check_host:
+    host_contract(cfg,require_installed=False);phone=Phone(cfg,out,None,{});phone.load_observers()
+-   r={'schema':'hepta.test-v3-installer-host-check.v1','passed':True,'phone_operations':0,'latest_released030_and_exact_signed_test_v3_bound':True,'actual030_observers_imported':True}
++   r={'schema':'hepta.test-v3-installer-host-check.v1','passed':True,'phone_operations':0,'actual032_and_original030_emergency_exact_test_v3_bound':True,'frozen_readonly_observers_imported':True}
+   else:r=run(cfg,out)
+  except BaseException as e:r={'schema':'hepta.test-v3-installer-host-failure.v1','passed':False,'phone_operations':0,'error':type(e).__name__+': '+str(e)}
+  r['input']=input_ref;put(out/'RESULT.json',encoded(r));print(json.dumps({'passed':r['passed'],'result':pin(out/'RESULT.json'),'install_attempted':r.get('install_attempted'),'install_outcome':r.get('install_outcome'),'error':r.get('error')}),flush=True)
+--- frozen/run_qualification.py
++++ wireless032/run_qualification.py
+@@ -87,7 +87,7 @@
+   (previous['mode'],previous['events_per_case'])==expected and previous['canonical_candidate']==cfg['canonical_candidate'] and
+   previous['app_candidate']==cfg['dual_root']['app_candidate'],'preceding real smoke/full leg must have passed and released')
+  inv=decode(checked(previous['invocation']))
+- need(inv['args']['target_apk_sha256']==MAIN and inv['args']['instrumentation_apk_sha256']==TEST_SHA and inv['phone_boot']==cfg['phone_boot'],'preceding actual030/test-v3/boot')
++ need(inv['args']['target_apk_sha256']==MAIN and inv['args']['instrumentation_apk_sha256']==TEST_SHA and inv['phone_boot']==cfg['phone_boot'],'preceding actual032/test-v3/boot')
+  recovery=decode(checked(previous['accessibility_recovery']))
+  need(recovery['passed']is True and recovery['actual_bound_service_verified']is True,'previous service actually restored')
+ 
+@@ -121,7 +121,7 @@
+   phone.lock_check();fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);phone.lock_check()
+   result.update(main_install_result=cfg['main_install_result'],latest_release=cfg['latest_release'],signed_test_result=cfg['signed_test_result'],native_build=cfg['native_build'])
+   boot,_=phone.call('boot-before',['cat','/proc/sys/kernel/random/boot_id']);need(boot.decode().strip()==cfg['phone_boot'],'same original boot')
+-  phone.package(PKG,'main030-before',MAIN);phone.package(TEST,'test-v3-before',TEST_SHA)
++  phone.package(PKG,'main032-before',MAIN);phone.package(TEST,'test-v3-before',TEST_SHA)
+   phone.load_observers();physical,prefs=phone.census('before')
+   service_before,service_ref=snapshot(phone,'accessibility-before');before_required(service_before);result['accessibility_before']=service_ref
+   choice=selections(phone,'selection-before');result['selection_before']=choice
+@@ -165,7 +165,7 @@
+   if started and known:
+    try:
+     completion=original_exit(phone,wrapper['pid']);completion.update(native_cleanup_known=not preflight_only,probe_entry_excluded=preflight_only)
+-    phone.package(PKG,'main030-after',MAIN);phone.package(TEST,'test-v3-after',TEST_SHA)
++    phone.package(PKG,'main032-after',MAIN);phone.package(TEST,'test-v3-after',TEST_SHA)
+     _,prefs_after=phone.census('post-finish',physical);need(prefs_after==prefs,'production preferences changed')
+     need(selections(phone,'selection-post-finish')==choice,'original current app selection changed')
+     result['accessibility_recovery']=restore_after_finish(phone,service_before,completion)
+@@ -202,7 +202,7 @@
+  try:
+   if a.check_host:
+    host_contract(cfg);phone=Phone(cfg,out,None,{});phone.load_observers()
+-   result={'schema':'hepta.same-owner-qualification-host-check.v1','passed':True,'phone_operations':0,'same_owner_r6_and_actual030_bound':True}
++   result={'schema':'hepta.same-owner-qualification-host-check.v1','passed':True,'phone_operations':0,'same_owner_r6_and_actual032_bound':True}
+   else:result=run(cfg,out,a.mode,a.events_per_case,a.preflight_only)
+  except BaseException as e:result={'schema':'hepta.same-owner-qualification-host-failure.v1','passed':False,'phone_operations':0,'error':type(e).__name__+': '+str(e)}
+  result['operator_input']=ref;put(out/'RESULT.json',encoded(result));print(json.dumps({'passed':result['passed'],'result':pin(out/'RESULT.json'),
+--- frozen/recover_owner.py
++++ wireless032/recover_owner.py
+@@ -44,8 +44,8 @@
+  need(rows[0]==rows[1],'same original App/shell output object');return paths[0]
+ 
+ def validate_original(cfg,input_ref,run_dir,latch_sha):
+- need(cfg['schema']=='hepta.same-owner-qualification-operator030.v1' and cfg['root']==str(ROOT) and
+-  cfg['adb']=='/usr/bin/adb' and cfg['serial']=='ZY22LS7WZT' and cfg['main_apk_sha256']==MAIN,'original actual030 operator input')
++ need(cfg['schema']=='hepta.same-owner-qualification-operator032-wireless.v1' and cfg['root']==str(ROOT) and
++  cfg['adb']=='/usr/bin/adb' and cfg['serial']=='ZY22LS7WZT' and cfg['main_apk_sha256']==MAIN,'original actual032 operator input')
+  need(run_dir.is_absolute()and run_dir.resolve()==run_dir and run_dir.parent==ROOT and re.fullmatch('[a-z][a-z0-9-]{1,79}',run_dir.name),'original dedicated run directory')
+  report=decode(checked(pin(run_dir/'RESULT.json')));need(report['schema']=='hepta.numeric-instrumentation.phone-leg.v2'and report['passed']is False and
+   report['same_owner_cleanup_retry_supported']is True and report['preflight_only']is False and report['operator_input']==input_ref,'original failed numeric run only')
+--- frozen/qualification_contract.py
++++ wireless032/qualification_contract.py
+@@ -1,47 +1,17 @@
+-"""Exact installed030, signed test-v3, and historical twelve-input contracts."""
+-from pathlib import Path
++"""Actual032 admission and unchanged r4 native/test/staging contracts."""
+ import shlex
+ from operator_common import need,checked,PKG,TEST
+ from recovery_protocol import SELF,TEST_SHA,decode as _decode
+ from dual_root_contract import host_alias_contract
+-from release_contract import validate_latest_release
+-ROOT=Path('/home/qq/hepta-razr-d1b5e200-npu-groups-r1')
+-MAIN='ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'
+-OLD_MAIN='6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'
++from admission032 import ROOT,MAIN032 as MAIN,admit
+ STAGE_MAIN='dd2848d9c394215dfc5b36f700cd287d63047f77d4f6b2959fbffd125a15d6c8'
+ BUILD_SHA='eb0fe3b3c49e3046d3a72be0303a1d7a85b35574547f68226d2047338ffd19e1'
+ SIGN_SHA='89ba8387c2601f7d22d1b30369c342b07b70937edd69bf76031a42a44ba0cc08'
+-INSTALL030_SHA='64657450b554ce69fee8a67bcd48552b4ea8f0b279d90e182c6534b009e3037e'
+ CERT='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5'
+ KEYS=('mode','native_dir','dsp_dir','fixture','phone_reference','deadline_boottime_ns','nonce','self_sha256','output_dir','expected_uid','events_per_case','target_apk_sha256','instrumentation_apk_sha256','preflight_only')
+ def decode(raw):return _decode(raw,maximum=2097152)
+ def host_contract(cfg,require_installed=True):
+- need(cfg['schema']=='hepta.same-owner-qualification-operator030.v1' and cfg['root']==str(ROOT)
+-  and cfg['adb']=='/usr/bin/adb' and cfg['serial']=='ZY22LS7WZT' and
+-  cfg['phone_boot']=='bb5a93d4-42c9-4b5c-98fa-b56646967ade' and cfg['main_apk_sha256']==MAIN,'fixed actual030 device contract')
+- authority=decode(checked(cfg['actual030_authority']))
+- need(authority['schema']=='hepta.same-owner-qualification-authority030.v1' and authority['main_apk_sha256']==MAIN,'reviewed actual030 authority')
+- for k in ('main_install_result','latest_release','controller','guard'):
+-  need(authority[k]==cfg[k],'authority reference differs: '+k)
+- entry={'path':'/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/ordinary_task_driver030_functional.py','bytes':440965,'sha256':'f0908b2c87b9ddabfbea2fe6d8770fb5c77d26dfa84dfad0ae987ae25e65c845'}
+- guard={'path':'/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/deps/admission/CURRENT_DOMAIN_GUARD.py','bytes':29368,'sha256':'fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502'}
+- need(cfg['controller']==entry and cfg['guard']==guard,'exact actual030 current observers')
+- checked(entry);checked(guard)
+- need(cfg['main_install_result']['sha256']==INSTALL030_SHA,'actual completed030 installation pin')
+- transition=decode(checked(cfg['main_install_result']))
+- need(transition['schema']=='hepta.hcsn.package-upgrade-result.v1' and transition['passed'] is True and transition['installed'] is True
+-  and transition['install_attempted'] is True and transition['mode']=='install-once' and transition['install_outcome']=='PACKAGE_IDENTITY_OBSERVED','actual completed030 installation')
+- for label,version,digest in [('identity_before',568766029,OLD_MAIN),('identity_after',568766030,MAIN)]:
+-  x=transition[label];need(x['serial']==cfg['serial'] and x['boot_id']==cfg['phone_boot'] and x['version_code']==version and x['sha256']==digest,'observed029 to030 transition')
+- for k in ('main_screen_observation_preserved','other_preferences_preserved','accessibility_settings_preserved','accessibility_binding_verified','runtime_config_preserved','selection_preserved'):
+-  need(transition[k] is True,'actual030 preservation: '+k)
+- for k in ('android_inputs','activity_launches','task_deletions','old_model_files_deleted'):
+-  need(type(transition[k]) is int and transition[k]==0,'actual030 install scope: '+k)
+- for k in ('runtime_migrated','runtime_migration_attempted','automatic_retry','package_data_cleared'):
+-  need(transition[k] is False,'actual030 install mutation: '+k)
+- need(transition['signed_apk']['sha256']==MAIN,'exact main030 signed identity');checked(transition['signed_apk'])
+- released=decode(checked(cfg['latest_release']))
+- validate_latest_release(released,cfg)
++ authority,original_recovery,transition=admit(cfg)
+  need(cfg['native_build']['sha256']==BUILD_SHA,'actual same-owner r6 native build')
+  build=decode(checked(cfg['native_build']));need(build['passed'] is True,'r6 build passed')
+  outputs={x['mode']:x for x in build['outputs']if x.get('mode')in SELF}

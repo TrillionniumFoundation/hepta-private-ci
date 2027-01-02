@@ -1,0 +1,81 @@
+{
+  "schema": "hepta021.ctrip-component-final-jar-qualification.v1",
+  "pass": true,
+  "actual_final_jar": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+    "bytes": 8183240,
+    "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+  },
+  "groups": {
+    "initial-ready": {
+      "pass": true,
+      "report": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/RESULT.json",
+        "bytes": 18024,
+        "sha256": "29c50250127139c50ea7a902d7ef817eb35d4705b9ea56313cb763063ff90cc9"
+      },
+      "counts": {
+        "preservation": 27,
+        "app-lifecycle": 61,
+        "broker-lifecycle": 49
+      }
+    },
+    "identity-diagnostic": {
+      "pass": true,
+      "report": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic/RESULT.json",
+        "bytes": 11832,
+        "sha256": "28dd75de3986b8ad8253d0bb27aba52782090370db5be2384bc57da71031dba6"
+      },
+      "counts": {
+        "guard-preservation": 61,
+        "actual-census": 61
+      }
+    }
+  },
+  "calls": [
+    {
+      "name": "initial-ready",
+      "exit_code": 0,
+      "runner": {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/ctrip021-candidate-r1/qualify_initial_ready_r2.py",
+        "bytes": 5451,
+        "sha256": "dd802b0a73c99f0220ab252919b7e9529beec74daf2ecbc4661f560275124c1e"
+      },
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready.stdout",
+        "bytes": 311,
+        "sha256": "d0f1c77688bc9a577dbfb8be38e311fdeed3c87b058ca598b23930b2917f89b1"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "identity-diagnostic",
+      "exit_code": 0,
+      "runner": {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/ctrip021-candidate-r1/qualify_identity_diagnostic_r1.py",
+        "bytes": 4820,
+        "sha256": "4370ac35141f7139a8d8de07fc03389dbf27da5351fffb8545443d39588b295e"
+      },
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic.stdout",
+        "bytes": 299,
+        "sha256": "0ce03321557992b827aa6940f2f26034513119991c75bf8495b00e78d012f700"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/identity-diagnostic.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "phone_operations": 0,
+  "phone021_timing_verified": false,
+  "old020_business_success_claimed": false,
+  "original020_checker_phase_known": false,
+  "new_census_retries": 0
+}

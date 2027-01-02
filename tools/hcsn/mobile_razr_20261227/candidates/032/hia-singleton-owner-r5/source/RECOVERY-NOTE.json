@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.hia.owner.r5.recovery-note.v1",
+  "status": "recovered_source_candidate_requires_new_qualification",
+  "prior_local_execution": {
+    "identity": "local-host-tool-compile",
+    "raw_evidence_available": false,
+    "reason": "executor rebuild removed /tmp before retained source and evidence archival",
+    "not_qualified_by_reconstruction": true
+  },
+  "new_execution_requirement": "Create new unique output directory; retain complete RESULT.json and command stdout/stderr/metadata immediately.",
+  "source_provenance": {
+    "original_r4_blobs": {
+      "HiaScalarInterpreter.java": "299c9ba86fc511f2e3006aa7f6d662d7e78ec24e",
+      "HiaRequestIndexPolicy.java": "636c99afebcc1a7f2602e7db673d6fb134586dcb",
+      "HiaRuntimeTaskAdmission.java": "93d2facf7f342eb610853a6e3f890cd51e82de9f"
+    },
+    "recovered_bridge_and_tools": "reconstructed from conversation-visible source; now preserved as immutable Git objects before local work"
+  },
+  "actual032_adapter_compiled": false,
+  "actual_main_activity_patched": false,
+  "android_execution": false,
+  "apk_built": false,
+  "phone_calls": 0
+}

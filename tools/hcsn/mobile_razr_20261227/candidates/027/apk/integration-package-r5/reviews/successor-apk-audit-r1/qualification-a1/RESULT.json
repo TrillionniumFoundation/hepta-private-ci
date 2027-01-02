@@ -1,0 +1,87 @@
+{
+  "actual_successor_apk_audited": false,
+  "android_executed": false,
+  "checks": [
+    {
+      "details": {
+        "counts": {
+          "actual_accessor_rows": 138,
+          "actual_strict_abi_rows": 39,
+          "class_and_accessor_counts_derived_from_actual_inventories": true,
+          "strict_abi_or_accessor_exemptions": 0
+        },
+        "parent_index_derived_from_original_delta": true,
+        "scope": "EXISTING_METADATA_JOIN_ONLY"
+      },
+      "name": "actual_r4_producer_shape_readback",
+      "passed": true
+    },
+    {
+      "details": {
+        "rejection": "EXACT_COMPLETE_STRICT_ABI_COVERAGE_WITHOUT_EXEMPTIONS"
+      },
+      "name": "missing_strict_row",
+      "passed": true
+    },
+    {
+      "details": {
+        "rejection": "EXACT_COMPLETE_STRICT_ABI_COVERAGE_WITHOUT_EXEMPTIONS"
+      },
+      "name": "duplicate_strict_row",
+      "passed": true
+    },
+    {
+      "details": {
+        "rejection": "DERIVED_CLASS_GATE_COUNTS"
+      },
+      "name": "stale_class_count",
+      "passed": true
+    },
+    {
+      "details": {
+        "rejection": "ACCESSOR_ERROR:unresolved_merged_accessor_calls"
+      },
+      "name": "accessor_error",
+      "passed": true
+    },
+    {
+      "details": {
+        "scope": "TINY_HOST_METADATA_ONLY"
+      },
+      "name": "two_family_metadata_fixture",
+      "passed": true
+    },
+    {
+      "details": {
+        "rejection": "ONLY_REVIEWED_FENCE_AND_IMPORT_FAMILIES_CHANGED"
+      },
+      "name": "unrelated_change",
+      "passed": true
+    },
+    {
+      "details": {
+        "rejection": "ONLY_REVIEWED_FENCE_AND_IMPORT_FAMILIES_CHANGED"
+      },
+      "name": "family_prefix_collision",
+      "passed": true
+    }
+  ],
+  "entry": {
+    "bytes": 42272,
+    "sha256": "67e4ca213e4b9617e58880cccf9422e354f465cb7fb9370dc4bc3ceda0c1d210"
+  },
+  "existing_archive": {
+    "bytes": 525204,
+    "sha256": "9920568688a6f6bf6e2b7f2fbfe23a8478fe2a77427a5326bb877ec9f0e07eca"
+  },
+  "existing_gate_tools_rerun": false,
+  "existing_jar_inventory": {
+    "bytes": 582767,
+    "sha256": "d71c765b5fc648ee737610d42ea1b6a6e6401cf51c88a4f0bd0870d4f92549da"
+  },
+  "new_product_or_business_success_claimed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.027-successor-auditor-host-directed-checks.v1",
+  "source_unchanged": true
+}

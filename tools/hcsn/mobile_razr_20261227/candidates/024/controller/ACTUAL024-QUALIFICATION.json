@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.actual024-controller-combined-qualification.v1",
+  "passed": true,
+  "actual_product": {
+    "apk_sha256": "56b40c184cb397961fa8bc7400fd8ab257d6a973786dec3ab44b1a657d8cf14b",
+    "version_code": 568766024,
+    "version_name": "0.568766024.0-hcsn-local-bg"
+  },
+  "binding": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766024-r1/controller/BINDING.json",
+    "bytes": 29073,
+    "sha256": "16468858e15981ba524dba0445290572deb424fb3aa9386c3ebed57aec0aa05d"
+  },
+  "delivery": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766024-r1/controller/DELIVERY.json",
+    "bytes": 899,
+    "sha256": "a92349cc380e30893f575734ac179aa5b47484be8751cca7fa471faa4d668cee"
+  },
+  "driver": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766024-r1/controller/source/ordinary_task_driver.py",
+    "bytes": 414722,
+    "sha256": "edf6fe29ed4306fadb7a7fd9d8521e4a0012f66764a5b05efa811f645f216593"
+  },
+  "handoff": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766024-r1/controller/source/ordinary_controller_handoff.py",
+    "bytes": 22541,
+    "sha256": "64ff85b88e12d71e830805ac0d2bd7a51e9f648718030fd2e3d5cf91f2ddea99"
+  },
+  "review_helper": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766024-r1/controller/REVIEW_START.py",
+    "bytes": 13734,
+    "sha256": "ca8516084dc95db21e58b2afb6311ad4d1abba1f02e3903292318866c05589cd"
+  },
+  "source_count": 41,
+  "budget_and_visible_npu_checks": 53,
+  "failure_cleanup_negative_cases": 122,
+  "strict_runtime_validation_retained": true,
+  "original_failure_retained": true,
+  "no_business_success_inferred": true,
+  "phone_operations": 0,
+  "prior_controller_modified": false,
+  "qualifications": [
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/QUALIFICATION.json",
+      "bytes": 8488,
+      "sha256": "724903944a26fdfa688f1a6529dc07296a3208964090ebf5a837850b8b187c41"
+    },
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-QUALIFICATION.json",
+      "bytes": 26407,
+      "sha256": "43bd745587d51cdbda965d128097ac422848e3a2eee27fc52472bd95f298311c"
+    }
+  ],
+  "scripts": [
+    {
+      "parent": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/qualify_bound_overlay_with_readiness.py",
+        "bytes": 9409,
+        "sha256": "f0a4b9434359aac441e7f85d440c0bbd394512df2d5e526b638adde90812c204"
+      },
+      "candidate": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/qualify_actual024_controller.py",
+        "bytes": 9468,
+        "sha256": "5266a314375430b31f9d76551d23a9a78c3fb9de6bc5be51115a72fead7775ab"
+      },
+      "patch": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/53-qualifier.patch",
+        "bytes": 2476,
+        "sha256": "782fdef3298bfc74fc349c84e2dad16b4ffb3d3388ae08f4b7de35a4234930a3"
+      }
+    },
+    {
+      "parent": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/failure-cleanup-candidate-r1/qualify_failure_cleanup.py",
+        "bytes": 11619,
+        "sha256": "b29ee78a940b9bdfbf8c058ca88023db444315579bf8cb6ca55fcb93b6f33709"
+      },
+      "candidate": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/qualify_actual024_failure_cleanup.py",
+        "bytes": 12426,
+        "sha256": "b698ec74372829bc96cac1020181a86938d909e69a0f0bdead6e272e0bce88f6"
+      },
+      "patch": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-qualifier.patch",
+        "bytes": 5864,
+        "sha256": "d8b9ed525c2abbc6a5dadb8458f280d86ae5508b8ee1fa89ef385f10dd2b1e9d"
+      }
+    }
+  ],
+  "copied_test_source_bytes_equal_actual_controller": true
+}

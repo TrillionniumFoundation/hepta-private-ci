@@ -1,0 +1,265 @@
+--- /home/qq/hepta-razr-d1b5e200-controller030-r1/source-r1/factory030.py
++++ factory032.py
+@@ -1,31 +1,34 @@
+ #!/usr/bin/env python3
+-"""HOST-only functional030 source factory. Never signs, installs or contacts a phone."""
++"""HOST-only functional032 source factory. Never signs, installs or contacts a phone."""
+ import argparse,ast,copy,difflib,hashlib,json,os,re,stat,sys,types
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ ROOT=Path(__file__).resolve().parent
+-SCHEMA='hepta.030-functional-controller-source-factory.v1'
+-INPUT_SCHEMA='hepta.030-functional-controller-factory-input.v1'
++FROZEN_ROOT=Path('/home/qq/hepta-razr-d1b5e200-controller030-r1/source-r1')
++PARENT030={'bytes': 110211744, 'sha256': 'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'}
++BUILD_PARENT031={'bytes': 110215840, 'sha256': 'bfae992185e38318809f70cf5a29f9c5eefe6339e4ca6df7c204858a8da7f6da'}
++SCHEMA='hepta.032-functional-controller-source-factory.v1'
++INPUT_SCHEMA='hepta.032-functional-controller-factory-input.v1'
+ PARENT_BINDING_SHA='40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835'
+ ORIGINAL_CONTROLLER='/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller'
+ DRIVER='ordinary_task_driver027_edit1gpu.py'
+-NEW_DRIVER='ordinary_task_driver030_functional.py'
+-RENAMES={'ordinary_activation_consumer027.py':'ordinary_activation_consumer030_functional.py',
+- 'ordinary_start_refusal027_edit1gpu.py':'ordinary_start_refusal030_functional.py',
+- 'edit1gpu027_scope.py':'edit1gpu030_functional_scope.py',
+- 'htp316_controller_support.py':'htp316_controller_support030_functional.py'}
++NEW_DRIVER='ordinary_task_driver032_functional.py'
++RENAMES={'ordinary_activation_consumer027.py':'ordinary_activation_consumer032_functional.py',
++ 'ordinary_start_refusal027_edit1gpu.py':'ordinary_start_refusal032_functional.py',
++ 'edit1gpu027_scope.py':'edit1gpu032_functional_scope.py',
++ 'htp316_controller_support.py':'htp316_controller_support032_functional.py'}
+ REQUEST_KEYS={'build_result','sign_result','signing_input','signed_apk'}
+-INPUT_KEYS={'schema','variant','actual030','original_controller_dir','out'}
++INPUT_KEYS={'schema','variant','actual032','original_controller_dir','out'}
+ SOURCE_INDEX_SHA = '3a2e3c3f9532207103964720353c8ba471b95b33435dacc9b41f8c688915c876'
+-GATE_PIN = {'bytes': 21363, 'sha256': '0492576b786dcf6cf31ace95b3a0b0fe61a51dc35b1709637ebc45928b8497b8'}
+-SIGNED030 = {'bytes': 110211744, 'sha256': 'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'}
++GATE_PIN = {'bytes': 15299, 'sha256': '48a64aebf3768298248e8fde05254e859ce2444165345348894a77183889c2b2'}
++SIGNED032 = {'bytes': 110232224, 'sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}
+ PARENT028 = {'bytes': 110207648, 'sha256': 'dd2848d9c394215dfc5b36f700cd287d63047f77d4f6b2959fbffd125a15d6c8'}
+ PARENT029 = {'bytes': 110207648, 'sha256': '6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'}
+-FUNCTIONAL_SCOPE_EXPECTED = {'scope': 'FUNCTIONAL_EXACT_COMPLETED_RPC_MONITOR_DISCARD', 'changed_classes': ['org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit.class', 'org/trillionnium/hepta/background/BackgroundDisplayBroker.class', 'org/trillionnium/hepta/background/ProfileTaskPolicy$MonitorRead.class'], 'changed_class_entries': 3, 'added_classes': ['org/trillionnium/hepta/background/GeneralMonitorRequestCompletion.class'], 'added_class_entries': 1, 'removed_class_entries': 0, 'new_class_method_count': 7, 'unchanged_class_entries': 2825, 'main028_class_preserved': True, 'main028_sha256': '685bb49fe960db60db9e9dd3134ea476ddc6c46b94a73cdd22efc756ccc4dd16', 'modified_existing_methods': 5, 'added_methods': 3, 'unchanged_existing_methods': 316, 'explicit_read_only_class_pins': {'org/trillionnium/hepta/background/ExplicitReadOnlyContract$Lease.class': {'bytes': 6043, 'sha256': 'e4f49dadee79e449daed8f85876a8f339cb8ea409fa27ed59a26e1833e7f8f47'}, 'org/trillionnium/hepta/background/ExplicitReadOnlyContract.class': {'bytes': 13989, 'sha256': '2307fdabba534b2e261b20f4af6fa828377981953dddef68d433febef71e9bbe'}, 'org/trillionnium/hepta/background/ExplicitReadOnlyRecoveryMain$AndroidProc.class': {'bytes': 4168, 'sha256': '7309fcf3504ab5a3a932f4d24048dae1aa48165586a134b54849e7202457bd48'}, 'org/trillionnium/hepta/background/ExplicitReadOnlyRecoveryMain.class': {'bytes': 23167, 'sha256': '23ead5cb83d9b221843fe22eec290ce9d059b826839235011859c4a1b607dc99'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$1.class': {'bytes': 1878, 'sha256': '273d1b4736b4310136e4f0a49f3652eef7a8f98e77ba0b5bd1c2e93d805c2551'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$2.class': {'bytes': 3780, 'sha256': '1fc1a0e22c6236e17cf2136bc79a19fd84b3f0c85b7e16373afa86744adbf80b'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$BeforeCaptureRootMissing.class': {'bytes': 1515, 'sha256': 'e1ae53bdb3e72fec4b09be2b2fb2624b7059247ab9c2018b7447813dc98ce88a'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$IdleCarrier.class': {'bytes': 460, 'sha256': '01b4c5dd961c5917a5bd34d7fba933f5a9cf4411d0531f71a65d344051865cec'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$InitialWindowsNotReady.class': {'bytes': 776, 'sha256': 'c6bba486eed6d47c6f6e8dfd2c949f893fd415dfe389ada761d1e1853c172eaf'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$ReadRounds.class': {'bytes': 7119, 'sha256': '71535025e93eb8e031932373b5b255a46610ccc2f226fe047c92ff30e9530060'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$RootMissing.class': {'bytes': 993, 'sha256': '0b85cc917b7e4947ef41a05142fbbb8302ed0cb5ffc6104a66d595ea4edb0b9e'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$Window.class': {'bytes': 1187, 'sha256': 'add6bd6ef6767caa3256fb9c3033a2ba68d84b40c1a037a00f52fe4422001df5'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$WindowChanged.class': {'bytes': 1399, 'sha256': '5421a8e629e8683e422011c505708763c3d67e1c52dfe218dcdf830f43f4b574'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation$WindowTuple.class': {'bytes': 1012, 'sha256': 'cfea69991fec724ea3832eb19999d04855832b80e67592a19e5ac09f2156e72f'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyObservation.class': {'bytes': 23432, 'sha256': '9eae75de1580a0813b38e084258d9514acb3cd6a014d5a36e7f64570588eb016'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient$Capture.class': {'bytes': 1526, 'sha256': '73f06e2279b99363885f11cd2c66ef814e0d7abf6da72e2064cbc30f77a1a39c'}, 'org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.class': {'bytes': 17000, 'sha256': '3fed9dd0caad1408b632d079f99dfabb18e49f99cd75577676aded4d1fd0634a'}, 'org/trillionnium/hepta/local/ExplicitReadOnlySession$1.class': {'bytes': 275, 'sha256': '11acf509dedc4afb12b65c9ee7fdc3c46680be76ae967cf97ab0dbcff70aec83'}, 'org/trillionnium/hepta/local/ExplicitReadOnlySession$Listener.class': {'bytes': 307, 'sha256': '0685838a0578b3410f82285d464ef5cdded9f18ae557bb75b649d8d67ddf6323'}, 'org/trillionnium/hepta/local/ExplicitReadOnlySession$RecoveryPermit.class': {'bytes': 1468, 'sha256': '01b66be25997e9b21d3005ee6d4f69779074218e7542c9889039691d1b0190dd'}, 'org/trillionnium/hepta/local/ExplicitReadOnlySession$Run.class': {'bytes': 20443, 'sha256': '97b998366e01ba1ff12454e212807a4a2f35eab522445e55430cbbd01bf89017'}, 'org/trillionnium/hepta/local/ExplicitReadOnlySession.class': {'bytes': 15239, 'sha256': 'af481a8c75c0c913857332bc3cb846ca0cb3a8fa18d58f738efbfc2806a5d8aa'}}, 'explicit_read_only_classes_preserved': True, 'prepared_input_overlays_preserved': True, 'prepared_input_overlay_count': 8, 'strict_abi_or_accessor_exemptions': 0, 'changed_payload_entries': ['AndroidManifest.xml', 'assets/hepta-build-identity.json', 'classes.dex'], 'unchanged_payload_entries': 51, 'added_payload_entries': 0, 'removed_payload_entries': 0, 'signed_unsigned_payloads_equal': True, 'compiled_manifest_only_version_changed': True, 'model_weights_and_native_payloads_unchanged': True, 'source_restoration_claimed': False, 'old029_async_scope_preserved': True, 'original_deadlines_and_watchdogs_preserved': True, 'exact_original_request_completion_required': True, 'discarded_monitor_is_not_policy_success': True, 'business_phone_qualified': False, 'phone_qualification_inherited_as_new_pass': False, 'new_model_or_HIA_capability_claimed': False}
++FUNCTIONAL_SCOPE_EXPECTED = {'added_class_entries': 9, 'added_classes': ['org/trillionnium/hepta/background/BackgroundDisplayBroker$ExplicitUnlaunchedProbe032.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$1.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$ApiEntry.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Probe.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup.class', 'org/trillionnium/hepta/background/RetainedProfileCleanupAttempt$ExplicitUnlaunchedWork032.class', 'org/trillionnium/hepta/local/ExplicitReadOnlyErrorEvidence.class'], 'added_methods': 28, 'added_payload_entries': 0, 'business_phone_qualified': False, 'changed_class_entries': 6, 'changed_classes': ['org/trillionnium/hepta/background/BackgroundDisplayBroker.class', 'org/trillionnium/hepta/background/ProfileDisplayCustody.class', 'org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.class', 'org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.class', 'org/trillionnium/hepta/local/ExplicitReadOnlySession$Run.class', 'org/trillionnium/hepta/local/ExplicitReadOnlySession.class'], 'changed_payload_entries': ['AndroidManifest.xml', 'assets/hepta-build-identity.json', 'classes.dex'], 'compiled_manifest_only_version_changed': True, 'main028_class_preserved': True, 'main028_sha256': '685bb49fe960db60db9e9dd3134ea476ddc6c46b94a73cdd22efc756ccc4dd16', 'model_weights_and_native_payloads_unchanged': True, 'modified_existing_methods': 11, 'new_class_method_count': 65, 'new_model_or_HIA_capability_claimed': False, 'old029_async_scope_preserved': True, 'old030_monitor_completion_preserved': True, 'old031_current_history_preserved': True, 'old_phone_owner_resolved': False, 'original_deadlines_and_watchdogs_preserved': True, 'phone_qualification_inherited_as_new_pass': False, 'prepared_input_overlay_count': 8, 'prepared_input_overlays_preserved': True, 'removed_class_entries': 0, 'removed_payload_entries': 0, 'scope': 'FUNCTIONAL_EXPLICIT_READONLY_CUSTODY_AND_ERROR_EVIDENCE', 'signed_unsigned_payloads_equal': True, 'strict_abi_or_accessor_exemptions': 0, 'unchanged_class_entries': 2824, 'unchanged_existing_methods': 367, 'unchanged_payload_entries': 51}
+ 
+ def need(ok, message):
+     if not ok:
+-        raise ValueError('FUNCTIONAL030_FACTORY_' + message)
++        raise ValueError('FUNCTIONAL032_FACTORY_' + message)
+ 
+ 
+ def encoded(value):
+@@ -107,45 +110,45 @@
+ 
+ def source_bundle(variant):
+     need(variant in ('cohort1','readygo1'),'REVIEWED_TRANSPORT_VARIANT')
+-    raw=read(ROOT/'SOURCE-INDEX.json')
++    raw=read(FROZEN_ROOT/'SOURCE-INDEX.json')
+     need(sha(raw)==SOURCE_INDEX_SHA,'FROZEN_SOURCE_INDEX')
+     index=json.loads(raw)
+     need(index['schema']=='hepta.functional030.controller-frozen-sources.v1','SOURCE_INDEX_SCHEMA')
+     base={}
+     for name,expected in index['variants'][variant].items():
+-        data=read(ROOT/'baselines'/variant/name)
++        data=read(FROZEN_ROOT/'baselines'/variant/name)
+         need(pin(data)==expected,'FROZEN_BASELINE_'+name)
+         base[name]=data
+-    gate_path=ROOT/'controller_factory_functional_gate030.py'
++    gate_path=Path('/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-gate-r1/controller_factory_functional_gate032.py')
+     gate=read(gate_path)
+-    need(pin(gate)==GATE_PIN,'FROZEN_FUNCTIONAL030_GATE')
++    need(pin(gate)==GATE_PIN,'FROZEN_FUNCTIONAL032_GATE')
+     return base,gate,gate_path
+ 
+ def closed_input(value):
+     need(type(value) is dict and set(value)==INPUT_KEYS and value['schema']==INPUT_SCHEMA,'CLOSED_INPUT')
+     need(value['variant'] in ('cohort1','readygo1'),'EXPLICIT_TRANSPORT_VARIANT')
+-    need(type(value['actual030']) is dict and set(value['actual030'])==REQUEST_KEYS,'FOUR_ACTUAL_REFS')
+-    for row in value['actual030'].values():valid_ref(row)
+-    need(short(value['actual030']['signed_apk'])==SIGNED030,'EXACT_SIGNED030_NOT_027_OR_028_OR_UNSIGNED')
++    need(type(value['actual032']) is dict and set(value['actual032'])==REQUEST_KEYS,'FOUR_ACTUAL_REFS')
++    for row in value['actual032'].values():valid_ref(row)
++    need(short(value['actual032']['signed_apk'])==SIGNED032,'EXACT_SIGNED032_NOT_027_OR_028_OR_UNSIGNED')
+     need(value['original_controller_dir']==ORIGINAL_CONTROLLER and type(value['out']) is str,'FIXED_ORIGINAL_DEPENDENCY_ROOT')
+     return value
+ 
+ def require_proof(proof):
+-    need(type(proof) is dict and proof.get('schema')=='hepta.functional030.readonly-successor-proof.v1'
++    need(type(proof) is dict and proof.get('schema')=='hepta.functional032.readonly-successor-proof.v1'
+          and proof.get('passed') is True,'ACTUAL_FUNCTIONAL_PROOF_REQUIRED')
+-    need(proof['product']=={'package':'org.trillionnium.hepta.local','version_code':568766030,
+-         'version_name':'0.568766030.0-hcsn-local-bg','apk':SIGNED030},'ACTUAL_SIGNED030_PRODUCT')
++    need(proof['product']=={'package':'org.trillionnium.hepta.local','version_code':568766032,
++         'version_name':'0.568766032.0-hcsn-local-bg','apk':SIGNED032},'ACTUAL_SIGNED032_PRODUCT')
+     need(proof['functional_scope']==FUNCTIONAL_SCOPE_EXPECTED,'EXACT_FUNCTIONAL_SCOPE_NOT_UI_ONLY')
+     need(short(proof['verification_source'])==GATE_PIN,'ACTUAL_FUNCTIONAL_GATE_SOURCE')
+     refs=proof['actual_refs']
+     need(REQUEST_KEYS <= set(refs),'ACTUAL_REFERENCE_JOIN')
+     for row in refs.values():valid_ref(row)
+-    need(short(refs['signed_apk'])==SIGNED030,'SIGNED_PRODUCT_JOIN')
++    need(short(refs['signed_apk'])==SIGNED032,'SIGNED_PRODUCT_JOIN')
+     verify=proof['signature_verification']
+-    need(verify['evidence_source']=='actual_passed_functional030_signer_signed-certificate_command'
++    need(verify['evidence_source']=='actual_passed_functional032_signer_signed-certificate_command'
+          and verify['new_verification_invocation'] is False
+          and verify['certificate_sha256']=='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5'
+-         and verify['apk_sha256']==SIGNED030['sha256'] and verify['exit_code']==0 and verify['timed_out'] is False
++         and verify['apk_sha256']==SIGNED032['sha256'] and verify['exit_code']==0 and verify['timed_out'] is False
+          and verify['sign_result_ref']==refs['sign_result'],'ORIGINAL_ACTUAL_SIGNATURE_EVIDENCE')
+     need(all(proof[n]==0 and type(proof[n]) is int for n in ('phone_operations','new_signer_invocations','new_semantic_inspector_invocations'))
+          and all(proof[n] is False for n in ('controller_created','private_key_or_credential_files_read','current_phone_idle_verified'))
+@@ -157,10 +160,10 @@
+     require_proof(proof)
+     need(sha(encoded(original))==PARENT_BINDING_SHA,'EXACT_PARENT_NATIVE_BUILD_BINDING')
+     value=copy.deepcopy(original)
+-    value['schema']='hepta.030-functional-controller-product-binding.v1'
+-    value['controller_protocol']='hepta.ordinary-owned-ui.htp316-030-functional.'+variant+'.v1'
++    value['schema']='hepta.032-functional-controller-product-binding.v1'
++    value['controller_protocol']='hepta.ordinary-owned-ui.htp316-032-functional.'+variant+'.v1'
+     value['product']=copy.deepcopy(proof['product'])
+-    value['deployment']['apk_sha256']=SIGNED030['sha256']
++    value['deployment']['apk_sha256']=SIGNED032['sha256']
+     evidence=value['build_evidence']
+     evidence['unsigned_build_result']=short(proof['actual_refs']['build_result'])
+     evidence['unsigned_build_complete']=short(proof['actual_refs']['build_complete'])
+@@ -169,9 +172,9 @@
+     verify=proof['signature_verification']
+     value['signature_verification']={k:copy.deepcopy(verify[k]) for k in ('stdout','stderr','exit_code','timed_out','apk_sha256')}
+     value['signature_verification']['tool']=short(verify['tool'])
+-    value['functional_successor']={'schema':'hepta.030-functional-native-inheritance.v1',
++    value['functional_successor']={'schema':'hepta.032-functional-native-inheritance.v1',
+         'parent_native_product':copy.deepcopy(original['product']),'parent_binding_sha256':PARENT_BINDING_SHA,
+-        'parent028_apk':PARENT028,'parent029_apk':PARENT029,'native_build_evidence_is_inherited':True,'proof':copy.deepcopy(proof)}
++        'parent028_apk':PARENT028,'parent029_apk':PARENT029,'parent030_apk':PARENT030,'build_parent031_apk':BUILD_PARENT031,'native_build_evidence_is_inherited':True,'proof':copy.deepcopy(proof)}
+     return value
+ 
+ HARD_LOCK_HELPER='''INSTRUMENTATION_UNKNOWN_CLEANUP = Path('/home/qq/hepta-razr-d1b5e200-npu-groups-r1/INSTRUMENTATION-UNKNOWN-CLEANUP.json')
+@@ -186,22 +189,22 @@
+ 
+ '''
+ 
+-FUNCTIONAL_SUCCESSOR_VALIDATOR = "\ndef require_functional_successor(value):\n    successor=value['functional_successor']\n    need(type(successor) is dict and set(successor)=={'schema','parent_native_product','parent_binding_sha256',\n         'parent028_apk','parent029_apk','native_build_evidence_is_inherited','proof'}\n         and successor['schema']=='hepta.030-functional-native-inheritance.v1'\n         and successor['parent_binding_sha256']=='40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835'\n         and successor['native_build_evidence_is_inherited'] is True,'EXACT_FUNCTIONAL_SUCCESSOR')\n    need(successor['parent_native_product']=={'package':APP_PACKAGE,'version_code':568766027,\n         'version_name':'0.568766027.0-hcsn-local-bg','apk':{'bytes':110207648,\n         'sha256':'7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50'}}\n         and successor['parent028_apk']=={'bytes':110207648,\n         'sha256':'dd2848d9c394215dfc5b36f700cd287d63047f77d4f6b2959fbffd125a15d6c8'}\n         and successor['parent029_apk']=={'bytes': 110207648, 'sha256': '6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'},'EXACT_PARENT_LINEAGE')\n    proof=successor['proof']\n    need(hashlib.sha256(encoded(proof)).hexdigest()=='__PROOF_SHA__'\n         and proof['schema']=='hepta.functional030.readonly-successor-proof.v1' and proof['passed'] is True,\n         'FROZEN_ACTUAL_FUNCTIONAL_PACKAGE_PROOF')\n    need(proof['product']==value['product'] and proof['functional_scope']['scope']=='FUNCTIONAL_EXACT_COMPLETED_RPC_MONITOR_DISCARD'\n         and value['product']['apk']=={'bytes': 110211744, 'sha256': 'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'},'ACTUAL_FUNCTIONAL030_PRODUCT')\n    def short_ref(ref):\n        need(type(ref) is dict and set(ref)=={'path','bytes','sha256'}\n             and type(ref['path']) is str and ref['path'].startswith('/'),'ABSOLUTE_ACTUAL_REFERENCE')\n        return pin({key:ref[key] for key in ('bytes','sha256')})\n    refs=proof['actual_refs'];evidence=value['build_evidence'];verify=proof['signature_verification']\n    need(short_ref(refs['signed_apk'])==value['product']['apk']\n         and short_ref(refs['build_result'])==evidence['unsigned_build_result']\n         and short_ref(refs['build_complete'])==evidence['unsigned_build_complete']\n         and short_ref(proof['payload_manifest_pin'])==evidence['signed_apk_payloads'],'ACTUAL030_EVIDENCE_JOIN')\n    identity=proof['build_identity_pin']\n    need(set(identity)=={'entry','bytes','sha256'} and identity['entry']=='assets/hepta-build-identity.json'\n         and pin({k:identity[k] for k in ('bytes','sha256')})==evidence['build_identity'],'FUNCTIONAL_BUILD_IDENTITY')\n    need(all(verify[k]==value['signature_verification'][k] for k in ('stdout','stderr','exit_code','timed_out','apk_sha256'))\n         and short_ref(verify['tool'])==value['signature_verification']['tool'],'EXACT_ORIGINAL_SIGNATURE_EVIDENCE')\n\n"
++FUNCTIONAL_SUCCESSOR_VALIDATOR = "\ndef require_functional_successor(value):\n    successor=value['functional_successor']\n    need(type(successor) is dict and set(successor)=={'schema','parent_native_product','parent_binding_sha256',\n         'parent028_apk','parent029_apk','parent030_apk','build_parent031_apk','native_build_evidence_is_inherited','proof'}\n         and successor['schema']=='hepta.032-functional-native-inheritance.v1'\n         and successor['parent_binding_sha256']=='40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835'\n         and successor['native_build_evidence_is_inherited'] is True,'EXACT_FUNCTIONAL_SUCCESSOR')\n    need(successor['parent_native_product']=={'package':APP_PACKAGE,'version_code':568766027,\n         'version_name':'0.568766027.0-hcsn-local-bg','apk':{'bytes':110207648,\n         'sha256':'7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50'}}\n         and successor['parent028_apk']=={'bytes':110207648,\n         'sha256':'dd2848d9c394215dfc5b36f700cd287d63047f77d4f6b2959fbffd125a15d6c8'}\n         and successor['parent029_apk']=={'bytes': 110207648, 'sha256': '6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'}\n         and successor['parent030_apk']=={'bytes': 110211744, 'sha256': 'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'}\n         and successor['build_parent031_apk']=={'bytes': 110215840, 'sha256': 'bfae992185e38318809f70cf5a29f9c5eefe6339e4ca6df7c204858a8da7f6da'},'EXACT_PARENT_LINEAGE')\n    proof=successor['proof']\n    need(hashlib.sha256(encoded(proof)).hexdigest()=='__PROOF_SHA__'\n         and proof['schema']=='hepta.functional032.readonly-successor-proof.v1' and proof['passed'] is True,\n         'FROZEN_ACTUAL_FUNCTIONAL_PACKAGE_PROOF')\n    need(proof['product']==value['product'] and proof['functional_scope']['scope']=='FUNCTIONAL_EXPLICIT_READONLY_CUSTODY_AND_ERROR_EVIDENCE'\n         and value['product']['apk']=={'bytes': 110232224, 'sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'},'ACTUAL_FUNCTIONAL032_PRODUCT')\n    def short_ref(ref):\n        need(type(ref) is dict and set(ref)=={'path','bytes','sha256'}\n             and type(ref['path']) is str and ref['path'].startswith('/'),'ABSOLUTE_ACTUAL_REFERENCE')\n        return pin({key:ref[key] for key in ('bytes','sha256')})\n    refs=proof['actual_refs'];evidence=value['build_evidence'];verify=proof['signature_verification']\n    need(short_ref(refs['signed_apk'])==value['product']['apk']\n         and short_ref(refs['build_result'])==evidence['unsigned_build_result']\n         and short_ref(refs['build_complete'])==evidence['unsigned_build_complete']\n         and short_ref(proof['payload_manifest_pin'])==evidence['signed_apk_payloads'],'ACTUAL032_EVIDENCE_JOIN')\n    identity=proof['build_identity_pin']\n    need(set(identity)=={'entry','bytes','sha256'} and identity['entry']=='assets/hepta-build-identity.json'\n         and pin({k:identity[k] for k in ('bytes','sha256')})==evidence['build_identity'],'FUNCTIONAL_BUILD_IDENTITY')\n    need(all(verify[k]==value['signature_verification'][k] for k in ('stdout','stderr','exit_code','timed_out','apk_sha256'))\n         and short_ref(verify['tool'])==value['signature_verification']['tool'],'EXACT_ORIGINAL_SIGNATURE_EVIDENCE')\n\n"
+ 
+ def render_sources(base, proof, variant, guard_path):
+     """Return source bytes only. It cannot create or run a controller."""
+     original = literal(base[DRIVER], 'HTP316_BUILD_BINDING')
+     binding = make_binding(original, proof, variant)
+     digest = sha(encoded(binding))
+-    product = {'version_code': 568766030, 'version_name': '0.568766030.0-hcsn-local-bg',
++    product = {'version_code': 568766032, 'version_name': '0.568766032.0-hcsn-local-bg',
+                'apk_sha256': proof['product']['apk']['sha256']}
+-    protocol = 'hepta.ordinary-owned-ui.edit1gpu-030-functional.' + variant + '.v1'
+-    route = 'hepta.edit1gpu.jd-ctrip-030-functional-' + variant + '-evidence-route.v1'
+-    start_protocol = 'hepta.ordinary-start-attempt-edit1gpu-030-functional.' + variant + '.v1'
++    protocol = 'hepta.ordinary-owned-ui.edit1gpu-032-functional.' + variant + '.v1'
++    route = 'hepta.edit1gpu.jd-ctrip-032-functional-' + variant + '-evidence-route.v1'
++    start_protocol = 'hepta.ordinary-start-attempt-edit1gpu-032-functional.' + variant + '.v1'
+     outputs = {name: raw for name, raw in base.items() if name not in RENAMES and name != DRIVER}
+     text = base['htp316_controller_support.py'].decode()
+     for name, value in {'PROTOCOL': binding['controller_protocol'], 'BINDING_SCHEMA': binding['schema'],
+-        'VERSION_CODE': 568766030, 'VERSION_NAME': product['version_name']}.items():
++        'VERSION_CODE': 568766032, 'VERSION_NAME': product['version_name']}.items():
+         text = constant(text, name, value)
+     text = replace_once(text, '"business_success_claimed"}', '"business_success_claimed", "functional_successor"}')
+     text = replace_once(text, '    return value\n\n\ndef product(', '    require_functional_successor(value)\n    return value\n\n' + FUNCTIONAL_SUCCESSOR_VALIDATOR.replace('__PROOF_SHA__', sha(encoded(proof))) + '\ndef product(')
+@@ -209,10 +212,10 @@
+     text = base['ordinary_activation_consumer027.py'].decode()
+     text = constant(text, 'APK_SHA', product['apk_sha256'])
+     text = replace_once(text, "VERSION_CODE, VERSION_NAME = 568766027, '0.568766027.0-hcsn-local-bg'",
+-                        "VERSION_CODE, VERSION_NAME = 568766030, '0.568766030.0-hcsn-local-bg'")
++                        "VERSION_CODE, VERSION_NAME = 568766032, '0.568766032.0-hcsn-local-bg'")
+     outputs[RENAMES['ordinary_activation_consumer027.py']] = text.encode()
+     text = base['ordinary_start_refusal027_edit1gpu.py'].decode()
+-    for name, value in {'PROTOCOL': start_protocol, 'PRODUCT_VERSION': 568766030, 'PRODUCT_NAME': product['version_name']}.items():
++    for name, value in {'PROTOCOL': start_protocol, 'PRODUCT_VERSION': 568766032, 'PRODUCT_NAME': product['version_name']}.items():
+         text = constant(text, name, value)
+     outputs[RENAMES['ordinary_start_refusal027_edit1gpu.py']] = text.encode()
+     text = base['edit1gpu027_scope.py'].decode()
+@@ -234,17 +237,17 @@
+         'START_REFUSAL_PIN': pin(outputs[RENAMES['ordinary_start_refusal027_edit1gpu.py']])}
+     for name, value in values.items():
+         text = constant(text, name, value)
+-    text = replace_once(text, 'args.version_code == 568766027', 'args.version_code == 568766030')
+-    for old, new in [('0\\\\.568766027\\\\.0\\\\-hcsn\\\\-local\\\\-bg', '0\\\\.568766030\\\\.0\\\\-hcsn\\\\-local\\\\-bg')]:
++    text = replace_once(text, 'args.version_code == 568766027', 'args.version_code == 568766032')
++    for old, new in [('0\\\\.568766027\\\\.0\\\\-hcsn\\\\-local\\\\-bg', '0\\\\.568766032\\\\.0\\\\-hcsn\\\\-local\\\\-bg')]:
+         need(text.count(old) == 2, 'EXACT_TWO_MAIN_VERSION_NAME_CHECKS')
+         text = text.replace(old, new)
+-    text = replace_once(text, 'exact explicit 027 product version required', 'exact explicit 030 functional product version required')
+-    text = replace_once(text, '027 edit1 GPU requires a new ordinary Main virtual display', '030 functional edit1 GPU requires a new ordinary Main virtual display')
++    text = replace_once(text, 'exact explicit 027 product version required', 'exact explicit 032 functional product version required')
++    text = replace_once(text, '027 edit1 GPU requires a new ordinary Main virtual display', '032 functional edit1 GPU requires a new ordinary Main virtual display')
+     text = replace_once(text, '    def lock_check(self):\n', '    def lock_check(self):\n        require_instrumentation_cleanup_known()\n')
+     text = replace_once(text, '\n\nclass Phone:\n', '\n\n' + HARD_LOCK_HELPER + '\nclass Phone:\n')
+     outputs[NEW_DRIVER] = text.encode()
+     audit = preservation(base, outputs)
+-    support = module(outputs[RENAMES['htp316_controller_support.py']], ROOT / RENAMES['htp316_controller_support.py'], 'functional030_support_check')
++    support = module(outputs[RENAMES['htp316_controller_support.py']], ROOT / RENAMES['htp316_controller_support.py'], 'functional032_support_check')
+     support.binding(binding, digest)
+     for name, raw in outputs.items():
+         compile(raw, name, 'exec')
+@@ -265,7 +268,7 @@
+                 normalized = replace_once(normalized, '        require_instrumentation_cleanup_known()\n', '')
+             for before, after in RENAMES.items():
+                 normalized = normalized.replace(repr(after), repr(before))
+-            normalized = normalized.replace('568766030', '568766027').replace('030 functional', '027')
++            normalized = normalized.replace('568766032', '568766027').replace('032 functional', '027')
+             need(normalized == old[name], 'BEYOND_IDENTITY_OR_FILENAME_CHANGE_' + name)
+             changes.append(name)
+     dependencies = {}
+@@ -285,7 +288,7 @@
+         if name == 'Phone.lock_check':
+             normalized = replace_once(normalized, '        require_instrumentation_cleanup_known()\n', '')
+         need(name in old and old[name] == normalized, 'ORIGINAL_CRITICAL_GUARD_' + name)
+-    return {'schema': 'hepta.functional030.controller-source-preservation.v1', 'passed': True,
++    return {'schema': 'hepta.functional032.controller-source-preservation.v1', 'passed': True,
+         'driver_function_count': len(old), 'identity_or_filename_only_changes': changes,
+         'required_original_guard_functions': required, 'added_guard': 'INSTRUMENTATION_UNKNOWN_CLEANUP_HARD_LOCK',
+         'added_guard_location': 'Phone.lock_check before its unchanged original body', 'dependencies': dependencies,
+@@ -323,7 +326,7 @@
+ def output_path(value):
+     out = Path(value['out'])
+     protected = [ROOT, Path(value['original_controller_dir'])]
+-    protected += [Path(ref['path']) for ref in value['actual030'].values()]
++    protected += [Path(ref['path']) for ref in value['actual032'].values()]
+     need(out.is_absolute() and out.resolve() == out and not out.exists() and out.parent.is_dir(),
+          'NEW_CANONICAL_OUTPUT_DIRECTORY')
+     need(all(out != p and out not in p.parents and p not in out.parents for p in protected),
+@@ -347,8 +350,8 @@
+     closed_input(value)
+     out = output_path(value)
+     base, gate_raw, gate_path = source_bundle(value['variant'])
+-    gate = module(gate_raw, gate_path, 'actual_functional030_readonly_gate')
+-    proof = gate.verify_actual030(value['actual030'])
++    gate = module(gate_raw, gate_path, 'actual_functional032_readonly_gate')
++    proof = gate.verify_actual032(value['actual032'])
+     outputs, binding, audit = render_sources(base, proof, value['variant'], out / 'controller/deps/admission/CURRENT_DOMAIN_GUARD.py')
+     observed, native = dependency_closure(base, Path(value['original_controller_dir']), outputs)
+     need(read(gate_path) == gate_raw, 'GATE_CHANGED_AFTER_VERIFICATION')
+@@ -365,7 +368,7 @@
+     files += [write(out, name, raw) for name, raw in sorted(native.items())]
+     (out / 'controller/sessions').mkdir(mode=0o700)
+     files.append(write(out, 'PRODUCT-BINDING.json', encoded(binding)))
+-    files.append(write(out, 'ACTUAL030-PACKAGE-PROOF.json', encoded(proof)))
++    files.append(write(out, 'ACTUAL032-PACKAGE-PROOF.json', encoded(proof)))
+     files.append(write(out, 'SOURCE-PRESERVATION.json', encoded(audit)))
+     files.append(write(out, 'FACTORY-INPUT.private.json', encoded(value)))
+     for before, after in {DRIVER: NEW_DRIVER, **RENAMES}.items():
+@@ -374,7 +377,7 @@
+         files.append(write(out, 'diffs/' + after + '.patch', diff.encode()))
+     recheck(observed)
+     report = {'schema': SCHEMA, 'passed': True, 'factory_input': input_ref,
+-        'variant': value['variant'], 'actual_signed030_apk': value['actual030']['signed_apk'],
++        'variant': value['variant'], 'actual_signed032_apk': value['actual032']['signed_apk'],
+         'product_binding_sha256': sha(encoded(binding)), 'controller_protocol': literal(outputs[NEW_DRIVER], 'CONTROLLER_PROTOCOL'),
+         'controller_entry': {'path': str(out / 'controller' / NEW_DRIVER), **pin(outputs[NEW_DRIVER])},
+         'files': files, 'copied_original_dependencies': [{'path': path, **p} for path, p in sorted(observed.items())],
+@@ -410,7 +413,7 @@
+         input_ref = {'path': str(args.input), **pin(raw)}
+         if args.check_only:
+             report = {'schema': SCHEMA + '.preflight', 'passed': True, 'factory_input': input_ref,
+-                'actual_signed030_apk': value['actual030']['signed_apk'], 'variant': value['variant'],
++                'actual_signed032_apk': value['actual032']['signed_apk'], 'variant': value['variant'],
+                 'phone_operations': 0, 'output_created': False, 'business_success_claimed': False}
+         else:
+             report = create(value, prepared, input_ref)

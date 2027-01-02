@@ -1,0 +1,161 @@
+{
+  "build_or_runtime_qualification": false,
+  "checked_changed_existing_classes": [
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1.class",
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$2.class",
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Reader.class",
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result.class",
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State.class",
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnNoteProposal$Proposal.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnNoteProposal$Request.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnNoteProposal.class",
+    "org/trillionnium/hepta/local/GeneralAppLeasedStemState.class",
+    "org/trillionnium/hepta/local/GeneralAppSession.class",
+    "org/trillionnium/hepta/local/HcsnBackendPresentation.class",
+    "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$1.class",
+    "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$2.class",
+    "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$3.class",
+    "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$Binding.class",
+    "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter.class",
+    "org/trillionnium/hepta/local/HcsnNpuBackendPicker.class",
+    "org/trillionnium/hepta/local/HcsnQnnAppArtifacts.class",
+    "org/trillionnium/hepta/local/LeasedStemOwnedTrace.class",
+    "org/trillionnium/hepta/local/LeasedStemPhoneConfig.class",
+    "org/trillionnium/hepta/local/LeasedStemStartAssets.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$1.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$2.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$3.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$4.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$BenchmarkSlot.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$ExternalRunLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RecoveryBarrier.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$RecoveryReservation.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$ServiceTaskLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$SettingsMemoryCheck.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$SettingsReservation.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$TaskExternalLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine$TaskResidentLease.class",
+    "org/trillionnium/hepta/local/LocalModelEngine.class",
+    "org/trillionnium/hepta/local/LocalRuntimeConfig.class",
+    "org/trillionnium/hepta/local/ModelProfile.class",
+    "org/trillionnium/hepta/local/RuntimeConfigTransaction.class"
+  ],
+  "deleted_classes": [],
+  "exemptions": [],
+  "failure_class_count": 2,
+  "failures": [
+    {
+      "class": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$2.class",
+      "errors": [
+        {
+          "kind": "methods",
+          "lost_nonprivate": [
+            {
+              "access": 2048,
+              "descriptor": "([D)V",
+              "name": "<init>"
+            }
+          ],
+          "new_members": [
+            {
+              "access": 2048,
+              "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;[DJ)V",
+              "name": "<init>"
+            },
+            {
+              "access": 2049,
+              "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+              "name": "create"
+            }
+          ]
+        }
+      ],
+      "new_sha256": "6a9e8824809db1486d739dd3294534430e8e99b14ea8d0de600e4ee16e2a750d",
+      "old_sha256": "a11459ca91e7b25ac404bbf944ca9d452a78413555855d613b11c41afd94ee3c"
+    },
+    {
+      "class": "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$3.class",
+      "errors": [
+        {
+          "kind": "header",
+          "new": {
+            "access": 32,
+            "interfaces": [
+              "org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense$TaskScope"
+            ],
+            "major": 52,
+            "name": "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$3",
+            "superclass": "java/lang/Object"
+          },
+          "old": {
+            "access": 32,
+            "interfaces": [
+              "org/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuBusinessProvider$CurrentTask"
+            ],
+            "major": 52,
+            "name": "org/trillionnium/hepta/local/HcsnLocalInferenceAdapter$3",
+            "superclass": "java/lang/Object"
+          }
+        },
+        {
+          "kind": "methods",
+          "lost_nonprivate": [
+            {
+              "access": 1,
+              "descriptor": "()Lorg/trillionnium/hepta/hcsn/hia/HiaCheckedRetireDrainNpuBusinessProvider$RuntimeIdentity;",
+              "name": "runtimeIdentity"
+            },
+            {
+              "access": 1,
+              "descriptor": "()Ljava/lang/String;",
+              "name": "boundTaskId"
+            }
+          ],
+          "new_members": [
+            {
+              "access": 0,
+              "descriptor": "(Lorg/trillionnium/hepta/local/HcsnLocalInferenceAdapter;Lorg/trillionnium/hepta/local/HcsnLocalInferenceAdapter$Binding;Lorg/trillionnium/hepta/local/LocalInference$CurrentTask;)V",
+              "name": "<init>"
+            },
+            {
+              "access": 1,
+              "descriptor": "()Ljava/lang/String;",
+              "name": "taskId"
+            },
+            {
+              "access": 1,
+              "descriptor": "()Ljava/lang/String;",
+              "name": "workerGeneration"
+            },
+            {
+              "access": 1,
+              "descriptor": "()Ljava/lang/String;",
+              "name": "runtimeBindingSha256"
+            },
+            {
+              "access": 1,
+              "descriptor": "()J",
+              "name": "taskDeadlineElapsedMillis"
+            },
+            {
+              "access": 1,
+              "descriptor": "(J)V",
+              "name": "requireCurrent"
+            }
+          ]
+        }
+      ],
+      "new_sha256": "0307a4c9ced84097c5e172c1a641d287a33e9397ca3a414796debe6b4e1b1c63",
+      "old_sha256": "3b2e1c3f381d673a492686d96175a666ab2d0681e5868c54aac3a09f794b6143"
+    }
+  ],
+  "original_gate_changed": false,
+  "phone_operations": 0,
+  "plan": {
+    "bytes": 1420,
+    "sha256": "174863a951fe7bf0e8fe1fea9355ac06961ad7888fa93b62adfbdcda2ee27ba0"
+  },
+  "schema": "hepta.actual-r4-full-abi-enumeration.v1",
+  "scope": "HOST_READ_ONLY_DIAGNOSTIC"
+}

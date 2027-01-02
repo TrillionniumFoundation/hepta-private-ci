@@ -1,0 +1,22 @@
+--- r3/qualification_contract.py
++++ r4/qualification_contract.py
+@@ -4,6 +4,7 @@
+ from operator_common import need,checked,PKG,TEST
+ from recovery_protocol import SELF,TEST_SHA,decode as _decode
+ from dual_root_contract import host_alias_contract
++from release_contract import validate_latest_release
+ ROOT=Path('/home/qq/hepta-razr-d1b5e200-npu-groups-r1')
+ MAIN='ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'
+ OLD_MAIN='6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'
+@@ -40,10 +41,7 @@
+   need(transition[k] is False,'actual030 install mutation: '+k)
+  need(transition['signed_apk']['sha256']==MAIN,'exact main030 signed identity');checked(transition['signed_apk'])
+  released=decode(checked(cfg['latest_release']))
+- need(released['released'] is True and released['status']=='OWN_HELPER_DISPLAY_TASK_ABSENCE_VERIFIED' and
+-  released['physical_change_latched'] is False and released['apk_sha256']==MAIN and released['phone_boot']==cfg['phone_boot'],'latest actual030 released helper')
+- last=released['general_last_observation']
+- need(last['active'] is False and last['cleanup_known'] is True,'latest actual030 business idle with known cleanup')
++ validate_latest_release(released,cfg)
+  need(cfg['native_build']['sha256']==BUILD_SHA,'actual same-owner r6 native build')
+  build=decode(checked(cfg['native_build']));need(build['passed'] is True,'r6 build passed')
+  outputs={x['mode']:x for x in build['outputs']if x.get('mode')in SELF}

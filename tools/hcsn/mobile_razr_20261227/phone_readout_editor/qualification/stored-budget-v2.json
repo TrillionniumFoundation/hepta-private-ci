@@ -1,0 +1,94 @@
+{
+  "business_adoption_allowed": false,
+  "errors": 0,
+  "executable": "/usr/bin/python3",
+  "failures": 0,
+  "frozen_source_commit_unchanged": true,
+  "input_source_commit": "2f047925b7ca40da8a64f6ca644496f5241974be",
+  "new316_training_qualified": false,
+  "numpy": "2.4.1",
+  "old_qualification_rewritten": false,
+  "passed": true,
+  "phone_operations": 0,
+  "python": "3.14.4",
+  "real_device_data_used": false,
+  "schema": "hepta.phone-stem.stored-f32-budget-qualification.v2",
+  "skipped": 0,
+  "source_files": [
+    {
+      "bytes": 6638,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/source/checked_edit.py",
+      "sha256": "a4ca599fe6787edd116256ad67a7a6b5918706d290c669d8070682ffcd794824"
+    },
+    {
+      "bytes": 12248,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/source/masked_readout.py",
+      "sha256": "39919c5be52324cc6e77d387b05cebf3f2bed6bf9b7ea7646b2972c3e6e87f0c"
+    },
+    {
+      "bytes": 6289,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/tools/propose_edit.py",
+      "sha256": "3127afa524a048a64706f48428b810c8354a64c88550284f8ee821f7f53ed555"
+    },
+    {
+      "bytes": 6436,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/tests/test_cli.py",
+      "sha256": "107713b326b3ed499ecd47e09f58e112148124adc0512f1e98e1bbbe33e48d03"
+    },
+    {
+      "bytes": 8186,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/tests/test_multi_example_edit.py",
+      "sha256": "695db599b10f007c49d67572795881ea749e0d0a9cf92dfb6f4dab34fd0197e2"
+    },
+    {
+      "bytes": 3466,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/tests/test_stored_budget.py",
+      "sha256": "5a68b6c0368f1338e6ad9b841b18327347ffc70eec0e050922b07b8808ad2d0a"
+    },
+    {
+      "bytes": 13,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/requirements.txt",
+      "sha256": "223e707367991159ca079d2ba375cc2bb7b0eae8e8be7ed837b76b0985ec5182"
+    },
+    {
+      "bytes": 1953,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/qualify_budget.py",
+      "sha256": "7992806e85f2a4c5f8b62cc02223064b525d5ad471a39f50d667cb0f4f63bfc2"
+    }
+  ],
+  "tests_log": {
+    "bytes": 4076,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/qualification/stored-budget-v2.tests.txt",
+    "sha256": "6720f9328be07473d900adf7f8ce8ea093e19048823520913a3c1435b3a7605f"
+  },
+  "tests_run": 27,
+  "unique_test_ids": [
+    "test_cli.CommandLine.test_accepted_creates_distinct_candidate_and_bound_report",
+    "test_cli.CommandLine.test_duplicate_json_keys_rejected",
+    "test_cli.CommandLine.test_existing_candidate_is_never_overwritten",
+    "test_cli.CommandLine.test_existing_report_creates_no_candidate",
+    "test_cli.CommandLine.test_frozen_request_and_original_sha_are_verified",
+    "test_cli.CommandLine.test_original_cannot_be_selected_as_output",
+    "test_cli.CommandLine.test_published_candidate_reported_when_temp_cleanup_loses_permission",
+    "test_cli.CommandLine.test_rejected_heldout_writes_report_without_candidate",
+    "test_multi_example_edit.MultiExampleEdit.test_duplicate_consistent_targets_are_admitted_at_rank_one",
+    "test_multi_example_edit.MultiExampleEdit.test_f32_protection_rechecked_after_rounding",
+    "test_multi_example_edit.MultiExampleEdit.test_frozen_one_two_target_bytes_unchanged",
+    "test_multi_example_edit.MultiExampleEdit.test_heldout_action_failure_is_not_fit_data",
+    "test_multi_example_edit.MultiExampleEdit.test_heldout_score_protection_can_veto_a_good_fit",
+    "test_multi_example_edit.MultiExampleEdit.test_inconsistent_positive_targets_retain_exact_original",
+    "test_multi_example_edit.MultiExampleEdit.test_invalid_masks_and_nonfinite_inputs_preserve_source",
+    "test_multi_example_edit.MultiExampleEdit.test_more_targets_than_free_columns_use_bounded_svd",
+    "test_multi_example_edit.MultiExampleEdit.test_overlap_and_absent_validation_reject_before_solving",
+    "test_multi_example_edit.MultiExampleEdit.test_protection_capacity_exhaustion_preserves_source",
+    "test_multi_example_edit.MultiExampleEdit.test_protection_collision_rejects_without_leaking_candidate",
+    "test_multi_example_edit.MultiExampleEdit.test_svd_delta_matches_independent_augmented_least_squares",
+    "test_multi_example_edit.MultiExampleEdit.test_three_targets_change_real_stored_bytes_and_retain_other_heads",
+    "test_multi_example_edit.MultiExampleEdit.test_unrepresentable_f32_candidate_preserves_source",
+    "test_stored_budget.StoredBudgetCLI.test_absent_budget_is_not_an_unbounded_default",
+    "test_stored_budget.StoredBudgetCLI.test_over_budget_rejects_without_creating_candidate",
+    "test_stored_budget.StoredByteBudget.test_exact_stored_boundary_is_accepted_and_read_back",
+    "test_stored_budget.StoredByteBudget.test_invalid_or_nonpositive_budget_preserves_original",
+    "test_stored_budget.StoredByteBudget.test_rounding_up_cannot_escape_frozen_stored_budget"
+  ]
+}

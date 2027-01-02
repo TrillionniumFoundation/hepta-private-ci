@@ -1,0 +1,48 @@
+--- original/qualify_host.py
++++ fixture-suite/qualify_host.py
+@@ -34,7 +34,7 @@
+     installed = c.Deployment(*(hashlib.sha256(("HOST_ONLY_" + name).encode()).hexdigest()
+                                for name in ("apk", "jni", "manifest")), 10481, "org.trillionnium.hepta")
+     binding = {"task_id": "1" * 32, "runtime_generation": "3" * 32, "runtime_config_sha256": "4" * 64,
+-               "owner_sha256": "5" * 64, "display_id": 1039, "generation": "6" * 32,
++               "owner_sha256": "5" * 64, "display_id": 1039, "generation": "66666666-6666-4666-8666-666666666666",
+                "original_work_deadline": 5000}
+     runtime = {"schema": c.BINDING_SCHEMA, "task_id": binding["task_id"], "worker_generation": "2" * 32,
+                "runtime_generation": binding["runtime_generation"], "runtime_config_sha256": binding["runtime_config_sha256"],
+@@ -212,6 +212,11 @@
+     parsed, rt_sha = c.runtime_binding(value["runtime_raw"], value["binding"], "2" * 32, value["installed"])
+     assert parsed == value["runtime"] and rt_sha == value["runtime_sha"]
+     passed("runtime_binding_uses_independent_deployment_pins", {"scope": "HOST_FIXTURE_ONLY", "actual_installation_verified": False})
++    wrong_kind_binding = dict(value["binding"], generation="6" * 32)
++    wrong_kind_runtime = dict(value["runtime"], background_generation="6" * 32,
++                              display_lease_sha256=c.display_lease_sha(wrong_kind_binding))
++    reject("background_generation_requires_uuid_even_when_fields_match", lambda: c.runtime_binding(
++        wire(wrong_kind_runtime), wrong_kind_binding, "2" * 32, value["installed"]))
+     state = {"controller_evidence_route": c.ROUTE, "selection_mode": "general", "expected_profile": c.PROFILE,
+              "expected_compute": "npu", "target_package": c.PACKAGE, "target_user": 10}
+     assert c.selected(state)
+@@ -247,19 +252,19 @@
+     cleanup_state = {"general_task_id": "1" * 32, "instruction": "HOST_FIXTURE_ONLY",
+                      "instruction_sha256": c.text_sha("HOST_FIXTURE_ONLY"),
+                      "start_settings": {"files": {"runtime": {"sha256": "4" * 64}}}}
+-    cleanup_identity = {"generation": "6" * 32, "display_id": 1039,
+-                        "target": {"package": c.PACKAGE, "user": 10, "uid": 1010421, "wire_bytes_sha256": "b" * 64},
+-                        "raw_journal": {"authorization_sha256": "c" * 64, "expires_elapsed_ms": 35000}}
++    cleanup_identity = {"generation": "66666666-6666-4666-8666-666666666666", "display_id": 1039,
++                        "target": {"package": c.PACKAGE, "user": 10, "uid": 1010421, "wire_bytes_sha256": "b" * 64}}
++    cleanup_journal = {"authorization_sha256": "c" * 64, "expires_elapsed_ms": 35000}
+     cleanup_owner = {"runtime_generation": "3" * 32, "runtime_config_sha256": "4" * 64}
+     cleanup_terminal = {"runtime_generation": "3" * 32}
+-    cleanup_binding = {"task_id": "1" * 32, "generation": "6" * 32,
++    cleanup_binding = {"task_id": "1" * 32, "generation": "66666666-6666-4666-8666-666666666666",
+         "owner_sha256": cleanup_state["instruction_sha256"], "target_sha256": "b" * 64,
+         "authorization_sha256": "c" * 64, "owner_uid": 10481, "target_user": 10,
+         "target_uid": 1010421, "target_package": c.PACKAGE, "display_id": 1039,
+         "runtime_generation": "3" * 32, "runtime_config_sha256": "4" * 64,
+         "original_work_deadline": 5000, "serialized_binding_grants_authority": False}
+     def cleanup_check(binding):
+-        return workflow.validate_cleanup_binding(binding, cleanup_identity, cleanup_owner, cleanup_terminal, cleanup_state)
++        return workflow.validate_cleanup_binding(binding, cleanup_identity, cleanup_owner, cleanup_terminal, cleanup_state, cleanup_journal)
+     assert cleanup_check(cleanup_binding) is None
+     passed("cleanup_only_uses_same_independent_controller_anchors", {"scope": "HOST_FIXTURE_ONLY"})
+     for field in ("owner_sha256", "target_sha256", "runtime_config_sha256"):

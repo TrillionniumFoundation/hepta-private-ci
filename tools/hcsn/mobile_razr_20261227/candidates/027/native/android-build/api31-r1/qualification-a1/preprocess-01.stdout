@@ -1,0 +1,4 @@
+_Static_assert(sizeof(void*)==8, "AArch64 pointers");
+_Static_assert(sizeof(jint)==4 && sizeof(jlong)==8, "JNI integer ABI");
+_Static_assert(sizeof(jfloat)==4 && sizeof(jdouble)==8, "JNI floating ABI");
+_Static_assert(sizeof(jchar)==2 && sizeof(jboolean)==1, "JNI UTF16/boolean ABI");

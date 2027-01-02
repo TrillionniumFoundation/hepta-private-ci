@@ -1,0 +1,68 @@
+{
+  "builder_executed": true,
+  "build_passed": true,
+  "host_qualification_passed": true,
+  "device_execution": false,
+  "compiled_artifacts": [
+    {
+      "bytes": 1221016,
+      "sha256": "cb8c1bcf540b85243aae70d4a56b66813bc36de7314cb687704e0660e7fc1159",
+      "filename": "libHeptaFp32Htp.so"
+    },
+    {
+      "bytes": 249808,
+      "sha256": "385f3347d0360d023cfccd291d876df4beded6d7920e8ecc39714bc27bf38a42",
+      "filename": "libHeptaFp32Prepare.so"
+    },
+    {
+      "bytes": 229568,
+      "sha256": "38b957b70ba5dc5d69267e16c89b4c61dfe04fd79a58c3166bd587193260fb68",
+      "filename": "hepta_custom_scalar_fp32_numeric_probe"
+    },
+    {
+      "bytes": 249,
+      "sha256": "7f877b930a4bd42cd626a9d888a3e3dbbc2aded59f1bb74c234748beb3bffee7",
+      "filename": "custom_package_pins.h"
+    }
+  ],
+  "host_result": {
+    "fixture": {
+      "schema": "hepta.custom-scalar.host-fixture.v1",
+      "passed": true,
+      "host_only": true,
+      "qnn_runtime_calls": 0,
+      "device_execution": false,
+      "events": 1344,
+      "dense_calls": 14784,
+      "state_values": 316,
+      "checked_scalars": 595392,
+      "violations": 0,
+      "atol": 3e-05,
+      "rtol": 3e-05,
+      "exact_cursor_clock_receipt": true,
+      "fixtures_unchanged": true,
+      "max_abs_errors": [
+        7.524128564639909e-08,
+        4.680712675231291e-07,
+        4.044109704892662e-07,
+        5.601188952653047e-07
+      ]
+    },
+    "graph": {
+      "schema": "hepta.custom-scalar.host-graph-contract.v1",
+      "passed": true,
+      "host_assertions": 3434,
+      "actual_qnn_runtime_loaded": false,
+      "actual_htp_executed": false,
+      "synthetic_profile_only": true,
+      "rank4_geometry": true,
+      "dense_weight_input_bias_order": true,
+      "affine_fp16_and_fma_negatives": true,
+      "unwritten_output_rejected": true,
+      "same_deadline_enforced": true,
+      "partial_context_cleanup_checked": true
+    },
+    "actual_qnn_runtime_loaded": false,
+    "actual_htp_executed": false
+  }
+}

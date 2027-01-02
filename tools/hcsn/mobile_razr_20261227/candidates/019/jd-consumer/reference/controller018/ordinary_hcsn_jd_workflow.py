@@ -1,0 +1,888 @@
+"""Strict data-only HCSN JD controller consumer with bounded original read recovery.
+
+The producer's partial result is preserved. Independent visible-card semantics
+are reported separately and never rewrite old result flags or recurrent state.
+"""
+import base64
+from hcsn_receipt_common import *
+import hcsn_jd_result_verifier as JD
+from hcsn_input_read_proof import validate_prepared_input
+
+PACKAGE=JD.PACKAGE
+SCHEMA='hepta.hcsn-jd-query-workflow.v1'
+MAX_LINKED_FILES=192
+MAX_LINKED_BYTES=32*1024*1024
+_original=None
+HEADS={'OBSERVE':20,'OPEN_SEARCH':21,'TYPE_QUERY':22,'SEARCH':21,'DISMISS_AUTHENTICATION':21}
+
+def configure(original_api):
+    global _original
+    need(_original is None and callable(getattr(original_api,'final_input',None)),'JD_CONFIGURE_ORIGINAL_FINAL_INPUT_ONCE')
+    _original=original_api
+
+def applies(terminal,state=None):
+    if type(terminal) is not dict or terminal.get('model_profile')!=PROFILE:return False
+    w=terminal.get('hcsn_jd_query_workflow')
+    if type(w) is not dict or w.get('schema')!=SCHEMA:return False
+    return state is None or (type(state) is dict and state.get('expected_profile')==PROFILE
+      and state.get('expected_compute')=='gpu' and state.get('selection_mode')=='general'
+      and state.get('target_package')==PACKAGE and state.get('target_user')==10)
+
+def _workflow(terminal,task):
+    need(applies(terminal) and exact_id(task) and terminal.get('task_id')==task,'JD_ORIGINAL_TASK')
+    w=terminal['hcsn_jd_query_workflow'];fields(w,{'task_id':task,'checkpoint_sha256':CHECKPOINT,'edit_epoch':1,
+      'checkpoint_provenance':'locally-authored-and-weight-edited; no upstream pretrained checkpoint',
+      'pending_branch_committed':False,'goal_verified':False,'business_success_claimed':False,
+      'requires_result_surface_qualification':True,'input_permission_from_original_dispatch':True,
+      'main_display_input':False,'language_model_generated_parameters':False,'general_language_model_claimed':False,
+      'external_model_used':False,'old_llm_used':False},'JD_PRODUCER_SCOPE_AND_PARTIAL_BOUNDARY')
+    events=w.get('events');need(type(events) is list and len(events)<=192 and all(type(e) is dict for e in events),'JD_EVENTS_BOUND')
+    numeric=[e for e in events if e.get('kind')=='actual_hcsn_numeric_candidate']
+    need(integer(w.get('actual_gpu_forward_calls')) and w['actual_gpu_forward_calls']==len(numeric)
+      and 1<=len(numeric)<=64,'JD_GPU_COUNT_BOUND')
+    c=terminal.get('model_cleanup');need(type(c) is dict and c.get('task_id')==task
+      and exact_id(c.get('generation')) and c['generation']!=task,'JD_ORIGINAL_CLEANUP_GENERATION')
+    return w,c,numeric
+
+def binary_path(path):return False
+def _recovery(w):
+    r=w.get('initial_read_recovery')
+    if r is None:return None
+    fields(r,{'schema':'hepta.hcsn-jd-initial-read-recovery.v1',
+      'typed_failure':'GENERAL_APP_ROOT_REFRESH_STALE','maximum_recoveries':1,'complete':True,
+      'live_gate_unchanged':True,'gpu_open_before_recovery':False,
+      'actual_gpu_forward_calls_before_recovery':0,'numeric_decisions_before_recovery':0,
+      'numeric_state_committed':False,'input_replayed':False,
+      'serialized_evidence_grants_authority':False},'JD_INITIAL_RECOVERY_BEFORE_GPU_ONLY')
+    fields(r,{k:w[k] for k in ('task_id','owner_sha256','generation','target_sha256','display_id')},
+      'JD_INITIAL_RECOVERY_WORKFLOW_SCOPE')
+    need(exact_id(r.get('original_observation_id')) and exact_id(r.get('fresh_observation_id'))
+      and r['original_observation_id']!=r['fresh_observation_id'],'JD_INITIAL_RECOVERY_DISTINCT_FULL_READS')
+    return r
+
+def _domain(path,task,generation):
+    if type(path) is not str:return False
+    base='files/general-app-v1/'+task+'/';gpu='files/hcsn-model-runs-v1/'+generation+'/'
+    if path.startswith(base):return match(r'hcsn-jd-query\.json|hcsn-jd-proposal-'+ID+r'\.json|'
+      r'observation-'+ID+r'\.json|attempt-'+UUID+r'\.(?:claim|result)\.json',path[len(base):])
+    if not path.startswith(gpu):return False
+    tail=path[len(gpu):]
+    if tail in ('READY.json','GPU-CLEANUP.json'):return True
+    m=re.fullmatch(r'FORWARD-([0-9]{6})\.json',tail);return m is not None and 1<=int(m[1])<=64
+
+def paths_for(terminal,task,data=None):
+    w,c,numeric=_workflow(terminal,task);data={} if data is None else data
+    base='files/general-app-v1/'+task+'/';paths=[base+'hcsn-jd-query.json'];ids=set();models=set();attempts=set()
+    def oid(value):
+        if value is not None:need(exact_id(value),'JD_OBSERVATION_PATH_ID');ids.add(value)
+    recovery=_recovery(w)
+    if recovery is not None:
+        oid(recovery['original_observation_id']);oid(recovery['fresh_observation_id'])
+    for e in w['events']:
+        oid(e.get('observation_id'))
+        if e.get('kind') in ('unclaimed_home_frame_rejection_discarded','unclaimed_home_node_rejection_discarded'):
+            oid(e.get('failed_observation_id'))
+        if e.get('kind')=='unclaimed_home_node_rejection_discarded':
+            need(match(UUID,e.get('attempt_id')),'JD_UNCLAIMED_NODE_ATTEMPT_PATH')
+            attempts.add(e['attempt_id'])
+        if e.get('kind')=='actual_hcsn_numeric_candidate' and e.get('selected') is True:
+            need(exact_id(e.get('model_run_id')),'JD_MODEL_RUN_PATH');models.add(e['model_run_id'])
+        if e.get('kind')=='original_dispatch_returned':
+            r=e.get('receipt');need(type(r) is dict and r.get('task_id')==task and match(UUID,r.get('attempt_id')),'JD_ORIGINAL_ATTEMPT_PATH')
+            attempts.add(r['attempt_id']);oid(r.get('observation_id'));oid(r.get('fresh_observation_id'))
+    candidate=w.get('result_candidate')
+    if type(candidate) is dict:oid(candidate.get('observation_id'))
+    oid(terminal.get('last_observation_id'))
+    paths += [base+'hcsn-jd-proposal-'+m+'.json' for m in sorted(models)]
+    for aid in sorted(attempts):paths += [base+'attempt-'+aid+'.'+s+'.json' for s in ('claim','result')]
+    for p in paths:
+        if p.endswith('.result.json') and p in data.get('files',{}):oid(record(data,p).get('fresh_observation_id'))
+    paths += [base+'observation-'+o+'.json' for o in sorted(ids)]
+    gpu='files/hcsn-model-runs-v1/'+c['generation']+'/'
+    paths += [gpu+'READY.json']+[gpu+'FORWARD-%06d.json'%i for i in range(1,len(numeric)+1)]+[gpu+'GPU-CLEANUP.json']
+    paths=list(dict.fromkeys(paths));need(len(paths)<=MAX_LINKED_FILES and all(_domain(p,task,c['generation']) for p in paths),'JD_CLOSED_PATH_BOUND')
+    return paths
+
+def bind_paths(terminal,state,data=None):
+    need(applies(terminal,state) and state.get('start_attempted') is True,'JD_BIND_STARTED_DOMAIN')
+    task=state.get('general_task_id');w,c,_=_workflow(terminal,task)
+    need(type(state.get('instruction')) is str and sha(state['instruction'])==state.get('instruction_sha256')==w.get('owner_sha256'),'JD_BIND_OWNER_BYTES')
+    need(state.get('hcsn_jd_model_generation') in (None,c['generation']),'JD_GENERATION_CANNOT_CHANGE')
+    paths=paths_for(terminal,task,data);prior=state.get('hcsn_jd_evidence_paths',[])
+    need(type(prior) is list and set(prior).issubset(paths),'JD_PATH_CLOSURE_CANNOT_SHRINK')
+    state['hcsn_jd_model_generation']=c['generation'];state['hcsn_jd_evidence_paths']=paths;return paths
+
+def allowed_path(path,state):
+    if type(state) is not dict or state.get('expected_profile')!=PROFILE or state.get('expected_compute')!='gpu':return False
+    if state.get('selection_mode')!='general' or state.get('target_package')!=PACKAGE or state.get('target_user')!=10 or state.get('start_attempted') is not True:return False
+    task=state.get('general_task_id');gen=state.get('hcsn_jd_model_generation');ps=state.get('hcsn_jd_evidence_paths')
+    return exact_id(task) and exact_id(gen) and type(ps) is list and len(ps)<=MAX_LINKED_FILES and path in ps and _domain(path,task,gen)
+
+def _owner(text,request):
+    need(type(text) is str,'JD_OWNER_STRING')
+    m=re.fullmatch(r'在京东搜索“([^“”\r\n]{1,32})”，只查看(?:搜索)?结果。',text)
+    need(m is not None,'JD_COMPLETE_FINITE_OWNER');query=m[1];length=len(query.encode('utf-16-le','strict'))//2
+    need(1<=length<=32 and query==query.strip() and '\t' not in query,'JD_LITERAL_UTF16_BOUND')
+    fields(request,{'schema':'hepta.jd-readonly-search-request.v1','owner':text,'owner_sha256':sha(text),
+      'package':PACKAGE,'kind':'search','query_literal':query,'query_sha256':sha(query),
+      'query_start_utf16':6,'query_end_utf16':6+length,'detail_required':False,
+      'query_executed':False,'business_verified':False,'grants_action_authority':False,
+      'grants_tool_authority':False},'JD_ORIGINAL_OWNER_CONTRACT')
+    need(digest(request.get('contract_sha256')),'JD_ORIGINAL_CONTRACT_REFERENCE')
+    return query
+
+def _target(identity):
+    wire=identity.get('target_wire');need(match(r'[A-Za-z0-9_-]+',wire) and len(wire)<=16384 and len(wire)%4!=1,'JD_CANONICAL_TARGET_WIRE')
+    raw=base64.b64decode(wire+'='*((-len(wire))%4),altchars=b'-_',validate=True)
+    need(base64.urlsafe_b64encode(raw).rstrip(b'=').decode()==wire,'JD_CANONICAL_TARGET_ENCODING');pos=0
+    def number(size):
+        nonlocal pos
+        need(pos+size<=len(raw),'JD_TARGET_TRUNCATED');v=int.from_bytes(raw[pos:pos+size],'big',signed=True);pos+=size;return v
+    def text():
+        nonlocal pos
+        n=number(2);need(0<=n<=8192 and pos+n<=len(raw),'JD_TARGET_TEXT_BOUND');v=raw[pos:pos+n].decode('ascii','strict');pos+=n;return v
+    wire_schema=text()
+    need(wire_schema in ('hepta.profile-target.v1','hepta.explicit-profile-target.v2'),
+      'JD_TARGET_SCHEMA')
+    user,serial,parent=number(4),number(8),number(4);kind=text();uid=number(4);pkg=text();component=text();version=number(8)
+    count=number(4);need(1<=count<=32,'JD_APK_COUNT');apks={};order=[]
+    for _ in range(count):
+        name,dig=text(),text();need(name not in apks and digest(dig),'JD_APK_SET');apks[name]=dig;order.append(name)
+    count=number(4);need(1<=count<=4,'JD_SIGNER_COUNT');signers=[text() for _ in range(count)]
+    need(pos==len(raw) and order==sorted(order) and signers==[JD.SIGNER] and apks.get('base')==JD.APK
+      and version==JD.VERSION and user==10 and parent==0 and serial>=0 and uid//100000==10
+      and kind=='android.os.usertype.profile.MANAGED' and pkg==PACKAGE and component.startswith(PACKAGE+'/'),'JD_EXACT_PINNED_INSTALLATION')
+    fields(identity.get('target'),{'schema':wire_schema,'user':user,'serial':serial,
+      'parent_user':parent,'user_type':kind,'uid':uid,'package':pkg,'component':component,
+      'version_code':version,'apk_hashes':apks,'signer_sha256':signers,
+      'wire_bytes_sha256':sha(raw)},'JD_PARENT_TARGET_JOIN')
+    return identity['target']
+
+def _binding(data,state,identity,owner,terminal,w):
+    need(applies(terminal,state) and state.get('start_attempted') is True and same(data.get('runtime'),RUNTIME),'JD_EXACT_RUNTIME')
+    target=_target(identity);journal=identity.get('raw_journal');need(type(journal) is dict,'JD_ORIGINAL_JOURNAL')
+    need(type(state.get('instruction')) is str and sha(state['instruction'])==state.get('instruction_sha256'),'JD_OWNER_BYTE_HASH')
+    b={'task_id':state['general_task_id'],'owner_sha256':state['instruction_sha256'],'generation':identity['generation'],
+      'display_id':identity['display_id'],'target_sha256':target['wire_bytes_sha256'],'target_uid':target['uid'],
+      'authorization_sha256':journal['authorization_sha256'],'runtime_generation':terminal['runtime_generation'],
+      'runtime_config_sha256':owner['runtime_config_sha256'],'package':PACKAGE,'owner_uid':10481,
+      'original_work_deadline_elapsed_ms':journal['expires_elapsed_ms']-30000}
+    need(match(UUID,b['generation']) and integer(b['display_id']) and b['display_id']>1
+      and exact_id(b['runtime_generation']) and digest(b['runtime_config_sha256']) and digest(b['authorization_sha256']),
+      'JD_OWNED_GENERATIONS_AND_VD')
+    fields(owner,{'owner':state['instruction'],'model_profile':PROFILE,'compute':'gpu','runtime_generation':b['runtime_generation']},'JD_ORIGINAL_OWNER_RUNTIME')
+    need(state['start_settings']['files']['runtime']['sha256']==b['runtime_config_sha256'],'JD_ORIGINAL_RUNTIME_BYTES')
+    fields(terminal,{k:b[k] for k in ('task_id','owner_sha256','generation','target_sha256','runtime_generation')},'JD_PARENT_SCOPE')
+    fields(terminal,{'schema':'hepta.general-app-task-terminal.v1','physical_input_count':0,'external_model_used':False,
+      'model_reported_complete':False,'goal_verified':False,'tool_workflow_complete':False,'cleanup_known':True},'JD_PARENT_PARTIAL_UNCHANGED')
+    fields(w,{k:b[k] for k in ('task_id','owner_sha256','generation','target_sha256','runtime_generation','runtime_config_sha256','display_id')},'JD_WORKFLOW_SCOPE')
+    return b
+
+def _observe(data,base,oid,b,allow_authentication=False):
+    need(exact_id(oid),'JD_OBSERVATION_ID');v=record(data,base+'observation-'+oid+'.json')
+    fields(v,{k:b[k] for k in ('task_id','owner_sha256','generation','authorization_sha256','target_sha256','display_id')},'JD_OBSERVATION_SCOPE')
+    fields(v,{'schema':'hepta.general-app-observation.v1','observation_id':oid,'package':PACKAGE,'complete':True,
+      'physical_input_count':0,'observation_alone_grants_input':False},'JD_COMPLETE_READ_ONLY_OBSERVATION')
+    need(digest(v.get('graph_sha256')) and digest(v.get('window_set_sha256')) and integer(v.get('window_id'))
+      and v['window_id']>=0 and integer(v.get('task_id_android')) and v['task_id_android']>0
+      and integer(v.get('started_elapsed_ms')) and integer(v.get('finished_elapsed_ms'))
+      and 0<=v['started_elapsed_ms']<=v['finished_elapsed_ms']<b['original_work_deadline_elapsed_ms'],'JD_OBSERVATION_TIMES')
+    windows=v.get('window_set');need(type(windows) is list and len(windows)==1,'JD_ONE_OWNED_WINDOW')
+    fields(windows[0],{'id':v['window_id'],'display':b['display_id'],'task':v['task_id_android'],'type':1,
+      'package':PACKAGE,'root_refreshed':True,'root_window':v['window_id']},'JD_ACTUAL_WINDOW')
+    for key in ('window_before','window_after'):
+        x=v.get(key);fields(x,{'schema':'hepta.profile-window-ownership.v1','generation':b['generation'],
+          'target_identity_sha256':b['target_sha256'],'display_id':b['display_id'],'window_id':v['window_id'],
+          'task_id':v['task_id_android'],'user_id':10,'full_uid':b['target_uid'],
+          'serialized_token_is_authority':False,'grants_action_authority':False},'JD_ORIGINAL_OWNED_WINDOW')
+        need(match(UUID,x.get('task_token_id')) and digest(x.get('proof_sha256')) and integer(x.get('expires_elapsed_ms'))
+          and x['expires_elapsed_ms']>v['finished_elapsed_ms'],'JD_WINDOW_PROOF_TIME')
+    auth=v.get('ordinary_authentication_surface_restriction')
+    fields(auth,{'schema':'hepta.ordinary-authentication-surface-restriction.v1',
+      'package':PACKAGE,'profile_user_id':10,'full_uid':b['target_uid'],'grants_action_authority':False},'JD_AUTHENTICATION_SURFACE_IDENTITY')
+    need(type(auth.get('authentication_page')) is bool,'JD_AUTHENTICATION_PAGE_FLAG')
+    if auth['authentication_page']:
+        need(allow_authentication is True,'JD_NO_AUTHENTICATION_SURFACE')
+        _authentication_dismisses(v)
+    else:need(auth['authentication_page'] is False,'JD_NO_AUTHENTICATION_SURFACE')
+    for key in ('task_id','generation','owner_sha256','authorization_sha256','target_sha256','display_id',
+      'window_id','task_id_android','graph_sha256','window_set_sha256'):need(same(auth.get(key),v[key]),'JD_AUTH_SCOPE_'+key)
+    JD.nodes(v);return v
+
+def _authentication_fields(ax,active):
+    """Read-only policy evidence; never creates input authority."""
+    read=ax.get('read_only_authentication_restriction')
+    fields(read,{'schema':'hepta.read-only-authentication-restriction.v1',
+      'original_read_only_task_matched':True,'authentication_page':active,
+      'owner_sha256':ax['owner_sha256'],'graph_sha256':ax['graph_sha256'],
+      'window_set_sha256':ax['window_set_sha256'],'grants_action_authority':False,
+      'current_input_text_supplies_role':False,'authentication_performed':False},
+      'JD_CURRENT_READ_ONLY_AUTHENTICATION_SCOPE')
+    auth=ax.get('ordinary_authentication_surface_restriction')
+    fields(auth,{'schema':'hepta.ordinary-authentication-surface-restriction.v1',
+      'authentication_page':active,'package':PACKAGE,'profile_user_id':10,
+      'grants_action_authority':False},'JD_CURRENT_ORDINARY_AUTHENTICATION_SCOPE')
+    for key in ('task_id','generation','owner_sha256','authorization_sha256','target_sha256',
+      'display_id','window_id','task_id_android','graph_sha256','window_set_sha256'):
+        need(same(auth.get(key),ax[key]),'JD_CURRENT_AUTHENTICATION_'+key)
+    return read,auth
+
+def _authentication_dismisses(ax):
+    read,auth=_authentication_fields(ax,True);ns,_=JD.nodes(ax)
+    ids=read.get('observed_dismiss_nodes')
+    need(type(ids) is list and len(ids)==1 and same(ids,auth.get('observed_dismiss_nodes')),
+      'JD_ONE_CURRENT_POLICY_AUTHENTICATION_DISMISS')
+    n=ns.get(ids[0]);denied=read.get('denied_authentication_nodes')
+    need(type(denied) is list and all(type(v) is str for v in denied)
+      and ids[0] not in denied,'JD_DISMISS_IS_NOT_AUTHENTICATION_FIELD')
+    need(n is not None and n['id'] in ax.get('click_nodes',[])
+      and ax.get('action_policy',{}).get(n['id'])=='ordinary_local_navigation'
+      and n['window']==ax['window_id'] and JD.usable(n) and n['clickable']
+      and not n['editable'] and n.get('checkable') is False and 16 in n['actions']
+      and 2097152 not in n['actions'] and n['class']=='android.widget.Button'
+      and n['description']=='关闭' and n['text']=='' and n['hint']==''
+      and n['resource']=='com.jd.lib.login.feature:id/fu',
+      'JD_CURRENT_EXPLICIT_LOGIN_CLOSE_ONLY')
+    return [n]
+
+def _dismiss_observation_ids(w):
+    """Only the first close source and its original preparation may be auth AX."""
+    events=w['events'];positions=[i for i,e in enumerate(events)
+      if e.get('kind')=='actual_hcsn_numeric_candidate' and e.get('role')=='DISMISS_AUTHENTICATION']
+    if not positions:return set()
+    need(positions==[0] and len(events)>=2 and events[1].get('kind')=='actual_hcsn_numeric_candidate'
+      and events[1].get('role')=='OBSERVE','JD_AUTHENTICATION_ONE_FIRST_CANDIDATE')
+    first=events[0];oid=first.get('observation_id');mid=first.get('model_run_id')
+    need(exact_id(oid) and exact_id(mid) and events[1].get('observation_id')==oid
+      and events[1].get('model_run_id')==mid,'JD_AUTHENTICATION_FIRST_GROUP')
+    ids={oid}
+    r=w.get('initial_read_recovery')
+    if r is not None:
+        need(r.get('fresh_observation_id')==oid and exact_id(r.get('original_observation_id')),
+          'JD_AUTHENTICATION_ORIGINAL_INITIAL_READ_JOIN')
+        ids.add(r['original_observation_id'])
+    returned=[e for e in events if e.get('kind')=='original_dispatch_returned'
+      and e.get('model_run_id')==mid]
+    need(len(returned)<=1,'JD_AUTHENTICATION_ONE_ORIGINAL_RETURN')
+    if returned:
+        receipt=returned[0].get('receipt')
+        need(type(receipt) is dict and receipt.get('observation_id')==oid
+          and exact_id(receipt.get('fresh_observation_id')),'JD_AUTHENTICATION_ORIGINAL_PREPARED_ID')
+        ids.add(receipt['fresh_observation_id'])
+    return ids
+
+def _initial_read_recovery(data,base,b,terminal,w,observe,target):
+    """Join a single pre-GPU recapture to full original files; never grant input."""
+    r=_recovery(w)
+    if r is None:return None
+    fields(r,{k:b[k] for k in ('task_id','owner_sha256','generation','target_sha256','display_id')},
+      'JD_INITIAL_RECOVERY_ORIGINAL_SCOPE')
+    original=observe(r['original_observation_id']);fresh=observe(r['fresh_observation_id'])
+    need(r.get('original_graph_sha256')==original['graph_sha256']
+      and r.get('original_window_set_sha256')==original['window_set_sha256']
+      and same(r.get('original_window_ownership'),original['window_after'])
+      and r.get('fresh_graph_sha256')==fresh['graph_sha256'],'JD_INITIAL_RECOVERY_ORIGINAL_BYTES_JOIN')
+    start,finish,deadline=(r.get(k) for k in ('started_elapsed_ms','finished_elapsed_ms',
+      'original_capture_deadline_elapsed_ms'))
+    need(all(integer(v) for v in (start,finish,deadline,b['original_work_deadline_elapsed_ms']))
+      and original['started_elapsed_ms']<=9223372036854775807-16000
+      and deadline==min(b['original_work_deadline_elapsed_ms'],original['started_elapsed_ms']+16000)
+      and original['finished_elapsed_ms']<=start<=fresh['started_elapsed_ms']
+      <=fresh['finished_elapsed_ms']<=finish<deadline,'JD_INITIAL_RECOVERY_ORIGINAL_DEADLINE')
+    need(original['window_id']==fresh['window_id'] and original['task_id_android']==fresh['task_id_android']
+      and original['window_set_sha256']==fresh['window_set_sha256']
+      and same(original['window_set'],fresh['window_set']),'JD_INITIAL_RECOVERY_SAME_COMPLETE_WINDOW_SET')
+    prior=original['window_after']
+    for ax in (original,fresh):
+        for which in ('window_before','window_after'):
+            window=ax[which]
+            fields(window,{'user_serial':target['serial']},'JD_INITIAL_RECOVERY_PINNED_PROFILE_SERIAL')
+            for key in ('display_id','window_id','task_id','parent_task_id','user_id','user_serial','full_uid'):
+                need(integer(prior.get(key)) and same(window.get(key),prior[key]),
+                  'JD_INITIAL_RECOVERY_FULL_OWNERSHIP_'+key)
+            need(window.get('task_token_id')==prior['task_token_id'],'JD_INITIAL_RECOVERY_ORIGINAL_TASK_TOKEN')
+    events=w['events']
+    need(bool(events) and events[0].get('kind')=='actual_hcsn_numeric_candidate'
+      and events[0].get('observation_id')==fresh['observation_id']
+      and events[0].get('graph_sha256')==fresh['graph_sha256']
+      and all(e.get('observation_id')!=original['observation_id'] for e in events),
+      'JD_INITIAL_RECOVERY_FRESH_FIRST_DECISION_AND_RETIRED_ORIGINAL')
+    generation=terminal['model_cleanup']['generation'];ready_path='files/hcsn-model-runs-v1/'+generation+'/READY.json'
+    ready=record(data,ready_path);gpu_identity(ready,b,generation)
+    need(integer(ready.get('began_elapsed_ms')) and ready['began_elapsed_ms']>=finish,
+      'JD_INITIAL_RECOVERY_FINISHED_BEFORE_GPU_OPEN')
+    return {'schema':'hepta.controller-hcsn-jd-initial-read-proof.v1','verified':True,
+      'original_observation_id':original['observation_id'],'fresh_observation_id':fresh['observation_id'],
+      'original_observation_sha256':data['files'][base+'observation-'+original['observation_id']+'.json']['sha256'],
+      'fresh_observation_sha256':data['files'][base+'observation-'+fresh['observation_id']+'.json']['sha256'],
+      'gpu_ready_sha256':data['files'][ready_path]['sha256'],
+      'original_capture_deadline_elapsed_ms':deadline,'finished_elapsed_ms':finish,
+      'gpu_began_elapsed_ms':ready['began_elapsed_ms'],'recovery_count':1,
+      'complete_current_reads_joined':True,'original_state_rewritten':False,'input_replayed':False,
+      'grants_action_authority':False,'business_success_claimed':False}
+
+def _search_label(text):
+    return type(text) is str and text.lower() in ('搜索','搜索文件','查找','搜索文件和文件夹','search','search files','search files and folders')
+def _query_node(n):
+    return JD.usable(n) and n['editable'] and 2097152 in n['actions'] and (_search_label(n['hint'])
+      or _search_label(n['description']) or re.search(r'search|query',n['resource'],re.I) is not None)
+def _button(n):
+    return JD.usable(n) and not n['editable'] and n['clickable'] and 16 in n['actions'] and bool(n['text'] or n['description'])
+    
+def _queries(ax):
+    byid,_=JD.nodes(ax);return [n for n in byid.values() if n['id'] in ax.get('editable_nodes',[]) and _query_node(n)]
+
+def _home_displayed_text(region,byid,displayed):
+    # The installed JD exposes a clickable text container and one TextView leaf.
+    # This data-only check binds the displayed label to that exact complete subtree.
+    if type(displayed) is not str or not displayed or not JD.usable(region):return False
+    if region['text']==displayed:return True
+    if region['text'] or region['description'] or region['class']!='android.view.ViewGroup' or region['children']!=1:return False
+    children=[n for n in byid.values() if n['parent']==region['id']]
+    if len(children)!=1:return False
+    leaf=children[0]
+    return (leaf['path']==region['path']+'/0' and JD.usable(leaf)
+      and leaf['window']==region['window'] and JD.inside(region['bounds'],leaf['bounds'])
+      and leaf['class']=='android.widget.TextView' and leaf['children']==0
+      and not leaf['editable'] and not leaf['clickable'] and not leaf['showing_hint_text']
+      and 16 not in leaf['actions'] and 2097152 not in leaf['actions']
+      and leaf['text']==displayed and leaf['description'] in ('',displayed))
+
+def _home(ax,request):
+    projection=ax.get('jd_home_observed_roles');fields(projection,{'schema':'hepta.jd-home-observed-roles.v1',
+      'owner_sha256':ax['owner_sha256'],'target_sha256':ax['target_sha256'],'window_id':ax['window_id'],
+      'search_bar_resource':PACKAGE+':id/bwe','explicit_read_only_search_owner':True,'read_only_search_request':request,
+      'explicit_diagnostic_owner':False,'editable_query_node_observed':False,'editor_destination_verified':False,
+      'query_input_or_submission_proved':False,'business_verified':False,'grants_action_authority':False},'JD_ORIGINAL_HOME_ROLE')
+    ns,_=JD.nodes(ax);text=ns.get(projection.get('text_region_node'));button=ns.get(projection.get('right_button_node'))
+    bars=[n for n in ns.values() if n['resource']==PACKAGE+':id/bwe']
+    need(len(bars)==1 and text is not None and button is not None and text is not button,'JD_REAL_HOME_BAR_AND_ROLES')
+    bar=bars[0];need(JD.usable(bar) and JD.descendant(text,bar) and JD.descendant(button,bar)
+      and JD.inside(bar['bounds'],text['bounds']) and JD.inside(bar['bounds'],button['bounds'])
+      and text['bounds'][2]<=button['bounds'][0] and _home_displayed_text(text,ns,projection['displayed_search_bar_text'])
+      and text['path']==projection['text_region_path'] and button['path']==projection['right_button_path']
+      and _button(button) and (_search_label(button['text']) or _search_label(button['description'])),'JD_ACTUAL_HOME_TEXT_REGION_NOT_RIGHT_BUTTON')
+    return text
+
+def _options(ax,role,query,request):
+    ns,_=JD.nodes(ax);fields=_queries(ax)
+    if role=='DISMISS_AUTHENTICATION':options=_authentication_dismisses(ax)
+    elif role=='OPEN_SEARCH':need(not fields,'JD_HOME_OPEN_ONLY_WITHOUT_EDITOR');options=[_home(ax,request)]
+    elif role=='TYPE_QUERY':options=fields
+    elif role=='SEARCH':
+        need(len(fields)==1 and fields[0]['text']==query and not fields[0]['showing_hint_text'],'JD_EXACT_QUERY_BEFORE_SUBMIT')
+        field=fields[0];options=[]
+        for button in ns.values():
+            if not _button(button) or button['id'] not in ax.get('click_nodes',[]) or ax.get('action_policy',{}).get(button['id'])!='ordinary_local_navigation':continue
+            if (button['text'] and not _search_label(button['text'])) or (button['description'] and not _search_label(button['description'])):continue
+            container=ns.get(field['parent'])
+            while container is not None and not (container['parent'] and JD.usable(container) and JD.descendant(button,container)):
+                container=ns.get(container['parent'])
+            if container is None:continue
+            members=[n for n in ns.values() if JD.usable(n) and JD.descendant(n,container)]
+            buttons=[n for n in members if _button(n) and (not n['text'] or _search_label(n['text'])) and (not n['description'] or _search_label(n['description']))]
+            only=all(not (n['editable'] or n['clickable']) or JD.descendant(n,field) or JD.descendant(n,button) for n in members)
+            if len(buttons)==1 and only:options.append(button)
+    else:need(False,'JD_UNKNOWN_CURRENT_ROLE')
+    if role!='DISMISS_AUTHENTICATION':
+        fields_auth=ax.get('ordinary_authentication_surface_restriction')
+        need(type(fields_auth) is dict and fields_auth.get('authentication_page') is False,'JD_QUERY_ROLES_EXCLUDE_AUTHENTICATION')
+        read_auth=ax.get('read_only_authentication_restriction')
+        if read_auth is not None:need(read_auth.get('authentication_page') is False,'JD_QUERY_ROLES_EXCLUDE_READ_ONLY_AUTHENTICATION')
+    need(1<=len(options)<=16,'JD_BOUNDED_REAL_ROLE_CANDIDATES')
+    for n in options:
+        need(JD.usable(n) and n['id'] in ax.get('editable_nodes' if role=='TYPE_QUERY' else 'click_nodes',[])
+          and (2097152 if role=='TYPE_QUERY' else 16) in n['actions']
+          and (n['editable'] if role=='TYPE_QUERY' else n['clickable'] and ax.get('action_policy',{}).get(n['id'])=='ordinary_local_navigation'),
+          'JD_ORIGINAL_OFFERED_ORDINARY_ROLE')
+    return options
+
+def _group(block,state,ax,query,request,budget,actions,verified,error):
+    need(2<=len(block)<=17 and block[-1].get('role')=='OBSERVE','JD_ROLE_OBSERVE_GROUP')
+    role=block[0].get('role');options=_options(ax,role,query,request)
+    need(len(block)==len(options)+1 and {e.get('node_id') for e in block[:-1]}=={n['id'] for n in options},'JD_ALL_SAME_ROLE_CANDIDATES')
+    need(integer(budget) and 0<budget<=64 and 0<=actions<budget,'JD_ORIGINAL_INPUT_BUDGET')
+    ns,_=JD.nodes(ax);mid=block[0].get('model_run_id');need(exact_id(mid),'JD_GROUP_MODEL_ID')
+    for e in block:
+        r=e.get('role');head=HEADS.get(r);need(head is not None and r in (role,'OBSERVE'),'JD_EXPLICIT_HEAD_ROLE')
+        need(e.get('model_run_id')==mid and e.get('observation_id')==ax['observation_id'] and e.get('graph_sha256')==ax['graph_sha256']
+          and same(e.get('parent_state'),state) and e.get('selected_head_index')==head and e.get('abstain_head_index')==27,'JD_SAME_PARENT_AND_OBSERVATION')
+        x=vector(e.get('features'),32,True);heads=vector(e.get('heads'),28);vector(e.get('next_state'),64,True)
+        expected={0:1,1:0,2:0,3:1,4:int(role in ('OPEN_SEARCH','DISMISS_AUTHENTICATION')),5:int(role not in ('OPEN_SEARCH','DISMISS_AUTHENTICATION')),6:0,7:0,14:1,15:1,16:1,
+          17:int(r=='TYPE_QUERY'),18:0,19:int(verified>0),24:.5 if len(options)>1 else 0,
+          25:f32((budget-actions)/budget),27:0 if r=='OBSERVE' else f32(1/budget),28:0,29:1,30:0,31:1}
+        need(all(x[k]==v for k,v in expected.items()) and sum(x[20:24])==1 and x[head]==1,'JD_REAL_FEATURE_SEMANTICS')
+        need(x[26]==block[0]['features'][26] and x[13]==block[0]['features'][13] and x[13] in (0,1),'JD_SAME_DECISION_CONTEXT')
+        need(x[13]==0 or ax.get('scoped_system_back_available') is True or ax.get('back_node') in ns,'JD_BACK_HAS_SOURCE_CAPABILITY')
+        if r=='OBSERVE':need(e.get('node_id') is None and x[8:13]==[0]*5,'JD_NO_FAKE_OBSERVE_NODE')
+        else:
+            n=ns[e['node_id']];need(x[8:13]==[int(n[k]) for k in ('visible','enabled','editable','clickable','scrollable')],'JD_EXACT_NODE_FEATURES')
+        need(e.get('score')==f32(heads[head]-heads[27]),'JD_ACTUAL_RAW_HEAD_SCORE')
+    winners=[e for e in block if e.get('selected') is True]
+    if not winners:need(error is not None,'JD_ABSTENTION_NOT_SUCCESS');return None
+    need(len(winners)==1 and winners[0]['role']==role,'JD_ONE_CURRENT_ROLE_WINNER');winner=winners[0]
+    margin=f32(winner['score']-max(e['score'] for e in block if e is not winner))
+    need(winner['score']>=.5 and margin>=f32(.1) and winner.get('margin')==margin
+      and winner.get('minimum_score')==.5 and winner.get('minimum_margin')==f32(.1),'JD_REAL_NUMERIC_MARGIN')
+    return winner
+
+def _proposal(data,base,b,block,winner,query):
+    mid=winner['model_run_id'];path=base+'hcsn-jd-proposal-'+mid+'.json';p=record(data,path)
+    fields(p,{k:b[k] for k in ('task_id','owner_sha256','generation','target_sha256','display_id','runtime_generation')},'JD_PROPOSAL_SAME_SCOPE')
+    fields(p,{'schema':'hepta.hcsn-jd-typed-proposal.v1','model_run_id':mid,'checkpoint_sha256':CHECKPOINT,
+      'edit_epoch':1,'observation_id':winner['observation_id'],'graph_sha256':winner['graph_sha256'],
+      'numeric_candidates':block,'selected_numeric_candidate':winner,'owner_literal_preserved':True,
+      'language_model_generated_text':False,'numeric_model_issued_selection':True,'grants_input_authority':False,
+      'external_model_used':False,'old_llm_used':False},'JD_REAL_NUMERIC_PROPOSAL_ORIGIN')
+    typed=p.get('typed_proposal');need(type(typed) is dict and type(typed.get('node_label')) is str
+      and 0<len(typed['node_label'])<=512,'JD_OBSERVED_NODE_LABEL')
+    expected={'action':'type' if winner['role']=='TYPE_QUERY' else 'click','observation_id':winner['observation_id'],
+      'package':PACKAGE,'node_id':winner['node_id'],'node_label':typed['node_label']}
+    if winner['role']=='TYPE_QUERY':expected['text']=query
+    need(same(typed,expected),'JD_EXACT_TYPED_ACTION_AND_LITERAL')
+    return p,data['files'][path]['sha256']
+
+def _returned(data,base,b,event,pending,observe,query):
+    winner,packet,packetsha=pending;mid=winner['model_run_id'];r=event.get('receipt')
+    need(type(r) is dict and match(UUID,r.get('attempt_id')),'JD_ORIGINAL_RETURN_ID');aid=r['attempt_id']
+    need(event.get('attempt_id')==aid and event.get('model_run_id')==mid and event.get('proposal_sha256')==packetsha
+      and event.get('numeric_state_committed') is False,'JD_DISPATCH_NOT_EFFECT')
+    path=base+'attempt-'+aid+'.result.json';actual=record(data,path,event.get('receipt_sha256'))
+    need(same(actual,r),'JD_ORIGINAL_RETURN_BYTES_JOIN');claim=record(data,base+'attempt-'+aid+'.claim.json')
+    source=observe(winner['observation_id']);action='type' if winner['role']=='TYPE_QUERY' else 'click'
+    for v in (claim,r):
+        fields(v,{k:b[k] for k in ('task_id','owner_sha256','generation','authorization_sha256','target_sha256','display_id')},'JD_DISPATCH_ORIGINAL_SCOPE')
+        fields(v,{'schema':'hepta.general-app-action-attempt.v1','attempt_id':aid,'model_run_id':mid,
+          'action':action,'observation_id':source['observation_id'],'source_graph_sha256':source['graph_sha256'],
+          'proposed_node_id':winner['node_id'],'actor_kind':'hcsn_numeric_typed_proposal','model_issued':True,
+          'model_receipt_sha256':packetsha,'hcsn_checkpoint_sha256':CHECKPOINT,'hcsn_edit_epoch':1,
+          'typed_literal_parameters':True,'language_model_generated_text':False,'hcsn_numeric_proposal_only':True,
+          'physical_input':False,'requires_human_confirmation':False},'JD_ORIGINAL_TYPED_DISPATCH')
+    fields(claim,{'dispatch_attempted':False,'accepted':None},'JD_CLAIM_BEFORE_INPUT')
+    fields(r,{'dispatch_attempted':True,'accepted':True},'JD_ACCEPTED_INPUT')
+    need('error' not in r and integer(r.get('finished_elapsed_ms')),'JD_RETURN_WITHOUT_ERROR')
+    for k,v in claim.items():
+        if k not in ('accepted','dispatch_attempted'):need(same(v,r.get(k)),'JD_IMMUTABLE_CLAIM_'+k)
+    fresh=observe(r.get('fresh_observation_id'))
+    need(fresh['observation_id']!=source['observation_id'] and source['finished_elapsed_ms']<=fresh['started_elapsed_ms']
+      <=fresh['finished_elapsed_ms']<=r['finished_elapsed_ms']<b['original_work_deadline_elapsed_ms']
+      and fresh['window_id']==source['window_id'] and fresh['window_set_sha256']==source['window_set_sha256']
+      and fresh['task_id_android']==source['task_id_android'] and r.get('graph_sha256')==fresh['graph_sha256']
+      and same(r.get('window_ownership'),fresh['window_after']),'JD_PREPARED_ORIGINAL_INPUT_ORDER')
+    if winner['role']=='DISMISS_AUTHENTICATION':
+        a=_authentication_dismisses(source)[0];z=_authentication_dismisses(fresh)[0]
+        need(a['id']==winner['node_id']==r.get('proposed_node_id') and z['id']==r.get('node_id')
+          and a['path']==z['path']==r.get('node_path'),'JD_ORIGINAL_CLOSE_TARGET_CONTINUITY')
+        for v in (claim,r):fields(v,{'text_utf8_bytes':0,'text_sha256':None,
+          'requires_human_confirmation':False},'JD_AUTHENTICATION_DISMISS_HAS_NO_TEXT')
+    validate_prepared_input(_original,r,source,fresh,dict(b,task_id_android=source['task_id_android']),lambda ax:JD.nodes(ax)[0])
+    if action=='type':need(r.get('text_sha256')==sha(query)
+      and r.get('text_utf8_bytes')==len(query.encode()),'JD_EXACT_TYPED_UTF8')
+    return source,r,data['files'][path]['sha256']
+
+def _fresh(source,current,returned,b):
+    need(current['observation_id']!=source['observation_id'] and current['started_elapsed_ms']>=returned,'JD_FRESH_READ_AFTER_RETURN')
+    for key in ('task_id','parent_task_id','user_id','user_serial','full_uid','task_token_id'):
+        need(same(source['window_after'].get(key),current['window_after'].get(key)),'JD_SAME_OWNED_EFFECT_WINDOW_'+key)
+
+def _progress(ax):
+    result=ax.get('literal_read_result')
+    fields(result,{'schema':'hepta.general-read-task-result.v1','supported':True,'verified':False,
+      'model_report_is_proof':False,'grants_action_authority':False},'JD_ORIGINAL_RESULT_FLAG_NOT_PROMOTED')
+    p=result.get('jd_query_progress')
+    if p is None:return None
+    fields(p,{'schema':'hepta.jd-read-query-progress.v1','result_surface_verified':False,
+      'model_report_is_proof':False,'grants_action_authority':False},'JD_ORIGINAL_PROGRESS_NOT_PRODUCT_PROOF')
+    return p
+
+def _query_join(p,source,returned):
+    fields(p,{'literal_query_edit_accepted':True,'literal_query_readback_verified':True,'query_chain_current':True,
+      'query_attempt_id':returned['attempt_id'],'query_source_observation_id':source['observation_id'],
+      'query_source_graph_sha256':source['graph_sha256'],'query_returned_elapsed_ms':returned['finished_elapsed_ms']},'JD_ACTUAL_QUERY_EDIT_JOIN')
+
+def _effect(role,source,current,returned,query,typed_source,typed_return):
+    if role=='DISMISS_AUTHENTICATION':
+        _authentication_dismisses(source)
+        _authentication_fields(current,False)
+        return True
+    if role=='OPEN_SEARCH':return bool(_queries(current)) and current.get('jd_home_observed_roles') is None
+    p=_progress(current)
+    if p is None:return False
+    if role=='TYPE_QUERY':
+        good=all(p.get(k) is True for k in ('literal_query_edit_accepted','literal_query_readback_verified','query_chain_current'))
+        if not good:return False
+        _query_join(p,source,returned);query_fields=_queries(current)
+        need(len(query_fields)==1 and query_fields[0]['text']==query and not query_fields[0]['showing_hint_text'],'JD_ACTUAL_LITERAL_FIELD_READBACK')
+        old=JD.nodes(source)[0][returned['proposed_node_id']]
+        for key in ('path','resource','class','hint'):need(query_fields[0][key]==old[key],'JD_SAME_TYPED_FIELD_'+key)
+        return True
+    good=p.get('submit_accepted_and_bound') is True and p.get('fresh_current_read_after_submit') is True
+    if not good:return False
+    need(typed_source is not None and typed_return is not None,'JD_PREVIOUS_VERIFIED_QUERY_EDIT')
+    _query_join(p,typed_source,typed_return)
+    fields(p.get('submit'),{'attempt_id':returned['attempt_id'],'source_observation_id':source['observation_id'],
+      'source_graph_sha256':source['graph_sha256'],'returned_elapsed_ms':returned['finished_elapsed_ms']},'JD_ACTUAL_QUERY_SUBMIT_JOIN')
+    return True
+
+def _candidate(candidate,ax,b):
+    fields(candidate,{k:b[k] for k in ('task_id','owner_sha256','generation','display_id','target_sha256')},'JD_RESULT_CANDIDATE_SCOPE')
+    fields(candidate,{'schema':'hepta.hcsn-jd-result-candidate.v1','observation_id':ax['observation_id'],
+      'graph_sha256':ax['graph_sha256'],'actual_query_progress':_progress(ax),
+      'accepted_query_dispatch_joined':True,'fresh_ax_read_after_submit':True,
+      'literal_fields_are_product_results':False,'product_price_attribution_verified':False,
+      'original_result_verified':False,'independent_product_result_verified':False,
+      'business_success_claimed':False,'grants_action_authority':False,'status':'partial',
+      'reason':'jd_result_card_semantics_not_device_qualified'},'JD_ORIGINAL_CANDIDATE_FLAGS_UNCHANGED')
+    literals=[];truncated=False
+    for n in ax['nodes']:
+        if not n['visible'] or n['password'] or n['editable'] or n['window']!=ax['window_id']:continue
+        if not n['text'] and not n['description']:continue
+        if len(n['text'].encode('utf-16-le','strict'))//2>256 or len(n['description'].encode('utf-16-le','strict'))//2>256:
+            truncated=True;continue
+        if len(literals)>=64:truncated=True;break
+        literals.append({'node_id':n['id'],'path':n['path'],'resource':n['resource'],'text':n['text'],'description':n['description']})
+    need(same(candidate.get('literal_ax_fields'),literals) and candidate.get('literal_fields_truncated') is truncated,'JD_LITERAL_PROJECTION_FROM_FULL_REAL_AX')
+
+def _home_same_owned_task(original,current):
+    for ax in (original,current):
+        fields(ax.get('ordinary_authentication_surface_restriction'),{'authentication_page':False},
+          'JD_HOME_NO_ORDINARY_AUTHENTICATION_SURFACE')
+        fields(ax.get('read_only_authentication_restriction'),
+          {'schema':'hepta.read-only-authentication-restriction.v1','authentication_page':False,
+           'owner_sha256':ax['owner_sha256'],'graph_sha256':ax['graph_sha256'],
+           'window_set_sha256':ax['window_set_sha256'],'grants_action_authority':False},
+          'JD_HOME_NO_READ_ONLY_AUTHENTICATION_SURFACE')
+    for key in ('task_id','generation','owner_sha256','authorization_sha256','target_sha256',
+      'display_id','task_id_android','package'):
+        need(same(original.get(key),current.get(key)),'JD_HOME_ORIGINAL_SCOPE_'+key)
+    prior=original['window_after']
+    for side in ('window_before','window_after'):
+        now=current[side]
+        for key in ('display_id','task_id','parent_task_id','user_id','user_serial','full_uid','task_token_id'):
+            need(same(prior.get(key),now.get(key)),'JD_HOME_ORIGINAL_OWNERSHIP_'+key)
+
+def _home_unclaimed_discard(data,base,b,pending,event,observe,state,decisions,actions,commits):
+    need(pending is not None and pending[0]['role']=='OPEN_SEARCH'
+      and decisions==1 and actions==0 and commits==0,'JD_HOME_DISCARD_ONLY_FIRST_UNCLAIMED_DECISION')
+    winner,packet,packetsha=pending;source=observe(winner['observation_id'])
+    fields(event,{'kind':'unclaimed_home_frame_rejection_discarded',
+      'model_run_id':winner['model_run_id'],'numeric_proposal_sha256':packetsha,
+      'observation_id':source['observation_id'],'graph_sha256':source['graph_sha256'],
+      'typed_failure':'GENERAL_APP_FRAME_CHANGED_BEFORE_ACTION','maximum_recoveries':1,
+      'claim_stamp_seen':False,'live_gate_unchanged':True,'action_attempts':0,'consumed_attempts':0,
+      'numeric_state_sha256':float_hash(state),'numeric_state_committed':False,
+      'input_replayed':False,'serialized_evidence_grants_authority':False},'JD_HOME_DISCARD_ORIGINAL_PROPOSAL')
+    failed=observe(event.get('failed_observation_id'))
+    need(failed['observation_id']!=source['observation_id']
+      and event.get('failed_observation_sha256')==data['files'][base+'observation-'+failed['observation_id']+'.json']['sha256'],
+      'JD_HOME_FAILED_COMPLETE_READ_BYTES')
+    _home_same_owned_task(source,failed)
+    need(source['graph_sha256']!=failed['graph_sha256'] or source['window_id']!=failed['window_id'],
+      'JD_HOME_REAL_FRAME_CHANGE_REQUIRED')
+    start=event.get('first_dispatch_started_elapsed_ms');deadline=event.get('original_read_deadline_elapsed_ms')
+    need(integer(start) and integer(deadline) and source['finished_elapsed_ms']<=start
+      and start-source['started_elapsed_ms']<90000 and start<=9223372036854775807-16000
+      and source['started_elapsed_ms']<=9223372036854775807-90000
+      and deadline==min(b['original_work_deadline_elapsed_ms'],start+16000,source['started_elapsed_ms']+90000)
+      and start+1500<=deadline and start<=failed['started_elapsed_ms']<=failed['finished_elapsed_ms']<deadline,
+      'JD_HOME_DISCARD_ORIGINAL_PREPARATION_DEADLINE')
+    return {'source':source,'failed':failed,'deadline':deadline,'last':failed,'reads':0,'ready':None,
+      'seen_read_ids':{source['observation_id'],failed['observation_id']},'replacement_selected':False}
+
+def _home_target_continuity(source,current,proposed_id,current_id):
+    """Same complete subtree as the inherited final-input consumer, without input."""
+    old,_=JD.nodes(source);new,_=JD.nodes(current)
+    a=old.get(proposed_id);z=new.get(current_id)
+    need(a is not None and z is not None and a['path']==z['path'],'JD_HOME_ORIGINAL_TARGET_PATH')
+    def subtree(rows,root):
+        return {n['path'][len(root['path']):]:{k:v for k,v in n.items() if k not in ('id','parent','path')}
+          for n in rows.values() if n['path']==root['path'] or n['path'].startswith(root['path']+'/')}
+    need(same(subtree(old,a),subtree(new,z)),'JD_HOME_ORIGINAL_TARGET_SUBTREE')
+
+def _home_click_hash(typed):
+    # Exact ActionDecision.parse general-app click + GeneralAppConfirmation
+    # encoding: Java UTF-16 lengths, null markers, and absent integer -1s.
+    need(type(typed) is dict and set(typed)=={'action','observation_id','package','node_id','node_label'}
+      and typed['action']=='click' and typed['package']==PACKAGE
+      and all(type(v) is str for v in typed.values()),'JD_HOME_NODE_EXACT_CLICK_ACTION')
+    values=['hepta.general-app-action.v1',typed['action'],typed['observation_id'],typed['package'],
+      typed['node_id'],typed['node_label'],None,None,None,None,'-1','-1','-1']
+    return sha(''.join(('-1:' if v is None else str(len(v.encode('utf-16-le','strict'))//2)+':'+v)+'\n'
+      for v in values))
+
+def _home_node_unclaimed_discard(data,base,b,pending,event,observe,state,decisions,actions,commits):
+    # A stored claim stamp precedes finalInputRead. Only the live producer Gate
+    # can authorize the later input; these original bytes grant no authority.
+    need(pending is not None and pending[0]['role']=='OPEN_SEARCH'
+      and decisions==1 and actions==0 and commits==0,'JD_HOME_NODE_ONLY_FIRST_UNCLAIMED_DECISION')
+    winner,packet,packetsha=pending;source=observe(winner['observation_id'])
+    fields(event,{'kind':'unclaimed_home_node_rejection_discarded',
+      'model_run_id':winner['model_run_id'],'numeric_proposal_sha256':packetsha,
+      'observation_id':source['observation_id'],'graph_sha256':source['graph_sha256'],
+      'typed_failure':'GENERAL_APP_NODE_REFRESH_STALE','maximum_recoveries':1,
+      'claim_stamp_seen':True,'dispatch_gate_unclaimed':True,'live_gate_unchanged':True,
+      'action_attempts':0,'consumed_attempts':0,'numeric_state_sha256':float_hash(state),
+      'numeric_state_committed':False,'input_replayed':False,
+      'serialized_evidence_grants_authority':False},'JD_HOME_NODE_DISCARD_ORIGINAL_PROPOSAL')
+    aid=event.get('attempt_id');need(match(UUID,aid) and digest(event.get('claim_sha256'))
+      and digest(event.get('result_sha256')),'JD_HOME_NODE_ORIGINAL_ATTEMPT_HASHES')
+    claim=record(data,base+'attempt-'+aid+'.claim.json',event['claim_sha256'])
+    result=record(data,base+'attempt-'+aid+'.result.json',event['result_sha256'])
+    failed=observe(event.get('failed_observation_id'))
+    need(failed['observation_id']!=source['observation_id']
+      and event.get('failed_observation_sha256')==data['files'][base+'observation-'+failed['observation_id']+'.json']['sha256'],
+      'JD_HOME_NODE_FAILED_COMPLETE_READ_BYTES')
+    _home_same_owned_task(source,failed)
+    need(source['graph_sha256']==failed['graph_sha256'] and source['window_id']==failed['window_id']
+      and source['window_set_sha256']==failed['window_set_sha256']
+      and same(source['window_set'],failed['window_set']),'JD_HOME_NODE_EQUAL_ORIGINAL_COMPLETE_READS')
+    for v in (claim,result):
+        need({'accepted','confirmation_nonce','text_sha256'}.issubset(v),
+          'JD_HOME_NODE_EXPLICIT_NULL_FIELDS')
+        fields(v,{k:b[k] for k in ('task_id','owner_sha256','generation','authorization_sha256','target_sha256','display_id')},
+          'JD_HOME_NODE_ATTEMPT_ORIGINAL_SCOPE')
+        fields(v,{'schema':'hepta.general-app-action-attempt.v1','attempt_id':aid,
+          'model_run_id':winner['model_run_id'],'model_receipt_sha256':packetsha,
+          'observation_id':source['observation_id'],'fresh_observation_id':failed['observation_id'],
+          'source_graph_sha256':source['graph_sha256'],'graph_sha256':failed['graph_sha256'],
+          'source_window_set_sha256':source['window_set_sha256'],'window_id':source['window_id'],
+          'task_id_android':source['task_id_android'],'window_ownership':failed['window_after'],
+          'action':'click','proposed_node_id':winner['node_id'],'node_id':winner['node_id'],
+          'node_path':JD.nodes(source)[0][winner['node_id']]['path'],
+          'target_continuity':'same_live_ax_identity_and_subtree',
+          'actor_kind':'hcsn_numeric_typed_proposal','model_issued':True,
+          'hcsn_checkpoint_sha256':CHECKPOINT,'hcsn_edit_epoch':1,'typed_literal_parameters':True,
+          'language_model_generated_text':False,'hcsn_numeric_proposal_only':True,
+          'dispatch_attempted':False,'accepted':None,'physical_input':False,
+          'requires_human_confirmation':False,'confirmation_nonce':None,
+          'text_utf8_bytes':0,'text_sha256':None},'JD_HOME_NODE_ORIGINAL_UNCLAIMED_STAMP')
+    need(not any(k in claim for k in ('error','finished_elapsed_ms','final_input_read','replay_allowed')),
+      'JD_HOME_NODE_CLAIM_PRECEDES_FAILED_READ')
+    for key,value in claim.items():
+        need(key in result and same(value,result[key]),'JD_HOME_NODE_IMMUTABLE_CLAIM_'+key)
+    need(set(result)==set(claim)|{'error','finished_elapsed_ms','replay_allowed','final_input_read'},
+      'JD_HOME_NODE_EXACT_FAILED_READ_ADDITIONS')
+    fields(result,{'error':'GENERAL_APP_NODE_REFRESH_STALE','replay_allowed':False},'JD_HOME_NODE_RESULT_IS_REJECTION')
+    need(result.get('action_sha256')==_home_click_hash(packet.get('typed_proposal')),
+      'JD_HOME_NODE_ORIGINAL_ACTION_HASH')
+    _home_target_continuity(source,failed,winner['node_id'],result['node_id'])
+    read=result.get('final_input_read')
+    need(type(read) is dict and {'graph_sha256','window_set_sha256'}.issubset(read),
+      'JD_HOME_NODE_EXPLICIT_INCOMPLETE_GRAPH')
+    fields(read,{'schema':'hepta.general-app-final-input-read.v1','complete':False,
+      'original_observation_finished_elapsed_ms':failed['finished_elapsed_ms'],
+      'expected_graph_sha256':source['graph_sha256'],'expected_window_set_sha256':source['window_set_sha256'],
+      'complete_graph_equality_required':False,'target_continuity':'same_live_ax_identity_and_subtree',
+      'prepared_node_id':winner['node_id'],'graph_sha256':None,'window_set_sha256':None,
+      'original_window_ownership':failed['window_after'],'proof_renewed':False,'graph_reads':1,
+      'input_or_model_replayed':False,'freshness_ms':2500,'freshness_origin':'actual_final_read_start'},
+      'JD_HOME_NODE_INCOMPLETE_ORIGINAL_FINAL_READ')
+    start=event.get('first_dispatch_started_elapsed_ms');deadline=event.get('original_read_deadline_elapsed_ms')
+    prep=read.get('original_preparation_deadline_elapsed_ms');limit=read.get('read_deadline_elapsed_ms')
+    began=read.get('started_elapsed_ms');finished=read.get('finished_elapsed_ms');returned=result.get('finished_elapsed_ms')
+    expires=failed['window_after'].get('expires_elapsed_ms')
+    need(all(integer(v) for v in (start,deadline,prep,limit,began,finished,returned,expires))
+      and same(event.get('original_preparation_deadline_elapsed_ms'),prep)
+      and same(event.get('original_final_read_deadline_elapsed_ms'),limit)
+      and source['finished_elapsed_ms']<=start<=failed['started_elapsed_ms']<=failed['finished_elapsed_ms']
+      <=began<=finished<=returned<deadline<=expires
+      and start-source['started_elapsed_ms']<90000 and start<=9223372036854775807-16000
+      and source['started_elapsed_ms']<=9223372036854775807-90000
+      and deadline==min(b['original_work_deadline_elapsed_ms'],start+16000,source['started_elapsed_ms']+90000,prep,limit)
+      and start+1500<=deadline,'JD_HOME_NODE_ORIGINAL_MINIMUM_DEADLINE')
+    return {'source':source,'failed':failed,'deadline':deadline,'last':failed,'reads':0,'ready':None,
+      'seen_read_ids':{source['observation_id'],failed['observation_id']},'replacement_selected':False,
+      'node_rejection':True,'rejected_attempt_id':aid,'original_node_id':winner['node_id'],
+      'rejection_finished_elapsed_ms':returned}
+
+def _home_loading_only(ax):
+    if ax.get('jd_home_observed_roles') is not None or ax.get('click_nodes') or ax.get('editable_nodes'):return False
+    progress=False
+    for n in ax['nodes']:
+        if not n['visible']:continue
+        if n['password'] or n['editable'] or n['text'] or n['description']:return False
+        if n['class']=='android.widget.ProgressBar' and n['enabled']:progress=True
+    return progress
+
+def _home_recovery_read(recovery,event,observe,request):
+    need(recovery is not None and not recovery['replacement_selected'] and recovery['ready'] is None
+      and recovery['reads']<8,'JD_HOME_BOUNDED_ORIGINAL_REOBSERVATION')
+    current=observe(event.get('observation_id'));_home_same_owned_task(recovery['source'],current)
+    fields(event,{'kind':'fresh_home_frame_read','sample':recovery['reads']+1,
+      'graph_sha256':current['graph_sha256'],'original_read_deadline_elapsed_ms':recovery['deadline'],
+      'numeric_state_committed':False,'input_replayed':False},'JD_HOME_FRESH_READ_EVENT')
+    need(current['observation_id'] not in recovery['seen_read_ids']
+      and recovery['last']['finished_elapsed_ms']<=current['started_elapsed_ms']
+      <=current['finished_elapsed_ms']<recovery['deadline'],'JD_HOME_FRESH_ORDERED_READ_CLOCK')
+    if recovery.get('node_rejection'):
+        need(recovery['rejection_finished_elapsed_ms']<=current['started_elapsed_ms'],
+          'JD_HOME_NODE_NEW_READ_AFTER_REJECTED_FINAL_READ')
+    ready=current.get('jd_home_observed_roles') is not None and not _queries(current)
+    if ready:
+        target=_home(current,request)
+        source=recovery['source']
+        need(source['window_id']==current['window_id'] and source['window_set_sha256']==current['window_set_sha256']
+          and same(source['window_set'],current['window_set']),'JD_HOME_RESTORED_ORIGINAL_COMPLETE_WINDOW')
+        if recovery.get('node_rejection'):
+            _home_target_continuity(source,current,recovery['original_node_id'],target['id'])
+    loading=not ready and _home_loading_only(current)
+    need(type(event.get('home_ready')) is bool and event['home_ready'] is ready
+      and type(event.get('loading_only')) is bool and event['loading_only'] is loading,
+      'JD_HOME_INDEPENDENT_SURFACE_CLASSIFICATION')
+    # A failed producer may retain its final unexpected read, but never turn it into an action.
+    recovery['seen_read_ids'].add(current['observation_id'])
+    recovery['reads']+=1;recovery['last']=current;recovery['ready']=current if ready else None
+    recovery['unexpected']=not (ready or loading)
+
+def _home_return_deadline(recovery,role,receipt):
+    if recovery is None or role!='OPEN_SEARCH':return
+    need(recovery['replacement_selected'] and recovery['ready'] is not None,
+      'JD_HOME_REPLACEMENT_REQUIRES_READY_READ')
+    last=receipt.get('final_input_read')
+    # The inherited reader retains its own declared deadline. Its complete
+    # validator still runs above; this narrower live scope binds actual times.
+    need(type(last) is dict and integer(last.get('started_elapsed_ms'))
+      and integer(last.get('finished_elapsed_ms')) and integer(receipt.get('finished_elapsed_ms'))
+      and recovery['ready']['finished_elapsed_ms']<=last['started_elapsed_ms']
+      <=last['finished_elapsed_ms']<=receipt['finished_elapsed_ms']<recovery['deadline'],
+      'JD_HOME_ACCEPTED_INPUT_WITHIN_ORIGINAL_PREPARATION_DEADLINE')
+
+def _policy(data,base,b,terminal,w,query,observe):
+    events=w['events'];state=[.5]*64;pending=None;returned=None;last_read=None
+    typed_source=None;typed_return=None;decisions=0;commits=0;actions=0;read_count=0
+    seen_models=set();seen_attempts=set();seen_roles=set();next_role=None;result_ax=None;index=0
+    home_recovery=None;home_discards=0;authentication_attempts=0;authentication_commits=0
+    while index<len(events):
+        e=events[index];kind=e.get('kind')
+        if kind=='actual_hcsn_numeric_candidate':
+            need(pending is None and returned is None,'JD_NO_REPLACING_UNVERIFIED_STATE');block=[]
+            while index<len(events) and events[index].get('kind')=='actual_hcsn_numeric_candidate':
+                block.append(events[index]);index+=1
+                if block[-1].get('role')=='OBSERVE':break
+            ax=observe(block[0].get('observation_id'))
+            if block[0].get('role')=='DISMISS_AUTHENTICATION':
+                need(authentication_attempts==0 and decisions==0 and actions==0 and commits==0
+                  and not seen_roles and home_recovery is None and len(block)==2,
+                  'JD_AUTHENTICATION_DISMISS_ONLY_ONCE_BEFORE_QUERY')
+                authentication_attempts=1
+            if home_recovery is not None and not home_recovery['replacement_selected']:
+                ready=home_recovery['ready']
+                need(ready is not None and not home_recovery.get('unexpected')
+                  and ax['observation_id']==ready['observation_id'] and block[0].get('role')=='OPEN_SEARCH'
+                  and all(integer(e.get('original_deadline_elapsed_ms')) and
+                    ax['finished_elapsed_ms']<e['original_deadline_elapsed_ms']<=home_recovery['deadline']
+                    for e in block),'JD_HOME_NEW_MODEL_DECISION_WITHIN_ORIGINAL_DEADLINE')
+                home_recovery['replacement_selected']=True
+            winner=_group(block,state,ax,query,w['owner_request'],terminal.get('max_model_rounds'),actions,commits,w.get('error'))
+            if winner is None:need(index==len(events),'JD_ABSTENTION_TERMINATES');break
+            role=winner['role'];need(role not in seen_roles and ((next_role is None and role in ('DISMISS_AUTHENTICATION','OPEN_SEARCH','TYPE_QUERY'))
+              or role==next_role),'JD_FINITE_VERIFIED_PHASE_ORDER')
+            mid=winner['model_run_id'];need(mid not in seen_models,'JD_ONE_USE_MODEL_PROPOSAL');seen_models.add(mid);seen_roles.add(role)
+            packet,packetsha=_proposal(data,base,b,block,winner,query);pending=(winner,packet,packetsha);decisions+=1
+            continue
+        index+=1
+        if kind in ('unclaimed_home_frame_rejection_discarded','unclaimed_home_node_rejection_discarded'):
+            need(home_discards==0 and returned is None,'JD_HOME_ONE_UNCLAIMED_DISCARD')
+            if kind=='unclaimed_home_node_rejection_discarded':
+                home_recovery=_home_node_unclaimed_discard(data,base,b,pending,e,observe,state,decisions,actions,commits)
+                aid=home_recovery['rejected_attempt_id']
+                need(aid not in seen_attempts,'JD_NO_INPUT_REPLAY');seen_attempts.add(aid)
+            else:
+                home_recovery=_home_unclaimed_discard(data,base,b,pending,e,observe,state,decisions,actions,commits)
+            home_discards=1;pending=None;seen_roles.remove('OPEN_SEARCH');next_role='OPEN_SEARCH'
+        elif kind=='fresh_home_frame_read':
+            need(pending is None and returned is None and actions==0 and commits==0,
+              'JD_HOME_READ_WITHOUT_PENDING_INPUT_OR_STATE')
+            _home_recovery_read(home_recovery,e,observe,w['owner_request'])
+            if home_recovery.get('unexpected'):need(index==len(events) and w.get('error') is not None,
+              'JD_HOME_UNEXPECTED_READ_TERMINATES')
+        elif kind=='original_dispatch_returned':
+            need(pending is not None and returned is None,'JD_ONE_CURRENT_DISPATCH')
+            returned=_returned(data,base,b,e,pending,observe,query)
+            _home_return_deadline(home_recovery,pending[0]['role'],returned[1])
+            need(returned[1]['attempt_id'] not in seen_attempts,'JD_NO_INPUT_REPLAY');seen_attempts.add(returned[1]['attempt_id'])
+            actions+=1;last_read=None;read_count=0
+        elif kind=='fresh_effect_read':
+            need(pending is not None and returned is not None and read_count<8,'JD_BOUNDED_EFFECT_READ_AFTER_DISPATCH')
+            role=pending[0]['role'];fields(e,{'expected_effect':role,'business_result_verified':False,
+              'numeric_state_committed':False},'JD_EFFECT_READ_IS_NOT_STATE_COMMIT')
+            current=observe(e.get('observation_id'));need(current['graph_sha256']==e.get('graph_sha256'),'JD_EFFECT_GRAPH')
+            _fresh(returned[0],current,returned[1]['finished_elapsed_ms'],b)
+            if last_read is not None:need(current['observation_id']!=last_read[0]['observation_id']
+              and current['started_elapsed_ms']>=last_read[0]['finished_elapsed_ms'],'JD_DISTINCT_ORDERED_EFFECT_READS')
+            actual=_effect(role,returned[0],current,returned[1],query,typed_source,typed_return)
+            need(type(e.get('effect_readback_condition')) is bool and e['effect_readback_condition'] is actual,'JD_INDEPENDENT_EFFECT_CONDITION')
+            last_read=(current,actual);read_count+=1
+        elif kind=='verified_effect_numeric_commit':
+            need(pending is not None and returned is not None and last_read is not None and last_read[1]
+              and pending[0]['role'] in ('DISMISS_AUTHENTICATION','OPEN_SEARCH','TYPE_QUERY'),'JD_ONLY_VERIFIED_FIELD_BRANCH_COMMITS')
+            winner=pending[0];fields(e,{'observation_id':last_read[0]['observation_id'],'model_run_id':winner['model_run_id'],
+              'role':winner['role'],'accepted_receipt_sha256':returned[2],'numeric_state_committed':True},'JD_ORIGINAL_ACCEPTED_EFFECT_COMMIT')
+            state=winner['next_state'];need(e.get('state_sha256')==float_hash(state),'JD_SELECTED_BRANCH_HASH')
+            commits+=1
+            if winner['role']=='DISMISS_AUTHENTICATION':
+                need(authentication_attempts==1 and authentication_commits==0,'JD_ONE_VERIFIED_AUTHENTICATION_DISMISS')
+                authentication_commits=1;next_role=None
+            else:next_role='TYPE_QUERY' if winner['role']=='OPEN_SEARCH' else 'SEARCH'
+            if winner['role']=='TYPE_QUERY':typed_source,typed_return=returned[0],returned[1]
+            pending=None;returned=None;last_read=None
+        elif kind=='accepted_search_and_fresh_read_result_unverified':
+            need(pending is not None and pending[0]['role']=='SEARCH' and returned is not None and last_read is not None
+              and last_read[1] and index==len(events) and e.get('numeric_state_committed') is False,'JD_SEARCH_BRANCH_REMAINS_PENDING')
+            result_ax=last_read[0]
+            need(e.get('observation_id')==result_ax['observation_id'] and e.get('graph_sha256')==result_ax['graph_sha256']
+              and same(e.get('result_candidate'),w.get('result_candidate')),'JD_CANDIDATE_FINAL_READ_JOIN')
+            _candidate(w['result_candidate'],result_ax,b)
+        else:need(False,'JD_UNKNOWN_POLICY_EVENT_'+str(kind))
+    need(w.get('typed_numeric_decisions')==decisions and w.get('verified_input_effects')==commits
+      and w.get('state_sha256')==float_hash(state) and w.get('numeric_branch_pending') is (pending is not None),
+      'JD_ACTUAL_COUNTERS_AND_STATE')
+    need(terminal.get('model_rounds')==decisions and integer(terminal.get('action_attempts'))
+      and integer(terminal.get('max_model_rounds')) and decisions<=terminal['max_model_rounds']
+      and actions<=terminal['action_attempts']<=decisions<=3+home_discards+authentication_attempts,'JD_ORIGINAL_PARENT_COUNTERS')
+    if authentication_attempts:
+        fields(w,{'authentication_dismiss_attempted':True,'authentication_performed':False},
+          'JD_DECLARED_ONE_LOCAL_DISMISS_NOT_LOGIN')
+    else:
+        need(w.get('authentication_dismiss_attempted',False) is False
+          and w.get('authentication_performed',False) is False,'JD_NO_UNOBSERVED_AUTHENTICATION_ACTION')
+    if result_ax is not None:
+        need('TYPE_QUERY' in seen_roles and 'SEARCH' in seen_roles
+          and authentication_commits==authentication_attempts,'JD_DISMISS_ALONE_IS_NOT_QUERY')
+        need(actions==decisions-home_discards and commits==decisions-home_discards-1 and w.get('status')=='partial' and w.get('error') is None,'JD_COMPLETE_QUERY_PARTIAL_RESULT_COUNTS')
+    else:need(w.get('result_candidate') is None,'JD_NO_UNJOINED_RESULT_CANDIDATE')
+    return {'typed_decisions':decisions,'accepted_inputs':actions,'verified_input_effects':commits,
+      'authentication_dismiss_attempts':authentication_attempts,'verified_authentication_dismisses':authentication_commits,
+      'authentication_performed':False,'unclaimed_home_discard_count':home_discards,'home_recovery_reads':0 if home_recovery is None else home_recovery['reads'],
+      'original_home_read_deadline_elapsed_ms':None if home_recovery is None else home_recovery['deadline'],
+      'state_sha256':float_hash(state),'pending_branch_preserved':pending is not None,
+      'query_submission_and_fresh_read_verified':result_ax is not None},result_ax
+
+def validate(data,state,identity,owner,terminal,control):
+    need(_original is not None,'JD_ORIGINAL_PURE_INPUT_HELPER_CONFIGURED')
+    fields(control,{'cleanup_known':True,'active':False,'target_verified':True},'JD_INDEPENDENT_CONTROL_CLEANUP')
+    w,cleanup,numerics=_workflow(terminal,state.get('general_task_id'));b=_binding(data,state,identity,owner,terminal,w)
+    query=_owner(state['instruction'],w.get('owner_request'));base='files/general-app-v1/'+b['task_id']+'/'
+    paths=paths_for(terminal,b['task_id'],data)
+    need(set(paths).issubset(state.get('hcsn_jd_evidence_paths',[])) and all(allowed_path(p,state) for p in paths),'JD_COLLECTOR_FIXED_POINT')
+    need(sum(data.get('files',{}).get(p,{}).get('bytes',0) for p in paths)<=MAX_LINKED_BYTES,'JD_TOTAL_LINKED_BYTES')
+    need(same(record(data,base+'hcsn-jd-query.json'),w),'JD_ORIGINAL_WORKFLOW_BYTES')
+    authentication_ids=_dismiss_observation_ids(w)
+    def observe(oid):return _observe(data,base,oid,b,oid in authentication_ids)
+    recovery=_initial_read_recovery(data,base,b,terminal,w,observe,identity['target'])
+    gpu=numeric_gpu_chain(data,terminal,b,numerics,observe)
+    policy,result_ax=_policy(data,base,b,terminal,w,query,observe)
+    result=JD.verify_visible_products(result_ax,query) if result_ax is not None else None
+    steps=terminal.get('steps');need(type(steps) is list and len(steps)<=64,'JD_ORIGINAL_SESSION_STEPS')
+    matches=[s for s in steps if type(s) is dict and s.get('actor_kind')=='hcsn_numeric_typed_workflow']
+    need(len(matches)==1 and same(matches[0].get('workflow'),w) and matches[0].get('business_success_claimed') is False,'JD_PARENT_WORKFLOW_JOIN')
+    return {'schema':'hepta.controller-hcsn-jd-proof.v1','verified':False,'status':'partial',
+      'task_id':b['task_id'],'owner_sha256':b['owner_sha256'],'generation':b['generation'],'display_id':b['display_id'],
+      'literal_query':query,'gpu_verified':True,'gpu':gpu,'numeric_policy':policy,'initial_read_recovery':recovery,
+      'independent_visible_products':result,
+      'producer_goal_verified':False,'producer_result_flags_rewritten':False,'pending_model_branch_committed':False,
+      'result_layout_device_qualification_claimed':False,'application_e2e_success_claimed':False,
+      'partial_reason':w.get('error') or 'frozen producer and result layout still require device qualification',
+      'old_llm_used':False,'external_model_used':False,'grants_input_authority':False,'cleanup_rewritten':False,
+      'linked_original_files':[{'path':p,'bytes':data['files'][p]['bytes'],'sha256':data['files'][p]['sha256']}
+        for p in paths if p in data.get('files',{})]}

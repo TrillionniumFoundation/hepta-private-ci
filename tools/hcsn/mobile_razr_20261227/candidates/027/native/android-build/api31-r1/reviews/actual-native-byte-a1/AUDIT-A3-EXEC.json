@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/verify_actual_native_bundle_r2.py",
+    "--bundle",
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1",
+    "--static-observation",
+    "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1",
+    "--historical-inputs",
+    "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/source/historical/NATIVE_INPUTS_018.json",
+    "--out",
+    "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/VERIFICATION.json"
+  ],
+  "correction": "Auditor r2 normalizes the literal list rows of fixed RUNTIME_PINS into tuples before exact equality. All eight values were independently observed equal; no SDK check removed, producer unchanged, no static ELF command repeated.",
+  "entry": {
+    "bytes": 22718,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/verify_actual_native_bundle_r2.py",
+    "sha256": "bf247522dc76819fb3269324ad139b20701d749893e547a50202dfcaf63902a6"
+  },
+  "finished_monotonic_ns": 6996629744489,
+  "rc": 0,
+  "started_monotonic_ns": 6995838635599,
+  "stderr": {
+    "bytes": 0,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/audit-a3.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 291,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/audit-a3.stdout",
+    "sha256": "52beefa2162e1d37f5f2cd2cc2b22f537fb6f3ea0e8bc8cd713b8d5ca7e79c0d"
+  }
+}

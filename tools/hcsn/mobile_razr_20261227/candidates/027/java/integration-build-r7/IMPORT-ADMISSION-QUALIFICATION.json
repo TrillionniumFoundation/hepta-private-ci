@@ -1,0 +1,65 @@
+{
+  "actual_class": {
+    "bytes": 25851,
+    "sha256": "c7b7d3fd84bb27480dce59d46ab0466c528dd65a26afcdd230e0d47277f178c5"
+  },
+  "actual_completed_result_original": {
+    "bytes": 3210,
+    "sha256": "61c07123ee6f5a8c27d3dd3009d43a3eac474a0094cac137b91f3262deae5094"
+  },
+  "actual_static_gate_rejected": true,
+  "android_application_constructed": false,
+  "bytecode": {
+    "cleanup_true_continuation_bci": 7,
+    "startSelected_false_rejection_bci": 4,
+    "startStaged_rejection_bci": 0,
+    "start_rejection_bci": 0,
+    "static_initializer_present": false
+  },
+  "candidate_source": {
+    "bytes": 18057,
+    "sha256": "ce1b90e14676a5bbd1ef0669757fd6174f3745df1a16b1514b7b69b203ebed50"
+  },
+  "cleanup_executed": false,
+  "cleanup_true_source_path_retained": true,
+  "commands": [
+    {
+      "exit_code": 0,
+      "name": "compile-pure-host-probe",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "invoke-actual-static-rejection",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 33,
+        "sha256": "87cf3c474eb8b5fb73a14b8a91637694899122a79a35a522eace74a05a627d69"
+      }
+    }
+  ],
+  "native_or_model_payloads_deleted": false,
+  "new_import_admission_closed": true,
+  "old_llm_retirement_complete": false,
+  "original_inputs_unchanged": true,
+  "passed": true,
+  "phone_operations": 0,
+  "pure_static_gate_rejection": "LEGACY_MODEL_IMPORT_RETIRED_HCSN_ONLY",
+  "schema": "hepta.027-import-retirement.public-qualification.v1",
+  "scope": "ACTUAL_CLASSFILE_AND_PURE_STATIC_GATE",
+  "superseded_verifier_result_original": {
+    "bytes": 1229,
+    "sha256": "d9aaf92008545188d7fc563fc29e1bfb69cca604f12378089cba088729fe88d8"
+  },
+  "verifier_correction": "The original worker catch covers [139,156); admission calls are at 0/4, outside that region. The successor checks handler coverage of those instructions and the actual local-package service owner. No production source or observed failure was rewritten."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.leased-stem.gles-numeric-probe.v1",
+  "pass": true,
+  "numeric_pass": true,
+  "cleanup_known": true,
+  "purpose": "standalone synthetic numeric comparison only",
+  "selected_for_business": false,
+  "semantic_phone_policy_qualified": false,
+  "physical_inputs": 0,
+  "ui_calls": 0,
+  "external_model_used": false,
+  "original_budget_ms": 120000,
+  "original_deadline_nanos": 782108905529817,
+  "model_payload_sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+  "reference_sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac",
+  "atol": 3e-05,
+  "rtol": 3e-05,
+  "native_driver_hard_timeout_supported": false,
+  "backend": "adreno-gles31-f32-dense-f64-state-v1",
+  "runtime_profile": "gles31-f32-input-and-dense-f64-state-StrictMath-v1\nadreno-gles31-dense-highp-f32-v1;rounding=driver-defined;shader=7cd69f9b1ab4667b0104fad0ef92bcf0d940f8e6fd5b17afeac6abf90f8e2acb\nexplicit-isolated-shell-numeric-process-v1\nvendor=Qualcomm\nrenderer=Adreno (TM) 830\nversion=OpenGL ES 3.2 V@0800.46 (GIT@40e1860a19, I92acee8328, 1750328053) (Date:06/19/25)\nshadingLanguage=OpenGL ES GLSL ES 3.20\nmajor=3\nminor=2\nmaxSsboBytes=2147483647\nmaxSsboBindings=36\njava.vm.name=Dalvik\njava.vm.version=2.1.0\njava.runtime.version=0.9\nos.arch=aarch64",
+  "model_id": "1dce42455775d9e4a33a349befc699df31e1e473afd87513e9ec3939f4443924",
+  "core_id": "55be72dbc61c298f21c4ffd634d5255019d09835f51aa6bed32299f4f26e90f4",
+  "portable_core_payload_sha256": "58271c3b2e804d9e6724a97ed5aea2a0c21459144a26b5c234e58169ae4d8b09",
+  "encoder": "explicit-numeric32-box-v1",
+  "contract": "typed-receipt-memory-v1;other-six-families-numeric-v1",
+  "kernel_diagnostics": "shader=7cd69f9b1ab4667b0104fad0ef92bcf0d940f8e6fd5b17afeac6abf90f8e2acb;weights=d98203e43b8e256d6b3fd1fb0dbceb7f2648474322c686e63c9c710e8b9bc2c1;dispatchAttempts=13440;completedDense=13440;closed=true;cleanupKnown=true;profile=adreno-gles31-dense-highp-f32-v1;rounding=driver-defined;shader=7cd69f9b1ab4667b0104fad0ef92bcf0d940f8e6fd5b17afeac6abf90f8e2acb\nexplicit-isolated-shell-numeric-process-v1\nvendor=Qualcomm\nrenderer=Adreno (TM) 830\nversion=OpenGL ES 3.2 V@0800.46 (GIT@40e1860a19, I92acee8328, 1750328053) (Date:06/19/25)\nshadingLanguage=OpenGL ES GLSL ES 3.20\nmajor=3\nminor=2\nmaxSsboBytes=2147483647\nmaxSsboBindings=36",
+  "retired": true,
+  "closed": true,
+  "events_completed": 1344,
+  "numeric_scalars_compared": 557760,
+  "expected_dense_dispatches_for_completed_events": 13440,
+  "max_state_abs_error": 7.524128564639909e-08,
+  "max_features_abs_error": 4.680712675231291e-07,
+  "max_output_abs_error": 4.044109704892662e-07,
+  "max_event_nanos": 18813594,
+  "duration_nanos": 7789488174,
+  "sequences": [
+    {
+      "name": "zero_inputs_zero_elapsed",
+      "events": 128,
+      "duration_nanos": 859608802
+    },
+    {
+      "name": "signed_coordinate_impulses",
+      "events": 64,
+      "duration_nanos": 286770520
+    },
+    {
+      "name": "dense_bounded_synthetic",
+      "events": 256,
+      "duration_nanos": 1739392707
+    },
+    {
+      "name": "elapsed_and_receipt_edges",
+      "events": 64,
+      "duration_nanos": 291524531
+    },
+    {
+      "name": "receipt_frontier_with_zero_elapsed",
+      "events": 64,
+      "duration_nanos": 316660313
+    },
+    {
+      "name": "long_continuous_trajectory",
+      "events": 768,
+      "duration_nanos": 4146577343
+    }
+  ],
+  "artifact_process_and_hardware_binding_required_by_caller": true
+}

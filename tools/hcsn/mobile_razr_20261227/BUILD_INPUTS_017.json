@@ -1,0 +1,116 @@
+{
+  "schema": "hepta017.public-incremental-jar-inputs.v1",
+  "parent_jar": {
+    "bytes": 8042004,
+    "sha256": "2f86078300443f8eb5ac34943b9ba2676c58eacf5b163ed1b90b13cae62c7219"
+  },
+  "final_jar": {
+    "bytes": 8060403,
+    "sha256": "c0eaf9e87833c9d796aa6a18723d4694fd2a1dcb1b86b4fa2752a53e096d120f"
+  },
+  "java_sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f",
+  "javac_sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441",
+  "android_jar_sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a",
+  "aosp_json_fixture_sha256": "1a17f2ecbdae2f8107367d687e123f5e02abad2d5e3a6ad59519c71e03160d2b",
+  "compiler_dependencies": [
+    {
+      "name": "kotlin-stdlib-2.1.0.jar",
+      "sha256": "d6f91b7b0f306cca299fec74fb7c34e4874d6f5ec5b925a0b4de21901e119c3f"
+    },
+    {
+      "name": "annotations-23.0.0.jar",
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    },
+    {
+      "name": "onnxruntime-android-1.21.1.jar",
+      "sha256": "17e9e4867d2f71260fc1fba17f6e6e448dc56a8a8f737977c102058f6043f5c6"
+    },
+    {
+      "name": "compile-only-window-infos.jar",
+      "sha256": "ee67cdc43b1991a536271a920392fc845c3fbcab7763875626bf18dffaee188d"
+    },
+    {
+      "name": "ocr-dex-derived-host-only.jar",
+      "sha256": "3aa925ddc9264cccb05d0aba3bfbf8cb594d8c64d3683b80ade7112b2492bba1"
+    },
+    {
+      "name": "opencv-dex-derived-host-only.jar",
+      "sha256": "82b9ed5bbe377a42cf771456753f2f03e0561edfc81b61b43fb7df87a0a5b3f7"
+    }
+  ],
+  "compile_sources": [
+    {
+      "path": "source/src/org/trillionnium/hepta/background/EarlyLaunchCookieBridge.java",
+      "sha256": "3907557b4a7924ac34b73760e40133e7a31645350ccf834abe4370b7c31decb4",
+      "frozen_source_sha256": "3907557b4a7924ac34b73760e40133e7a31645350ccf834abe4370b7c31decb4"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/background/EarlyLaunchCookieCustody.java",
+      "sha256": "44a93dab9f0433582218bbd6624d3134ef8a82561df11c772b026ede7e1188e7",
+      "frozen_source_sha256": "44a93dab9f0433582218bbd6624d3134ef8a82561df11c772b026ede7e1188e7"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/background/OwnedTargetLeafRemoval.java",
+      "sha256": "651754367f8cb944b207f1e5e1ee86558a95e4f281e5ffbceef0870716feb95d",
+      "frozen_source_sha256": "651754367f8cb944b207f1e5e1ee86558a95e4f281e5ffbceef0870716feb95d"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/background/ProfileTaskPlatform.java",
+      "sha256": "7de96c73624403df061ddb33a19dedc6b92c4d63fd56e28d48859af79c6cb8c0",
+      "frozen_source_sha256": "7de96c73624403df061ddb33a19dedc6b92c4d63fd56e28d48859af79c6cb8c0"
+    },
+    {
+      "path": "source/src/org/trillionnium/hepta/local/NotallyPreProofStability.java",
+      "sha256": "8a6f05e6d14b1e6e684e3b4220dbd34ac5513607d27466c31d32223ba9786fdf",
+      "frozen_source_sha256": "8a6f05e6d14b1e6e684e3b4220dbd34ac5513607d27466c31d32223ba9786fdf"
+    }
+  ],
+  "method_transforms": [
+    {
+      "class": "org/trillionnium/hepta/background/ProfileOwnedTask.class",
+      "id": "early-cookie",
+      "main_class": "PatchEarlyLaunchCookie",
+      "tool": "tools/017/PatchEarlyLaunchCookie.java",
+      "tool_sha256": "2c0a57e79471e7c52a78187277c0040f356a242f04efd0bde7993e7e459792ee",
+      "input_sha256": "7d093fe3ae277df4b984b19977c1ac9ba9b071482ef417d58aed906934913202",
+      "output_sha256": "1618334b94af00a6183cebd695e05ff2a84f650157db9e1a24f0cee810ca6767",
+      "verifier": "tools/017/VerifyCookiePreservation.java",
+      "verifier_main": "VerifyCookiePreservation",
+      "verifier_sha256": "c16ea225e8158e47c224f3f875da63f6bde7767dba45157ef521b72a08ba6a8b",
+      "frozen_tool_sha256": "2c0a57e79471e7c52a78187277c0040f356a242f04efd0bde7993e7e459792ee",
+      "frozen_verifier_sha256": "c16ea225e8158e47c224f3f875da63f6bde7767dba45157ef521b72a08ba6a8b"
+    },
+    {
+      "class": "org/trillionnium/hepta/local/GeneralAppObservation.class",
+      "id": "notes-preproof",
+      "main_class": "PatchNotallyPreProofRead",
+      "tool": "tools/017/PatchNotallyPreProofRead.java",
+      "tool_sha256": "b6c4eaf8c196ca33a6a3a66e65e380dd7a92293e7af7444d869245e9855bf432",
+      "input_sha256": "29e7115f1a8b9cc0eac3a05bf39a67d70fe1262daa81ea262008d7870a0c69db",
+      "output_sha256": "80694925a4aa0fb47d3b03523e524ca7622eeb0ffbfd667cff48fa3b56f259ab",
+      "verifier": "tools/017/VerifyNotallyPreProofTransform.java",
+      "verifier_main": "VerifyNotallyPreProofTransform",
+      "verifier_sha256": "88086d20250854fa28e51585fff8f38577b68f823915b8ceb8e9ad2a90dec1b8",
+      "frozen_tool_sha256": "b6c4eaf8c196ca33a6a3a66e65e380dd7a92293e7af7444d869245e9855bf432",
+      "frozen_verifier_sha256": "88086d20250854fa28e51585fff8f38577b68f823915b8ceb8e9ad2a90dec1b8"
+    }
+  ],
+  "lambda_verifier": {
+    "path": "tools/017/VerifyPrivateLambdaClosure.java",
+    "sha256": "4af52d4731540d6ca33e4176d322c7ba63e2d3a3d27c73c5ca3c7e799c3e06c4",
+    "frozen_source_sha256": "4af52d4731540d6ca33e4176d322c7ba63e2d3a3d27c73c5ca3c7e799c3e06c4"
+  },
+  "missing_source_families": [
+    "org/trillionnium/hepta/local/GeneralAppActionPolicy",
+    "org/trillionnium/hepta/local/GeneralAppFlightResult",
+    "org/trillionnium/hepta/local/GeneralAppJdHomeProjection",
+    "org/trillionnium/hepta/local/GeneralAppJdReadOnlyRequest",
+    "org/trillionnium/hepta/local/GeneralAppJdSearchBarNavigation",
+    "org/trillionnium/hepta/local/GeneralAppObservation",
+    "org/trillionnium/hepta/local/GeneralAppReadTaskResult",
+    "org/trillionnium/hepta/local/VlmInputDiagnostic"
+  ],
+  "whole_apk_rebuild_included": false,
+  "baseline_binary_distributed": false,
+  "external_dependencies_distributed": false
+}

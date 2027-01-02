@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.hia316-native-component-handoff.v1",
+  "pass": true,
+  "scope": "Compiled actual native Android HIA316 gate plus frozen R2 state owner integration. No runtime adoption or device execution.",
+  "state_owner_base_sha256": "239fe0ff1eb8d3d9fae2a54b24749afc0aff90b3cf0a94b0834e0027cc7d2a9e",
+  "compiler_ref": "632c7a928a762b2de842fed56f4d658ad07ff675",
+  "hia_core_sha256": "8c4440202770c65f3bfa38f2eeb2054a5eefd6a40cbdb4bf3cb4cccdcae21b6e",
+  "android_loaded_code_sha256": "cb5c756fca80149844093de0ffaa65fb1c8e706c2d15bcb9ecedb3e65db884ad",
+  "original_authority_dispatch_evidence_and_commit_semantics_retained": true,
+  "component": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/leased-state-owner-hia316.jar",
+    "bytes": 22234,
+    "sha256": "7115ee95647a12a4f49aeaf1f201babdb5cd035f93e92fa99dd2c9d05ace0850"
+  },
+  "android_library": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/android/libhepta_hia_leased316.so",
+    "bytes": 12312,
+    "sha256": "3bd6d71f607ff5fa3a66b1332ef7c2675a9ba6fcec299062ab1a8e959ac9fa96"
+  },
+  "dex": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/dex-r2/classes.dex",
+    "bytes": 27632,
+    "sha256": "148f720176a2e7ef759cf62028bb529754414b0b66119653edecc091a4270ec1"
+  },
+  "source": [
+    {
+      "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+      "bytes": 23921,
+      "sha256": "d1a50ddb790946f0719ee16c61f01f69cdbdcb488c44c699633bfec17b6bfb1c"
+    },
+    {
+      "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/LeasedStemHiaGate.java",
+      "bytes": 4060,
+      "sha256": "bafaff6e28fbac273adb9c65dd0f4cf42f8ad7e899c3b9514b0517d67e9bf455"
+    }
+  ],
+  "source_patch": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/STATE-OWNER.patch",
+    "bytes": 6457,
+    "sha256": "ef7c8d45cd12c8db6fba9872fdd88d78621690a668ef9fb1081bb6c1a924be9b"
+  },
+  "qualification": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/RESULT.json",
+    "bytes": 29538,
+    "sha256": "9248727a61488e9f41c4fee1a51237b53802961d3089c808cbe1356750ebc01c"
+  },
+  "native_hia_build": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/native-hia/SUMMARY.json",
+    "bytes": 2146,
+    "sha256": "564463764ce306e0c00cd5d1b0d918e7d5a308c95350e15e12344142ecdc39cc"
+  },
+  "jni_source": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/android-source-r3/hia316_jni.c",
+    "bytes": 1405,
+    "sha256": "ed6491e62788baedc2be9ffec1f56d79b2fdadea03767b23f9c0aa6e20304abf"
+  },
+  "builder": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/build_native_integration.py",
+    "bytes": 21355,
+    "sha256": "ef3f51b0c9e4b529785cf4f3503826a62603c997dc2111bdda7699b14ca4a3bf"
+  },
+  "finalizer": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/finalize_dex_r2.py",
+    "bytes": 4343,
+    "sha256": "44d880fe5d9dd16cb80e5d2a8c61495c54faaec7f9fd9e558f917bdfec90040f"
+  },
+  "native_hia_checks": 1655,
+  "owner_contract_checks": 149,
+  "owner_negative_controls": 46,
+  "original_owner_checks_retained": 82,
+  "test_ports_absent_from_component": true,
+  "dex_build": {
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "-Xmx384m",
+      "-cp",
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar",
+      "com.android.tools.r8.D8",
+      "--release",
+      "--min-api",
+      "31",
+      "--lib",
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+      "--classpath",
+      "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "--classpath",
+      "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar",
+      "--output",
+      "/tmp/hepta-daf91a-hia316-integration-r1/candidate/dex-r2",
+      "/tmp/hepta-daf91a-hia316-integration-r1/candidate/leased-state-owner-hia316.jar"
+    ],
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/dex-r2/BUILD.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tool_inputs": [
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "bytes": 16320,
+        "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar",
+        "bytes": 14929869,
+        "sha256": "d43c8a94c9b1f1da1a7cc49c32b81e8cee1708b37ee8b530a81a0688222b42c0"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "bytes": 27768026,
+        "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+      },
+      {
+        "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+        "bytes": 8183240,
+        "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar",
+        "bytes": 29641,
+        "sha256": "ea92a332c1f2405edbc35538231af3599e7e3fd0580b65b251a0704f77c381ff"
+      }
+    ]
+  },
+  "production_modified": false,
+  "phone_operations": 0,
+  "android_executed": false,
+  "live_authority_implemented": false,
+  "runtime_profile_adopted": false,
+  "remaining": [
+    "Original workflow live Authority implementation",
+    "Runtime profile and original App lifecycle consumption",
+    "Signed APK packaging and actual Android loaded-code validation",
+    "Real background app/device qualification"
+  ]
+}

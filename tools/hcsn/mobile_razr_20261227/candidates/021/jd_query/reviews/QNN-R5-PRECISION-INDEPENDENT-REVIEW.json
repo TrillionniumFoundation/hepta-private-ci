@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.leased-qnn.precision-r5.independent-source-review.v1",
+  "result": "no_blocking_source_defect_found_in_reviewed_component",
+  "scope": "Independent source, original build argv and original HOST report review only; no numerical rerun or hardware execution",
+  "source_snapshot": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/SOURCE-RECOVERY.json",
+    "bytes": 2523,
+    "sha256": "ef1d5706612d3ad69dd88985740856af92038b765ad009de77e0ff608b2358f9"
+  },
+  "source_files_read": [
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_model.h",
+      "bytes": 2605,
+      "sha256": "77cffd288522a70ca41179bd8c96c0c2496dabe07ac05e0e2bd8d213e73df7dc"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_model.c",
+      "bytes": 6660,
+      "sha256": "a17a5510e4d108b4374376cb2e1a68244c7feb9392f2ef5b6d5bece79993327d"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_qnn_bank.h",
+      "bytes": 2772,
+      "sha256": "decc5c497a0ac9a6891fed3f4d7cdc39805f696bbe30e98542944c543b10b8f0"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_qnn_bank.c",
+      "bytes": 19313,
+      "sha256": "f04ce0b01c49d8bda8b23e99cdbcd970f43d2dac53b2a4030693448ff6d9267f"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_half.h",
+      "bytes": 1329,
+      "sha256": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_precision.c",
+      "bytes": 793,
+      "sha256": "7adf995ffc97174d165fa614fd420e4e23bd30d582e311e5f21fe705ebc066b1"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_output_guard.h",
+      "bytes": 380,
+      "sha256": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_output_guard.c",
+      "bytes": 1044,
+      "sha256": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022"
+    }
+  ],
+  "build_result": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/RESULT.json",
+    "bytes": 12070,
+    "sha256": "4d798b2892ea175668e1d224ac1b4bc8639a62e69da901e1d702aa6d39cc078e"
+  },
+  "qualification": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/qualification-r1/RESULT.json",
+    "bytes": 7487,
+    "sha256": "87de90da87b8741b4d4636e668a033fbc312cd011d6a5b8eec91e829b0992240"
+  },
+  "android_library": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/libhepta_leased_qnn_fp16_math.so",
+    "bytes": 191888,
+    "sha256": "d4c0813ffc6bf82c7dc43c32396fa6be01557e8e08c5b1fbfbbb3dd81df6ebae"
+  },
+  "compiler_argv": [
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/android-compile.ARGV.json",
+      "bytes": 1400,
+      "sha256": "2f3c116614724f1ee817a41bbdc11d7b6af38dfa43ca871353a0615ebfabfb21"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/host-compile.ARGV.json",
+      "bytes": 903,
+      "sha256": "e429410632cd385a4f607a119229a60a778e1229fb1ccd053afe5273695f562f"
+    }
+  ],
+  "compiler_guards_observed": [
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fno-short-enums",
+    "--no-undefined"
+  ],
+  "precision_findings": [
+    "HTP accepts only explicit profiles 3216 (F32 tensor I/O with documented F16 math) and 1616 (F16 I/O with documented F16 math). Original request codes 32 and 16 reject as unsupported.",
+    "HOST_F32_REFERENCE can serve the model reference interface but cannot open the HTP bank.",
+    "Graph creation no longer sets the ignored precision option. Receipt fields separate requested_profile, tensor_bits, math_bits=16 and hardware_precision_observed=0.",
+    "Positive complete HTP timing event 3004 and QNN RC0 prove only the admitted API execution condition, not FP32 arithmetic or finite/complete output."
+  ],
+  "output_findings": [
+    "Every expected output element receives a quiet-NaN sentinel before graphExecute for either storage width.",
+    "The finite-output verifier leaves proposed output untouched unless all expected elements are finite; publication remains under the original retirement/deadline guard.",
+    "Graph failure, incomplete profile, output omission, nonfinite output, cleanup failure or retirement do not select a fallback or publish output.",
+    "The same admission_ns sample supplies the publication check; finished_ns is later bookkeeping, not a renewed deadline."
+  ],
+  "state_and_lifetime_findings": [
+    "All eleven dense operations receive the original event deadline; F64 state316, slow recurrence, memory rates/configuration and receipt cursor contract remain explicit.",
+    "Original model and separate phone-head generated parameter payload has the same existing 992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c source pin.",
+    "Retire entrant references protect the publication mutex from destruction; context/profile cleanup precedes release of owned static buffers.",
+    "The caller still owns provider/backend/device admission and control-storage lifetime. A numeric result is not HIA action authority or a durable state commit."
+  ],
+  "original_HOST_report_interpretation": {
+    "numeric_assertions": 32483,
+    "explicit_mock_API_assertions": 9198,
+    "real_QNN_runtime_calls": 0,
+    "real_HTP_support_qualified": false,
+    "f32_profiles_are_HOST_controls_only": true,
+    "both_F16_numeric_simulations_fail_original_tolerance": true,
+    "original_tolerance_unchanged": [
+      3e-05,
+      3e-05
+    ]
+  },
+  "not_qualified": [
+    "F16 numerical adoption under unchanged tolerance",
+    "Either explicit tensor-I/O profile on real FP16-math HTP",
+    "ordinary App/HIA admission and JNI bridge",
+    "actual leased stem phone-head business workflow",
+    "NPU performance"
+  ],
+  "standalone_probe_entry_reviewed": false,
+  "ordinary_App_adoption_reviewed": false,
+  "documentation": {
+    "faq_url": "https://docs.qualcomm.com/bundle/publicresource/topics/80-62010-1/qnn-faqs.html",
+    "independently_retrieved_claim": "Qualcomm FAQ describes unquantized NPU execution precision as FP16.",
+    "release_note_url_supplied_by_ROOT": "https://docs.qualcomm.com/doc/KBA-250421151446/KBA-250421151446_REV_1_QAIRT_2_33_0_Partner_Release_Notes.pdf",
+    "release_note_pdf_independently_read_in_this_review": false
+  },
+  "reviewer_phone_operations": 0,
+  "reviewer_QNN_execution_calls": 0,
+  "reviewer_model_steps": 0,
+  "reviewer_test_reruns": 0,
+  "source_changes_by_reviewer": 0
+}

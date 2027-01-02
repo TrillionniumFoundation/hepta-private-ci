@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.actual027.pinned-host-real-notes-summary.v1",
+  "basis": "original bytes already captured from the same B1 phone task; offline consumer validation",
+  "phone_operations": 0,
+  "new_start": false,
+  "state_file_written": false,
+  "original_deadline_unchanged": true,
+  "runtime_module_monkeypatch": false,
+  "fixture_identity_injection": false,
+  "candidate_pins": {
+    "ordinary_htp316_note_workflow.py": {
+      "bytes": 61620,
+      "sha256": "20a8a93e4708af0e09ac1ef846cdd187666b9c8b6b1cdddcccb8bb6aafb11553"
+    },
+    "htp316_receipt_contract.py": {
+      "bytes": 17192,
+      "sha256": "2f15f87993edc615859189b48bb569480d99238f85acf777730fb62cda6a3323"
+    },
+    "htp316_route.py": {
+      "bytes": 3458,
+      "sha256": "5fa51f4d908fcb1f966f04fe6910e8ac47a0c5c1acf2827eedb6cc79bf564d37"
+    },
+    "ordinary_task_driver027.py": {
+      "bytes": 422825,
+      "sha256": "3e6dcfe725c3e5da80e9c1b5d509a899cf433a62cb9b3400cc32ceb19da781c2"
+    }
+  },
+  "evidence_record_count": 230,
+  "positive": {
+    "goal_verified": true,
+    "cleanup_known": true,
+    "tool_workflow_complete": true,
+    "active": false,
+    "error": null,
+    "phase": "terminal"
+  },
+  "cleanup_only": {
+    "goal_verified": false,
+    "cleanup_known": true,
+    "active": false,
+    "runtime_verified": false
+  },
+  "negative": [
+    {
+      "case": "raw_journal_hash_mismatch",
+      "rejected": true,
+      "class": "ValueError",
+      "error": "NOTALLY_PROOF_EDIT_ORIGINAL_WIRE_HASH",
+      "exception": true
+    },
+    {
+      "case": "parsed_journal_value_mismatch",
+      "rejected": true,
+      "class": "ValueError",
+      "error": "NOTALLY_PROOF_EDIT_ORIGINAL_VALUE",
+      "exception": true
+    },
+    {
+      "case": "authorization_changed",
+      "rejected": true,
+      "class": "ValueError",
+      "error": "HTP316_PROOF_INDEPENDENT_CLEANUP_BINDING",
+      "exception": true
+    },
+    {
+      "case": "deadline_extended",
+      "rejected": true,
+      "class": "RuntimeError",
+      "error": "GeneralApp original task lifetime differs",
+      "exception": true
+    },
+    {
+      "case": "runtime_generation_cross_task",
+      "rejected": true,
+      "class": "ValueError",
+      "error": "HTP316_PROOF_ORIGINAL_HTP_RUNTIME_BINDING",
+      "exception": true
+    },
+    {
+      "case": "missing_native_receipt",
+      "rejected": true,
+      "class": "ValueError",
+      "error": "HTP316_PROOF_NO_MISSING_OR_EXTRA_NATIVE_CALL_RECORD",
+      "exception": true
+    },
+    {
+      "case": "missing_reopened_observation",
+      "rejected": true,
+      "error": "NOTALLY_PROOF_MISSING_COMPLETE_RECORD_<same-task-reopened-observation>",
+      "exception": false
+    },
+    {
+      "case": "owner_instruction_changed",
+      "rejected": true,
+      "class": "RuntimeError",
+      "error": "GeneralApp journal belongs to another instruction",
+      "exception": true
+    }
+  ],
+  "passed": true,
+  "actual_controller_proof": {
+    "verified": true,
+    "evidence_route": "hepta.htp316.controller-evidence-route.v1",
+    "schema": "hepta.leased-stem-htp-notally-controller-completion.v1",
+    "model_decisions": 1,
+    "accepted_tool_children": 5,
+    "owner_sha256": "d1c2500f457104ab857758c730af46a7a3f2e66d17a483c85925e17248ae74e4",
+    "model_receipt_sha256": "2ae2cd573a5adf27c25393e622116acb95817575ea75059c6e25e9b1af9798a9",
+    "title_sha256": "1f3f227078ff259cc3c42147d63ee52ae248f197b6c0ee2c731d8f591057b009",
+    "content_sha256": "10b0feb39e17b3d64a5852c646cd2dbf9728bb3aec5507c0226351b1b8c14579",
+    "physical_input_count": 0,
+    "model_reported_complete": false,
+    "cleanup_proof_from_original_controller": true,
+    "actual_edit_virtual_key_events_accepted": 4,
+    "proof_grants_input_or_cleanup_authority": false,
+    "model_source": {
+      "provider": "explicit_htp316_owner_native_and_original_notes_receipt_join",
+      "profile": "hepta-leased-stem-htp-fp32-f64-state316-notally",
+      "stem_sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+      "phone_head_sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929",
+      "model_id": "3a909581ef588c55c794c3d9b43b724b3bbfa3b5ed56d4080d54251556b47052",
+      "runtime_binding_sha256": "937f9a842253f1cce6b616786a9656f7a64a9cfc19acaae77806e9711868261c",
+      "state_values": 316,
+      "state_scalar": "f64",
+      "candidate_forwards": 12,
+      "independent_receipt_forwards": 4,
+      "actual_htp_model_forwards": 16,
+      "native_receipt_content_check": {
+        "schema": "hepta.htp316.native-journal-content-check.v1",
+        "content_consistent": true,
+        "business_success_proven": false,
+        "actual_receipt_files_checked": 195,
+        "accepted_dense_receipts_checked": 176,
+        "complete_numeric_events_checked": 16,
+        "affine_receipts_checked": 1,
+        "positive_3004_events_checked": 176,
+        "affine_positive_3004_events_checked": 1,
+        "derived_session_bank_scope_sha256": "37fa74f6415e9b830c505939d0b14a0e5b34deab7a5fec7337472bc76b485fe7",
+        "explicit_bank_epoch_observed": false,
+        "graph_handle_observed": false,
+        "java_call_brackets_serialized": false,
+        "hardware_precision_observed": false,
+        "hardware_fp32_math_claimed": false,
+        "native_counts_inferred_from_model_forwards": false,
+        "cleanup_known": true,
+        "cpu_dense_fallback": false,
+        "proof_grants_authority": false
+      },
+      "original_tool_inputs": 5,
+      "effect_state_commits": 4,
+      "final_state_cursor": 8,
+      "numeric_goal_committed_without_dispatch": false,
+      "host_readout_consistency_checked": true,
+      "owned_state_hash_chain_verified": true,
+      "full_state_tensor_replay": false,
+      "hia316_numeric_fences_verified": true,
+      "hardware_precision_observed": false,
+      "native_hardware_counts_inferred_from_model_forwards": false,
+      "cpu_dense_fallback": false,
+      "legacy_state64_used": false,
+      "external_model_used": false,
+      "old_llm_used": false,
+      "general_language_model_claimed": false
+    }
+  },
+  "source_proof_pin": {
+    "bytes": 37116,
+    "sha256": "6f112a72b0246390912791590da9f87a9e54e7f8a4d642f4ff607af1c27f81f6"
+  },
+  "limits": [
+    "formal current-session capture and release require Root real receipts",
+    "not a generic language model or an all-app success claim",
+    "hardware math precision and full state tensor replay unproved"
+  ],
+  "publication_redactions": [
+    "task/observation path suffix",
+    "model generation identifier"
+  ]
+}

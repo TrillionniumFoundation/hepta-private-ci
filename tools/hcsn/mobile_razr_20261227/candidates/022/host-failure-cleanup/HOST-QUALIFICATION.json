@@ -1,0 +1,650 @@
+{
+  "schema": "hepta.retired-pre-handoff-failure-public-qualification.v1",
+  "scope": "HOST saved-byte regression; fresh device release proof remains required",
+  "parent_driver_sha256": "fc61ab1ccac4d6ff940027ba5fb654857b72da02a2812f039208b42dea6d096e",
+  "candidate_driver_sha256": "9d6c5308e61d58f4d6736e55c00069f84ad11265f25f5a6e5ac16998018f1f66",
+  "changed_definitions": [
+    "_general_retired_owner_origin",
+    "_general_retired_runtime_handoff"
+  ],
+  "unchanged_top_level_definitions": 181,
+  "successful_handoff_validator_suffix_byte_identical": true,
+  "general_reconcile_byte_identical": true,
+  "independent_absence_validator_byte_identical": true,
+  "input_start_release_runtime_admission_functions_unchanged": true,
+  "parent_failure_reproduced": true,
+  "original_failure_retained": true,
+  "cleanup_only_and_runtime_enabled_replay_passed": true,
+  "actual_task": {
+    "permission_worker_admitted": false,
+    "runtime_handoff_observed": false,
+    "model_rounds": 0,
+    "routing_model_requests": 0,
+    "action_attempts": 0,
+    "goal_verified": false,
+    "model_reported_complete": false,
+    "tool_workflow_complete": false,
+    "original_task_cleanup_known": false,
+    "original_resource_cleanup_known": false,
+    "new_independent_current_absence_verified": true
+  },
+  "negative_count": 122,
+  "negative_cases": [
+    {
+      "case": "permission_runtime_handoff_observed_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_runtime_handoff_observed_None",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_runtime_handoff_observed_0",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_runtime_handoff_initial_{}",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_runtime_handoff_latest_{}",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_preparation_completed_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_worker_admitted_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_worker_{}",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_worker_drained_False",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_retired_False",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_business_model_used_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_business_success_claimed_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_grants_action_authority_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_permission_grant_supported_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_serialized_evidence_is_authority_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_error_''",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_error_None",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_error_'different failure'",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "permission_finished_elapsed_ms_803404887",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_runtime_handoff_observed",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_root_handoff_is_pending",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_automatic_retry",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_controller_locator_is_authority",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_business_model_used",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_permission_grant_supported",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_serialized_evidence_is_authority",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_start_attempt_id",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_start_attempt_request_sha256",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_owner_sha256",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_generation",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "start_controller_ui_locator",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_goal_verified_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_model_reported_complete_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_tool_workflow_complete_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_model_rounds_1",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_routing_model_requests_1",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_action_attempts_1",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_physical_input_count_1",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_model_rounds_False",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_steps_[{}]",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_grounding_rejections_[{}]",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_result_proof_{}",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_hcsn_flight_preparation_{}",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_hcsn_jd_query_workflow_{}",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_cleanup_known_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_error_'other failure'",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_external_model_used_True",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_cancellation_worker_drained_False",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "task_visual_capture_drained_False",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_business_goal_verified",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_action_attempts",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_physical_input_count",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_cleanup_known",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_original_task_error",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_error",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "resource_cancellation_worker_drained",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_owner_cleanup_requested",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_operation_retired",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_action_claim_drained",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_permission_worker_drained",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_model_task_cleanup_known",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_provides_cleanup_proof",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_broker_exit_claimed",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_business_deadline_extended",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_historical_cleanup_rewritten",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_grants_action_authority",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "origin_independent_current_absence_required",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_current_absence_verified",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_cleanup_known",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_physical_device_identity_unchanged",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_historical_cleanup_rewritten",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_automatic_resume",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_grants_action_authority",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_current_boot_count",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_request_id",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_task_id",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_generation",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_model_workers_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_model_task_id",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_processes_complete",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_processes_old_creator_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_displays_complete",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_displays_include_disabled",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_displays_exact_name_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_displays_recorded_id_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_live_complete",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_live_recorded_display_empty",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_live_target_task_ids",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_before_recents_target_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_model_workers_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_model_task_id",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_processes_complete",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_processes_old_creator_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_displays_complete",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_displays_include_disabled",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_displays_exact_name_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_displays_recorded_id_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_live_complete",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_live_recorded_display_empty",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_live_target_task_ids",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "absence_after_recents_target_absent",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "physical_identity_changed",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "wrong_current_apk",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "wrong_current_package",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "wrong_current_version",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "receipt_current_absence_verified",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "receipt_journal_retired",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "cleanup_unknown_retained"
+    },
+    {
+      "case": "receipt_exit_observed",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "receipt_exit_code",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "receipt_stdout_eof",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "receipt_stdout_overflow",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "receipt_stdout_read_failed",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "wrong_instruction",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "current_active_journal_retained",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "cleanup_unknown_retained"
+    },
+    {
+      "case": "missing_absence-proof.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "missing_retired-owner-origin.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "missing_RESULT.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "cleanup_unknown_retained"
+    },
+    {
+      "case": "missing_original-journal.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "missing_GENERAL-PERMISSION-START.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "missing_GENERAL-PERMISSION-RESULT.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "missing_RESULT.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    },
+    {
+      "case": "missing_RESOURCE-RESULT.json",
+      "rejected_or_cleanup_unknown": true,
+      "outcome": "validation_rejected"
+    }
+  ],
+  "phone_operations": 0,
+  "original_records_modified": false,
+  "business_qualified": false,
+  "prepared_ctrip_model_route_exercised": false,
+  "raw_private_fixture_published": false,
+  "qualified_script_sha256": "b29ee78a940b9bdfbf8c058ca88023db444315579bf8cb6ca55fcb93b6f33709"
+}

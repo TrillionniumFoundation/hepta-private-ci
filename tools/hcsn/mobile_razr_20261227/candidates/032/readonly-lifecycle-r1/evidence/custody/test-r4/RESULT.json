@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.032.explicit-unlaunched-host-regression.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/classes",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/android/os/SystemClock.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedBaseline032.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedPolicyTest032.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedTestBase032.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedTestBase032.java:3: warning: Unsafe is internal proprietary API and may be removed in a future release\nimport org.json.*;import sun.misc.Unsafe;\n                                 ^\n/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedTestBase032.java:10: warning: Unsafe is internal proprietary API and may be removed in a future release\n static final Unsafe U;static{try{Field f=Unsafe.class.getDeclaredField(\"theUnsafe\");f.setAccessible(true);U=(Unsafe)f.get(null);}catch(Exception e){throw new ExceptionInInitializerError(e);}}\n              ^\n/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedTestBase032.java:10: warning: Unsafe is internal proprietary API and may be removed in a future release\n static final Unsafe U;static{try{Field f=Unsafe.class.getDeclaredField(\"theUnsafe\");f.setAccessible(true);U=(Unsafe)f.get(null);}catch(Exception e){throw new ExceptionInInitializerError(e);}}\n                                          ^\n/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedTestBase032.java:10: warning: Unsafe is internal proprietary API and may be removed in a future release\n static final Unsafe U;static{try{Field f=Unsafe.class.getDeclaredField(\"theUnsafe\");f.setAccessible(true);U=(Unsafe)f.get(null);}catch(Exception e){throw new ExceptionInInitializerError(e);}}\n                                                                                                              ^\n4 warnings\n"
+    },
+    {
+      "name": "baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/classes:/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.ExplicitUnlaunchedBaseline032"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.032.actual-class-host-test.v1\",\"mode\":\"actual031-baseline\",\"passed\":true,\"checks\":2,\"expected_refusals\":0,\"names\":[\"actual031_no_ProfileOwnedTask_refusal\",\"old_live_custody_preserved\"],\"framework_census_fixture\":true,\"phone_operations\":0,\"old_phone_owner_resolved\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "fixed",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/classes:/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.ExplicitUnlaunchedPolicyTest032"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.032.actual-class-host-test.v1\",\"mode\":\"actual032-policy\",\"passed\":true,\"checks\":141,\"expected_refusals\":74,\"names\":[\"actual_aosp_json_runtime\",\"verify_BackgroundDisplayBroker\",\"verify_BackgroundDisplayBroker$ExplicitUnlaunchedProbe032\",\"verify_RetainedProfileCleanupAttempt\",\"verify_ProfileDisplayCustody\",\"attempt_actual_owner_proof\",\"no_second_work:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED_OR_DOMAIN\",\"no_retained_empty_followup:RETAINED_EMPTY_PRIOR_FAILURE_REQUIRED\",\"two_before_two_after_one_original_release\",\"proof_does_not_itself_end_custody\",\"lost_create_reply_minus_one_validates_only_observation\",\"known_display_matches_receipt\",\"journal_display_mismatch:EXPLICIT_UNLAUNCHED_CLEANUP_ATTEMPT_EFFECT_OR_CLOCK\",\"proof_original_request_object:EXPLICIT_UNLAUNCHED_CLEANUP_REQUEST_CHANGED\",\"alien_custody:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_CUSTODY_PROOF_MISSING\",\"missing_live_proof:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_CUSTODY_PROOF_MISSING\",\"only_live_custody_ends_old_unknown_unchanged\",\"historical_fields_not_rewritten\",\"proof_cannot_be_applied_twice:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_CUSTODY_PROOF_MISSING\",\"already_absent_still_full_census_no_release\",\"attempt_alien_owner_proof:EXPLICIT_UNLAUNCHED_CLEANUP_PROOF_MISSING\",\"alien_proof_not_published\",\"alien_proof_keeps_original_custody\",\"receipt_business_admission_restored:EXPLICIT_UNLAUNCHED_CLEANUP_FALSE_FLAG\",\"receipt_business_deadline_extended:EXPLICIT_UNLAUNCHED_CLEANUP_FALSE_FLAG\",\"receipt_old_failure_rewritten:EXPLICIT_UNLAUNCHED_CLEANUP_FALSE_FLAG\",\"receipt_request_replayed:EXPLICIT_UNLAUNCHED_CLEANUP_FALSE_FLAG\",\"receipt_complete_after_pair_required:EXPLICIT_UNLAUNCHED_CLEANUP_SAMPLE_COUNT\",\"original_normal_cleanup_unchanged\",\"state_retired:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_retired\",\"unknown_retired\",\"state_closing:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_closing\",\"unknown_closing\",\"state_cleanupFinished:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_cleanupFinished\",\"unknown_cleanupFinished\",\"state_taskAbsent:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_taskAbsent\",\"unknown_taskAbsent\",\"state_launchAbsent:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_launchAbsent\",\"unknown_launchAbsent\",\"state_platformAbsent:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_platformAbsent\",\"unknown_platformAbsent\",\"state_handleMatches:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_handleMatches\",\"unknown_handleMatches\",\"state_surfaceIdle:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_surfaceIdle\",\"unknown_surfaceIdle\",\"state_historyPresent:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_historyPresent\",\"unknown_historyPresent\",\"state_watchdogHeld:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_OWNER_NOT_DRAINED\",\"no_release_watchdogHeld\",\"unknown_watchdogHeld\",\"state_detachCompleted:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_OWNER_NOT_DRAINED\",\"no_release_detachCompleted\",\"unknown_detachCompleted\",\"state_frozenFramework:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_OWNER_NOT_DRAINED\",\"no_release_frozenFramework\",\"unknown_frozenFramework\",\"state_originalHandle:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_OWNER_NOT_DRAINED\",\"no_release_originalHandle\",\"unknown_originalHandle\",\"state_serving:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_serving\",\"state_creating:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_creating\",\"state_effecting:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_release_effecting\",\"no_exact_display_-1:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_OWNER_NOT_DRAINED\",\"no_exact_display_0:GENERAL_ABSENCE_NOT_QUIESCENT\",\"no_exact_display_1:GENERAL_ABSENCE_NOT_QUIESCENT\",\"prior_release_cannot_repeat:EXPLICIT_UNLAUNCHED_CLEANUP_ORIGINAL_OWNER_NOT_DRAINED\",\"not_quarantined:GENERAL_ABSENCE_NOT_QUIESCENT\",\"request_nonce:RETAINED_CLEANUP_AUTHENTICATION_FAILED\",\"no_effect_bad_nonce\",\"request_generation:RETAINED_CLEANUP_AUTHENTICATION_FAILED\",\"no_effect_bad_generation\",\"request_task_id:RETAINED_CLEANUP_AUTHENTICATION_FAILED\",\"no_effect_bad_task_id\",\"request_display_scope_sha256:RETAINED_CLEANUP_AUTHENTICATION_FAILED\",\"no_effect_bad_display_scope_sha256\",\"request_profile_target_sha256:RETAINED_CLEANUP_AUTHENTICATION_FAILED\",\"no_effect_bad_profile_target_sha256\",\"original_business_still_in_protection:RETAINED_CLEANUP_DEADLINE_OR_BUSINESS_NOT_EXPIRED\",\"original_cleanup_deadline:RETAINED_CLEANUP_DEADLINE_OR_BUSINESS_NOT_EXPIRED\",\"peer_uid_mismatch:RETAINED_CLEANUP_AUTHENTICATION_FAILED\",\"bad_peer_did_not_claim\",\"request_claim_once:RETAINED_CLEANUP_ALREADY_CLAIMED\",\"general_domain_not_readonly:EXPLICIT_UNLAUNCHED_CLEANUP_OWNER_REQUIRED\",\"missing_scope:EXPLICIT_UNLAUNCHED_CLEANUP_OWNER_REQUIRED\",\"missing_commitment:EXPLICIT_UNLAUNCHED_CLEANUP_OWNER_REQUIRED\",\"census_complete:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_complete\",\"census_installation_before_after_same:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_installation_before_after_same\",\"census_target_tasks_absent:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_target_tasks_absent\",\"census_target_recents_absent:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_target_recents_absent\",\"census_recorded_display_empty:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_recorded_display_empty\",\"census_physical_target_windows_absent:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_physical_target_windows_absent\",\"census_current_history_validated:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_current_history_validated\",\"census_include_disabled_displays:EXPLICIT_UNLAUNCHED_CLEANUP_TRUE_FLAG\",\"no_release_census_include_disabled_displays\",\"foreign_task_changed:EXPLICIT_UNLAUNCHED_CLEANUP_OUTSIDE_CHANGED\",\"foreign_display_changed:EXPLICIT_UNLAUNCHED_CLEANUP_OUTSIDE_CHANGED\",\"same_id_rebound:EXPLICIT_UNLAUNCHED_CLEANUP_DISPLAY_IDENTITY_CHANGED\",\"sample_original_1500ms:EXPLICIT_UNLAUNCHED_CLEANUP_SAMPLE_STALE\",\"physical_device_identity:GENERAL_PHYSICAL_OBSERVATION_IDENTITY_MISMATCH\",\"current_history_pair_required:HOST_CURRENT_HISTORY_PAIR\",\"target_installation_binding:EXPLICIT_UNLAUNCHED_CLEANUP_SAMPLE_TARGET\",\"release_return_is_not_absence:EXPLICIT_UNLAUNCHED_CLEANUP_DISPLAY_STILL_PRESENT\",\"one_release_before_absence_refusal last=release_return_is_not_absence:EXPLICIT_UNLAUNCHED_CLEANUP_DISPLAY_STILL_PRESENT\",\"no_early_custody_exit\",\"callback_releaseThrows:HOST_RELEASE_CALLBACK_LOST\",\"no_retry_releaseThrows:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED\",\"unknown_releaseThrows\",\"callback_staleBeforeRelease:EXPLICIT_UNLAUNCHED_CLEANUP_FINAL_CENSUS_STALE\",\"no_retry_staleBeforeRelease:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED\",\"unknown_staleBeforeRelease\",\"callback_lateReturn:EXPLICIT_UNLAUNCHED_CLEANUP_RELEASE_RETURN_LATE\",\"no_retry_lateReturn:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED\",\"unknown_lateReturn\",\"callback_wrongThread:EXPLICIT_UNLAUNCHED_CLEANUP_RELEASE_REPLAY\",\"no_retry_wrongThread:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED\",\"unknown_wrongThread\",\"callback_missingEntry:EXPLICIT_UNLAUNCHED_CLEANUP_RELEASE_ENTRY_OR_RETURN_MISSING\",\"no_retry_missingEntry:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED\",\"unknown_missingEntry\",\"callback_missingReturn:EXPLICIT_UNLAUNCHED_CLEANUP_RELEASE_ENTRY_OR_RETURN_MISSING\",\"no_retry_missingReturn:EXPLICIT_UNLAUNCHED_CLEANUP_ALREADY_ENTERED\",\"unknown_missingReturn\"],\"framework_census_fixture\":true,\"phone_operations\":0,\"old_phone_owner_resolved\":false}\n",
+      "stderr": ""
+    }
+  ],
+  "actual031": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar",
+    "bytes": 8345783,
+    "sha256": "0adea4181c11ad099144d8d89c34f19576ffd38dccacfb2d7f1b690067cf4ab7"
+  },
+  "candidate": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar",
+    "bytes": 8409949,
+    "sha256": "9b31f3611e103b340cbc534c646f3408502839edc761ef79107e2e988524bbe8"
+  },
+  "json_runtime": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar",
+    "bytes": 21360,
+    "sha256": "1a17f2ecbdae2f8107367d687e123f5e02abad2d5e3a6ad59519c71e03160d2b"
+  },
+  "test_sources": [
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/android/os/SystemClock.java",
+      "bytes": 144,
+      "sha256": "9e8850f08138d0e6575315744f91db27d4fdd9f597101764aff3e483a95f1085"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedTestBase032.java",
+      "bytes": 6135,
+      "sha256": "32e15b09e2d4bbf29bbe8541c036ab89d55454a0032afa0d3fb492095364484b"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedBaseline032.java",
+      "bytes": 1813,
+      "sha256": "cd153dbbfc455b357eb497d4ccb0a3655cccdae3c59544ae4c2894afa54913bd"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/tests-r4/org/trillionnium/hepta/background/ExplicitUnlaunchedPolicyTest032.java",
+      "bytes": 14756,
+      "sha256": "46b87fc32db47e1375c51e7be3380c244347f18ec6dd2c7d52e3209b5b787117"
+    }
+  ],
+  "phone_operations": 0,
+  "old_phone_owner_resolved": false
+}

@@ -1,0 +1,851 @@
+{
+  "schema": "hepta.ordinary-explicit-readonly030-owned-ui.v1",
+  "session_id": "73479cc63eac47afba176d47d7c8f26c",
+  "version_code": 568766030,
+  "version_name": "0.568766030.0-hcsn-local-bg",
+  "apk_sha256": "ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e",
+  "controller_protocol": "hepta.explicit-readonly030.single-initial-view.cohort1.v1",
+  "controller_evidence_route": "hepta.explicit-readonly030.no-model-no-target-input.v1",
+  "controller_product_binding_sha256": "4820b4892ecc8cce569f50ac4a9571b6af85ac65cbc2083c6f160ee7c00fcc62",
+  "readonly_entry_sha256": "959f7b34bc52ee3b7174318ad55e22d53bfab793e80810ba3834c4ffbe9b6acc",
+  "readonly_policy_pin": {
+    "bytes": 53449,
+    "sha256": "072cacd5af71134e150834188c30d62893f964f82195ed2b20107b1d1d37d574"
+  },
+  "readonly_original_driver_pin": {
+    "bytes": 440965,
+    "sha256": "f0908b2c87b9ddabfbea2fe6d8770fb5c77d26dfa84dfad0ae987ae25e65c845"
+  },
+  "readonly_target_policy": {
+    "android_user": 10,
+    "assessment_is_not_observed_no_side_effects": true,
+    "classification": "ELIGIBLE_READONLY_INITIAL_VIEW",
+    "hcsn_business_result_claimed": false,
+    "initial_view_test": "NOT_RUN",
+    "launcher_components": [
+      "com.motorola.cn.calculator/.Calculator"
+    ],
+    "package": "com.motorola.cn.calculator",
+    "reason": "只读计算器初始页；不输入计算式。"
+  },
+  "readonly_instruction": "只读查看工作资料应用 com.motorola.cn.calculator 的初始画面并退出。",
+  "model_inference_authorized": false,
+  "target_app_input_authorized": false,
+  "host_boot": "3109d6b9-26d5-41de-bdd4-cc4d33db41b0",
+  "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+  "host_started_monotonic": 56474.107568308,
+  "remote": "/data/local/tmp/hepta-vdisplay-profile-60fcfe4d4dca479b98df6e0254c93276",
+  "instruction": "只读查看工作资料应用 com.motorola.cn.calculator 的初始画面并退出。",
+  "instruction_sha256": "f45072fc6996de5406747956d9bd23f72c84355d1784101e8dec57418cadf137",
+  "target_package": "com.motorola.cn.calculator",
+  "target_user": 10,
+  "selection_mode": "general",
+  "expected_profile": "no-model-explicit-readonly",
+  "expected_compute": "none",
+  "controller_entry_mode": "ordinary_main_vd_v1",
+  "hepta_ui_inputs": 5,
+  "used_inspections": [
+    "8de8797d9e161969af7a381f27d36b70c64dd28e585fcafba8ee8496a84169ad",
+    "553eab4f16571bb87403104bf75261b9613bacd9d2d07157a40e3dc87de95051",
+    "a6420e9b87cbf2a64a1373fbfdef482d8c5d04bbb848d3f724039def99420cdc",
+    "8fed36ba3fda90cf59993feba47fdb52817d32a24645c5bacc05cba7dfe71054",
+    "aa7f4cfe95bdcc8895e0e094a8bdf2408dfaba50fc10e1d29ed266a317b56f92"
+  ],
+  "physical_change_latched": false,
+  "physical_observation_policy": "hepta.ordinary-physical-observation.v2",
+  "start_refusal_protocol": "hepta.explicit-readonly030.business-start-forbidden.v1",
+  "start_attempted": false,
+  "business_start_observed": false,
+  "business_task_id": null,
+  "status": "AWAITING_ORDINARY_UI_CONFIG_OR_START",
+  "released": false,
+  "observed_control_task_id": "f99873eb413d4316b5267ead26593b27",
+  "precreate_busy_domain_census": {
+    "schema": "hepta.ordinary-explicit-readonly030-owned-ui.v1.precreate-busy-domain.v1",
+    "shared_guard": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/deps/admission/CURRENT_DOMAIN_GUARD.py",
+      "bytes": 29368,
+      "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+    },
+    "census": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/precreate-busy-domains/precreate-domain.json",
+      "bytes": 9649,
+      "sha256": "659913c1cf4b8ac632e03eb36280940608a189d0f02631b772cea61144a9c5c9"
+    },
+    "census_function": "readonly_census",
+    "canonical_lock_held_by_original_caller": true,
+    "helper_not_yet_created": true,
+    "marker_count": 10,
+    "marker_users": [
+      0,
+      10
+    ],
+    "contacts_complete_service_census": true,
+    "current_action_input_authority": false,
+    "automatic_retry": false,
+    "original_deadline_host_monotonic": 57374.107568308
+  },
+  "physical_baseline": {
+    "schema": "hepta.fresh-recovery-physical-census.v1",
+    "tasks_known": true,
+    "focus_known": true,
+    "focus": "Window{55c497b u10 com.ss.android.lark/com.ss.android.lark.main.app.MainActivity}",
+    "escaped_identity_rows": [],
+    "physical_screens": {
+      "known": true,
+      "physical": {
+        "0": {
+          "display": {
+            "display_id": 0,
+            "group_id": 0,
+            "enabled": true,
+            "type": "INTERNAL",
+            "unique_id": "local:4630947043778501779",
+            "state": "ON",
+            "committed_state": "ON"
+          },
+          "window": {
+            "focus": "Window{55c497b u10 com.ss.android.lark/com.ss.android.lark.main.app.MainActivity}",
+            "focused_app": "ActivityRecord{91256229 u10 com.ss.android.lark/.main.app.MainActivity t1327}"
+          },
+          "tasks": [
+            {
+              "task_id": 1327,
+              "dump_task_token": "22b992b",
+              "affinity": "1010408:com.ss.android.lark",
+              "display_id": 0,
+              "user_id": 10,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "91256229",
+                  "user_id": 10,
+                  "component": "com.ss.android.lark/com.ss.android.lark.main.app.MainActivity",
+                  "task_id": 1327
+                }
+              ],
+              "observed_fragments": [
+                {
+                  "token": "a3482ae",
+                  "uid": 1010408,
+                  "process": "com.ss.android.lark"
+                }
+              ]
+            },
+            {
+              "task_id": 1,
+              "dump_task_token": "1e30ac2",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": []
+            },
+            {
+              "task_id": 154,
+              "dump_task_token": "4160abe",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": 1,
+              "activities": [
+                {
+                  "dump_activity_token": "196953318",
+                  "user_id": 0,
+                  "component": "com.motorola.launcher3/com.android.launcher3.CustomizationPanelLauncher",
+                  "task_id": 154
+                }
+              ]
+            },
+            {
+              "task_id": 1328,
+              "dump_task_token": "84909d1",
+              "affinity": "1010151:com.zui.browser",
+              "display_id": 0,
+              "user_id": 10,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "39060734",
+                  "user_id": 10,
+                  "component": "com.zui.browser/com.lenovo.browser.LeMainActivity",
+                  "task_id": 1328
+                }
+              ]
+            },
+            {
+              "task_id": 1311,
+              "dump_task_token": "f6dbbbb",
+              "affinity": "10143:com.android.messaging",
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "195457780",
+                  "user_id": 0,
+                  "component": "com.android.messaging/com.android.messaging.ui.conversation.ConversationActivity",
+                  "task_id": 1311
+                },
+                {
+                  "dump_activity_token": "90018229",
+                  "user_id": 0,
+                  "component": "com.android.messaging/com.android.messaging.ui.conversationlist.ConversationListActivity",
+                  "task_id": 1311
+                }
+              ]
+            },
+            {
+              "task_id": 1307,
+              "dump_task_token": "970889a",
+              "affinity": "1000:com.android.settings.root",
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": [
+                {
+                  "dump_activity_token": "77084581",
+                  "user_id": 0,
+                  "component": "com.motorola.msimsettings/com.motorola.msimsettings.core.spa.SpaActivity",
+                  "task_id": 1307
+                },
+                {
+                  "dump_activity_token": "34761008",
+                  "user_id": 0,
+                  "component": "com.android.settings/com.android.settings.SubSettings",
+                  "task_id": 1307
+                },
+                {
+                  "dump_activity_token": "84870588",
+                  "user_id": 0,
+                  "component": "com.android.settings/com.android.settings.Settings",
+                  "task_id": 1307
+                }
+              ]
+            },
+            {
+              "task_id": 3,
+              "dump_task_token": "3597560",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": []
+            },
+            {
+              "task_id": 5,
+              "dump_task_token": "8864351",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": 3,
+              "activities": []
+            },
+            {
+              "task_id": 4,
+              "dump_task_token": "d0878c",
+              "affinity": null,
+              "display_id": 0,
+              "user_id": 0,
+              "parent_task_id": 3,
+              "activities": []
+            }
+          ]
+        },
+        "1": {
+          "display": {
+            "display_id": 1,
+            "group_id": 1,
+            "enabled": true,
+            "type": "INTERNAL",
+            "unique_id": "local:4630947043778501780",
+            "state": "OFF",
+            "committed_state": "OFF"
+          },
+          "window": {
+            "focus": "null",
+            "focused_app": "null"
+          },
+          "tasks": [
+            {
+              "task_id": 152,
+              "dump_task_token": "8fd9f9e",
+              "affinity": null,
+              "display_id": 1,
+              "user_id": 0,
+              "parent_task_id": null,
+              "activities": []
+            },
+            {
+              "task_id": 153,
+              "dump_task_token": "4faf5d6",
+              "affinity": null,
+              "display_id": 1,
+              "user_id": 0,
+              "parent_task_id": 152,
+              "activities": [
+                {
+                  "dump_activity_token": "59225704",
+                  "user_id": 0,
+                  "component": "com.motorola.launcher.secondarydisplay/com.motorola.launcher.secondarydisplay.SecondaryDisplayLauncher",
+                  "task_id": 153
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "raw_sha256": {
+      "activities": "191458eef63d9ea6bc41d58c29aae3d8a40c481a07e28fb2e279d553cddde028",
+      "windows": "94be818328e6f04948269ba8bf2d9594304a3f05aa0f0eeb52b7cd9aad8fe304",
+      "displays": "7d2b8f534e3d70b2c737fc24d6b81e434619824fc4b15d10c194e88cb99136e8",
+      "power": "09f3a6661cff9b6ee5cf5adc6534b85d3c01738b82996c8a1b3660d69a1aa052",
+      "recents": "6f02b3098a7b203f7a9a3df811c42df101b141fe7309773dda7834bb3d90fce2"
+    },
+    "unrelated_tasks_preserved": true,
+    "whole_physical_ui_frozen": false
+  },
+  "idle_subject_at_create": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/before-create-control.json",
+    "bytes": 19918,
+    "sha256": "8696c417e5b2a56a601bf2c82a949fa2ac604da16b4778d602ad074ad22bd2da"
+  },
+  "ordinary_dex_mode_attempted": true,
+  "ordinary_dex_mode_verified": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/NEW-DEX-MODE.json",
+    "bytes": 655,
+    "sha256": "808f17013091099480337f3f012118f117f6437e434defda9fbe8ddb082b3b9a"
+  },
+  "capability_remote": "/data/local/tmp/hepta-vdisplay-cap-f18b63dccc534f59891c7c9c8b182949",
+  "fresh_capabilities": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/fresh-capabilities.json",
+    "bytes": 3583,
+    "sha256": "aad074fe4b03bd82a3ffe939b1cc8e86c029100b760ce7f5cd9a3e624151c43a"
+  },
+  "helper_create_receipt_budget": {
+    "schema": "hepta.ordinary-explicit-readonly030-owned-ui.v1.helper-create-receipt-budget.v1",
+    "session_id": "73479cc63eac47afba176d47d7c8f26c",
+    "helper_dex_sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489",
+    "seconds": 25.0,
+    "started_host_monotonic": 56478.41516017,
+    "deadline_host_monotonic": 56503.41516017,
+    "automatic_retry": false,
+    "phone_lifetime_extended": false
+  },
+  "helper_launch_attempted": true,
+  "ordinary_activation_observed": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/power-activation-create.json",
+    "bytes": 13627,
+    "sha256": "fd07b330fdb7d7d479f9d467a9f4fd152393f3e445a2747a2e248db7b3596454"
+  },
+  "bound_display_readback": {
+    "profile": "hepta.public-own-group-display-unlocked-insecure.probe.v1",
+    "requested_flags": 89417,
+    "display_flags": 7040,
+    "display_group_id": 2,
+    "physical_main_group_id": 0,
+    "physical_cover_group_id": 1,
+    "display_owner_uid": 0,
+    "display_owner_package": "com.android.shell",
+    "display_unique_id": "virtual:com.android.shell,0,Hepta public own-group probe-54a4791d-c083-4677-a234-dcea004a70ae,1053",
+    "display_name": "Hepta public own-group probe-54a4791d-c083-4677-a234-dcea004a70ae",
+    "state": 2,
+    "private": false,
+    "remove_mode": 1,
+    "destroy_content_remove_mode": 1,
+    "always_unlocked": true,
+    "capture_secure": false,
+    "can_show_with_insecure_keyguard": false,
+    "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+    "display_id": 1056,
+    "uptime_ms": 935612934
+  },
+  "display_id": 1056,
+  "display_group_id": 2,
+  "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+  "pid": 11692,
+  "display_name": "Hepta public own-group probe-54a4791d-c083-4677-a234-dcea004a70ae",
+  "bound_screen_power_lease": {
+    "schema": "hepta.owned-display-screen-power-lease.v1",
+    "display_id": 1056,
+    "display_group_id": 2,
+    "display_unique_id": "virtual:com.android.shell,0,Hepta public own-group probe-54a4791d-c083-4677-a234-dcea004a70ae,1053",
+    "group_members": [
+      1056
+    ],
+    "wake_lock_level": 10,
+    "wake_lock_tag": "HeptaOuterDisplay:54a4791d-c083-4677-a234-dcea004a70ae:1056",
+    "wake_lock_held": true,
+    "acquired_elapsed_ms": 943372553,
+    "requested_timeout_ms": 899966,
+    "deadline_elapsed_ms": 944272519,
+    "display_state": 2,
+    "wake_up_called": false,
+    "on_after_release": false,
+    "default_display_fallback": false,
+    "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+    "uptime_ms": 935612934
+  },
+  "ordinary_activation": {
+    "schema": "hepta.ordinary-helper-activation-consumer.v1.binding",
+    "evidence": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/power-activation-create.json",
+      "bytes": 13627,
+      "sha256": "fd07b330fdb7d7d479f9d467a9f4fd152393f3e445a2747a2e248db7b3596454"
+    },
+    "summary": {
+      "schema": "hepta.ordinary-helper-activation-consumer.v1",
+      "helper_dex_sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489",
+      "apk_sha256": "ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e",
+      "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+      "session_root": "/data/local/tmp/hepta-vdisplay-profile-60fcfe4d4dca479b98df6e0254c93276",
+      "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+      "display_id": 1056,
+      "group_id": 2,
+      "handle_proof_sha256": "962629dd827f3975ffb8fa764ebc48d6bf0c9678e6966a0d253998b58855f1dc",
+      "intent_key_sha256": "279062682cf6c39a4340919dc9c8ab36284e46c7092b92bd98d31b8f82cea283",
+      "stage": "ALREADY_ON_AWAIT_ORIGINAL_LEASE",
+      "actual_scoped_wake_calls": 0,
+      "initial_unknown_reads": 0,
+      "lifetime_deadline_elapsed_ms": 944272519,
+      "whole_census_identity_verified": true,
+      "original_created_and_held_lease_verified": true,
+      "activation_is_current_lease_authority": false,
+      "activation_is_input_authority": false,
+      "peer_display_authority": false,
+      "cleanup_authority": false,
+      "business_success": false,
+      "automatic_retry": false
+    },
+    "created": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/created.json",
+      "bytes": 2818,
+      "sha256": "d0edb0da495ccb56b35cdc1c56b784fe55ef9c2d68cd3cc53000d377d358bc6a"
+    },
+    "precreate": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/before-create-parsed.json",
+      "bytes": 19799,
+      "sha256": "87b1d657be76573866d1cce7f7b1e9f76cdeb49df94dffa80ac21383d5f52562"
+    }
+  },
+  "ordinary_activation_live_verified": {
+    "evidence": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/review/policy-capture-activation.json",
+      "bytes": 13627,
+      "sha256": "fd07b330fdb7d7d479f9d467a9f4fd152393f3e445a2747a2e248db7b3596454"
+    },
+    "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+    "display_id": 1056,
+    "pid": 11692,
+    "verified_host_monotonic": 57254.784990132,
+    "helper_dex_sha256": "c418464c4b9ed7ac55c9d444ca6428c0e7a3cc22bb05a238d6ea447cc377a489",
+    "original_live_policy_still_required": true
+  },
+  "keyguard_locked_before": false,
+  "created_host_monotonic": 56479.031051388,
+  "helper_process_identity": {
+    "pid": 11692,
+    "starttime_ticks": 94337218,
+    "uid": 0,
+    "argv_sha256": "20a99ea597e4e62e89972bee681b3b7b24706c216e93f183bf82f9c83d69ae08"
+  },
+  "ordinary_main_vd_admission": {
+    "schema": "hepta.ordinary-main-vd-admission.v1",
+    "session_id": "73479cc63eac47afba176d47d7c8f26c",
+    "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+    "display_id": 1056,
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "before_create": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/before-create-parsed.json",
+      "bytes": 19799,
+      "sha256": "87b1d657be76573866d1cce7f7b1e9f76cdeb49df94dffa80ac21383d5f52562"
+    },
+    "before_launch": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848460587511900-create/before-launch-parsed.json",
+      "bytes": 20326,
+      "sha256": "62529d8100e7c09a0b82f641b690ad8ac1033af9d37516c5b8efd634aebf730f"
+    },
+    "preexisting_main_or_background_tasks": 0,
+    "existing_task_moved_or_removed": false
+  },
+  "ui_launch_attempted": true,
+  "task": {
+    "task_id": 1340,
+    "dump_task_token": "34e451a",
+    "activity_token": "187013167",
+    "display_id": 1056,
+    "user_id": 0,
+    "uid": 10481,
+    "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.MainActivity",
+    "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade"
+  },
+  "general_pre_start_task_ids": [
+    "e6c4b1453d944271846013245f11b551"
+  ],
+  "latest_inspection": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/review/INSPECTION.json",
+    "bytes": 1666,
+    "sha256": "5ee49208365ec7f317e10ca268ccde6fe250f87147baba1c8d05e2e9ebd2d3b6"
+  },
+  "last_input": {
+    "target": {
+      "window_id": 4107,
+      "package": "org.trillionnium.hepta.local",
+      "class": "android.widget.Button",
+      "id": null,
+      "text": "清理所选应用后台空间",
+      "description": "null",
+      "bounds": "24 1017 696 1089",
+      "clickable": true,
+      "checkable": false,
+      "checked": false,
+      "selected": null,
+      "enabled": true,
+      "visible": true
+    },
+    "x": 360,
+    "y": 1053,
+    "inspection": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849220541509140-capture/review/INSPECTION.json",
+      "bytes": 1666,
+      "sha256": "aa7f4cfe95bdcc8895e0e094a8bdf2408dfaba50fc10e1d29ed266a317b56f92"
+    },
+    "dispatch_outcome": "INPUT_COMMAND_RETURNED_ZERO",
+    "readonly_ui_kind": "recover"
+  },
+  "explicit_readonly_attempt": {
+    "controller_target_package": "com.motorola.cn.calculator",
+    "controller_target_user": 10,
+    "session_id": "73479cc63eac47afba176d47d7c8f26c",
+    "controller_generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+    "outer_display_id": 1056,
+    "outer_task": {
+      "task_id": 1340,
+      "dump_task_token": "34e451a",
+      "activity_token": "187013167",
+      "display_id": 1056,
+      "user_id": 0,
+      "uid": 10481,
+      "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.MainActivity",
+      "generation": "54a4791d-c083-4677-a234-dcea004a70ae",
+      "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade"
+    },
+    "controller_apk_sha256": "ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e",
+    "controller_version_code": 568766030,
+    "controller_version_name": "0.568766030.0-hcsn-local-bg",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "host_boot": "3109d6b9-26d5-41de-bdd4-cc4d33db41b0",
+    "selection": {
+      "user_id": 10,
+      "user_serial": 10,
+      "parent_user_id": 0,
+      "user_type": "android.os.usertype.profile.MANAGED",
+      "full_uid": 1010383,
+      "package": "com.motorola.cn.calculator",
+      "component": "com.motorola.cn.calculator/com.motorola.cn.calculator.Calculator",
+      "version_code": 601500,
+      "target_wire": "ACBoZXB0YS5leHBsaWNpdC1wcm9maWxlLXRhcmdldC52MgAAAAoAAAAAAAAACgAAAAAAI2FuZHJvaWQub3MudXNlcnR5cGUucHJvZmlsZS5NQU5BR0VEAA9qzwAaY29tLm1vdG9yb2xhLmNuLmNhbGN1bGF0b3IAQGNvbS5tb3Rvcm9sYS5jbi5jYWxjdWxhdG9yL2NvbS5tb3Rvcm9sYS5jbi5jYWxjdWxhdG9yLkNhbGN1bGF0b3IAAAAAAAktnAAAAAEABGJhc2UAQDgyYjMzOTlkY2M1YWEzYzZjNTRmOGVhYzY1MjIxYTYxYTFhYWRiOTQyMDAzMWJmMmNkOTBhNzUyMzU0MWUxZTgAAAABAEBjNDYzZmEyYTAzNTEwODZkZDYzMjhkOWRhZjYyMTgxNDZlZTE2NTE1MjFjMWNiNmI0YzUzOGY4NWVlZWM3YTNj",
+      "target_sha256": "7e4186c71abbee9c0dbdb373c4a4196148cebecd1aa66eb423d476078b8337cd",
+      "apk_hashes": {
+        "base": "82b3399dcc5aa3c6c54f8eac65221a61a1aadb9420031bf2cd90a7523541e1e8"
+      },
+      "signer_sha256": [
+        "c463fa2a0351086dd6328d9daf6218146ee1651521c1cb6b4c538f85eeec7a3c"
+      ],
+      "apk_set_sha256": "13968db45bd7b747450118d383e7a3c63a93909ed389912b1f724442625a5b1d",
+      "choice_wire": "ACBoZXB0YS5leHBsaWNpdC1wcm9maWxlLWNob2ljZS52MgAAAAoAAAAAAAAACgAAAAAAI2FuZHJvaWQub3MudXNlcnR5cGUucHJvZmlsZS5NQU5BR0VEAA9qzwAaY29tLm1vdG9yb2xhLmNuLmNhbGN1bGF0b3IAQGNvbS5tb3Rvcm9sYS5jbi5jYWxjdWxhdG9yL2NvbS5tb3Rvcm9sYS5jbi5jYWxjdWxhdG9yLkNhbGN1bGF0b3IAAAAAAAktnAAJ6K6h566X5Zmo",
+      "label": "计算器",
+      "preference_sha256": "54d690ec55da5ef5168201afb630dbc1408bfedba383895859f55163fff6cf3c"
+    },
+    "baseline_tasks": [
+      "03be187af9784d328d658b69bb444633",
+      "0890914332a14c09beec0ec983132f70",
+      "0e799415877e497282ea62b6e5a7a805",
+      "112f4351281e4aefbb4e5fc06fba1e45",
+      "232c319916be406ab6e1fa7e6870d921",
+      "270a6a4be3a448f386665bd6f509a8be",
+      "2e7d3f6b849b4877ab90d8c861b869c2",
+      "3423c41034b14d618fd6f52c47bed31a",
+      "39ec69368e4c478399e40b148173f9ac",
+      "3d94e61415a74cc59aac2e6fc68fe9aa",
+      "4790d2a82fdd42ed8f47e6c8970587f2",
+      "4ff3e0494d91444e90218af0b667fa8e",
+      "72ef451a7e42424c8b3516371e84b6d5",
+      "77ddeac99c104bf5a26ffed04c0168ec",
+      "8c35e6b50c824df0838f809dacbf70fa",
+      "9b5952f2072149a0a01b2386c1c070a6",
+      "9f6aac750063435ba57092e1b20488f3",
+      "a68bf3e66ebd4fe68daeddd889619b92",
+      "ae97ce851fd84be38219fde2966fce77",
+      "afcc0455f75f4c429e49d9ab666cb799",
+      "b8c674071bf144b3929e5ab7b28784c1",
+      "ba73f2b6630746689d3f823d221e5b5f",
+      "bd4abdafe0ea409e9dfa288cd6902f63",
+      "c38dbd54ba7f4d5d81f91a10a9b8e42f",
+      "cc86ca13b9184c8cb5330c3cd284bddb",
+      "cd7467ab6b0045d3838ec21b3e11d611",
+      "d07d54468a7443beb43839af2d785c37",
+      "d42f2727d41b4f0da0dd798670c82e87",
+      "d7efea12ccfc4a38adeb70d1ab4f99e5",
+      "dcf23de628aa4c35a79db01ba11b19fe",
+      "e0dc3695cc7e4a73b72d15728ba13904",
+      "e4a9f3bfa1c84151b8d786811655d875",
+      "e98fa4cf0b324cbdba306c4aebbf623d",
+      "ea61d82e6bba4251b9cb99c86424c8c0",
+      "eb9d4d63b47d420d8842b5858102308b",
+      "f72bd85fbd0f4459b1b5500f824a615f",
+      "ff11ab66101b4da0a1e251e8c1adce61"
+    ],
+    "boot_count": 86,
+    "prepared_elapsed_ms": 943750840,
+    "clock": {
+      "elapsed_ms": 943750840,
+      "boot_count": 86,
+      "uptime": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/explicit-rechecked/prepared-uptime.txt",
+        "bytes": 21,
+        "sha256": "54b99c01ef1f26909d2e66f7fde629c42df5e073d9b2f0ebcac13b29b6cbe43b"
+      },
+      "boot": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/explicit-rechecked/prepared-boot-count.txt",
+        "bytes": 3,
+        "sha256": "816c83d0ac08a94e91547a30df27dbbe88c7643cfa3c99d33120fd361173759a"
+      }
+    },
+    "selection_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/explicit-rechecked/selection.json",
+      "bytes": 922,
+      "sha256": "54d690ec55da5ef5168201afb630dbc1408bfedba383895859f55163fff6cf3c"
+    },
+    "baseline_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/explicit-rechecked/baseline-task-names.txt",
+      "bytes": 2278,
+      "sha256": "f97a5dffa79257f347e133dae6b25e65fce36183fa6c8faa078e34af81b8a386"
+    },
+    "active_absence": {
+      "relative_path": "files/explicit-readonly.active.v2.json",
+      "exit_code": 40,
+      "digest_only": false,
+      "nonce_bytes_exported": false,
+      "automatic_retry": false,
+      "missing": true
+    },
+    "prepared_host_monotonic": 56857.277919082,
+    "prepared_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/explicit-rechecked/PREPARED.json",
+      "bytes": 5672,
+      "sha256": "00d7a62b7f6d7fdcb64ddff6e52b1884a41090fbd6f838288ee301f956037c93"
+    },
+    "first_prepared_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/explicit-prepared/PREPARED.json",
+      "bytes": 5668,
+      "sha256": "4204375058149154fa9c70c5ffca15d78e9a74713854e679ed59c4d63c1692a0"
+    },
+    "schema": "hepta.ordinary-explicit-readonly-consumer.v1.once",
+    "button": "查看所选应用后台首页",
+    "inspection_sha256": "8fed36ba3fda90cf59993feba47fdb52817d32a24645c5bacc05cba7dfe71054",
+    "inspection_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848827306784083-capture/review/INSPECTION.json",
+      "bytes": 1666,
+      "sha256": "8fed36ba3fda90cf59993feba47fdb52817d32a24645c5bacc05cba7dfe71054"
+    },
+    "dispatch_attempted": true,
+    "dispatch_outcome": "INPUT_COMMAND_RETURNED_ZERO",
+    "automatic_retry": false,
+    "lease_milliseconds": 90000,
+    "model_inference_performed": false,
+    "business_goal_verified": false,
+    "original_nonce_bytes_exported": false,
+    "once_id": "f21164bae212f0eb87ad1fbdb5dc1dd07ddc13024085cd5cc3cdb1ce8e1ae071",
+    "bound": {
+      "task_id": "4691460428fa49019072b74e5685cc16",
+      "generation": "a77fd68b-04ff-4e20-9291-e1306ef522b2",
+      "scope_sha256": "277e3a1f9c1d37d48826450d8b5fb5e7062d5d5af5366b27ac7ac16c3d5e72df",
+      "retained_nonce_sha256": "307640e4b42400dc734680fad666ead49d1bf6f83bed6616c8cdfdefc23ef828",
+      "created_elapsed_ms": 943751914,
+      "expires_elapsed_ms": 943841914,
+      "display_id": -1
+    },
+    "original_journal_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798848833469071537-tap/after-tap-explicit-readonly/active-before.json",
+      "bytes": 1760,
+      "sha256": "db1066e59dd7730f8d453e970318781b83127bde582c81284a0cfe17d3441e48"
+    }
+  },
+  "explicit_readonly_last_observation": {
+    "schema": "hepta.explicit-readonly030.recovery-observation.v1",
+    "phase": "AWAITING_ORIGINAL_RECOVERY",
+    "once_id": "f21164bae212f0eb87ad1fbdb5dc1dd07ddc13024085cd5cc3cdb1ce8e1ae071",
+    "task_id": "4691460428fa49019072b74e5685cc16",
+    "start_observed": true,
+    "cleanup_known": false,
+    "original_cleanup_verified": false,
+    "original_recovery_verified": false,
+    "current_absence_verified": false,
+    "readonly_check_passed": false,
+    "business_goal_verified": false,
+    "model_inference_performed": false,
+    "host_target_app_inputs": 0,
+    "grants_action_authority": false,
+    "outer_release_is_inner_proof": false,
+    "normal_close_failure_rewritten": false,
+    "automatic_retry": false,
+    "original_normal_observation": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-readonly/OBSERVATION.json",
+      "bytes": 5290,
+      "sha256": "6ebef239e29b35bb7c64574f60b5e162f7dbb25d5d9652d07418760a524951cd"
+    },
+    "files": {
+      "original-journal.json": {
+        "relative_path": "files/explicit-readonly-v2/4691460428fa49019072b74e5685cc16/recovery-0c71d01f-de14-45ce-94dd-1451d897023f/original-journal.json",
+        "exit_code": 0,
+        "grants_action_authority": false,
+        "file": {
+          "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-recovery030/original-journal.json",
+          "bytes": 1767,
+          "sha256": "853d78dda4486a61d96f9fcf5165e1c807decf1b9189ef941a9be3771330fd98"
+        },
+        "stat": {
+          "device": 65086,
+          "inode": 339979,
+          "uid": 10481,
+          "links": 1,
+          "bytes": 1767,
+          "mtime_seconds": 1798849233,
+          "ctime_seconds": 1798849233,
+          "mode": 33152,
+          "before_after_fd_and_path_equal": true
+        }
+      },
+      "RESULT.json": {
+        "relative_path": "files/explicit-readonly-v2/4691460428fa49019072b74e5685cc16/recovery-0c71d01f-de14-45ce-94dd-1451d897023f/RESULT.json",
+        "exit_code": 0,
+        "grants_action_authority": false,
+        "file": {
+          "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-recovery030/RESULT.json",
+          "bytes": 479,
+          "sha256": "d6837293a0332fd4a21bbbde7ca855c4a96409145c1b00a62842dac746cacfed"
+        },
+        "stat": {
+          "device": 65086,
+          "inode": 480532,
+          "uid": 10481,
+          "links": 1,
+          "bytes": 479,
+          "mtime_seconds": 1798849234,
+          "ctime_seconds": 1798849234,
+          "mode": 33152,
+          "before_after_fd_and_path_equal": true
+        }
+      },
+      "before-retire.json": {
+        "relative_path": "files/explicit-readonly-v2/4691460428fa49019072b74e5685cc16/recovery-0c71d01f-de14-45ce-94dd-1451d897023f/before-retire.json",
+        "exit_code": 40,
+        "grants_action_authority": false,
+        "missing": true
+      },
+      "absence-proof.json": {
+        "relative_path": "files/explicit-readonly-v2/4691460428fa49019072b74e5685cc16/recovery-0c71d01f-de14-45ce-94dd-1451d897023f/absence-proof.json",
+        "exit_code": 40,
+        "grants_action_authority": false,
+        "missing": true
+      },
+      "checker-output.txt": {
+        "relative_path": "files/explicit-readonly-v2/4691460428fa49019072b74e5685cc16/recovery-0c71d01f-de14-45ce-94dd-1451d897023f/checker-output.txt",
+        "exit_code": 0,
+        "grants_action_authority": false,
+        "file": {
+          "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-recovery030/checker-output.txt",
+          "bytes": 181,
+          "sha256": "82d6f8350e476beef9a3414145bd236ffbed735463993228907d118af09f3614"
+        },
+        "stat": {
+          "device": 65086,
+          "inode": 480878,
+          "uid": 10481,
+          "links": 1,
+          "bytes": 181,
+          "mtime_seconds": 1798849234,
+          "ctime_seconds": 1798849234,
+          "mode": 33152,
+          "before_after_fd_and_path_equal": true
+        }
+      },
+      "cleanup-attempt.json": {
+        "relative_path": "files/explicit-readonly-v2/4691460428fa49019072b74e5685cc16/recovery-0c71d01f-de14-45ce-94dd-1451d897023f/cleanup-attempt.json",
+        "exit_code": 0,
+        "grants_action_authority": false,
+        "file": {
+          "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-recovery030/cleanup-attempt.json",
+          "bytes": 1193,
+          "sha256": "d5f5e1fe748ae192229420971e0e8294bf118703b82970131963114b95a5e870"
+        },
+        "stat": {
+          "device": 65086,
+          "inode": 340106,
+          "uid": 10481,
+          "links": 1,
+          "bytes": 1193,
+          "mtime_seconds": 1798849233,
+          "ctime_seconds": 1798849233,
+          "mode": 33152,
+          "before_after_fd_and_path_equal": true
+        }
+      }
+    },
+    "recovery_names": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-recovery030/recovery-names.txt",
+      "bytes": 164,
+      "sha256": "1fe6991534e4086fc24d9472e8663c65eea2b5559d840cd570c35e1910d60dc4"
+    },
+    "observation_ref": {
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849238535232023-capture/after-capture-explicit-recovery030/OBSERVATION.json",
+      "bytes": 5392,
+      "sha256": "1d1c25ac8f228d834fc78417c7f42ef7abcca24497605371e60756f6dd77cd05"
+    }
+  },
+  "readonly_controls": {
+    "recover": {
+      "schema": "hepta.explicit-readonly030.control-subject.v1",
+      "action": "recover",
+      "once_id": "f21164bae212f0eb87ad1fbdb5dc1dd07ddc13024085cd5cc3cdb1ce8e1ae071",
+      "task_id": "4691460428fa49019072b74e5685cc16",
+      "generation": "a77fd68b-04ff-4e20-9291-e1306ef522b2",
+      "scope_sha256": "277e3a1f9c1d37d48826450d8b5fb5e7062d5d5af5366b27ac7ac16c3d5e72df",
+      "target_sha256": "7e4186c71abbee9c0dbdb373c4a4196148cebecd1aa66eb423d476078b8337cd",
+      "journal_sha256": "853d78dda4486a61d96f9fcf5165e1c807decf1b9189ef941a9be3771330fd98",
+      "journal_ref": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849225225772031-tap/readonly-control-final/active-original.json",
+        "bytes": 1767,
+        "sha256": "853d78dda4486a61d96f9fcf5165e1c807decf1b9189ef941a9be3771330fd98"
+      },
+      "expires_elapsed_ms": 943841914,
+      "boot_count": 86,
+      "display_id": -1,
+      "terminal_ref": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849225225772031-tap/readonly-control-final/original-terminal.json",
+        "bytes": 737,
+        "sha256": "5dff3bc6e2e93a25e82f3a8503e6abe7053cae1e5d0d5e7ba1c0e9c7cb968e99"
+      },
+      "baseline_recoveries": [],
+      "baseline_recoveries_ref": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849225225772031-tap/readonly-control-final/recovery-names.txt",
+        "bytes": 58,
+        "sha256": "fd5c86097e84390d771a1f9105603d1857cabea4e76414b41b11f17463c4658c"
+      },
+      "observed_elapsed_ms": 944139330,
+      "business_resume_authorized": false,
+      "automatic_retry": false,
+      "inspection": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/source-r1/sessions/readonly030-calculator-r1/entry-1798849220541509140-capture/review/INSPECTION.json",
+        "bytes": 1666,
+        "sha256": "aa7f4cfe95bdcc8895e0e094a8bdf2408dfaba50fc10e1d29ed266a317b56f92"
+      },
+      "dispatch_attempted": true,
+      "dispatch_outcome": "INPUT_COMMAND_RETURNED_ZERO",
+      "original_subject_is_not_cleanup_proof": true
+    }
+  }
+}

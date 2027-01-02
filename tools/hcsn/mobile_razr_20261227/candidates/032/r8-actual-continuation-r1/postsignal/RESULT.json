@@ -1,0 +1,37 @@
+{
+  "app_launches": 0,
+  "cleanup_known": false,
+  "error": "RuntimeError: CALCULATOR032_EMERGENCY_ONLY_CURRENT_ORIGINAL_TASKS_BEFORE_SIGNAL",
+  "operation_lock_wait": {
+    "deadline_host_monotonic": 78099.437198328,
+    "finished_host_monotonic": 78094.437227547,
+    "flock_attempts": 1,
+    "original_deadline_extended": false,
+    "phone_commands_retried": false,
+    "started_host_monotonic": 78094.437200528
+  },
+  "original_signal_result": {
+    "bytes": 140773,
+    "path": "/home/qq/hepta-razr-d1b5e200-r8-calculator032-management-r1/operator-r1/SIGNAL-RESULT.json",
+    "sha256": "530b5955e17b43e099af8d4ecaac923cca4f9af2d2a0a7268d00c1926e7ee763"
+  },
+  "passed": false,
+  "processes": {
+    "nonce": "9bef01590a294057b73b9316f3b3f616",
+    "proc": {
+      "bytes": 91,
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-postsignal-observation-r1/fresh-proc.txt",
+      "sha256": "5e4ddc8731d03e4310d49a89da0589533cca19a74cc6936928f8399731bc27d3"
+    },
+    "ps": {
+      "bytes": 39581,
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-postsignal-observation-r1/fresh-ps.txt",
+      "sha256": "029b60c6f1d4aa27e94a634230b76dd0be4d9ddd42e580a930d8fb39097ab759"
+    },
+    "rows": []
+  },
+  "schema": "hepta.calculator032.fresh-postsignal-readonly.v1",
+  "signals": 0,
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 20, in <module>\n    result['absence']=m.pairs(phone,b,o,state,R,'fresh',True,prior['before']['outside'])\n                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/hepta-razr-d1b5e200-r8-calculator032-management-r1/operator-r1/calculator032_emergency_candidate.py\", line 195, in pairs\n    current=validate_census(x,ps,o,state,after)\n  File \"/home/qq/hepta-razr-d1b5e200-r8-calculator032-management-r1/operator-r1/calculator032_emergency_candidate.py\", line 320, in validate_census\n    need(not after and r['dump_task_token']==('d5a3fd8'if tid==1345 else'd97d2d3'),'ONLY_CURRENT_ORIGINAL_TASKS_BEFORE_SIGNAL')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/hepta-razr-d1b5e200-r8-calculator032-management-r1/operator-r1/calculator032_emergency_candidate.py\", line 96, in need\n    if not ok:raise RuntimeError('CALCULATOR032_EMERGENCY_'+why)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: CALCULATOR032_EMERGENCY_ONLY_CURRENT_ORIGINAL_TASKS_BEFORE_SIGNAL\n",
+  "ui_inputs": 0
+}

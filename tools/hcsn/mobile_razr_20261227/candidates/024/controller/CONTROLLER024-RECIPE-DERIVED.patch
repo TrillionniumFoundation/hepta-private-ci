@@ -1,0 +1,257 @@
+--- parent/assemble_controller023.py
++++ candidate/assemble_controller024.py
+@@ -1,21 +1,21 @@
+ #!/usr/bin/env python3
+-"""Bind original022 authority gates and qualified narrow future-product consumers to actual023 receipts."""
++"""Rebind exact023 controller authority and consumer gates to the actual024 navigation-only product receipts."""
+ import argparse,ast,copy,hashlib,importlib.util,json,re,stat,sys
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent
+ PRODUCT_ROOT=Path('/home/qq/hepta-razr-daf91a-20261231/release022')
+-TARGET=PRODUCT_ROOT/'controller568766023-r1/controller'
+-PARENT_ROOT=Path('/home/qq/hepta-razr-daf91a-20261231/release022/controller568766022-r1/controller')
+-PARENT_SHA='418a07fd53ac082f7fc4a546f0cd03cd5fcb02f36aee1eb55daf465d31224287'
+-VERSION=568766023
+-VERSION_NAME='0.568766023.0-hcsn-local-bg'
++TARGET=PRODUCT_ROOT/'controller568766024-r1/controller'
++PARENT_ROOT=Path('/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller')
++PARENT_SHA='ab1c74e25127107acbc90e4f40ab2707229d4edcbbcd970e70ca52c1ef462472'
++VERSION=568766024
++VERSION_NAME='0.568766024.0-hcsn-local-bg'
+ CERT='202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5'
+-COMPOSITION={'path': '/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/COMPOSITION.json', 'bytes': 5391, 'sha256': 'ae8f5007f0359fa2c76bb239151d8da09408f83b2f2aad4b3657579dd41aabdc'}
+-COMBINED_JAR={'bytes': 8214311, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/combined-next023-r1/build-r1/compiled-app.jar', 'sha256': '7445a45fcdaf5223e019511e293df3746e69f0948111edef4a35936254edb7d1'}
+-OVERLAY_BUILDER={'path': '/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/build_bound_overlay_with_readiness.py', 'bytes': 7010, 'sha256': '4d560011e491f8c6bb4dd11634959303cb9d8ebe7d346c549f9377ff9fb09386'}
+-OVERLAY_QUALIFICATION={'path': '/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/synthetic-with-readiness-r3/QUALIFICATION.json', 'bytes': 8421, 'sha256': '84cc4b1412f2d5977de7d73ab92de12f6c9f8ad96ce4d8be3031dc786bc1b27e'}
+-PRODUCTION_BUILD={'path': '/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/BUILD-RESULT.json', 'bytes': 6291, 'sha256': 'd1869aaeb787ad3c1ce57176e512e89e94fc30f5691d9eb7c17a04228562a8e3'}
++COMPOSITION={'bytes': 3355, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/package024-candidate-r1/COMPOSITION.json', 'sha256': 'e223104b55a9c54f26a66190d295a98aa7128af42daedd4a3ee65e4765688ec1'}
++COMBINED_JAR={'bytes': 8214464, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery-navigation-candidate-r1/compiled-app.jar', 'sha256': '745102c656071689ee2004f419e7e50b3183cfcffdbfe7a0ec20051110bdbc8a'}
++PARENT_QUALIFICATION={'path': '/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual023-controller-qualified-r1/ACTUAL023-QUALIFICATION.json', 'bytes': 4278, 'sha256': 'bd0199a346c94f39413e5f8249fc6f11768c5f30e9c20285a2937c9b30f85607'}
++NAVIGATION_QUALIFICATION={'bytes': 6893, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery-navigation-candidate-r1/qualification-r1/RESULT.json', 'sha256': 'd0a53abf9f2955084d9ddfc7e8e0b351cf67cc963cdb8e59a79c4dd2aeabf875'}
++PRODUCTION_BUILD={'path': '/home/qq/hepta-razr-daf91a-20261231/release022/package024-candidate-r1/build-r1/BUILD-RESULT.json', 'bytes': 6382, 'sha256': 'e0559196bafc5150beb208433942037ab01eb3419104bb3e2798602f03206198'}
+ CONSUMER={'path':str(PRODUCT_ROOT/'ctrip/consumer-r2/ordinary_hcsn_flight_workflow.py'),'bytes':89471,'sha256':'21766f2da4a0c338c02788252e412f7238aa11868de033cf08f7c7107aa2b512'}
+ MUTABLE_DRIVER={'NOTALLY_WORKFLOW_PIN','HCSN_NOTE_PIN','START_REFUSAL_PIN','HCSN_READONLY_PINS','HCSN_JD_PINS','NPU_BUSINESS_PINS','ACTIVATION_CONSUMER_SHA','CONTROLLER_HANDOFF_PIN'}
+ 
+@@ -55,7 +55,7 @@
+       and type(signing.get('version_code')) is int and signing['version_code']==VERSION
+       and signing.get('version_name')==VERSION_NAME and signing.get('certificate_sha256')==CERT
+       and signing.get('qualification_ready') is True and signed.get('input_sha256')==input_ref['sha256'],
+-      'actual023 reviewed signing input required')
++      'actual024 reviewed signing input required')
+  need(type(installed) is dict and installed.get('schema')=='hepta.hcsn.package-upgrade-result.v1'
+       and installed.get('passed') is True and installed.get('installed') is True
+       and installed.get('install_attempted') is True and installed.get('preflight_passed') is True
+@@ -63,7 +63,7 @@
+       and installed.get('automatic_retry') is False and installed.get('package_data_cleared') is False
+       and installed.get('runtime_config_preserved') is True
+       and installed.get('runtime_migration_attempted') is False and installed.get('runtime_migrated') is False,
+-      'actual completed023 package installation required')
++      'actual completed024 package installation required')
+  for key in ('android_inputs','activity_launches','task_deletions','old_model_files_deleted'):
+   need(type(installed.get(key)) is int and installed[key]==0,'install boundary differs: '+key)
+  exact_ref(installed.get('signed_apk'),apk_ref,'installed APK reference differs')
+@@ -80,7 +80,7 @@
+       and re.fullmatch('[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',after['boot_id'])
+       and after['boot_id']==before.get('boot_id')==install_binding.get('boot_id')
+       and type(after.get('apk_path')) is str and after['apk_path'].startswith('/data/app/')
+-      and after['apk_path'].endswith('/base.apk'),'actual observed023 installed identity required')
++      and after['apk_path'].endswith('/base.apk'),'actual observed024 installed identity required')
+  return copy.deepcopy(after)
+ 
+ 
+@@ -165,7 +165,7 @@
+ 
+ def read_release_file(path, expected):
+  p=Path(path)
+- need(p.is_relative_to(PRODUCT_ROOT/'release568766023-r1') and p.suffix=='.json'
++ need(p.is_relative_to(PRODUCT_ROOT/'release568766024-r1') and p.suffix=='.json'
+       and re.fullmatch('[0-9a-f]{64}',expected),'explicit current release JSON and digest required')
+  raw=regular(p,4194304)
+  need(sha(raw)==expected,'release record identity differs: '+str(p))
+@@ -179,9 +179,9 @@
+  apk_ref=signed.get('actual_signed_apk')
+  need(type(apk_ref) is dict and type(apk_ref.get('path')) is str,'signed APK reference missing')
+  apk_path=Path(apk_ref['path'])
+- need(apk_path.is_relative_to(PRODUCT_ROOT/'release568766023-r1')
++ need(apk_path.is_relative_to(PRODUCT_ROOT/'release568766024-r1')
+       and apk_path.name=='hepta-local-'+VERSION_NAME+'.apk'
+-      and str(apk_path.parent)==signing.get('output_dir'),'actual current023 signed APK path differs')
++      and str(apk_path.parent)==signing.get('output_dir'),'actual current024 signed APK path differs')
+  apk=pinned(apk_path,apk_ref)
+  apk_ref=ref(apk_path,apk)
+  ib=installed.get('binding')
+@@ -191,8 +191,8 @@
+  identity=validate_release_records(signed,signing,installed,install_binding,sign_ref,apk_ref,input_ref)
+  composition=strict_json(pinned(COMPOSITION['path'],COMPOSITION))
+  need(composition.get('pass') is True and type(composition.get('class_delta')) is dict,
+-      'actual023 composition result required')
+- exact_ref(composition.get('jar'),COMBINED_JAR,'reviewed023 JAR differs')
++      'actual024 composition result required')
++ exact_ref(composition.get('jar'),COMBINED_JAR,'reviewed024 JAR differs')
+  pinned(COMBINED_JAR['path'],COMBINED_JAR)
+  # The reviewed signing input binds a production-build report containing this
+  # exact JAR. Read that original report; never infer composition from a filename.
+@@ -200,15 +200,15 @@
+  need(type(production) is dict,'reviewed production build reference required')
+  exact_ref(production,PRODUCTION_BUILD,'exact current023 production report required')
+  build=strict_json(pinned(production['path'],production))
+- need(build.get('pass') is True and type(build.get('class_count')) is int and build['class_count']==2772
+-      and type(build.get('class_delta_count')) is int and build['class_delta_count']==11,'actual023 class closure differs')
++ need(build.get('pass') is True and type(build.get('class_count')) is int and build['class_count']==2773
++      and type(build.get('class_delta_count')) is int and build['class_delta_count']==2,'actual024 class closure differs')
+  exact_ref(build.get('composition'),COMPOSITION,'build composition reference differs')
+  def contains(value):
+   if type(value) is dict:
+    if all(value.get(k)==v for k,v in COMBINED_JAR.items()):return True
+    return any(contains(v) for v in value.values())
+   return type(value) is list and any(contains(v) for v in value)
+- need(contains(build),'signed production build is not bound to the reviewed023 JAR')
++ need(contains(build),'signed production build is not bound to the reviewed024 JAR')
+  unsigned=signing.get('unsigned_apk')
+  need(type(unsigned) is dict and any(type(v) is dict and all(v.get(k)==unsigned.get(k)
+       for k in ('path','bytes','sha256')) for v in build.values()),'signed unsigned-APK/build reference differs')
+@@ -219,34 +219,58 @@
+      'composition':COMPOSITION,'compiled_jar':COMBINED_JAR,'actual_production_build':production}
+ 
+ 
+-def qualified_overlay(apk_sha):
+- builder_raw=pinned(OVERLAY_BUILDER['path'],OVERLAY_BUILDER)
+- report=strict_json(pinned(OVERLAY_QUALIFICATION['path'],OVERLAY_QUALIFICATION))
+- need(report.get('pass') is True,'qualified future consumer result required')
+- spec=importlib.util.spec_from_file_location('hepta023_qualified_overlay',OVERLAY_BUILDER['path'])
+- module=importlib.util.module_from_spec(spec)
+- exec(compile(builder_raw,OVERLAY_BUILDER['path'],'exec'),module.__dict__)
+- return module.derive(VERSION,apk_sha,VERSION_NAME)
++PARENT_APK_SHA='b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816'
++
++def rebind_product_admission(name,source,apk_sha):
++ # Replace only existing exact-product constants in the two qualified predicate
++ # functions. The complete function source inverse must reproduce exact023.
++ scopes={
++   'source/ordinary_task_driver.py':{'_exact_product_runtime_preparation_maximum':1,'start_readiness_visible':1},
++   'source/ordinary_controller_handoff.py':{'_exact_product_runtime_preparation_maximum':1},
++ }
++ expected=scopes.get(name,{})
++ if not expected:
++  need(PARENT_APK_SHA not in source or name=='source/ordinary_activation_consumer.py',
++       'unaccounted current product constant: '+name)
++  return source
++ need(apk_sha!=PARENT_APK_SHA and apk_sha not in source,
++      'distinct explicit new product hash required')
++ original=source
++ need(source.count(PARENT_APK_SHA)==sum(expected.values()),
++      'exact parent product constant count differs: '+name)
++ for function,count in expected.items():
++  nodes=[n for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))
++         and n.name==function]
++  need(len(nodes)==1,'one qualified predicate required: '+function)
++  n=nodes[0];lines=source.splitlines(True)
++  section=''.join(lines[n.lineno-1:n.end_lineno])
++  need(section.count(PARENT_APK_SHA)==count,'qualified predicate pin count differs: '+function)
++  replacement=section.replace(PARENT_APK_SHA,apk_sha)
++  source=''.join(lines[:n.lineno-1])+replacement+''.join(lines[n.end_lineno:])
++ need(source.replace(apk_sha,PARENT_APK_SHA)==original,
++      'exact full predicate source inverse failed')
++ return source
+ 
+ 
+ def prepare_sources(parent,apk_sha):
+  need(type(apk_sha) is str and re.fullmatch('[0-9a-f]{64}',apk_sha),'explicit actual APK SHA')
+- need(parent.get('root')==str(PARENT_ROOT) and parent.get('source_count')==41 and len(parent.get('sources',{}))==41,'complete current022 source parent')
++ need(parent.get('root')==str(PARENT_ROOT) and parent.get('source_count')==41 and len(parent.get('sources',{}))==41,'complete current023 source parent')
+  sources={};expected={}
+- overlay_old,overlay_new=qualified_overlay(apk_sha)
++ pinned(PARENT_QUALIFICATION['path'],PARENT_QUALIFICATION)
++ nav=strict_json(pinned(NAVIGATION_QUALIFICATION['path'],NAVIGATION_QUALIFICATION))
++ need(nav.get('pass') is True and nav.get('original_main_methods_unchanged_except_navigation') is True,
++      'qualified navigation-only product required')
+  for name,pin in parent['sources'].items():
+   safe_relative(name)
+   need(pin.get('path')==str(PARENT_ROOT/name),'parent source path')
+   raw=pinned(PARENT_ROOT/name,pin)
+-  basename=Path(name).name
+-  if basename in overlay_new:
+-   need(name=='source/'+basename and raw.decode()==overlay_old[basename],'qualified exact parent overlay source differs')
+-   raw=overlay_new[basename].encode()
+-  text=raw.decode().replace(str(PARENT_ROOT),str(TARGET)).replace('568766022','568766023')
++  text=rebind_product_admission(name,raw.decode(),apk_sha)
++  text=text.replace(str(PARENT_ROOT),str(TARGET)).replace('568766023','568766024')
+   if name=='source/ordinary_hcsn_flight_workflow.py':
+    text=pinned(CONSUMER['path'],CONSUMER).decode()
+   if name=='source/ordinary_activation_consumer.py':
+    text=assignment(text,'APK_SHA',apk_sha)
++  need(PARENT_APK_SHA not in text,'stale parent product SHA after rebind: '+name)
+   expected[name]=text.encode();sources[name]=text.encode()
+  driver=sources['source/ordinary_task_driver.py'].decode()
+  for symbol,name in [('NOTALLY_WORKFLOW_PIN','ordinary_notally_workflow.py'),('HCSN_NOTE_PIN','ordinary_hcsn_note_workflow.py'),('START_REFUSAL_PIN','ordinary_start_refusal.py'),('CONTROLLER_HANDOFF_PIN','ordinary_controller_handoff.py')]:
+@@ -286,10 +310,10 @@
+ def qualify_sources(parent):
+  sources,preserved=prepare_sources(parent,'ac4bdde607945c33a0ca11b24f1f8e79b5a19da3284dedbea3e6c895c7e8d97a')
+  links=verify_source_links(sources)
+- report={'schema':'hepta023.controller-source-preview.v1','passed':True,'source_count':len(sources),
++ report={'schema':'hepta024.controller-source-preview.v1','passed':True,'source_count':len(sources),
+    'preserved_nonconsumer_function_definitions':preserved,'original_authority_logic_preserved':True,
+-   'allowed_changes':['current product identity','isolated current controller paths','exact source-pin refresh','qualified Ctrip consumer','new exact-product preparation budget and visible NPU readiness'],
+-   'source_pin_links':links,'consumer':CONSUMER,'qualified_overlay_builder':OVERLAY_BUILDER,'qualified_overlay_result':OVERLAY_QUALIFICATION,'phone_operations':0,'product_controller_created':False,
++   'allowed_changes':['current product identity including three existing exact-product predicate constants','isolated current controller paths','exact source-pin refresh'],
++   'source_pin_links':links,'consumer':CONSUMER,'parent_controller_qualification':PARENT_QUALIFICATION,'navigation_product_qualification':NAVIGATION_QUALIFICATION,'phone_operations':0,'product_controller_created':False,
+    'source_preview':{n:ref(TARGET/n,raw) for n,raw in sources.items()}}
+  return report
+ 
+@@ -302,17 +326,17 @@
+  a=ap.parse_args()
+  need(HERE==PRODUCT_ROOT,'fixed source assembly directory')
+  parent_raw=regular(PARENT_ROOT/'BINDING.json',2097152)
+- need(sha(parent_raw)==PARENT_SHA,'current022 parent binding changed')
++ need(sha(parent_raw)==PARENT_SHA,'current023 parent binding changed')
+  parent=strict_json(parent_raw)
+  prep=qualify_sources(parent)
+  if a.preview:
+-  dest=PRODUCT_ROOT/'CONTROLLER023-PREPARATION.json'
++  dest=PRODUCT_ROOT/'CONTROLLER024-PREPARATION.json'
+   save(dest,encoded(prep))
+   print(json.dumps({'passed':True,'preparation':ref(dest,regular(dest)),'phone_operations':0,'product_controller_created':False}),flush=True)
+   return
+  for name in ('signed_result','signing_input','install_result'):
+   need(getattr(a,name) is not None and getattr(a,name+'_sha256') is not None,'actual signed and installed records required')
+- previous=regular(PRODUCT_ROOT/'CONTROLLER023-PREPARATION.json')
++ previous=regular(PRODUCT_ROOT/'CONTROLLER024-PREPARATION.json')
+  need(strict_json(previous)==prep,'qualified preview source changed')
+  release=release_identity(a);apk_ref=release['actual_signed_apk']
+  sources,preserved=prepare_sources(parent,apk_ref['sha256']);links=verify_source_links(sources)
+@@ -331,21 +355,21 @@
+   phone_operations=0,old_sessions_copied=False,required_empty_directories=[{'path':str(TARGET/'source/sessions'),'mode':'0700','initial_entries':0}])
+  binding.update({k:v for k,v in release.items() if k!='actual_signed_apk'})
+  binding['installed_identity_scope']='Historical actual install receipt; unchanged controller rechecks live identity before each action'
+- binding['controller_preparation']=ref(PRODUCT_ROOT/'CONTROLLER023-PREPARATION.json',previous)
++ binding['controller_preparation']=ref(PRODUCT_ROOT/'CONTROLLER024-PREPARATION.json',previous)
+  binding['hcsn_evidence_consumer']=binding['sources']['source/ordinary_hcsn_note_workflow.py']
+  binding['hcsn_readonly_consumers']={n:binding['sources']['source/'+n] for n in parent['hcsn_readonly_consumers']}
+  binding['npu_business_consumers']={n:binding['sources']['source/'+n] for n in parent['npu_business_consumers']}
+  binding['reviewed_ctrip_consumer']=CONSUMER
+- binding['read_only_consumer_amendments'].append({'current023_preparation_budget_and_visible_npu_readiness':True,'qualified_consumer':CONSUMER,'qualified_overlay_builder':OVERLAY_BUILDER,'host_qualification':OVERLAY_QUALIFICATION,'current022_record_or_controller_modified':False})
++ binding['read_only_consumer_amendments'].append({'current024_identity_rebind_of_exact023_consumers':True,'qualified_consumer':CONSUMER,'parent_controller_qualification':PARENT_QUALIFICATION,'navigation_product_qualification':NAVIGATION_QUALIFICATION,'current023_record_or_controller_modified':False,'new_controller_logic_outside_product_identity':False})
+  outside=outside_references(sources)
+  binding['optional_legacy_external_references']=outside
+  files=dict(sources);files.update(dependencies)
+  files.update({'probe.dex':helper,'provenance/PARENT-BINDING.json':parent_raw,'BINDING.json':encoded(binding)})
+- qualification={'schema':'hepta.controller023.host-source-assembly.v1','passed':True,'source_count':len(sources),
++ qualification={'schema':'hepta.controller024.host-source-assembly.v1','passed':True,'source_count':len(sources),
+   'source_pin_links':links,'phone_operations':0,'business_qualified':False,'old_sessions_copied':False,
+   'original_authority_logic_preserved':True,'preserved_nonconsumer_function_definitions':preserved,
+   'preparation':binding['controller_preparation'],'release_chain':release,'qualified_ctrip_consumer':CONSUMER,
+-  'qualified_overlay_builder':OVERLAY_BUILDER,'qualified_overlay_result':OVERLAY_QUALIFICATION,
++  'parent_controller_qualification':PARENT_QUALIFICATION,'navigation_product_qualification':NAVIGATION_QUALIFICATION,
+   'optional_legacy_external_references':outside}
+  files['QUALIFICATION.json']=encoded(qualification)
+  delivery={'schema':'hepta.hcsn.ordinary-controller-delivery.v1','passed':True,
+@@ -363,7 +387,7 @@
+  result={'passed':True,'published':True,'target':str(TARGET),'files':len(files),'source_count':len(sources),
+    'binding':delivery['binding'],'actual_signed_apk':apk_ref,'actual_install_result':release['actual_install_result'],
+    'phone_operations':0,'business_qualified':False}
+- save(PRODUCT_ROOT/'CONTROLLER023-ASSEMBLY-RESULT.json',encoded(result))
++ save(PRODUCT_ROOT/'CONTROLLER024-ASSEMBLY-RESULT.json',encoded(result))
+  print(json.dumps(result,ensure_ascii=False),flush=True)
+ 
+ 

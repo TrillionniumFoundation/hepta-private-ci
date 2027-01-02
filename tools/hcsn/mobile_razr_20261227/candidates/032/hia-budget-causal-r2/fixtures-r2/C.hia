@@ -1,0 +1,7 @@
+hia-asm.v2 hepta.hia.program.v8 initial_budget_selector
+fn choose_budget(seed:u32) -> (u32) effects() entry(entry)
+block entry(*)
+  offset:u32 = const 1
+  selection:u32 = int.mul.wrap(seed,offset)
+  ret(selection)
+end

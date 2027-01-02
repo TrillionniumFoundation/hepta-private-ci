@@ -1,0 +1,109 @@
+# PUBLIC REVIEW TEMPLATE. Device-specific values are redacted or synthetic.
+# Not the qualified executable; do not rename and run without explicit rebinding and requalification.
+"""Real shell/FD regression; host fixtures only, never App or phone execution."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import types
+
+BASELINE_SHA='5e074e6532cd558912cdf61cf564c478168e2fc6510595ca4164e7dafb7a02b4'
+
+
+def qualify_fd_inheritance(production,binding,out,check):
+    out=Path(out);out.mkdir(mode=0o700)
+    source=Path(production.__file__).resolve()
+    baseline=source.parent.parent/'npu018-shadow-collection-r1/phone_readback.py'
+    old=baseline.read_bytes();new=source.read_bytes()
+    assert hashlib.sha256(old).hexdigest()==BASELINE_SHA
+    assert old.count(b'/proc/self/fd/3)')==2
+    assert new==old.replace(b'/proc/self/fd/3)',b'/proc/self/fd/0 <&3)')
+    check('fd regression: production diff is exactly two explicit stdin stat redirections')
+    before=types.ModuleType('original_fd3_readback_counterexample')
+    before.__file__=str(baseline)
+    exec(compile(old,str(baseline),'exec'),before.__dict__)
+    shim_dir=out/'bin';shim_dir.mkdir()
+    real_stat=shutil.which('stat');assert real_stat and Path(real_stat).is_absolute()
+    stat_shim='''#!/usr/bin/python3
+import json,os,sys
+try:os.close(3)
+except OSError:pass
+try:os.fstat(3);closed=False
+except OSError:closed=True
+stdin=os.fstat(0)
+with open(os.environ['HEPTA_FIXTURE_FD_LOG'],'a',encoding='utf-8') as f:
+ f.write(json.dumps({'argv':sys.argv[1:],'fd3_closed':closed,'stdin_inode':stdin.st_ino})+'\\n')
+os.execv(REAL_STAT,[REAL_STAT]+sys.argv[1:])
+'''.replace('REAL_STAT',repr(real_stat))
+    (shim_dir/'stat').write_text(stat_shim);(shim_dir/'stat').chmod(0o700)
+    head_shim='''#!/usr/bin/python3
+import os,sys
+assert sys.argv[1]=='-c'
+data=os.read(0,int(sys.argv[2]))
+os.write(1,data)
+path=os.environ['HEPTA_FIXTURE_REPLACE_PATH']
+replacement=path+'.replacement'
+fd=os.open(replacement,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+os.write(fd,b'{"replacement":true}')
+os.close(fd)
+os.replace(replacement,path)
+'''
+    payload=b'{"original":true,"source":"explicit synthetic shell fixture"}'
+    records=[]
+
+    def run_case(name,module,replace_path=False,bad_mode=False):
+        case=out/name;case.mkdir();files=case/'files';files.mkdir()
+        original=files/'original.json'
+        original.write_bytes(payload);original.chmod(0o644 if bad_mode else 0o600)
+        original_inode=original.stat().st_ino
+        full=module.read_script(binding,'files/original.json')
+        prefix=module.environment(binding)
+        assert full.startswith(prefix)
+        # Only the phone environment preamble and UID/GID expectation are fixture-adapted.
+        # File checks, FD logic, byte read and final pathname checks execute unchanged.
+        body=full[len(prefix):]
+        assert body.count("'10001:10001:600:1'")==1
+        body=body.replace("'10001:10001:600:1'",repr(f'{os.getuid()}:{os.getgid()}:600:1'))
+        script='set -eu\n'+body
+        (case/'SCRIPT.sh').write_text(script)
+        env=dict(os.environ)
+        env['PATH']=str(shim_dir)+os.pathsep+env.get('PATH','/usr/bin:/bin')
+        env['HEPTA_FIXTURE_FD_LOG']=str(case/'FD-STAT-LOG.jsonl')
+        env['HEPTA_FIXTURE_REPLACE_PATH']=str(original)
+        if replace_path:
+            (shim_dir/'head').write_text(head_shim);(shim_dir/'head').chmod(0o700)
+        try:
+            proc=subprocess.run(['/bin/sh','-c',script],cwd=case,env=env,
+                                stdin=subprocess.DEVNULL,capture_output=True,timeout=10)
+        finally:
+            if replace_path:(shim_dir/'head').unlink()
+        (case/'stdout').write_bytes(proc.stdout);(case/'stderr').write_bytes(proc.stderr)
+        events=[json.loads(row) for row in (case/'FD-STAT-LOG.jsonl').read_text().splitlines()]
+        record=dict(case=name,returncode=proc.returncode,stdout_bytes=len(proc.stdout),
+            stdout_sha256=hashlib.sha256(proc.stdout).hexdigest(),stderr=proc.stderr.decode(),
+            actual_shell='/bin/sh',shell_resolved=str(Path('/bin/sh').resolve()),
+            external_stat_closed_fd3=True,fd_events=events,original_inode=original_inode,
+            after_inode=original.stat().st_ino,fixture_adaptation='phone environment omitted; actual host UID/GID substituted',
+            phone_operations=0)
+        (case/'RESULT.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+        records.append(record)
+        return proc,events,record
+
+    proc,events,record=run_case('old-r1-must-fail',before)
+    check('fd regression: old r1 actual shell fails before any original byte',proc.returncode!=0 and proc.stdout==b'' and b'/proc/self/fd/3' in proc.stderr)
+    check('fd regression: old external stat really has FD3 closed',any('/proc/self/fd/3' in e['argv'] and e['fd3_closed'] for e in events))
+    proc,events,record=run_case('new-r2-complete',production)
+    check('fd regression: r2 actual shell returns complete original bytes',proc.returncode==0 and proc.stdout==payload and proc.stderr==b'')
+    redirected=[e for e in events if '/proc/self/fd/0' in e['argv']]
+    check('fd regression: both external stat calls use inherited original stdin',len(redirected)==2 and all(e['fd3_closed'] and e['stdin_inode']==record['original_inode'] for e in redirected))
+    proc,events,record=run_case('new-r2-path-replaced',production,replace_path=True)
+    check('fd regression: original FD does not bypass final pathname identity',proc.returncode!=0 and proc.stdout==payload and record['after_inode']!=record['original_inode'])
+    check('fd regression: pathname replacement still had two valid original FD checks',sum('/proc/self/fd/0' in e['argv'] and e['stdin_inode']==record['original_inode'] for e in events)==2)
+    proc,events,record=run_case('new-r2-wrong-mode',production,bad_mode=True)
+    check('fd regression: actual shell preserves private file mode guard',proc.returncode!=0 and proc.stdout==b'')
+    (out/'SUMMARY.json').write_text(json.dumps(dict(passed=True,checks=8,baseline_source_sha256=BASELINE_SHA,
+        current_source_sha256=hashlib.sha256(new).hexdigest(),records=records,
+        phone_operations=0,actual_shell_executed=True,Android_execution_claimed=False,
+        reason='Models Android external FD3 closure explicitly while preserving redirected stdin; no phone execution.'),sort_keys=True,indent=2)+'\n')

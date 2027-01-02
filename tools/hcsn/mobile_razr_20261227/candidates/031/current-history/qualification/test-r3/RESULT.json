@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.031.history-test-build.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-Xlint:-options",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/overlay-r1/hepta-actual030-current-history-candidate.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/test-r3/classes",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/android/app/ActivityManager.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/android/app/IActivityTaskManager.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/android/content/ComponentName.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/android/graphics/Rect.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/android/os/SystemClock.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/android/window/WindowContainerToken.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/BoundedFrameworkDump.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryPrefixCases.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryReadTest.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryTestBase.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/ProfilePackages.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryTestBase.java:3: warning: Unsafe is internal proprietary API and may be removed in a future release\nimport android.os.SystemClock;import sun.misc.Unsafe;\n                                             ^\n/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryTestBase.java:11: warning: Unsafe is internal proprietary API and may be removed in a future release\n static final Unsafe U;\n              ^\n/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryTestBase.java:12: warning: Unsafe is internal proprietary API and may be removed in a future release\n static{try{Field f=Unsafe.class.getDeclaredField(\"theUnsafe\");f.setAccessible(true);U=(Unsafe)f.get(null);}catch(Exception e){throw new ExceptionInInitializerError(e);}}\n                    ^\n/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tests-r3/org/trillionnium/hepta/background/CurrentHistoryTestBase.java:12: warning: Unsafe is internal proprietary API and may be removed in a future release\n static{try{Field f=Unsafe.class.getDeclaredField(\"theUnsafe\");f.setAccessible(true);U=(Unsafe)f.get(null);}catch(Exception e){throw new ExceptionInInitializerError(e);}}\n                                                                                        ^\n4 warnings\n"
+    },
+    {
+      "name": "baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/test-r3/classes:/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/build-r1/hepta-030-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.CurrentHistoryReadTest",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.031.actual-class-history-tests.v1\",\"passed\":true,\"revision\":\"baseline\",\"checks\":8,\"expected_refusals\":0,\"phone_operations\":0,\"scope\":\"actual merged routing/prefix lifecycle/deadline and unchanged schedule; Android/PM fixtures; no device or full foreign-census acceptance\"}\nPASS original raw/began/request deadline routed unchanged\nPASS production owner prefix route matches revision\nPASS normal history result returned\nPASS one census and no replay\nPASS original raw/began/request deadline routed unchanged\nPASS production owner prefix route matches revision\nPASS exact history exception preserved\nPASS one census and no replay\n",
+      "stderr": ""
+    },
+    {
+      "name": "fixed",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/test-r3/classes:/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/overlay-r1/hepta-actual030-current-history-candidate.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.CurrentHistoryReadTest",
+        "fixed"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.031.actual-class-history-tests.v1\",\"passed\":true,\"revision\":\"fixed\",\"checks\":61,\"expected_refusals\":29,\"phone_operations\":0,\"scope\":\"actual merged routing/prefix lifecycle/deadline and unchanged schedule; Android/PM fixtures; no device or full foreign-census acceptance\"}\nPASS original raw/began/request deadline routed unchanged\nPASS production owner prefix route matches revision\nPASS same original interval at history consumer\nPASS normal history result returned\nPASS one census and no replay\nPASS owner exit closes Binder scope:IOException\nPASS original raw/began/request deadline routed unchanged\nPASS production owner prefix route matches revision\nPASS same original interval at history consumer\nPASS exact history exception preserved\nPASS one census and no replay\nPASS owner exit closes Binder scope:IOException\nPASS original began and 1500ms cap\nPASS strict snapshot retains same reader\nPASS same raw Binder prefix without monitor authority\nPASS exact original raw Recents\nPASS Recents single claim:IOException\nPASS Binder single claim:IOException\nPASS snapshot single projection:IOException\nPASS prefix foreign thread refused\nPASS prefix after close:IOException\nPASS double close:IllegalStateException\nPASS shorter current deadline\nPASS live deadline shrink\nPASS no deadline growth\nPASS exact shorter deadline:IOException\nPASS 1500ms equality before Binder:IOException\nPASS no I/O for expired interval\nPASS clock reversed:IOException\nPASS negative began:IOException\nPASS began overflow:IOException\nPASS deadline not future:IOException\nPASS missing supplier:IOException\nPASS retired supplier:IOException\nPASS Binder elapsed cost not rebased:IOException\nPASS slow read not retried\nPASS empty complete census:Refusal\nPASS duplicate root:Refusal\nPASS incomplete arrays:Refusal\nPASS prefix began mismatch:IOException\nPASS Recents hash mismatch:IOException\nPASS actual PM recheck and one Binder\nPASS actual current PM affinity\nPASS platform lexical prefix\nPASS helper snapshot replay:Refusal\nPASS helper wrong thread close refused\nPASS helper after close:Refusal\nPASS helper double close:IllegalStateException\nPASS PM cost in original interval:IOException\nPASS no Binder after expired PM\nPASS PM identity mismatch preserved:Refusal\nPASS mismatch no Binder\nPASS current affinity UID mismatch:IllegalArgumentException\nPASS private domain legacy fallback\nPASS legacy full five-read order\nPASS one redundant dump removed\nPASS fresh after activities and recents retained\nPASS schedule original expiry retained:IllegalArgumentException\nPASS synthetic same 1500ms budget rejects five repeated reads:IllegalArgumentException\nPASS old budget-model deadline exceeded without refresh\nPASS same source costs fit after exact duplicate removal\n",
+      "stderr": ""
+    }
+  ],
+  "phone_operations": 0
+}

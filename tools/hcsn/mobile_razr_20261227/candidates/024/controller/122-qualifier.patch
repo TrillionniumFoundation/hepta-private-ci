@@ -1,0 +1,55 @@
+--- /home/qq/hepta-razr-daf91a-20261231/release022/failure-cleanup-candidate-r1/qualify_failure_cleanup.py
++++ /home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/qualify_actual024_failure_cleanup.py
+@@ -3,7 +3,7 @@
+ D=Path('/home/qq/hepta-razr-daf91a-20261231/release022')
+ C=D/'controller568766022-r1/controller'
+ O=D/'failure-cleanup-candidate-r1'
+-SRC=C/'source/ordinary_task_driver.py'
++SRC=Path('/home/qq/hepta-razr-daf91a-20261231/release022/controller568766024-r1/controller/source/ordinary_task_driver.py')
+ F=json.loads((O/'PRIVATE-REPLAY-FIXTURE.json').read_bytes())
+ STATE=F['state']; BASE=F['observation']['general']
+ TASK=BASE['task_id'];RID=BASE['recovery_ids'][0]
+@@ -19,7 +19,7 @@
+ def write(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+ def encoded(v):return (json.dumps(v,ensure_ascii=False,indent=2)+'\n').encode()
+ def load(label):
+- source=(O/('PARENT-ordinary_task_driver.py' if label=='parent' else 'ordinary_task_driver.py')).read_bytes()
++ source=((O/'PARENT-ordinary_task_driver.py') if label=='parent' else SRC).read_bytes()
+  ns={'__name__':'offline_retired_failure_'+label,'__file__':str(SRC)}
+  exec(compile(source,str(SRC),'exec'),ns)
+  return types.SimpleNamespace(**ns)
+@@ -49,15 +49,15 @@
+  out={'schema':'hepta.retired-pre-handoff-failure-qualification.v1','label':label,'phone_operations':0,
+       'input_mutations':0,'original_phone_records_modified':False,
+       'scope':'HOST-only saved-byte regression, never fresh phone authority',
+-      'source':ref(O/('PARENT-ordinary_task_driver.py' if label=='parent' else 'ordinary_task_driver.py'))}
++      'source':ref((O/'PARENT-ordinary_task_driver.py') if label=='parent' else SRC)}
+  try:v=run(m,copy.deepcopy(BASE),copy.deepcopy(STATE))
+  except Exception as e:
+   out['actual_fixture']={'accepted':False,'error':str(e),'traceback':traceback.format_exc()}
+-  if label=='candidate':write(O/'QUALIFICATION.json',out);print(json.dumps(out,ensure_ascii=False));return 1
++  if label=='candidate':write(Path('/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-QUALIFICATION.json'),out);print(json.dumps(out,ensure_ascii=False));return 1
+  else:out['actual_fixture']={'accepted':True,'control':v}
+  if label=='parent':
+   out['passed']=out['actual_fixture'].get('accepted') is False and out['actual_fixture'].get('error')=='GeneralApp retired handoff flag differs: runtime_handoff_observed'
+-  write(O/'PARENT-REPLAY.json',out);print(json.dumps({'passed':out['passed'],'parent_error':out['actual_fixture'].get('error'),'result':ref(O/'PARENT-REPLAY.json')},ensure_ascii=False));return 0 if out['passed'] else 1
++  write(Path('/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-PARENT-REPLAY-NOT-EXECUTED.json'),out);print(json.dumps({'passed':out['passed'],'parent_error':out['actual_fixture'].get('error'),'result':ref(Path('/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-PARENT-REPLAY-NOT-EXECUTED.json'))},ensure_ascii=False));return 0 if out['passed'] else 1
+  assert v['cleanup_known'] is True and v['active'] is False and v['recovered_current_absence'] is True
+  assert v['goal_verified'] is False and v['model_reported_complete'] is False and v['tool_workflow_complete'] is False
+  assert v['error']=='后台响应提前结束' and v['task_id']==TASK and v['owner_sha256']==STATE['instruction_sha256']
+@@ -142,10 +142,10 @@
+   else:outcomes.append({'case':'missing_'+path.rsplit('/',1)[-1],'rejected':rejected_control(control),'cleanup_known':control.get('cleanup_known'),'goal_verified':control.get('goal_verified'),'phase':control.get('phase')})
+   assert outcomes[-1]['rejected'],path
+  out['negative_cases']=outcomes;out['negative_count']=len(outcomes);out['passed']=True
+- out['original_source_unchanged']=sha(SRC.read_bytes())=='fc61ab1ccac4d6ff940027ba5fb654857b72da02a2812f039208b42dea6d096e'
+- out['original_binding_unchanged']=sha((C/'BINDING.json').read_bytes())=='e8b4bd5beff746bd1e35b100905a39451610d42975ce865b1f0dbaa0e3924ce0'
+- assert out['original_source_unchanged'] and out['original_binding_unchanged']
+- write(O/'QUALIFICATION.json',out)
+- print(json.dumps({'passed':True,'negative_count':len(outcomes),'failure_cleanup':{k:v[k] for k in ('phase','cleanup_known','recovered_current_absence','goal_verified','model_reported_complete','tool_workflow_complete','error')},'runtime_enabled':out['runtime_enabled_replay'],'qualification':ref(O/'QUALIFICATION.json')},ensure_ascii=False))
++ out['actual024_source_unchanged']=sha(SRC.read_bytes())=='edf6fe29ed4306fadb7a7fd9d8521e4a0012f66764a5b05efa811f645f216593'
++ out['current022_parent_binding_unchanged']=sha((C/'BINDING.json').read_bytes())=='418a07fd53ac082f7fc4a546f0cd03cd5fcb02f36aee1eb55daf465d31224287'
++ assert out['actual024_source_unchanged'] and out['current022_parent_binding_unchanged']
++ write(Path('/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-QUALIFICATION.json'),out)
++ print(json.dumps({'passed':True,'negative_count':len(outcomes),'failure_cleanup':{k:v[k] for k in ('phase','cleanup_known','recovered_current_absence','goal_verified','model_reported_complete','tool_workflow_complete','error')},'runtime_enabled':out['runtime_enabled_replay'],'qualification':ref(Path('/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual024-controller-qualified-r1/122-QUALIFICATION.json'))},ensure_ascii=False))
+  return 0
+ if __name__=='__main__':raise SystemExit(main())

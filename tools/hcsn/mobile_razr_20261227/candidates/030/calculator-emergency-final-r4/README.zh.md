@@ -1,0 +1,19 @@
+# Calculator030 原孤立任务：实际应急回收最终证据
+
+实际 r4 signal 与 archive 两个独立阶段均已由 root 唯一执行并成功；本包由另一代理仅在 HOST 重读原件、运行冻结纯验证器后生成。
+
+原任务4691460428fa49019072b74e5685cc16，generation a77fd68b-04ff-4e20-9291-e1306ef522b2，硬件ZY22LS7WZT/原boot bb5a93d4-42c9-4b5c-98fa-b56646967ade，安装仍568766030。原broker27566/UID0/PPID27565/start94375195及VD1057/group2此前实际存活，旧普通cleanup失败保留。
+
+r3 stage实际成功，但自身39KB Magisk日志通知超过原32768 census边界而在signal前失败。r4保留原census字节和上限，不重upload；只读核同一已staged binary及设备signal marker缺席后继续。原r3失败、once与STATE没有改写。
+
+真实signal job1a2d4406cf8-5600-3956：通过已持有的原pidfd只发一次SIGKILL，返回0、pidfd退出已观察。没有numeric PID回退、进程组信号或wrapper信号。原三进程链随后自然消失。fresh完整两波原件显示仅物理display0/1及group0/1，VD1057和当前窗管/accessibility记录消失，无关任务/物理屏保持；这不是仅根据PID死亡判断释放。
+
+真实archive job1a2d4419a78-5600-396d：先重验signal原件全链，再取得新fresh双census，仅将原active journal同inode342713/dev65086/1767bytes原子归档到原任务目录。读回SHA853d78dda4486a61d96f9fcf5165e1c807decf1b9189ef941a9be3771330fd98不变，active路径缺席，再验证资源仍缺席。ctime按实际rename变化，原mtime/UID/mode/bytes和inode保持。
+
+最终ARCHIVE-RESULT 55979 B / 1c0ac8c7312fc15f37ebcf5147971e4b7e1d217b31401672db5f26e9432d9ea7，cleanup_known/journal_retired/resources_released=true。旧ordinary cleanup没有改为成功；business_goal_verified=false，NPU latch不动，UI输入0。此证据仅闭合原Calculator孤立owner/VD/journal恢复，不代表Calculator首页功能、HCSN购物/航班、NPU数值资格或全App测试已经成功。
+
+最终消费者是continuation-r4/calculator030_emergency_continuation_r4.py，40974B /4148f7c4072e29e764593f320d8fc9ce1d8e12dae5c06ebba2aeef6b8c67f4a6，API verify_emergency_recovery030(ref)。纯HOST独立复核结果为PURE-VERIFICATION.json；后续032/NPU门只消费真实最终ARCHIVE-RESULT，不消费旧失败或HOST合成资格。
+
+本归档采用单份内容寻址blob：MANIFEST.json逐项列原HOST绝对路径、bytes、sha256及blob成员；相同bytes只保存一次。收录r3/r4 source、native源/header/binary/真实构建与HOST资格、失败原件、实际signal/archive原始命令与完整census、原STATE和独立验证。大型工具链及既有项目依赖只列外部原件refs；这不是重建整台开发机的完整工具链备份。原canonical消费者仍读取其精确原路径，不应仅因本包生成就删除仍被依赖的原件。
+
+本包生成没有phone、锁、signal、归档原手机journal或Git操作。不得重放已经完成的任何once。

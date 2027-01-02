@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.new-scoped-native-parameter-writer-checkpoint.v1",
+  "scope": "NEW_SCOPED_HOST_PARAMETER_WRITER_AND_SYNTHETIC_QUALIFICATION",
+  "files": [
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/write_scoped_native_parameters.py",
+      "blob": "9d65df3303efd503f4ef00b90343ba9a2c61f297",
+      "bytes": 27530,
+      "sha256": "511743a970412856b2e892eaf5e7cb406f48b73d4194414dce41eac5763f6d8f",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/qualify_scoped_native_writer.py",
+      "blob": "03869f934ffa69cf9e58b91a005b57e50e51b880",
+      "bytes": 31601,
+      "sha256": "a9aa1a181a684ff43ec63725ffac3a76c94a70b686642ba18dbeeac7ac346a6a",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/NEW-SCOPED-PARAMETER-WRITER.md",
+      "blob": "2dc50ce3c9ce134877d53eee7f48f11ed260ced7",
+      "bytes": 3872,
+      "sha256": "173fc032e7caceb2de90c16c964d10717504aec2cb6a8e8364806112c69b7ecb",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/NEW-SCOPED-WRITER-HOST-QUALIFICATION.json",
+      "blob": "ec5a4fbc239c6e10b29012d4d2872079a3280b5d",
+      "bytes": 56621,
+      "sha256": "b0d0857039e1338a9d8435ad179ae1cec307879d54d5129f51c1afb0ce0e6fdf",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/LOCAL-SYNTHETIC-WRITER-RESULT.json",
+      "blob": "dd8a182b582faa158c57621b9fd95dd6f736c9e4",
+      "bytes": 17673,
+      "sha256": "0d9362d7f8e3987cbdf6437b756113d85bbb07fbb99209708bf2830aa642925f",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/LOCAL-SYNTHETIC-SOURCE-IDENTITY.json",
+      "blob": "576be38e33d2c74ebcc99c0bef8fe95c97d23b6a",
+      "bytes": 1581,
+      "sha256": "5b33faaec3db7372cbc37c6373277db4e628d32c085bf1f2952056c108331ded",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/LOCAL-SYNTHETIC-SOURCE-OVERLAY.json",
+      "blob": "fc1d752601b760234621a5efd81e4863c8e4abbc",
+      "bytes": 439,
+      "sha256": "26619d8435e91239caddf3019668d0949f4aea0d515a8e9936a0d46d00100250",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/SCOPED-WRITER-INPUT-MATERIALIZATION.json",
+      "blob": "b2f94030568dd1658bed261aa01727743c5ae48a",
+      "bytes": 3901,
+      "sha256": "5e5d287f77bcd078363a523da82f5a644387dbf6146e42c68263f355d876e769",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/SCOPED-WRITER-CLEANUP-PLAN.json",
+      "blob": "22960575f9f0ddc307f29a90d71db141388d8fde",
+      "bytes": 13424,
+      "sha256": "6dee1dcbec7185bbea0de4b49ca8e371c21494ae867807a0d5d4b881e3c47e6a",
+      "exact_readback": true
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/qualification/SCOPED-WRITER-CLEANUP-RESULT.json",
+      "blob": "4a8752f479456784647fadd836e9e17311c57fcd",
+      "bytes": 694,
+      "sha256": "4529816c21982036589d71c3ad864d21378e0d8202e53e2e3106fa128a70b076",
+      "exact_readback": true
+    }
+  ],
+  "actual_qualification": {
+    "passed": true,
+    "cases": 29,
+    "exit_code": 0,
+    "raw_result_sha256": "b0d0857039e1338a9d8435ad179ae1cec307879d54d5129f51c1afb0ce0e6fdf",
+    "actual_GCC_original_and_candidate_export": true,
+    "original_editor_executed": true,
+    "editor_branch": "FROZEN_ONE_TARGET_STDLIB_WITH_SYNTHETIC_LABELS",
+    "full_binding_bytes": 158188,
+    "permitted_coefficient_bit_roundtrip_count": 207,
+    "protected_f64_word_mutation_checks": 36
+  },
+  "independent_source_review": {
+    "reviewer": "/root/hexagon_backend_v2",
+    "core_reviewed_blob": "3d51a6a18e096408bfbf289fb1d2442a69e01ced",
+    "core_blocking_findings": 0,
+    "identified_provenance_gap": "writer source originally read only at end",
+    "fix": "entry snapshot included in unchanged input checks",
+    "fixed_qualified_blob": "9d65df3303efd503f4ef00b90343ba9a2c61f297",
+    "peer_acknowledged_fix_direction": true,
+    "full_new_blob_independently_reread_not_asserted": true
+  },
+  "historical_generator_recovered": false,
+  "existing_wrapper_modified": false,
+  "signed_apk_gate_relaxed": false,
+  "global_pass": false,
+  "QNN_graphs_built": false,
+  "phone_calls": 0,
+  "runtime_generation_created": false,
+  "old_native_bank_eligible": false,
+  "business_adoption_allowed": false,
+  "wsp_observation_created": false,
+  "source_mirror": "Local fixed-source mirror with exact pins, not represented as a Git checkout.",
+  "cleanup": {
+    "files_unlinked": 37,
+    "logical_bytes_unlinked": 24834875,
+    "raw_results_logs_and_original_source_retained": true,
+    "other_task_paths_touched": false
+  },
+  "ci_status": "This agent did not trigger or poll CI; the qualification above was actually executed locally.",
+  "git_refs_modified": false
+}

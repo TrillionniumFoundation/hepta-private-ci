@@ -1,0 +1,236 @@
+--- frozen-source-r1/calculator032_emergency_candidate.py
++++ source-r2/calculator032_emergency_candidate.py
+@@ -329,7 +329,15 @@
+     any(type(n)is str and n.split('/')[0]==TARGET for n in names))),'TARGET_ONLY_AT_ORIGINAL_LEAF')
+    kept[key]=r
+   outside[section]=kept
+- return {'physical':x['physical']['physical_screens'],'physical_displays':{str(k):d[k]for k in(0,1)},'tasks':outside}
++ groups_by_id={int(k):v for k,v in x['power']['groups'].items()}
++ physical_power={}
++ for did in(0,1):
++  gid=d[did]['group_id'];g=groups_by_id[gid]
++  physical_power[str(did)]={'display':dict(d[did]),'group_members':list(members[gid]),
++   'wakefulness':g['wakefulness'],'last_user_activity':g['last_user_activity'],
++   'last_user_activity_no_change_lights':g['last_user_activity_no_change_lights']}
++ return {'physical':x['physical']['physical_screens'],'physical_displays':{str(k):d[k]for k in(0,1)},
++  'physical_power':physical_power,'tasks':outside}
+ def require_original_windows(b,data,after):
+  if after:
+   for did in(1058,1059,1060):require_window_absence(b,data,did)
+@@ -343,29 +351,31 @@
+   need(len(ids)==1 and int(ids[0][0])not in(1058,1060),'NO_EXPIRED_CONTROL_WINDOW')
+   if int(ids[0][0])==1059:need(ids[0][1]=='3875'and re.search(r'\bu10 '+re.escape(TARGET)+r'/',m.group(0)),'ONLY_ORIGINAL_CALCULATOR_WINDOW')
+ 
+-def private_domains(b,phone,state,out,label,expect_active):
+- phone.lock_check();directory=out/(label+'-busy-domains');directory.mkdir(mode=0o700)
++def private_namespace(b,state,directory):
+  namespace={'__name__':'exact_pending_other_domains','PKG':b.PKG,'USERS':{0:10481,10:1010481},
+   'PREFERENCES':('files/model/runtime-config.json','shared_prefs/background-ui-choice-v1.xml','shared_prefs/background-auto-targets-v1.xml','shared_prefs/general-app-ui-v1.xml'),
+   'hashlib':hashlib,'json':json,'pathlib':__import__('pathlib'),'re':re,'shlex':shlex,'time':time,'out':directory,
+   'r':{'physical_baseline':state['physical_baseline']},'observation':b.p,'power_parser':b.p.physical_power,
+   'digest':lambda p:sha(raw(p)),'original':{'main_worker_census':b.main_worker_census,'require_idle':b.require_idle,'general_json':b.general_json}}
+- guard=b.read_reference(b._PRECREATE_BUSY_GUARD);exec(compile(guard,b._PRECREATE_BUSY_GUARD['path'],'exec'),namespace)
+- end=time.monotonic()+60
++ guard=b.read_reference(b._PRECREATE_BUSY_GUARD)
++ exec(compile(guard,b._PRECREATE_BUSY_GUARD['path'],'exec'),namespace)
++ return namespace
++
++def private_command(b,namespace,label,args,required):
++ need(type(required)is bool and re.fullmatch(r'pending-domain(?:-[a-z0-9]+)*',label),'FIXED_PENDING_CENSUS_LABEL')
+  fixed={('pm','list','packages','-U',b.PKG),('pm','list','packages','--user','0','-U',b.PKG),
+   ('pm','list','packages','--user','10','-U',b.PKG),('ps','-A','-o','UID,PID,NAME')}
+- def call(label,args,required=True):
+-  need(re.fullmatch(r'pending-domain(?:-[a-z0-9]+)*',label),'FIXED_PENDING_CENSUS_LABEL')
+-  cmd=args
+-  if len(args)==5 and args[:4]==['run-as',b.PKG,'sh','-c']:
+-   need(required is False,'PRIVATE_READ');phone.scripts.add(args[4])
+-  elif len(args)==7 and args[:6]==['run-as',b.PKG,'--user','10','sh','-c']:
+-   need(required is False,'PROFILE_PRIVATE_READ');script=shlex.join(args);phone.scripts.add(script);cmd=['sh','-c',script]
+-  elif args==['sh','-c',namespace['SERVICES_COMMAND']]:phone.scripts.add(args[2])
+-  else:need(tuple(args)in fixed and required is True,'ONLY_FIXED_OTHER_DOMAIN_READ')
+-  left=end-time.monotonic();need(left>0,'BOUNDED_INDEPENDENT_EMERGENCY_ADMISSION_READ')
+-  code,data=phone.command(cmd,label,timeout=min(20,left),allowed=(0,)if required else(0,40))
+-  putnew(directory/(label+'.stdout'),data);return data.decode('utf-8','strict').strip(),code
++ cmd=args;script=None
++ if len(args)==5 and args[:4]==['run-as',b.PKG,'sh','-c']:
++  need(required is False,'PRIVATE_READ');script=args[4]
++ elif len(args)==7 and args[:6]==['run-as',b.PKG,'--user','10','sh','-c']:
++  need(required is False,'PROFILE_PRIVATE_READ');script=shlex.join(args);cmd=['sh','-c',script]
++ elif args==['sh','-c',namespace['SERVICES_COMMAND']]:
++  need(required is True,'COMPLETE_SERVICE_READ');script=args[2]
++ else:need(tuple(args)in fixed and required is True,'ONLY_FIXED_OTHER_DOMAIN_READ')
++ return cmd,script
++
++def evaluate_private_domains(b,namespace,expect_active,call):
+  namespace['call']=call;namespace['scoped_users']('pending-domain')
+  def markers(stage):
+   found={}
+@@ -382,25 +392,46 @@
+     else:need(data is None,'FOREIGN_ACTIVE_OR_INTERRUPTION_MARKER')
+    data=namespace['optional_private'](user,'files/control-session.json','pending-domain-'+stage+'-u'+str(user)+'-control')
+    if data is not None:
+-    c=b.general_json(data)
+-    need(all(c.get(k)is False for k in ('running','pending','blocked'))and c.get('cleanup_known')is True
+-     and c.get('background_lease_unreleased')is not True and c.get('web_helper_lease_unreleased')is not True,'FOREIGN_CONTROL_NOT_IDLE')
++    # The frozen original control parser owns this separate domain. The pending
++    # Calculator journal is explicitly retained above, never declared idle.
++    b.require_idle({'control':b.general_json(data),'markers':{}})
+   return found
+  first=markers('first')
+- # Current full physical/task and /proc brackets are verified separately.
+  names,_=call('pending-domain-names',['ps','-A','-o','UID,PID,NAME'])
+- for line in names.splitlines()[1:]:
+-  fields=line.split(None,2);need(len(fields)==3,'COMPLETE_PROCESS_NAME_ROW');name=fields[2]
++ rows=names.splitlines();need(rows and rows[0].split()==['UID','PID','NAME'],'COMPLETE_PROCESS_NAMES_HEADER')
++ for line in rows[1:]:
++  fields=line.split(None,2);need(len(fields)==3 and re.fullmatch(r'[1-9][0-9]*',fields[1]),'COMPLETE_PROCESS_NAME_ROW');name=fields[2]
+   need(not(name.startswith('org.trillionnium.hepta.')and(':'in name or name.endswith('probe'))),'NO_MODEL_OR_PROBE_PROCESS')
+  services=namespace['additional_busy_domain_census']('pending-domain');last=markers('last')
+- need(first==last,'PENDING_MARKER_BRACKET');phone.lock_check()
+- value={'schema':SCHEMA+'.other-domains','markers_before':first,'markers_after':last,'users':{0:10481,10:1010481},
+-  'supplemental_services':services,
++ need(first==last,'PENDING_MARKER_BRACKET')
++ return {'markers_before':first,'markers_after':last,'supplemental_services':services}
++
++def private_domains(b,phone,state,out,label,expect_active):
++ phone.lock_check();directory=out/(label+'-busy-domains');directory.mkdir(mode=0o700)
++ namespace=private_namespace(b,state,directory);started=time.monotonic();end=started+60;commands=[]
++ def call(label,args,required=True):
++  cmd,script=private_command(b,namespace,label,args,required)
++  if script is not None:phone.scripts.add(script)
++  try:
++   left=end-time.monotonic();need(left>0,'BOUNDED_INDEPENDENT_EMERGENCY_ADMISSION_READ')
++   code,data=phone.command(cmd,label,timeout=min(20,left),allowed=(0,)if required else(0,40))
++  finally:
++   if script is not None:phone.scripts.discard(script)
++  need(time.monotonic()<end,'INDEPENDENT_ADMISSION_READ_NOT_EXTENDED')
++  path=directory/(label+'.stdout');putnew(path,data)
++  commands.append(dict(command_refs(out,label),label=label,required=required,raw_copy=ref(path)))
++  return data.decode('utf-8','strict').strip(),code
++ parsed=evaluate_private_domains(b,namespace,expect_active,call);phone.lock_check();finished=time.monotonic()
++ need(finished<end,'COMPLETE_INDEPENDENT_ADMISSION_WINDOW')
++ value={'schema':SCHEMA+'.other-domains',**parsed,'users':{0:10481,10:1010481},
++  'guard_source':dict(b._PRECREATE_BUSY_GUARD),'commands':commands,
++  'observation_window':{'started_host_monotonic':started,'finished_host_monotonic':finished,
++    'deadline_host_monotonic':end,'seconds':60,'business_lease_extended':False},
+   'old_task_declared_idle':False,'business_admission_restored':False,'original_lease_extended':False}
+  value['raw_files']=[ref(path)for path in sorted(directory.iterdir())if path.is_file()]
+  putnew(directory/'RESULT.json',encoded(value));value['result']=ref(directory/'RESULT.json');return value
+ 
+-def verify_private_domain(value,expect_active):
++def verify_private_domain(value,expect_active,b,state,w):
+  need(value.get('schema')==SCHEMA+'.other-domains'and value.get('old_task_declared_idle')is False
+   and value.get('business_admission_restored')is False and value.get('original_lease_extended')is False,'EXACT_OTHER_DOMAIN_SCOPE')
+  key='0:files/explicit-readonly.active.v2.json'
+@@ -408,7 +439,40 @@
+  need(value.get('markers_before')==value.get('markers_after')==expected,'SAME_TWO_USER_MARKER_BRACKET')
+  original=parse(checkref(value['result']));copy_value=dict(value);copy_value.pop('result')
+  need(original==copy_value,'PRIVATE_DOMAIN_SUMMARY_IS_ORIGINAL_RESULT')
+- need(type(value.get('raw_files'))is list and value['raw_files'],'COMPLETE_DOMAIN_RAW_REFS');result_refs(value)
++ need(value['guard_source']==b._PRECREATE_BUSY_GUARD,'SAME_FROZEN_OTHER_DOMAIN_PARSER')
++ window=value['observation_window'];begin=window['started_host_monotonic'];end=window['deadline_host_monotonic'];finish=window['finished_host_monotonic']
++ need(all(type(t)in(int,float)and t>=0 for t in(begin,end,finish))and begin<finish<end==begin+60
++  and window['seconds']==60 and window['business_lease_extended']is False,'SEPARATE_BOUNDED_MANAGEMENT_READ')
++ need(type(value.get('raw_files'))is list and type(value.get('commands'))is list and value['commands'],'COMPLETE_DOMAIN_RAW_REFS')
++ raw_values={};raw_refs={};directory=str(Path(value['result']['path']).parent)
++ for r in value['raw_files']:
++  path=r['path'];need(str(Path(path).parent)==directory and path not in raw_values,'ONE_ORIGINAL_DOMAIN_RAW_FILE')
++  raw_values[path]=checkref(r);raw_refs[path]=r
++ class RecordedPath:
++  def __init__(self,path):self.path=path
++  def __truediv__(self,name):return RecordedPath(self.path+'/'+name)
++  def __str__(self):return self.path
++  def read_bytes(self):need(self.path in raw_values,'ONLY_CAPTURED_PRIVATE_BYTES');return raw_values[self.path]
++ namespace=private_namespace(b,state,RecordedPath(directory));cursor=0;used=[];previous=begin
++ def call(label,args,required=True):
++  nonlocal cursor,previous
++  cmd,_=private_command(b,namespace,label,args,required)
++  need(cursor<len(value['commands']),'COMPLETE_ORDERED_DOMAIN_COMMANDS')
++  record=value['commands'][cursor];cursor+=1
++  need(record['label']==label and record['required']is required,'ORIGINAL_DOMAIN_COMMAND_ROLE')
++  command=parse(checkref(record['command']));data=checkref(record['stdout']);checkref(record['stderr'])
++  expected_argv=w.WIRELESS_ADB+['shell','-T',w.GUARD_PREFIX+'exec '+shlex.join(cmd)]
++  need(command['argv']==expected_argv and command['automatic_retry']is False
++   and command['exit_code']in((0,)if required else(0,40)),'EXACT_ORIGINAL_DOMAIN_ARGV_AND_EXIT')
++  a=command['host_started_monotonic'];z=command['host_finished_monotonic']
++  need(type(a)in(int,float)and type(z)in(int,float)and previous<=a<=z<finish,'ORIGINAL_DOMAIN_ORDERED_READ_CLOCKS');previous=z
++  path=directory+'/'+label+'.stdout'
++  need(path in raw_values and record['raw_copy']==raw_refs[path]and data==raw_values[path]and path not in used,'ORIGINAL_PRIVATE_BYTES_MATCH_COMMAND_STDOUT')
++  used.append(path);return data.decode('utf-8','strict').strip(),command['exit_code']
++ parsed=evaluate_private_domains(b,namespace,expect_active,call)
++ need(cursor==len(value['commands'])and set(used)==set(raw_values),'NO_OMITTED_OR_EXTRA_DOMAIN_READ')
++ need(all(encoded(parsed[k])==encoded(value[k])for k in parsed),'REPLAYED_MARKERS_CONTROLS_SERVICES_MATCH')
++ result_refs(value)
+ 
+ def stage_scripts(native):
+  binary=checkref(native['binary']);need(0<len(binary)<=131072,'BOUNDED_FIXED_NATIVE_ARTIFACT')
+@@ -435,6 +499,37 @@
+   need(c['argv']==expected and c['exit_code']==0 and c['automatic_retry']is False and checkref(record['stderr'])==b'','ACTUAL_SHORT_STAGE_ARGV')
+   target=(native['binary']['sha256']+'  '+PROGRAM+'\n').encode()if i==len(scripts)-1 else b''
+   need(checkref(record['stdout'])==target,'ACTUAL_STAGE_STDOUT')
++def getter_stage_scripts(getter,wm):
++ need(wm.DEX=='/data/local/tmp/hepta-vd1059-remove-mode-r1/probe.dex','ONLY_FIXED_GETTER_STAGE_PATH')
++ binary=checkref(getter['artifact']);need(0<len(binary)<=131072,'BOUNDED_FIXED_GETTER_DEX')
++ directory=str(Path(wm.DEX).parent);chunks=[base64.b64encode(binary[i:i+3072]).decode()for i in range(0,len(binary),3072)]
++ prefix='set -eu; [ "$(id -u)" = 0 ] || exit 71; '
++ scripts=[prefix+'umask 077; mkdir '+shlex.quote(directory)+'; set -C; : > '+shlex.quote(wm.DEX)]
++ scripts +=[prefix+'[ ! -L '+shlex.quote(wm.DEX)+' ] || exit 72; printf %s '+shlex.quote(c)+' | base64 -d >> '+shlex.quote(wm.DEX)for c in chunks]
++ scripts +=[prefix+'[ ! -L '+shlex.quote(wm.DEX)+' ] || exit 72; chmod 600 '+shlex.quote(wm.DEX)+'; sha256sum '+shlex.quote(wm.DEX)]
++ need(all(len(x.encode())<8192 for x in scripts),'SHORT_GETTER_STAGE_WITH_UNCHANGED_NOTIFICATION_LIMIT')
++ return scripts
++
++def stage_getter(phone,getter,wm,out):
++ scripts=getter_stage_scripts(getter,wm);rows=[]
++ for i,script in enumerate(scripts):
++  label='stage-getter-'+str(i);_,data=root_call(phone,script,label,20)
++  expected=(getter['artifact']['sha256']+'  '+wm.DEX+'\n').encode()if i==len(scripts)-1 else b''
++  need(data==expected,'STAGED_GETTER_EXACT_SHA_AND_OUTPUT');rows.append(command_refs(out,label))
++ return {'commands':rows,'getter_artifact':getter['artifact'],'short_individual_commands':True,
++  'original_census_limit_changed':False,'getter_executed':False}
++
++def verify_getter_stage(value,w,getter,wm):
++ scripts=getter_stage_scripts(getter,wm)
++ need(value.get('getter_artifact')==getter['artifact']and len(value['commands'])==len(scripts)
++  and value.get('getter_executed')is False,'EXACT_GETTER_STAGE_CHAIN')
++ for i,(record,script)in enumerate(zip(value['commands'],scripts)):
++  c=parse(checkref(record['command']))
++  expected=w.WIRELESS_ADB+['shell','-T',w.GUARD_PREFIX+'exec '+shlex.join(['run-as','org.trillionnium.hepta.local','su','-c',script])]
++  need(c['argv']==expected and c['exit_code']==0 and c['automatic_retry']is False and checkref(record['stderr'])==b'','ACTUAL_SHORT_GETTER_STAGE_ARGV')
++  target=(getter['artifact']['sha256']+'  '+wm.DEX+'\n').encode()if i==len(scripts)-1 else b''
++  need(checkref(record['stdout'])==target,'ACTUAL_GETTER_STAGE_STDOUT')
++
+ def read_mode(phone,w,wm,getter,clock,out):
+  deadline=clock['elapsed_ms']+4000;script=wm.getter_script(getter['artifact']['sha256'],deadline)
+  _,data=root_call(phone,script,'effective-wm-mode',5)
+@@ -467,12 +562,13 @@
+   need(value.get(key)is False,'NO_BORROWED_AUTHORITY_'+key)
+ def verify_signal_evidence(value,w,o,b,state,native,getter,wm,historic):
+  verify_scope(value)
+- verify_private_domain(value['other_domains_before'],True);verify_private_domain(value['other_domains_after'],True)
++ verify_private_domain(value['other_domains_before'],True,b,state,w);verify_private_domain(value['other_domains_after'],True,b,state,w)
+  need(value.get('schema')==SCHEMA+'.signal'and value.get('passed')is True and value.get('resources_released')is True
+   and value.get('cleanup_known')is False and value.get('journal_retired')is False,'SIGNAL_AND_RESOURCE_PROOF_ONLY')
+  need(value['source']==ref(Path(__file__))and value['native_build']==ref(NATIVE_ROOT/'NATIVE-BUILD.json')
+   and value['getter_build']==ref(GETTER_BUILD),'SAME_FROZEN_EXECUTOR_BUILDS')
+  verify_stage(value['stage'],w,native)
++ verify_getter_stage(value['getter_stage'],w,getter,wm)
+  wm.verify_command(value['effective_mode'],checkref,w.WIRELESS_ADB,w.GUARD_PREFIX,getter['artifact'],
+   value['dispatch_clock']['elapsed_ms'],value['dispatch_clock']['elapsed_ms']+4000)
+  need(value['emergency_deadline_ms']==value['dispatch_clock']['elapsed_ms']+5000
+@@ -524,6 +620,7 @@
+   result['installed_before']=phone.installed();need(result['installed_before']['apk_sha256']==APK,'EXACT032_INSTALLED')
+   data,meta=read_journal(phone,b,o,out,'active-before.json');unchanged_journal(data,meta);result['active_before']=meta
+   if mode=='signal':
++   result['getter_stage_attempted']=True;result['getter_stage']=stage_getter(phone,getter,wm,out)
+    result['stage_attempted']=True;result['stage']=stage_native(phone,native,out)
+   else:result['signal_result']=ref(ROOT/'SIGNAL-RESULT.json')
+   result['other_domains_before']=private_domains(b,phone,state,out,'before',True)
+@@ -589,7 +686,7 @@
+  need(Path(reference['path'])==CANONICAL/'ARCHIVE-RESULT.json','ONLY_THIS_FINAL_ARCHIVE')
+  w,o,b,state,journal,native,getter,wm,historic=load()
+  value=parse(checkref(reference));verify_scope(value)
+- verify_private_domain(value['other_domains_before'],True);verify_private_domain(value['other_domains_after'],False)
++ verify_private_domain(value['other_domains_before'],True,b,state,w);verify_private_domain(value['other_domains_after'],False,b,state,w)
+  need(value.get('schema')==SCHEMA+'.archive'and value.get('passed')is True and value.get('cleanup_known')is True
+   and value.get('journal_retired')is True and value.get('resources_released')is True,'COMPLETE_ACTUAL_EMERGENCY')
+  prior=parse(checkref(value['signal_result']));verify_signal_evidence(prior,w,o,b,state,native,getter,wm,historic)

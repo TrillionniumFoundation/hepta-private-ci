@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.razr.htp-original-scalar-arithmetic-source-audit.v1",
+  "status": "SOURCE_AND_PINNED_BUILD_POLICY_FOUND_DEVICE_CONTRACT_NOT_NEWLY_QUALIFIED",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "68a8dec4c4c85439526cc9c0db959fda7307975e",
+  "review_date": "2027-01-02",
+  "review_method": "Read-only Git fetches; independent new Git tree only. No h, ADB, phone, compiler, training, branch-ref or signed-APK operations.",
+  "original_dsp_source": {
+    "path": "research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4",
+    "tree": "20be1a343028263b6f560c60da000f70be06e0bd",
+    "ops_blob": "4aa7921631d30be6a3330eceaa0e86207f540f5c",
+    "ops_sha256": "85deca6353b8b6631bae212350c5ebdfe6463f64612c293fc5c4a4ed7e2bcbf9",
+    "builder_blob": "1031f5725b132dd77abd53052bf5902877c53725",
+    "builder_sha256": "90b16f73c1bbe834b6238e84491f8ac26826200d380c0736cf729ca8f2158b52",
+    "package": "hepta.Fp32Probe",
+    "provider": "heptaFp32InterfaceProvider",
+    "interface": "1.4.0",
+    "profile": {
+      "name": "CUSTOM_SCALAR_FP32",
+      "value": 3232
+    },
+    "supported_dense_shapes": [
+      [
+        64,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        28,
+        71
+      ]
+    ],
+    "operand_order": [
+      "weight[1,1,R,C]",
+      "x[1,1,1,C]",
+      "bias[1,1,1,R]"
+    ],
+    "tensor_types": [
+      "PlainFloatTensor",
+      "PlainFloatTensor_TCM"
+    ],
+    "independent_memory_variants_per_op": 16,
+    "source_order": {
+      "accumulator": "+0.0f",
+      "columns": "ascending",
+      "product": "float product=wp[row*cols+col]*xp[col]",
+      "accumulation": "sum=sum+product",
+      "bias": "yp[row]=sum+bp[row] after the column loop"
+    },
+    "source_is_scalar_not_hvx_hmx": true
+  },
+  "toolchain_recipe": {
+    "hexagon_sdk_documented": "6.4.0.2",
+    "hexagon_tools_pinned": "19.0.04",
+    "compiler_sha256": "e9117b76564e0c1d2cff53858201da5f88c47eabc8432f084f88f86c447221be",
+    "target_flags": [
+      "-mv79",
+      "-mhvx",
+      "-mhvx-length=128B",
+      "-mhmx"
+    ],
+    "arithmetic_flags": [
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-vectorize",
+      "-fno-slp-vectorize"
+    ],
+    "compiler_language_flags": [
+      "-std=c++17",
+      "-stdlib=libc++",
+      "-fPIC"
+    ],
+    "target_capability_flags_are_not_observation_of_vector_execution": true,
+    "explicit_denormal_mode_flag_found": false,
+    "explicit_fp_control_register_setup_found": false,
+    "original_command_stdout_or_stderr_retained_in_this_source_tree": false,
+    "reproducible_builder_is_not_frozen_binary_reaudit": true
+  },
+  "isa_evidence": {
+    "qualification_blob": "679f6c25e1d04e298f93a58fd61645e5ef79fe08",
+    "level": "Retained prior qualification summary plus actual source of its ISA validator; raw frozen disassembly not obtained in this review.",
+    "recorded_affine": {
+      "dsp_variants": 16,
+      "arm_prepare_variants": 16,
+      "sfmpy": 16,
+      "sfadd": 16,
+      "arm_returns_fatal": true
+    },
+    "recorded_dense": {
+      "dsp_variants": 16,
+      "arm_prepare_variants": 16,
+      "sfmpy": 48,
+      "sfadd": 64,
+      "arm_returns_fatal": true
+    },
+    "builder_forbidden_tokens": [
+      "<unknown>",
+      ".hf",
+      ".qf16",
+      ".qf32",
+      "sfmpyacc",
+      "vmpy(",
+      "vadd("
+    ],
+    "builder_minimum_each_instruction_per_operation": 16,
+    "builder_clips_disassembly_to_dynamic_symbol_bounds": true,
+    "builder_checks_hexagon_elf_machine": 164,
+    "builder_checks_hexagon_elf_flags": "0x79",
+    "raw_frozen_binary_isa_independently_verified_now": false,
+    "instruction_manual_subnormal_semantics_obtained": false
+  },
+  "artifact_binding": {
+    "frozen_record_blob": "c64756d3263215473b1e20a092ad4b7ca097ceee",
+    "original_dsp": {
+      "bytes": 1220984,
+      "sha256": "84bcbaad66a2f390e4ef5f8bb889ae3c538691696d11a06ff293b16b04a9a9d2"
+    },
+    "original_prepare": {
+      "bytes": 249792,
+      "sha256": "c50f671416f3f66873365708facfde9264786ee8a23739a87c6e783066b3897f"
+    },
+    "original_android_jni": {
+      "bytes": 229560,
+      "sha256": "5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca"
+    },
+    "original_027_artifact_manifest_blob": "2646fec048aa6a00d36aeef93b2643eb96c08bad",
+    "actual_032_signed_payload_manifest_blob": "0be808bf62149beca3c385648b1534b10953c9fe",
+    "actual_032_direct030_preservation_blob": "39a513fdcf7daf115026cceb031b334b5ec254bd",
+    "retained_032_signed_apk": {
+      "bytes": 110232224,
+      "sha256": "7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905"
+    },
+    "frozen_and_032_retained_payload_pins_equal": true,
+    "actual_installed_phone_artifacts_rechecked_in_this_review": false,
+    "reproduction_record_blob": "828210325b835b7163360c3b0d4c315acbd19333",
+    "reproduced_dsp": {
+      "bytes": 1221016,
+      "sha256": "cb8c1bcf540b85243aae70d4a56b66813bc36de7314cb687704e0660e7fc1159"
+    },
+    "reproduced_prepare": {
+      "bytes": 249808,
+      "sha256": "385f3347d0360d023cfccd291d876df4beded6d7920e8ecc39714bc27bf38a42"
+    },
+    "reproduced_artifacts_must_not_replace_frozen_evidence": true
+  },
+  "existing_runtime_discriminator": {
+    "bank_blob": "00c6e73e942641fcc7bf174f6b2c88efb8411a1c",
+    "source_path": "tools/hcsn/mobile_razr_20261227/candidates/027/native/derived-r4/lsq_qnn_bank.c",
+    "function": "lsq_bank_affine_check",
+    "slot": 11,
+    "op": "Affine32Fp32",
+    "expression": "(1+2^-23)*(1-2^-23)-1",
+    "separate_binary32_expected": "+0",
+    "fused_alternative": "-2^-46",
+    "gate": "Real bank_dense execute followed by exact scalar equality; mismatch retires the original control. Existing runtime requires positive event 3004 and original deadline.",
+    "newly_observed_device_affine_outputs": false,
+    "signed_zero_distinguished_by_existing_double_equality": false,
+    "dense_loop_arbitrary_weights_qualified_by_affine_gate": false
+  },
+  "readout_binding": {
+    "parameters_blob": "03a4b760e8a6217b28df645623b67ddf0f6c6ffc",
+    "parameters_sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c",
+    "slot": 10,
+    "weight_symbol": "lsq_w10",
+    "shape": [
+      28,
+      71
+    ],
+    "separate_bias_symbol": "lsq_b10",
+    "frozen_separate_bias_all_28_positive_zero": true,
+    "feature_bias_coordinate": 70,
+    "reference_profile": "hepta.phone-readout.scalar-f32-separate-mul-add.reference.v1",
+    "reference_bias_assumption": "The reference models the 71-column readout; equivalence to this native slot additionally assumes the frozen separate 28-element positive-zero bias, RNE and the same scalar/subnormal behavior.",
+    "existing_real_B1_coordinates": 336,
+    "existing_real_positive_coordinates": 4,
+    "existing_real_unknown_coordinates": 332,
+    "new_real_labels": 0,
+    "new_training_runs": 0
+  },
+  "grouped_variant_boundary": {
+    "grouped_pins_blob": "c68b44fec4ee27f7867e9e4c2c49762eeb9c83eb",
+    "grouped_dsp": {
+      "bytes": 1225016,
+      "sha256": "bf6ba431c1e0dd446c51992e663dc4d7ff4b65c8913ce5a3dadaa5c5038cba37"
+    },
+    "grouped_prepare": {
+      "bytes": 251248,
+      "sha256": "6a8b33950f8891fc40c7c93a817b49aa236f4e00572c358fb9388775f37481c4"
+    },
+    "original_arithmetic_contract_not_transferred_automatically": true,
+    "new_hardware_qualification": false
+  },
+  "conclusions": {
+    "original_dsp_source_and_compiler_policy_obtained": true,
+    "claimed_total_absence_of_original_dsp_source_corrected": true,
+    "prior_F32_reference_results_not_relabelled": true,
+    "generalized_hardware_precision_claim": false,
+    "arbitrary_edited_readout_hardware_equivalence_qualified": false,
+    "subnormal_input_output_and_weight_behavior_qualified": false,
+    "current_device_rounding_mode_qualified": false,
+    "raw_instruction_reaudit_remaining": true,
+    "approved_real_edit_device_differential_remaining": true,
+    "general_phone_foundation_or_business_success_claim": false
+  },
+  "new_execution": {
+    "phone_operations": 0,
+    "host_compiler_calls": 0,
+    "qnn_runtime_loads": 0,
+    "model_training_runs": 0,
+    "branch_refs_changed": 0,
+    "signed_apks_created": 0
+  }
+}

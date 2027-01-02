@@ -1,0 +1,60 @@
+{
+  "schema": "hepta024.distributed-component-lineage.v1",
+  "source_complete": false,
+  "missing_original_source_restored": false,
+  "source_restoration_claimed": false,
+  "parent_source_manifest": {
+    "bytes": 66370,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/FINAL-SOURCE-MANIFEST-023.json",
+    "sha256": "58de2e0be595a6bd19231789563b8b00c94af3ebd4c57ffa2887f7e1f3549409"
+  },
+  "parent_build_result": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/BUILD-RESULT.json",
+    "bytes": 6291,
+    "sha256": "d1869aaeb787ad3c1ce57176e512e89e94fc30f5691d9eb7c17a04228562a8e3"
+  },
+  "components": [
+    {
+      "name": "original_048_owner_recovery_navigation",
+      "source_files": [
+        {
+          "path": "/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery-navigation-candidate-r1/GeneralAppDiagnosticRecoveryTarget.java",
+          "bytes": 815,
+          "sha256": "583d25128e5e6e48146e45232a82c362c862d583cf444f3708f2cf9893ad7cc9",
+          "logical_path": "src/org/trillionnium/hepta/local/GeneralAppDiagnosticRecoveryTarget.java",
+          "role": "production-java"
+        },
+        {
+          "path": "/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery-navigation-candidate-r1/PatchMobi048Navigation.java",
+          "bytes": 5429,
+          "sha256": "ea00b5c3b7d29f60b99b33d06a26e82c4b7f364bbb86fa7323fd225e14d471b1",
+          "role": "bytecode-transform-source"
+        },
+        {
+          "path": "/home/qq/hepta-razr-daf91a-20261231/release022/build_navigation024.py",
+          "bytes": 13662,
+          "sha256": "9f81131328abe1f5937cbb750082289c5de9a90030c28b95bf7fda9da756fbe1",
+          "role": "reproducible-builder"
+        },
+        {
+          "path": "/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery-navigation-candidate-r1/RecoveryNavigationRegression.java",
+          "bytes": 2289,
+          "sha256": "426c7edd90a3e20e74d63e50c9323522e03a023a58d0e032208bde3ccc2f6f9d",
+          "role": "actual-production-helper-test"
+        },
+        {
+          "path": "/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery-navigation-candidate-r1/qualify_navigation024.py",
+          "bytes": 4901,
+          "sha256": "cc7d4305d96fa134cd537cde6ea9b03ec371b93757f21b4a50e5aece047f7a69",
+          "role": "actual-production-jar-qualification"
+        }
+      ]
+    }
+  ],
+  "bytecode_transform_scope": [
+    "MainActivity.generalIdleTarget(GeneralAppStartPresentation.Target)"
+  ],
+  "full_original_sources_not_reconstructed": true,
+  "original_recovery_protocol_unchanged": true,
+  "no_button_click_or_busy_override_added": true
+}

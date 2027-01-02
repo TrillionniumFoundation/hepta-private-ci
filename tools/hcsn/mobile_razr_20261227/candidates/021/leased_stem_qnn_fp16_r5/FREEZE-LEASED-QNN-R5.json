@@ -1,0 +1,280 @@
+{
+  "schema": "hepta.leased-qnn.fp16-math-candidate-freeze.v1",
+  "host_qualified": true,
+  "device_qualified": false,
+  "scope": "Isolated core and standalone ARM64 numerical probe; no JNI/App/HIA/backend registration or phone input",
+  "source_files": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_half.h",
+      "bytes": 1329,
+      "sha256": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_model.c",
+      "bytes": 6660,
+      "sha256": "a17a5510e4d108b4374376cb2e1a68244c7feb9392f2ef5b6d5bece79993327d"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_model.h",
+      "bytes": 2605,
+      "sha256": "77cffd288522a70ca41179bd8c96c0c2496dabe07ac05e0e2bd8d213e73df7dc"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_output_guard.c",
+      "bytes": 1044,
+      "sha256": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_output_guard.h",
+      "bytes": 380,
+      "sha256": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_precision.c",
+      "bytes": 793,
+      "sha256": "7adf995ffc97174d165fa614fd420e4e23bd30d582e311e5f21fe705ebc066b1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_qnn_bank.c",
+      "bytes": 19313,
+      "sha256": "f04ce0b01c49d8bda8b23e99cdbcd970f43d2dac53b2a4030693448ff6d9267f"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/source-r5/lsq_qnn_bank.h",
+      "bytes": 2772,
+      "sha256": "decc5c497a0ac9a6891fed3f4d7cdc39805f696bbe30e98542944c543b10b8f0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/leased_qnn_numeric_probe.c",
+      "bytes": 20906,
+      "sha256": "ccd56f3c45e88e27fe53b7f8d94b1d37b4ba37523ad152012248480c155999d8"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/probe_integrity.c",
+      "bytes": 4725,
+      "sha256": "02499e787404e2f84092947165e7905d81961650a8b21855401d8fe77276ed16"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/probe_integrity.h",
+      "bytes": 753,
+      "sha256": "0e934742796578824a21638c04babfcb770d5eb27e6037eca06bed293a622eaf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/probe_reference.c",
+      "bytes": 4130,
+      "sha256": "9979a9ed57064ef268d4678759cc87c8f835e64335ad46e908acd765685ff2d9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/probe_reference.h",
+      "bytes": 1020,
+      "sha256": "536447e7098ddce0ff25fe823ee57d6fc4adf8a72346e9cc15efbaeafb62cee8"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/probe_runtime.c",
+      "bytes": 9209,
+      "sha256": "3e1e83ff45ccb7dc341bf82c74ab385be684a316782d120b74e24fd7572f31a3"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/source-r2/probe_runtime.h",
+      "bytes": 907,
+      "sha256": "ecb8954f532bca2eb41bcd5580cc58d635f58bbd0718fbebff07650b1129f272"
+    }
+  ],
+  "core_parameter_source": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/parameters-r1/lsq_parameters.c",
+    "bytes": 910429,
+    "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+  },
+  "unchanged_model": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/leased-stem-java-f64.bin",
+    "bytes": 151768,
+    "sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+  },
+  "unchanged_separate_phone_head": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-masked-readout-candidate-r2/experiment-r1/phone-readout-edited.f32le",
+    "bytes": 7952,
+    "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+  },
+  "original_reference_fixture": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/sequences-f64.bin",
+    "bytes": 4854762,
+    "sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac"
+  },
+  "new_derived_phone_reference": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/reference-r1/phone-reference-f64.bin",
+    "bytes": 301200,
+    "sha256": "e0bd1c5a0c24baf881408a2e6ae26f3bc1c6cf02a894f7cf7002492eac439a5e"
+  },
+  "numeric_probe": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/build-r2/leased_qnn_numeric_probe",
+    "bytes": 226592,
+    "sha256": "dddb00986714729bff718babd6b2e56a890c2db84a0d3a634ee1c62f27b22e0a"
+  },
+  "core_android_library": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/build-r1/libhepta_leased_qnn_fp16_math.so",
+    "bytes": 191888,
+    "sha256": "d4c0813ffc6bf82c7dc43c32396fa6be01557e8e08c5b1fbfbbb3dd81df6ebae"
+  },
+  "core_build": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/build-r1/RESULT.json",
+    "bytes": 12070,
+    "sha256": "4d798b2892ea175668e1d224ac1b4bc8639a62e69da901e1d702aa6d39cc078e"
+  },
+  "core_qualification": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/qualification-r1/RESULT.json",
+    "bytes": 7487,
+    "sha256": "87de90da87b8741b4d4636e668a033fbc312cd011d6a5b8eec91e829b0992240"
+  },
+  "probe_build": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/build-r2/RESULT.json",
+    "bytes": 14092,
+    "sha256": "c92571556818b8ce3217d9b1205829995a6c396875183787326f2455033c9dac"
+  },
+  "probe_qualification": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/qualification-r1/RESULT.json",
+    "bytes": 4783,
+    "sha256": "4c7a860d85734dec987a417b13607120725d5127c97d12d7a5de3b18f735ca70"
+  },
+  "durable_rebuild": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/rebuild-durable-r1/RESULT.json",
+    "bytes": 796,
+    "sha256": "2ae9be81cc10aec152d5ef73ffe354f57eec603daf5bcdcb62de0c071e36f8c8"
+  },
+  "durable_provenance": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/DURABLE-PROVENANCE.json",
+    "bytes": 111901,
+    "sha256": "a61e9fc2271052c2138d30fabad247a91c97e9c4c7868630e27850100425d236"
+  },
+  "core_independent_review": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/independent/INDEPENDENT-REVIEW.json",
+    "bytes": 6748,
+    "sha256": "e9324b619ab3055382a62ce42ac828333a1b316913a1397154606341e43c83e5"
+  },
+  "probe_independent_review_completed": false,
+  "qualification_counts": {
+    "core_host_numeric_assertions": 32483,
+    "core_synthetic_qnn_assertions": 9198,
+    "probe_host_contract_assertions": 2891,
+    "probe_python_checks": 35,
+    "real_qnn_runtime_calls": 0,
+    "phone_operations": 0,
+    "lost_prior_local_51_report_counted": false
+  },
+  "precision": {
+    "pure_fp32_math": "unsupported",
+    "profiles": [
+      {
+        "name": "FP32_IO_FP16_MATH",
+        "id": 3216,
+        "tensor_bits": 32,
+        "math_bits": 16
+      },
+      {
+        "name": "FP16_IO_FP16_MATH",
+        "id": 1616,
+        "tensor_bits": 16,
+        "math_bits": 16
+      }
+    ],
+    "math_contract_source": "Qualcomm SDK >=2.35 documentation",
+    "hardware_precision_observed": false,
+    "fixed_atol": 3e-05,
+    "fixed_rtol": 3e-05,
+    "fp16_host_approximations_pass_gate": false,
+    "automatic_precision_or_cpu_fallback": false
+  },
+  "sdk_inventory": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/sdk-inventory-r1/RESULT.json",
+    "bytes": 1878,
+    "sha256": "8c10186d3ff3464f50551f281abc42eeddf9bc78321bf3232a457f5120a36e94"
+  },
+  "sdk_runtime_entries": [
+    {
+      "path_in_apk": "assets/hcsn/qnn237/dsp/libQnnHtpV79.so",
+      "bytes": 12455388,
+      "sha256": "df08dd31e5cb9d257d8afcf9ff3b542cf93bf0e05a16262f37e893bbb110a9d8"
+    },
+    {
+      "path_in_apk": "assets/hcsn/qnn237/dsp/libQnnHtpV79Skel.so",
+      "bytes": 9452344,
+      "sha256": "73ef9a1740e89e6abb858bee54b19f0d6c2a1f26a64399a14d51609d94ed8bc1"
+    },
+    {
+      "path_in_apk": "lib/arm64-v8a/libQnnHtp.so",
+      "bytes": 2465168,
+      "sha256": "976c165553748118106773ac3db94f896806c39f49577eb8c95d70c2352bdcb7"
+    },
+    {
+      "path_in_apk": "lib/arm64-v8a/libQnnHtpPrepare.so",
+      "bytes": 69147960,
+      "sha256": "c4535509766ec0e47969a41541d8301907de734529b620381a7d49fa562383db"
+    },
+    {
+      "path_in_apk": "lib/arm64-v8a/libQnnHtpV79Stub.so",
+      "bytes": 713912,
+      "sha256": "e1f604549d645b3c71280a8bed83a71796bc5928013839a837023ddd695c83ce"
+    },
+    {
+      "path_in_apk": "lib/arm64-v8a/libQnnSystem.so",
+      "bytes": 2549880,
+      "sha256": "57ee2bb5c0042a5bb212e79ab185915b3eba07d469ab09725529210b4a11b84b"
+    }
+  ],
+  "source_revision_diff": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/REVISION-PROBE-R2.diff",
+    "bytes": 6646,
+    "sha256": "0bf208db9f4d20d5bbab370e65ffb2c7288fd4b9b85410100f34b0f864701d03"
+  },
+  "recipes": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/tools/build_candidate_r5.py",
+      "bytes": 5265,
+      "sha256": "70617c5c3c71c9490f32cf0c8e439456ed842dd31cd68d797c5c84ad69dc2f7c"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/tools/qualify_host_r6.py",
+      "bytes": 4381,
+      "sha256": "026aadfa9a4a04c5828ca3fc66d0e1fecd2c71c86959f7b90a9bd0c9a2d088f9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/tools/rebuild_durable_probe.py",
+      "bytes": 2529,
+      "sha256": "8e62d747541f256ba64f18d9822a8ca8a95aa68bd2cd34a911905cdba0dca3e6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/tools/build_numeric_probe_r2.py",
+      "bytes": 4216,
+      "sha256": "695659d272da0371c94a976b8624479de291213b99e7dedc59b825af477c95ad"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/tools/qualify_numeric_probe_r1.py",
+      "bytes": 5735,
+      "sha256": "ebcd1e9098567358e0bc9ace0656cfa5e1f463fd0629acea09f72f8915a4d428"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/tools/prepare_probe_fixture.py",
+      "bytes": 3880,
+      "sha256": "c1d74a4b782a6e8e5da3612aa37640f22cf8a9d44f098f5e91ac7d63d3ef42c7"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/tools/prepare_sdk_runtime.py",
+      "bytes": 2163,
+      "sha256": "645f82e58c216b6277904f35f1a5bb7a214fe4a0ed13e8cf93b4fbffdda12d36"
+    }
+  ],
+  "readme": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/README.md",
+    "bytes": 6050,
+    "sha256": "c114dd6b8e107224b667215183542987a7e6bb765e898c161ccd2d473e02842b"
+  },
+  "not_qualified": [
+    "Real HTP tensor IO acceptance and unchanged numerical error gate",
+    "Ordinary App UID/namespace and JNI bridge",
+    "316-state HIA business authority and actual phone workflow",
+    "Genuine active-QNN cancellation or hard interruption",
+    "Production latency or throughput"
+  ],
+  "no_weights_or_threshold_changes": true,
+  "existing_app_or_gpu_configuration_changed": false,
+  "old_failed_originals_retained": true
+}

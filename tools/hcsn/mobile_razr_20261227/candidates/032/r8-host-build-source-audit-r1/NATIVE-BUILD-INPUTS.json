@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.razr.calculator032-native-build-inputs.r8.v1",
+  "state": "PREPARED_NOT_EXECUTED",
+  "source_commit": "68a8dec4c4c85439526cc9c0db959fda7307975e",
+  "frozen_builder": {
+    "bytes": 20037,
+    "sha256": "008d13e2fcb632a986a9766189f94b43a9e1ba9a3ac1f4aae04b32b4fc9763e0",
+    "git_blob": "a781b894c22e8cd263d22e487873a2de541d523d"
+  },
+  "new_builder": {
+    "local_path": "/tmp/hepta-razr-r8-getter-staging-h-runtime-audit/native-r8-source/build_native032_host.py",
+    "bytes": 20027,
+    "sha256": "15775ae6c405bb74c8e556cff3517d350dfd16fa5f82d5c18b3e0ab9bfe41480",
+    "only_change": "Top-level HOST output root literal",
+    "output_root": "/home/qq/hepta-razr-d1b5e200-r8-calculator032-native-r1",
+    "suggested_host_source_path": "/home/qq/hepta-razr-d1b5e200-r8-calculator032-native-source-r1/build_native032_host.py"
+  },
+  "unchanged_embedded_c": {
+    "bytes": 12137,
+    "sha256": "2ef87ea9e374d74521f94976a13257ebede6bf90167e1cd6ac30c211dcbbdf23"
+  },
+  "required_input_pins": [
+    {
+      "role": "previous_c",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/calculator-orphan1057-emergency-r1/build-r2/calculator030_owner.c",
+      "bytes": 12087,
+      "sha256": "1225c68c2cefffca4da8eb7730fe0ba635bb8757b313b67df3d1e89251d1c571"
+    },
+    {
+      "role": "previous_native_build",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/calculator-orphan1057-emergency-r1/build-r2/NATIVE-BUILD.json",
+      "bytes": 2562,
+      "sha256": "6b5bc15a7741de8061a88ebc3a5a8b28a142d3f67f7f6d9d5b5cebe0a327f779"
+    },
+    {
+      "role": "original_compile_argv",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller030-readonly-r1/calculator-orphan1057-emergency-r1/build-r2/compile.command.json",
+      "bytes": 1067,
+      "sha256": "482c579b63a68d583a78e2a5d79224836d57e98af3491038a7149b465758f400"
+    },
+    {
+      "role": "original_proc_raw",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r3/observation-1798860082961856524/wave1-proc.txt",
+      "bytes": 23601,
+      "sha256": "0f9ebf36df69fb9b467b2f1d144c0a9671edd4d45331c36a22c6a66fc06606f8"
+    },
+    {
+      "role": "original_proc_parsed",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r3/observation-1798860082961856524/wave1-parsed.json",
+      "bytes": 9748,
+      "sha256": "f576ed606989c497088d9d7664d3711463157d973fd9787d0c85bd23b602d070"
+    },
+    {
+      "role": "historical_parser",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r3/observe_calculator032_r3.py",
+      "bytes": 16482,
+      "sha256": "55a8c4f78d00f1042c22eff182db41a0d9695a6bf2315fb0d47d2c58fcbe9634"
+    },
+    {
+      "role": "original_journal",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/control/entry-1798862074942816752-create-cleanup-ui-once/after-create-explicit-readonly/active-before.json",
+      "bytes": 10450,
+      "sha256": "04c6347fbd4125260fb81a18b3aca5f615bf63263025608d8734ab44f7c9644b"
+    },
+    {
+      "role": "original_failure_receipt",
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/control/entry-1798862407681399259-capture/after-capture-explicit-recovery032/cleanup-attempt.json",
+      "bytes": 1183,
+      "sha256": "7c2dc9e5bd8e072de81d29bb8a95265e1cde4f3c0f18ec112f080b7a332f6876"
+    },
+    {
+      "role": "clang",
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+      "bytes": 142227128,
+      "sha256": "f3efa06beda3d4c46863f1bb37e6e563a5c39760f9ea5a311be7eeed05a6d095"
+    }
+  ],
+  "derived_original_argv": {
+    "bytes": 1258,
+    "sha256": "01bba7b01df95ff49b5a5e6bf5b18665f061d1baf2f3f5b6a8b4cfa61807235e"
+  },
+  "compiler_argv": [
+    "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+    "--target=aarch64-linux-android31",
+    "--sysroot=/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIE",
+    "-fstack-protector-strong",
+    "-pie",
+    "-Wl,-z,relro,-z,now",
+    "/home/qq/hepta-razr-d1b5e200-r8-calculator032-native-r1/calculator032_owner.c",
+    "-o",
+    "/home/qq/hepta-razr-d1b5e200-r8-calculator032-native-r1/owner"
+  ],
+  "compiler_env_override": {
+    "TMPDIR": "/home/qq/hepta-razr-d1b5e200-r8-calculator032-native-r1/tmp"
+  },
+  "compiler_timeout_seconds": 60,
+  "preflight_required": [
+    "Verify each required input at its exact original path before any new build. This candidate changes no input path.",
+    "Verify clang bytes and bind the matching actual NDK sysroot, resource directory, linker and runtime dependencies; a clang hash alone does not identify the whole toolchain.",
+    "Resolve and record Python interpreter and inherited compiler environment; no old job metadata is used as execution success.",
+    "The new HOST output root must be nonexistent; place the candidate script outside that root.",
+    "Verify the candidate hash and use a fresh request/job identity; retain the old jobs as UNKNOWN.",
+    "Do not execute generated ELF, invoke phone commands, deploy the binary, or update any phone journal as part of this HOST build."
+  ],
+  "static_audit": {
+    "exactly_one_root_literal_changed": true,
+    "ast_equal_except_output_root": true,
+    "embedded_c_unchanged": true,
+    "historical_observer_complete_source_read": true,
+    "observer_import_name": "historical_proc_contract_only",
+    "observer_main_guard_executes": false,
+    "observer_only_called_entry": "parse_proc",
+    "compile_command_complete_source_read": true,
+    "compiler_invocations": 1,
+    "generated_elf_executed": false,
+    "h_calls_by_auditor": 0,
+    "phone_calls_by_auditor": 0
+  },
+  "old_jobs_preserved": [
+    {
+      "id": "1a2d49df07a-5600-4048",
+      "outcome": "UNKNOWN"
+    },
+    {
+      "id": "1a2d49f97be-5600-4059",
+      "outcome": "UNKNOWN"
+    },
+    {
+      "id": "1a2d4a162ba-5600-405f",
+      "outcome": "UNKNOWN"
+    }
+  ],
+  "phone_identity_constants_changed": false,
+  "phone_execution_authorized": false,
+  "new_build_execution_observed_by_auditor": false
+}

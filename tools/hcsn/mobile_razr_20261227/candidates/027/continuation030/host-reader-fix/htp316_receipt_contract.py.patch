@@ -1,0 +1,13 @@
+--- original/htp316_receipt_contract.py
++++ candidate/htp316_receipt_contract.py
+@@ -279,8 +279,9 @@
+         "grants_action_authority": False, "cleanup_authority": False,
+     }
+     equal_fields(value, expected, "ORIGINAL_HTP_RUNTIME_BINDING")
+-    for key in ("task_id", "worker_generation", "runtime_generation", "background_generation"):
++    for key in ("task_id", "worker_generation", "runtime_generation"):
+         need(exact_id(value[key]), "BINDING_ID_" + key)
++    need(uuid(value["background_generation"]), "BINDING_UUID_background_generation")
+     for key in ("owner_pid", "owner_tid", "owner_thread_id"):
+         need(integer(value[key]) and 0 < value[key] < 2**63, "BINDING_THREAD_" + key)
+     need(value["display_id"] > 1 and value["original_task_deadline_elapsed_ms"] > 0,

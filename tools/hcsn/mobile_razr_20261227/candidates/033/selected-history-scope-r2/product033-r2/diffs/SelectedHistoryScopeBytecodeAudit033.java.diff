@@ -1,0 +1,23 @@
+--- actual032/source/package/ReadonlyLifecycleBytecodeAudit032.java
++++ candidate033/source-verifier-r1/SelectedHistoryScopeBytecodeAudit033.java
+@@ -9,9 +9,9 @@
+ import jdk.internal.org.objectweb.asm.util.*;
+ 
+ /** Independent read-only method inventory of the actual packaged JAR. */
+-public final class ReadonlyLifecycleBytecodeAudit032 {
++public final class SelectedHistoryScopeBytecodeAudit033 {
+     static final String P="org/trillionnium/hepta/background/";
+-    static final String[] CLASSES={"org/trillionnium/hepta/background/BackgroundDisplayBroker","org/trillionnium/hepta/background/RetainedProfileCleanupAttempt","org/trillionnium/hepta/background/ProfileDisplayCustody","org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient","org/trillionnium/hepta/local/ExplicitReadOnlySession","org/trillionnium/hepta/local/ExplicitReadOnlySession$Run","org/trillionnium/hepta/background/BackgroundDisplayBroker$ExplicitUnlaunchedProbe032","org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$1","org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$ApiEntry","org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Probe","org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof","org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State","org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup","org/trillionnium/hepta/background/RetainedProfileCleanupAttempt$ExplicitUnlaunchedWork032","org/trillionnium/hepta/local/ExplicitReadOnlyErrorEvidence"};
++    static final String[] CLASSES={"org/trillionnium/hepta/background/PublicDormantRecentRead"};
+     static String sha(byte[] bytes)throws Exception{
+         StringBuilder s=new StringBuilder();for(byte b:MessageDigest.getInstance("SHA-256").digest(bytes))s.append(String.format("%02x",b&255));return s.toString();
+     }
+@@ -20,7 +20,7 @@
+         try(JarFile jar=new JarFile(args[0])){
+             for(int i=0;i<CLASSES.length;i++){
+                 String name=CLASSES[i];JarEntry entry=jar.getJarEntry(name+".class");
+-                if(entry==null){if(i>=6)continue;throw new IllegalStateException("missing original class: "+name);}
++                if(entry==null)throw new IllegalStateException("missing original class: "+name);
+                 byte[] bytes;try(InputStream in=jar.getInputStream(entry)){bytes=in.readAllBytes();}
+                 ClassNode node=new ClassNode(Opcodes.ASM7);new ClassReader(bytes).accept(node,ClassReader.SKIP_DEBUG|ClassReader.SKIP_FRAMES);
+                 Set<String> seen=new HashSet<>();

@@ -1,0 +1,185 @@
+{
+  "schema": "hepta021.initial-ready-actual-jar-qualification.v1",
+  "pass": true,
+  "actual_final_jar": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+    "bytes": 8183240,
+    "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+  },
+  "parent": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/combined020-r1/build-r1/combined-app.jar",
+    "bytes": 8163445,
+    "sha256": "e77ec93aaf71abdac6536a4a18e757cde15df49f2823152a202835a749a56731"
+  },
+  "inputs": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/INPUTS.json",
+    "bytes": 5332,
+    "sha256": "59895744e24f9f70abed9cb6ecd0195d946432df820d998ec3de18e5b561368d"
+  },
+  "groups": {
+    "preservation": {
+      "pass": true,
+      "checks": 27,
+      "results": "[class identity org/trillionnium/hepta/local/GeneralAppResource, strict old nonprivate ABI org/trillionnium/hepta/local/GeneralAppResource / 83, all old fields exactly preserved org/trillionnium/hepta/local/GeneralAppResource, only declared methods added org/trillionnium/hepta/local/GeneralAppResource, all original instructions/branches/exception and local ranges after inverse org/trillionnium/hepta/local/GeneralAppResource / 68, class identity org/trillionnium/hepta/local/GeneralAppPermissionPreparation, strict old nonprivate ABI org/trillionnium/hepta/local/GeneralAppPermissionPreparation / 39, all old fields exactly preserved org/trillionnium/hepta/local/GeneralAppPermissionPreparation, only declared methods added org/trillionnium/hepta/local/GeneralAppPermissionPreparation, all original instructions/branches/exception and local ranges after inverse org/trillionnium/hepta/local/GeneralAppPermissionPreparation / 33, class identity org/trillionnium/hepta/local/ProfilePermissionUiSession$Work, strict old nonprivate ABI org/trillionnium/hepta/local/ProfilePermissionUiSession$Work / 45, all old fields exactly preserved org/trillionnium/hepta/local/ProfilePermissionUiSession$Work, only declared methods added org/trillionnium/hepta/local/ProfilePermissionUiSession$Work, all original instructions/branches/exception and local ranges after inverse org/trillionnium/hepta/local/ProfilePermissionUiSession$Work / 26, class identity org/trillionnium/hepta/background/BackgroundDisplayBroker, strict old nonprivate ABI org/trillionnium/hepta/background/BackgroundDisplayBroker / 71, all old fields exactly preserved org/trillionnium/hepta/background/BackgroundDisplayBroker, only declared methods added org/trillionnium/hepta/background/BackgroundDisplayBroker, all original instructions/branches/exception and local ranges after inverse org/trillionnium/hepta/background/BackgroundDisplayBroker / 285, original fresh full confirmation still called once, all original physical audit callsites retained, Work cannot complete without original prepare_done, entire root/leaf/Binder/history owner class unchanged, entire physical-main/cover reader unchanged, original21.5s wire/deadline contract unchanged, original authenticated preparation Sequence unchanged]",
+      "production_bytecode_inverse": true,
+      "host_fixture_ports_used": false,
+      "phone_operations": 0
+    },
+    "app-lifecycle": {
+      "pass": true,
+      "checks": 61,
+      "results": "[real020 first prepare succeeded; failed task not relabelled, actual returned hook creates private live scheduling custody, same Work obtains two read scheduling handoffs once, original active/currentness ports reached at each handoff, only original prepare_done advances phase, new confirmation UUID recorded without granting completion, later transition uses original complete read path, initial replay / IllegalStateException: GENERAL_INITIAL_READY_INITIAL_HANDOFF_REPLAY, no live capability preserves original reads, actual patched Work initial wrapper, actual patched Work confirmation wrapper, eligible wrappers omit only original redundant state reads, original wrappers fallback when no custody, both original read callsites remain on fallback, confirmation before initial / IllegalStateException: GENERAL_INITIAL_READY_CONFIRM_HANDOFF_ORDER, confirmation repeated before request / IllegalStateException: GENERAL_INITIAL_READY_CONFIRM_HANDOFF_ORDER, duplicate actual initial reply / IllegalStateException: GENERAL_INITIAL_READY_DUPLICATE_INITIAL_REPLY, serialized response cannot replace original RootRpcReply object / IllegalStateException: GENERAL_INITIAL_READY_ACTUAL_PREPARE_REPLY, post-capture response mutation / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, resource latest response changed / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, different Work rejected / IllegalStateException: GENERAL_INITIAL_READY_CAPTURED_WORKER_REQUIRED, unadmitted Work rejected / IllegalStateException: GENERAL_INITIAL_READY_CAPTURED_WORKER_REQUIRED, drained Work rejected / IllegalStateException: GENERAL_INITIAL_READY_CAPTURED_WORKER_REQUIRED, retired Work rejected / IllegalStateException: GENERAL_INITIAL_READY_CAPTURED_WORKER_REQUIRED, superseded preparation rejected / IllegalStateException: GENERAL_INITIAL_READY_OWNER_CHANGED, different original Run rejected / IllegalStateException: GENERAL_INITIAL_READY_OWNER_CHANGED, different resource rejected / IllegalStateException: GENERAL_INITIAL_READY_OWNER_CHANGED, model round already ran / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, input attempt already ran / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, inflight model call / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, currentness cancellation remains authoritative / IllegalStateException: HOST_CURRENT_REFUSED, active resource refusal remains authoritative / IllegalStateException: HOST_ACTIVE_REFUSED, main thread cannot consume / IllegalStateException: GENERAL_PERMISSION_WORKER_REQUIRED, confirmation requires original Work thread, new request remains on original worker thread, intervening prepare_state retires initial scheduling / IllegalStateException: GENERAL_INITIAL_READY_INITIAL_HANDOFF_REPLAY, intervening prepare_state preserves ordinary confirmation reads, intervening permission_window retires initial scheduling / IllegalStateException: GENERAL_INITIAL_READY_INITIAL_HANDOFF_REPLAY, intervening permission_window preserves ordinary confirmation reads, intervening prepare retires initial scheduling / IllegalStateException: GENERAL_INITIAL_READY_INITIAL_HANDOFF_REPLAY, intervening prepare preserves ordinary confirmation reads, intervening close retires initial scheduling / IllegalStateException: GENERAL_INITIAL_READY_INITIAL_HANDOFF_REPLAY, intervening close preserves ordinary confirmation reads, unclaimed prepare_done cannot use custody, original21.5s exact expiry / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, original21.5s late expiry / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, clock retreat / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, worker deadline cannot exceed original preparation / IllegalStateException: GENERAL_INITIAL_READY_NO_LONGER_INITIAL, original preparation deadline mutation / IllegalStateException: GENERAL_INITIAL_READY_OWNER_CHANGED, completed first RPC may schedule new confirmation within unchanged outer deadline, original request deadline remains immutable, initial reply arriving at original RPC deadline / IllegalStateException: GENERAL_INITIAL_READY_CLOCK_OR_EFFECT, non-handoff preparation unchanged, WAITING original full polling remains, permission path retains original full policy, closed resource cannot offer / IllegalStateException: GENERAL_INITIAL_READY_ACTUAL_PREPARE_REPLY, request generation differs / IllegalStateException: GENERAL_INITIAL_READY_PREPARATION_BINDING, request scope differs / IllegalStateException: GENERAL_INITIAL_READY_PREPARATION_BINDING, request task differs / IllegalStateException: GENERAL_INITIAL_READY_PREPARATION_BINDING, no public scheduling-capability constructor, real020 original response bytes unchanged]",
+      "actual_helper_source": "file:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "fixture_ports": "Only underlying Android currentness and original I/O are explicit HOST ports; helper and new Work custody methods execute unchanged",
+      "synthetic_host_clock_and_owner": true,
+      "history_is_current_authority": false,
+      "phone_operations": 0,
+      "real020_business_failure_rewritten": false
+    },
+    "broker-lifecycle": {
+      "pass": true,
+      "checks": 49,
+      "results": "[original live sequence hands off immediately to fresh confirmed operation, spent capability cannot omit another original read, original Sequence rejects retired preparation / GENERAL_PERMISSION_PREPARATION_RETIRED, no public/deserializing broker capability constructor, intervening prepare_state keeps original full read path, intervening permission_window keeps original full read path, intervening prepare keeps original full read path, intervening close keeps original full read path, different broker / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, different retained owner / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, different controller / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, equivalent deserialized config not original object / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, new Sequence not original object / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, changed live control tuple 0 / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, failed claim irreversibly retires tuple 0, changed live control tuple 1 / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, failed claim irreversibly retires tuple 1, changed live control tuple 2 / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, failed claim irreversibly retires tuple 2, changed live control tuple 3 / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, failed claim irreversibly retires tuple 3, changed live control tuple 4 / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, failed claim irreversibly retires tuple 4, changed live control tuple 5 / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, failed claim irreversibly retires tuple 5, inflight effect excludes handoff / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, permission transition excludes initial handoff / GENERAL_READY_CONFIRM_EXACT_NEXT_CONFIRMATION, original sequence rejects preparation_id / GENERAL_PERMISSION_SEQUENCE_CHANGED, original sequence rejects owner_goal_sha256 / GENERAL_PERMISSION_SEQUENCE_CHANGED, original sequence rejects authorization_sha256 / GENERAL_PERMISSION_SEQUENCE_CHANGED, same request UUID cannot become confirmation / GENERAL_READY_CONFIRM_PREPARATION_CHANGED, original request cannot be reused as done / GENERAL_PERMISSION_PREPARATION_RETIRED, clock retreat from successful receipt / GENERAL_READY_CONFIRM_CONFIRM_DEADLINE, exact original outer deadline / GENERAL_PERMISSION_PREPARATION_EXPIRED, after original outer deadline / GENERAL_PERMISSION_PREPARATION_EXPIRED, new operation may have fresh own request window within unchanged outer preparation, old first request cannot offer after its deadline / GENERAL_READY_CONFIRM_OFFER_DEADLINE, original noneligible prepare path 0 remains unchanged, original noneligible prepare path 1 remains unchanged, original noneligible prepare path 2 remains unchanged, original noneligible prepare path 3 remains unchanged, original noneligible prepare path 4 remains unchanged, original noneligible prepare path 5 remains unchanged, original noneligible prepare path 6 remains unchanged, legacy preparation not optimized, historical first prepare leaves6705ms of original total, original020 prepare_state failure was after unchanged total deadline, remaining outer preparation differs from705ms firstRPC reserve, old and new request deadlines remain distinct immutable values]",
+      "actual_helper_source": "file:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "actual_parser_source": "file:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+      "synthetic_clock_and_opaque_owner_fixture": true,
+      "phone_operations": 0,
+      "actual021_phone_timing_verified": false,
+      "historical020_failure_rewritten": false,
+      "input_calls": 0
+    }
+  },
+  "actual_host_calls": [
+    {
+      "name": "tools-javac",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/tools-javac.ARGV.json",
+        "bytes": 1542,
+        "sha256": "b917dec974beae85eabad3aa6f98b4ab6e67890a93e9d1bcf38e79388f5df64b"
+      },
+      "exit_code": 0,
+      "seconds": 0.6310461799730547,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/tools-javac.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/tools-javac.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "preservation",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/preservation.ARGV.json",
+        "bytes": 1493,
+        "sha256": "7606f4d2ebe2c8afe85e8d86e4e5215fed1c3cac58f9b8f789da161c207d35b0"
+      },
+      "exit_code": 0,
+      "seconds": 0.16683122602989897,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/preservation.stdout",
+        "bytes": 2496,
+        "sha256": "546cf4cfbe333e49937f04dccc2e65a49c6e6c2e2c9fa5eb21d8df9eacc32801"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/preservation.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "build-host-ports",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/build-host-ports.ARGV.json",
+        "bytes": 1505,
+        "sha256": "c5b5e1a1599afcb14638eaefd3a1b0d4b8536c2d53dfb54d7e46bb53f214ce54"
+      },
+      "exit_code": 0,
+      "seconds": 0.07493319100467488,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/build-host-ports.stdout",
+        "bytes": 188,
+        "sha256": "08aadaa0f483f4cc05cbd94feae5cf275a1300f0551b327481701da92974d4fa"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/build-host-ports.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "tests-javac",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/tests-javac.ARGV.json",
+        "bytes": 1973,
+        "sha256": "5f76246f338b156565d2f84e0328aa229e4cd4de45fae47e3aab72ca06fd7848"
+      },
+      "exit_code": 0,
+      "seconds": 0.6796680790139362,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/tests-javac.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/tests-javac.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "app-lifecycle",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/app-lifecycle.ARGV.json",
+        "bytes": 1577,
+        "sha256": "20dff29124472a2d8f1b83068a8be37f5c81d42b84ceec6ecc406651dbe754ea"
+      },
+      "exit_code": 0,
+      "seconds": 0.23522156500257552,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/app-lifecycle.stdout",
+        "bytes": 5245,
+        "sha256": "1137c9b3986fb6c2d78695d1e3a9fad7fd06f316a40542cab305aae6b8cea389"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/app-lifecycle.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "broker-lifecycle",
+      "argv": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/broker-lifecycle.ARGV.json",
+        "bytes": 1580,
+        "sha256": "dd2dd39940867b68f1213641b030bffa539fb59fdea3b8c859682e6f5282287a"
+      },
+      "exit_code": 0,
+      "seconds": 0.09434965800028294,
+      "stdout": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/broker-lifecycle.stdout",
+        "bytes": 3735,
+        "sha256": "bc8c3556fef40e1239364effbf7c52f3d4edec2a94bfb9afb0e3acff4e60f98e"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-root021-final-e20-20261231/qualification-ctrip-r1/initial-ready/broker-lifecycle.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "phone_operations": 0,
+  "phone_timing_verified": false,
+  "historical_failed_task_rewritten": false,
+  "production_currentness_or_input_guards_modified_for_tests": false,
+  "host_fixture_ports_are_production": false,
+  "counts": {
+    "preservation": 27,
+    "app-lifecycle": 61,
+    "broker-lifecycle": 49
+  },
+  "qualification_scope": "Actual candidate scheduling helpers and patched Work custody wrappers; original Android currentness/I/O are explicit HOST ports. Independent full-bytecode inverse verifies untouched production guards."
+}

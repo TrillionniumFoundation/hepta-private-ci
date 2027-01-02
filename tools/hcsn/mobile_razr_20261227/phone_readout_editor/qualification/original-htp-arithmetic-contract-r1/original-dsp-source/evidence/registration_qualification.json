@@ -1,0 +1,53 @@
+{
+  "a1_failure": {
+    "native_stderr_sha256": "cb60d7bd8c1cf5d9f7c9c7db85c884a793ff5b86080cb27a704f6db00aae30de",
+    "graph_slot": 0,
+    "stage": "graph_finalize",
+    "qnn_rc": 1002,
+    "events_completed": 0,
+    "observed_input_types": [
+      "PlainFloat_TCM",
+      "PlainFloat_TCM",
+      "PlainFloat_TCM"
+    ]
+  },
+  "root_cause": "In QNN 2.37 tensor_info.h, Op replaces its root-name entry with *: this names the default output, not every operand. A1 specified Flat(*),MainMemory(*) for output only and registered only PlainFloatTensor inputs. Optimizer selected three concrete PlainFloat_TCM inputs, for which no implementation was registered.",
+  "repair": "Both operations now explicitly declare Flat for output and each of the 3 input names, with independent DDR/TCM support for all four concrete FP32 operands: 16 registrations per operation. No generic Tensor or FP16 kernel is registered.",
+  "math_bodies": {
+    "heptaFp32Affine32": {
+      "identical_to_a1": true,
+      "bytes": 958,
+      "sha256": "d4850d988f324aef100de319de74446364f048e5403596d177f81ed570889186"
+    },
+    "heptaDense316Fp32": {
+      "identical_to_a1": true,
+      "bytes": 965,
+      "sha256": "135b245b1d84ed32c676f20c58db21479c55074917e5b22929b77d6d86f9e8f5"
+    }
+  },
+  "catalog_match": {
+    "heptaFp32Affine32": {
+      "dsp_variants": 16,
+      "arm_prepare_variants": 16,
+      "identical_mangled_type_catalog": true,
+      "dsp_sfmpy_count": 16,
+      "dsp_sfadd_count": 16,
+      "arm_all_variants_return_fatal": true
+    },
+    "heptaDense316Fp32": {
+      "dsp_variants": 16,
+      "arm_prepare_variants": 16,
+      "identical_mangled_type_catalog": true,
+      "dsp_sfmpy_count": 48,
+      "dsp_sfadd_count": 64,
+      "arm_all_variants_return_fatal": true
+    }
+  },
+  "extra_undefined_symbols": [],
+  "all_bank_io_and_weight_element_bytes": 4,
+  "device_gate_passed": false,
+  "phone_operations": 0,
+  "actual_compiler": "official Hexagon Tools 19.0.04",
+  "qnn": "2.37.0.250724",
+  "qnn_example_recommended_v79_tools": "8.8.02"
+}

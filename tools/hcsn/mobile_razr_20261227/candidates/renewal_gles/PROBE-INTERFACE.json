@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.renewal-gles.numeric-device-probe-interface.v1",
+  "executed_on_device": false,
+  "mode": "explicit standalone shell numeric process",
+  "required_uid": 2000,
+  "process_name_regex": "hepta-renewal-gles-[0-9a-f]{32}",
+  "entry_class": "org.trillionnium.hepta.hcsn.renewal.LeasedStemGlesProbe",
+  "main_argv_schema": [
+    "model_path",
+    "model_sha256",
+    "reference_path",
+    "reference_sha256",
+    "one_original_budget_ms",
+    "portable_core_sha256"
+  ],
+  "budget_min_ms": 1000,
+  "budget_max_ms": 600000,
+  "suggested_first_budget_ms": 120000,
+  "one_deadline_covers_loading_and_all_events": true,
+  "artifacts_to_stage": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-candidate-r1/probe-build-r3/leased-stem-gles-numeric-probe-dex.jar",
+      "bytes": 24313,
+      "sha256": "275fbfb7ba8dd639c904c407051becf592475bad45766c94b5bb2c9862528360"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/leased-stem-java-f64.bin",
+      "bytes": 151768,
+      "sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/sequences-f64.bin",
+      "bytes": 4854762,
+      "sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac"
+    }
+  ],
+  "portable_core_sha256": "58271c3b2e804d9e6724a97ed5aea2a0c21459144a26b5c234e58169ae4d8b09",
+  "staged_dex_read_only": true,
+  "expected_complete_events": 1344,
+  "expected_scalar_comparisons": 557760,
+  "expected_dense_dispatches": 13440,
+  "expected_state_values": 316,
+  "atol": 3e-05,
+  "rtol": 3e-05,
+  "acceptance_requires": [
+    "exact artifact/file hashes and dedicated process identity",
+    "actual Adreno driver profile and explicit standalone lease",
+    "numeric_pass and pass with all events/scalars",
+    "exact receipt frontier and physical clock",
+    "cleanup_known true and close receipt",
+    "no business provider selection or UI/input calls"
+  ],
+  "hard_driver_timeout_claimed": false,
+  "app_shared_mode_entry": "LeasedStemGlesMixed.loadShared(payload, payloadSha256, exactLegacyGpuClass, originalDeadlineNanos)",
+  "shared_mode_auto_fallback": false,
+  "no_phone_command_executed": true
+}

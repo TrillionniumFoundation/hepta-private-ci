@@ -1,0 +1,31 @@
+--- r2/install_test_v3.py
++++ r3/install_test_v3.py
+@@ -20,8 +20,10 @@
+  result={}
+  for user in [0,10]:
+   argv=['run-as',PKG]+(['--user','10']if user else[])
+-  script='if [ -f files/general-app-choice.v1.json ] && [ ! -L files/general-app-choice.v1.json ]; then cat files/general-app-choice.v1.json; elif [ -e files/general-app-choice.v1.json ] || [ -L files/general-app-choice.v1.json ]; then exit 41; else exit 40; fi'
+-  raw,rc=phone.call(label+'-'+str(user),argv+['sh','-c',script],allowed=(0,40));result[str(user)]=None if rc==40 else {'bytes':len(raw),'sha256':sha(raw)}
++  for index,path in enumerate(('files/general-app-choice.v1.json','files/explicit-profile-choice.v2.json')):
++   script='if [ -f {p} ] && [ ! -L {p} ]; then cat {p}; elif [ -e {p} ] || [ -L {p} ]; then exit 41; else exit 40; fi'.format(p=path)
++   raw,rc=phone.call(label+'-'+str(user)+'-'+str(index),argv+['sh','-c',script],allowed=(0,40))
++   result[str(user)+':'+path]=None if rc==40 else {'bytes':len(raw),'sha256':sha(raw)}
+  return result
+ 
+ def run(cfg,out):
+@@ -39,6 +41,7 @@
+   boot,_=phone.call('boot-before',['cat','/proc/sys/kernel/random/boot_id']);need(boot.decode().strip()==cfg['phone_boot'],'same boot before test upgrade')
+   phone.package(PKG,'main030-before',MAIN);phone.package(TEST,'old-test-v2-before',OLD_TEST)
+   phone.load_observers();physical,prefs=phone.census('before');access=settings(phone,'accessibility-before');choice=selections(phone,'selection-before')
++  r['selection_before']=choice
+   binding_before,binding_ref=snapshot(phone,'service-binding-before');before_required(binding_before);r['service_binding_before']=binding_ref
+   test_users={}
+   for user in [0,10]:
+@@ -71,6 +74,7 @@
+    raw,_=phone.call('test-user-after-'+str(user),['pm','list','packages','--user',str(user),'-U',TEST]);need(raw==test_users[str(user)],'test package user/UID scope changed')
+   _,prefs_after=phone.census('after',physical);need(prefs_after==prefs,'test upgrade changed production preferences')
+   need(settings(phone,'accessibility-after')==access and selections(phone,'selection-after')==choice,'test upgrade changed accessibility/selection')
++  r['selection_after']=choice
+   binding_after,binding_ref=snapshot(phone,'service-binding-after');final_required(binding_before,binding_after);r['service_binding_after']=binding_ref
+   verify_inputs(phone,cfg['canonical_candidate'],contract,'staged-after')
+   boot,_=phone.call('boot-after',['cat','/proc/sys/kernel/random/boot_id']);need(boot.decode().strip()==cfg['phone_boot'],'same boot after test upgrade')

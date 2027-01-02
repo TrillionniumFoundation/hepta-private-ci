@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.nullable-fence035-host-replay-build.v1",
+  "passed": true,
+  "phone_calls": 0,
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/host-replay-r1/NullableFence035Replay.java",
+      "bytes": 9565,
+      "sha256": "8962da5e710cfd819a7024771a43d1555b3ae4aab559c5610f8144b972fef9ab"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/nullable-fence035-replacements.jar",
+      "bytes": 37255,
+      "sha256": "bbe8fcc39b59180de890de0c1ff0b1516a7ce3a12de534d512404cd20fe3a7fe"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+      "bytes": 8383529,
+      "sha256": "d2328b8ec6014b6e0eb4236f419c7c7837f3831e352e5cf0e2c7f246036ebaba"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/06-recents.stdout",
+      "bytes": 10166,
+      "sha256": "0a6483139232761cd697021dc9d584a46ce1a0813f945fffbc23104d4921c7bb"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/07-activities.stdout",
+      "bytes": 59197,
+      "sha256": "e900a029cf777972b2face2ed2b5b6107f5c25fee618cc6ad852000f902c2b37"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/08-window-displays.stdout",
+      "bytes": 29934,
+      "sha256": "4cea96fc76089f7628af924897421f1abfb01578f9f8a33fe13726d1fe5abbff"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/09-window-windows.stdout",
+      "bytes": 91468,
+      "sha256": "30698006fb33283b29ed89c4298395972bc5bbe72ec9989ffbf17ce08d55ebd0"
+    }
+  ],
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/empty-source",
+        "-classpath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/nullable-fence035-replacements.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/host-replay-r1/classes",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/host-replay-r1/NullableFence035Replay.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/host-replay-r1/classes:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/nullable-fence035-replacements.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar",
+        "org.trillionnium.hepta.background.NullableFence035Replay",
+        "baseline",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/06-recents.stdout",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/07-activities.stdout",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/08-window-displays.stdout",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/09-window-windows.stdout"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.nullable-fence035-host-replay.v1\",\"mode\":\"baseline\",\"passed\":true,\"checks\":1,\"cases\":{\"actual034\":\"PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING\"},\"phone_calls\":0,\"raw_private_uri_printed\":false}\n",
+      "stderr": ""
+    },
+    {
+      "label": "candidate",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/host-replay-r1/classes:/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/nullable-fence035-replacements.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar",
+        "org.trillionnium.hepta.background.NullableFence035Replay",
+        "candidate",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/06-recents.stdout",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/07-activities.stdout",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/08-window-displays.stdout",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/profile-child-diagnostic-r1/run-r1/09-window-windows.stdout"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.nullable-fence035-host-replay.v1\",\"mode\":\"candidate\",\"passed\":true,\"checks\":28,\"cases\":{\"actual_browser_nullable\":\"accepted\",\"existing_fragment_foreign\":\"accepted\",\"typed_witness\":\"present foreign task\\/child; null child process; separate parent; clientVisible=true; present snapshot reference with unknown allocation\\/visibility\",\"synthetic_wrong_user\":\"PHYSICAL_NULLABLE_PROFILE_USER\",\"synthetic_wrong_data_dir\":\"PHYSICAL_NULLABLE_PROFILE_DATA_DIR\",\"synthetic_wrong_affinity\":\"PHYSICAL_NULLABLE_PROFILE_AFFINITY\",\"synthetic_root_relabel\":\"PHYSICAL_NULLABLE_PROFILE_PARENT\",\"synthetic_resumed\":\"PHYSICAL_NULLABLE_PROFILE_STATE\",\"synthetic_finishing\":\"PHYSICAL_NULLABLE_PROFILE_STATE\",\"synthetic_launch_count\":\"PHYSICAL_NULLABLE_PROFILE_LAUNCH_RECORD\",\"synthetic_last_launch\":\"PHYSICAL_NULLABLE_PROFILE_LAUNCH_RECORD\",\"synthetic_child_window\":\"PHYSICAL_NULLABLE_PROFILE_ACTIVITY_WINDOWS\",\"synthetic_visible\":\"PHYSICAL_NULLABLE_PROFILE_VISIBILITY\",\"synthetic_reported_visible\":\"PHYSICAL_NULLABLE_PROFILE_VISIBILITY\",\"synthetic_client_visible_coerced\":\"PHYSICAL_NULLABLE_PROFILE_VISIBILITY\",\"synthetic_process_missing\":\"PHYSICAL_OMITTED_PROFILE_ACTIVITY_PROCESS_MISSING\",\"synthetic_process_duplicate\":\"PHYSICAL_OMITTED_PROFILE_ACTIVITY_PROCESS_MISSING\",\"synthetic_starting_child\":\"PHYSICAL_NULLABLE_PROFILE_ACTIVITY_STARTING_RECORD\",\"synthetic_wrong_process_user\":\"PHYSICAL_OMITTED_PROFILE_PROCESS_OWNER\",\"synthetic_wm_task_visible\":\"PHYSICAL_NULLABLE_PROFILE_TASK_IDENTITY\",\"synthetic_wm_task_user\":\"PHYSICAL_NULLABLE_PROFILE_TASK_IDENTITY\",\"synthetic_child_focus_reuse\":\"PHYSICAL_NULLABLE_PROFILE_WINDOW_TOKEN_REUSED\",\"synthetic_snapshot_mismatch\":\"PHYSICAL_NULLABLE_PROFILE_SNAPSHOT_REFERENCES_CHANGED\",\"synthetic_snapshot_duplicate\":\"PHYSICAL_NULLABLE_PROFILE_SNAPSHOT_REFERENCE_DUPLICATE\",\"synthetic_unbound_splash\":\"PHYSICAL_NULLABLE_PROFILE_UNBOUND_STARTING_WINDOW\",\"synthetic_snapshot_outside_section\":\"PHYSICAL_NULLABLE_PROFILE_SNAPSHOT_SECTION\",\"synthetic_irrelevant_uri_starting_text\":\"accepted\",\"synthetic_existing_nonnull_process_branch\":\"accepted\"},\"phone_calls\":0,\"raw_private_uri_printed\":false}\n",
+      "stderr": ""
+    }
+  ]
+}

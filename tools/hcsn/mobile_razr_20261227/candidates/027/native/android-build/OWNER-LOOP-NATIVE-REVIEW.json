@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.htp316.owner-loop-native-boundary-review.v1",
+  "scope": "read-only source review; no compilation or device operation in this review",
+  "sources": [
+    {
+      "path": "GeneralAppHtpOwnerLoop.java",
+      "git_blob": "35e52b3edd0501ea0ae629a118087367e04f1d3c",
+      "bytes": 7826,
+      "read_scope": "full text"
+    },
+    {
+      "path": "HcsnLocalInferenceAdapter.java",
+      "git_blob": "ede0e84a8e1c132a4380535457b926ff808b1109",
+      "bytes": 52197,
+      "read_scope": "beginTask, ownerBinding, cancelTask, endTask, openLeasedHtp, retainLeasedHtpOwner, endLeasedHtp and evidence lifecycle"
+    },
+    {
+      "path": "LocalModelEngine.java",
+      "git_blob": "89fb6735b6f8b586d5a761a50991b50694e24992",
+      "bytes": 155682,
+      "read_scope": "TaskExternalLease, explicit Stop capture, retained reconciliation queue"
+    }
+  ],
+  "findings": [
+    {
+      "id": "same-owner",
+      "result": "No new ownership transfer found",
+      "basis": "The wrapper retains the original Thread/ThreadLocal scope. Cleanup callback invokes original endTask only on that same worker. The executor only requests and waits."
+    },
+    {
+      "id": "native-retire-drain",
+      "result": "Existing native gates preserved",
+      "basis": "Owner loop adds no native calls. The holder still joins its task-owned retirement worker before nativeClose; native registry reference drain and original PID/TID ownership remain required."
+    },
+    {
+      "id": "slot",
+      "result": "No early release found in reviewed chain",
+      "basis": "Unknown cleanup records retain the original binding/holder, model slot and reconciliation identity. Known cleanup plus terminal publication is required before process/model lease release."
+    },
+    {
+      "id": "request-window",
+      "result": "No inference budget renewal found",
+      "basis": "The new 5-second window is cleanup-only submission/queue/admission/caller wait. It is not passed into Open/BeginEvent/Dense or used to extend task/open/event deadlines."
+    },
+    {
+      "id": "return-bound",
+      "result": "Must remain explicitly unqualified",
+      "basis": "Once admitted, actual holder close may wait for retire join/native cleanup beyond the 5-second queue window. deadline_guarantees_call_return=false is accurate."
+    },
+    {
+      "id": "retry",
+      "result": "No automatic repeated close found",
+      "basis": "After an observed unknown initial cleanup, the owner waits for captured explicit user-Stop reconciliation. An expired queued request does not call cleanup. Initial callback only covers an exceptional body exit before any cleanup attempt."
+    }
+  ],
+  "limits": {
+    "original_session_jar_patch_executed": false,
+    "android_build_or_app_qualification": false,
+    "actual_native_qnn_execution": false,
+    "phone_operations": 0,
+    "production_sources_modified": false
+  }
+}

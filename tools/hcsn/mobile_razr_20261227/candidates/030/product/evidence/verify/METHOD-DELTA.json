@@ -1,0 +1,86 @@
+{
+  "added_methods_in_existing_classes": 3,
+  "candidate": {
+    "bytes": 8343878,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/build-r1/hepta-030-classes.jar",
+    "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/build-r1/hepta-030-classes.jar",
+    "sha256": "6e454673249d4dbf7fb0550e3b848a18b614c722b9846ce7fc913cbc68737dc4"
+  },
+  "donor_delivery": {
+    "bytes": 4368,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/build-r1/FUNCTIONAL-DELIVERY.json",
+    "sha256": "3c62f9e4c583bae8958420d8ffa34a21a875c84dbf94236a8ef77f7e33e363f1"
+  },
+  "inspector": {
+    "bytes": 2276,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/source-verifier-r1/MonitorBytecodeAudit030.java",
+    "sha256": "a5a8bb65ab01ec2bcc53f783aeb944bf877f8e6bffd78b42d96b59673b585e9b"
+  },
+  "main028_guidance_preserved": true,
+  "method_delta": [
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/background/BackgroundDisplayBroker",
+      "method": "listen()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/background/BackgroundDisplayBroker",
+      "method": "requireUnlockedRead(Z)V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit",
+      "method": "evidence()Ljava/util/Map;"
+    },
+    {
+      "after": true,
+      "before": false,
+      "class": "org/trillionnium/hepta/background/BackgroundDisplayBroker$PublicPolicyFailureAudit",
+      "method": "recordCompletedRequestMonitorDiscard(Ljava/util/Map;)V"
+    },
+    {
+      "after": true,
+      "before": false,
+      "class": "org/trillionnium/hepta/background/ProfileTaskPolicy$MonitorRead",
+      "method": "bindRequestCompletion(Ljava/lang/Object;Lorg/trillionnium/hepta/background/GeneralMonitorRequestCompletion;)V"
+    },
+    {
+      "after": true,
+      "before": false,
+      "class": "org/trillionnium/hepta/background/ProfileTaskPolicy$MonitorRead",
+      "method": "discardCompletedRequestDeadline(Ljava/lang/Exception;Ljava/lang/Object;Lorg/trillionnium/hepta/background/GeneralMonitorRequestCompletion;JJJZ)Z"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/background/ProfileTaskPolicy$MonitorRead",
+      "method": "evidence()Ljava/util/Map;"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/background/ProfileTaskPolicy$MonitorRead",
+      "method": "requireFresh(JJJZ)V"
+    }
+  ],
+  "modified_existing_methods": 5,
+  "new_class_method_count": 7,
+  "old029_async_scope_preserved": true,
+  "parent": {
+    "bytes": 8340281,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+    "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+    "sha256": "92da1ebad495f51325fa10a629474bb04abfd85e753b7ebf16d75eca12885183"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "prepared_input_basis": "all 2825 unrelated classes and all 316 non-allowlisted methods of changed original classes remain equal",
+  "preserved_prepared_input_overlay_count": 8,
+  "removed_methods": 0,
+  "schema": "hepta.030.actual-semantic-method-comparison.v1",
+  "unchanged_existing_methods": 316
+}

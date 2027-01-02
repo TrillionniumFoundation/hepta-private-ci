@@ -1,0 +1,233 @@
+--- parent/package022.py
++++ candidate/package023.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""HOST-only packaging of a qualified022 Ctrip JAR over the pinned021 APK."""
++"""HOST-only packaging of qualified023 Ctrip/JD/visible-readiness changes over the pinned022 APK."""
+ from pathlib import Path
+ import argparse
+ import hashlib
+@@ -18,16 +18,16 @@
+ ROOT = Path('/home/qq/hepta-razr-final-e20-20261229')
+ P20 = Path('/tmp/hepta-root021-final-e20-20261231')
+ P18 = ROOT / 'app-candidate018'
+-OUTROOT = Path('/home/qq/hepta-razr-daf91a-20261231/release022')
++OUTROOT = Path('/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1')
+ PARENT_RECORD_SHA = '78f1eb875cce5ede95c2da9e01292b14c1d10fc00a7730bc8f5b7dff40c5478a'
+-PARENT_JAR = '4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5'
+-PARENT_APK = '53e03bcc760d9e616ab3503b066788b0a9ba5f3344cdf2096632f3aacacbc6ba'
+-PARENT_MANIFEST = 'e9327af1bac71156d5289554bfca2f51cbfaeabfe94d7d78e5fc1c9c77803e3d'
++PARENT_JAR = '7eb0ec8737b2ce739aace6f860a094ddce370e408135e714ce3dd02c0c9a985b'
++PARENT_APK = 'd9e8614d07094a397f045b7b5873c6384f36cf8b3346f9cc7c391f919c2045ff'
++PARENT_MANIFEST = '59aef342aa1e8aaada42cd966768a9d71a9800ffa6733829bffbba849cdbf07e'
+ INPUTS18 = '80b1602869141549f43f2038be756c0fef3a627e2a5e6c94dde6b10fcfdc0b5a'
+-VERSION_CODE = 568766022
+-VERSION_NAME = '0.568766022.0-hcsn-local-bg'
++VERSION_CODE = 568766023
++VERSION_NAME = '0.568766023.0-hcsn-local-bg'
+ CHECKPOINT = 'cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced'
+-QUALIFICATIONS = {'ctrip_actual_jar', 'ctrip_consumer'}
++QUALIFICATIONS = {'actual_combined_jar', 'future_bound_consumer'}
+ NS = '{http://schemas.android.com/apk/res/android}'
+ CHANGED_APK = {'AndroidManifest.xml', 'classes.dex', 'assets/hepta-build-identity.json'}
+ 
+@@ -82,13 +82,13 @@
+ 
+ 
+ def manifest(raw):
+-    need(sha(raw) == PARENT_MANIFEST, 'parent021 manifest changed')
++    need(sha(raw) == PARENT_MANIFEST, 'parent022 manifest changed')
+     text = raw.decode('utf-8')
+     before = ET.fromstring(text)
+-    for k, value in [('versionCode', '568766021'), ('versionName', '0.568766021.0-hcsn-local-bg')]:
++    for k, value in [('versionCode', '568766022'), ('versionName', '0.568766022.0-hcsn-local-bg')]:
+         need(before.get(NS + k) == value and text.count('android:' + k + '="' + value + '"') == 1, 'ambiguous parent manifest version')
+-    result = text.replace('android:versionCode="568766021"', 'android:versionCode="568766022"')
+-    result = result.replace('android:versionName="0.568766021.0-hcsn-local-bg"', 'android:versionName="' + VERSION_NAME + '"')
++    result = text.replace('android:versionCode="568766022"', 'android:versionCode="568766023"')
++    result = result.replace('android:versionName="0.568766022.0-hcsn-local-bg"', 'android:versionName="' + VERSION_NAME + '"')
+     after = ET.fromstring(result)
+     need(after.get(NS + 'versionCode') == str(VERSION_CODE) and after.get(NS + 'versionName') == VERSION_NAME, 'new manifest version differs')
+     for k in ('versionCode', 'versionName'):
+@@ -99,49 +99,64 @@
+ 
+ 
+ def preflight(cfg, out):
+-    need(cfg.get('schema') == 'hepta022.qualified-unsigned-inputs.v1' and cfg.get('status') == 'ready_for_host_build', 'unqualified package inputs')
++    need(cfg.get('schema') == 'hepta023.qualified-unsigned-inputs.v1' and cfg.get('status') == 'ready_for_host_build', 'unqualified package inputs')
+     need(cfg.get('builder') == pin(Path(__file__).resolve()), 'builder pin differs')
+     need(out.parent == OUTROOT and re.fullmatch(r'build-r[1-9][0-9]*', out.name) and not out.exists(), 'new isolated build directory required')
+     freeze = json.loads(checked(cfg['parent_freeze']).read_text())
+-    need(cfg['parent_freeze']['path'] == str(OUTROOT / 'PARENT021-PACKAGE-INPUTS.json'), 'isolated parent freeze')
+-    need(freeze['pass'] is True and freeze['compiled_jar']['sha256'] == PARENT_JAR and freeze['apk']['sha256'] == PARENT_APK, 'parent021 identity differs')
++    need(cfg['parent_freeze']['path'] == str(OUTROOT / 'PARENT022-PACKAGE-INPUTS.json'), 'isolated parent freeze')
++    need(freeze['pass'] is True and freeze['compiled_jar']['sha256'] == PARENT_JAR and freeze['apk']['sha256'] == PARENT_APK, 'parent022 identity differs')
+     checked(freeze['compiled_jar']); checked(freeze['apk']); checked(freeze['source_manifest']); checked(freeze['manifest_source'])
+-    need(freeze['original_build_result']['sha256'] == 'b8485af7483a5454f670f25652feb277ffd59bd707a59e7e31472beda5c2df1d', 'parent021 build identity')
++    need(freeze['original_build_result']['sha256'] == 'bf005e38a911ca4e0838f11cc5d614891dc52722f88cdc9118d4d8c6961940e8', 'parent022 build identity')
+     original_build = json.loads(checked(freeze['original_build_result']).read_text())
+-    need(original_build['pass'] is True and original_build['version_code'] == 568766021 and original_build['class_count'] == 2768, 'parent021 build mismatch')
+-    need(all(original_build[k] == freeze[k] for k in ('compiled_jar','apk','source_manifest')), 'parent021 source record differs')
++    need(original_build['pass'] is True and original_build['version_code'] == 568766022 and original_build['class_count'] == 2770, 'parent022 build mismatch')
++    need(all(original_build[k] == freeze[k] for k in ('compiled_jar','apk','source_manifest')), 'parent022 source record differs')
+     tc = json.loads(fixed(P18 / 'inputs-r3.json', INPUTS18).read_text())
+     for ref in [*tc['pins'].values(), *tc['jdk_files'], *tc['dependencies']]:
+         need(checked(ref).is_relative_to(ROOT / 'app-candidate013'), 'noncanonical toolchain')
+-    helper = load_module(fixed(P18 / 'build_candidate018-r2.py', '54c82cfa2753a8eb9462c66494f1bd530b5c6b409ed82359a32cf7290cf287cf'), 'package022_parent018')
+-    reader = load_module(checked(tc['support']['builder016']), 'package022_class_reader')
+-    closure = load_module(checked(tc['support']['synthetic_closure']), 'package022_accessor_closure')
++    helper = load_module(fixed(P18 / 'build_candidate018-r2.py', '54c82cfa2753a8eb9462c66494f1bd530b5c6b409ed82359a32cf7290cf287cf'), 'package023_parent018')
++    reader = load_module(checked(tc['support']['builder016']), 'package023_class_reader')
++    closure = load_module(checked(tc['support']['synthetic_closure']), 'package023_accessor_closure')
+     checked(tc['support']['json_abi_scanner']); checked(tc['support']['hia_checker'])
+     jar = checked(cfg['compiled_jar'])
+-    need(pin(jar)['sha256'] == '7eb0ec8737b2ce739aace6f860a094ddce370e408135e714ce3dd02c0c9a985b', 'reviewed Ctrip JAR mismatch')
++    need(pin(jar)['sha256'] == '7445a45fcdaf5223e019511e293df3746e69f0948111edef4a35936254edb7d1', 'reviewed composed JAR mismatch')
+     composition = json.loads(checked(cfg['composition']).read_text())
+     need(composition.get('pass') is True and composition.get('jar') == pin(jar) and composition.get('parent') == freeze['compiled_jar'], 'unbound class composition')
+     lineage = json.loads(checked(composition['source_lineage']).read_text())
+     need(lineage['source_complete'] is False and lineage['missing_original_source_restored'] is False, 'source completeness changed')
+-    need({q['name'] for q in cfg['final_qualifications']} == QUALIFICATIONS and len(cfg['final_qualifications']) == 2, 'current actual-JAR/consumer qualifications missing')
++    need({q['name'] for q in cfg['final_qualifications']} == QUALIFICATIONS and len(cfg['final_qualifications']) == 2, 'exact combined-JAR/consumer qualifications missing')
+     for q in cfg['final_qualifications']:
+         v = json.loads(checked(q['file']).read_text())
+-        need(q['pass_key'] in ('pass', 'passed') and v.get(q['pass_key']) is True, 'qualification failed: ' + q['name'])
+-        if q['name'] == 'ctrip_actual_jar':
+-            need(v['actual_final_jar'] == pin(jar) and v['full_android_capture_executed'] is False, 'actual-JAR qualification mismatch')
++        need(q['pass_key'] == 'pass' and v.get('pass') is True, 'qualification failed: ' + q['name'])
++        if q['name'] == 'actual_combined_jar':
++            need(v['compiled_jar'] == pin(jar) and v['parent'] == freeze['compiled_jar'] and v['model316_included'] is False, 'actual combined JAR mismatch')
++            expected = {'ctrip-new':105,'ctrip-legacy':84,'jd-form':162,'jd-readback':55}
++            need(set(v['production_regressions']) == set(expected), 'regression family mismatch')
++            for name,count in expected.items():
++                case = v['production_regressions'][name]
++                need(case['pass'] and case['check_count'] == count and case['production_classpath_uses_only_composed_jar'], 'actual combined production test mismatch')
++                checked(case['report']); checked(case['argv'])
++            checked(v['strict_abi']); checked(v['accessor_closure']); checked(v['ctrip_whole_class_inverse']); checked(v['ready_layout_proof'])
+         else:
+-            need(v['source']['sha256'] == cfg['consumer_source']['sha256'] == '21766f2da4a0c338c02788252e412f7238aa11868de033cf08f7c7107aa2b512', 'actual consumer mismatch')
+-            need(v['case_count'] == 125 and v['full_flight_business_success_fixture'] is False, 'consumer scope changed')
+-            checked(cfg['consumer_source'])
++            need(v['checks'] == 53 and v['phone_operations'] == 0 and v['new_product_installed'] is False
++                 and v['business_success'] is False and v['original_phone_records_modified'] is False
++                 and v['exact_original_failure_preserved'] is True, 'future consumer qualification domain differs')
++            derivation = json.loads(checked(cfg['consumer_derivation']).read_text())
++            need(derivation['pass'] is True and derivation['builder'] == cfg['consumer_source']
++                 and derivation['original_function_inverse_verified'] is True
++                 and derivation['controller_ready_for_device_use'] is False
++                 and derivation['requires_future_product_signed_binding_and_controller_chain'] is True, 'future consumer requires exact later signed product binding')
++            checked(cfg['consumer_source']); checked(v['qualification_script'])
++            need(v['source'] == [row['candidate'] for row in derivation['files']], 'qualified future consumer source differs')
++            for row in derivation['files']: checked(row['parent']); checked(row['candidate']); checked(row['patch'])
+     qualification = json.loads(checked(cfg['qualification']).read_text())
+     need(qualification['pass'] is True and qualification['compiled_jar'] == pin(jar), 'isolated qualification binding')
+     for component in composition['components']:
+         for ref in component['source_files']: checked(ref)
+     old, new = reader.zip_items(checked(freeze['compiled_jar'])), reader.zip_items(jar)
+-    need(len(old) == 2768 and set(old) <= set(new) and all(n.endswith('.class') for n in new), 'parent021 class removed or non-class added')
++    need(len(old) == 2770 and set(old) <= set(new) and all(n.endswith('.class') for n in new), 'parent022 class removed or non-class added')
+     delta = {n for n in new if n not in old or old[n] != new[n]}
+     declared = json.loads(checked(composition['class_delta']).read_text())
+-    need(delta == {v['name'] for v in declared} and len(delta) == 8, 'exact eight-class delta required')
++    need(delta == {v['name'] for v in declared} and len(delta) == 11, 'exact eleven-class delta required')
+     for row in declared:
+         need(sha(new[row['name']]) == row['sha256'], 'combined class differs')
+         need(row['parent_sha256'] == (sha(old[row['name']]) if row['name'] in old else None), 'parent delta differs')
+@@ -180,7 +195,7 @@
+     need(sorted(p.name for p in dex.glob('*.dex')) == ['classes.dex'], 'unexpected application DEX partition')
+     base = reader.zip_items(parent_apk)
+     old_identity = json.loads(base['assets/hepta-build-identity.json'])
+-    need(old_identity['version_code'] == 568766021, 'parent APK identity differs')
++    need(old_identity['version_code'] == 568766022, 'parent APK identity differs')
+     m = out / 'AndroidManifest.xml'
+     with m.open('x', encoding='utf-8') as f:
+         f.write(manifest(checked(freeze['manifest_source']).read_bytes()))
+@@ -192,17 +207,17 @@
+     payload = dict(base); payload.update(linked)
+     payload['classes.dex'] = (dex / 'classes.dex').read_bytes()
+     identity = dict(old_identity)
+-    identity.update({'version_code': VERSION_CODE, 'version_name': VERSION_NAME, 'source_mode': 'qualified022_ctrip_prepared_route_over_pinned021',
++    identity.update({'version_code': VERSION_CODE, 'version_name': VERSION_NAME, 'source_mode': 'qualified023_ctrip_jd_readiness_over_pinned022',
+                      'build_configuration': dict(old_identity['build_configuration'], manifest_source_sha256=pin(m)['sha256'])})
+-    identity['parent021'] = {'freeze': pin(OUTROOT / 'PARENT021-PACKAGE-INPUTS.json'), 'apk': pin(parent_apk),
++    identity['parent022'] = {'freeze': pin(OUTROOT / 'PARENT022-PACKAGE-INPUTS.json'), 'apk': pin(parent_apk),
+                              'compiled_jar': pin(parent_jar), 'identity_sha256': sha(base['assets/hepta-build-identity.json'])}
+-    identity['source_merge'] = {'schema': 'hepta022.reviewed-component-merge.v1', 'parent021_jar': pin(parent_jar),
++    identity['source_merge'] = {'schema': 'hepta023.reviewed-component-merge.v1', 'parent022_jar': pin(parent_jar),
+         'changed_class_count': len(delta & set(old)), 'added_class_count': len(delta - set(old)),
+         'preserved_original_class_count': len(set(old) - delta), 'source_restoration_claimed': False,
+         'source_lineage': composition['source_lineage']}
+-    identity['incremental022'] = {'compiled_jar': pin(jar), 'composition': cfg['composition'], 'class_delta': composition['class_delta'],
++    identity['incremental023'] = {'compiled_jar': pin(jar), 'composition': cfg['composition'], 'class_delta': composition['class_delta'],
+         'source_lineage': composition['source_lineage'], 'final_qualifications': cfg['final_qualifications'],
+-        'native_and_model_payloads_byte_identical_to021': True, 'checkpoint_parameter_count': 4092,
++        'native_and_model_payloads_byte_identical_to022': True, 'checkpoint_parameter_count': 4092,
+         'npu_notes_business_available': True, 'default_business_provider': 'Adreno-GLES31',
+         'provider_selection': 'original App runtime-settings transaction', 'automatic_fallback': False, 'phone_qualified': False}
+     source_inputs = {v['path']: dict(v) for v in old_identity['source_inputs']}
+@@ -211,7 +226,7 @@
+     for component in composition['components']:
+         for ref in component['source_files']:
+             logical = re.search(r'/src/(org/.+\.java)$', ref['path'])
+-            name = 'src/' + logical.group(1) if logical else None
++            name = ref.get('logical_path') or ('src/' + logical.group(1) if logical else None)
+             if ref.get('role') == 'production-java' and component['name'] == 'jd_prepared_home':
+                 name = 'src/org/trillionnium/hepta/local/' + Path(ref['path']).name
+             if name is not None:
+@@ -219,20 +234,20 @@
+                 source_inputs[name] = {'path': name, 'sha256': ref['sha256']}
+                 source_owners[name] = component['name']
+     identity['source_inputs'] = [source_inputs[n] for n in sorted(source_inputs)]
+-    identity['incremental022_java_source_owners'] = source_owners
+-    identity['incremental022_source_files'] = {c['name']: c['source_files'] for c in composition['components']}
++    identity['incremental023_java_source_owners'] = source_owners
++    identity['incremental023_source_files'] = {c['name']: c['source_files'] for c in composition['components']}
+     payload['assets/hepta-build-identity.json'] = (json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n').encode()
+     need(set(payload) == set(base) and {n for n in base if payload[n] != base[n]} == CHANGED_APK, 'undeclared APK entry change')
+     need(payload['classes2.dex'] == base['classes2.dex'], 'dependency DEX changed')
+     need(sha(payload['assets/hcsn/hcsn-razr-edit1.weights.bin']) == CHECKPOINT, 'checkpoint changed')
+     preserved = {n: {'bytes': len(raw), 'sha256': sha(raw)} for n, raw in sorted(base.items()) if n not in CHANGED_APK}
+-    save(out / 'APK-PAYLOAD-PRESERVATION.json', {'pass': True, 'parent021': pin(parent_apk), 'entries': preserved})
++    save(out / 'APK-PAYLOAD-PRESERVATION.json', {'pass': True, 'parent022': pin(parent_apk), 'entries': preserved})
+     save(out / 'BUILD-IDENTITY.json', identity)
+     parent_sources = json.loads(checked(freeze['source_manifest']).read_text())
+-    lineage_result = {'schema': 'hepta022.distributed-source-lineage.v1', 'parent021': freeze['source_manifest'],
++    lineage_result = {'schema': 'hepta023.distributed-source-lineage.v1', 'parent022': freeze['source_manifest'],
+         'parent_sources': parent_sources, 'components': composition['components'],
+         'compiled_jar': pin(jar), 'source_complete': False, 'source_restoration_claimed': False}
+-    save(out / 'FINAL-SOURCE-MANIFEST-022.json', lineage_result)
++    save(out / 'FINAL-SOURCE-MANIFEST-023.json', lineage_result)
+     unaligned = out / 'unaligned-unsigned.apk'
+     unsigned = out / ('hepta-local-' + VERSION_NAME + '-unsigned.apk')
+     with zipfile.ZipFile(parent_apk) as z:
+@@ -243,7 +258,7 @@
+     run('alignment', [tools['zipalign'], '-c', '-p', '4', unsigned])
+     run('badging', [tools['aapt2'], 'dump', 'badging', unsigned])
+     badging = (out / 'badging.stdout').read_text()
+-    need("versionCode='568766022'" in badging and "versionName='" + VERSION_NAME + "'" in badging, 'compiled APK version differs')
++    need("versionCode='568766023'" in badging and "versionName='" + VERSION_NAME + "'" in badging, 'compiled APK version differs')
+     need('android.permission.INTERNET' not in badging, 'compiled INTERNET permission forbidden')
+     rebuilt = reader.zip_items(unsigned)
+     need(rebuilt == payload, 'aligned APK payload differs')
+@@ -258,10 +273,10 @@
+     for component in composition['components']:
+         for ref in component['source_files']:
+             checked(ref)
+-    report.update({'pass': True, 'apk': dict(pin(unsigned), signed=False), 'source_manifest': pin(out / 'FINAL-SOURCE-MANIFEST-022.json'),
++    report.update({'pass': True, 'apk': dict(pin(unsigned), signed=False), 'source_manifest': pin(out / 'FINAL-SOURCE-MANIFEST-023.json'),
+         'class_count': len(new), 'class_delta_count': len(delta), 'strict_nonprivate_abi_exemptions': 0,
+         'checkpoint_parameter_count': 4092, 'default_business_provider': 'Adreno-GLES31',
+-        'npu_notes_business_available': True, 'native_and_model_payloads_byte_identical_to021': True,
++        'npu_notes_business_available': True, 'native_and_model_payloads_byte_identical_to022': True,
+         'manifest_permissions_or_components_added': False, 'dependency_dex_preserved': True,
+         'payload_changes': {n: {'parent_sha256': sha(base[n]), 'sha256': sha(payload[n]), 'bytes': len(payload[n])} for n in sorted(CHANGED_APK)}})
+ 
+@@ -281,7 +296,7 @@
+     a.out.mkdir(mode=0o700)
+     (a.out / 'compiler-tmp').mkdir()
+     env = dict(os.environ, TMPDIR=str(a.out / 'compiler-tmp'), PYTHONDONTWRITEBYTECODE='1')
+-    report = {'schema': 'hepta022.qualified-jar-unsigned-build.v1', 'pass': False, 'version_code': VERSION_CODE,
++    report = {'schema': 'hepta023.qualified-jar-unsigned-build.v1', 'pass': False, 'version_code': VERSION_CODE,
+         'version_name': VERSION_NAME, 'builder': pin(Path(__file__).resolve()), 'inputs': pin(a.inputs),
+         'compiled_jar': cfg['compiled_jar'], 'parent_freeze': cfg['parent_freeze'],
+         'parent_apk': frozen[0]['apk'], 'composition': cfg['composition'], 'final_qualifications': cfg['final_qualifications'],

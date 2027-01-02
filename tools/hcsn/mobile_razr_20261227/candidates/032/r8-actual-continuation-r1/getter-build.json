@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.vd1059-readonly-getter-build.v1",
+  "passed": true,
+  "phone_calls": 0,
+  "commands": [
+    {
+      "label": "javac",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-classpath",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/source/Vd1059Contract.java",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/source/Vd1059RemoveModeRead.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/javac.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/javac.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-host-test",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/test-classes",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/tests/Vd1059ContractTest.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/compile-host-test.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/compile-host-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "host-contracts",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/test-classes:/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.tools.Vd1059ContractTest"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/host-contracts.stdout",
+        "bytes": 168,
+        "sha256": "6bee5d41aca9407b5f7422e74ea1591235b743c341caee723dd8f0ff53768af9"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/host-contracts.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "d8",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xmx256m",
+        "-cp",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar",
+        "com.android.tools.r8.D8",
+        "--release",
+        "--min-api",
+        "29",
+        "--lib",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "--output",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/dex",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059Contract$Source.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059Contract.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059RemoveModeRead$1.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059RemoveModeRead$AndroidSource.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059RemoveModeRead.class"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/d8.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/d8.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+      "bytes": 16368,
+      "sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "bytes": 16320,
+      "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar",
+      "bytes": 14929869,
+      "sha256": "d43c8a94c9b1f1da1a7cc49c32b81e8cee1708b37ee8b530a81a0688222b42c0"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/source/Vd1059Contract.java",
+      "bytes": 3925,
+      "sha256": "b9233eed8c7d30d39813514333a31e70d32342947a80a238946d49fffd6795c1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/source/Vd1059RemoveModeRead.java",
+      "bytes": 7394,
+      "sha256": "983fd1201e32d43c8737b67550bd49faa2e0d3e4e661f8b8c6ae9f4aa64242a9"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/tests/Vd1059ContractTest.java",
+      "bytes": 4733,
+      "sha256": "3606adaf52c0795431e37900dade12de5bd804bb0f6c4afccb91aff008f31997"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build_getter.py",
+      "bytes": 3276,
+      "sha256": "7336158c8e68e9270accb96174feafe8ee296ea4437cfc94e6c8e203ecb9c347"
+    }
+  ],
+  "host_tests": {
+    "schema": "hepta.vd1059-getter-host-contract-tests.v1",
+    "passed": true,
+    "checks": 15,
+    "expected_refusals": 14,
+    "phone_calls": 0,
+    "binder_calls": 0,
+    "fixture_callbacks_only": true
+  },
+  "artifact": {
+    "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/probe.dex",
+    "bytes": 14636,
+    "sha256": "81f01bcf6e292b583be5d79fc6d1d887983d86f41ae99190fa1fca19a8cae3ef"
+  },
+  "class_files": [
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059Contract$Source.class",
+      "bytes": 637,
+      "sha256": "d6f1f5977f0dd32cd168e18657ff0ecaac55b90266efb94525e21899942263bd"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059Contract.class",
+      "bytes": 5305,
+      "sha256": "fb7904a14c35a0c4e69d4d59b14cfa0bca999f20f0795ff98c55418b419dee53"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059RemoveModeRead$1.class",
+      "bytes": 850,
+      "sha256": "641f5dd8dc1b30768fd163bf393f4a869b26d107987617406da63e9078cbf408"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059RemoveModeRead$AndroidSource.class",
+      "bytes": 4665,
+      "sha256": "1529d85b576df2184e87049de00a1775d9f7c90db0737a8fa5c3dde47397289c"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1/classes/org/trillionnium/hepta/tools/Vd1059RemoveModeRead.class",
+      "bytes": 6009,
+      "sha256": "e495b043f4f7a320b87e3059202de839e1a922a91a67f77dbb4088c70b2939a6"
+    }
+  ],
+  "android_execution": false
+}

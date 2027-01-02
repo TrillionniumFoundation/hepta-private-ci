@@ -1,0 +1,457 @@
+name: Hepta razr HTP HOST qualification
+
+on:
+  push:
+    branches:
+      - 'hcsn/**'
+    paths:
+      - '.github/workflows/hepta-razr-htp-host.yml'
+      - 'tools/hcsn/mobile_razr_20261227/candidates/027/**'
+      - 'tools/hcsn/mobile_razr_20261227/phone_readout_editor/**'
+      - 'research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/**'
+      - 'tools/hcsn/mobile_razr_20261227/grouped_htp/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-razr-htp-host-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  original-constant-components:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        run: test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Prepare the original editor numerical environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/razr-editor-python"
+          "$RUNNER_TEMP/razr-editor-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r source/tools/hcsn/mobile_razr_20261227/phone_readout_editor/requirements.txt
+      - name: Compile original constants and exercise scoped editor components
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/razr-editor-python/bin/python" -I source/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/run_host_components_from_checkout.py \
+            --repo-root "$GITHUB_WORKSPACE/source" \
+            --output-dir "$RUNNER_TEMP/razr-host-components"
+      - name: Retain original HOST results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-host-components-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-host-components/RESULT.json
+            ${{ runner.temp }}/razr-host-components/COMPLETE.json
+            ${{ runner.temp }}/razr-host-components/staged-host-identity/qualification-r1/**/RESULT.json
+            ${{ runner.temp }}/razr-host-components/test-execution/*.stdout
+            ${{ runner.temp }}/razr-host-components/test-execution/*.stderr
+            ${{ runner.temp }}/razr-host-components/staged-host-identity/qualification-r1/native-export/compile-original-native.*
+          if-no-files-found: error
+          retention-days: 7
+
+  original-stem-reproduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027/host_identity
+            tools/hcsn/mobile_razr_20261227/candidates/renewal_gles/reference-source
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: a344ea8e4c45f4105bd9aa1bc7ac6109be872c24
+          path: historical-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/leased_stem_20261230
+            tools/hcsn/direct_stem_20261227
+            tools/hcsn/theta_memory_20261229
+            tools/hcsn/foundation_20261227
+      - name: Bind current and historical commits
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C historical-source rev-parse HEAD)" = a344ea8e4c45f4105bd9aa1bc7ac6109be872c24
+      - name: Prepare the documented HOST Python numerical environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/razr-stem-python"
+          "$RUNNER_TEMP/razr-stem-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - name: Reproduce the exact original phone asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/razr-stem-python/bin/python" -I source/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/reproduce_original_phone_stem.py \
+            --repo "$GITHUB_WORKSPACE/source" \
+            --historical-source "$GITHUB_WORKSPACE/historical-source" \
+            --out "$RUNNER_TEMP/razr-original-stem"
+      - name: Retain original reproduction result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-original-stem-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-original-stem/RESULT.json
+            ${{ runner.temp }}/razr-original-stem/leased-stem-java-f64.original-reproduced.bin
+          if-no-files-found: error
+          retention-days: 7
+
+  native-owner-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Replay original R4 derivation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/native/drafts/replay_r4_derivation.draft.py \
+            --original-r4-source "$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter" \
+            --recipe "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/native/R4-DERIVATION-MANIFEST.json" \
+            --output "$RUNNER_TEMP/razr-native-derivation"
+      - name: Compile and run C and JNI contracts with explicit synthetic backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/native/host-tests/run_host_contracts.py \
+            --native-root "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/native" \
+            --native-java "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java" \
+            --r4-source "$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter" \
+            --parameters "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1/lsq_parameters.c" \
+            --output "$RUNNER_TEMP/razr-native-host" --allow-sudo-test-child
+      - name: Retain original HOST results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-native-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-native-host/RESULT.json
+            ${{ runner.temp }}/razr-native-host/*.stdout
+            ${{ runner.temp }}/razr-native-host/*.stderr
+            ${{ runner.temp }}/razr-native-derivation/DERIVATION-RESULT.json
+          if-no-files-found: error
+          retention-days: 7
+
+  java-failure-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027/java
+            tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_phone_gles/source
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: google/j2objc
+          ref: e8dcaceb23d5dc74f74d7c204b9a444942cbb801
+          path: aosp-json
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            jre_emul/android/platform/libcore/json/src/main/java/org/json
+      - name: Bind current and original AOSP commits
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C aosp-json rev-parse HEAD)" = e8dcaceb23d5dc74f74d7c204b9a444942cbb801
+      - name: Compile production wrapper and exercise failure-only JNI
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/run_host_java_tests.py \
+            --source-root "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java/source" \
+            --json-root "$GITHUB_WORKSPACE/aosp-json/jre_emul/android/platform/libcore/json/src/main/java/org/json" \
+            --json-identities "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/AOSP-JSON-SOURCE-IDENTITIES.json" \
+            --dense-kernel "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_phone_gles/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel.java" \
+            --out "$RUNNER_TEMP/razr-java-host"
+      - name: Retain original HOST results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-java-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-java-host/RESULT.json
+            ${{ runner.temp }}/razr-java-host/RUN-STARTED.json
+            ${{ runner.temp }}/razr-java-host/*.stdout
+            ${{ runner.temp }}/razr-java-host/*.stderr
+          if-no-files-found: error
+          retention-days: 7
+
+  scoped-parameter-writer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027/host_identity
+            tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1
+            tools/hcsn/mobile_razr_20261227/phone_readout_editor
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Compile original and edited constants with the frozen one-target editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/qualify_scoped_native_writer.py \
+            --repo-root "$GITHUB_WORKSPACE/source" \
+            --output-dir "$RUNNER_TEMP/razr-scoped-writer" --cc gcc
+      - name: Retain original scoped writer results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-scoped-writer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-scoped-writer/RESULT.json
+            ${{ runner.temp }}/razr-scoped-writer/commands/**/stdout
+            ${{ runner.temp }}/razr-scoped-writer/commands/**/stderr
+            ${{ runner.temp }}/razr-scoped-writer/writer-*/RESULT.json
+            ${{ runner.temp }}/razr-scoped-writer/writer-*/HOST-COMPLETE.json
+            ${{ runner.temp }}/razr-scoped-writer/writer-*/work/*.stdout
+            ${{ runner.temp }}/razr-scoped-writer/writer-*/work/*.stderr
+            ${{ runner.temp }}/razr-scoped-writer/writer-accepted/CANDIDATE-SOURCE-IDENTITY.json
+            ${{ runner.temp }}/razr-scoped-writer/writer-accepted/SOURCE-OVERLAY.json
+          if-no-files-found: error
+          retention-days: 7
+
+  owner-retirement-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027/java
+            tools/hcsn/mobile_razr_20261227/source/src/org/trillionnium/hepta/local
+      - name: Bind source commit and select the installed JDK 21
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test -x "${JAVA_HOME_21_X64:?JDK 21 is required}/bin/java"
+      - name: Exercise fixed owner protocol and class amendment fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_21_X64:?JDK 21 is required}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/run_owner_retirement_tests.py \
+            --java-root "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java" \
+            --parent-session "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/source/src/org/trillionnium/hepta/local/GeneralAppSession.java" \
+            --out "$RUNNER_TEMP/razr-owner-host"
+      - name: Retain original HOST owner results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-owner-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-owner-host/RESULT.json
+            ${{ runner.temp }}/razr-owner-host/RUN-STARTED.json
+            ${{ runner.temp }}/razr-owner-host/*.stdout
+            ${{ runner.temp }}/razr-owner-host/*.stderr
+            ${{ runner.temp }}/razr-owner-host/inputs/
+            ${{ runner.temp }}/razr-owner-host/ORIGINAL-SESSION-STRUCTURE.json
+            ${{ runner.temp }}/razr-owner-host/PARENT018-REFERENCE-ONLY.patch
+            ${{ runner.temp }}/razr-owner-host/HOST-FIXTURE-PATCHED.jar.json
+          if-no-files-found: error
+          retention-days: 7
+
+  android-build-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027
+            tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        run: test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Check fixed-source and ELF refusals without an SDK or compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027"
+          python3 -I "$candidate/native/android-build/test_android_build_refusals.py" \
+            --builder "$candidate/native/android-build/build_android_jni.py" \
+            --native-root "$candidate/native" \
+            --r4-source "$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter" \
+            --parameters "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1/lsq_parameters.c" \
+            --native-java "$candidate/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java" \
+            --out "$RUNNER_TEMP/razr-android-build-HOST-RESULT.json" \
+            > "$RUNNER_TEMP/razr-android-build-HOST.stdout" 2> "$RUNNER_TEMP/razr-android-build-HOST.stderr"
+      - name: Retain original HOST preflight result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-android-build-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-android-build-HOST-RESULT.json
+            ${{ runner.temp }}/razr-android-build-HOST.stdout
+            ${{ runner.temp }}/razr-android-build-HOST.stderr
+          if-no-files-found: error
+          retention-days: 7
+
+  htp316-receipt-reader-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        run: test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Check current reader identity and cleanup contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027"
+          python3 -I "$candidate/host_identity/build_candidate/htp-consumer-r2/qualify_host.py" \
+            --root "$candidate" --output "$RUNNER_TEMP/razr-htp316-reader"
+      - name: Retain explicit HOST fixture results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-htp316-reader-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-htp316-reader/RESULT.json
+            ${{ runner.temp }}/razr-htp316-reader/HOST-FIXTURE.json
+          if-no-files-found: error
+          retention-days: 7
+
+  grouped-production-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/grouped_htp
+            tools/hcsn/mobile_razr_20261227/candidates/027/native/source
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter
+      - name: Compile and run explicit HOST grouped contracts
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          export JAVA_HOME="${JAVA_HOME_21_X64:?JDK 21 is required}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          task_source="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/grouped_htp/production"
+          task_native="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/native/source"
+          task_model="$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter"
+          task_out="$RUNNER_TEMP/razr-grouped-production-host"
+          mkdir "$task_out"
+          trap 'for task_log in "$task_out"/*.stderr; do if test -f "$task_log"; then cat "$task_log"; fi; done' ERR
+          gcc -std=c11 -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror -Wno-misleading-indentation \
+            -I "$task_model" -I "$task_native" -I "$task_source/native" -I "$task_source" \
+            "$task_source/tests/bridge_contract.c" "$task_source/htp_process_lease.c" -pthread -lm -o "$task_out/bridge" \
+            > "$task_out/compile-bridge.stdout" 2> "$task_out/compile-bridge.stderr"
+          "$task_out/bridge" "$task_out/bridge_receipts.jsonl" > "$task_out/bridge-result.json" 2> "$task_out/bridge.stderr"
+          javac --release 8 -Xlint:all,-options -Werror -proc:none -implicit:none -d "$task_out/classes" \
+            "$task_source/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemReceiptLedger.java" "$task_source/tests/GroupedLedgerHostTests.java" \
+            > "$task_out/compile-ledger.stdout" 2> "$task_out/compile-ledger.stderr"
+          java -cp "$task_out/classes" org.trillionnium.hepta.hcsn.renewal.GroupedLedgerHostTests > "$task_out/ledger-result.json" 2> "$task_out/ledger.stderr"
+      - name: Retain HOST grouped outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-grouped-production-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-grouped-production-host/*.json
+            ${{ runner.temp }}/razr-grouped-production-host/*.jsonl
+            ${{ runner.temp }}/razr-grouped-production-host/*.stdout
+            ${{ runner.temp }}/razr-grouped-production-host/*.stderr
+          if-no-files-found: error
+          retention-days: 7

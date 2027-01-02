@@ -1,0 +1,152 @@
+{
+  "adb_calls": 0,
+  "arm_build_status": "NOT_EXECUTED_BY_THIS_SUITE",
+  "checks": [
+    "missing-both-builds-read-count-zero",
+    "missing-getter-build-read-count-zero",
+    "actual-guard-full-private-bracket-replay",
+    "actual-guard-archived-active-absence-replay",
+    "nine-original-reads-replay-live-pair",
+    "nine-original-reads-replay-absent-pair",
+    "physical-state-and-unrelated-tasks-preserved",
+    "getter-stage-short-commands-single-exclusive-directory",
+    "complete-getter-stage-raw-command-proof"
+  ],
+  "expected_refusals": 18,
+  "fixture_build_pins_restored": true,
+  "fixtures": "SIMULATED_HOST_READS_NOT_PHONE_AUTHORITY",
+  "frozen_guard": {
+    "bytes": 29368,
+    "path": "/tmp/hepta-r8-final-audit-test-run-r1/frozen-actual032/CURRENT_DOMAIN_GUARD.py",
+    "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+  },
+  "getter_dex_build_status": "NOT_EXECUTED_BY_THIS_SUITE",
+  "getter_executed": false,
+  "h_calls": 0,
+  "native_executed": false,
+  "passed": true,
+  "phone_calls": 0,
+  "phone_qualified": false,
+  "pin_gate_capability_read_count": 0,
+  "positive_checks": 9,
+  "production_build_pins_bound": true,
+  "refusals": [
+    "missing-both-builds-refuses",
+    "missing-getter-build-refuses",
+    "foreign-user10-marker-rejected",
+    "real-control-parser-rejects-running",
+    "duplicate-control-json-rejected",
+    "actual-service-parser-rejects-model-service",
+    "scoped-users-parser-rejects-changed-uid",
+    "wrong-wireless-selector-rejected",
+    "missing-last-marker-command-rejected",
+    "reordered-domain-command-rejected",
+    "service-summary-not-from-raw-rejected",
+    "management-read-deadline-extension-rejected",
+    "physical-summary-cannot-replace-seven-raw-reads",
+    "census-argv-extra-command-rejected",
+    "wrong-raw-role-rejected",
+    "physical-user-activity-change-not-equal",
+    "getter-stage-final-hash-required",
+    "getter-stage-no-existing-dir-fallback"
+  ],
+  "schema": "hepta.calculator032.management-recovery-targeted-replay-regression.v1",
+  "source": {
+    "bytes": 53615,
+    "path": "/tmp/hepta-r8-final-audit-test-run-r1/source/calculator032_emergency_candidate.py",
+    "sha256": "3639cf0b7b8cb0d32ba213f7b32d80a29540aa1813e78f4a2c2d7c6d80090e14"
+  },
+  "strict_refusal_details": [
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN",
+      "name": "missing-both-builds-refuses"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN",
+      "name": "missing-getter-build-refuses"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_FOREIGN_ACTIVE_OR_INTERRUPTION_MARKER",
+      "name": "foreign-user10-marker-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_App is not truly idle with known cleanup",
+      "name": "real-control-parser-rejects-running"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_duplicate GeneralApp JSON key",
+      "name": "duplicate-control-json-rejected"
+    },
+    {
+      "exception": "AssertionError",
+      "message": "Contacts model foreground service or pending/restarting record is present",
+      "name": "actual-service-parser-rejects-model-service"
+    },
+    {
+      "exception": "AssertionError",
+      "message": "explicit user UID differs",
+      "name": "scoped-users-parser-rejects-changed-uid"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_DOMAIN_ARGV_AND_EXIT",
+      "name": "wrong-wireless-selector-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_COMPLETE_ORDERED_DOMAIN_COMMANDS",
+      "name": "missing-last-marker-command-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_ORIGINAL_DOMAIN_COMMAND_ROLE",
+      "name": "reordered-domain-command-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_REPLAYED_MARKERS_CONTROLS_SERVICES_MATCH",
+      "name": "service-summary-not-from-raw-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_SEPARATE_BOUNDED_MANAGEMENT_READ",
+      "name": "management-read-deadline-extension-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_PHYSICAL_PROJECTION_FROM_ORIGINAL_SEVEN_READS",
+      "name": "physical-summary-cannot-replace-seven-raw-reads"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_CENSUS_ARGV",
+      "name": "census-argv-extra-command-rejected"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_COMPLETE_FRAMED_BYTES",
+      "name": "wrong-raw-role-rejected"
+    },
+    {
+      "exception": "AssertionError",
+      "message": "fixture expectation",
+      "name": "physical-user-activity-change-not-equal"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_EXACT_GETTER_STAGE_CHAIN",
+      "name": "getter-stage-final-hash-required"
+    },
+    {
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_ACTUAL_SHORT_GETTER_STAGE_ARGV",
+      "name": "getter-stage-no-existing-dir-fallback"
+    }
+  ],
+  "synthetic_journal_digest_only_during_fixture": true
+}

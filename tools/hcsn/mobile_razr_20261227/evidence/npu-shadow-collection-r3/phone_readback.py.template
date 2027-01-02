@@ -1,0 +1,220 @@
+# PUBLIC REVIEW TEMPLATE. Device-specific values are redacted or synthetic.
+# Not the qualified executable; do not rename and run without explicit rebinding and requalification.
+"""Bounded read-only App-private capture transport. No phone work on import."""
+import base64
+import fcntl
+import shlex
+import subprocess
+import time
+
+from collection_common import *
+
+
+def phone_path(path):
+    need(type(path) is str and path.startswith("files/") and len(path)<512
+         and re.fullmatch(r"[A-Za-z0-9_./-]+",path)
+         and str(PurePosixPath(path))==path
+         and all(p not in (".","..") for p in PurePosixPath(path).parts),"scoped private file path")
+    return path
+
+
+def environment(binding):
+    require_binding(binding)
+    return ("set -eu\n[ \"$(id -u)\" = '10001' ]\n"
+            "[ \"$(pwd -P)\" = '/data/user/0/"+APP+"' ]\n"
+            "[ -d files ] && [ ! -L files ]\n"
+            "[ ! -e files/general-app.active.v1.json ] && [ ! -L files/general-app.active.v1.json ]\n")
+
+
+def dirs(path):
+    phone_path(path)
+    return "".join("[ -d "+shlex.quote(str(p))+" ] && [ ! -L "+shlex.quote(str(p))+" ]\n"
+                   for p in reversed(PurePosixPath(path).parents) if str(p)!=".")
+
+
+def read_script(binding,path,metadata=None):
+    phone_path(path)
+    if metadata is not None:
+        need(re.fullmatch(r"[0-9]+(?::[0-9]+){8}",metadata),"original stat required")
+    q=shlex.quote(path)
+    s=environment(binding)+dirs(path)
+    s+=("[ -f "+q+" ] && [ ! -L "+q+" ]\n"
+        "[ \"$(stat -c '%u:%g:%a:%h' "+q+")\" = '10001:10001:600:1' ]\n"
+        "shadow_read_before=$(stat -c '%d:%i:%u:%g:%a:%h:%s:%Y:%Z' "+q+")\n")
+    if metadata is not None:
+        s+="[ \"$shadow_read_before\" = "+shlex.quote(metadata)+" ]\n"
+    s+=("[ \"$(stat -c %s "+q+")\" -le "+str(CAP)+" ]\n"
+        "exec 3< "+q+"\n"
+        "[ \"$(stat -Lc '%d:%i:%u:%g:%a:%h:%s:%Y:%Z' /proc/self/fd/0 <&3)\" = \"$shadow_read_before\" ]\n"
+        "head -c "+str(CAP+1)+" <&3\n"
+        "[ \"$(stat -Lc '%d:%i:%u:%g:%a:%h:%s:%Y:%Z' /proc/self/fd/0 <&3)\" = \"$shadow_read_before\" ]\n"
+        "[ ! -L "+q+" ] && [ \"$(stat -c '%d:%i:%u:%g:%a:%h:%s:%Y:%Z' "+q+")\" = \"$shadow_read_before\" ]\n"
+        "exec 3<&-\n")
+    return s
+
+
+def inventory_script(binding,directory):
+    phone_path(directory)
+    q=shlex.quote(directory)
+    return environment(binding)+dirs(directory+"/item")+(
+        "[ \"$(stat -c '%u:%g' "+q+")\" = '10001:10001' ]\n"
+        "shadow_inventory_count=0\n"
+        "for shadow_inventory_file in "+q+"/* "+q+"/.[!.]* "+q+"/..?*; do\n"
+        "  [ -e \"$shadow_inventory_file\" ] || [ -L \"$shadow_inventory_file\" ] || continue\n"
+        "  shadow_inventory_count=$((shadow_inventory_count+1))\n"
+        "  [ \"$shadow_inventory_count\" -le 1024 ]\n"
+        "  [ ! -L \"$shadow_inventory_file\" ]\n"
+        "  shadow_inventory_name=${shadow_inventory_file##*/}\n"
+        "  case \"$shadow_inventory_name\" in *[!A-Za-z0-9_.-]*|'') exit 91;; esac\n"
+        "  if [ -d \"$shadow_inventory_file\" ]; then\n"
+        "    printf '%s\\tdirectory\\t-\\t-\\n' \"$shadow_inventory_name\"\n"
+        "  else\n"
+        "    [ -f \"$shadow_inventory_file\" ]\n"
+        "    [ \"$(stat -c '%u:%g:%h' \"$shadow_inventory_file\")\" = '10001:10001:1' ]\n"
+        "    shadow_inventory_before=$(stat -c '%d:%i:%u:%g:%a:%h:%s:%Y:%Z' \"$shadow_inventory_file\")\n"
+        "    shadow_inventory_hash=-\n"
+        "    case \"$shadow_inventory_name\" in *.json)\n"
+        "      [ \"$(stat -c %s \"$shadow_inventory_file\")\" -le "+str(CAP)+" ]\n"
+        "      shadow_inventory_hash=$(sha256sum \"$shadow_inventory_file\")\n"
+        "      shadow_inventory_hash=${shadow_inventory_hash%% *};;\n"
+        "    esac\n"
+        "    [ ! -L \"$shadow_inventory_file\" ]\n"
+        "    [ \"$(stat -c '%d:%i:%u:%g:%a:%h:%s:%Y:%Z' \"$shadow_inventory_file\")\" = \"$shadow_inventory_before\" ]\n"
+        "    printf '%s\\tfile\\t%s\\t%s\\n' \"$shadow_inventory_name\" \"$shadow_inventory_before\" \"$shadow_inventory_hash\"\n"
+        "  fi\n"
+        "done\n")
+
+
+def parse_inventory(raw):
+    need(type(raw) is bytes and len(raw)<=1024*1024,"bounded directory inventory")
+    entries={}
+    for line in raw.decode("ascii","strict").splitlines():
+        row=line.split("\t")
+        need(len(row)==4 and NAME.fullmatch(row[0]) and row[0] not in entries,"unique bounded inventory entry")
+        name,kind,metadata,digest=row
+        if kind=="directory":
+            need(metadata==digest=="-","directory inventory marker")
+            entries[name]=dict(kind=kind)
+            continue
+        need(kind=="file" and re.fullmatch(r"[0-9]+(?::[0-9]+){8}",metadata),"regular inventory stat")
+        values=list(map(int,metadata.split(":")))
+        need(values[2]==values[3]==UID and values[5]==1,"App owns unaliased original")
+        if name.endswith(".json"):
+            need(values[4]==600 and 0<values[6]<=CAP and SHA.fullmatch(digest),"bounded private JSON inventory")
+        else:
+            need(digest=="-","non-JSON inventory metadata only")
+        entries[name]=dict(kind=kind,metadata=metadata,bytes=values[6],sha256=digest)
+    need(len(entries)<=1024,"bounded inventory count")
+    return entries
+
+
+def identity_script(binding):
+    p=shlex.quote(binding["apk_path"])
+    return environment(binding)+(
+        "printf '%s\\n' HEPTA_SHADOW_READBACK_IDENTITY_V1\n"
+        "cat /proc/sys/kernel/random/boot_id\n"
+        "pidof "+APP+"\n"
+        "for shadow_proc_part in stat status cmdline; do\n"
+        "  head -c 8193 /proc/"+str(binding["pid"])+"/\"$shadow_proc_part\" | base64 | tr -d '\\n'\n"
+        "  printf '\\n'\n"
+        "done\n"
+        "[ -f "+p+" ] && [ ! -L "+p+" ]\n"
+        "sha256sum "+p+"\nstat -c %s "+p+"\n"
+        "[ -f files/model/runtime-config.json ] && [ ! -L files/model/runtime-config.json ]\n"
+        "sha256sum files/model/runtime-config.json\n")
+
+
+def parse_identity(raw,binding):
+    need(type(raw) is bytes and len(raw)<=65536,"bounded ordinary App identity")
+    rows=raw.splitlines()
+    need(len(rows)==9 and rows[0]==b"HEPTA_SHADOW_READBACK_IDENTITY_V1","complete identity record")
+    need(rows[1].decode()==binding["phone_boot"] and rows[2]==str(binding["pid"]).encode(),"same boot and one App process")
+    proc=[base64.b64decode(x,validate=True) for x in rows[3:6]]
+    need(max(map(len,proc))<=8192,"complete bounded proc files")
+    text=proc[0].decode("ascii","strict").strip()
+    i=text.rfind(") ")
+    need(i>0 and text.startswith(str(binding["pid"])+" ("),"current App PID")
+    fields=text[i+2:].split()
+    need(len(fields)>=20 and fields[0] not in ("Z","X","x")
+         and int(fields[19])==binding["start_ticks"],"same live App process lifetime")
+    for key,value in (("Uid",[UID]*4),("Pid",[binding["pid"]]),("Tgid",[binding["pid"]])):
+        matches=re.findall(r"(?m)^"+key+r":\s*([0-9 \t]+)$",proc[1].decode("ascii","strict"))
+        need(len(matches)==1 and list(map(int,matches[0].split()))==value,"ordinary App "+key)
+    need(proc[2].rstrip(b"\0")==APP.encode(),"ordinary App process name")
+    need(rows[6].decode()==APK+"  "+binding["apk_path"] and rows[7]==str(APK_BYTES).encode(),"same signed018 APK")
+    need(rows[8].decode()==CONFIG+"  files/model/runtime-config.json","same GPU runtime config")
+    return dict(uid=UID,pid=binding["pid"],start_ticks=binding["start_ticks"],phone_boot=binding["phone_boot"],
+                apk_sha256=APK,config_sha256=CONFIG,active_pointer_absent=True,ordinary_app_process=True)
+
+
+def lock_identity(fd,original):
+    now=LOCK.lstat()
+    opened=os.fstat(fd)
+    need(LOCK.resolve()==LOCK and stat.S_ISREG(now.st_mode) and now.st_nlink==1
+         and now.st_uid==now.st_gid==1000 and stat.S_IMODE(now.st_mode)==0o600,"canonical operation mutex")
+    need(all(getattr(original,k)==getattr(now,k)==getattr(opened,k)
+             for k in ("st_dev","st_ino","st_uid","st_gid","st_mode","st_nlink")),"operation mutex identity changed")
+
+
+def acquire_read_lock():
+    original=LOCK.lstat()
+    fd=os.open(LOCK,os.O_RDWR|os.O_NOFOLLOW)
+    try:
+        lock_identity(fd,original)
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        lock_identity(fd,original)
+        return fd,original
+    except Exception:
+        os.close(fd)
+        raise
+
+
+class Phone:
+    """Used only by ROOT's explicit collector invocation, never by qualification."""
+    def __init__(self,binding,out,fd,original):
+        self.binding=binding
+        self.out=Path(out)
+        self.fd=fd
+        self.original=original
+        self.deadline=time.monotonic()+180
+        self.commands=[]
+
+    def command(self,label,script):
+        need(re.fullmatch(r"[a-z][a-z0-9_-]{0,70}",label),"capture label")
+        lock_identity(self.fd,self.original)
+        remaining=self.deadline-time.monotonic()
+        need(remaining>0,"archival read budget elapsed; no retry")
+        outer=("set -eu\n[ \"$(getprop ro.serialno)\" = "+shlex.quote(SERIAL)+" ]\n"
+               "[ \"$(cat /proc/sys/kernel/random/boot_id)\" = "+shlex.quote(self.binding["phone_boot"])+" ]\n"
+               "exec run-as "+APP+" sh -c "+shlex.quote(script))
+        argv=ADB+["shell","-T",outer]
+        stem=self.out/"commands"/(f"{len(self.commands):03d}-"+label)
+        entry=dict(label=label,argv=argv,read_only=True,automatic_retry=False,phone_writes=0,ui_inputs=0)
+        save(stem.with_suffix(".INTENT.json"),entry)
+        self.commands.append(entry)
+        try:
+            completed=subprocess.run(argv,stdin=subprocess.DEVNULL,capture_output=True,timeout=min(25,remaining))
+            stdout,stderr,code=completed.stdout,completed.stderr,completed.returncode
+            entry["outcome_known"]=True
+        except subprocess.TimeoutExpired as error:
+            stdout,stderr,code=error.stdout or b"",error.stderr or b"",None
+            entry["outcome_known"]=False
+        entry.update(returncode=code,stdout=put(stem.with_suffix(".stdout"),stdout),
+                     stderr=put(stem.with_suffix(".stderr"),stderr))
+        save(stem.with_suffix(".RESULT.json"),entry)
+        need(code==0 and stderr==b"" and len(stdout)<=8*1024*1024,"read failed or uncertain; original attempt is not repeated")
+        lock_identity(self.fd,self.original)
+        return stdout
+
+    def identity(self,label):
+        return parse_identity(self.command(label,identity_script(self.binding)),self.binding)
+
+    def inventory(self,label,directory):
+        return parse_inventory(self.command(label,inventory_script(self.binding,directory)))
+
+    def read(self,label,path,entry=None):
+        raw=self.command(label,read_script(self.binding,path,None if entry is None else entry["metadata"]))
+        need(0<len(raw)<=CAP,"complete private JSON extent")
+        if entry is not None:
+            need(entry["kind"]=="file" and len(raw)==entry["bytes"] and sha(raw)==entry["sha256"],"original inventory SHA changed")
+        return raw

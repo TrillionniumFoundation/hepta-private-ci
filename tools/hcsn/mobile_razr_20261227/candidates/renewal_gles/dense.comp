@@ -1,0 +1,10 @@
+#version 310 es
+precision highp float; precision highp int;
+layout(local_size_x=32) in;
+layout(std430,binding=0) readonly buffer W { float w[]; };
+layout(std430,binding=1) readonly buffer X { float x[]; };
+layout(std430,binding=2) writeonly buffer Y { float y[]; };
+uniform highp int rows,cols,weightOffset,biasOffset;
+void main(){ uint r=gl_GlobalInvocationID.x;if(r>=uint(rows))return;
+highp float v=0.0;for(int j=0;j<cols;j++){ v+=w[weightOffset+int(r)*cols+j]*x[j]; }
+y[r]=v+(biasOffset<0?0.0:w[biasOffset+int(r)]); }

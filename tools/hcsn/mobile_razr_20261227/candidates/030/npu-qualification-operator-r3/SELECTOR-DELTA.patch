@@ -1,0 +1,49 @@
+--- r2/run_qualification.py
++++ r3/run_qualification.py
+@@ -7,6 +7,7 @@
+ from dual_root_contract import verify_aliases,bind_fresh_java_roots
+ from java_observation import observation
+ from accessibility_contract import snapshot,before_required,restore_after_finish
++from install_test_v3 import selections
+ 
+ def am_receipt(raw,rc):
+  text=raw.decode('utf-8','strict');rows=re.findall(r'^INSTRUMENTATION_RESULT: receipt=(.*)$',text,re.M)
+@@ -123,6 +124,7 @@
+   phone.package(PKG,'main030-before',MAIN);phone.package(TEST,'test-v3-before',TEST_SHA)
+   phone.load_observers();physical,prefs=phone.census('before')
+   service_before,service_ref=snapshot(phone,'accessibility-before');before_required(service_before);result['accessibility_before']=service_ref
++  choice=selections(phone,'selection-before');result['selection_before']=choice
+   uid,_=phone.runas('actual-uid',['id','-u']);need(uid.strip()==b'10481','same original target UID')
+   candidate=cfg['canonical_candidate'];app_candidate=cfg['dual_root']['app_candidate'];output=candidate+'/'+out.name;app_output=app_candidate+'/'+out.name
+   result.update(canonical_candidate=candidate,app_candidate=app_candidate)
+@@ -165,8 +167,11 @@
+     completion=original_exit(phone,wrapper['pid']);completion.update(native_cleanup_known=not preflight_only,probe_entry_excluded=preflight_only)
+     phone.package(PKG,'main030-after',MAIN);phone.package(TEST,'test-v3-after',TEST_SHA)
+     _,prefs_after=phone.census('post-finish',physical);need(prefs_after==prefs,'production preferences changed')
++    need(selections(phone,'selection-post-finish')==choice,'original current app selection changed')
+     result['accessibility_recovery']=restore_after_finish(phone,service_before,completion)
+     _,prefs_final=phone.census('after',physical);need(prefs_final==prefs,'production preferences changed after restore')
++    choice_after=selections(phone,'selection-after');need(choice_after==choice,'original current app selection changed after restore')
++    result.update(selection_after=choice_after,original_selection_preserved=True)
+     verify_inputs(phone,candidate,contract,'inputs-after');result['dual_root_after']=verify_aliases(phone,cfg,contract,'alias-after')
+     boot,_=phone.call('boot-after',['cat','/proc/sys/kernel/random/boot_id']);need(boot.decode().strip()==cfg['phone_boot'],'same boot after test')
+     uptime,_=phone.call('boottime-after',['cat','/proc/uptime']);need(int(decimal.Decimal(uptime.decode().split()[0])*1000000000)<deadline,'original absolute deadline expired')
+--- r2/test_owner_operator.py
++++ r3/test_owner_operator.py
+@@ -102,6 +102,7 @@
+   def census(self,*args):calls.append('census');return {},{}
+   def call(self,label,args,**kw):
+    calls.append(label)
++   if label.startswith('selection-'):return b'{"synthetic_current_selection":"Calculator"}\n',0
+    if label.startswith('boot-'):return b'synthetic-boot\n',0
+    if label.startswith('boottime-'):return b'100.00 0.0\n',0
+    if label=='am-instrument-once':
+@@ -173,7 +174,7 @@
+ def main():
+  result={'schema':'hepta.owner-operator-host-tests.v1','passed':False,'phone_operations':0,'subprocesses_launched':0,
+   'actual_numeric_or_npu_qualification':False,'synthetic_original_owners':True,'scenarios':[]}
+- folder=HERE/'owner-flow-tests-r2';folder.mkdir(mode=0o700)
++ folder=HERE/'owner-flow-tests-r3';folder.mkdir(mode=0o700)
+  try:
+   protocol();native,wrapper=numerical()
+   for scenario in ('success','transport_unknown','native_cleanup_unknown','collect_failed','numeric_failed','exit_incomplete','restore_failed'):

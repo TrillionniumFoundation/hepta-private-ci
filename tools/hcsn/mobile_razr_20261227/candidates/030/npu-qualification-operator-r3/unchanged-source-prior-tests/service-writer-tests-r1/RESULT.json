@@ -1,0 +1,94 @@
+{
+  "actual_fixture_binding": true,
+  "cases": [
+    {
+      "accepted": true,
+      "error": null,
+      "name": "restore-once",
+      "sample_labels": [
+        "accessibility-post-finish",
+        "accessibility-rebound-0",
+        "accessibility-rebound-1"
+      ],
+      "synthetic_single_component_writes": 1
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "name": "already-bound",
+      "sample_labels": [
+        "accessibility-post-finish",
+        "accessibility-rebound-0"
+      ],
+      "synthetic_single_component_writes": 0
+    },
+    {
+      "accepted": false,
+      "error": "positive cleanup or actual Java-only exclusion",
+      "name": "unknown-cleanup",
+      "sample_labels": [
+        "accessibility-post-finish"
+      ],
+      "synthetic_single_component_writes": 0
+    },
+    {
+      "accepted": false,
+      "error": "original instrumentation fully exited before restore",
+      "name": "original-still-present",
+      "sample_labels": [
+        "accessibility-post-finish"
+      ],
+      "synthetic_single_component_writes": 0
+    },
+    {
+      "accepted": false,
+      "error": "non-Hepta service changed; never overwrite",
+      "name": "other-service-changed",
+      "sample_labels": [
+        "accessibility-post-finish"
+      ],
+      "synthetic_single_component_writes": 0
+    },
+    {
+      "accepted": false,
+      "error": "settings changed before the one write",
+      "name": "settings-race",
+      "sample_labels": [
+        "accessibility-post-finish"
+      ],
+      "synthetic_single_component_writes": 0
+    },
+    {
+      "accepted": false,
+      "error": "no actual Binder rebind; no second settings write",
+      "name": "never-rebound",
+      "sample_labels": [
+        "accessibility-post-finish",
+        "accessibility-rebound-0",
+        "accessibility-rebound-1",
+        "accessibility-rebound-2",
+        "accessibility-rebound-3",
+        "accessibility-rebound-4",
+        "accessibility-rebound-5"
+      ],
+      "synthetic_single_component_writes": 1
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "name": "preflight-exclusion",
+      "sample_labels": [
+        "accessibility-post-finish",
+        "accessibility-rebound-0",
+        "accessibility-rebound-1"
+      ],
+      "synthetic_single_component_writes": 1
+    }
+  ],
+  "checks": 17,
+  "observations_and_phone_writer_synthetic": true,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.service-restoration-writer-host-tests.v1",
+  "subprocesses_launched": 0
+}

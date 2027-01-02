@@ -1,0 +1,30 @@
+--- original/LocalModelImport.java
++++ candidate/LocalModelImport.java
+@@ -67,7 +67,11 @@
+     String state(){return state;}
+     private void mainOnly(){if(Looper.myLooper()!=Looper.getMainLooper())throw new IllegalStateException("模型导入须由手机界面发起");}
+     private void publish(){listener.publish(value -> value.onLocalModelImportChanged());}
++    private static void rejectLegacyModelImport(){
++        throw new IllegalStateException("LEGACY_MODEL_IMPORT_RETIRED_HCSN_ONLY");
++    }
+     void start(String assetId,Uri uri)throws Exception{
++        rejectLegacyModelImport();
+         mainOnly();
+         if(closed||active!=null)throw new IllegalStateException("已有模型文件正在导入");
+         if(uri==null||!"content".equals(uri.getScheme()))throw new IllegalArgumentException("请选择手机文件管理器中的文件");
+@@ -76,6 +80,7 @@
+         startSelected(asset,()->source.open(uri));
+     }
+     void startStaged(String assetId)throws Exception{
++        rejectLegacyModelImport();
+         mainOnly();
+         if(closed||active!=null)throw new IllegalStateException("已有模型文件正在导入");
+         LocalModelImportAsset asset=LocalModelStagedSource.named(assetId);
+@@ -92,6 +97,7 @@
+         startSelected(asset,input,false);
+     }
+     private void startSelected(LocalModelImportAsset asset,SelectedSource input,boolean stagingCleanup)throws Exception{
++        if(!stagingCleanup)rejectLegacyModelImport();
+         HeptaAccessibilityService service=HeptaAccessibilityService.connected();
+         app.requireModelImportIdle(service);
+         LocalModelEngine.SettingsReservation lease=engine.reserveSettings(false);

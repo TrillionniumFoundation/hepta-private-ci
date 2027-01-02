@@ -1,0 +1,145 @@
+--- baseline/ordinary_task_driver027_edit1gpu.py
++++ controller/ordinary_task_driver032_functional.py
+@@ -170,14 +170,14 @@
+     return types.SimpleNamespace(PKG=PKG,put=put,encoded=encoded,reference=reference,read_reference=read_reference,
+         regular=regular,require_idle=require_idle,replay_inputs_pin=XIAOMI_REPLAY_INPUTS_PIN)
+ 
+-ACTIVATION_CONSUMER_SHA = '4b61f855d227a0b6b5205444fd07300fcdcd39d33c8c1836241b01bd84fae226'
++ACTIVATION_CONSUMER_SHA = 'beeaada77c97208b78bac51845bb6c18d4bc5226a6838b8f5a1ce263f3ac3cf8'
+ _activation_module = None
+ 
+ 
+ def activation_api():
+     global _activation_module
+     if _activation_module is None:
+-        path = Path(__file__).resolve().parent / 'ordinary_activation_consumer027.py'
++        path = Path(__file__).resolve().parent / 'ordinary_activation_consumer032_functional.py'
+         raw = regular(path)
+         need(sha(raw) == ACTIVATION_CONSUMER_SHA, 'ordinary activation consumer source changed')
+         value = types.ModuleType('hepta_ordinary_activation_pinned')
+@@ -187,14 +187,14 @@
+     return _activation_module
+ 
+ 
+-START_REFUSAL_PIN = {'bytes': 102916, 'sha256': '788220b75676da5ce89662cd47499ecb4d4323c4bbacb2558bc0781ec1116ea6'}
++START_REFUSAL_PIN = {'bytes': 102927, 'sha256': '5f56a7cf262b7b2146aecfac919e694cdf7ddc0143250a258be8b63d491f2b46'}
+ HTP316_START_PREPARATION_PIN = {'bytes': 49079, 'sha256': 'fa9da8dce903fda9e8b79d602301d89e85f1581ec6d6784b20ef2fb9f3992a28'}
+ _start_refusal_module = None
+ 
+ def start_refusal_api():
+     global _start_refusal_module
+     if _start_refusal_module is None:
+-        path = Path(__file__).resolve().parent / 'ordinary_start_refusal027_edit1gpu.py'
++        path = Path(__file__).resolve().parent / 'ordinary_start_refusal032_functional.py'
+         pin = START_REFUSAL_PIN
+         raw = regular(path,pin['bytes'])
+         need(len(raw) == pin['bytes'] and sha(raw) == pin['sha256'], 'edit1 GPU Start source changed')
+@@ -374,13 +374,13 @@
+ _npu_business_module = None
+ _npu_note_module = None
+ # Explicit successor route. None placeholders cannot authorize Phone or lock I/O.
+-CONTROLLER_PROTOCOL = 'hepta.ordinary-owned-ui.edit1gpu-027.cohort1.v1'
+-CONTROLLER_EVIDENCE_ROUTE = 'hepta.edit1gpu.jd-ctrip-cohort1-evidence-route.v1'
++CONTROLLER_PROTOCOL = 'hepta.ordinary-owned-ui.edit1gpu-032-functional.cohort1.v1'
++CONTROLLER_EVIDENCE_ROUTE = 'hepta.edit1gpu.jd-ctrip-032-functional-cohort1-evidence-route.v1'
+ HTP316_PROFILE = 'hepta-leased-stem-htp-fp32-f64-state316-notally'
+-HTP316_BUILD_BINDING = {'build_evidence': {'artifact_manifest': {'bytes': 2087, 'sha256': '507eb77856deeb1cf47a7df6d67f7502a3b3a96fd4c159f1163258081d3ae1d7'}, 'build_identity': {'bytes': 156859, 'sha256': 'ffceb3c7152b6055af6b04f309c2b2fc6817c1c58b5ea818decf34a1d9113f50'}, 'jni': {'bytes': 229560, 'sha256': '5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca'}, 'jni_qnn_payloads': {'bytes': 2690, 'sha256': '05f3325230a1e2096c1c57a8cc7e57494172dc06767e34728ea8874aff1e820f'}, 'native_build_complete': {'bytes': 1256, 'sha256': 'f41cbc39c8de403750e19588872e6d1d4502898e5a744b42b2ac12add8fb961a'}, 'signed_apk_payloads': {'bytes': 8238, 'sha256': 'e11d6f527708b7edc3370d53fd790b0e68a0a4abdbf6126af85fb37f7ee575a9'}, 'unsigned_apk_payloads': {'bytes': 8238, 'sha256': 'e11d6f527708b7edc3370d53fd790b0e68a0a4abdbf6126af85fb37f7ee575a9'}, 'unsigned_build_complete': {'bytes': 1058, 'sha256': '1e3754b4a43a5cbf84153dda317047526fc33cfc8566abc25532b077f7bba56f'}, 'unsigned_build_result': {'bytes': 219661, 'sha256': 'b66c2aa1f758ba786d3d820358bf2a02ab36eb09a814a17b1ae9848758350736'}}, 'business_success_claimed': False, 'controller_evidence_route': 'hepta.htp316.controller-evidence-route.v1', 'controller_protocol': 'hepta.ordinary-owned-ui.htp316-027.v1', 'deployment': {'apk_sha256': '7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50', 'app_uid': 10481, 'artifact_manifest_sha256': '507eb77856deeb1cf47a7df6d67f7502a3b3a96fd4c159f1163258081d3ae1d7', 'jni_sha256': '5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca', 'process_name': 'org.trillionnium.hepta.local'}, 'installation_observed': False, 'model_payloads': {'leased-stem-java-f64.bin': {'bytes': 151768, 'sha256': '101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6'}, 'phone-readout-edited.f32le': {'bytes': 7952, 'sha256': '936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929'}}, 'phone_execution_observed': False, 'product': {'apk': {'bytes': 110207648, 'sha256': '7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50'}, 'package': 'org.trillionnium.hepta.local', 'version_code': 568766027, 'version_name': '0.568766027.0-hcsn-local-bg'}, 'schema': 'hepta.027-htp316-controller-product-binding.v1', 'signature_verification': {'apk_sha256': '7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50', 'exit_code': 0, 'stderr': {'bytes': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, 'stdout': {'bytes': 969, 'sha256': 'b659b045920b36231d53cc2391b47a753401c5a91f8088862c8a47c405563b53'}, 'timed_out': False, 'tool': {'bytes': 1034092, 'sha256': 'eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a'}}, 'source_requirements': {'java_source_manifest': {'bytes': 14912, 'sha256': 'f8f37b14ed4f8d53b8df05a64824553cd37c1300ac50cdafad5e7375d9becd42'}, 'proposal': {'bytes': 40506, 'sha256': '113d0462d7e63299eb06148884c394437e7912095db4a58eeb7012d306422286'}}}
+-HTP316_BUILD_BINDING_SHA256 = '40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835'
+-HTP316_PRODUCT_BINDING = {'version_code': 568766027, 'version_name': '0.568766027.0-hcsn-local-bg', 'apk_sha256': '7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50'}
+-HTP316_SUPPORT_PIN = {'bytes': 9601, 'sha256': 'a6ea7eccd0ab6d5178429db71552f427d4a510bc758df422ad65f7e7d31f2138'}
++HTP316_BUILD_BINDING = {'build_evidence': {'artifact_manifest': {'bytes': 2087, 'sha256': '507eb77856deeb1cf47a7df6d67f7502a3b3a96fd4c159f1163258081d3ae1d7'}, 'build_identity': {'bytes': 205325, 'sha256': 'e4697184503a96951c73a56a8c9f83dcfb4538ef78a322fd77d75a2b4d899dcc'}, 'jni': {'bytes': 229560, 'sha256': '5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca'}, 'jni_qnn_payloads': {'bytes': 2690, 'sha256': '05f3325230a1e2096c1c57a8cc7e57494172dc06767e34728ea8874aff1e820f'}, 'native_build_complete': {'bytes': 1256, 'sha256': 'f41cbc39c8de403750e19588872e6d1d4502898e5a744b42b2ac12add8fb961a'}, 'signed_apk_payloads': {'bytes': 8238, 'sha256': 'a5de48fee2f560ac659f4203e5fb32e5a72a631e73d627b58c32db236c489b6a'}, 'unsigned_apk_payloads': {'bytes': 8238, 'sha256': 'a5de48fee2f560ac659f4203e5fb32e5a72a631e73d627b58c32db236c489b6a'}, 'unsigned_build_complete': {'bytes': 978, 'sha256': '094d007a401215472d8def821447dce5152dcb502b9fa205f01c4c1e201d2d7d'}, 'unsigned_build_result': {'bytes': 219125, 'sha256': '96a5faec3b08391f974b9a28857e6404b9963b0da70007da6b1d1ed13dfd0350'}}, 'business_success_claimed': False, 'controller_evidence_route': 'hepta.htp316.controller-evidence-route.v1', 'controller_protocol': 'hepta.ordinary-owned-ui.htp316-032-functional.cohort1.v1', 'deployment': {'apk_sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905', 'app_uid': 10481, 'artifact_manifest_sha256': '507eb77856deeb1cf47a7df6d67f7502a3b3a96fd4c159f1163258081d3ae1d7', 'jni_sha256': '5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca', 'process_name': 'org.trillionnium.hepta.local'}, 'installation_observed': False, 'model_payloads': {'leased-stem-java-f64.bin': {'bytes': 151768, 'sha256': '101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6'}, 'phone-readout-edited.f32le': {'bytes': 7952, 'sha256': '936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929'}}, 'phone_execution_observed': False, 'product': {'package': 'org.trillionnium.hepta.local', 'version_code': 568766032, 'version_name': '0.568766032.0-hcsn-local-bg', 'apk': {'bytes': 110232224, 'sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}}, 'schema': 'hepta.032-functional-controller-product-binding.v1', 'signature_verification': {'stdout': {'bytes': 969, 'sha256': 'b659b045920b36231d53cc2391b47a753401c5a91f8088862c8a47c405563b53'}, 'stderr': {'bytes': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, 'exit_code': 0, 'timed_out': False, 'apk_sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905', 'tool': {'bytes': 1034092, 'sha256': 'eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a'}}, 'source_requirements': {'java_source_manifest': {'bytes': 14912, 'sha256': 'f8f37b14ed4f8d53b8df05a64824553cd37c1300ac50cdafad5e7375d9becd42'}, 'proposal': {'bytes': 40506, 'sha256': '113d0462d7e63299eb06148884c394437e7912095db4a58eeb7012d306422286'}}, 'functional_successor': {'schema': 'hepta.032-functional-native-inheritance.v1', 'parent_native_product': {'apk': {'bytes': 110207648, 'sha256': '7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50'}, 'package': 'org.trillionnium.hepta.local', 'version_code': 568766027, 'version_name': '0.568766027.0-hcsn-local-bg'}, 'parent_binding_sha256': '40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835', 'parent028_apk': {'bytes': 110207648, 'sha256': 'dd2848d9c394215dfc5b36f700cd287d63047f77d4f6b2959fbffd125a15d6c8'}, 'parent029_apk': {'bytes': 110207648, 'sha256': '6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'}, 'parent030_apk': {'bytes': 110211744, 'sha256': 'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'}, 'build_parent031_apk': {'bytes': 110215840, 'sha256': 'bfae992185e38318809f70cf5a29f9c5eefe6339e4ca6df7c204858a8da7f6da'}, 'native_build_evidence_is_inherited': True, 'proof': {'schema': 'hepta.functional032.readonly-successor-proof.v1', 'passed': True, 'product': {'package': 'org.trillionnium.hepta.local', 'version_code': 568766032, 'version_name': '0.568766032.0-hcsn-local-bg', 'apk': {'bytes': 110232224, 'sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}}, 'actual_refs': {'build_result': {'bytes': 219125, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/BUILD-RESULT.json', 'sha256': '96a5faec3b08391f974b9a28857e6404b9963b0da70007da6b1d1ed13dfd0350'}, 'sign_result': {'bytes': 4178, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/sign-r1/RESULT.json', 'sha256': '325629b120aad81592f81e387b901980736344820bf144d2fcee8a575f2453cc'}, 'signing_input': {'bytes': 10009, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/SIGNING-INPUT.json', 'sha256': '35767c1cc234efaedb05a0397f587c41b2f7d3fc76eb19b2fd0f84d75e2bf07d'}, 'signed_apk': {'bytes': 110232224, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/sign-r1/hepta-local-0.568766032.0-hcsn-local-bg.apk', 'sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}, 'functional_verification': {'bytes': 229700, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/verify-r1/VERIFICATION.json', 'sha256': '9ed8f255d38b0014215c48badb392e6f14d16b3ce9fc21d89f454f441c321be4'}, 'compiled_jar': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar', 'bytes': 8368658, 'sha256': '185f8321ce35b252e9f5163237f61330c987753ce71f7c282b68a1efc0e97378'}, 'production_dex': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/dex/classes.dex', 'bytes': 8899632, 'sha256': '9808f9e2c1376f8ff0f8e8bc7a1088927cf00a6220e43683baf53f955994d6ee'}, 'class_delta': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/CLASS-DELTA.json', 'bytes': 6000, 'sha256': 'f0509a8ab5e737cfadbceba6ee876a856914364226e4fd85012d6631cf187ac1'}, 'class_abi_closure': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/CLASS-ABI-CLOSURE.json', 'bytes': 231123, 'sha256': '645f6cf236ab06df9cb8e8fc669b1126aca6ba082a28896bf546207aae888131'}, 'dex_hia_closure': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/DEX-HIA-CLOSURE.json', 'bytes': 1488, 'sha256': '46807f1742f5a268162f70c3126afdbc469096ace9cbd2f9b13882ffabc6c880'}, 'json_abi_jar': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/JSON-ABI-JAR.json', 'bytes': 5782449, 'sha256': '811c6beea36e548ae7a326d60c5034a935512b680d25d8d18df8635ca2284c16'}, 'json_abi_apk': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/JSON-ABI-APK.json', 'bytes': 5803512, 'sha256': 'b903cb7fc9996bbd2bcd5c18c7008ed4b21fe102032e87d7895f8112ee60a04e'}, 'apk_payload_delta': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/APK-PAYLOAD-DELTA.json', 'bytes': 1383, 'sha256': '24555d29696108f0773fa99a827a131b5aaca02cf3bff00c24a673da49d32baa'}, 'manifest_source': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/AndroidManifest.xml', 'bytes': 4894, 'sha256': '6ccfd242fe922372661c058ee78b8d9166822d676dd8bb0ceea9475f2b97e614'}, 'parent031_proof': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/PARENT031-PROOF.json', 'bytes': 16348, 'sha256': '1c2451a7fa7998ccd50cab19ef8d1d46a2b4f8b40cbe462e7f07c1b0801e7abf'}, 'functional_delivery': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/FUNCTIONAL-DELIVERY.json', 'bytes': 8288, 'sha256': '0956db319a23b37dd910c26ad9db338802561b84802a04a675dd1af034735883'}, 'functional_method_proof': {'path': '/home/qq/hepta-razr-d1b5e200-readonly032-combined-r1/merge-r1/DELIVERY.json', 'bytes': 19024, 'sha256': '7c83228fc9ea884d17cf62d1c84ac7cb3d4f0dc2f7cd64e34f71ced25e945993'}, 'functional_host_regression': {'path': '/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/RESULT.json', 'bytes': 14335, 'sha256': 'fb9034abf9aded9c035b2dd02d19480020230c68ab2c968eb8831822acf9c718'}, 'method_delta': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/verify-r1/METHOD-DELTA.json', 'bytes': 11755, 'sha256': '37b3f3d853f0d672da192f95ac9dd5b2245bdf495d41b16c90e3acbe0cebf29d'}, 'build_complete': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/BUILD-COMPLETE.json', 'bytes': 978, 'sha256': '094d007a401215472d8def821447dce5152dcb502b9fa205f01c4c1e201d2d7d'}, 'verification_complete': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/verify-r1/VERIFICATION-COMPLETE.json', 'bytes': 772, 'sha256': 'a6a40407e5a059a84a69a58e7a51cdb85eb336d3ec9a9e7318c5bcb93910ffcb'}}, 'unsigned_apk_ref': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-local-0.568766032.0-hcsn-local-bg-unsigned.apk', 'bytes': 110218281, 'sha256': 'bf0150d4c6ea22545de0760790fba5e8f8872a4aad8f8dfa88417e45ac656f14'}, 'build_identity_pin': {'entry': 'assets/hepta-build-identity.json', 'bytes': 205325, 'sha256': 'e4697184503a96951c73a56a8c9f83dcfb4538ef78a322fd77d75a2b4d899dcc'}, 'payload_manifest_pin': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/APK-PAYLOAD.json', 'bytes': 8238, 'sha256': 'a5de48fee2f560ac659f4203e5fb32e5a72a631e73d627b58c32db236c489b6a'}, 'signature_metadata_entries': ['META-INF/HEPTA-LO.RSA', 'META-INF/HEPTA-LO.SF', 'META-INF/MANIFEST.MF'], 'signature_verification': {'evidence_source': 'actual_passed_functional032_signer_signed-certificate_command', 'new_verification_invocation': False, 'sign_result_ref': {'bytes': 4178, 'path': '/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/sign-r1/RESULT.json', 'sha256': '325629b120aad81592f81e387b901980736344820bf144d2fcee8a575f2453cc'}, 'tool': {'path': '/home/qq/hepta-razr-final-e20-20261229/release568766013-r1/tools/apksigner.jar', 'bytes': 1034092, 'sha256': 'eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a'}, 'java': {'path': '/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java', 'bytes': 16320, 'sha256': 'c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f'}, 'stdout': {'bytes': 969, 'sha256': 'b659b045920b36231d53cc2391b47a753401c5a91f8088862c8a47c405563b53'}, 'stderr': {'bytes': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, 'exit_code': 0, 'timed_out': False, 'certificate_sha256': '202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5', 'apk_sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}, 'functional_scope': {'scope': 'FUNCTIONAL_EXPLICIT_READONLY_CUSTODY_AND_ERROR_EVIDENCE', 'changed_classes': ['org/trillionnium/hepta/background/BackgroundDisplayBroker.class', 'org/trillionnium/hepta/background/ProfileDisplayCustody.class', 'org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.class', 'org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.class', 'org/trillionnium/hepta/local/ExplicitReadOnlySession$Run.class', 'org/trillionnium/hepta/local/ExplicitReadOnlySession.class'], 'changed_class_entries': 6, 'added_classes': ['org/trillionnium/hepta/background/BackgroundDisplayBroker$ExplicitUnlaunchedProbe032.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$1.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$ApiEntry.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Probe.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State.class', 'org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup.class', 'org/trillionnium/hepta/background/RetainedProfileCleanupAttempt$ExplicitUnlaunchedWork032.class', 'org/trillionnium/hepta/local/ExplicitReadOnlyErrorEvidence.class'], 'added_class_entries': 9, 'removed_class_entries': 0, 'unchanged_class_entries': 2824, 'modified_existing_methods': 11, 'added_methods': 28, 'unchanged_existing_methods': 367, 'new_class_method_count': 65, 'main028_class_preserved': True, 'main028_sha256': '685bb49fe960db60db9e9dd3134ea476ddc6c46b94a73cdd22efc756ccc4dd16', 'prepared_input_overlays_preserved': True, 'prepared_input_overlay_count': 8, 'strict_abi_or_accessor_exemptions': 0, 'changed_payload_entries': ['AndroidManifest.xml', 'assets/hepta-build-identity.json', 'classes.dex'], 'unchanged_payload_entries': 51, 'added_payload_entries': 0, 'removed_payload_entries': 0, 'signed_unsigned_payloads_equal': True, 'compiled_manifest_only_version_changed': True, 'model_weights_and_native_payloads_unchanged': True, 'old029_async_scope_preserved': True, 'old030_monitor_completion_preserved': True, 'old031_current_history_preserved': True, 'original_deadlines_and_watchdogs_preserved': True, 'old_phone_owner_resolved': False, 'business_phone_qualified': False, 'phone_qualification_inherited_as_new_pass': False, 'new_model_or_HIA_capability_claimed': False}, 'source_refs': {'contract': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-r1/product032_contract.py', 'bytes': 16102, 'sha256': 'f19a00a65a20d968c0fd613918da376d72042560cdff745b3ff0a035ccf8960c'}, 'packager': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-r1/package032.py', 'bytes': 14041, 'sha256': '2ca28c12f629aa325a0086c1b2dd06927e83a428f8ac6e5612101de0a70c89d6'}, 'verifier': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-verifier-r1/verify_package032.py', 'bytes': 19530, 'sha256': '0facc77ab1636217d64db7d11b9cdb0ad3dd87edbe1e35f307b8c2e83802115c'}, 'signer': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/sign_hcsn_candidate032.py', 'bytes': 13589, 'sha256': '23a511498fcb1671a674975364da9a5b4b0eb041a9e7ab10808f0fb6d93ed3d4'}, 'preparer': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/prepare_signing032.py', 'bytes': 6606, 'sha256': '07edf28c681f2d771934d6e0c172fee36190b9c4bb0411df4e51b21995b1bf24'}}, 'verification_source': {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-gate-r1/controller_factory_functional_gate032.py', 'bytes': 15299, 'sha256': '48a64aebf3768298248e8fde05254e859ce2444165345348894a77183889c2b2'}, 'phone_operations': 0, 'controller_created': False, 'new_signer_invocations': 0, 'new_semantic_inspector_invocations': 0, 'private_key_or_credential_files_read': False, 'current_phone_idle_verified': False, 'installer_original_live_idle_guards_required': True, 'instrumentation_unknown_cleanup_latch_must_be_absent_before_phone_mutation': True, 'all_observed_inputs_unchanged': True}}}
++HTP316_BUILD_BINDING_SHA256 = 'ec2b4c260bbacab5047edbeb75c73b9d1c3a64fa31a7f6f649831106d64ff07f'
++HTP316_PRODUCT_BINDING = {'version_code': 568766032, 'version_name': '0.568766032.0-hcsn-local-bg', 'apk_sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}
++HTP316_SUPPORT_PIN = {'bytes': 13003, 'sha256': 'f453934650a84716d36c87895e3114cfedd4cdae1a0a6a52e9411ecdd7c01f39'}
+ HTP316_ROUTE_PIN = {'bytes': 3458, 'sha256': '5fa51f4d908fcb1f966f04fe6910e8ac47a0c5c1acf2827eedb6cc79bf564d37'}
+ HTP316_PAYLOAD_PINS = {'leased-stem-java-f64.bin': {'bytes': 151768, 'sha256': '101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6'}, 'phone-readout-edited.f32le': {'bytes': 7952, 'sha256': '936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929'}}
+ _htp316_support_module = None
+@@ -390,13 +390,13 @@
+ _htp316_note_configured = False
+ 
+ 
+-EDIT1GPU_SCOPE_PIN = {'bytes': 6484, 'sha256': '4706c954a36a8b7171037ce4379898221444e8d317628d42f2e8e1467445edbf'}
++EDIT1GPU_SCOPE_PIN = {'bytes': 6510, 'sha256': '10f2bb3f3c6f9ad0260377d102df1cd804d92bc4135b2412c3bebc7e22f3a243'}
+ _edit1gpu_scope_module = None
+ 
+ def edit1gpu_scope_api():
+     global _edit1gpu_scope_module
+     if _edit1gpu_scope_module is None:
+-        path = Path(__file__).resolve().parent / 'edit1gpu027_scope.py'
++        path = Path(__file__).resolve().parent / 'edit1gpu032_functional_scope.py'
+         pin = EDIT1GPU_SCOPE_PIN
+         raw = regular(path,pin['bytes'])
+         need(len(raw) == pin['bytes'] and sha(raw) == pin['sha256'], 'edit1 GPU scope source changed')
+@@ -414,7 +414,7 @@
+ def htp316_support_api():
+     global _htp316_support_module
+     if _htp316_support_module is None:
+-        path = Path(__file__).resolve().parent / 'htp316_controller_support.py'
++        path = Path(__file__).resolve().parent / 'htp316_controller_support032_functional.py'
+         pin = HTP316_SUPPORT_PIN
+         raw = regular(path, pin['bytes'])
+         need(len(raw) == pin['bytes'] and sha(raw) == pin['sha256'], '027 controller support source changed')
+@@ -1049,6 +1049,17 @@
+     return completed
+ 
+ 
++INSTRUMENTATION_UNKNOWN_CLEANUP = Path('/home/qq/hepta-razr-d1b5e200-npu-groups-r1/INSTRUMENTATION-UNKNOWN-CLEANUP.json')
++
++
++def require_instrumentation_cleanup_known():
++    try:
++        INSTRUMENTATION_UNKNOWN_CLEANUP.lstat()
++    except FileNotFoundError:
++        return
++    raise RuntimeError('INSTRUMENTATION_UNKNOWN_CLEANUP_HARD_LOCK')
++
++
+ class Phone:
+     def __init__(self, out, fd, state):
+         self.out, self.fd, self.state = out, fd, state
+@@ -1061,6 +1072,7 @@
+         (out / 'commands').mkdir(mode=0o700)
+ 
+     def lock_check(self):
++        require_instrumentation_cleanup_known()
+         a, b = LOCK.lstat(), os.fstat(self.fd)
+         need(stat.S_ISREG(a.st_mode) and a.st_nlink == 1 and a.st_uid == a.st_gid == 1000
+              and stat.S_IMODE(a.st_mode) == 0o600 and
+@@ -4296,7 +4308,7 @@
+             MAINCLASS + ' ' + state['remote'] + ' >' + state['remote'] + '/helper.log 2>&1 </dev/null &')
+ 
+ 
+-_PRECREATE_BUSY_GUARD = {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/deps/admission/CURRENT_DOMAIN_GUARD.py', 'bytes': 29368, 'sha256': 'fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502'}
++_PRECREATE_BUSY_GUARD = {'path': '/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/runtime-base-r1/controller/deps/admission/CURRENT_DOMAIN_GUARD.py', 'bytes': 29368, 'sha256': 'fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502'}
+ 
+ def precreate_busy_domain_census(phone, state, out, before):
+     need(phone.state is state and phone.outer_display is None
+@@ -5764,7 +5776,7 @@
+     args = parser.parse_args()
+     htp316_require_build()  # Before any protocol, session, lock or Phone operation.
+     if args.command == 'create':
+-        need(args.ordinary_main_vd is True, '027 edit1 GPU requires a new ordinary Main virtual display')
++        need(args.ordinary_main_vd is True, '032 functional edit1 GPU requires a new ordinary Main virtual display')
+     need(args.note_target_set is None or (args.command == 'create'
+          and args.selection_mode == 'general' and args.target_user == 10
+          and args.target_package in NOTE_TARGET_PACKAGES
+@@ -5797,8 +5809,8 @@
+             need(args.target_user == 10 and type(args.expected_profile) is str and args.expected_profile
+                  and args.expected_compute in ('gpu', 'npu'),
+                  'general create requires work-profile10 and exact expected local profile/compute')
+-        need(type(args.version_code) is int and args.version_code == 568766027, 'exact explicit 027 product version required')
+-        need(type(args.version_name) is str and re.fullmatch('0\\.568766027\\.0\\-hcsn\\-local\\-bg', args.version_name),
++        need(type(args.version_code) is int and args.version_code == 568766032, 'exact explicit 032 functional product version required')
++        need(type(args.version_name) is str and re.fullmatch('0\\.568766032\\.0\\-hcsn\\-local\\-bg', args.version_name),
+              'explicit expected version name required')
+         need(type(args.apk_sha256) is str and re.fullmatch('[0-9a-f]{64}', args.apk_sha256), 'explicit installed APK SHA required')
+         activation_api().require_product({'apk_sha256': args.apk_sha256, 'version_code': args.version_code,
+@@ -5848,7 +5860,7 @@
+             put(out / 'STATE-LOADED.json', raw)
+             state = json.loads(raw)
+             need(state.get('schema') == SCHEMA and type(state.get('version_code')) is int and state['version_code'] >= 150
+-                 and type(state.get('version_name')) is str and re.fullmatch('0\\.568766027\\.0\\-hcsn\\-local\\-bg', state['version_name'])
++                 and type(state.get('version_name')) is str and re.fullmatch('0\\.568766032\\.0\\-hcsn\\-local\\-bg', state['version_name'])
+                  and re.fullmatch('[0-9a-f]{64}', str(state.get('apk_sha256')))
+                  and type(state.get('instruction')) is str and sha(state['instruction'].encode()) == state.get('instruction_sha256'),
+                  'state is not this explicit ordinary instruction')

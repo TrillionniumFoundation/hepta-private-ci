@@ -1,0 +1,90 @@
+{
+  "actual_factory_completed": false,
+  "conclusion": "No definite producer-field or signature CLI mismatch found in the reviewed factory and observed r3 interface. Final source-pin closure and actual signed/installed product execution remain pending.",
+  "controller_executed": false,
+  "existing_tests_rerun": false,
+  "final_android_source_pins_checked": false,
+  "findings": [
+    {
+      "claim": "Closed input, exact source literals and colocated generator/binder/support/fragment/adapter are checked before output creation. Historical normal install result and unsigned build are joined through exact references.",
+      "source_functions": [
+        "source_closure",
+        "preflight"
+      ]
+    },
+    {
+      "claim": "The installer verifier retains its prior reviewed historical scope; current phone state and subsequent runtime guards are not inferred by this factory.",
+      "source_functions": [
+        "preflight"
+      ]
+    },
+    {
+      "boundary": "Current r3 bytes were read for interface compatibility only; final Android source pins remain pending.",
+      "claim": "The factory rejects historical direct-executable apksigner use. Current r3 source exposes the Java/JAR adapter arguments and emits the same builder, signed_apk, binding, result and completion fields consumed by create.",
+      "source_functions": [
+        "source_closure",
+        "create"
+      ]
+    },
+    {
+      "claim": "Each child executes only pinned source bytes via Python -I -B; inputs are rechecked before and after. Binder completion is joined to the installed APK and exact binder bytes. Generator must be bound, complete, non-device, and preserve original controller status.",
+      "source_functions": [
+        "HostRun.command",
+        "create"
+      ]
+    },
+    {
+      "claim": "Generated output files must be unique and inside the fresh runtime tree, exact bytes are reread, and the controller entry must be included. Only after the final input recheck is the completion marker written.",
+      "source_functions": [
+        "create"
+      ]
+    },
+    {
+      "boundary": "The six checks are not an end-to-end real-product factory run.",
+      "claim": "Read the existing six-check HOST result without rerunning it. Its scope explicitly excludes actual signed APK, install, Android and controller execution."
+    }
+  ],
+  "installation_operations": 0,
+  "phone_operations": 0,
+  "production_sources_modified": false,
+  "reviewed_factory": {
+    "bytes": 15635,
+    "path": "continuation028/hcsn-candidate-r1/controller027-factory-r1/factory027.py",
+    "sha256": "bc66d6e5d40ea5520d7563570503de67689c1019381a487e42460041de86634d"
+  },
+  "schema": "hepta.027-controller-factory-independent-source-review.v1",
+  "scope": "SOURCE_ONLY_AND_EXISTING_HOST_RECORD_READBACK",
+  "signing_operations": 0,
+  "sources_and_existing_record": [
+    {
+      "bytes": 15635,
+      "path": "continuation028/hcsn-candidate-r1/controller027-factory-r1/factory027.py",
+      "sha256": "bc66d6e5d40ea5520d7563570503de67689c1019381a487e42460041de86634d"
+    },
+    {
+      "bytes": 10496,
+      "path": "continuation028/hcsn-candidate-r1/controller027-factory-r1/validate_install027.py",
+      "sha256": "636dd315d5e30fd3ca3d03e4ec09429cfa6df69fb3ce819fd18371fc12b5ddbd"
+    },
+    {
+      "bytes": 1637,
+      "path": "continuation028/hcsn-candidate-r1/controller027-factory-r1/signature_jar027.py",
+      "sha256": "5749d18530c34efd5ea65efcddb9bb3f36b4ea267382fd7f9312156b44399941"
+    },
+    {
+      "bytes": 16899,
+      "path": "continuation028/hcsn-candidate-r1/controller027-r3/bind_product027.py",
+      "sha256": "c69e569d9c1028284bb3c90f22b5627cf5f3b9d4c96366b7de9d4050c7bc8093"
+    },
+    {
+      "bytes": 30292,
+      "path": "continuation028/hcsn-candidate-r1/controller027-r2/generate_controller027.py",
+      "sha256": "2194bb79472110ef7efdacbd15693df51ab6deb239ef9cbac52bd571e8cd9155"
+    },
+    {
+      "bytes": 12216,
+      "path": "continuation028/hcsn-candidate-r1/controller027-factory-r1/qualification-a1/checks/RESULT.json",
+      "sha256": "0d8126c9dc1452b853a996555859ddd33405b5a6feb4785f967ee17c063648c1"
+    }
+  ]
+}

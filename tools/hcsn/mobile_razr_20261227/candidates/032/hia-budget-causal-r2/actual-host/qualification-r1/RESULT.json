@@ -1,0 +1,448 @@
+{
+  "schema": "hepta.android.hia-budget-causal-host.v1",
+  "passed": true,
+  "commands": [
+    {
+      "label": "budget-abi-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/tests-r2/test_budget_abi.py",
+        "--root",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2",
+        "--output",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/ABI-RESULT.json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/budget-abi-tests.stdout",
+        "bytes": 74,
+        "sha256": "8b155744534ad209e96f1556fe036385670aa88095aa744a145087196e0ae7ba"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/budget-abi-tests.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "prepare-A",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/source-r2/execute_hia_budget.py",
+        "--formal-root",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/formal-d5d9b688",
+        "--source",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/fixtures-r2/A.hia",
+        "--request",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/fixtures-r2/BUDGET-REQUEST.json",
+        "--output",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/prepare-A.stdout",
+        "bytes": 247,
+        "sha256": "dd39ee036f4dd88abb81b4fe1faeeb92cc066695ac1897e3494fb6ee78809c60"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/prepare-A.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "javac-A",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/classes",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/source-r2/java/org/trillionnium/hepta/local/HiaBoundOwnerAdmission.java",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared/HiaCompiledOwnerBinding.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/javac-A.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/javac-A.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-probe",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/classes:/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/test-classes",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/tests-r2/java/org/trillionnium/hepta/local/HiaBudgetConsumerProbe.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/compile-probe.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/compile-probe.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "actual032-consumer-A",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/test-classes:/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/classes:/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.local.HiaBudgetConsumerProbe",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-A.stdout",
+        "bytes": 403,
+        "sha256": "7aeb1724ce02720339c900c91c0725cdb59bf3c61f2d53428fea826c4bed3868"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-A.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "prepare-B",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/source-r2/execute_hia_budget.py",
+        "--formal-root",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/formal-d5d9b688",
+        "--source",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/fixtures-r2/B.hia",
+        "--request",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/fixtures-r2/BUDGET-REQUEST.json",
+        "--output",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/prepare-B.stdout",
+        "bytes": 248,
+        "sha256": "5a4cd0cdc44390e2670cdbd7d00a2f3e568d8f3daa9522d771a8a2e3437f13c7"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/prepare-B.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "javac-B",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/classes",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/source-r2/java/org/trillionnium/hepta/local/HiaBoundOwnerAdmission.java",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared/HiaCompiledOwnerBinding.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/javac-B.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/javac-B.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "actual032-consumer-B",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/test-classes:/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/classes:/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.local.HiaBudgetConsumerProbe",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-B.stdout",
+        "bytes": 404,
+        "sha256": "73b600708df54379785649577b70562b91a3f5b24624b3fcf6afae163ac70693"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-B.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "prepare-C",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/source-r2/execute_hia_budget.py",
+        "--formal-root",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/formal-d5d9b688",
+        "--source",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/fixtures-r2/C.hia",
+        "--request",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/fixtures-r2/BUDGET-REQUEST.json",
+        "--output",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/prepare-C.stdout",
+        "bytes": 247,
+        "sha256": "dd39ee036f4dd88abb81b4fe1faeeb92cc066695ac1897e3494fb6ee78809c60"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/prepare-C.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "javac-C",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/classes",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/source-r2/java/org/trillionnium/hepta/local/HiaBoundOwnerAdmission.java",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared/HiaCompiledOwnerBinding.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/javac-C.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/javac-C.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "actual032-consumer-C",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/test-classes:/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/classes:/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.local.HiaBudgetConsumerProbe",
+        "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-C.stdout",
+        "bytes": 403,
+        "sha256": "7aeb1724ce02720339c900c91c0725cdb59bf3c61f2d53428fea826c4bed3868"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-C.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "phone_calls": 0,
+  "apk_builds": 0,
+  "handoffs": 0,
+  "model_inference": false,
+  "android_native_execution": false,
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar",
+      "bytes": 8368658,
+      "sha256": "185f8321ce35b252e9f5163237f61330c987753ce71f7c282b68a1efc0e97378"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+      "bytes": 27768026,
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+      "bytes": 16368,
+      "sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "bytes": 16320,
+      "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+    }
+  ],
+  "cases": {
+    "A": {
+      "source": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared/program.hia",
+        "bytes": 218,
+        "sha256": "a19cc5a7711e53a77f82a90e16dba120995ff1cc8f383ef285dccecfda83bfbb"
+      },
+      "binding": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared/BINDING.json",
+        "bytes": 3823,
+        "sha256": "8ff88e04eb1f3dce2c03c4b21ea17c57c5394061e4759116e172630d54d949ee"
+      },
+      "execution": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared/CORE-EXECUTION.json",
+        "bytes": 950,
+        "sha256": "b3043f1a2158dc08cccf3f6c8d01634dab02cace931f96b3c8f92cc11d49d1f5"
+      },
+      "execution_value": 0,
+      "core_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+      "actual_consumer": {
+        "passed": true,
+        "budget_id": "standard_5m_20r",
+        "ttl_ms": 300000,
+        "max_rounds": 20,
+        "intent_sha256": "24101199571428229daebdcd7d081e622b372a9f90911ac86c9ada0491bebfde",
+        "owner_sha256": "20c68fc501628d25a441fa9f70883510d7487af0690823fe3b21015f4f26b383",
+        "authorization_sha256": "3eb591181341962810e2589aae55e245befd56295afe9878e19a753cf326458d",
+        "consumer": "hepta.general-app-intent.v2",
+        "phone_calls": 0,
+        "handoffs": 0
+      },
+      "actual_consumer_stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-A.stdout",
+        "bytes": 403,
+        "sha256": "7aeb1724ce02720339c900c91c0725cdb59bf3c61f2d53428fea826c4bed3868"
+      },
+      "generated_binding": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/A/prepared/HiaCompiledOwnerBinding.java",
+        "bytes": 1063,
+        "sha256": "1bc94f684500897c3a86704ccb8b5883ce136b24a7736731d582b5f8bef55ce6"
+      }
+    },
+    "B": {
+      "source": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared/program.hia",
+        "bytes": 218,
+        "sha256": "561fef624ed3b43a9538862313993455a60e5ad89993478665e72b81840e444f"
+      },
+      "binding": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared/BINDING.json",
+        "bytes": 3825,
+        "sha256": "017023f589b0453668a9844f3158744fa1ae8aff5d097f3b3dd537983c6abe5e"
+      },
+      "execution": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared/CORE-EXECUTION.json",
+        "bytes": 950,
+        "sha256": "136690cafcd4523d969f8db91e854294dd6c5d412e02e6007c18f11f034e7922"
+      },
+      "execution_value": 1,
+      "core_sha256": "45125685a294d7b4fac0e38ef504c2e6edc2c17818df01600fcc74592aba9842",
+      "actual_consumer": {
+        "passed": true,
+        "budget_id": "extended_10m_40r",
+        "ttl_ms": 600000,
+        "max_rounds": 40,
+        "intent_sha256": "6cc5b8e9eb7b7b52d37260acde8be45c1cf0577137d16704027a65daf4a30504",
+        "owner_sha256": "20c68fc501628d25a441fa9f70883510d7487af0690823fe3b21015f4f26b383",
+        "authorization_sha256": "3eb591181341962810e2589aae55e245befd56295afe9878e19a753cf326458d",
+        "consumer": "hepta.general-app-intent.v2",
+        "phone_calls": 0,
+        "handoffs": 0
+      },
+      "actual_consumer_stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-B.stdout",
+        "bytes": 404,
+        "sha256": "73b600708df54379785649577b70562b91a3f5b24624b3fcf6afae163ac70693"
+      },
+      "generated_binding": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/B/prepared/HiaCompiledOwnerBinding.java",
+        "bytes": 1064,
+        "sha256": "5e237961bcc3592488da34bdd9b7618e745b45209521219dbc84172f167aa86b"
+      }
+    },
+    "C": {
+      "source": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared/program.hia",
+        "bytes": 218,
+        "sha256": "d816f4119c30d086c96205bc28d8280c17e9d9d1a84e68adfc2e61ce8d394844"
+      },
+      "binding": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared/BINDING.json",
+        "bytes": 3823,
+        "sha256": "6a3450801faf3da19552fff89aedb90468e117679840684ec61c8300be627d1c"
+      },
+      "execution": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared/CORE-EXECUTION.json",
+        "bytes": 950,
+        "sha256": "fd3cd023533468d4b1a6933d489a0b7a8411122884da52d907bda7dfdaa9f957"
+      },
+      "execution_value": 0,
+      "core_sha256": "edb2aa533dd037f6185f43d3652fa8027e5039bac174ddb1124e9b765ccd4514",
+      "actual_consumer": {
+        "passed": true,
+        "budget_id": "standard_5m_20r",
+        "ttl_ms": 300000,
+        "max_rounds": 20,
+        "intent_sha256": "24101199571428229daebdcd7d081e622b372a9f90911ac86c9ada0491bebfde",
+        "owner_sha256": "20c68fc501628d25a441fa9f70883510d7487af0690823fe3b21015f4f26b383",
+        "authorization_sha256": "3eb591181341962810e2589aae55e245befd56295afe9878e19a753cf326458d",
+        "consumer": "hepta.general-app-intent.v2",
+        "phone_calls": 0,
+        "handoffs": 0
+      },
+      "actual_consumer_stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/actual032-consumer-C.stdout",
+        "bytes": 403,
+        "sha256": "7aeb1724ce02720339c900c91c0725cdb59bf3c61f2d53428fea826c4bed3868"
+      },
+      "generated_binding": {
+        "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/C/prepared/HiaCompiledOwnerBinding.java",
+        "bytes": 1063,
+        "sha256": "94596aa02414150bd51272af6a09025d8b9f24e52c2e7c6c3a9a94d64e9b54f1"
+      }
+    }
+  },
+  "abi_tests": {
+    "path": "/home/qq/hepta-razr-d1b5e200-hia-bridge-r1/causal-r2/qualification-r1/ABI-RESULT.json",
+    "bytes": 7839,
+    "sha256": "d39d7959c746f46844c66c36c82532ecc2ec2e552906102ba7705dee1c9f0196"
+  },
+  "execution_kind": "unchanged_upstream_hosted_Core_interpreter",
+  "changed_program_result_changes_actual_typed_budget": true,
+  "different_program_same_result_keeps_actual_typed_budget": true,
+  "unchanged_owner_and_tool_authorization": true,
+  "mapping_scope": "explicit authorized INITIAL budget candidates only; no App opcode or active lease update"
+}

@@ -1,0 +1,40 @@
+{
+  "all_other_original_saved_reopened_action_and_owner_checks_unchanged": true,
+  "cleanup_only_independent_bindings_strengthened": true,
+  "full_notes_validator_changes": [
+    [
+      "profile=PROFILE;compute='gpu'",
+      "profile=PROFILE;compute='npu'"
+    ],
+    [
+      "'owner_uid':10481",
+      "'owner_uid':_deployment.app_uid"
+    ],
+    [
+      "need(data.get('runtime')==RUNTIME,'EXACT_316_RUNTIME')",
+      "c.runtime_configuration(data.get('runtime'))"
+    ],
+    [
+      "'hepta.leased-stem-notally-controller-completion.v1'",
+      "'hepta.leased-stem-htp-notally-controller-completion.v1'"
+    ],
+    [
+      "'verified':True,'schema'",
+      "'verified':True,'evidence_route':c.ROUTE,'schema'"
+    ]
+  ],
+  "original": {
+    "bytes": 64755,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/original_gpu_workflow.py",
+    "sha256": "772386a3bb34acf281b7ecfd7704a6aabdf6a6d15464e2534fa5f93f8c942863"
+  },
+  "owner_trace_only_backend_count_and_output_key_changes": true,
+  "real_business_validation_run": false,
+  "schema": "hepta.htp316.full-workflow-reuse-review.v1",
+  "scope": "SOURCE_ONLY",
+  "successor": {
+    "bytes": 61636,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/ordinary_htp316_note_workflow.py",
+    "sha256": "dba195d8adbef85d7e08ec6d1ef0b2c107a126d85280ed5f10687d3e294e760f"
+  }
+}

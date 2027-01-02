@@ -1,0 +1,79 @@
+{
+  "automatic_retry": false,
+  "helper_script_sha256": "7ce98e24f08b15d731ab580edaa620900ae08e9e5e9c36c6d270582bc7da0369",
+  "inputs": {
+    "build": {
+      "bytes": 6572,
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/BUILD.json",
+      "sha256": "1d071647412a0bb85474445bbbfe601b28dc725555ce92827697ccd53b0ed923"
+    },
+    "dex": {
+      "bytes": 115768,
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/probe.dex",
+      "sha256": "a32f38e96ce27391ad91a8497e04ad6ed9598940cd9df5c0a84f79702b3973ef"
+    },
+    "helper": {
+      "bytes": 25969,
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/source/org/trillionnium/hepta/background/N1Recovery035Continuation.java",
+      "sha256": "70c5611bc6b5cd20f303242e0e926c5966a1d43654e3495cb7394b31bc33e700"
+    },
+    "prior_guard_inputs": {
+      "driver": {
+        "bytes": 433313,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/controller-business034-r1/notes-r1/controller/ordinary_task_driver034_notes_wireless.py",
+        "sha256": "2fab1ed197ecdaec174f2a2216d4f31c34c28ffe3fb21f13675e03134aca4cc2"
+      },
+      "quiet": {
+        "automatic_retry": false,
+        "completed": true,
+        "deadline_host_monotonic": 106714.454415756,
+        "dispatch_sha256": "aea5749326aa97167bbfa2e34eb1687ccfeebd10956d60e7bc9948224655eb3f",
+        "duration_seconds": 30.0,
+        "finished_host_monotonic": 106714.454568346,
+        "input_authority_extended": false,
+        "reason": "INPUT_COMMAND_RETURNED_ZERO",
+        "schema": "hepta.ordinary-owned-ui.v1.general-recovery-host-quiet.v1",
+        "started_host_monotonic": 106684.454415756
+      },
+      "recovery": {
+        "bytes": 129564,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/controller-business034-r1/notes-r1/controller/sessions/acceptance034-notes-business-r1/entry-1798898666391759969-tap/RESULT.json",
+        "sha256": "ce32144c341f86f6755b153985baa2378847b67fc299bc64a0b9d2e17535d674"
+      },
+      "source": {
+        "bytes": 13010,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/diagnose_n1_readonly034.py",
+        "sha256": "6c220d1d28807d4e1bd49a54e95c9f2107bc251f7eaa2f829dd4d5815ee8214d"
+      },
+      "state": {
+        "bytes": 31719,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/controller-business034-r1/notes-r1/controller/sessions/acceptance034-notes-business-r1/entry-1798898666391759969-tap/STATE-AFTER.json",
+        "sha256": "44a9aa68fe0962c7e731bb8a93c438c4a789e99ed8addae6cf97a8e027172830"
+      }
+    },
+    "source": {
+      "bytes": 12573,
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r2/recover_n1_current034.py",
+      "sha256": "4140ef215fb2e65f608210d36df1228cb7eefc73b2fa9b1525307d0b39ef2bfc"
+    }
+  },
+  "passed": true,
+  "phone_calls": 0,
+  "phone_inputs": 0,
+  "readback_script_sha256": "deb4296b364be86d50d2d4a4be1eeb785de0fdb1b7e5c2f3046bd19a6eb8d4e8",
+  "root_argv": [
+    "/usr/lib/android-sdk/platform-tools/adb",
+    "-H",
+    "127.0.0.1",
+    "-P",
+    "5037",
+    "-s",
+    "192.168.0.3:45001",
+    "shell",
+    "-T",
+    "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec su -c sh"
+  ],
+  "schema": "hepta.fixed-n1-current034-host-check.v1",
+  "scope": "exact expired N1 reservation, fresh current absence required; original business remains failed",
+  "stage_script_sha256": "be89384584f600805dd36a8134c0ce328b5bcd987504556d7b0d16e6ae1b3679"
+}

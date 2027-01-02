@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.leased-qnn.parameter-export.v1",
+  "passed": true,
+  "source_inputs": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/EXPORT-MANIFEST.json",
+      "bytes": 25158,
+      "sha256": "0c99b76a6050df631a5b90fbc2f2dbae4b3f082cb21e058de4dac47776b4067e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/leased-stem-java-f64.bin",
+      "bytes": 151768,
+      "sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-masked-readout-candidate-r2/experiment-r1/phone-readout-edited.f32le",
+      "bytes": 7952,
+      "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+    }
+  ],
+  "generated": {
+    "path": "/tmp/hepta-leased-qnn-20261231-r1/parameters-r1/lsq_parameters.c",
+    "bytes": 910429,
+    "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+  },
+  "slots": [
+    {
+      "slot": 0,
+      "name": "input_projection",
+      "rows": 64,
+      "cols": 32
+    },
+    {
+      "slot": 1,
+      "name": "blocks.0.drive",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 2,
+      "name": "blocks.0.time",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 3,
+      "name": "blocks.0.gate",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 4,
+      "name": "blocks.0.out",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 5,
+      "name": "blocks.1.drive",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 6,
+      "name": "blocks.1.time",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 7,
+      "name": "blocks.1.gate",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 8,
+      "name": "blocks.1.out",
+      "rows": 64,
+      "cols": 64
+    },
+    {
+      "slot": 9,
+      "name": "original_seven_family_readout",
+      "rows": 28,
+      "cols": 71
+    },
+    {
+      "slot": 10,
+      "name": "separate_phone_effect_support",
+      "rows": 28,
+      "cols": 71
+    }
+  ],
+  "original_float32_count": 37380,
+  "original_float64_count": 30,
+  "separate_phone_head_float32_count": 1988,
+  "state_values": 316,
+  "source_weights_modified": false,
+  "weights_fitted": false,
+  "exact_receipt": 1,
+  "core_payload_sha256": "58271c3b2e804d9e6724a97ed5aea2a0c21459144a26b5c234e58169ae4d8b09",
+  "phone_head_is_separate": true,
+  "exact_phone_receipt_columns_zero": true,
+  "phone_training_rows": [
+    21,
+    22,
+    23
+  ],
+  "phone_business_adoption_allowed": false
+}

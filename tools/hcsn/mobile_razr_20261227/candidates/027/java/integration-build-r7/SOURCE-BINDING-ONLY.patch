@@ -1,0 +1,42 @@
+--- android-owner-r6/build_java_overlay.py
++++ android-owner-r7/build_java_overlay.py
+@@ -14,7 +14,7 @@
+ import zipfile
+ 
+ ORIGINAL_JAR = (8343561, "860d6402e95fa6de28ab1eaa8920c7c3d9541521663afc017ac9318b699cec91")
+-SOURCE_MANIFEST = (12298, "905a6b40961e24f033f76a058271b5b067230bf1375ae3b799b21bf29bf941af")
++SOURCE_MANIFEST = (14912, "f8f37b14ed4f8d53b8df05a64824553cd37c1300ac50cdafad5e7375d9becd42")
+ JAVA_RELEASE_SYMBOLS_SHA256 = "13f5f941be19378cb22569fed3c472e71d4761ccf08bfeaecb713d9f5759c50e"
+ JAVA_PREFIX = "tools/hcsn/mobile_razr_20261227/candidates/027/java/"
+ SESSION = "org/trillionnium/hepta/local/GeneralAppSession"
+@@ -165,10 +165,10 @@
+ 
+ 
+ def snapshot_sources(java_root):
+-    manifest_path = java_root / "APP-INTEGRATION-SOURCE-r7.json"
++    manifest_path = java_root / "APP-INTEGRATION-SOURCE-r8.json"
+     manifest_raw = read_regular(manifest_path, SOURCE_MANIFEST[0], SOURCE_MANIFEST)
+     manifest = json.loads(manifest_raw)
+-    require(manifest["schema"] == "hepta.027-app-owner-integration-source.v7" and len(manifest["files"]) == 21,
++    require(manifest["schema"] == "hepta.027-app-owner-integration-source.v8" and len(manifest["files"]) == 23,
+             "fixed 027 source inventory required")
+     found = {}
+     for item in manifest["files"] + manifest["build_tools"]:
+@@ -243,7 +243,7 @@
+         source_snapshot = out / "sources"
+         for relative, raw in source_bytes.items():
+             run.write("sources/" + relative, raw)
+-        run.write("sources/APP-INTEGRATION-SOURCE-r7.json", manifest_raw)
++        run.write("sources/APP-INTEGRATION-SOURCE-r8.json", manifest_raw)
+         jar_snapshot = run.write("inputs/original026.jar", jar_raw)
+         sdk_snapshot = run.write("inputs/android.jar", sdk_raw)
+         run.write("inputs/build_java_overlay.py", entry_raw)
+@@ -273,7 +273,7 @@
+         classes = out / "classes"
+         classes.mkdir()
+         sources = sorted(path for path in source_bytes if path.startswith("source/") and path.endswith(".java"))
+-        require(len(sources) == 21, "all 21 production sources required")
++        require(len(sources) == 23, "all 23 production sources required")
+         no_sources = empty_source_path(out)
+         compile_classpath = os.pathsep.join((str(sdk_snapshot), str(amended_path)))
+         probe_source = run.write("bootstrap-probe/HtpJava8BootstrapProbe.java", bootstrap_probe_source())

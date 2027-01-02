@@ -1,0 +1,38 @@
+{
+  "actual_apk_build_observed_by_this_review": false,
+  "actual_r6_gate_observed_by_this_review": false,
+  "actual_remote_execution": false,
+  "bash_syntax_test_rerun": false,
+  "existing_commit": "ddc94e440336e17c18970cde8d4e03ad94f61a67",
+  "findings": [
+    "The driver requires the exact 51687-byte r4 packager SHA before executing it.",
+    "The early-gate schema, passed/original_inputs_unchanged/exemptions fields match the actual frozen wrapper producer. It joins the gate to the exact current r6 overlay raw bytes/path and the same packager SHA.",
+    "All capture/build CLI option names match the r4 parser; existing actual API31 native completion and original artifact-bundle records are supplied.",
+    "Fresh log/output paths, set -euo pipefail and original packager nonzero-on-failure behavior stop subsequent stages on refusal.",
+    "The frozen packager repeats the real class, DEX/HIA, JSON, payload and input gates; the launcher does not replace them.",
+    "Final result reporting remains unsigned with phone_operations=0 and business_success_claimed=false."
+  ],
+  "git_ref_changed": false,
+  "included_in_existing_170_file_commit": false,
+  "other_tests_rerun": 0,
+  "review_passed_for_stated_scope": true,
+  "schema": "hepta.htp316.source-only-review.v1",
+  "scope": "FROZEN_UNSIGNED_APK_R4_DRIVER_INTERFACE_ONLY",
+  "subjects": [
+    {
+      "bytes": 4008,
+      "path": "continuation028/android-package-r4/RUN-APK-R4-AFTER-JAVA-R6.sh",
+      "sha256": "6500809db124b47aed75081b394b2161af02adcba8ceeb1b5e42c013828ffa0b"
+    },
+    {
+      "bytes": 51687,
+      "path": "continuation028/android-package-r4/package027.py",
+      "sha256": "97672c7074204fa5611770465a1f1e850135bface105675409ae7694e7e89dab"
+    },
+    {
+      "bytes": 5153,
+      "path": "continuation028/android-package-r4/check_original_class_abi.py",
+      "sha256": "6e80d9e725076164a0afd21d90103b1b7777ae258244b25def294c8b51f2029e"
+    }
+  ]
+}

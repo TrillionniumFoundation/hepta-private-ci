@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.jd019.independent-app-source-review.v1",
+  "scope": "Complete r2 source diff and consumer-event cross-review; no application execution.",
+  "source": {
+    "path": "/workspace/scratch/e20b2d59d0a8/jd019-new-round-candidate-r2/source/src/org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.java",
+    "bytes": 78376,
+    "sha256": "30980a465fdd60184f7850c2b21fe0be7f32fe1e08c4ae4d52c0c2c72d74dcdf"
+  },
+  "diff": {
+    "path": "/workspace/scratch/e20b2d59d0a8/jd019-new-round-candidate-r2/candidate.diff",
+    "bytes": 17988,
+    "sha256": "424c0fb1ab319cb1ad22669dc435954b018d4bce33073055450289e772816a04",
+    "hunks": 5
+  },
+  "independently_reversed_diff_matches_frozen018_sha256": "aa982ed541f04dbcc087552aadb125cc1b01456c5af371de129a9401f68fcdd6",
+  "unchanged_source_regions": [
+    {
+      "region": "complete legacy NODE/FRAME recovery",
+      "bytes": 16855,
+      "sha256": "f1753cce393dd3341c02c5e36d08370bd9c0525c029798482d0f7a0c2760e3f7"
+    },
+    {
+      "region": "admitDispatch and retireDispatch",
+      "bytes": 1404,
+      "sha256": "9a7fb2bec1211c4c9877030f7d90f5b6bd67402cdee1fff5ddcf8492de813f9e"
+    },
+    {
+      "region": "original requireScope",
+      "bytes": 1323,
+      "sha256": "b1119ec5b723a5587ead83b0389d01cd94fb9dc4c2d73633702368b823aa8dcc"
+    },
+    {
+      "region": "original live origin and complete observation fences",
+      "bytes": 2398,
+      "sha256": "a9469992d11a4ee98648fcdd1945ba8ceca583521f2012ea48e0f374c5b5bab0"
+    },
+    {
+      "region": "original choose and feature algorithm",
+      "bytes": 6389,
+      "sha256": "2646991884ecd0bff02d50316679cf349dd272e31087429af33f6f6aec11d4fe"
+    }
+  ],
+  "reviewed_new_route": [
+    "Exact typed target-state stale only; no claim stamp; same worker and unchanged gate boundary.",
+    "Only zero-input prefix or exactly one privately marked verified authentication dismiss.",
+    "Old pending selection retired before one original boundary.consume; no restored pending or gate/task replacement.",
+    "One fresh complete observation, one new model UUID and round, original selection and dispatch preparation algorithms.",
+    "No budget refund or state commit; replacement failure escapes without a recovery loop.",
+    "Original dispatch finally covers the added admission event; fresh graph and HcsnReadLimit close on exceptions."
+  ],
+  "resolved_findings": [
+    {
+      "kind": "test fixture",
+      "finding": "Two prior claim IDs were noncanonical UUIDs and would stop before the intended assertions.",
+      "resolution": "VD changed only those fixture IDs; read-back test SHA verified.",
+      "test_sha256": "049a9e4e121babc1fc5081b51cfe035ce7c4a75e940cbb9bea04e89108b7f877"
+    },
+    {
+      "kind": "consumer alignment",
+      "finding": "Original failed prepared read must complete before old deadline and carry a changed graph digest.",
+      "resolution": "Consumer checks added to match the actual r2 producer."
+    },
+    {
+      "kind": "consumer budget",
+      "finding": "A terminal retirement-only chain could be accepted at model_rounds==max_model_rounds.",
+      "resolution": "Two actual synthetic counterexamples preserved; consumer now checks remaining original round budget at retirement."
+    }
+  ],
+  "remaining_concrete_source_mismatch_found": false,
+  "producer_actual_jar_qualified": false,
+  "compiled_app_source_here": false,
+  "missing_source_classes_changed": false,
+  "phone_calls": 0,
+  "host_connector_calls": 0,
+  "phone_success_demonstrated": false,
+  "limitations": [
+    "No H execution while audit is unavailable.",
+    "Bytecode ABI, exception-table and actual final-JAR tests remain pending on the real compilation.",
+    "The unchanged missing-source observation implementation was not reconstructed or replaced.",
+    "This review does not demonstrate a live phone recovery or business query."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "actual_failure_preserved": {
+    "bytes": 37746,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r4/actual-release-fixtures/calculator-unreleased-original.json",
+    "sha256": "e0bb02c1d74a518e558121e13a202f47fc37efac30af2d27f12665373f2e41a6"
+  },
+  "cases": [
+    {
+      "case": "actual released general observation",
+      "passed": true,
+      "source_fixture": {
+        "bytes": 32586,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r4/actual-release-fixtures/general-released-original.json",
+        "sha256": "ba60f6590a07893ce7ddb380322890f80c0a6a7ecc848c06839724a7e5a1afe8"
+      }
+    },
+    {
+      "case": "actual Calculator remains unreleased",
+      "expected_refusal": "latest actual030 released helper",
+      "passed": true
+    },
+    {
+      "case": "outer release flag alone cannot prove inner cleanup",
+      "expected_refusal": "complete original readonly recovery phase",
+      "passed": true
+    },
+    {
+      "case": "positive phase alone cannot replace absent recovery",
+      "expected_refusal": "readonly positive recovery proof: cleanup_known",
+      "passed": true
+    },
+    {
+      "case": "different original once remains refused",
+      "expected_refusal": "same original readonly once and task",
+      "passed": true
+    },
+    {
+      "case": "old general observation cannot substitute Calculator cleanup",
+      "expected_refusal": "readonly release cannot substitute a general observation",
+      "passed": true
+    }
+  ],
+  "checks": 6,
+  "expected_refusals": 5,
+  "native_executions": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "positive_readonly_branch_device_qualified": false,
+  "positive_readonly_release_observed": false,
+  "schema": "hepta.numeric-operator-release-r4.host-checks.v1"
+}

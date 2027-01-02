@@ -1,0 +1,33 @@
+--- r4/build_java_overlay.py
++++ r5/build_java_overlay.py
+@@ -14,7 +14,7 @@
+ import zipfile
+ 
+ ORIGINAL_JAR = (8343561, "860d6402e95fa6de28ab1eaa8920c7c3d9541521663afc017ac9318b699cec91")
+-SOURCE_MANIFEST = (11702, "d8c878275f0a628e831e21afa3a5ccc7aadde16ea686b80f6deb13f241815f55")
++SOURCE_MANIFEST = (12049, "5eb54a073fc0f54a31a553f48c592ea3fbc479f2ab26933a8b5d58f998470871")
+ JAVA_RELEASE_SYMBOLS_SHA256 = "13f5f941be19378cb22569fed3c472e71d4761ccf08bfeaecb713d9f5759c50e"
+ JAVA_PREFIX = "tools/hcsn/mobile_razr_20261227/candidates/027/java/"
+ SESSION = "org/trillionnium/hepta/local/GeneralAppSession"
+@@ -165,10 +165,10 @@
+ 
+ 
+ def snapshot_sources(java_root):
+-    manifest_path = java_root / "APP-INTEGRATION-SOURCE-r5.json"
++    manifest_path = java_root / "APP-INTEGRATION-SOURCE-r6.json"
+     manifest_raw = read_regular(manifest_path, SOURCE_MANIFEST[0], SOURCE_MANIFEST)
+     manifest = json.loads(manifest_raw)
+-    require(manifest["schema"] == "hepta.027-app-owner-integration-source.v5" and len(manifest["files"]) == 21,
++    require(manifest["schema"] == "hepta.027-app-owner-integration-source.v6" and len(manifest["files"]) == 21,
+             "fixed 027 source inventory required")
+     found = {}
+     for item in manifest["files"] + manifest["build_tools"]:
+@@ -243,7 +243,7 @@
+         source_snapshot = out / "sources"
+         for relative, raw in source_bytes.items():
+             run.write("sources/" + relative, raw)
+-        run.write("sources/APP-INTEGRATION-SOURCE-r5.json", manifest_raw)
++        run.write("sources/APP-INTEGRATION-SOURCE-r6.json", manifest_raw)
+         jar_snapshot = run.write("inputs/original026.jar", jar_raw)
+         sdk_snapshot = run.write("inputs/android.jar", sdk_raw)
+         run.write("inputs/build_java_overlay.py", entry_raw)

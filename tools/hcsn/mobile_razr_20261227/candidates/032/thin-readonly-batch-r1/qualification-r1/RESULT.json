@@ -1,0 +1,110 @@
+{
+  "actual_failure_fixture_used": true,
+  "actual_failure_fixtures": [
+    {
+      "bytes": 34263,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/sessions/readonly032-calculator-r1/entry-1798858690369040363-capture/STATE-AFTER.json",
+      "sha256": "ec3440f26973b95af93bebc7b364c4e3e34518b511ff3805f87047bad264d1d5"
+    },
+    {
+      "bytes": 5300,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/sessions/readonly032-calculator-r1/entry-1798858690369040363-capture/after-capture-explicit-readonly/OBSERVATION.json",
+      "sha256": "1078784387f356848ef6b37dbb3d4f560e4768fab8ccbae07c4aeae80ad10d11"
+    },
+    {
+      "bytes": 732,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/sessions/readonly032-calculator-r1/entry-1798858690369040363-capture/after-capture-explicit-readonly/RESULT.json",
+      "sha256": "836185a75618d65b986059b8806beef6e6827f8b661a8b6385649b5428acae8f"
+    }
+  ],
+  "checks": [
+    "actual STATE and immutable observation agree",
+    "actual misleading AWAITING plus existing failed terminal reproduced",
+    "actual032 failed terminal wins before final-journal: exact refusal",
+    "no automatic Stop for actual failed terminal",
+    "passed capture never means initial-view success: exact refusal",
+    "no Stop/recovery/release follows failed terminal",
+    "entire simulated batch stops without next package or false business success",
+    "unknown input acknowledgement halts: exact refusal",
+    "wrong original once cannot be adopted: exact refusal",
+    "outer release cannot replace current inner absence: exact refusal",
+    "non-successful original evidence halts: exact refusal",
+    "recorded Hepta control geometry selected uniquely",
+    "duplicate visible control: exact refusal",
+    "target-app node cannot become Hepta control: exact refusal",
+    "out-of-display geometry: exact refusal",
+    "disabled control is never guessed",
+    "synthetic catalogue match requires exact current policy package and work-profile suffix",
+    "actual frozen fourteen-package policy loaded without expansion",
+    "unreviewed package refused by original policy",
+    "wrong UI kind cannot reuse another allowed label: exact refusal",
+    "frozen scroll-main CLI limitation remains explicit; no bypass added",
+    "no subprocess/controller/phone operation"
+  ],
+  "controller": {
+    "bytes": 48547,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/readonly_controller032.py",
+    "sha256": "ca580fd76e7dbb996833292fb8793bb24a8ce35febc64ea08e7371dda612e61f"
+  },
+  "controller_invocations": 0,
+  "expected_refusals": [
+    {
+      "name": "actual032 failed terminal wins before final-journal",
+      "reason": "ORIGINAL_TERMINAL_CLEANUP_UNKNOWN"
+    },
+    {
+      "name": "passed capture never means initial-view success",
+      "reason": "ORIGINAL_TERMINAL_CLEANUP_UNKNOWN"
+    },
+    {
+      "name": "unknown input acknowledgement halts",
+      "reason": "DISPATCH_UNKNOWN"
+    },
+    {
+      "name": "wrong original once cannot be adopted",
+      "reason": "ORIGINAL_OBSERVATION_IDENTITY_OR_AUTHORITY"
+    },
+    {
+      "name": "outer release cannot replace current inner absence",
+      "reason": "INNER_RELEASE_PROOF_INCOMPLETE"
+    },
+    {
+      "name": "non-successful original evidence halts",
+      "reason": "CLEANUP_OR_EVIDENCE_UNKNOWN"
+    },
+    {
+      "name": "duplicate visible control",
+      "reason": "AMBIGUOUS_CURRENT_HEPTA_CONTROL"
+    },
+    {
+      "name": "target-app node cannot become Hepta control",
+      "reason": "FOREIGN_CONTROL_PACKAGE"
+    },
+    {
+      "name": "out-of-display geometry",
+      "reason": "OWNED_BOUNDS_REQUIRED"
+    },
+    {
+      "name": "wrong UI kind cannot reuse another allowed label",
+      "reason": "ONLY_FROZEN_UI_TEXT"
+    }
+  ],
+  "original_shared_controller_or_sdk_changed": false,
+  "passed": true,
+  "phone_operations": 0,
+  "policy": {
+    "bytes": 53449,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/APP-LAUNCH-POLICY.json",
+    "sha256": "1a5b597df66e7523604ecda75137931d3b0efbce7f35fdd0a715228bf67cd4e0"
+  },
+  "real_app_tests_performed": 0,
+  "schema": "hepta.readonly032.batch-host-qualification.v1",
+  "source": {
+    "bytes": 21704,
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-batch-r1/source-r1/readonly_batch032.py",
+    "sha256": "29d11b70e067959c0690e87616fa6866fe92874df300844cdab1d2f12a305155"
+  },
+  "subprocess_attempts": [],
+  "synthetic_selectors_are_not_device_evidence": true,
+  "tests": 22
+}

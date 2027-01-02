@@ -1,0 +1,63 @@
+{
+  "scope": "Unmodified genuine HIA product sources; Java 8 target synthetic-class audit only, no scalar evaluation, no stubs, no Android or phone execution",
+  "qualification_limit": "Local JRE lacks release-8 ct.sym; this observed compiler target-8 closure is not a successful exact build-r5 or --release-8 validation",
+  "argv": [
+    "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+    "-m",
+    "jdk.compiler/com.sun.tools.javac.Main",
+    "-source",
+    "8",
+    "-target",
+    "8",
+    "-encoding",
+    "UTF-8",
+    "-Xlint:all,-options",
+    "-Werror",
+    "-proc:none",
+    "-implicit:none",
+    "-sourcepath",
+    "/tmp/hia-r5-independent-class-closure-r2/empty",
+    "-d",
+    "/tmp/hia-r5-independent-class-closure-r2/classes",
+    "/tmp/hia-r5-independent-source-audit/java/org/trillionnium/hepta/local/HiaScalarInterpreter.java",
+    "/tmp/hia-r5-independent-source-audit/java/org/trillionnium/hepta/local/HiaCompiledScalar.java",
+    "/tmp/hia-r5-independent-source-audit/java/org/trillionnium/hepta/local/HiaRequestIndexPolicy.java"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "classes": [
+    {
+      "path": "org/trillionnium/hepta/local/HiaCompiledScalar.class",
+      "bytes": 744,
+      "sha256": "401aae29653ca1061cf2b4ba44df442fce90498d5bbbac972037cde2738c1a55"
+    },
+    {
+      "path": "org/trillionnium/hepta/local/HiaRequestIndexPolicy.class",
+      "bytes": 1140,
+      "sha256": "8703e8eb35d299a443359efbe4bcd02bd5ccb04a41c8b9ba34662f078e4997be"
+    },
+    {
+      "path": "org/trillionnium/hepta/local/HiaScalarInterpreter$1.class",
+      "bytes": 266,
+      "sha256": "3a13ad7dd0059c5b4b12bd96e456cd1b84bdbb47acb5a490b18a5cf1f6958662"
+    },
+    {
+      "path": "org/trillionnium/hepta/local/HiaScalarInterpreter$Program.class",
+      "bytes": 2554,
+      "sha256": "d9f36826b2f4887d804b64c3f38cfef7ac07d6080bbf9a85eed1d4039a4932a7"
+    },
+    {
+      "path": "org/trillionnium/hepta/local/HiaScalarInterpreter$Result.class",
+      "bytes": 1673,
+      "sha256": "96dcf6879394c69ab01ffc4560218c36f1fbc36acedcae713929db38c0f89596"
+    },
+    {
+      "path": "org/trillionnium/hepta/local/HiaScalarInterpreter.class",
+      "bytes": 3536,
+      "sha256": "e480f446027bdaa25b06b7033dd78a56b4902025ede3168e1fc124dd98faa578"
+    }
+  ],
+  "expected_subset_without_synthetic_access_marker": 5,
+  "actual_subset_class_count": 6
+}

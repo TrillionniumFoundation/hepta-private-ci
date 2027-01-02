@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.031.current-history-compile.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/build-r1/hepta-030-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/compile-r1/baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/baseline/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/baseline/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/baseline/org/trillionnium/hepta/background/ProfileTaskPlatform.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "candidate",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/build-r1/hepta-030-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/compile-r1/candidate-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/candidate/org/trillionnium/hepta/background/BackgroundTaskOrganizer.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/candidate/org/trillionnium/hepta/background/ProfileOwnedTask.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/candidate/org/trillionnium/hepta/background/ProfileTaskPlatform.java",
+        "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/candidate/org/trillionnium/hepta/background/PublicCurrentHistoryRead.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "phone_operations": 0
+}

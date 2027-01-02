@@ -1,0 +1,87 @@
+{
+  "schema": "hepta025.start-gate-public-result-summary.v1",
+  "derived_public_summary": true,
+  "is_original_result_bytes": false,
+  "original_result": {
+    "bytes": 4628,
+    "sha256": "345e32f05be4fef6b4d04b27343b9c3b9f099b6f9ca6e8a63da6c3718bb43a37",
+    "artifact_label": "RESULT.json (original build-r2, retained privately)"
+  },
+  "original_runner": {
+    "bytes": 3995,
+    "sha256": "9b2ac385c0b530a4799031ae3795e1e2386b17a03739c7acd691d9dd280708f7",
+    "artifact_label": "run_reproduction_r2.py (original, retained privately)"
+  },
+  "portable_runner": {
+    "file": "run_reproduction.py",
+    "bytes": 4237,
+    "sha256": "2d7d56de06ee00b088fe39dd9198429a11a393d943560afc6b6b675e3fcd93a2"
+  },
+  "portable_runner_executed_during_packaging": false,
+  "tests_repeated_or_expanded_during_packaging": false,
+  "gate_source": {
+    "file": "source/org/trillionnium/hepta/local/GeneralAppStartModelAdmission.java",
+    "bytes": 1061,
+    "sha256": "45b80830fa2e9dbc8bb3743562c9e573ff51659cbae63579df5b8c440ab4c780"
+  },
+  "fixture_sources": [
+    {
+      "file": "fixtures/org/trillionnium/hepta/hcsn/HcsnModel.java",
+      "bytes": 247,
+      "sha256": "b96f1968c0b14326fc47c108772c1f7784acf6cd07c62ea459e1c8cb68c6e355"
+    },
+    {
+      "file": "fixtures/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+      "bytes": 420,
+      "sha256": "750c50a6a15c5cb784526491fd4b861acf06fa560c9500c859fab3465dec6b05"
+    },
+    {
+      "file": "fixtures/org/trillionnium/hepta/local/ModelProfile.java",
+      "bytes": 252,
+      "sha256": "8c5792bcd325786479de9f77a7efebe1e5aae586f63565da6de4a63174566a1e"
+    },
+    {
+      "file": "fixtures/org/trillionnium/hepta/local/StartGateReproduction.java",
+      "bytes": 2982,
+      "sha256": "04a91316aaf4ad76507df89e7ce63822b57975ad753c3e94b03ed13cfc9126f9"
+    }
+  ],
+  "observed_in_original_run": {
+    "pass": true,
+    "source_gate_cases": 8,
+    "fixture_collaborators": true,
+    "actual025_configuration_loaded": false,
+    "actual025_jar_executed": false,
+    "phone_operations": 0
+  },
+  "original_commands_without_private_argv": [
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "06379e2ae52eb01fa43f911cb1b8c6e73022716b5626b6ce32026167ead29658"
+    },
+    {
+      "name": "execute",
+      "exit_code": 0,
+      "stdout_sha256": "3605768caf1e178fc0b18efa4b685384283ec561cb04e40955214d7cdfa5e0e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "proved_in_original_fixture_run": [
+    "A false hcsnConfiguration predicate refuses before invoking the supplied model callback",
+    "Only the old callback model type and matching legacy-checkpoint SHA pass this source gate",
+    "A callback exception retains its original exception identity"
+  ],
+  "not_proved": [
+    "The actual 025 configuration predicate for the selected 316 profile",
+    "The actual 025 LocalModelEngine callback method body",
+    "GeneralAppStartAttempt.requireRuntime or durable refusal serialization",
+    "The exact refusal observed on the phone in the current owner-button attempt",
+    "An actual 025 JAR or Android end-to-end execution"
+  ],
+  "original_compiler_scope": "Local Java21 compiler with source8/target8; compact runtime has no release8 symbol archive; no Android or actual025 API/ABI claim",
+  "production_sources_changed": false,
+  "host_tunnel_calls": 0,
+  "phone_operations": 0
+}

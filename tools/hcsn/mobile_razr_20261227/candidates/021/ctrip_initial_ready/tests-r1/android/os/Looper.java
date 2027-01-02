@@ -1,0 +1,1 @@
+package android.os;public final class Looper { public static boolean onMain;private static final Looper MAIN=new Looper(),WORKER=new Looper();public static Looper getMainLooper(){return MAIN;}public static Looper myLooper(){return onMain?MAIN:WORKER;} }

@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.leased-qnn.numeric-probe-qualification.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "real_qnn_runtime_calls": 0,
+  "commands": [
+    {
+      "name": "test-compile",
+      "returncode": 0
+    },
+    {
+      "name": "contract",
+      "returncode": 0
+    },
+    {
+      "name": "sha-0",
+      "returncode": 0
+    },
+    {
+      "name": "sha-1",
+      "returncode": 0
+    },
+    {
+      "name": "sha-55",
+      "returncode": 0
+    },
+    {
+      "name": "sha-56",
+      "returncode": 0
+    },
+    {
+      "name": "sha-63",
+      "returncode": 0
+    },
+    {
+      "name": "sha-64",
+      "returncode": 0
+    },
+    {
+      "name": "sha-65",
+      "returncode": 0
+    },
+    {
+      "name": "sha-127",
+      "returncode": 0
+    },
+    {
+      "name": "sha-128",
+      "returncode": 0
+    },
+    {
+      "name": "sha-129",
+      "returncode": 0
+    },
+    {
+      "name": "sha-4096",
+      "returncode": 0
+    },
+    {
+      "name": "sha-65536",
+      "returncode": 0
+    },
+    {
+      "name": "sha-1000000",
+      "returncode": 0
+    },
+    {
+      "name": "unsupported-fp32",
+      "returncode": 65
+    },
+    {
+      "name": "unsupported-legacy16",
+      "returncode": 65
+    },
+    {
+      "name": "expired-original-deadline",
+      "returncode": 64
+    },
+    {
+      "name": "unbounded-new-deadline",
+      "returncode": 64
+    },
+    {
+      "name": "invalid-nonce",
+      "returncode": 64
+    },
+    {
+      "name": "invalid-sha-syntax",
+      "returncode": 64
+    },
+    {
+      "name": "wrong-self-sha",
+      "returncode": 2
+    },
+    {
+      "name": "missing-reference",
+      "returncode": 2
+    },
+    {
+      "name": "missing-sdk",
+      "returncode": 2
+    },
+    {
+      "name": "missing-sdk-fp16-io",
+      "returncode": 2
+    },
+    {
+      "name": "existing-output",
+      "returncode": 73
+    },
+    {
+      "name": "duplicate-key",
+      "returncode": 64
+    },
+    {
+      "name": "extra-key",
+      "returncode": 64
+    }
+  ],
+  "checks": [
+    "SHA256 functional interoperability length 0",
+    "SHA256 functional interoperability length 1",
+    "SHA256 functional interoperability length 55",
+    "SHA256 functional interoperability length 56",
+    "SHA256 functional interoperability length 63",
+    "SHA256 functional interoperability length 64",
+    "SHA256 functional interoperability length 65",
+    "SHA256 functional interoperability length 127",
+    "SHA256 functional interoperability length 128",
+    "SHA256 functional interoperability length 129",
+    "SHA256 functional interoperability length 4096",
+    "SHA256 functional interoperability length 65536",
+    "SHA256 functional interoperability length 1000000",
+    "unsupported-fp32 create-only output",
+    "unsupported-legacy16 create-only output",
+    "expired-original-deadline create-only output",
+    "unbounded-new-deadline create-only output",
+    "invalid-nonce create-only output",
+    "invalid-sha-syntax create-only output",
+    "wrong-self-sha create-only output",
+    "wrong-self-sha no successful computation",
+    "wrong-self-sha clean pre-bank failure",
+    "missing-reference create-only output",
+    "missing-reference no successful computation",
+    "missing-reference clean pre-bank failure",
+    "missing-sdk create-only output",
+    "missing-sdk no successful computation",
+    "missing-sdk clean pre-bank failure",
+    "missing-sdk exact SDK pin required",
+    "missing-sdk-fp16-io create-only output",
+    "missing-sdk-fp16-io no successful computation",
+    "missing-sdk-fp16-io clean pre-bank failure",
+    "missing-sdk-fp16-io exact SDK pin required",
+    "existing output untouched",
+    "source identity after tests"
+  ],
+  "build": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/numeric-probe-r1/build-r2/RESULT.json",
+    "bytes": 14092,
+    "sha256": "c92571556818b8ce3217d9b1205829995a6c396875183787326f2455033c9dac"
+  },
+  "test_source": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/numeric-probe-r1/tests-r1/host_probe_contract.c",
+    "bytes": 9942,
+    "sha256": "fd24ba453d5bb13fd7f7ee7817a21ed19b8ed5fdaca2a515f2932ca2e39790fe"
+  },
+  "contract": {
+    "schema": "hepta.leased-qnn.numeric-probe-host-contract.v1",
+    "passed": true,
+    "assertions": 2891,
+    "qnn_runtime_calls": 0,
+    "synthetic_receipts_and_cleanup_handles": true,
+    "actual_reference_events_decoded": 1344,
+    "phone_operations": 0
+  },
+  "host_only": true,
+  "hardware_numerical_admission": false,
+  "python_checks": 35,
+  "source_scope": "Actual probe source, actual immutable reference parser; explicit HOST receipt/free-handle fixtures; compiled Android ABI only",
+  "not_executed": [
+    "Android dynamic loader",
+    "QNN runtime",
+    "HTP graph finalization/execution",
+    "phone/App/HIA business"
+  ]
+}

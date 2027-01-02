@@ -1,0 +1,30 @@
+--- parent022/ordinary_controller_handoff.py
++++ candidate023/ordinary_controller_handoff.py
+@@ -176,6 +176,18 @@
+         result.update(control_generation=rows[8], display_unique_id=decoded[0], display_name=decoded[1])
+     return result
+ 
++def _exact_product_runtime_preparation_maximum(state, identity, runtime_handoff):
++    """A new product selects its own immutable runtime envelope; old evidence retains its limit."""
++    target = identity.get('target') if type(identity) is dict else None
++    eligible = (runtime_handoff is True
++        and type(state.get('version_code')) is int and state['version_code'] == 568766023
++        and state.get('apk_sha256') == 'b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816'
++        and state.get('version_name') == '0.568766023.0-hcsn-local-bg'
++        and state.get('target_package') == 'ctrip.android.view'
++        and type(state.get('target_user')) is int and state['target_user'] == 10
++        and type(target) is dict and target.get('package') == 'ctrip.android.view')
++    return 30000 if eligible else 21500
++
+ def _start(data, state):
+     a, b = sidecar_paths(state)
+     start, raw = _record(data, a, optional=True)
+@@ -202,7 +214,7 @@
+          'HANDOFF_START_PENDING')
+     began, deadline = _integer(start, 'started_elapsed_ms'), _integer(start, 'deadline_elapsed_ms')
+     need(journal['created_elapsed_ms'] <= began < deadline <= journal['expires_elapsed_ms'] - 30000
+-         and deadline - began <= 21500, 'HANDOFF_ORIGINAL_PREPARATION_WINDOW')
++         and deadline - began <= _exact_product_runtime_preparation_maximum(state, identity, True), 'HANDOFF_ORIGINAL_PREPARATION_WINDOW')
+     goal = start['owner_goal']
+     need(type(goal) is dict and goal.get('schema') == 'hepta.native-app-owner.v1'
+          and goal.get('kind') == 'native_flight_results' and goal.get('package_name') == 'ctrip.android.view'

@@ -1,0 +1,131 @@
+{
+  "schema": "hepta018.publication-validation.v1",
+  "passed": true,
+  "scope": "tools/hcsn/mobile_razr_20261227",
+  "base_commit": "67fb8de3137f1a30db3263fd12be750036d8225f",
+  "source_only": true,
+  "incremental_jar": {
+    "final_jar_sha256": "3ecdd3bcb73614e482ab0879d7ccc2556cc3ba56a0c7f544563b74480f18bcdf",
+    "final_jar_bytes": 8122781,
+    "classes": 2739,
+    "selected_delta_classes": 36,
+    "parent_classes_byte_identical": 2703,
+    "known_missing_source_classes_preserved": 64,
+    "strict_abi": {
+      "pass": true,
+      "member_exemptions": 0
+    },
+    "accessor_closure": {
+      "pass": true,
+      "renaming_allowed": false,
+      "old_accessors_checked": 113
+    },
+    "lambda_closure": {
+      "pass": true,
+      "private_synthetic_lambda_renumberings": 0,
+      "preserved_old_lambdas": 578,
+      "current_lambda_references_checked": 578,
+      "new_dangling_method_or_bootstrap_handles": 0
+    }
+  },
+  "arm64_native": {
+    "library_sha256": "05cec491f47f9ea0b40090825d9560ce8dd1ac8ecb1d8176593d54356955a922",
+    "library_bytes": 85352,
+    "load_alignment": [
+      16384,
+      16384,
+      16384,
+      16384
+    ],
+    "exports": [
+      "JNI_OnLoad",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocate",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeAllocateRetireAndDrain",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeCancel",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeClose",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeOpen",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeSnapshot",
+      "Java_org_trillionnium_hepta_hcsn_HcsnQnnNative_nativeStep"
+    ],
+    "library_loaded": false
+  },
+  "public_current_Java_checks": 626,
+  "public_old_controls": 59,
+  "actual_final_jar_class_origins_verified": true,
+  "flight_method_ports_explicitly_instrumented": true,
+  "public_native_assertions": {
+    "strict_control": 101,
+    "strict_JNI_lifetime": 24,
+    "retire_and_drain": 399,
+    "total": 524
+  },
+  "native_callbacks_and_JNI_transport_synthetic": true,
+  "QNN_runtime_executed": false,
+  "public_consumer_checks": 210,
+  "original_complete_HOST_counts": {
+    "current": 1322,
+    "old_controls": 82,
+    "configuration_separate": 98
+  },
+  "public_checks_not_added_to_original_totals": true,
+  "all_phone_business_acceptance_passed": false,
+  "root_reported_phone_status": {
+    "Notes018_one_historical_goal_verified": true,
+    "Notes018_tool_workflow_complete": true,
+    "Notes018_action_attempts": 5,
+    "Notes018_physical_inputs": 0,
+    "Notes018_external_model_used": false,
+    "Notes018_original_resources_released": true,
+    "cleanup_only_control_is_new_live_currentness_pass": false,
+    "NPU_JD_Flight018_business_pass_claimed": false
+  },
+  "phone_operations_by_publication": 0,
+  "signing_operations_by_publication": 0,
+  "privacy": {
+    "raw_phone_UI_included": false,
+    "personal_account_data_included": false,
+    "full_private_receipts_included": false,
+    "third_party_SDK_binaries_included": false,
+    "signing_material_included": false
+  },
+  "frozen017_modified": false,
+  "frozen018_modified": false,
+  "full_source_build": false,
+  "source_restoration_claimed": false,
+  "report_digests": [
+    {
+      "name": "public-build-r3/RESULT.json",
+      "sha256": "6e76ba17f9828fa856b54f2b01d2bed7c6bb7c3bc2075c7b04ac9135abbb133a"
+    },
+    {
+      "name": "public-arm64-rebuild-r1/RESULT.json",
+      "sha256": "c92715100dee4f209ea897ff5ee5d7db5d08027daa9dba776a3109e3efe15678"
+    },
+    {
+      "name": "public-java-qualification-r4/RESULT.json",
+      "sha256": "ca997bad0cc75b2aff942ef4f5f961f999f51b0a670c14f4395b1d2c37cb6f2d"
+    },
+    {
+      "name": "public-native-qualification-r1/RESULT.json",
+      "sha256": "f794c252f444c0183cb463c19b621a61539e243503bb2247487becbce7171818"
+    },
+    {
+      "name": "public-consumer-qualification-r1/SUMMARY.json",
+      "sha256": "2ddd29119113dd3da4484f243e8fb6387628ef5074d1c6cf3ef52fa04142ee01"
+    }
+  ],
+  "formatting": {
+    "just_version": "just 1.60.0",
+    "just_binary_sha256": "ac08ccfbe85ec5098c9b0c2e303755993ceae1e869430728a4ac78c1170f32da",
+    "just_fmt_passed": true,
+    "just_fmt_stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+    "git_diff_check_passed": false,
+    "only_warning": {
+      "path": "controller/018/ordinary_hcsn_jd_workflow.py",
+      "line": 331,
+      "kind": "original blank-line trailing whitespace",
+      "preserved_original_consumer_sha256": "cf864e61f4f970dd5b8b08af15ee4c3de96cc30d0ce9812ce5de3def76984bb0",
+      "reason": "Retain the exact qualified production consumer bytes; no whitespace acceptance claimed."
+    }
+  }
+}

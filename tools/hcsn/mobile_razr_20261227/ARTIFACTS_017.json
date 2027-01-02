@@ -1,0 +1,125 @@
+{
+  "schema": "hepta017.source-publication-artifact-summary.v1",
+  "snapshot_date": "2026-12-30",
+  "candidate": "017",
+  "source_only": true,
+  "full_source_build": false,
+  "owned_java_source_count": 54,
+  "model": {
+    "features": 32,
+    "state": 64,
+    "heads": 28,
+    "parameters": 4092,
+    "edit_epoch": 1,
+    "checkpoint_bytes": 16432,
+    "checkpoint_sha256": "cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced",
+    "large_foundation_model": false
+  },
+  "artifacts": {
+    "final_jar": {
+      "bytes": 8060403,
+      "sha256": "c0eaf9e87833c9d796aa6a18723d4694fd2a1dcb1b86b4fa2752a53e096d120f"
+    },
+    "unsigned_apk": {
+      "bytes": 58733561,
+      "sha256": "78d8ba1dd4627dca9e4443620d87c50f1d353aab5b6b65df0f3bcc41a2970b74"
+    },
+    "parent016_jar": {
+      "bytes": 8042004,
+      "sha256": "2f86078300443f8eb5ac34943b9ba2676c58eacf5b163ed1b90b13cae62c7219"
+    },
+    "strict_qnn_jni": {
+      "bytes": 83344,
+      "sha256": "4734af3f939635e395476e3fa136944643505bee0605eaca8f90f43b8f18fb10"
+    },
+    "native_hia": {
+      "bytes": 10600,
+      "sha256": "5b49f47f64354641ab18527358d4c5f82b3f69a345a6253bf8c25b4cc4ad415a"
+    }
+  },
+  "frozen_record_sha256": {
+    "freeze017": "7f3a87de63bf0b96cd0d5004fd5f1a77ed6c6b7d58b4d67522c2529033720421",
+    "source_manifest017": "635f00df9f363b5e5f79e7d0104e73bf3c02335cb5f124cb1284e502b53dece4",
+    "builder017": "93cf51e91e9fd7efed786d417779516c319320b401cc6fb4ee3c34455bd66b14",
+    "build_result017": "d49960178476ae152e7dbf0923eee8861bdd72fbb5e8cf5a270a723d86986054",
+    "inherited_qualification": "013d059366ed2d6f308090b917b70483642f0151d0d776d8cd423683a84b0ae6",
+    "extra_qualification": "045b865df1c6022a7deecd97dc3a5a3b52062946c80c84cd561f6009a31f186f",
+    "reproducibility": "70702f1530dabe455e9d30faa67115ce7601d4cccd9883c27f1ca68758670c0c",
+    "strict_npu_payload_audit": "59cc0860ab3597a9659ae980cbfba9aee21168592f88e94b24ee5256987dbedb"
+  },
+  "host_qualification": {
+    "current_final_candidate": 668,
+    "old_controls": 22,
+    "total": 690,
+    "public_subset": 288,
+    "subset_overlaps_total": true,
+    "private_original_evidence_jd_checks": 34
+  },
+  "class_inventory": {
+    "parent": 2704,
+    "final": 2719,
+    "compiled_overlay": 17,
+    "parent_byte_identical": 2701,
+    "exact_asm_transforms": 2,
+    "known_missing_source_families": 8,
+    "known_missing_source_classes": 64,
+    "known_missing_classes_preserved_byte_identical": 63,
+    "known_missing_classes_transformed": 1,
+    "source_restoration_claimed": false
+  },
+  "reproducibility": {
+    "original_full_jar_byte_identical": true,
+    "original_full_unsigned_apk_byte_identical": true,
+    "public_recipe_builds": "incremental_jar_only"
+  },
+  "strict_npu": {
+    "business_selected": false,
+    "retire_and_drain_integrated": false,
+    "parent_app_probe": {
+      "abort": true,
+      "finalize": false,
+      "execute": true,
+      "raw_rc": [
+        0,
+        1000,
+        0
+      ],
+      "failed_gate": "signal_capability",
+      "graph_calls": 0,
+      "forward_calls": 0,
+      "cleanup_success": true
+    },
+    "parent_probe_is_not_a_017_business_acceptance": true
+  },
+  "phone_acceptance": {
+    "passed": false,
+    "latest_notes": {
+      "goal_completed": false,
+      "stop_reason": "SocketTimeoutException",
+      "resource_absence_confirmed": true,
+      "controller_session_recovered": true,
+      "recovery_is_business_success": false
+    },
+    "all_apps_qualified": false,
+    "production_ready": false,
+    "latest_flight": {
+      "goal_completed": false,
+      "stop_reason": "PUBLIC_SCOPE_POLICY_UNAVAILABLE",
+      "cause": "PROFILE_MONITOR_READ_DEADLINE",
+      "phase": "PROFILE_PHYSICAL_AFTER_LAUNCH",
+      "first_cookie_captured": true,
+      "current_binder_matched": true,
+      "normal_target_root_display_cleanup_known": true,
+      "business_model_calls": 0,
+      "input_calls": 0,
+      "main_screen_conflict": false
+    }
+  },
+  "privacy": {
+    "raw_phone_ui": false,
+    "personal_account_data": false,
+    "full_private_receipts": false,
+    "third_party_sdk_binaries": false,
+    "signing_material": false
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.031.current-history-reproduction.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "git_operations": 0,
+  "commands": [
+    {
+      "source": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tools/prepare_compile031.py",
+        "bytes": 8364,
+        "sha256": "21ae52be6b6a380e8ed71006b8fe504ff228e2f69cc5ff7580593d6f50055fdf"
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-history031-reproduction-r1/replay-prepare_compile031.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tools/build_overlay031.py",
+        "bytes": 18410,
+        "sha256": "0ffa2637b062955b3dc970a4571ba45c437fc83e4e1916508820751a0d5b2c18"
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-history031-reproduction-r1/replay-build_overlay031.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/flight-g1-history-read-r1/tools/test031.py",
+        "bytes": 24287,
+        "sha256": "4a92e9ac2a5a9e5f41e5782017df820e8ab18100a62c057451f90fe88cd9b168"
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-history031-reproduction-r1/replay-test031.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-history031-reproduction-r1/overlay-r1/hepta-actual030-current-history-candidate.jar",
+      "bytes": 8391089,
+      "sha256": "14682adaa11c387d432e02eefb3ba00b955bca69217317e660f6cce6ae644477"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-history031-reproduction-r1/overlay-r1/hepta031-current-history-four-classes.jar",
+      "bytes": 80163,
+      "sha256": "4e9f78fb8ffa358dc7068ce303d712a26562758bc453edac8508e441f1957bb5"
+    }
+  ],
+  "baseline": {
+    "schema": "hepta.031.actual-class-history-tests.v1",
+    "passed": true,
+    "revision": "baseline",
+    "checks": 8,
+    "expected_refusals": 0,
+    "phone_operations": 0,
+    "scope": "actual merged routing/prefix lifecycle/deadline and unchanged schedule; Android/PM fixtures; no device or full foreign-census acceptance"
+  },
+  "fixed": {
+    "schema": "hepta.031.actual-class-history-tests.v1",
+    "passed": true,
+    "revision": "fixed",
+    "checks": 61,
+    "expected_refusals": 29,
+    "phone_operations": 0,
+    "scope": "actual merged routing/prefix lifecycle/deadline and unchanged schedule; Android/PM fixtures; no device or full foreign-census acceptance"
+  }
+}

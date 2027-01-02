@@ -1,0 +1,54 @@
+{
+  "actual_android_compilation_by_this_review": false,
+  "actual_r7_compiler_anonymous_class_numbering_checked_by_this_review": false,
+  "all_new_manifest_source_bytes_match": true,
+  "business_qualification": false,
+  "finding": "No deterministic binding mismatch found. The 529-byte method move changes only declaration order; restored anonymous-class ABI still requires the unchanged actual class gate.",
+  "full_previous_bytes_reconstructed": true,
+  "manifest_build_tools": 2,
+  "manifest_java_sources": 21,
+  "method_block_bytes": 529,
+  "method_block_sha256": "fe2d2b4c65124d0e38a317161282aa5fdeecf1cc79db1b1bd9169a3b348fff24",
+  "native_api31_entry_and_model_and_sdk_gates_unchanged": true,
+  "native_or_phone_execution": false,
+  "new_method_position_immediately_before_bindLeasedHtp": true,
+  "only_changed_java_source": "HcsnLocalInferenceAdapter.java",
+  "original_class_abi_gate_remains_mandatory": true,
+  "packager_exact_reverse_substitutions": 4,
+  "prior_mixed_source_fix_retained": true,
+  "recipe_exact_reverse_substitutions": 4,
+  "remaining_java_bytes_identical_after_removing_block": true,
+  "review_passed": true,
+  "schema": "hepta.htp316.source-only-review.v1",
+  "scope": "API31_NATIVE_PINS_UNCHANGED_AND_JAVA_R7_BINDING_DELTA_ONLY",
+  "standalone_method_block_moved_without_byte_changes": true,
+  "subjects": [
+    {
+      "bytes": 51687,
+      "path": "continuation028/android-package-r4/package027.py",
+      "sha256": "97672c7074204fa5611770465a1f1e850135bface105675409ae7694e7e89dab"
+    },
+    {
+      "bytes": 5153,
+      "path": "continuation028/android-package-r4/check_original_class_abi.py",
+      "sha256": "6e80d9e725076164a0afd21d90103b1b7777ae258244b25def294c8b51f2029e"
+    },
+    {
+      "bytes": 19722,
+      "path": "continuation028/android-owner-r6/build_java_overlay.py",
+      "sha256": "450b7cb5bef143c4608399adcd4fef4e621cef8a02aac703eb5dacc6d6b67a87"
+    },
+    {
+      "bytes": 12298,
+      "path": "continuation028/android-owner-r6/java/APP-INTEGRATION-SOURCE-r7.json",
+      "sha256": "905a6b40961e24f033f76a058271b5b067230bf1375ae3b799b21bf29bf941af"
+    },
+    {
+      "bytes": 52197,
+      "path": "continuation028/android-owner-r6/java/source/org/trillionnium/hepta/local/HcsnLocalInferenceAdapter.java",
+      "sha256": "1b97dcede494f01f3631d712d218ece4852a7f1c4f91020fa8bec686c2ae8f20"
+    }
+  ],
+  "tests_rerun": 0,
+  "wrapper_exact_reverse_substitutions": 2
+}

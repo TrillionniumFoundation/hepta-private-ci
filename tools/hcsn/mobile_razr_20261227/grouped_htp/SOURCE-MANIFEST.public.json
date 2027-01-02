@@ -1,0 +1,294 @@
+{
+  "app_owner_wired": false,
+  "baseline_inputs": {
+    "java_native": {
+      "bytes": 1619,
+      "name": "LeasedStemHtpNative.java",
+      "sha256": "73fd24cd9ae921e920416b02bcc7d7309cf125dfad5945f740b10d88cece5ec4"
+    },
+    "native": [
+      {
+        "bytes": 21333,
+        "name": "htpa_bridge.c",
+        "sha256": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da"
+      },
+      {
+        "bytes": 1313,
+        "name": "htpa_bridge.h",
+        "sha256": "a2761cb70883c78439f28179d9b1d5857087bc60ec4d9adf6a7fa278e597e7c3"
+      },
+      {
+        "bytes": 6891,
+        "name": "htpa_jni.c",
+        "sha256": "38824c979e5fc1f6260ab3b58e3d16e63502da102dabaa968a7d80b6594cd7f2"
+      },
+      {
+        "bytes": 2277,
+        "name": "htpa_backend.h",
+        "sha256": "5d81310a85b910b01a3d2d41654e0947e7e28c01fa6ceb43e1ee9bc9992466d4"
+      },
+      {
+        "bytes": 11415,
+        "name": "htpa_backend_qnn.c",
+        "sha256": "db0da5215f6be9325565da728ce474132b94d6185b6eac0ba715360fbe0f16db"
+      },
+      {
+        "bytes": 2053,
+        "name": "htpa_scope.c",
+        "sha256": "edd2babfdab481f1678060ba7018e6f2dd6db464fb58c8f9b2300c48f6ecebfd"
+      },
+      {
+        "bytes": 549,
+        "name": "htpa_scope.h",
+        "sha256": "6247bcb6351b45682c6b85eaf9a5cf2f9961046f0c5df02dd33362327afb53f8"
+      },
+      {
+        "bytes": 10552,
+        "name": "probe_runtime.c",
+        "sha256": "77c3aa39647b11cef11342ab1cec42d9c27da9216c5e888a50ba0e0cbe87e2fb"
+      },
+      {
+        "bytes": 1053,
+        "name": "probe_runtime.h",
+        "sha256": "428187ce7ee904d0437500a068a883fd472ed788d75ccfed768d119b0c3d2b56"
+      },
+      {
+        "bytes": 4725,
+        "name": "probe_integrity.c",
+        "sha256": "02499e787404e2f84092947165e7905d81961650a8b21855401d8fe77276ed16"
+      },
+      {
+        "bytes": 753,
+        "name": "probe_integrity.h",
+        "sha256": "0e934742796578824a21638c04babfcb770d5eb27e6037eca06bed293a622eaf"
+      },
+      {
+        "bytes": 249,
+        "name": "custom_package_pins.h",
+        "sha256": "c70774b022948190ef65fa0132541f64daee5afc0e8eb1b32ae61b49da4cabe1"
+      },
+      {
+        "bytes": 22379,
+        "name": "lsq_qnn_bank.c",
+        "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+      },
+      {
+        "bytes": 3019,
+        "name": "lsq_qnn_bank.h",
+        "sha256": "23cc433e74196699fe2fab40d3e423d21f67b074b7d0da734fb728cca4333959"
+      },
+      {
+        "bytes": 1044,
+        "name": "lsq_output_guard.c",
+        "sha256": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022"
+      },
+      {
+        "bytes": 380,
+        "name": "lsq_output_guard.h",
+        "sha256": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095"
+      },
+      {
+        "bytes": 714,
+        "name": "lsq_precision.c",
+        "sha256": "38885a774bb0c9592f7285ba22943662367a99f1a37e551f5979fdaad2ca063c"
+      },
+      {
+        "bytes": 910429,
+        "name": "lsq_parameters.c",
+        "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+      },
+      {
+        "bytes": 2637,
+        "name": "lsq_model.h",
+        "sha256": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7"
+      },
+      {
+        "bytes": 1329,
+        "name": "lsq_half.h",
+        "sha256": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680"
+      }
+    ],
+    "schema": "hepta.grouped.production-exact-baseline.v1"
+  },
+  "build_qualified": true,
+  "compiled_source_directory": "production",
+  "dependencies_directory": "grouped-bank",
+  "device_qualified": false,
+  "files": [
+    {
+      "bytes": 1584,
+      "path": "BUILD-RESULT.public.json",
+      "sha256": "e53e068fa85dbf2a33cf5b422b452cd0be19c6f2379633ebe8ba4586b4069c5f"
+    },
+    {
+      "bytes": 1487,
+      "path": "OLD11-SHARED-LEASE.patch",
+      "sha256": "f3fbea28796094bcb3602fa146b8fde8031b69f87ad01670192a3c5659370514"
+    },
+    {
+      "bytes": 5824,
+      "path": "README.md",
+      "sha256": "e6e989b3f49e2e15ead8831597ff6807233102dd91deee3ff754cd280942589d"
+    },
+    {
+      "bytes": 4495,
+      "path": "grouped-bank/grouped_dense.c",
+      "sha256": "2dbb52440abe480b26326ec8462c2fd938acbaad00a7de632983046ef7b9b99c"
+    },
+    {
+      "bytes": 1316,
+      "path": "grouped-bank/grouped_dense.h",
+      "sha256": "8e0bdfc19e6b546f8d8a13baec168247927f26b324ec3045ffe587a38b6c3fb6"
+    },
+    {
+      "bytes": 25882,
+      "path": "grouped-bank/hgq_bank.c",
+      "sha256": "e4201171d0d572095cd49bb2a730d55b47e4977d58fe766ca483219ad1779c9a"
+    },
+    {
+      "bytes": 3768,
+      "path": "grouped-bank/hgq_bank.h",
+      "sha256": "2e7dbaba79aea289015d579a439a05f1e7d4ab7e91b4e3c6bdda31960830854a"
+    },
+    {
+      "bytes": 1047,
+      "path": "grouped-bank/hgq_output_guard.c",
+      "sha256": "55b1ad83ff2632f30d7272865abeb0b8b23eb9557037c3fbfe378f5ecdcb138d"
+    },
+    {
+      "bytes": 380,
+      "path": "grouped-bank/hgq_output_guard.h",
+      "sha256": "3bb95fde318ec7e813609a0f4a602158209e966a6a5362bce4beac19fa7fa57c"
+    },
+    {
+      "bytes": 3237,
+      "path": "production/BASELINE-INPUTS.json",
+      "sha256": "1eee49cba3887cc3fbb9bc90590e6ceefb577b2478801ff9ed34748a9607652b"
+    },
+    {
+      "bytes": 431,
+      "path": "production/BUILD-AMENDMENT.json",
+      "sha256": "acf5fad76cab54480faf6e632fb4a8f4565abb25aae4d3b075a9bd1520013528"
+    },
+    {
+      "bytes": 8682,
+      "path": "production/build_production.py",
+      "sha256": "84c4cf66f4f549839e83a237721da79c3257881e246dac9dadedad92c7606de0"
+    },
+    {
+      "bytes": 506,
+      "path": "production/htp_process_lease.c",
+      "sha256": "c417e22b12cd9347a161616b2b90f1d35e44f9f4515117d612d8994b5edaf206"
+    },
+    {
+      "bytes": 229,
+      "path": "production/htp_process_lease.h",
+      "sha256": "0683ad74dcedfa6991cb51f7505731df014f61dc39bb78f0b80fd3b820bab9ef"
+    },
+    {
+      "bytes": 24117,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemHtpDense.java",
+      "sha256": "5747f8d248bc8642c5fc58dddc1b7eea1a32ff9616b01d6b7eef04d79d3e95d0"
+    },
+    {
+      "bytes": 1838,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemHtpNative.java",
+      "sha256": "685c29708ba55542ded4897aa300f1f1be835d58995da8e4b2f6d723ac4020f7"
+    },
+    {
+      "bytes": 10348,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemHtpReceipts.java",
+      "sha256": "f374f3b56cb8ba79c52eb9f981b771bb9351206125e9d02cbf961dbdae9e3830"
+    },
+    {
+      "bytes": 26853,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemPhoneModel.java",
+      "sha256": "8b2303b3056bb3cfb996ffe31f28d87af219baffc70397c078a0a343eb501ac9"
+    },
+    {
+      "bytes": 4268,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemReceiptLedger.java",
+      "sha256": "808014d3ab51d6f8ea4681d209d6ab39a35e20a0ee58807e008c73a83a156f1b"
+    },
+    {
+      "bytes": 439,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemScopedDenseKernel.java",
+      "sha256": "daf611ec518b7be71439f6dcce02b63d665d9733f11eacd19b2ba581902f177b"
+    },
+    {
+      "bytes": 720,
+      "path": "production/java/org/trillionnium/hepta/hcsn/renewal/SOURCE-INPUTS.json",
+      "sha256": "8edb27432d312f64b62b160ff9275a269bdd7ace6d04b60ef73bdd001116f048"
+    },
+    {
+      "bytes": 1124,
+      "path": "production/native/SOURCE-INPUTS.json",
+      "sha256": "2e80331cc8bf81d70d9a1869fbbec0943bf0c51daff720725823e0dd0c3d959d"
+    },
+    {
+      "bytes": 442,
+      "path": "production/native/grouped_package_pins.h",
+      "sha256": "5291be75ae1be6e7583428d2aa8a669b3084872a60b2c8d82881c31551277388"
+    },
+    {
+      "bytes": 10637,
+      "path": "production/native/grouped_runtime.c",
+      "sha256": "58128e0a5d970c56fb126649aacb2b47b7a99de1e9e82b01109c1c19f86fd851"
+    },
+    {
+      "bytes": 1067,
+      "path": "production/native/grouped_runtime.h",
+      "sha256": "50b98550e5948ae84fed684e69c73572bee8c83470200dd0f1b8a9084867937c"
+    },
+    {
+      "bytes": 2277,
+      "path": "production/native/htpa_backend.h",
+      "sha256": "5d81310a85b910b01a3d2d41654e0947e7e28c01fa6ceb43e1ee9bc9992466d4"
+    },
+    {
+      "bytes": 11096,
+      "path": "production/native/htpa_backend_qnn.c",
+      "sha256": "39847a78f0ffcfbb2e028f0df8df8064c656bb920e8c3582cfabf74823a3c81c"
+    },
+    {
+      "bytes": 3024,
+      "path": "production/native/htpg_backend.h",
+      "sha256": "4edbdaa95f561cdd1e94af63fc53940f8cb44a912121da99f2435f473d86795c"
+    },
+    {
+      "bytes": 14768,
+      "path": "production/native/htpg_backend_qnn.c",
+      "sha256": "8db8f0f2c36070ab13ec5cb8d13f5270619129d087141aa818a1ef092a6e000d"
+    },
+    {
+      "bytes": 26475,
+      "path": "production/native/htpg_bridge.c",
+      "sha256": "031fa2d759f4be4300286d5c485273324b7f633364eca036d039c79e5bdaf197"
+    },
+    {
+      "bytes": 1475,
+      "path": "production/native/htpg_bridge.h",
+      "sha256": "7c538071ffdc82ea8165611dce6cfbb489453262c155afe7a2d2763b27702b1c"
+    },
+    {
+      "bytes": 7342,
+      "path": "production/native/htpg_jni.c",
+      "sha256": "d6e66adeb2d4c6416e43891a3d1e717b2ca2c61c2bbb563ced5a2329832eb73e"
+    },
+    {
+      "bytes": 4450,
+      "path": "production/tests/GroupedLedgerHostTests.java",
+      "sha256": "93e50fa1664a782a9213b5ad685fe1daab4ec055f1939544f99a4e32e5516dc5"
+    },
+    {
+      "bytes": 11821,
+      "path": "production/tests/bridge_contract.c",
+      "sha256": "f89ef65232cb1742ba8adda9289b4299fa7d7e5690a903a2278f27e7fc281238"
+    }
+  ],
+  "old11_source_modifications": [
+    "native/htpa_backend_qnn.c: shared process lease only"
+  ],
+  "production_revision": "r2",
+  "schema": "hepta.grouped-production.public-source-manifest.v1"
+}

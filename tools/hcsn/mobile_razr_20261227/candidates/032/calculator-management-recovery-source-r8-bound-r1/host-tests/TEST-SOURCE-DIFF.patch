@@ -1,0 +1,281 @@
+--- frozen-r2-tests/offline_regression_r4.py
++++ r8-bound-tests/offline_regression_r8_bound.py
+@@ -7,19 +7,144 @@
+ checks=[];refusals=[]
+ def check(name,fn):
+  fn();checks.append(name)
++EXPECTED_REFUSALS={
++ "unknown-both-builds-before-capability-load": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN"
++ ],
++ "unknown-getter-build-before-capability-load": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN"
++ ],
++ "mode-effective_remove_content_mode-1": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: WM_DESTROY_TWO_NOT_DISPLAYINFO_ONE"
++ ],
++ "mode-wm_destroy_constant-1": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: WM_DESTROY_TWO_NOT_DISPLAYINFO_ONE"
++ ],
++ "mode-wm_destroy_constant-True": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: WM_DESTROY_TWO_NOT_DISPLAYINFO_ONE"
++ ],
++ "mode-release_proof-True": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: READONLY_SUCCESS"
++ ],
++ "mode-effective_query_returned-False": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: ACTUAL_GETTER_RETURNED"
++ ],
++ "mode-signal_actions-1": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: NO_MUTATION_signal_actions"
++ ],
++ "mode-finished_elapsed_ms-1000004000": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: ABSOLUTE_CLOCK"
++ ],
++ "identity-boot_id": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: HARDWARE_BOOT"
++ ],
++ "identity-serial": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: HARDWARE_BOOT"
++ ],
++ "identity-uid": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: GETTER_IDENTITY"
++ ],
++ "identity-pid": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: GETTER_IDENTITY"
++ ],
++ "VD-uniqueId": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: EXACT_DISPLAY_ORDER_IDENTITY"
++ ],
++ "VD-displayId": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: EXACT_DISPLAY_ORDER_IDENTITY"
++ ],
++ "VD-ownerUid": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: ORIGINAL_VD1059"
++ ],
++ "VD-removeMode": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: ORIGINAL_VD1059"
++ ],
++ "duplicate-JSON-mode": [
++  "RuntimeError",
++  "CALCULATOR032_WM_PROOF: DUPLICATE_JSON"
++ ],
++ "root-token": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_ROOT"
++ ],
++ "leaf-activity-token": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_LEAF_ACTIVITY"
++ ],
++ "wrong-target-UID": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_CURRENT_COMPLETE_ORIGINAL_TARGET_RECENT"
++ ],
++ "missing-target-recents": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_CURRENT_COMPLETE_ORIGINAL_TARGET_RECENT"
++ ],
++ "target-on-physical": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_ONLY_ORIGINAL_ROOT_LEAF_ON_INNER_VD"
++ ],
++ "outer-display-present": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_FULL_DISPLAY_INVENTORY_AND_BOTH_OUTERS_ABSENT"
++ ],
++ "foreign-inner-task": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_ONLY_ORIGINAL_ROOT_LEAF_ON_INNER_VD"
++ ],
++ "old-owner-still-present-after": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_CURRENT_ORIGINAL_PROCESS_SET"
++ ],
++ "old-target-still-present-after": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_FULL_DISPLAY_INVENTORY_AND_BOTH_OUTERS_ABSENT"
++ ],
++ "oversize-native-artifact": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_BOUNDED_FIXED_NATIVE_ARTIFACT"
++ ],
++ "native-archive-cannot-claim-cleanup": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_ARCHIVE_NO_AUTHORITY_cleanup_known"
++ ]
++}
++refusal_details=[]
+ def refuse(name,fn):
++ expected=EXPECTED_REFUSALS[name]
+  try:fn()
+- except (RuntimeError,AssertionError,ValueError,KeyError,TypeError):refusals.append(name);return
++ except Exception as exc:
++  observed=[type(exc).__name__,str(exc)]
++  if observed!=expected:raise AssertionError('unexpected refusal '+name+': '+repr(observed)+' expected '+repr(expected))from exc
++  refusals.append(name);refusal_details.append({'name':name,'exception':observed[0],'message':observed[1]});return
+  raise AssertionError('accepted '+name)
+ def need(v):
+  if not v:raise AssertionError('fixture expectation')
+ # All fixtures below are HOST-only simulated inputs, never phone authority.
+-savedraw=op.raw
+-op.raw=lambda *a,**k:(_ for _ in()).throw(AssertionError('must not read any capability before qualified build pins'))
+-refuse('unknown-both-builds-before-capability-load',op.load)
++savedraw=op.raw;savedpins=(op.NATIVE_BUILD_PIN,op.GETTER_BUILD_PIN);read_calls=[]
++need(all(x is not None for x in savedpins))
++def forbidden_read(*a,**k):read_calls.append((a,k));raise AssertionError('capability read attempted')
++op.raw=forbidden_read;op.NATIVE_BUILD_PIN=None;op.GETTER_BUILD_PIN=None
++refuse('unknown-both-builds-before-capability-load',op.load);need(read_calls==[])
+ op.NATIVE_BUILD_PIN=(1,'0'*64)
+-refuse('unknown-getter-build-before-capability-load',op.load)
+-op.NATIVE_BUILD_PIN=None;op.raw=savedraw
++refuse('unknown-getter-build-before-capability-load',op.load);need(read_calls==[])
++op.NATIVE_BUILD_PIN,op.GETTER_BUILD_PIN=savedpins;op.raw=savedraw
+ before=[{'displayId':0,'displayGroupId':0,'type':1,'uniqueId':'local:4630947043778501779','name':'HOST fixture main','ownerUid':0,'ownerPackageName':'','flags':0,'removeMode':0},
+  {'displayId':1,'displayGroupId':1,'type':1,'uniqueId':'local:4630947043778501780','name':'HOST fixture cover','ownerUid':0,'ownerPackageName':'','flags':0,'removeMode':0},
+  {'displayId':1059,'displayGroupId':2,'type':5,'uniqueId':op.UNIQUE,'name':'hepta-bg-'+op.GEN,'ownerUid':0,'ownerPackageName':'com.android.shell','flags':7040,'removeMode':1}]
+@@ -87,5 +212,5 @@
+ op.checkref=saved
+ # Existing proof remains incapable of claiming success without the independent archive.
+ refuse('native-archive-cannot-claim-cleanup',lambda:op.require_archive_receipt({'schema':'hepta.calculator032.retained-owner-native.v1','passed':True,'phase':2,'nonce':'n','host_release_proof_sha256':'p','original_journal_sha256':op.JOURNAL_SHA,'atomic_archive':True,'original_inode_preserved':True,'active_absent':True,'cleanup_known':True,'old_failures_rewritten':False,'npu_latch_touched':False},'n','p'))
+-report={'schema':'hepta.calculator032.management-recovery-offline-regression.v1','passed':True,'positive_checks':len(checks),'expected_refusals':len(refusals),'checks':checks,'refusals':refusals,'fixtures':'SIMULATED_HOST_INPUTS_NO_PHONE_AUTHORITY','frozen_task_parser_used_unmodified':True,'frozen_task_parser_sha256':hashlib.sha256((protocol/'fresh_observation.py').read_bytes()).hexdigest(),'phone_calls':0,'native_executed':False,'wrapper_build_pins_bound':False,'production_arm_build_status':'UNKNOWN','getter_dex_build_status':'UNKNOWN','phone_qualified':False}
++report={'schema':'hepta.calculator032.management-recovery-offline-regression.v1','passed':True,'positive_checks':len(checks),'expected_refusals':len(refusals),'checks':checks,'refusals':refusals,'fixtures':'SIMULATED_HOST_INPUTS_NO_PHONE_AUTHORITY','frozen_task_parser_used_unmodified':True,'frozen_task_parser_sha256':hashlib.sha256((protocol/'fresh_observation.py').read_bytes()).hexdigest(),'phone_calls':0,'native_executed':False,'wrapper_build_pins_bound':True,'fixture_build_pins_restored':(op.NATIVE_BUILD_PIN,op.GETTER_BUILD_PIN)==savedpins,'pin_gate_capability_read_count':len(read_calls),'strict_refusal_details':refusal_details,'production_arm_build_status':'NOT_EXECUTED_BY_THIS_SUITE','getter_dex_build_status':'NOT_EXECUTED_BY_THIS_SUITE','phone_qualified':False}
+ (ROOT/'OFFLINE-REGRESSION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+--- frozen-r2-tests/targeted_replay_regression_r3.py
++++ r8-bound-tests/targeted_replay_regression_r8_bound.py
+@@ -10,9 +10,88 @@
+ def need(v):
+  if not v:raise AssertionError('fixture expectation')
+ def check(name,fn):fn();checks.append(name)
++EXPECTED_REFUSALS={
++ "missing-both-builds-refuses": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN"
++ ],
++ "missing-getter-build-refuses": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN"
++ ],
++ "foreign-user10-marker-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_FOREIGN_ACTIVE_OR_INTERRUPTION_MARKER"
++ ],
++ "real-control-parser-rejects-running": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_App is not truly idle with known cleanup"
++ ],
++ "duplicate-control-json-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_duplicate GeneralApp JSON key"
++ ],
++ "actual-service-parser-rejects-model-service": [
++  "AssertionError",
++  "Contacts model foreground service or pending/restarting record is present"
++ ],
++ "scoped-users-parser-rejects-changed-uid": [
++  "AssertionError",
++  "explicit user UID differs"
++ ],
++ "wrong-wireless-selector-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_DOMAIN_ARGV_AND_EXIT"
++ ],
++ "missing-last-marker-command-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_COMPLETE_ORDERED_DOMAIN_COMMANDS"
++ ],
++ "reordered-domain-command-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_ORIGINAL_DOMAIN_COMMAND_ROLE"
++ ],
++ "service-summary-not-from-raw-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_REPLAYED_MARKERS_CONTROLS_SERVICES_MATCH"
++ ],
++ "management-read-deadline-extension-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_SEPARATE_BOUNDED_MANAGEMENT_READ"
++ ],
++ "physical-summary-cannot-replace-seven-raw-reads": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_PHYSICAL_PROJECTION_FROM_ORIGINAL_SEVEN_READS"
++ ],
++ "census-argv-extra-command-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_CENSUS_ARGV"
++ ],
++ "wrong-raw-role-rejected": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_COMPLETE_FRAMED_BYTES"
++ ],
++ "physical-user-activity-change-not-equal": [
++  "AssertionError",
++  "fixture expectation"
++ ],
++ "getter-stage-final-hash-required": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_EXACT_GETTER_STAGE_CHAIN"
++ ],
++ "getter-stage-no-existing-dir-fallback": [
++  "RuntimeError",
++  "CALCULATOR032_EMERGENCY_ACTUAL_SHORT_GETTER_STAGE_ARGV"
++ ]
++}
++refusal_details=[]
+ def refuse(name,fn):
++ expected=EXPECTED_REFUSALS[name]
+  try:fn()
+- except (RuntimeError,AssertionError,ValueError,KeyError,TypeError):refusals.append(name);return
++ except Exception as exc:
++  observed=[type(exc).__name__,str(exc)]
++  if observed!=expected:raise AssertionError('unexpected refusal '+name+': '+repr(observed)+' expected '+repr(expected))from exc
++  refusals.append(name);refusal_details.append({'name':name,'exception':observed[0],'message':observed[1]});return
+  raise AssertionError('accepted '+name)
+ def dump(p,v):p.write_bytes(op.encoded(v));return op.ref(p)
+ def save(p,v):p.write_bytes(v);return op.ref(p)
+@@ -24,7 +103,9 @@
+  return ns
+ 
+ # A refusal must occur before any capability file is read, not merely throw.
+-savedraw=op.raw;read_calls=[]
++savedraw=op.raw;savedpins=(op.NATIVE_BUILD_PIN,op.GETTER_BUILD_PIN);read_calls=[]
++need(all(x is not None for x in savedpins))
++op.NATIVE_BUILD_PIN=None;op.GETTER_BUILD_PIN=None
+ def forbidden_read(*a,**k):read_calls.append((a,k));raise AssertionError('capability read attempted')
+ op.raw=forbidden_read
+ refuse('missing-both-builds-refuses',op.load)
+@@ -32,7 +113,7 @@
+ op.NATIVE_BUILD_PIN=(1,'0'*64)
+ refuse('missing-getter-build-refuses',op.load)
+ check('missing-getter-build-read-count-zero',lambda:need(read_calls==[]))
+-op.NATIVE_BUILD_PIN=None;op.raw=savedraw
++op.NATIVE_BUILD_PIN,op.GETTER_BUILD_PIN=savedpins;op.raw=savedraw
+ 
+ protocol=PARENT/'restored-parser';sys.path.insert(0,str(protocol))
+ fresh=load('frozen_fresh',protocol/'fresh_observation.py')
+@@ -211,6 +292,6 @@
+  'positive_checks':len(checks),'expected_refusals':len(refusals),'checks':checks,'refusals':refusals,
+  'source':op.ref(ROOT/'calculator032_emergency_candidate.py'),'frozen_guard':guardref,
+  'fixtures':'SIMULATED_HOST_READS_NOT_PHONE_AUTHORITY','synthetic_journal_digest_only_during_fixture':True,
+- 'production_build_pins_bound':False,'phone_calls':0,'adb_calls':0,'h_calls':0,'native_executed':False,
+- 'getter_executed':False,'arm_build_status':'UNKNOWN','getter_dex_build_status':'UNKNOWN','phone_qualified':False}
++ 'production_build_pins_bound':True,'fixture_build_pins_restored':(op.NATIVE_BUILD_PIN,op.GETTER_BUILD_PIN)==savedpins,'pin_gate_capability_read_count':len(read_calls),'strict_refusal_details':refusal_details,'phone_calls':0,'adb_calls':0,'h_calls':0,'native_executed':False,
++ 'getter_executed':False,'arm_build_status':'NOT_EXECUTED_BY_THIS_SUITE','getter_dex_build_status':'NOT_EXECUTED_BY_THIS_SUITE','phone_qualified':False}
+ dump(ROOT/'TARGETED-REGRESSION.json',report);print(json.dumps(report,indent=2))

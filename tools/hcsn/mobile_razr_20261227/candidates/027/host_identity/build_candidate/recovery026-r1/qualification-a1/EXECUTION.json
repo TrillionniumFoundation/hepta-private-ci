@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.host-execution.v1",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/qualify_host.py",
+    "--driver",
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/ordinary_task_driver026.original.py",
+    "--activation",
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/controller-originals-r1/ordinary_activation_consumer.py",
+    "--origin-state",
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/gpu-b1-diagnostics/STATE-AT-START.original.private.json",
+    "--journal",
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/gpu-b1-diagnostics/post-host-reboot-originals/active-journal.stdout",
+    "--guard",
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/protocol/CURRENT_DOMAIN_GUARD.py",
+    "--out",
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/qualification-a1/checks"
+  ],
+  "returncode": 0,
+  "duration_ns": 3799722190,
+  "sources_before": {
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/qualify_host.py": {
+      "bytes": 14053,
+      "sha256": "6d3dad1949f875645d657ef5f1b812fcfcdba6228ac67dd95c7de2b73e9655b7"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/recover_existing_task026.py": {
+      "bytes": 28431,
+      "sha256": "aad15cf0d90aaa53062be4572738a5e5842eb9129f5733dd95d28dd0e2cea99d"
+    }
+  },
+  "sources_after": {
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/qualify_host.py": {
+      "bytes": 14053,
+      "sha256": "6d3dad1949f875645d657ef5f1b812fcfcdba6228ac67dd95c7de2b73e9655b7"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/recover_existing_task026.py": {
+      "bytes": 28431,
+      "sha256": "aad15cf0d90aaa53062be4572738a5e5842eb9129f5733dd95d28dd0e2cea99d"
+    }
+  },
+  "stdout": {
+    "bytes": 858,
+    "sha256": "6c730b4d89ecc16e408b975bb2b334c15e8ebe354c3a20815b9aba532e5d73e9"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "HOST_SOURCE_AND_WIRE_FIXTURE_ONLY",
+  "phone_operations": 0
+}

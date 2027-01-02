@@ -1,0 +1,140 @@
+def _home_new_round_scope(source,current):
+    _home_same_owned_task(source,current)
+    need(source['window_id']==current['window_id']
+      and source['window_set_sha256']==current['window_set_sha256']
+      and same(source['window_set'],current['window_set']),'JD_NEW_HOME_SAME_COMPLETE_WINDOW')
+
+def _home_new_round_prepare(start,source,work):
+    need(integer(start) and integer(work) and 0<=source['started_elapsed_ms']<=source['finished_elapsed_ms']<=start
+      and start-source['started_elapsed_ms']<90000 and start<=9223372036854775807-16000
+      and source['started_elapsed_ms']<=9223372036854775807-90000,'JD_NEW_HOME_PREPARATION_CLOCK')
+    deadline=min(work,start+16000,source['started_elapsed_ms']+90000)
+    need(start+1500<=deadline,'JD_NEW_HOME_PREPARATION_MINIMUM')
+    return deadline
+
+def _home_retired_proposal(data,base,b,pending,event,observe,state,decisions,actions,commits,last_commit):
+    need(pending is not None and pending[0]['role']=='OPEN_SEARCH'
+      and actions==commits and actions in (0,1) and decisions==actions+1,
+      'JD_NEW_HOME_EXACT_UNCLAIMED_PREFIX')
+    winner,packet,packetsha=pending;source=observe(winner['observation_id'])
+    rid=event.get('retirement_id');need(match(UUID,rid),'JD_NEW_HOME_RETIREMENT_ID')
+    fields(event,{'kind':'unclaimed_home_proposal_retired_for_new_round',
+      'model_run_id':winner['model_run_id'],'numeric_proposal_sha256':packetsha,
+      'observation_id':source['observation_id'],'graph_sha256':source['graph_sha256'],
+      'typed_failure':'GENERAL_APP_ACTION_GENERAL_APP_AX_CONTINUITY_TARGET_STATE_CHANGED',
+      'maximum_retirements':1,'old_pending_retired':True,'claim_stamp_seen':False,
+      'live_gate_unchanged':True,'action_attempts':actions,'consumed_attempts':actions,
+      'retired_proposal_action_attempts':0,'retired_proposal_consumed_attempts':0,
+      'retired_proposal_dispatch_attempted':False,'typed_numeric_decisions':decisions,
+      'actual_gpu_forward_calls':decisions*2,'model_rounds':decisions,
+      'numeric_state_sha256':float_hash(state),'numeric_state_committed':False,'input_replayed':False,
+      'old_proposal_deadline_extended':False,'dispatch_gate_replaced':False,'task_or_lease_replaced':False,
+      'serialized_evidence_grants_authority':False,
+      'original_work_deadline_elapsed_ms':b['original_work_deadline_elapsed_ms']},'JD_NEW_HOME_RETIREMENT_ORIGIN')
+    prior={'prior_verified_effect_role':None,'prior_verified_effect_attempt_id':None,
+      'prior_verified_effect_observation_id':None,'prior_verified_effect_state_sha256':None}
+    if actions:
+        need(last_commit is not None and last_commit['annotated']
+          and last_commit['role']=='DISMISS_AUTHENTICATION'
+          and last_commit['observation_id']==source['observation_id']
+          and last_commit['state_sha256']==float_hash(state),'JD_NEW_HOME_VERIFIED_DISMISS_PREFIX')
+        prior=dict(zip(prior,('DISMISS_AUTHENTICATION',last_commit['attempt_id'],
+          source['observation_id'],last_commit['state_sha256'])))
+    else:need(last_commit is None,'JD_NEW_HOME_NO_UNDECLARED_PRIOR_COMMIT')
+    fields(event,prior,'JD_NEW_HOME_EXACT_PRIOR_EFFECT_JOIN')
+    failed=observe(event.get('failed_observation_id'));_home_new_round_scope(source,failed)
+    need(failed['observation_id']!=source['observation_id'] and failed['graph_sha256']!=source['graph_sha256']
+      and event.get('failed_observation_sha256')==data['files'][base+'observation-'+failed['observation_id']+'.json']['sha256'],
+      'JD_NEW_HOME_ORIGINAL_FAILED_READ_BYTES')
+    old,_=JD.nodes(source);new,_=JD.nodes(failed);target=old[winner['node_id']]
+    current=[n for n in new.values() if n['path']==target['path']]
+    need(len(current)==1,'JD_NEW_HOME_FAILED_TARGET_PATH')
+    def subtree(rows,root):
+        return {n['path'][len(root['path']):]:{k:v for k,v in n.items() if k not in ('id','parent','path')}
+          for n in rows.values() if n['path']==root['path'] or n['path'].startswith(root['path']+'/')}
+    need(not same(subtree(old,target),subtree(new,current[0])),'JD_NEW_HOME_REAL_TARGET_STATE_CHANGE')
+    start=event.get('first_dispatch_started_elapsed_ms');work=b['original_work_deadline_elapsed_ms']
+    old_deadline=_home_new_round_prepare(start,source,work)
+    need(same(event.get('old_preparation_deadline_elapsed_ms'),old_deadline),'JD_NEW_HOME_OLD_DEADLINE_UNMODIFIED')
+    retired=event.get('retired_elapsed_ms')
+    need(integer(retired) and failed['finished_elapsed_ms']<old_deadline
+      and start<=failed['started_elapsed_ms']<=failed['finished_elapsed_ms']
+      <=retired<work,'JD_NEW_HOME_RETIREMENT_TIME')
+    return {'retirement_id':rid,'retired_model':winner['model_run_id'],'source':source,'failed':failed,
+      'retired_at':retired,'old_deadline':old_deadline,'work_deadline':work,'state_sha256':float_hash(state),
+      'decisions':decisions,'actions':actions,'commits':commits,'stage':'retired','reads':0,
+      'ready':None,'ready_flag':False}
+
+def _home_new_round_read(round,event,observe,request,state,decisions,actions,commits):
+    need(round is not None and round['stage']=='retired' and round['reads']==0,
+      'JD_NEW_HOME_EXACTLY_ONE_FULL_READ')
+    need(decisions==round['decisions'] and actions==round['actions'] and commits==round['commits']
+      and float_hash(state)==round['state_sha256'],'JD_NEW_HOME_NO_COUNTER_OR_STATE_RESET')
+    current=observe(event.get('observation_id'));_home_new_round_scope(round['source'],current)
+    fields(event,{'kind':'fresh_home_new_round_read','retirement_id':round['retirement_id'],
+      'retired_model_run_id':round['retired_model'],'sample':1,'graph_sha256':current['graph_sha256'],
+      'original_work_deadline_elapsed_ms':round['work_deadline'],'numeric_state_sha256':round['state_sha256'],
+      'action_attempts':actions,'consumed_attempts':actions,'model_rounds':decisions,
+      'numeric_state_committed':False,'input_replayed':False},'JD_NEW_HOME_FRESH_READ_ORIGIN')
+    need(current['observation_id'] not in (round['source']['observation_id'],round['failed']['observation_id'])
+      and round['retired_at']<=current['started_elapsed_ms']<=current['finished_elapsed_ms']<round['work_deadline'],
+      'JD_NEW_HOME_FRESH_READ_ORDER')
+    ready=current.get('jd_home_observed_roles') is not None and not _queries(current)
+    if ready:_home(current,request)
+    need(type(event.get('home_ready')) is bool and event['home_ready'] is ready,'JD_NEW_HOME_INDEPENDENT_READY')
+    round.update(stage='read',reads=1,ready=current,ready_flag=ready)
+
+def _home_new_round_numeric(round,block,source,b):
+    need(round['stage']=='read' and round['ready_flag'] and round['ready'] is not None
+      and source['observation_id']==round['ready']['observation_id']
+      and block[0].get('role')=='OPEN_SEARCH','JD_NEW_HOME_DECISION_REQUIRES_READY_READ')
+    need(source['finished_elapsed_ms']<=9223372036854775807-1500,'JD_NEW_HOME_SELECTION_CLOCK')
+    deadline=min(source['finished_elapsed_ms']+1500,b['original_work_deadline_elapsed_ms'])
+    need(all(integer(e.get('original_deadline_elapsed_ms')) and e['original_deadline_elapsed_ms']==deadline
+      and e.get('model_run_id')!=round['retired_model'] for e in block),'JD_NEW_HOME_NEW_MODEL_ORIGINAL_SELECTION_WINDOW')
+
+def _home_new_round_selected(round,event,pending,b,state,decisions,actions,commits):
+    need(round is not None and round['stage']=='read' and round['ready_flag'] and pending is not None
+      and pending[0]['role']=='OPEN_SEARCH' and decisions==round['decisions']+1
+      and actions==round['actions'] and commits==round['commits'] and float_hash(state)==round['state_sha256'],
+      'JD_NEW_HOME_ONE_NEW_DECISION_NO_STATE_COMMIT')
+    winner,packet,packetsha=pending;source=round['ready']
+    need(winner['model_run_id']!=round['retired_model'] and winner['observation_id']==source['observation_id'],
+      'JD_NEW_HOME_NEW_MODEL_AND_SOURCE')
+    selection=min(source['finished_elapsed_ms']+1500,b['original_work_deadline_elapsed_ms'])
+    fields(event,{'kind':'new_home_round_proposal_selected','retirement_id':round['retirement_id'],
+      'retired_model_run_id':round['retired_model'],'model_run_id':winner['model_run_id'],
+      'numeric_proposal_sha256':packetsha,'observation_id':source['observation_id'],'graph_sha256':source['graph_sha256'],
+      'model_rounds':decisions,'selection_deadline_elapsed_ms':selection,
+      'original_work_deadline_elapsed_ms':round['work_deadline'],'numeric_state_sha256':round['state_sha256'],
+      'numeric_state_committed':False,'input_replayed':False,'old_proposal_deadline_extended':False},
+      'JD_NEW_HOME_SELECTED_PROPOSAL_JOIN')
+    round.update(stage='selected',model=winner['model_run_id'],proposal_sha256=packetsha,selection_deadline=selection)
+
+def _home_new_round_admitted(round,event,pending,b):
+    need(round is not None and round['stage']=='selected' and pending is not None
+      and pending[0]['model_run_id']==round['model'] and pending[2]==round['proposal_sha256'],
+      'JD_NEW_HOME_ADMISSION_REQUIRES_CURRENT_SELECTED')
+    source=round['ready'];start=event.get('preparation_started_elapsed_ms')
+    deadline=_home_new_round_prepare(start,source,round['work_deadline'])
+    need(start<round['selection_deadline'],'JD_NEW_HOME_ADMISSION_BEFORE_SELECTION_EXPIRY')
+    fields(event,{'kind':'new_home_round_dispatch_admitted','retirement_id':round['retirement_id'],
+      'retired_model_run_id':round['retired_model'],'model_run_id':round['model'],
+      'numeric_proposal_sha256':round['proposal_sha256'],'observation_id':source['observation_id'],
+      'graph_sha256':source['graph_sha256'],'preparation_deadline_elapsed_ms':deadline,
+      'selection_deadline_elapsed_ms':round['selection_deadline'],
+      'original_work_deadline_elapsed_ms':round['work_deadline'],
+      'numeric_state_committed':False,'input_replayed':False,'old_proposal_deadline_extended':False},
+      'JD_NEW_HOME_ORIGINAL_DISPATCH_ADMISSION')
+    round.update(stage='admitted',admission_started=start,admission_deadline=deadline)
+
+def _home_new_round_returned(round,pending,returned):
+    if round is None or pending[0]['role']!='OPEN_SEARCH':return
+    need(round['stage']=='admitted' and pending[0]['model_run_id']==round['model']
+      and pending[2]==round['proposal_sha256'],'JD_NEW_HOME_RETURN_REQUIRES_ADMISSION')
+    receipt=returned[1];read=receipt.get('final_input_read')
+    need(type(read) is dict and integer(read.get('started_elapsed_ms'))
+      and integer(read.get('finished_elapsed_ms')) and integer(receipt.get('finished_elapsed_ms'))
+      and round['admission_started']<=read['started_elapsed_ms']<=read['finished_elapsed_ms']
+      <=receipt['finished_elapsed_ms']<round['admission_deadline'],'JD_NEW_HOME_ORIGINAL_RETURN_IN_NEW_PREPARATION_WINDOW')
+    round['stage']='returned'

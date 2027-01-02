@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.razr.vd1059-new-host-build-command.r8.v1",
+  "state": "PREPARED_NOT_EXECUTED",
+  "host": "ai395",
+  "new_identity_required": true,
+  "old_job": {
+    "id": "1a2d49f97be-5600-4059",
+    "outcome": "UNKNOWN",
+    "reused": false
+  },
+  "cwd": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1",
+  "argv": [
+    "python3",
+    "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build_getter.py",
+    "--root",
+    "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1",
+    "--jdk-bin",
+    "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin",
+    "--android-jar",
+    "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+    "--d8-jar",
+    "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar"
+  ],
+  "tools": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "bytes": 16320,
+      "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f",
+      "evidence": "root-reported current file_info"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+      "bytes": 16368,
+      "sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441",
+      "evidence": "root-reported current file_info"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a",
+      "evidence": "root-reported current file_info; builder enforces this SHA256"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/d8.jar",
+      "bytes": 14929869,
+      "sha256": "d43c8a94c9b1f1da1a7cc49c32b81e8cee1708b37ee8b530a81a0688222b42c0",
+      "evidence": "root-reported current file_info"
+    }
+  ],
+  "source_manifest": "GETTER-SOURCE-MANIFEST.json",
+  "preflight_required": [
+    "Recheck all four source bytes and hashes at the new source root.",
+    "source/*.java must contain exactly Vd1059Contract.java and Vd1059RemoveModeRead.java.",
+    "The new output directory /home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1 must not exist.",
+    "Recheck actual Java, javac, Android JAR and D8 bytes before launching a new job.",
+    "Record the resolved Python interpreter, JDK runtime contents and relevant inherited JVM/compiler environment for this new job.",
+    "Capture the new job identity, exact argv, start time and actual RESULT.json; do not reuse prior job directories."
+  ],
+  "expected_subprocess_count": 4,
+  "expected_subprocess_purposes": [
+    "Compile two production Java sources",
+    "Compile HOST contract test",
+    "Run Fake Source HOST contract tests",
+    "Generate DEX with D8"
+  ],
+  "expected_output_directory": "/home/qq/hepta-razr-d1b5e200-r8-vd1059-getter-r1/build-r1",
+  "android_execution": false,
+  "phone_calls": 0
+}

@@ -1,0 +1,37 @@
+--- original/PublicOwnGroupPhysicalFence.java
++++ fix-r2/PublicOwnGroupPhysicalFence.java
+@@ -1219,15 +1219,20 @@
+                 "PHYSICAL_OMITTED_PROFILE_PROCESS_OWNER");
+         return new String[]{p.group(1),p.group(2),p.group(3)};
+     }
+-    /** Complete nonphysical app-history shape only. No package/task allowlist,
+-     * omitted ID, inferred UID, live exemption, or cleanup authority. */
++    /** Complete closed history shapes only. Physical history is provisional
++     * until the unchanged complete current census proves its task/root absent.
++     * No package/task allowlist, omitted ID, live exemption or action authority. */
+     private static boolean omittedHistoryCandidate(Recent row,int kind){
+-        if(row.user<=0||row.display<=1||row.uid/100000!=row.user
++        boolean detachedPhysical=row.user==10&&(row.display==0||row.display==1)&&kind==1
++                &&"10000000".equals(row.flags)&&"[]".equals(row.activityRecords)
++                &&!omittedProfileHasRootProcess(row.rawBody);
++        if(row.user<=0||(!detachedPhysical&&row.display<=1)||row.uid/100000!=row.user
+                 ||row.uid%100000<10000||row.uid%100000>=90000)return false;
+         String pkg=componentPackage(row.base);
+         need(kind==1&&row.task>0&&row.root==row.task&&row.token.matches("[0-9a-f]{1,32}")
+                 &&!pkg.isEmpty()&&!CONTROLLER.equals(pkg)&&pkg.equals(componentPackage(row.activity))
+-                &&"18000000".equals(row.flags)&&"[]".equals(row.activityRecords)
++                &&(detachedPhysical?"10000000":"18000000").equals(row.flags)&&"[]".equals(row.activityRecords)
++                &&(!detachedPhysical||row.base.equals(row.activity)&&row.affinity.equals(row.uid+":"+pkg))
+                 &&!row.visible&&!row.hasTask,"PHYSICAL_HISTORY_CANDIDATE_IDENTITY");
+         need(row.affinity.startsWith(row.uid+":")
+                 &&row.affinity.substring(String.valueOf(row.uid).length()+1).matches("[A-Za-z0-9_.$]+")
+@@ -1300,7 +1305,8 @@
+                 &&"false".equals(one("^    hasChildPipActivity=(true|false)$",row.rawBody,"PHYSICAL_RETIRED_CANDIDATE_PIP").group(1))
+                 &&"false".equals(one("^    isPerceptible=(true|false)$",row.rawBody,"PHYSICAL_RETIRED_CANDIDATE_PERCEPTIBLE").group(1)),
+                 "PHYSICAL_RETIRED_CANDIDATE_INTERACTIVE");
+-        omittedProfileProcess(row.rawBody,"    mRootProcess",row.uid,pkg);
++        if(!detached||omittedProfileHasRootProcess(row.rawBody))
++            omittedProfileProcess(row.rawBody,"    mRootProcess",row.uid,pkg);
+         if(fragment){
+             need("10000000".equals(row.flags)&&row.activityRecords.matches(
+                     "\\[TaskFragment\\{[0-9a-f]+ mode=fullscreen\\}(?:, TaskFragment\\{[0-9a-f]+ mode=fullscreen\\})*\\]"),

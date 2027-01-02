@@ -1,0 +1,36 @@
+{
+  "candidate_compiled": false,
+  "cleanup_true_source_body_preserved": true,
+  "edits": [
+    {
+      "after": "    private static void rejectLegacyModelImport(){\n        throw new IllegalStateException(\"LEGACY_MODEL_IMPORT_RETIRED_HCSN_ONLY\");\n    }\n    void start(String assetId,Uri uri)throws Exception{\n        rejectLegacyModelImport();\n",
+      "before": "    void start(String assetId,Uri uri)throws Exception{\n"
+    },
+    {
+      "after": "    void startStaged(String assetId)throws Exception{\n        rejectLegacyModelImport();\n",
+      "before": "    void startStaged(String assetId)throws Exception{\n"
+    },
+    {
+      "after": "    private void startSelected(LocalModelImportAsset asset,SelectedSource input,boolean stagingCleanup)throws Exception{\n        if(!stagingCleanup)rejectLegacyModelImport();\n",
+      "before": "    private void startSelected(LocalModelImportAsset asset,SelectedSource input,boolean stagingCleanup)throws Exception{\n"
+    }
+  ],
+  "exact_inverse_verified": true,
+  "native_payload_removed": false,
+  "new": {
+    "bytes": 18057,
+    "sha256": "ce1b90e14676a5bbd1ef0669757fd6174f3745df1a16b1514b7b69b203ebed50"
+  },
+  "old": {
+    "bytes": 17794,
+    "sha256": "f5ad0146676c19ebd2547eb69c6617936532c7480797d79ee9ca58a929bc4b02"
+  },
+  "old_methods_and_lambdas_removed": false,
+  "original_source_identity_result": {
+    "bytes": 18402,
+    "sha256": "ed672f176cc626526cf530ce2184af0ec61d85126de1f3977b1f2d564d1214af"
+  },
+  "phone_execution": false,
+  "schema": "hepta.legacy-import.retirement-source.v1",
+  "scope": "SOURCE_ONLY_NEW_IMPORT_ADMISSION"
+}

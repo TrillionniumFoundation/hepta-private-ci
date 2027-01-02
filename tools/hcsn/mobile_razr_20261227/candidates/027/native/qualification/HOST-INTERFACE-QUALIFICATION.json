@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.htp316.native-host-qualification.v1",
+  "scope": "HOST interface/source checks only. No actual QNN link, App admission or phone operation.",
+  "actual_source_readback": [
+    {
+      "name": "RECEIPT-SCHEMA.json",
+      "bytes": 4997,
+      "sha256": "f7cb01ea84aa1fe3c12fe94809004d4051380996942b6a299f40465cb272c5c4",
+      "git_blob_sha": "32fb9c97b82cd7b46639ae17b3efce6b158f660e"
+    },
+    {
+      "name": "htpa_backend.h",
+      "bytes": 2277,
+      "sha256": "5d81310a85b910b01a3d2d41654e0947e7e28c01fa6ceb43e1ee9bc9992466d4",
+      "git_blob_sha": "b831b0ce1326db4981ea6608a8f90913bce78621"
+    },
+    {
+      "name": "htpa_backend_qnn.c",
+      "bytes": 11415,
+      "sha256": "db0da5215f6be9325565da728ce474132b94d6185b6eac0ba715360fbe0f16db",
+      "git_blob_sha": "80626b6f1b3845783dbb3871f9faeae2c843424b"
+    },
+    {
+      "name": "htpa_bridge.c",
+      "bytes": 21333,
+      "sha256": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da",
+      "git_blob_sha": "e4b666a39124384b10184c5b4b1405ff58399a4d"
+    },
+    {
+      "name": "htpa_bridge.h",
+      "bytes": 1313,
+      "sha256": "a2761cb70883c78439f28179d9b1d5857087bc60ec4d9adf6a7fa278e597e7c3",
+      "git_blob_sha": "e17a08afdf281a90ded1ac839aa441ecac2d9cd6"
+    },
+    {
+      "name": "htpa_scope.c",
+      "bytes": 2053,
+      "sha256": "edd2babfdab481f1678060ba7018e6f2dd6db464fb58c8f9b2300c48f6ecebfd",
+      "git_blob_sha": "91c3b887dde4111a7b96befcf881742287318410"
+    },
+    {
+      "name": "htpa_scope.h",
+      "bytes": 549,
+      "sha256": "6247bcb6351b45682c6b85eaf9a5cf2f9961046f0c5df02dd33362327afb53f8",
+      "git_blob_sha": "395a2aa871cb50d7ee8757d92948343b3df0edff"
+    }
+  ],
+  "jni_bridge_scope_syntax": {
+    "status": "PASS",
+    "chunk_id": "0aca9f",
+    "exit_code": 0,
+    "stdout": "",
+    "flags": "-std=c11 -Wall -Wextra -Werror -Wconversion -Wshadow -pedantic -O2 -fPIC -fno-fast-math -ffp-contract=off -fsyntax-only",
+    "sources": [
+      "drafts/htpa_jni.draft.c",
+      "htpa_bridge.c",
+      "htpa_scope.c"
+    ],
+    "jni_source_blob": "e90d889b2eb86af4c00cf3849eb9fb34733b98da",
+    "headers": "Real javac -h native header and independently pinned official OpenJDK JNI headers"
+  },
+  "r4_derivation_replay": {
+    "status": "PASS",
+    "chunk_id": "70e419",
+    "exit_code": 0,
+    "input_sha256_verified": true,
+    "unique_anchors_verified": true,
+    "four_output_git_shas_verified": true,
+    "original_r4_unchanged": true
+  },
+  "parameter_readback": {
+    "status": "PASS",
+    "chunk_id": "9e1989",
+    "bytes": 910429,
+    "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c",
+    "git_blob_sha": "03a4b760e8a6217b28df645623b67ddf0f6c6ffc"
+  },
+  "behavioral_tests": {
+    "status": "NOT_EXECUTED",
+    "reason": "Executor offline during preparation; partial files are not a test pass"
+  },
+  "qnn_backend_compile": "NOT_EXECUTED",
+  "ndk_link": "NOT_EXECUTED",
+  "android_runtime": "NOT_EXECUTED",
+  "phone_operations": 0
+}

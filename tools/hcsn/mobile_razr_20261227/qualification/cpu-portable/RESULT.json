@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.razr.hcsn-renewal.v1.cpu-qualification",
+  "passed": true,
+  "cases": 13,
+  "checks": 124,
+  "rows": [
+    {
+      "name": "binary_contract",
+      "passed": true,
+      "seconds": 0.005256762999124476
+    },
+    {
+      "name": "immutable_weights",
+      "passed": true,
+      "seconds": 0.002199123000536929
+    },
+    {
+      "name": "binary_rejections",
+      "passed": true,
+      "seconds": 0.00014821800141362473
+    },
+    {
+      "name": "domain_rejections",
+      "passed": true,
+      "seconds": 0.0015282370004570112
+    },
+    {
+      "name": "independent_rk4",
+      "passed": true,
+      "seconds": 0.9017655850002484
+    },
+    {
+      "name": "near_equal_rate",
+      "passed": true,
+      "seconds": 0.6038130260003527
+    },
+    {
+      "name": "long_state_invariant",
+      "passed": true,
+      "seconds": 1.3028511030006484
+    },
+    {
+      "name": "stream_and_causality",
+      "passed": true,
+      "seconds": 0.05713972299963643
+    },
+    {
+      "name": "state_ablation",
+      "passed": true,
+      "seconds": 0.04625269799907983
+    },
+    {
+      "name": "candidate_fences",
+      "passed": true,
+      "seconds": 0.006993351000346593
+    },
+    {
+      "name": "snapshot_and_reset",
+      "passed": true,
+      "seconds": 0.03500657499898807
+    },
+    {
+      "name": "protected_edit",
+      "passed": true,
+      "seconds": 0.013458907000313047
+    },
+    {
+      "name": "epoch_rollback",
+      "passed": true,
+      "seconds": 0.0017697610001050634
+    }
+  ],
+  "metrics": {
+    "independent_ode": {
+      "events": 15,
+      "rk4_substeps": 512,
+      "max_state_error": 0.0,
+      "max_head_error": 0.0
+    },
+    "equal_rate_drive": 0.15130162448432977,
+    "long_sequence_steps": 1024,
+    "state_ablation": {
+      "same_event_different_history_max_head_delta": 9.733108520507812,
+      "reset_every_event_max_head_delta": 2.590144634246826
+    },
+    "edit": {
+      "schema": "hepta.razr.hcsn-renewal.v1.protected-head-edit",
+      "parent_sha256": "12faa076a795b723a6eaa44621565d45a70cd2cdd4ef26a1546f83d4f9a6df30",
+      "candidate_sha256": "cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced",
+      "protected_key_count": 3,
+      "new_key_count": 1,
+      "protected_rank": 3,
+      "editable_dimensions": 30,
+      "target_max_abs_error": 7.521973621749112e-08,
+      "protected_max_abs_error": 2.054586009311854e-08,
+      "target_tolerance": 2e-06,
+      "changed_f32_head_coefficients": 33,
+      "semantics": "explicit supplied raw latent keys and authored targets; finite-key retention only",
+      "objective_learned": false,
+      "old_llm_used": false,
+      "derivative_steps": 0,
+      "optimizer_steps": 0,
+      "device": "cpu",
+      "actual_forward_delta": 0.2500002384185791,
+      "actual_protected_forward_max_delta": 2.9802322387695312e-08
+    }
+  },
+  "elapsed_seconds": 3.02918109500024,
+  "weights_sha256": "12faa076a795b723a6eaa44621565d45a70cd2cdd4ef26a1546f83d4f9a6df30",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "numpy": "2.3.5",
+  "profile": "cpu-f64-prepare-f32-state-head.v1",
+  "old_llm_calls": 0,
+  "phone_calls": 0,
+  "gpu_calls": 0,
+  "npu_calls": 0,
+  "task_success_claim": false,
+  "foundation_quality_claim": false,
+  "recursive_self_improvement_claim": false,
+  "sources": {
+    "provider.py": "2dfeaf321fae3093172e86ea66e14bf98f458ff3ed1351fcb3ac3fc9c148e4ad",
+    "independent_oracle.py": "62fff970f61706dbdee38f8fe367a9abda01e405c18c345d010733857fec96b6",
+    "fixtures.py": "fcd02db1793b5bca8c60c152e633fb6e18476d1931d8619982adfb76672393f8",
+    "qualify.py": "38e93e3bd6e13c86504d45883acb20424bcccb963588329a53df169178e20541"
+  }
+}

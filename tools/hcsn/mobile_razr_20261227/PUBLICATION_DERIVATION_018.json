@@ -1,0 +1,127 @@
+{
+  "schema": "hepta018.publication-derivation.v1",
+  "base_commit": "67fb8de3137f1a30db3263fd12be750036d8225f",
+  "production_freeze_modified": false,
+  "owned_java_count": 65,
+  "known_missing_source_classes": 64,
+  "full_source_build": false,
+  "production_changes_beyond_frozen018": false,
+  "published_builder": "tools/018/rebuild_jar.py",
+  "builder_result_matches_entire_final_jar": true,
+  "compiler_recipes": "Flight source8/target8/debug; four other components release8, no implicit source compilation.",
+  "strict_nonprivate_abi_exemptions": 0,
+  "declared_class_delta": 36,
+  "additional_public_lambda_validation": {
+    "preserved": 578,
+    "renumberings": 0,
+    "not_claimed_as_original_private_builder_gate": true
+  },
+  "native_arm64_whole_library_reproduced": true,
+  "native_SDK_binaries_included": false,
+  "test_portability": {
+    "Java_test_bodies_changed": false,
+    "C_test_changes": "Only two include paths became repository-relative.",
+    "consumer_test_function_ASTs_preserved": true,
+    "private_inputs_are_external_and_sha256_pinned": true,
+    "whole_Android_workflow_tested_by_publication": false
+  },
+  "retained_public_recipe_failures": [
+    "JAR r1: Flight debug compiler settings differed; all target hashes remained fixed.",
+    "JAR r2: 017-specific four-lambda remapping verifier was unsuitable for the 017-to-018 boundary.",
+    "Java r1: Three original Notes Android geometry ports were missing from the public compile inventory.",
+    "Java r2: The aggregator expected an integer where original Notes returns an array of passing rows.",
+    "Java r3: HOST system /tmp quota blocked C fixture compilation; outputs now own their TMPDIR."
+  ],
+  "phone_operations": 0,
+  "signing_operations": 0,
+  "owned_test_source_pins": [
+    {
+      "path": "qualification/018/npu/NativeBridgeHooks.java",
+      "bytes": 4276,
+      "sha256": "4d289c0217f221cd6f854e7fd91803b4131201cdd44127e5c0399a5c93360b95",
+      "original_sha256": "4d289c0217f221cd6f854e7fd91803b4131201cdd44127e5c0399a5c93360b95"
+    },
+    {
+      "path": "qualification/018/npu/RetireDrainProviderQualification.java",
+      "bytes": 14193,
+      "sha256": "89c797c37b9e69e0a2c80c56ecfc5b34e9956ea3d9d058396a6e4a08fec4ff36",
+      "original_sha256": "89c797c37b9e69e0a2c80c56ecfc5b34e9956ea3d9d058396a6e4a08fec4ff36"
+    },
+    {
+      "path": "qualification/018/npu/RetireDrainReceiptQualification.java",
+      "bytes": 19608,
+      "sha256": "a8981fa8bf32e32a5dcd4f1f76680a79dac93de4e521350ac473082ff022b6f3",
+      "original_sha256": "a8981fa8bf32e32a5dcd4f1f76680a79dac93de4e521350ac473082ff022b6f3"
+    },
+    {
+      "path": "qualification/018/npu/android/os/Looper.java",
+      "bytes": 304,
+      "sha256": "5789753cfde9bf0c656008052049a2d213eb9ec075fd5cbdc4a752a3c740f56d",
+      "original_sha256": "5789753cfde9bf0c656008052049a2d213eb9ec075fd5cbdc4a752a3c740f56d"
+    },
+    {
+      "path": "qualification/018/npu/android/os/Process.java",
+      "bytes": 274,
+      "sha256": "e59d53814baefb2a8412fc28f733b992ee320e0128c9a0bc59044595fdced5bc",
+      "original_sha256": "e59d53814baefb2a8412fc28f733b992ee320e0128c9a0bc59044595fdced5bc"
+    },
+    {
+      "path": "qualification/018/npu/android/os/SystemClock.java",
+      "bytes": 205,
+      "sha256": "dbc284c3071203df3f1877e005f12ca5c4aaccf8890d2327ea0db813572acefb",
+      "original_sha256": "dbc284c3071203df3f1877e005f12ca5c4aaccf8890d2327ea0db813572acefb"
+    },
+    {
+      "path": "qualification/018/npu/Npu018LateResultQualification.java",
+      "bytes": 4547,
+      "sha256": "6ff184a9def9ec9dc5e9ef645d09d19d023b06f4626cee85618b6f57417e5f89",
+      "original_sha256": "6ff184a9def9ec9dc5e9ef645d09d19d023b06f4626cee85618b6f57417e5f89"
+    },
+    {
+      "path": "qualification/018/npu/StrictDualLibraryIdentityQualification.java",
+      "bytes": 4586,
+      "sha256": "844eb8a5e7cc57f77dcbeead54822ec93f84d9cb20396c81b996a8c2dfe112ee",
+      "original_sha256": "844eb8a5e7cc57f77dcbeead54822ec93f84d9cb20396c81b996a8c2dfe112ee"
+    },
+    {
+      "path": "qualification/018/private-fixtures/Npu018ModeBoundaryQualification.java",
+      "bytes": 12145,
+      "sha256": "223f9c11ccce19f22c27c07bd996b55925763e14dd47e74c0954f80250543563",
+      "original_sha256": "223f9c11ccce19f22c27c07bd996b55925763e14dd47e74c0954f80250543563"
+    },
+    {
+      "path": "qualification/018/npu/native_bridge_fixture.c",
+      "bytes": 2113,
+      "sha256": "d15f5b5c745be9c2ca9a3e18a0e9a21c02bc40012c752cf8df6b2f4ddd7a855b",
+      "original_sha256": "d15f5b5c745be9c2ca9a3e18a0e9a21c02bc40012c752cf8df6b2f4ddd7a855b"
+    },
+    {
+      "path": "native/qnn/tests/retire_control_test.c",
+      "bytes": 12669,
+      "sha256": "58818b8bc0280dccafd0539d46002b7ecec5a2062ad77f979d26b39b0c2c942b",
+      "original_sha256": "208530538794a2134f6d9f65e61cd1479e80483bc62945375ad4b741538f448b"
+    },
+    {
+      "path": "qualification/018/npu/native_format_fixture.c",
+      "bytes": 917,
+      "sha256": "bdb43c0058d7f325306c6adc4bae17204899c714e67df7c53bd242537087ee87",
+      "original_sha256": "d45feb3f1ca882ff7dc586de8e2c5cd48fe7bae2d3cc7d558da196b4bcc6b097"
+    },
+    {
+      "path": "qualification/018/notes/android/graphics/Point.java",
+      "bytes": 82,
+      "sha256": "5f3b3a95daf565235670b56c8b1a94625492bc09989d0b096dcfc5b80c8acf87"
+    },
+    {
+      "path": "qualification/018/notes/android/hardware/display/DisplayManager.java",
+      "bytes": 302,
+      "sha256": "a92f99cf4ef3124bc526bc06d720b0f5462204747c0a7d99be5ca22488da7a77"
+    },
+    {
+      "path": "qualification/018/notes/android/view/Display.java",
+      "bytes": 554,
+      "sha256": "ebd9d632eaa3cbfc7bef8724d30c5e94aa59cb8988b816cf9e3be98af4d689b0"
+    }
+  ],
+  "source_and_tool_hashes_are_in": "PUBLIC_SOURCE_MANIFEST.json"
+}

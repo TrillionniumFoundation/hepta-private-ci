@@ -1,0 +1,31 @@
+--- a/check_import_admission.py
++++ b/check_import_admission.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ 
+ ROOT=Path('/home/qq/hepta-razr-daf91a-20261231/release022')
+-OUT=ROOT/'continuation028-import-admission-r7'
++OUT=ROOT/'continuation028-import-admission-r7-a2'
+ JAVA=Path('/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java')
+ SDK=Path('/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar')
+ READER=Path('/home/qq/hepta-razr-final-e20-20261229/app-candidate016/checks/scan_json_abi.py')
+@@ -54,7 +54,9 @@
+   def code(m):
+    attrs=[v for n,v in m['attrs'] if n=='Code'];need(len(attrs)==1,'one Code')
+    r=scanner.R(attrs[0]);r.take(4);b=r.take(r.u4())
+-   need(r.u2()==0,'admission cannot catch rejection')
++   handlers=[(r.u2(),r.u2(),r.u2(),r.u2()) for _ in range(r.u2())]
++   need(not any(start<=pc<end for start,end,handler,kind in handlers for pc in (0,4)),
++        'rejection instruction covered by exception handler')
+    return b
+   def call(b,offset):
+    need(b[offset]==0xb8,'static invocation')
+@@ -65,7 +67,7 @@
+   key=('startSelected','(Lorg/trillionnium/hepta/local/LocalModelImportAsset;L'+OWNER+'$SelectedSource;Z)V')
+   body=code(methods[key]);need(body[:2]==b'\x1d\x9a','cleanup flag first')
+   need(1+struct.unpack_from('>h',body,2)[0]==7 and call(body,4)==rejection,'false branch rejects before reservation')
+-  ref=call(body,7);need(ref['name']=='connected' and ref['owner']=='org/trillionnium/hepta/HeptaAccessibilityService','cleanup true continuation')
++  ref=call(body,7);need(ref['name']=='connected' and ref['owner']=='org/trillionnium/hepta/local/HeptaAccessibilityService','cleanup true continuation')
+   helper=methods[('rejectLegacyModelImport','()V')]
+   need(helper['access']==10 and code(helper)[-1]==0xbf,'private static throwing helper')
+   uses=scanner.sites(c)

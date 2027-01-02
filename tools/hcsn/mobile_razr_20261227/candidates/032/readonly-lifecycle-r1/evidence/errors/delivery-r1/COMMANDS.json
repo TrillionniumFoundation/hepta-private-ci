@@ -1,0 +1,159 @@
+[
+  {
+    "label": "identity-tool-compile",
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+      "-m",
+      "jdk.compiler/com.sun.tools.javac.Main",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+      "-cp",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/overlay-tool",
+      "-d",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/identity-tool",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/test-src/VerifyErrorFixtureIdentity.java"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/identity-tool-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/identity-tool-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "tested-method-identity",
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+      "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+      "-cp",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/identity-tool:/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/overlay-tool",
+      "VerifyErrorFixtureIdentity",
+      "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/test-r1/baseline-fixture.jar",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/hepta-031-readonly-errors-candidate.jar",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/test-r1/fixed-fixture.jar"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/tested-method-identity.stdout",
+      "bytes": 114,
+      "sha256": "8fd60d2880e7de2ceb053320444a2cf52fa26396f6b41a65d04ca8dd4a5c2fbc"
+    },
+    "stderr": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/tested-method-identity.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "actual031-ExplicitReadOnlySession-javap",
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "-m",
+      "jdk.jdeps/com.sun.tools.javap.Main",
+      "-c",
+      "-p",
+      "-s",
+      "-classpath",
+      "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar",
+      "org.trillionnium.hepta.local.ExplicitReadOnlySession"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/actual031-ExplicitReadOnlySession-javap.stdout",
+      "bytes": 58282,
+      "sha256": "68f46e1a1d99f8c6abfaf5a0bd2e6d59c978b59e22e097a3e6445bb172afd628"
+    },
+    "stderr": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/actual031-ExplicitReadOnlySession-javap.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "actual031-ExplicitReadOnlySession$Run-javap",
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "-m",
+      "jdk.jdeps/com.sun.tools.javap.Main",
+      "-c",
+      "-p",
+      "-s",
+      "-classpath",
+      "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar",
+      "org.trillionnium.hepta.local.ExplicitReadOnlySession$Run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/actual031-ExplicitReadOnlySession$Run-javap.stdout",
+      "bytes": 101657,
+      "sha256": "04e8a8a6d24e69bb0fb8a068fc2724a08d626e53fc325e6c0cc8ed2f0b6abd05"
+    },
+    "stderr": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/actual031-ExplicitReadOnlySession$Run-javap.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "candidate-ExplicitReadOnlySession-javap",
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "-m",
+      "jdk.jdeps/com.sun.tools.javap.Main",
+      "-c",
+      "-p",
+      "-s",
+      "-classpath",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/hepta-031-readonly-errors-candidate.jar",
+      "org.trillionnium.hepta.local.ExplicitReadOnlySession"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/candidate-ExplicitReadOnlySession-javap.stdout",
+      "bytes": 62546,
+      "sha256": "ed4ed02fa2b8444c391e56427db3e2bc675750b6a785043fd17f8637230124c5"
+    },
+    "stderr": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/candidate-ExplicitReadOnlySession-javap.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "label": "candidate-ExplicitReadOnlySession$Run-javap",
+    "argv": [
+      "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "-m",
+      "jdk.jdeps/com.sun.tools.javap.Main",
+      "-c",
+      "-p",
+      "-s",
+      "-classpath",
+      "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/hepta-031-readonly-errors-candidate.jar",
+      "org.trillionnium.hepta.local.ExplicitReadOnlySession$Run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/candidate-ExplicitReadOnlySession$Run-javap.stdout",
+      "bytes": 121366,
+      "sha256": "806bc803847e1a260740a0810a119e060296adda1e166b0db3efec4e0959eb3d"
+    },
+    "stderr": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/commands/candidate-ExplicitReadOnlySession$Run-javap.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

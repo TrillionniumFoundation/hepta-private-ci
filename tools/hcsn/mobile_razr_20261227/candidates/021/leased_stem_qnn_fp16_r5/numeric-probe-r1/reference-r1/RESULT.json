@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.leased-qnn.phone-reference-derived.v1",
+  "passed": true,
+  "original_fixture": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/sequences-f64.bin",
+    "bytes": 4854762,
+    "sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac"
+  },
+  "original_head": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-masked-readout-candidate-r2/experiment-r1/phone-readout-edited.f32le",
+    "bytes": 7952,
+    "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+  },
+  "sidecar": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/numeric-probe-r1/reference-r1/phone-reference-f64.bin",
+    "bytes": 301200,
+    "sha256": "e0bd1c5a0c24baf881408a2e6ae26f3bc1c6cf02a894f7cf7002492eac439a5e"
+  },
+  "events": 1344,
+  "case_counts": [
+    [
+      "zero_inputs_zero_elapsed",
+      128
+    ],
+    [
+      "signed_coordinate_impulses",
+      64
+    ],
+    [
+      "dense_bounded_synthetic",
+      256
+    ],
+    [
+      "elapsed_and_receipt_edges",
+      64
+    ],
+    [
+      "receipt_frontier_with_zero_elapsed",
+      64
+    ],
+    [
+      "long_continuous_trajectory",
+      768
+    ]
+  ],
+  "expected_phone_scalars": 37632,
+  "oracle": "Sequential F64 dot of original independent reference features and unchanged F32 head; no candidate state or output used",
+  "new_derived_reference": true,
+  "same_as_41_row_historical_fixture": false,
+  "model_training": false,
+  "phone_operations": 0
+}

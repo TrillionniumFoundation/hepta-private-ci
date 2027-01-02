@@ -1,0 +1,1 @@
+package android.app; public interface IActivityTaskManager { java.util.List<?> getAllRootTaskInfos(); }

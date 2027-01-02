@@ -1,0 +1,369 @@
+{
+  "schema": "hepta.functional033.local-recipe-source-preparation.v1",
+  "passed": true,
+  "stage": "SOURCE_PREPARED_NOT_EXECUTED",
+  "apk_built": false,
+  "apk_signed": false,
+  "phone_operations": 0,
+  "unknown_host_job_replayed": false,
+  "unknown_host_job": "1a2d49df07a-5600-4048",
+  "version_code": 568766033,
+  "version_name": "0.568766033.0-hcsn-local-bg",
+  "scope": "FUNCTIONAL_SELECTED_HISTORY_SCOPE_DISCOVERY",
+  "actual032_source_inputs": [
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/parent032-exact-archive/source/package/product032_contract.py",
+      "bytes": 16102,
+      "sha256": "f19a00a65a20d968c0fd613918da376d72042560cdff745b3ff0a035ccf8960c"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/parent032-exact-archive/source/package/package032.py",
+      "bytes": 14041,
+      "sha256": "2ca28c12f629aa325a0086c1b2dd06927e83a428f8ac6e5612101de0a70c89d6"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/parent032-exact-archive/source/package/verify_package032.py",
+      "bytes": 19530,
+      "sha256": "0facc77ab1636217d64db7d11b9cdb0ad3dd87edbe1e35f307b8c2e83802115c"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/parent032-exact-archive/source/package/ReadonlyLifecycleBytecodeAudit032.java",
+      "bytes": 3217,
+      "sha256": "a9ec1dff134d6b0e0a23df0221a0c209d6e76f73f1c5b4e19e923a5b25e3fd79"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/parent032-exact-archive/source/signing/prepare_signing032.py",
+      "bytes": 6606,
+      "sha256": "07edf28c681f2d771934d6e0c172fee36190b9c4bb0411df4e51b21995b1bf24"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/parent032-exact-archive/source/signing/sign_hcsn_candidate032.py",
+      "bytes": 13589,
+      "sha256": "23a511498fcb1671a674975364da9a5b4b0eb041a9e7ab10808f0fb6d93ed3d4"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/source-r1/product033_contract.py",
+      "bytes": 13555,
+      "sha256": "fc5b910a315bc4d06eb65940f9a94a5390eda0dc5865b0e577ded9870d84a248"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/source-r1/package033.py",
+      "bytes": 14150,
+      "sha256": "0e14dc0542da60a75d8dff7cb3af9e378842794eb3d05fa60cc19c229c48f2e7"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/source-verifier-r1/SelectedHistoryScopeBytecodeAudit033.java",
+      "bytes": 2170,
+      "sha256": "d4825c60ad5bb6b57a013edd9f38b3a0261d410a8d8fc092242b319ec7f913cc"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/source-verifier-r1/verify_package033.py",
+      "bytes": 19860,
+      "sha256": "00a93ec7a653fece655cbb98a1180c29d89ac6b0d7635477f455c8f1ea6464fd"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/source-signing-r1/sign_hcsn_candidate033.py",
+      "bytes": 13596,
+      "sha256": "77d63e1e3fc24bd4447af583b00c8fc8d866f6f8c84e61341d893cdf3e15cf1c"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/source-signing-r1/prepare_signing033.py",
+      "bytes": 6655,
+      "sha256": "b314c560e3abd4bafc6522b7c1806d119b07ecbdddbf2e774d0a4328ba799d2d"
+    }
+  ],
+  "secure_signing_helpers_byte_identical": true,
+  "source_python_syntax_checked": true,
+  "transformations": [
+    {
+      "operation": "token-aware product versions only; SHA literals and embedded dates unchanged",
+      "counts": {
+        "candidate": 13,
+        "parent": 8
+      }
+    },
+    {
+      "old": "old032_current_history_preserved",
+      "new": "old031_current_history_preserved",
+      "count": 1
+    },
+    {
+      "old": "CONTRACT_SHA='f19a00a65a20d968c0fd613918da376d72042560cdff745b3ff0a035ccf8960c'",
+      "new": "CONTRACT_SHA='fc5b910a315bc4d06eb65940f9a94a5390eda0dc5865b0e577ded9870d84a248'",
+      "count": 1
+    },
+    {
+      "old": "the two qualified readonly lifecycle donors",
+      "new": "the qualified one-class selected-history donor",
+      "count": 1
+    },
+    {
+      "old": "six changed / nine new production classes",
+      "new": "one changed / no added production class",
+      "count": 1
+    },
+    {
+      "old": "'changed_entries':6,'added_entries':9",
+      "new": "'changed_entries':1,'added_entries':0",
+      "count": 1
+    },
+    {
+      "old": "'unchanged_entries':2824",
+      "new": "'unchanged_entries':2838",
+      "count": 1
+    },
+    {
+      "old": "actual032_explicit_readonly_custody_error_overlay",
+      "new": "actual032_selected_history_scope_overlay",
+      "count": 1
+    },
+    {
+      "old": "'old031_current_history_preserved':True,'readonly_cleanup_has_distinct_expired_request':True,\n        'same_original_owner_handle_only':True,'original_deadlines_and_watchdogs_preserved':True}",
+      "new": "'old031_current_history_preserved':True,'old032_readonly_lifecycle_preserved':True,\n        'strict_home_history_and_final_fence_unchanged':True,'new_owner_or_action_or_cleanup_authority':False,\n        'complete_retained_reader_inputs_fabricated':False,'original_deadlines_and_watchdogs_preserved':True}",
+      "count": 1
+    },
+    {
+      "old": "hepta.033.functional-readonly-lifecycle-build.v1",
+      "new": "hepta.033.functional-selected-history-scope-build.v1",
+      "count": 1
+    },
+    {
+      "old": "ReadonlyLifecycleBytecodeAudit032",
+      "new": "SelectedHistoryScopeBytecodeAudit033",
+      "count": 1
+    },
+    {
+      "old": "    static final String[] CLASSES={\"org/trillionnium/hepta/background/BackgroundDisplayBroker\",\"org/trillionnium/hepta/background/RetainedProfileCleanupAttempt\",\"org/trillionnium/hepta/background/ProfileDisplayCustody\",\"org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient\",\"org/trillionnium/hepta/local/ExplicitReadOnlySession\",\"org/trillionnium/hepta/local/ExplicitReadOnlySession$Run\",\"org/trillionnium/hepta/background/BackgroundDisplayBroker$ExplicitUnlaunchedProbe032\",\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$1\",\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$ApiEntry\",\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Probe\",\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof\",\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State\",\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup\",\"org/trillionnium/hepta/background/RetainedProfileCleanupAttempt$ExplicitUnlaunchedWork032\",\"org/trillionnium/hepta/local/ExplicitReadOnlyErrorEvidence\"};",
+      "new": "    static final String[] CLASSES={\"org/trillionnium/hepta/background/PublicDormantRecentRead\"};",
+      "count": 1
+    },
+    {
+      "old": "if(entry==null){if(i>=6)continue;throw new IllegalStateException(\"missing original class: \"+name);}",
+      "new": "if(entry==null)throw new IllegalStateException(\"missing original class: \"+name);",
+      "count": 1
+    },
+    {
+      "operation": "token-aware product versions only; SHA literals and embedded dates unchanged",
+      "counts": {
+        "candidate": 28,
+        "parent": 9
+      }
+    },
+    {
+      "old": "old032_current_history_preserved",
+      "new": "old031_current_history_preserved",
+      "count": 2
+    },
+    {
+      "old": "both exact qualified readonly lifecycle donors",
+      "new": "the exact qualified selected-history donor",
+      "count": 1
+    },
+    {
+      "old": "product033-readonly-lifecycle-r1",
+      "new": "product033-selected-history-scope-r1",
+      "count": 1
+    },
+    {
+      "old": "CONTRACT_SHA='f19a00a65a20d968c0fd613918da376d72042560cdff745b3ff0a035ccf8960c'",
+      "new": "CONTRACT_SHA='fc5b910a315bc4d06eb65940f9a94a5390eda0dc5865b0e577ded9870d84a248'",
+      "count": 1
+    },
+    {
+      "old": "PACKAGER_SHA='2ca28c12f629aa325a0086c1b2dd06927e83a428f8ac6e5612101de0a70c89d6'",
+      "new": "PACKAGER_SHA='0e14dc0542da60a75d8dff7cb3af9e378842794eb3d05fa60cc19c229c48f2e7'",
+      "count": 1
+    },
+    {
+      "old": "ReadonlyLifecycleBytecodeAudit033",
+      "new": "SelectedHistoryScopeBytecodeAudit033",
+      "count": 3
+    },
+    {
+      "old": "INSPECTOR_SHA='a9ec1dff134d6b0e0a23df0221a0c209d6e76f73f1c5b4e19e923a5b25e3fd79'",
+      "new": "INSPECTOR_SHA='d4825c60ad5bb6b57a013edd9f38b3a0261d410a8d8fc092242b319ec7f913cc'",
+      "count": 1
+    },
+    {
+      "old": "INSPECTOR_BYTES=3217",
+      "new": "INSPECTOR_BYTES=2170",
+      "count": 1
+    },
+    {
+      "old": "len(changed)==11,'independent exact eleven old-method deltas'",
+      "new": "len(changed)==2,'independent exact two old-method deltas'",
+      "count": 1
+    },
+    {
+      "old": "unchanged==367 and len(added)==28 and len(new_classes)==9",
+      "new": "unchanged==39 and len(added)==1 and len(new_classes)==0",
+      "count": 1
+    },
+    {
+      "old": "    delta=[{'class':k[0],'method':k[1],'before':k in before,'after':True} for k in sorted(changed|added)]",
+      "new": "    need(added=={(q.OWNER,q.ADDED_METHOD)} and all((int(after[k][1].split(b'\\n',1)[0]) & 15)==10 for k in added),\n         'only the exact private static discovery helper may be added')\n    delta=[{'class':k[0],'method':k[1],'before':k in before,'after':True} for k in sorted(changed|added)]",
+      "count": 1
+    },
+    {
+      "old": "'modified_existing_methods':11,'added_methods_in_existing_classes':28",
+      "new": "'modified_existing_methods':2,'added_methods_in_existing_classes':1",
+      "count": 1
+    },
+    {
+      "old": "'new_class_count':9",
+      "new": "'new_class_count':0",
+      "count": 1
+    },
+    {
+      "old": "all 2824 unrelated entries and all 367 non-allowlisted methods of the six changed classes remain equal",
+      "new": "all 2838 unrelated entries and all 39 non-allowlisted methods of the one changed class remain equal",
+      "count": 1
+    },
+    {
+      "old": "plus fifteen-entry donor",
+      "new": "plus one-entry donor",
+      "count": 1
+    },
+    {
+      "old": "delta['changed_entries']==6 and delta['unchanged_entries']==2824",
+      "new": "delta['changed_entries']==1 and delta['unchanged_entries']==2838",
+      "count": 1
+    },
+    {
+      "old": "delta['added_entries']==9",
+      "new": "delta['added_entries']==0",
+      "count": 1
+    },
+    {
+      "old": "actual032_explicit_readonly_custody_error_overlay",
+      "new": "actual032_selected_history_scope_overlay",
+      "count": 1
+    },
+    {
+      "old": "'old031_current_history_preserved':True,'readonly_cleanup_has_distinct_expired_request':True,\n        'same_original_owner_handle_only':True,'original_deadlines_and_watchdogs_preserved':True}",
+      "new": "'old031_current_history_preserved':True,'old032_readonly_lifecycle_preserved':True,\n        'strict_home_history_and_final_fence_unchanged':True,'new_owner_or_action_or_cleanup_authority':False,\n        'complete_retained_reader_inputs_fabricated':False,'original_deadlines_and_watchdogs_preserved':True}",
+      "count": 1
+    },
+    {
+      "old": "unchanged_class_entries=2824",
+      "new": "unchanged_class_entries=2838",
+      "count": 1
+    },
+    {
+      "old": "changed_class_entries=6,added_class_entries=9,modified_existing_methods=11,added_methods=28,unchanged_existing_methods=367",
+      "new": "changed_class_entries=1,added_class_entries=0,modified_existing_methods=2,added_methods=1,unchanged_existing_methods=39",
+      "count": 1
+    },
+    {
+      "old": "old029_async_scope_preserved=True,original_deadlines_and_watchdogs_preserved=True,",
+      "new": "old029_async_scope_preserved=True,old032_readonly_lifecycle_preserved=True,original_deadlines_and_watchdogs_preserved=True,",
+      "count": 1
+    },
+    {
+      "old": "hepta.033.readonly-lifecycle-independent-verification.v1",
+      "new": "hepta.033.selected-history-scope-independent-verification.v1",
+      "count": 1
+    },
+    {
+      "old": "hepta.033.functional-readonly-lifecycle-build.v1",
+      "new": "hepta.033.functional-selected-history-scope-build.v1",
+      "count": 1
+    },
+    {
+      "operation": "token-aware product versions only; SHA literals and embedded dates unchanged",
+      "counts": {
+        "candidate": 10,
+        "parent": 0
+      }
+    },
+    {
+      "old": "FUNCTIONAL_EXPLICIT_READONLY_CUSTODY_AND_ERROR_EVIDENCE",
+      "new": "FUNCTIONAL_SELECTED_HISTORY_SCOPE_DISCOVERY",
+      "count": 3
+    },
+    {
+      "old": "hepta.033.readonly-lifecycle-independent-verification.v1",
+      "new": "hepta.033.selected-history-scope-independent-verification.v1",
+      "count": 1
+    },
+    {
+      "old": "'unchanged_existing_methods':367",
+      "new": "'unchanged_existing_methods':39",
+      "count": 1
+    },
+    {
+      "old": "'modified_existing_methods':11,'added_methods':28,'added_class_entries':9,\n        'changed_class_entries':6,'new_class_method_count':65,",
+      "new": "'modified_existing_methods':2,'added_methods':1,'added_class_entries':0,\n        'changed_class_entries':1,'new_class_method_count':0,'old032_readonly_lifecycle_preserved':True,",
+      "count": 1
+    },
+    {
+      "operation": "token-aware product versions only; SHA literals and embedded dates unchanged",
+      "counts": {
+        "candidate": 18,
+        "parent": 5
+      }
+    },
+    {
+      "old": "product033-readonly-lifecycle-r1",
+      "new": "product033-selected-history-scope-r1",
+      "count": 1
+    },
+    {
+      "old": "FUNCTIONAL_EXPLICIT_READONLY_CUSTODY_AND_ERROR_EVIDENCE",
+      "new": "FUNCTIONAL_SELECTED_HISTORY_SCOPE_DISCOVERY",
+      "count": 1
+    },
+    {
+      "old": "SIGNER_SHA='23a511498fcb1671a674975364da9a5b4b0eb041a9e7ab10808f0fb6d93ed3d4'",
+      "new": "SIGNER_SHA='77d63e1e3fc24bd4447af583b00c8fc8d866f6f8c84e61341d893cdf3e15cf1c'",
+      "count": 1
+    },
+    {
+      "old": "len(raw)==13589",
+      "new": "len(raw)==13596",
+      "count": 1
+    },
+    {
+      "old": "e5b85b0c914d01fcc1cfae2b1fa10a5e74321daab08e5b52c1eadc7300e60bb3",
+      "new": "325629b120aad81592f81e387b901980736344820bf144d2fcee8a575f2453cc",
+      "count": 1
+    },
+    {
+      "old": "hepta.033.functional-readonly-lifecycle-build.v1",
+      "new": "hepta.033.functional-selected-history-scope-build.v1",
+      "count": 1
+    },
+    {
+      "old": "hepta.033.readonly-lifecycle-independent-verification.v1",
+      "new": "hepta.033.selected-history-scope-independent-verification.v1",
+      "count": 1
+    },
+    {
+      "old": "v['modified_existing_methods']==11 and v['added_methods']==28",
+      "new": "v['modified_existing_methods']==2 and v['added_methods']==1",
+      "count": 1
+    },
+    {
+      "old": "v['unchanged_existing_methods']==367",
+      "new": "v['unchanged_existing_methods']==39",
+      "count": 1
+    },
+    {
+      "old": "v['unchanged_class_entries']==2824 and v['changed_class_entries']==6",
+      "new": "v['unchanged_class_entries']==2838 and v['changed_class_entries']==1",
+      "count": 1
+    },
+    {
+      "old": "v['added_class_entries']==9 and v['new_class_method_count']==65",
+      "new": "v['added_class_entries']==0 and v['new_class_method_count']==0 and v['old032_readonly_lifecycle_preserved'] is True",
+      "count": 1
+    },
+    {
+      "old": "method_delta['new_class_count']==9",
+      "new": "method_delta['new_class_count']==0",
+      "count": 1
+    }
+  ]
+}

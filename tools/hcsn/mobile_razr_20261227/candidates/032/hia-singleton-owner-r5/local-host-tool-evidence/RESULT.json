@@ -1,0 +1,106 @@
+{
+  "actual032_adapter_compiled": false,
+  "actual_main_activity_patched": false,
+  "android_execution": false,
+  "apk_built": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-version"
+      ],
+      "ended_unix_ns": 1798868832888595938,
+      "exit_code": 0,
+      "label": "java-version",
+      "started_unix_ns": 1798868832546692258,
+      "stderr": {
+        "bytes": 187,
+        "path": "java-version.stderr",
+        "sha256": "7cea7abc426b4798f1681847a714bf52182e4f83645f97903beb017efb22b4b6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "java-version.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "/tmp/hepta-hia-r5-recovery2-hosttools/empty-sourcepath",
+        "-d",
+        "/tmp/hepta-hia-r5-recovery2-hosttools/classes",
+        "/tmp/hepta-hia-r5-recovery2-source/tools/ApplyHiaManualOwner.java",
+        "/tmp/hepta-hia-r5-recovery2-source/tools/VerifyHiaClassFlow.java"
+      ],
+      "ended_unix_ns": 1798868838241818317,
+      "exit_code": 0,
+      "label": "compile-host-tools",
+      "started_unix_ns": 1798868832888866417,
+      "stderr": {
+        "bytes": 0,
+        "path": "compile-host-tools.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "compile-host-tools.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    }
+  ],
+  "ended_unix_ns": 1798868838268564038,
+  "execution_id": "hepta-hia-r5-recovery2-hosttools",
+  "host_tool_classes": [
+    {
+      "bytes": 658,
+      "path": "classes/ApplyHiaManualOwner$1.class",
+      "sha256": "687f3bfe06e00939f7d50b43997e9f23891a3fc03820cd1a0d6ffddde542afb1"
+    },
+    {
+      "bytes": 1118,
+      "path": "classes/ApplyHiaManualOwner$2$1.class",
+      "sha256": "3a2554d4fc25dc44f79582af65a50b3cb2eaf80e97d9ecedaffb3dcd6769f793"
+    },
+    {
+      "bytes": 1248,
+      "path": "classes/ApplyHiaManualOwner$2.class",
+      "sha256": "ab9802fe038ae65845f21ad32c09bbf39082fefaa73e4b2766f1488798996861"
+    },
+    {
+      "bytes": 9025,
+      "path": "classes/ApplyHiaManualOwner.class",
+      "sha256": "a9bd2cc29e7179359a96d96077d4428dc024518e95dd2888d44b03193802e2aa"
+    },
+    {
+      "bytes": 1959,
+      "path": "classes/VerifyHiaClassFlow.class",
+      "sha256": "88b7752b45565f68289d77df41aff3aaca0bbbe1c9af2afb59c4aa55598b3048"
+    }
+  ],
+  "passed": true,
+  "phone_calls": 0,
+  "schema": "hepta.hia.owner.local-host-tools.v1",
+  "source_files_verified": 13,
+  "source_manifest_sha256": "e02a3e3e69d50a6fa20c0f217b8450e5af18bb8e844c06365d99883386b8c514",
+  "started_unix_ns": 1798868832546116509
+}

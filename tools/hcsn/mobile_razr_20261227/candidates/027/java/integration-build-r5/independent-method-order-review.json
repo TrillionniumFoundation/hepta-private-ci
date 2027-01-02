@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.027-independent-method-order-review.v1",
+  "scope": "SOURCE_AND_EXISTING_HOST_CLASS_READBACK_ONLY",
+  "old": {
+    "bytes": 28016,
+    "sha256": "292a3e79756bd1a104ddd9215c76d6fbe0155878294c25abfd042df75bdfea74"
+  },
+  "new": {
+    "bytes": 28016,
+    "sha256": "4d4509d401c9785c5f3bc62f48079ada4d66a36cd3e3c52b17d28953dc87e154"
+  },
+  "exact_existing_method_block_reorder_only": true,
+  "preserved_method_bodies": true,
+  "host_result": {
+    "bytes": 50137,
+    "sha256": "386d0827cb57277736eeec68d80062b0b273d9d519fd41c6f13ca16ef0a9ffcd"
+  },
+  "actual_raw_command_streams_checked": 8,
+  "actual_class_reader": {
+    "bytes": 43404,
+    "sha256": "faa86d378c96b0f22c1235051262528118a455721829e5e5920b1f63361b4969"
+  },
+  "class_capture_mappings": [
+    {
+      "before_class": "$1",
+      "after_class": "$1",
+      "fields_methods_access_identical": true
+    },
+    {
+      "before_class": "$3",
+      "after_class": "$2",
+      "fields_methods_access_identical": true
+    },
+    {
+      "before_class": "$2",
+      "after_class": "$3",
+      "fields_methods_access_identical": true
+    }
+  ],
+  "standalone_constructor": [
+    {
+      "name": "<init>",
+      "descriptor": "([D)V",
+      "access": 2048
+    }
+  ],
+  "tests_or_compilers_rerun": false,
+  "android_or_phone_execution_claimed": false,
+  "actual026_jar_gate_still_required": true
+}

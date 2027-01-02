@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.htp316.r4-cloud-derivation.v1",
+  "qualification": "NOT_EXECUTED: no local write, no compilation, no Android execution",
+  "scope": "Independent 027 App dense candidate; frozen R4 remains unmodified",
+  "input_hashes_source": "Previously acquired complete R4 BUILD-RESULT outputs and full source reads",
+  "files": [
+    {
+      "name": "lsq_qnn_bank.c",
+      "input_bytes": 22042,
+      "input_sha256": "5c480fa653c62703d76b3aa8d1c024847b83d2cfa94d11edde672e8877f2019f",
+      "output_bytes": 22379,
+      "edits": [
+        {
+          "from": "#include \"lsq_qnn_bank.h\"\n",
+          "to": "#include \"lsq_qnn_bank.h\"\n#include \"htpa_scope.h\"\n",
+          "required_occurrences": 1
+        },
+        {
+          "from": " LsqDenseReceipt last;\n",
+          "to": " LsqDenseReceipt last;\n uint64_t receipt_sequence;\n",
+          "required_occurrences": 1
+        },
+        {
+          "from": "return owner(c)&&!atomic_load_explicit(&c->retired,memory_order_acquire)&&n&&d&&d<=c->task_deadline_ns&&n<d;",
+          "to": "return owner(c)&&!atomic_load_explicit(&c->retired,memory_order_acquire)&&n&&d&&d<=c->task_deadline_ns&&n<d&&htpa_scope_current(d);",
+          "required_occurrences": 1
+        },
+        {
+          "from": " const QNN_INTERFACE_VER_TYPE *api=&provider->QNN_INTERFACE_VER_NAME;\n",
+          "to": " if(!current_unlocked(control,deadline))return LSQ_RETIRED_OR_DEADLINE;\n const QNN_INTERFACE_VER_TYPE *api=&provider->QNN_INTERFACE_VER_NAME;\n",
+          "required_occurrences": 1
+        },
+        {
+          "from": " int rc=begin_call(b,deadline);if(rc)return rc;\n",
+          "to": " if(b->receipt_sequence==UINT64_MAX)return LSQ_STATE_REJECTED;\n int rc=begin_call(b,deadline);if(rc)return rc;\n",
+          "required_occurrences": 1
+        },
+        {
+          "from": " b->last=r;b->control->active_calls--;pthread_mutex_unlock(&b->control->publication);\n",
+          "to": " b->last=r;b->receipt_sequence++;b->control->active_calls--;pthread_mutex_unlock(&b->control->publication);\n",
+          "required_occurrences": 1
+        },
+        {
+          "from": "unsigned lsq_bank_graph_count(const LsqBank *b){return b?b->graph_count:0;}\n",
+          "to": "uint64_t lsq_bank_receipt_sequence(const LsqBank *b){return b&&owner(b->control)?b->receipt_sequence:0;}\nunsigned lsq_bank_graph_count(const LsqBank *b){return b?b->graph_count:0;}\n",
+          "required_occurrences": 1
+        }
+      ],
+      "output_git_blob_sha": "00c6e73e942641fcc7bf174f6b2c88efb8411a1c"
+    },
+    {
+      "name": "lsq_qnn_bank.h",
+      "input_bytes": 2888,
+      "input_sha256": "0462cee1ddcc6bb80ae8246f62e13c685544242cd27ee8b17ec7a56dc48c3871",
+      "output_bytes": 3019,
+      "edits": [
+        {
+          "from": "unsigned lsq_bank_graph_count(const LsqBank *);\n",
+          "to": "/* Advances only after this bank publishes one actual new LsqDenseReceipt. */\nuint64_t lsq_bank_receipt_sequence(const LsqBank *);\nunsigned lsq_bank_graph_count(const LsqBank *);\n",
+          "required_occurrences": 1
+        }
+      ],
+      "output_git_blob_sha": "6f595fd81e4d7e0421583005f9bad8fd2724c959"
+    },
+    {
+      "name": "probe_runtime.c",
+      "input_bytes": 9961,
+      "input_sha256": "c182da4acfb7c4416eef7caa48b5337bb7bcb651d3023d5ab9edaefa08e884ca",
+      "output_bytes": 10552,
+      "edits": [
+        {
+          "from": "#include \"probe_runtime.h\"\n",
+          "to": "#include \"probe_runtime.h\"\n#include \"htpa_scope.h\"\n",
+          "required_occurrences": 1
+        },
+        {
+          "from": "static int timely(const LpqRuntime *r){uint64_t n=lpq_clock_ns();return n&&n<r->deadline_ns;}",
+          "to": "static int timely(const LpqRuntime *r){\n uint64_t n=lpq_clock_ns(),d=htpa_scope_deadline();\n return n&&n<r->deadline_ns&&d&&d<=r->deadline_ns&&htpa_scope_current(d)&&\n  (!r->opening||(d==r->open_deadline_ns&&htpa_scope_monotonic_deadline()==r->open_monotonic_ns));\n}",
+          "required_occurrences": 1
+        },
+        {
+          "from": "int lpq_runtime_open(LpqRuntime *r,const char *native_dir,const char *dsp_dir,uint64_t deadline){",
+          "to": "int lpq_runtime_open(LpqRuntime *r,const char *native_dir,const char *dsp_dir,uint64_t deadline,uint64_t open_deadline,uint64_t open_monotonic){",
+          "required_occurrences": 1
+        },
+        {
+          "from": " if(!r||r->deadline_ns||!deadline)return 0;r->deadline_ns=deadline;",
+          "to": " if(!r||r->deadline_ns||!deadline||!open_deadline||!open_monotonic||open_deadline>deadline||\n    htpa_scope_deadline()!=open_deadline||htpa_scope_monotonic_deadline()!=open_monotonic)return 0;\n /* Immutable task lifetime and original open operation are stored before any load. */\n r->deadline_ns=deadline;r->open_deadline_ns=open_deadline;r->open_monotonic_ns=open_monotonic;r->opening=1;",
+          "required_occurrences": 1
+        },
+        {
+          "from": " return lpq_runtime_current(r)?1:fail(r,\"runtime_return_guard\",0,0);",
+          "to": " if(!lpq_runtime_current(r))return fail(r,\"runtime_return_guard\",0,0);\n r->opening=0;return 1;",
+          "required_occurrences": 1
+        }
+      ],
+      "output_git_blob_sha": "0c0282def75e138fb8f81771880af0b94dcee7cd"
+    },
+    {
+      "name": "probe_runtime.h",
+      "input_bytes": 907,
+      "input_sha256": "03be155a053f0054dc5efff61210766b196aeee543eba5d42d9405830968554a",
+      "output_bytes": 1053,
+      "edits": [
+        {
+          "from": " uint64_t deadline_ns,last_rc;",
+          "to": " /* deadline_ns is the immutable task lifetime, never the shorter open bound. */\n uint64_t deadline_ns,last_rc,open_deadline_ns,open_monotonic_ns;int opening;",
+          "required_occurrences": 1
+        },
+        {
+          "from": "int lpq_runtime_open(LpqRuntime *,const char *,const char *,uint64_t);",
+          "to": "int lpq_runtime_open(LpqRuntime *,const char *,const char *,uint64_t,uint64_t,uint64_t);",
+          "required_occurrences": 1
+        }
+      ],
+      "output_git_blob_sha": "51b7f5eae88282cd598c14a6e4c0337ed4e54d7c"
+    }
+  ],
+  "text_invariants": {
+    "bank_control_retirement_destroy_unchanged": true,
+    "graph_and_affine_construction_unchanged": true,
+    "profile_walk_unchanged": true,
+    "bank_cleanup_unchanged": true,
+    "runtime_cleanup_unchanged": true
+  },
+  "not_included": [
+    "QNN/NDK licensed or third-party SDK headers and libraries",
+    "fixed parameter source payload",
+    "device identity, credentials or UI artifacts"
+  ],
+  "remaining_gates": [
+    "Native bridge and JNI have not been linked against the real QNN SDK/NDK",
+    "Legacy NPU entry points must share the original Java global slot; this DSO mutex is not process-wide authorization",
+    "Actual Android App UID/DSP access, cancellation/drain and original 1500ms candidate window remain unqualified",
+    "Final Java/native receipt compatibility and full meaningful HOST concurrency/negative tests remain unexecuted"
+  ]
+}

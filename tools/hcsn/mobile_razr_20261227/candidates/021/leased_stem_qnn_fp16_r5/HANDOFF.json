@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.leased-qnn.standalone-handoff.v1",
+  "freeze": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/FREEZE-LEASED-QNN-R5.json",
+    "bytes": 12206,
+    "sha256": "be59ba6cc22981eccc8ecf89c2c2d610a57d4580bc536c3943b7a3a0360ad1e4"
+  },
+  "executable": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/build-r2/leased_qnn_numeric_probe",
+    "bytes": 226592,
+    "sha256": "dddb00986714729bff718babd6b2e56a890c2db84a0d3a634ee1c62f27b22e0a"
+  },
+  "fixture": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/sequences-f64.bin",
+    "bytes": 4854762,
+    "sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac"
+  },
+  "phone_reference": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/reference-r1/phone-reference-f64.bin",
+    "bytes": 301200,
+    "sha256": "e0bd1c5a0c24baf881408a2e6ae26f3bc1c6cf02a894f7cf7002492eac439a5e"
+  },
+  "stage_only_these_numeric_inputs": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/build-r2/leased_qnn_numeric_probe",
+      "bytes": 226592,
+      "sha256": "dddb00986714729bff718babd6b2e56a890c2db84a0d3a634ee1c62f27b22e0a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/sequences-f64.bin",
+      "bytes": 4854762,
+      "sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/reference-r1/phone-reference-f64.bin",
+      "bytes": 301200,
+      "sha256": "e0bd1c5a0c24baf881408a2e6ae26f3bc1c6cf02a894f7cf7002492eac439a5e"
+    }
+  ],
+  "sdk_source_signed_apk": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/release568766021-r1/sign-r1/hepta-local-0.568766021.0-hcsn-local-bg.apk",
+    "bytes": 58802016,
+    "sha256": "3a71ceb450a332d3d2e381af97978630397846346abbdba9c7f3c2f4de708d01"
+  },
+  "sdk_payload": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/release568766021-r1/REVIEWED-APK-PAYLOAD.json",
+    "bytes": 6785,
+    "sha256": "6fdb95a634fe6daf986bd70cef1ae370c7b87fd967ef218b0bfc59a91244aa9c"
+  },
+  "sdk_prepare_tool": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/tools/prepare_sdk_runtime.py",
+    "bytes": 2163,
+    "sha256": "645f82e58c216b6277904f35f1a5bb7a214fe4a0ed13e8cf93b4fbffdda12d36"
+  },
+  "entry_argv_template": [
+    "<staged executable>",
+    "--profile",
+    "FP32_IO_FP16_MATH",
+    "--native-dir",
+    "<canonical verified four-library directory>",
+    "--dsp-dir",
+    "<canonical verified two-library directory>",
+    "--fixture",
+    "<staged unchanged sequences-f64.bin>",
+    "--phone-reference",
+    "<staged phone-reference-f64.bin>",
+    "--deadline-boottime-ns",
+    "<one original absolute BOOTTIME deadline in ns, not extended>",
+    "--nonce",
+    "<fresh 32 lowercase hex>",
+    "--self-sha256",
+    "dddb00986714729bff718babd6b2e56a890c2db84a0d3a634ee1c62f27b22e0a",
+    "--output-dir",
+    "<new canonical output directory>"
+  ],
+  "second_profile_policy": "Separate explicit attempt only; no automatic retry or fallback. Preserve first attempt raw outputs and exit status.",
+  "outputs": [
+    "OPEN.json",
+    "TRAJECTORY.jsonl",
+    "RESULT.json"
+  ],
+  "operator_receipt_required": [
+    "actual exit code and original process identity",
+    "original deadline and argv",
+    "each original output byte size and SHA256",
+    "all source/SDK/fixture pins",
+    "no App/UI operations"
+  ],
+  "result_rules": [
+    "Exit0 requires full 1344 events, 14784 successful hardware-profiled dense receipts, unchanged error gate, original deadline and cleanup-known",
+    "Numeric violations produce exit2 with original data; do not relabel a failed profile as hardware support",
+    "A pre-bank rejection may have no bank failure object; preserve loader stage/raw code",
+    "A negative deadline or unsupported profile can reject before output creation; retain stderr and exact process exit",
+    "result_gate_ns is an admission sample; actual process exit must be observed separately",
+    "Standalone UID evidence is not ordinary-App admission"
+  ],
+  "phone_execution_performed_by_this_agent": false,
+  "core_independent_review": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/independent/INDEPENDENT-REVIEW.json",
+    "bytes": 6748,
+    "sha256": "e9324b619ab3055382a62ce42ac828333a1b316913a1397154606341e43c83e5"
+  },
+  "probe_independent_review_completed": false,
+  "host_qualification": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/numeric-probe-r1/qualification-r1/RESULT.json",
+    "bytes": 4783,
+    "sha256": "4c7a860d85734dec987a417b13607120725d5127c97d12d7a5de3b18f735ca70"
+  },
+  "durable_rebuild": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/leased-qnn-fp16-math-r5-r1/rebuild-durable-r1/RESULT.json",
+    "bytes": 796,
+    "sha256": "2ae9be81cc10aec152d5ef73ffe354f57eec603daf5bcdcb62de0c071e36f8c8"
+  }
+}

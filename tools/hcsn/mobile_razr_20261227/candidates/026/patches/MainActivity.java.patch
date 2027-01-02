@@ -1,0 +1,11 @@
+--- baseline/MainActivity.java
++++ candidate/MainActivity.java
+@@ -1119,7 +1119,7 @@
+                 throw new IllegalStateException("执行模式已变化，请重新选择。");
+             final LocalModelEngine.RuntimeGeneration startRuntime=engine.runtimeGeneration();
+             attempt.requireRuntime(startRuntime);
+-            GeneralAppStartModelAdmission.require(startRuntime.configuration(),()->engine.requireHcsnModel(startRuntime));
++            GeneralAppStartAssetAdmission.require(engine,startRuntime,automatic,generalSelection);
+             attempt.requireRuntime(startRuntime);
+             QualificationScopeConfig.FilesRoot root=new QualificationScopeConfig.FilesRoot(this);
+             if(scopeLaunchError!=null||scopeLaunch.claim(owner)!=null||MobiMindPrivateFiles.exists(new File(root.path,QualificationScope.FILE_NAME)))

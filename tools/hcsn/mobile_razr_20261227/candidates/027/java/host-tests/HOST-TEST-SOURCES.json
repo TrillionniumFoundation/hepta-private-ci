@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.027-host-java-tests.source-candidate.v3",
+  "files": [
+    {
+      "relative": "ports/android/os/SystemClock.java",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/ports/android/os/SystemClock.java",
+      "blob": "b221e07d123fd892d5a5a954d5b3fba08b4d7a2a",
+      "bytes": 380,
+      "sha256": "353eca6987394da99f8724339b48804ac57ee5093e3f4269d9e40a42a9ebfcb7",
+      "git_readback_exact": true,
+      "execution": "COMPILED_AND_EXERCISED_BY_HOST_R3_A1"
+    },
+    {
+      "relative": "ports/android/os/Process.java",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/ports/android/os/Process.java",
+      "blob": "2c396ebe8b0731ea114acb8a690f9075f6170a4d",
+      "bytes": 434,
+      "sha256": "ffc3991745349d5738f032073165c3d4a6f1b9a0d367033400e61f2cb80a5bf4",
+      "git_readback_exact": true,
+      "execution": "COMPILED_AND_EXERCISED_BY_HOST_R3_A1"
+    },
+    {
+      "relative": "ports/android/os/Looper.java",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/ports/android/os/Looper.java",
+      "blob": "3fcd287b63b2613ce28639310a9098a484930d17",
+      "bytes": 618,
+      "sha256": "4211ac1d903ef3d1f67e694271a435658317cc11fba8df2521c681565c6b7df9",
+      "git_readback_exact": true,
+      "execution": "COMPILED_AND_EXERCISED_BY_HOST_R3_A1"
+    },
+    {
+      "relative": "native/failure_only_jni.c",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/native/failure_only_jni.c",
+      "blob": "4b515a9cc6f0b6dbde908554e6f100433350e633",
+      "bytes": 2220,
+      "sha256": "f561b450620e9ebb614f890e941bb827575e874ed7ff26a50d4ac0cdfeb164a1",
+      "git_readback_exact": true,
+      "execution": "COMPILED_AND_EXERCISED_BY_HOST_R3_A1"
+    },
+    {
+      "relative": "source/org/trillionnium/hepta/hcsn/renewal/HtpJavaHostTests.java",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/source/org/trillionnium/hepta/hcsn/renewal/HtpJavaHostTests.java",
+      "blob": "3add1347ddc7b43aba16bac84a6f701113f24f2c",
+      "bytes": 18285,
+      "sha256": "20bcf3202f5bab3a5c5e294cad14c4d724034c4cb62bd9fe5e1861069c033bc5",
+      "git_readback_exact": true,
+      "execution": "COMPILED_AND_EXERCISED_BY_HOST_R3_A1"
+    },
+    {
+      "relative": "run_host_java_tests.py",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/run_host_java_tests.py",
+      "blob": "c1f3042c5f5629d2bf2b9d9c64379a57a11e4db4",
+      "bytes": 12267,
+      "sha256": "7286bd1af2e17186c1532c6ec450530147fbcbf0bb7072ce275fade0b276bb60",
+      "git_readback_exact": true,
+      "execution": "HOST_RUN_COMPLETED_46_CASES"
+    },
+    {
+      "relative": "README.md",
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/README.md",
+      "blob": "cbc25bd5d5f93e44e1c3ed45a98e89aa22022c93",
+      "bytes": 2709,
+      "sha256": "15e855898811e0f39364ae7ec8bf8c68464e5c1ae1747157e3a05b11d880559b",
+      "git_readback_exact": true,
+      "execution": "DOCUMENTATION_ONLY_NOT_EXECUTABLE"
+    }
+  ],
+  "actual_execution": "HOST_LOCAL_R3_A1_PASSED_46",
+  "production_source_pins": {
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java": {
+      "bytes": 1619,
+      "sha256": "73fd24cd9ae921e920416b02bcc7d7309cf125dfad5945f740b10d88cece5ec4"
+    },
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemScopedDenseKernel.java": {
+      "bytes": 486,
+      "sha256": "715bfa0432de5e66f5022d74b8a8f534c26b0aa16f84d2f322983a879c56ca8f"
+    },
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpReceipts.java": {
+      "bytes": 8536,
+      "sha256": "71f08e45d5e675a30e7b317cb77102900db0c5f3cbcd4dab3af09a4e6f260b99"
+    },
+    "org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense.java": {
+      "bytes": 20700,
+      "sha256": "7f9f788702f470b4c2f416cad4d9372c603ea50161544876f82fe8683bf2e278"
+    }
+  },
+  "aosp_identity_manifest_blob": "442ddb3159cb7792baa81934a4479c8281b17fb0",
+  "aosp_identity_manifest_sha256": "3774ab926954208db520c10e0c49ac7133566a78d5ecbd384554461fe66d5d71",
+  "production_source_modified_by_tests": false,
+  "android_or_qnn_executed": false,
+  "host_failure_fixture_only": true,
+  "owner_survival_after_original_task_completion_qualified": false,
+  "review_changes": [
+    "Observed owner WAITING/TIMED_WAITING in actual wrapper close and Thread.join before releasing blocked retirement fixture",
+    "Use -Xcheck:jni",
+    "Hash stdout/stderr from finally including timed-out commands",
+    "Optional exact original OpenJDK21u HOST headers, byte/SHA/Git object pinned; existing installed-JDK route retained"
+  ],
+  "host_report_sha256": "6efac56ae987999bb13e8baee49fd30c5c1703e7fc29567a28c9b89f3c0a9019",
+  "host_report_relative": "host-r3-a1/RESULT.json"
+}

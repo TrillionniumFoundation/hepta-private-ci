@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.028-independent-source-review.v1",
+  "scope": "SOURCE_REVIEW_ONLY",
+  "reviewer": "hexagon_027_build_continuation",
+  "subjects": [
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/htp316_receipt_contract.py",
+      "bytes": 17132,
+      "sha256": "1f34b6163f271dbe822000a39a59360e333decc116fca5e51bfdc77fc5449d75"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/htp316_native_journal.py",
+      "bytes": 19456,
+      "sha256": "ec544947164d6c73865e3040d54e54e2c97d94dcc02a50f8af529f51b56116e7"
+    }
+  ],
+  "producer_sources": [
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/source/native/source/htpa_bridge.c",
+      "bytes": 21333,
+      "sha256": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/source/native/source/htpa_backend_qnn.c",
+      "bytes": 11415,
+      "sha256": "db0da5215f6be9325565da728ce474132b94d6185b6eac0ba715360fbe0f16db"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/source/native/source/htpa_scope.c",
+      "bytes": 2053,
+      "sha256": "edd2babfdab481f1678060ba7018e6f2dd6db464fb58c8f9b2300c48f6ecebfd"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/source/native/derived-r4/lsq_qnn_bank.c",
+      "bytes": 22379,
+      "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/android-owner-r1/upstream027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense.java",
+      "bytes": 20700,
+      "sha256": "7f9f788702f470b4c2f416cad4d9372c603ea50161544876f82fe8683bf2e278"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/android-owner-r1/upstream027/java/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+      "bytes": 24441,
+      "sha256": "bc2d7ffb94422194251baf57792d7fbc4072721f8042ef31503caff212826f27"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/continuation028/android-owner-r1/upstream027/java/source/org/trillionnium/hepta/local/HcsnLocalInferenceAdapter.java",
+      "bytes": 52197,
+      "sha256": "40d0e356eec9784b29c0ae2af5d0ecde8e6bf9b47af247f554a7a002c9800493"
+    }
+  ],
+  "deterministic_state_or_field_mismatch_found": false,
+  "findings": [
+    "Exact raw/native/cleanup field sets agree with the frozen v1 producer. BOOTTIME raw timestamps and distinct outer MONOTONIC timestamps are checked in the correct clock domains.",
+    "One successful open performs the affine slot11 check without incrementing business dense counts. begin_event contains no fresh raw receipt; complete events contain slots0..10 with weight_index=2*slot and exact cumulative counters.",
+    "Native raw receipt freshness is internally gated by original bank receipt_sequence advancement; that internal counter is not serialized. The consumer labels its task/runtime/UID/PID/TID/session/open-derived identity as derived_session_bank_scope and leaves explicit_bank_epoch_observed/graph_handle_observed false.",
+    "Normal successful State.close requests retirement and then closes on the original owner. Java starts a distinct retirement worker and owner close joins it; strict retire-plus-owner-close journal order is consistent with that successful production path.",
+    "Close requires known bank/control/runtime/environment cleanup and final closed phase. Partial, poisoned, rejected and reconciliation-only histories cannot be reclassified as complete successful business evidence.",
+    "Pinned model, runtime configuration, independent installed APK/JNI/manifest observations, actual App UID and process identity are kept separate from the old GPU, legacy NPU and shell-UID R4 paths. JVM owner thread ID is not substituted for native TID.",
+    "The shared readout verification now explicitly describes a conservative HOST numerical consistency bound; it does not imply GPU execution or hardware-precision measurement."
+  ],
+  "qualification_record_read": {
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/qualification-a1/RESULT.json",
+    "bytes": 7181,
+    "sha256": "e8c42f475107334be3a84547f1d1039946d1036ff64bca2c49d132a0113aab9c"
+  },
+  "qualification_tests_rerun_by_reviewer": false,
+  "android_or_qnn_execution_observed": false,
+  "not_reviewed": [
+    "Complete Notes workflow module and controller transport; reviewed here only the two typed contract/journal modules against frozen native and Java producer semantics."
+  ],
+  "limits": [
+    "Content consistency cannot attest that caller-provided journal bytes originated on a phone. Independent installed-artifact and private-file collection observations remain required.",
+    "This review does not create HIA authority, prove a real Notes effect, qualify edited weights, or qualify purchase/flight/other-app workflows."
+  ]
+}

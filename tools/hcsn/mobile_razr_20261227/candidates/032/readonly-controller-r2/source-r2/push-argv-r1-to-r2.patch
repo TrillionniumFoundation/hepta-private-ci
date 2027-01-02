@@ -1,0 +1,16 @@
+--- source-r1/readonly_controller032.py
++++ source-r2/readonly_controller032.py
+@@ -230,11 +230,11 @@
+    (label=='final-ax-request-response' or label.endswith('-request-response-identity-clock'))),
+    'ONLY_FROZEN_COHORT_MAY_EMBED_ITS_IDENTITY_GUARDS')
+   return original_wire(argv,label,timeout,allowed,deadline,input_ack_wait=input_ack_wait,observation_audit=observation_audit)
+- need(len(argv)==4 and argv[0]=='push' and label=='push-owned-helper' and allowed==(0,)
++ need(len(argv)==3 and argv[0]=='push' and label=='push-owned-helper' and allowed==(0,)
+   and deadline is None and not input_ack_wait and not observation_audit,'ONLY_ORIGINAL_HELPER_PUSH')
+  state=phone.state;remote=state.get('remote')
+  need(type(remote)is str and re.fullmatch(r'/data/local/tmp/hepta-vdisplay-profile-[0-9a-f]{32}',remote)
+-  and argv[3]==remote+'/probe.dex' and not state.get('generation') and not state.get('display_id')
++  and argv[2]==remote+'/probe.dex' and not state.get('generation') and not state.get('display_id')
+   and not state.get('ui_launch_attempted') and not state.get('helper_launch_attempted')
+   and not state.get('start_attempted') and not state.get('explicit_readonly_attempt'),'FRESH_OWNED_HELPER_PUSH_SCOPE')
+  # All three subprocesses use one original timeout budget. No lease or retry is added.

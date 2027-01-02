@@ -1,0 +1,11 @@
+# 035 已签名产品及实际构建核验
+
+035合并三项修复：框架UID1000/android窗口识别、HCSN pre-native失败恢复、工作资料nullable Activity精确观察。当前已完成未签名构建、独立验证与一次正式签名；本提交时手机仍安装034。
+
+构建报告247249 B / e8b506602836cc44c281751ff4b22b5cd4a5306889df96761e58bd6eae2995fc；独立验证256955 B / a5e99f14897e20095e94beea142450474db554b5c80c10859d8508eb8b62f0ea。原件在授权AI MAX项目目录，完成记录与方法、class、APK差异记录随本提交提供。
+
+实际2850个034 class中替换7、新增4，候选2854；其余2843类字节保持。被审方法中188保持，11修改、30新增，4个原private-static签名迁移，未删除public/protected方法。54个APK payload有51个逐字节保持，仅manifest版本、主DEX及构建身份变化。HIA、模型权重和native payload沿用实际034。
+
+已签APK110248608 B，SHA256 fab6ea54fdaa58bed44eb5ccfa65902b39cbb829119afc0935eef64c4b32ab98。签名job1a2d73a1922-2493-28dc，signer调用1次；证书SHA256 202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5与已安装版本一致。七个签名/校验命令均退出0，网络隔离；签名后应用payload与签名前相同，manifest无INTERNET权限。
+
+新版本的目标是解除实际启动与回收错误。它没有采用grouped6生产候选或新训练权重，也没有由HOST测试推导业务成功。原N1的失败结果仍保留；其运行记录已通过独立fresh检查归档，详见相邻recovery/current034-r3证据。当前继续完成外层release的新typed历史消费、035升级安装和独立后台App任务。

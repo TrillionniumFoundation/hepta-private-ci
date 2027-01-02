@@ -1,0 +1,71 @@
+{
+  "original_evidence_modified": false,
+  "removed_fields": [
+    "$.actual_jar.path",
+    "$.actual_jar.resolved_path",
+    "$.actual_unsigned_apk.path",
+    "$.actual_unsigned_apk.resolved_path"
+  ],
+  "schema": "hepta.public-derived-audit-verification.v1",
+  "source": {
+    "bytes": 2155,
+    "sha256": "cea1eeaa0229d6945594fd3cad44a04c60c1d82811475a8d3fcc1dcac4b419ef"
+  },
+  "verification": {
+    "accessor_class_identities_checked": 138,
+    "actual_class_count": 2828,
+    "actual_commands_with_raw_streams_verified": 9,
+    "actual_jar": {
+      "bytes": 8339718,
+      "sha256": "eaf20805756393237e3ea4f7bf63b92552cf2997a3b6259e5dbdea518fb486a4"
+    },
+    "actual_linked_jni_and_packaged_jni_identical": true,
+    "actual_unsigned_apk": {
+      "bytes": 110193705,
+      "sha256": "a179592e79e1e75052c32b3fbae1228c088410d844d83a8b7bdf97570bd5f8a9",
+      "signed": false
+    },
+    "additions": 6,
+    "android_executed": false,
+    "apk_entries": 54,
+    "apk_installed": false,
+    "apk_signed": false,
+    "audit_source": {
+      "bytes": 22090,
+      "sha256": "6f8ffcba46abf56a0bea976639481d6ab244054b50d08edfdba4e16eeca7a845"
+    },
+    "business_qualified": false,
+    "changed_class_count": 61,
+    "exact_replacements": [
+      "AndroidManifest.xml",
+      "assets/hepta-build-identity.json",
+      "classes.dex"
+    ],
+    "htp_executed": false,
+    "legacy_elf_originals_extracted": 3,
+    "old_llm_retirement_complete": false,
+    "original_inputs_unchanged": true,
+    "phone_operations": 0,
+    "preserved_payloads": 45,
+    "prior_four_mib_capture_limit_exceeded_by": [
+      {
+        "bytes": 5747068,
+        "name": "json_abi_jar"
+      },
+      {
+        "bytes": 5768118,
+        "name": "json_abi_apk"
+      }
+    ],
+    "production_inputs_modified": false,
+    "raw_json_abi_sizes": {
+      "json_abi_apk": 5768118,
+      "json_abi_jar": 5747068
+    },
+    "runtime_library_bytes_rehashed": 8,
+    "schema": "hepta.027-actual-unsigned-byte-audit.v1",
+    "scope": "ACTUAL_HOST_FILES_AND_RAW_BUILD_EVIDENCE",
+    "vendor_elf_16k_qualification_inferred": false,
+    "verification_passed": true
+  }
+}

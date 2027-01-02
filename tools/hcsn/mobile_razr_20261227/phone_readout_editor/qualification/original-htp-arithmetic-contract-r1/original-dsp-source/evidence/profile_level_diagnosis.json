@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.qnn6006-profile-diagnosis.v1",
+  "qnn_rc": 6006,
+  "official_name": "QNN_GRAPH_ERROR_SET_PROFILE",
+  "prior_dma_wording": "Generic forwarding text; not sufficient to prove tensor-DMA failure",
+  "r2_finalized_graphs": 12,
+  "r2_successful_execute_receipts": 0,
+  "r2_native_stderr_sha256": "003dd91a91a2834228a2f0a43fe6f93ed2e2ee1ae534366d4b518fa550dfadce",
+  "change": "QNN_PROFILE_LEVEL_DETAILED -> QNN_PROFILE_LEVEL_BASIC only",
+  "official_availability": "Graph accelerator microseconds event3004 may be available at both BASIC and DETAILED. Actual positive3004 remains mandatory; no guarantee is inferred from documentation.",
+  "null_profile": false,
+  "new_runtime_numeric_or_deadline_changes": false,
+  "headers": [
+    {
+      "sdk_file": "include/QNN/QnnCommon.h",
+      "bytes": 7877,
+      "sha256": "2c8d897e03fcee4db713b290b6c32a2b9f487993468b0d7f9d76f7d70a3fa7cf",
+      "relevant_lines": [
+        83
+      ]
+    },
+    {
+      "sdk_file": "include/QNN/QnnGraph.h",
+      "bytes": 47310,
+      "sha256": "64393d832324496f36feb29a3504dfaf1abf503986e0207fb54cbe19c270327d",
+      "relevant_lines": [
+        61,
+        62
+      ]
+    },
+    {
+      "sdk_file": "include/QNN/QnnProfile.h",
+      "bytes": 21864,
+      "sha256": "0aff7acd395485a8190c8dc68727e05b2fbc6d0cce003911a5e71f7e6533dcb7",
+      "relevant_lines": [
+        162,
+        172
+      ]
+    },
+    {
+      "sdk_file": "include/QNN/HTP/QnnHtpProfile.h",
+      "bytes": 24480,
+      "sha256": "33f77196cc27519dc115a02fca4490d997a15d50e4872465d71dbe59125a3ed2",
+      "relevant_lines": [
+        310,
+        325
+      ]
+    }
+  ],
+  "actual_declarations": [
+    "#define QNN_MIN_ERROR_GRAPH               6000",
+    "QNN_GRAPH_ERROR_SET_PROFILE = QNN_MIN_ERROR_GRAPH + 6,"
+  ]
+}

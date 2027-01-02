@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.trillionnium.hepta.local" android:versionCode="568766029" android:versionName="0.568766029.0-hcsn-local-bg">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35" />
+    <uses-permission android:name="org.trillionnium.hepta.webhelper.permission.BIND_EVIDENCE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <queries>
+        <package android:name="org.trillionnium.hepta.webhelper" />
+        <package android:name="org.trillionnium.hepta.mobi0510runtime" />
+        <package android:name="com.android.settings" />
+        <package android:name="com.android.settings.intelligence" />
+        <package android:name="com.motorola.cn.calculator" />
+        <package android:name="com.motorola.launcher3" />
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="com.motorola.stylus" />
+        <package android:name="com.zui.browser" />
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /></intent>
+    </queries>
+    <application android:name=".LocalProbeApplication" android:label="Hepta 本地助手" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:debuggable="false" android:allowBackup="false" android:extractNativeLibs="true" android:usesCleartextTraffic="false" android:supportsRtl="true">
+        <uses-native-library android:name="libadsprpc.so" android:required="false" />
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <uses-native-library android:name="libvndksupport.so" android:required="false" />
+        <service android:name=".LiteRt021Service" android:process=":litert021" android:exported="false" android:stopWithTask="false" />
+        <provider android:name=".LocalModelReceiveProvider"
+            android:authorities="org.trillionnium.hepta.local.model-receive"
+            android:exported="true" android:permission="android.permission.DUMP"
+            android:grantUriPermissions="false" />
+        <service android:name=".ContactsModelReadForegroundService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started on-device read-only Contacts model task, with independently verified model and owned display cleanup" />
+        </service>
+        <service android:name=".GeneralAppForegroundService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started on-device model task operating one explicitly selected app in an owned background display" />
+        </service>
+        <service android:name=".LocalTaskForegroundService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started on-device language model inference and scoped application automation on an isolated background display, retained only until the current task and its journal finish." />
+        </service>
+        <service android:name=".HeptaAccessibilityService" android:label="Hepta 手机助手" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/hepta_accessibility_service" />
+        </service>
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:autoRemoveFromRecents="true" android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".BackgroundControlActivity" android:exported="true" android:launchMode="standard"
+            android:taskAffinity="org.trillionnium.hepta.local.background_control" android:allowTaskReparenting="false"
+            android:autoRemoveFromRecents="true" android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
+</manifest>

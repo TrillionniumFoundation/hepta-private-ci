@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.jd021.public-combined-host-summary.v1",
+  "artifact_kind": "derived-public-summary-of-existing-original-reports",
+  "derived_without_test_rerun": true,
+  "original_reports": {
+    "build-r4/RESULT.json": {
+      "original_path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/build-r4/RESULT.json",
+      "bytes": 5069,
+      "sha256": "a39f9ab10363d8fc9fae2a9123c47f8ce9330c2300b507abd17f8e03dffa92a3",
+      "raw_record_published": false
+    },
+    "consumer-qualification-r2/RESULT.json": {
+      "original_path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/consumer-qualification-r2/RESULT.json",
+      "bytes": 17839,
+      "sha256": "6b1fc57bb0bce09e24653b85ef75604aa47b515358573489fa0152b816eddee9",
+      "raw_record_published": false
+    },
+    "qualification-combined021-r1/RESULT.json": {
+      "original_path": "/tmp/hepta-jd021-final-e20-20261231/qualification-combined021-r1/RESULT.json",
+      "bytes": 49035,
+      "sha256": "4e2aa0b10e742562aec620606236dce04f901ebf10bbf79307befbaf0f784699",
+      "raw_record_published": false
+    },
+    "qualification-r2/RESULT.json": {
+      "original_path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/qualification-r2/RESULT.json",
+      "bytes": 49219,
+      "sha256": "de245c28dea385e7812a5008c8841c8e0e1185a868265ad3dd92d171b1dbb8fb",
+      "raw_record_published": false
+    }
+  },
+  "original_combined_pass": true,
+  "actual_final_jar": {
+    "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+    "bytes": 8183240,
+    "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+  },
+  "parent_020_jar": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/combined020-r1/build-r1/combined-app.jar",
+    "bytes": 8163445,
+    "sha256": "e77ec93aaf71abdac6536a4a18e757cde15df49f2823152a202835a749a56731"
+  },
+  "original_isolated_overlay_jar": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/jd021-dynamic-home-candidate-r1/build-r4/compiled-app.jar",
+    "bytes": 8186781,
+    "sha256": "1c15520954702dfdd9d64122cfc149b7c7703a8d8b9338d56984ecaba24d354b"
+  },
+  "executed_java_behavior_groups": [
+    {
+      "label": "prepared-home",
+      "pass": true,
+      "check_count": 68
+    },
+    {
+      "label": "legacy-dispatch",
+      "pass": true,
+      "check_count": 34
+    },
+    {
+      "label": "legacy-authentication",
+      "pass": true,
+      "check_count": 95
+    },
+    {
+      "label": "legacy-new-round",
+      "pass": true,
+      "check_count": 108
+    }
+  ],
+  "java_behavior_check_total": 305,
+  "bytecode_boundary_check_count": 50,
+  "boundary_mutation_counterexamples_included_in_50": 6,
+  "original_accessor_check_count": 169,
+  "original_strict_abi_ref": {
+    "path": "/tmp/hepta-jd021-final-e20-20261231/qualification-combined021-r1/STRICT-ABI.json",
+    "bytes": 85,
+    "sha256": "900ac3bc4e52ec2fbdb28c2a835b2092a12fae5a0e2c5b42efdad19d40034e98"
+  },
+  "original_closure_ref": {
+    "path": "/tmp/hepta-jd021-final-e20-20261231/qualification-combined021-r1/SYNTHETIC-ACCESSOR-CLOSURE.json",
+    "bytes": 473598,
+    "sha256": "393d030021d2615a96df483322ffe31ef63ba40831c3147eb0126e0181e24ebc"
+  },
+  "related_class_bytes_qualified": true,
+  "actual_final_jar_pinned": true,
+  "legacy_recovery_deadlines_unchanged": true,
+  "consumer_positive_and_preservation_checks": 57,
+  "consumer_rejection_cases": 75,
+  "consumer_and_final_JAR_counts_kept_separate": true,
+  "actual_final_JAR_runner": {
+    "path": "/tmp/hepta-jd021-final-e20-20261231/qualify_final_jar_tmp_r1.py",
+    "bytes": 8061,
+    "sha256": "b5b8b9a8adb2cd871ba4783d3fa6ca5661ec5bd78cb5d3e877188aef213c8625"
+  },
+  "qualification_scope": "HOST pure production methods/explicit identity fixtures and exact bytecode; no device acceptance",
+  "full_android_capture_executed": false,
+  "device_success_demonstrated": false,
+  "consumer_synthetic_protocol_is_phone_evidence": false,
+  "consumer_limits": "HOST protocol only; copied arrays are not new GPU evidence; no input/effect is fabricated as a phone success",
+  "raw_phone_UI_or_numeric_receipts_published": false,
+  "publication_process_test_runs": 0,
+  "publication_process_phone_calls": 0,
+  "publication_process_Git_operations": 0,
+  "new_model_or_training_claimed": false
+}

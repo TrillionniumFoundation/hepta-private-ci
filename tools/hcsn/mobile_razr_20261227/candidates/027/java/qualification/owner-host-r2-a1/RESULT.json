@@ -1,0 +1,390 @@
+{
+  "actual_026_jar_amended": false,
+  "actual_app_slot_exercised": false,
+  "actual_frozen_r5_source_available": false,
+  "android_executed": false,
+  "app_integration_qualified": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-version"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9443545172824,
+      "name": "java-version",
+      "returncode": 0,
+      "started_monotonic_ns": 9443279015337,
+      "stderr_sha256": "7cea7abc426b4798f1681847a714bf52182e4f83645f97903beb017efb22b4b6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-version"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9444132761470,
+      "name": "javac-version",
+      "returncode": 0,
+      "started_monotonic_ns": 9443545306320,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d35d6e22bfef079db45f8e4fd84d56657644043b3f81b329155ad5f2af5873ac"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/empty-sourcepath",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-d",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/source/org/trillionnium/hepta/local/GeneralAppHtpOwnerLoop.java",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/host-tests/source/org/trillionnium/hepta/local/OwnerRetirementHostTests.java",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/tools/PatchHtpOwnerLoop.java"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9449698483831,
+      "name": "compile-helper-suite-tool",
+      "returncode": 0,
+      "started_monotonic_ns": 9444133179605,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "org.trillionnium.hepta.local.OwnerRetirementHostTests"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9450236724295,
+      "name": "run-owner-suite",
+      "returncode": 0,
+      "started_monotonic_ns": 9449698685477,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e0b93e6f9404e45766aef214ebeb45c2d0623682de626875f790e13780badb86"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/empty-sourcepath",
+        "-classpath",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "-d",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/fixture-classes",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/host-tests/fixtures/owner_loop_patch/GeneralAppSession.java",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/host-tests/fixtures/owner_loop_patch/LocalModelEngine.java",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/host-tests/fixtures/owner_loop_patch/OwnerLoopPatchHostProbe.java"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9452291107627,
+      "name": "compile-fixtures",
+      "returncode": 0,
+      "started_monotonic_ns": 9450236947954,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-ORIGINAL.jar",
+        "org.trillionnium.hepta.local.OwnerLoopPatchHostProbe",
+        "unpatched"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9452410929834,
+      "name": "run-unpatched-fixture",
+      "returncode": 0,
+      "started_monotonic_ns": 9452295237621,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3f00021536e96722a03274fd9da8c066d5bcc49c237d26b95743e3a12bb7be8a"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "PatchHtpOwnerLoop",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-ORIGINAL.jar",
+        "048d9454a4baf6102ccaed4dd9c752ce18bca587436a10a7b215c33fdfba0b9d",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-PATCHED.jar"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9452880407598,
+      "name": "patch-host-fixture",
+      "returncode": 0,
+      "started_monotonic_ns": 9452411134675,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "654dc54ae5e66a0af9447573e84417facfd314f0ee2d2ae8d49e477c2165d59b"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-PATCHED.jar",
+        "org.trillionnium.hepta.local.OwnerLoopPatchHostProbe",
+        "patched"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9453166000967,
+      "name": "run-patched-fixture",
+      "returncode": 0,
+      "started_monotonic_ns": 9452881150120,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6b80d681f23c93f1209e9e12ad6fa23bd56e16e909f3f105ab1e1d7ca34873a8"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "PatchHtpOwnerLoop",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-ORIGINAL.jar",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/MUST-NOT-EXIST-WRONG-PIN.jar"
+      ],
+      "expected_refusal": true,
+      "finished_monotonic_ns": 9453485745275,
+      "name": "reject-wrong-jar-pin",
+      "returncode": 1,
+      "started_monotonic_ns": 9453166218387,
+      "stderr_sha256": "bec23800dfa4f4fd5ed145235d287da0131665f9a14f5646ea39ed4e2446c0cb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "PatchHtpOwnerLoop",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-PATCHED.jar",
+        "02b78e166f8703d4f1c9edb2572f421ea724609d74a2de0fd942cb64975d8c5f",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/MUST-NOT-EXIST-REPEATED.jar"
+      ],
+      "expected_refusal": true,
+      "finished_monotonic_ns": 9453763342125,
+      "name": "reject-repeated-amendment",
+      "returncode": 1,
+      "started_monotonic_ns": 9453486005949,
+      "stderr_sha256": "466044150cfd753ee8490d6528b89fa0bfbbd365301854dbe159c9d50edb9d5f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/empty-sourcepath",
+        "-classpath",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "-d",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/bad-fixture-classes",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/bad-fixture-source/GeneralAppSession.java",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/host-tests/fixtures/owner_loop_patch/LocalModelEngine.java",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/inputs/host-tests/fixtures/owner_loop_patch/OwnerLoopPatchHostProbe.java"
+      ],
+      "expected_refusal": false,
+      "finished_monotonic_ns": 9456536410733,
+      "name": "compile-different-constructor",
+      "returncode": 0,
+      "started_monotonic_ns": 9453771191690,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-cp",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/classes",
+        "PatchHtpOwnerLoop",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/HOST-FIXTURE-DIFFERENT-CONSTRUCTOR.jar",
+        "467d94efff35a8f6223fbe8c7e974b4e03e860fa9a28b61a2711fb65684e2010",
+        "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-full-r2-a1/MUST-NOT-EXIST-CONSTRUCTOR.jar"
+      ],
+      "expected_refusal": true,
+      "finished_monotonic_ns": 9456994644080,
+      "name": "reject-different-constructor",
+      "returncode": 1,
+      "started_monotonic_ns": 9456551341661,
+      "stderr_sha256": "66d66e223ec54a72cb187fd6819efd3e983ce630fc0985dd4d4ccffa92519e19",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "finished_monotonic_ns": 9456995381795,
+  "fixture_method_proof": {
+    "amended_class_sha256": "0008673ab57049c854454d5baa7a3dbc5c1bc026de0f952a94402b4b16b30422",
+    "android_executed": false,
+    "apk_built": false,
+    "app_integration_qualified": false,
+    "changed_entries": 1,
+    "htp_executed": false,
+    "input_sha256": "048d9454a4baf6102ccaed4dd9c752ce18bca587436a10a7b215c33fdfba0b9d",
+    "non_worker_methods_byte_identical": true,
+    "original_class_sha256": "c0a9ccb99b1b9bbfae4c98f863b93b74cff0279b5e8c9fc48ee76525cfe95ac2",
+    "original_fields_and_class_attributes_preserved": true,
+    "original_run_nested_classes_byte_identical": true,
+    "output_sha256": "02b78e166f8703d4f1c9edb2572f421ea724609d74a2de0fd942cb64975d8c5f",
+    "owner_loop_helper_bundled_by_this_tool": false,
+    "schema": "hepta.027-owner-loop-method-amendment.v1"
+  },
+  "gates": {
+    "actual_inserted_wrapper_runs_in_host_fixture": true,
+    "different_constructor_refused": true,
+    "original_parent_anchor_unique": true,
+    "other_method_and_jar_entries_preserved": true,
+    "owner_protocol_21": true,
+    "repeated_amendment_refused": true,
+    "unpatched_fixture_has_no_owner_scope": true,
+    "wrong_jar_pin_refused": true
+  },
+  "java": {
+    "path": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+    "sha256": "4b384afb65f3d79edb5b8d0a089e7d50073c954e7a0b2775fc4c47ca50355d70"
+  },
+  "native_close_calls": 0,
+  "original_session_structure": {
+    "actual_026_source_assembled": false,
+    "exact_full_source_match_count": 1,
+    "input": {
+      "bytes": 232698,
+      "sha256": "b5a53def220bf041dc600169787bb28b9635bed9f1d6bc521c3c6f813445412f"
+    },
+    "missing_r5_patch": {
+      "bytes": 3455,
+      "sha256": "8b85ed840466e2c78090e7c22359d14514604ed4b2885e91f003be4f2470bd19"
+    },
+    "new_method_sha256": "f15eb6c2cd9787428c7d248930ef7ece36ca03c17a2f11b73750c62bc5308fa0",
+    "old_method_sha256": "e732d623e58edd9c1da5e18d55b3f6da2353f5db02fab2a06443102021c7cbed",
+    "reference_candidate_sha256": "e3f4eee9af23ab3c9c6c65c35ed9efb44431451ed9adda40c73334f14f44b5e1",
+    "restored_parent": {
+      "bytes": 232698,
+      "sha256": "b5a53def220bf041dc600169787bb28b9635bed9f1d6bc521c3c6f813445412f"
+    },
+    "schema": "hepta.027-original-session-worker-structure.v1",
+    "scope": "PARENT018_REFERENCE_ONLY"
+  },
+  "original_sources_unchanged": true,
+  "owner_protocol": {
+    "actual_026_method_amended": false,
+    "actual_app_slot_exercised": false,
+    "android_executed": false,
+    "app_integration_qualified": false,
+    "case_count": 21,
+    "cases": [
+      "outside_original_worker_scope_refused",
+      "ordinary_non_htp_operation_exits",
+      "unknown_cleanup_retains_original_owner",
+      "failed_original_cleanup_is_not_automatically_retried",
+      "task_and_thread_identity_remain_exact",
+      "foreign_thread_cannot_assert_cleanup",
+      "expired_request_never_calls_cleanup",
+      "extended_cleanup_window_refused",
+      "unknown_retry_remains_pending",
+      "retry_executes_only_on_original_owner",
+      "only_observed_known_predicate_ends_owner",
+      "concurrent_request_cannot_enter_second_close",
+      "caller_window_can_expire_without_inventing_drain",
+      "late_unknown_return_preserves_original_owner",
+      "later_explicit_request_uses_same_owner",
+      "signal_queue_time_consumes_original_window",
+      "expired_queued_request_is_discarded_without_close",
+      "fresh_explicit_request_after_queue_expiry_can_close",
+      "unobserved_body_exit_gets_one_original_owner_cleanup",
+      "cleanup_exception_cannot_retire_owner",
+      "exception_does_not_remove_reconciliation_route"
+    ],
+    "native_close_calls": 0,
+    "passed": true,
+    "schema": "hepta.host-owner-retirement-tests.v1",
+    "synthetic_cleanup_predicate_only": true
+  },
+  "passed": true,
+  "schema": "hepta.027-owner-retirement-host-qualification.v1",
+  "scope": "HOST_OWNER_HELPER_SYNTHETIC_CLEANUP_AND_CLASS_FIXTURES",
+  "sources": [
+    {
+      "bytes": 7826,
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/source/org/trillionnium/hepta/local/GeneralAppHtpOwnerLoop.java",
+      "sha256": "2c7a60b4245dd8647bfebdfc9d2363371dd916f71266d763e3cc1cfcb10d415a",
+      "snapshot": "source/org/trillionnium/hepta/local/GeneralAppHtpOwnerLoop.java"
+    },
+    {
+      "bytes": 13803,
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/tools/PatchHtpOwnerLoop.java",
+      "sha256": "694f71ffe507f74e93dfa0351eb94497e3767260192508cf7751ac768a4d6da4",
+      "snapshot": "tools/PatchHtpOwnerLoop.java"
+    },
+    {
+      "bytes": 9689,
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-tests/source/org/trillionnium/hepta/local/OwnerRetirementHostTests.java",
+      "sha256": "cc5a7d1ebc1824d50e63c421fc1a09cd8ee526e2db25ca6b2878978661e8bb4c",
+      "snapshot": "host-tests/source/org/trillionnium/hepta/local/OwnerRetirementHostTests.java"
+    },
+    {
+      "bytes": 786,
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-tests/fixtures/owner_loop_patch/GeneralAppSession.java",
+      "sha256": "85b1d1f0f89d498b529d47b3e219bb3f2512066a283a640635473b33056b4cfb",
+      "snapshot": "host-tests/fixtures/owner_loop_patch/GeneralAppSession.java"
+    },
+    {
+      "bytes": 220,
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-tests/fixtures/owner_loop_patch/LocalModelEngine.java",
+      "sha256": "178d640e75df15058efa42b401c4f6437e9c27f27bc05df06659e00508094e89",
+      "snapshot": "host-tests/fixtures/owner_loop_patch/LocalModelEngine.java"
+    },
+    {
+      "bytes": 1392,
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-tests/fixtures/owner_loop_patch/OwnerLoopPatchHostProbe.java",
+      "sha256": "2e3bc6cd002fcbc34fbcbbb00713e7fc91c051573ef087cf8ce4b17b9753a581",
+      "snapshot": "host-tests/fixtures/owner_loop_patch/OwnerLoopPatchHostProbe.java"
+    }
+  ]
+}

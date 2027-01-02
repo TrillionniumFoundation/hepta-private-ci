@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.actual027.app-route-host-summary.v1",
+  "scope": "actual027 JVM parsing and bytecode guards; no phone actions or model forward in this route audit",
+  "actual_jar": {
+    "path": "hepta-027-classes.jar",
+    "bytes": 8339946,
+    "sha256": "13bc27f0b2a7c7ea55ef6a6989515477974ddf2b4bdd280af1bbdf25697ed178"
+  },
+  "source_count": 11,
+  "class_count": 49,
+  "byte_equal_class_count": 39,
+  "unequal_classes": [
+    "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeProposalRetirement.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request$HomeReadAttempt.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery$Request.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnJdQuery.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$1.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Proposal.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request$RecoveredRoute.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request.class",
+    "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal.class",
+    "org/trillionnium/hepta/local/GeneralAppJdHomeProjection.class"
+  ],
+  "parser_case_count": 15,
+  "notally_literal": {
+    "owner": "在NotallyX新建并保存一条备忘录，标题“Hepta 027 NPU 验收”，正文“NPU027A1：手机本地 HCSN 后台备忘录验证。”。保存后重新打开，核对标题和正文。",
+    "accepted": true,
+    "stdout": "NOTE\ncom.philkes.notallyx\n\nHepta 027 NPU 验收\nNPU027A1：手机本地 HCSN 后台备忘录验证。\n",
+    "stderr": "",
+    "exit_code": 0,
+    "phone_operations": 0,
+    "actual027_jar_sha256": "13bc27f0b2a7c7ea55ef6a6989515477974ddf2b4bdd280af1bbdf25697ed178"
+  },
+  "xiaomi_candidate": {
+    "passed": true,
+    "production_modified": false,
+    "phone_operations": 0,
+    "android_runtime_executed": false,
+    "model_forward_executed": false,
+    "business_success_claimed": false,
+    "candidate_source": {
+      "path": "HcsnIntent.java",
+      "bytes": 6061,
+      "sha256": "85065c5ccd0d615bb85e51fab687e76f6e508827738ad7a3c9ba8a0a94718771"
+    },
+    "original_case_count": 15,
+    "original_matrix_changes": [
+      {
+        "id": "xiaomi_product",
+        "before": {
+          "id": "xiaomi_product",
+          "owner": "在小米商城搜索“小米手环”，列出当前搜索结果中的商品名称和显示价格。只查询，不购买、不提交订单、不支付。",
+          "package": "com.xiaomi.shop",
+          "hcsn_kind": "UNKNOWN",
+          "hcsn_scope": null,
+          "hcsn_rejection": "outside_finite_grammar",
+          "search_spec_present": true,
+          "search_tool": "search_products",
+          "jd_literal_parser_present": false,
+          "product_request_present": true,
+          "flight_spec_supported": false,
+          "flight_spec_reason": "COMPLETE_QUERY_OWNER_NOT_RECOGNIZED"
+        },
+        "after": {
+          "id": "xiaomi_product",
+          "owner": "在小米商城搜索“小米手环”，列出当前搜索结果中的商品名称和显示价格。只查询，不购买、不提交订单、不支付。",
+          "package": "com.xiaomi.shop",
+          "hcsn_kind": "PRODUCT",
+          "hcsn_scope": "query_displayed_products_only",
+          "hcsn_rejection": "",
+          "search_spec_present": true,
+          "search_tool": "search_products",
+          "jd_literal_parser_present": false,
+          "product_request_present": true,
+          "flight_spec_supported": false,
+          "flight_spec_reason": "COMPLETE_QUERY_OWNER_NOT_RECOGNIZED"
+        }
+      }
+    ],
+    "boundary_case_count": 18,
+    "public_abi_equal": true,
+    "kind_class_byte_equal": true,
+    "npu_notes_binding_unchanged": true,
+    "input_authority_unchanged": true,
+    "remaining_qualification": [
+      "actual Xiaomi installation identity and same-profile original owned-display execution",
+      "real independently verified product cards or explicit no-result state",
+      "NPU extension not included",
+      "JD result semantics not included",
+      "ordering and payment not included"
+    ]
+  },
+  "original_evidence_pins": {
+    "actual_route_result": {
+      "bytes": 15333,
+      "sha256": "b69e4a7b1d0ea2226e70a1ee64a57a7ff41eb3742361072557455e7636ffcdc1"
+    },
+    "actual_parser_matrix": {
+      "bytes": 5941,
+      "sha256": "65e97265cb879b9c2ea968c4a1e08cd63aec6b57144a4100e20be0dea041e868"
+    },
+    "actual_bytecode_excerpts": {
+      "bytes": 28471,
+      "sha256": "05d2ffbcf701a07b287045701f699c9e1a04cee987f9f0e1c8af843b388c2ced"
+    },
+    "source_class_equality": {
+      "bytes": 16663,
+      "sha256": "2625ee5f3edea7116e51fc08750403c65ef499f13570aaf85c0dfcb7c3f5ae4f"
+    },
+    "xiaomi_candidate_result": {
+      "bytes": 22151,
+      "sha256": "19f8204cc44a6058bfd3030c370b2fb293f4f52027bdbeb468aba0de90af95e6"
+    }
+  }
+}

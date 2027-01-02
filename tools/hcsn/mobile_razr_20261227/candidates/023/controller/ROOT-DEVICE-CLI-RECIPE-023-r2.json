@@ -1,0 +1,619 @@
+{
+  "all_original_deadlines_retained": true,
+  "controller": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller",
+  "executed_by_author": false,
+  "no_app_order_or_payment_instruction": true,
+  "no_main_screen_inputs": true,
+  "npu_condition": "Only after the original app runtime-settings transaction establishes the exact NPU runtime configuration; mismatches are refusal, never provider fallback.",
+  "physical_display_fallback": false,
+  "requires_completed_controller_binding": true,
+  "scenarios": {
+    "ctrip_gpu_readonly": {
+      "capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1"
+      ],
+      "create_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1",
+        "--instruction",
+        "在携程查询2027年1月15日上海到北京的单程机票，1位成人，经济舱，读取真实航班和价格。只查询，不预订、不提交订单、不支付。",
+        "--target-package",
+        "ctrip.android.view",
+        "--expected-profile",
+        "hepta-hcsn-razr-edit1-gles",
+        "--expected-compute",
+        "gpu",
+        "--business-seconds",
+        "600",
+        "--ordinary-main-vd"
+      ],
+      "create_or_start_auto_retry": false,
+      "mode": "ordinary_main_vd_v1",
+      "new_session_must_not_exist": true,
+      "release_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "release",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1"
+      ],
+      "release_gate": "Original release requires current idle task and verifies two consecutive owned display/task/process absence samples; no forced peer cleanup.",
+      "review_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1",
+        "--business-seconds",
+        "600"
+      ],
+      "saved_observe_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1"
+      ],
+      "session": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1",
+      "start_argv": "Use the exact start_argv returned by the current REVIEW_START review after reviewing its whole PNG and facts. Do not manufacture or reuse inspection/frame/facts pins.",
+      "target_user": 10,
+      "idle_capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/ctrip023-main-a1",
+        "--idle-proof"
+      ],
+      "create_must_not_be_retried": true,
+      "session_existed_when_recipe_checked": false,
+      "create_applicable_only_if_session_absent": true
+    },
+    "notes_gpu_save_and_reopen": {
+      "capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1"
+      ],
+      "create_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1",
+        "--instruction",
+        "在NotallyX新建并保存一条备忘录，标题“Hepta GPU 023 后台验收”，正文“GPU023A1：后台备忘录写入与重开核对测试。”。保存后重新打开，核对标题和正文。",
+        "--target-package",
+        "com.philkes.notallyx",
+        "--expected-profile",
+        "hepta-hcsn-razr-edit1-gles",
+        "--expected-compute",
+        "gpu",
+        "--business-seconds",
+        "600",
+        "--ordinary-main-vd"
+      ],
+      "create_or_start_auto_retry": false,
+      "mode": "ordinary_main_vd_v1",
+      "new_session_must_not_exist": true,
+      "release_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "release",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1"
+      ],
+      "release_gate": "Original release requires current idle task and verifies two consecutive owned display/task/process absence samples; no forced peer cleanup.",
+      "review_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1",
+        "--business-seconds",
+        "600"
+      ],
+      "saved_observe_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1"
+      ],
+      "session": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1",
+      "start_argv": "Use the exact start_argv returned by the current REVIEW_START review after reviewing its whole PNG and facts. Do not manufacture or reuse inspection/frame/facts pins.",
+      "target_user": 10,
+      "idle_capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-gpu-a1",
+        "--idle-proof"
+      ],
+      "create_must_not_be_retried": true,
+      "session_existed_when_recipe_checked": false,
+      "create_applicable_only_if_session_absent": true
+    },
+    "notes_npu_save_and_reopen": {
+      "capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1"
+      ],
+      "create_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1",
+        "--instruction",
+        "在NotallyX新建并保存一条备忘录，标题“Hepta NPU 023 后台验收”，正文“NPU023A1：后台备忘录写入与重开核对测试。”。保存后重新打开，核对标题和正文。",
+        "--target-package",
+        "com.philkes.notallyx",
+        "--expected-profile",
+        "hepta-hcsn-razr-edit1-qnn237-htp-fp16-retire-drain-business",
+        "--expected-compute",
+        "npu",
+        "--business-seconds",
+        "600",
+        "--ordinary-main-vd"
+      ],
+      "create_or_start_auto_retry": false,
+      "mode": "ordinary_main_vd_v1",
+      "new_session_must_not_exist": true,
+      "release_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "release",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1"
+      ],
+      "release_gate": "Original release requires current idle task and verifies two consecutive owned display/task/process absence samples; no forced peer cleanup.",
+      "review_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1",
+        "--business-seconds",
+        "600"
+      ],
+      "saved_observe_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1"
+      ],
+      "session": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1",
+      "start_argv": "Use the exact start_argv returned by the current REVIEW_START review after reviewing its whole PNG and facts. Do not manufacture or reuse inspection/frame/facts pins.",
+      "target_user": 10,
+      "idle_capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/notes023-npu-a1",
+        "--idle-proof"
+      ],
+      "create_must_not_be_retried": true,
+      "session_existed_when_recipe_checked": true,
+      "create_applicable_only_if_session_absent": true
+    },
+    "jd_gpu_readonly": {
+      "automatic_create_or_start_retry": false,
+      "capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1"
+      ],
+      "create_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1",
+        "--instruction",
+        "在京东搜索“手机支架”，只查看搜索结果。",
+        "--target-package",
+        "com.jingdong.app.mall",
+        "--expected-profile",
+        "hepta-hcsn-razr-edit1-gles",
+        "--expected-compute",
+        "gpu",
+        "--business-seconds",
+        "600"
+      ],
+      "executed_by_author": false,
+      "general_app_child_unavailable_fix_integrated": false,
+      "input_return_is_not_business_success": true,
+      "physical_display_fallback": false,
+      "release_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "release",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1"
+      ],
+      "review_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1",
+        "--business-seconds",
+        "600"
+      ],
+      "saved_observe_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1"
+      ],
+      "schema": "hepta023.root-jd-owned-display-recipe.v2",
+      "source_budget_id": "extended_10m_40r",
+      "source_controller_entry_mode": null,
+      "source_instruction_sha256": "1dba37358c36d0e7378950dfff3f87c6bac9526b120143074b310246b9336aeb",
+      "source_session": "/tmp/hepta-root021-final-e20-20261231/controller568766021-r2/controller/source/sessions/jd021-r2-a2",
+      "start_argv": "Exact current REVIEW_START output only, following whole-PNG/facts review. No hand-built or reused inspection.",
+      "target_user": 10,
+      "virtual_display_only": true,
+      "idle_capture_argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "capture",
+        "--session",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1",
+        "--idle-proof"
+      ],
+      "session": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/jd023-a1",
+      "create_must_not_be_retried": true,
+      "session_existed_when_recipe_checked": false,
+      "create_applicable_only_if_session_absent": true,
+      "current022_query_description_readback_and_exact_form_adapter_integrated": true
+    }
+  },
+  "schema": "hepta023.root-owned-virtual-display-recipe.v2",
+  "signed_apk_sha256": "b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816",
+  "source_evidence": {
+    "both_previous_controller_entry_mode": "ordinary_main_vd_v1",
+    "both_previous_task_budget": "extended_10m_40r",
+    "ctrip_previous_session": "ctrip021-r2-main-a1",
+    "notes_previous_session": "npu-notes020-a2"
+  },
+  "start_sequence": [
+    "Create once on original owned virtual display",
+    "Read current saved review facts and view the entire referenced PNG",
+    "Execute exactly the returned start_argv once; it performs one fresh capture, equality checks and original live runtime admission",
+    "If frame or facts changed, inspect the newly captured state and obtain a new review; never reuse or extend the old selection",
+    "Capture and observe the original attempt; input acceptance is not effect/goal verification",
+    "After original task idle/admission permits, release only the owned helper and verify absence"
+  ],
+  "version_code": 568766023,
+  "virtual_display_only": true,
+  "controller_binding": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/BINDING.json",
+    "bytes": 27960,
+    "sha256": "ab1c74e25127107acbc90e4f40ab2707229d4edcbbcd970e70ca52c1ef462472"
+  },
+  "controller_delivery": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/DELIVERY.json",
+    "bytes": 899,
+    "sha256": "f5f2ada1c584cb42ea83198aefde48e128ce9e7e10f8119f35cc461d07b770bb"
+  },
+  "parent_recipes": [
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ROOT-DEVICE-CLI-RECIPE-022.json",
+      "bytes": 10585,
+      "sha256": "72a027783730e1a84e6484fbb2c660d8de18359d987b50aca9f47d6ffec340a6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ROOT-JD-CLI-RECIPE-022.json",
+      "bytes": 2650,
+      "sha256": "3d57623d1811280a1b89b5893957d77f4524db8434bc7b2b73c9c2120a0384e6"
+    }
+  ],
+  "supersedes_invalid_recipe": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ROOT-DEVICE-CLI-RECIPE-023.json",
+    "bytes": 16863,
+    "sha256": "e575e4075dd2de767979fe7b7b1c3e95a3d9e2ffeaf8763ba30202d9c6ff77d2"
+  },
+  "invalid_recipe_was_not_executed_by_root": true,
+  "ctrip_new_owned_runtime_prepare_ms": 30000,
+  "all_previous_request_deadlines_and_leases_unchanged": true,
+  "required_visible_npu_readiness": "内置 HCSN 权重已核验 · 备忘录任务启动时核验 NPU · 无障碍已启用",
+  "runtime_readiness_is_not_inference_or_task_success": true,
+  "all_argv_source_pin_checks": [
+    {
+      "scenario": "ctrip_gpu_readonly",
+      "argv": "capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "ctrip_gpu_readonly",
+      "argv": "create_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "bytes": 6007,
+        "sha256": "8bdf1da8ab9459038f6e83c81e483a8197bd149d95cc650942e1ff635114c019"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "ctrip_gpu_readonly",
+      "argv": "release_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "ctrip_gpu_readonly",
+      "argv": "review_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "bytes": 13734,
+        "sha256": "4a0b11024ae471696462c341ebd8c73aef7f23e02ee9d329dafedd5d624fb638"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "ctrip_gpu_readonly",
+      "argv": "saved_observe_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "bytes": 5068,
+        "sha256": "cd4c137ead4a9380c41d293937ca7edbcc22eec70ed1f03bdef1f3e835d035dc"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "ctrip_gpu_readonly",
+      "argv": "idle_capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_gpu_save_and_reopen",
+      "argv": "capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_gpu_save_and_reopen",
+      "argv": "create_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "bytes": 6007,
+        "sha256": "8bdf1da8ab9459038f6e83c81e483a8197bd149d95cc650942e1ff635114c019"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_gpu_save_and_reopen",
+      "argv": "release_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_gpu_save_and_reopen",
+      "argv": "review_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "bytes": 13734,
+        "sha256": "4a0b11024ae471696462c341ebd8c73aef7f23e02ee9d329dafedd5d624fb638"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_gpu_save_and_reopen",
+      "argv": "saved_observe_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "bytes": 5068,
+        "sha256": "cd4c137ead4a9380c41d293937ca7edbcc22eec70ed1f03bdef1f3e835d035dc"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_gpu_save_and_reopen",
+      "argv": "idle_capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_npu_save_and_reopen",
+      "argv": "capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_npu_save_and_reopen",
+      "argv": "create_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "bytes": 6007,
+        "sha256": "8bdf1da8ab9459038f6e83c81e483a8197bd149d95cc650942e1ff635114c019"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_npu_save_and_reopen",
+      "argv": "release_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_npu_save_and_reopen",
+      "argv": "review_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "bytes": 13734,
+        "sha256": "4a0b11024ae471696462c341ebd8c73aef7f23e02ee9d329dafedd5d624fb638"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_npu_save_and_reopen",
+      "argv": "saved_observe_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "bytes": 5068,
+        "sha256": "cd4c137ead4a9380c41d293937ca7edbcc22eec70ed1f03bdef1f3e835d035dc"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "notes_npu_save_and_reopen",
+      "argv": "idle_capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "jd_gpu_readonly",
+      "argv": "capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "jd_gpu_readonly",
+      "argv": "create_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/CREATE_AND_REVIEW.py",
+        "bytes": 6007,
+        "sha256": "8bdf1da8ab9459038f6e83c81e483a8197bd149d95cc650942e1ff635114c019"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "jd_gpu_readonly",
+      "argv": "release_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "jd_gpu_readonly",
+      "argv": "review_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/REVIEW_START.py",
+        "bytes": 13734,
+        "sha256": "4a0b11024ae471696462c341ebd8c73aef7f23e02ee9d329dafedd5d624fb638"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "jd_gpu_readonly",
+      "argv": "saved_observe_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/OBSERVE.py",
+        "bytes": 5068,
+        "sha256": "cd4c137ead4a9380c41d293937ca7edbcc22eec70ed1f03bdef1f3e835d035dc"
+      },
+      "session_parent_verified": true
+    },
+    {
+      "scenario": "jd_gpu_readonly",
+      "argv": "idle_capture_argv",
+      "script": {
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/ordinary_task_driver.py",
+        "bytes": 414722,
+        "sha256": "dc723297eab24f37362f60a0635a8016283c8878b60e7a24e00248185a9f03b3"
+      },
+      "session_parent_verified": true
+    }
+  ]
+}

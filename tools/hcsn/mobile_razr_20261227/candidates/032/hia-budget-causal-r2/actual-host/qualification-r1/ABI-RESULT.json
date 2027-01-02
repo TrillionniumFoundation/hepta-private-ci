@@ -1,0 +1,265 @@
+{
+  "schema": "hepta.android.hia-budget-abi-host-tests.v1",
+  "passed": true,
+  "checks": 22,
+  "expected_refusals": 13,
+  "results": [
+    {
+      "name": "real return values 0,1,0",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "selected original budget IDs 5m,10m,5m",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "source change with same result has same selected budget",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "all executions bind actual Core hash",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "original owner does not change with program",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "no interpreter resources or effects introduced",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "actual argument influences actual return and budget",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "unsigned argument underflow",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "HIAProgramRejected",
+      "error": "E_HIA_INPUT: entry arguments are not exactly typed machine values"
+    },
+    {
+      "name": "unsigned argument overflow",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "HIAProgramRejected",
+      "error": "E_HIA_INPUT: entry arguments are not exactly typed machine values"
+    },
+    {
+      "name": "argument arity differs",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "HIAProgramRejected",
+      "error": "E_HIA_INPUT: unknown entry/wrong argument count"
+    },
+    {
+      "name": "bool is not unsigned argument",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "integer scalar arguments required"
+    },
+    {
+      "name": "out of candidate return index",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "HIA scalar result is outside the explicitly authorized budget candidates"
+    },
+    {
+      "name": "unsigned wrap result is not clamped to valid index",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "HIA scalar result is outside the explicitly authorized budget candidates"
+    },
+    {
+      "name": "no unauthorized budget above owner ceiling",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "candidate exceeds owner initial ceiling"
+    },
+    {
+      "name": "no duplicate candidate aliases",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "one or two distinct explicit budget candidates required"
+    },
+    {
+      "name": "foreign result ABI refused",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "explicit result ABI required"
+    },
+    {
+      "name": "claimed result cannot replace execution",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "exact scalar-budget request fields required"
+    },
+    {
+      "name": "effectful scalar rejected before interpretation",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "AndroidArm64ScalarRejected",
+      "error": "E_HIA_ANDROID_ARM64_SCALAR: function is outside the effect-free unsigned register scalar ABI"
+    },
+    {
+      "name": "one permitted candidate admits actual zero result",
+      "passed": true,
+      "expected_refusal": false
+    },
+    {
+      "name": "nonzero cannot escape singleton authorization",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "HIA scalar result is outside the explicitly authorized budget candidates"
+    },
+    {
+      "name": "invalid result publishes no typed candidate",
+      "passed": true,
+      "expected_refusal": true,
+      "error_class": "Rejected",
+      "error": "HIA scalar result is outside the explicitly authorized budget candidates"
+    },
+    {
+      "name": "no invalid result output directory",
+      "passed": true,
+      "expected_refusal": false
+    }
+  ],
+  "execution_kind": "original_hepta.hia_program_runtime.execute_program",
+  "executions": {
+    "A": {
+      "schema": "hepta.hia.program-execution.v1",
+      "status": "returned",
+      "program_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+      "function": "choose_budget",
+      "input_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+      "steps": 4,
+      "resources": {
+        "allocations": 0,
+        "frees": 0,
+        "allocation_attempts": 0,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "live_owners": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "loans_started": 0,
+        "loans_ended": 0,
+        "live_local_loans": 0,
+        "chains_created": 0,
+        "chains_consumed": 0,
+        "live_chains": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "live_chain_nodes": 0
+      },
+      "word_bits": 64,
+      "source_used": false,
+      "claims": {
+        "finite_core_execution": true,
+        "whole_language_soundness_proved": false,
+        "backend_refinement_proved": false
+      },
+      "values": [
+        0
+      ],
+      "result": 0
+    },
+    "B": {
+      "schema": "hepta.hia.program-execution.v1",
+      "status": "returned",
+      "program_sha256": "45125685a294d7b4fac0e38ef504c2e6edc2c17818df01600fcc74592aba9842",
+      "function": "choose_budget",
+      "input_sha256": "45125685a294d7b4fac0e38ef504c2e6edc2c17818df01600fcc74592aba9842",
+      "steps": 4,
+      "resources": {
+        "allocations": 0,
+        "frees": 0,
+        "allocation_attempts": 0,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "live_owners": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "loans_started": 0,
+        "loans_ended": 0,
+        "live_local_loans": 0,
+        "chains_created": 0,
+        "chains_consumed": 0,
+        "live_chains": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "live_chain_nodes": 0
+      },
+      "word_bits": 64,
+      "source_used": false,
+      "claims": {
+        "finite_core_execution": true,
+        "whole_language_soundness_proved": false,
+        "backend_refinement_proved": false
+      },
+      "values": [
+        1
+      ],
+      "result": 1
+    },
+    "C": {
+      "schema": "hepta.hia.program-execution.v1",
+      "status": "returned",
+      "program_sha256": "edb2aa533dd037f6185f43d3652fa8027e5039bac174ddb1124e9b765ccd4514",
+      "function": "choose_budget",
+      "input_sha256": "edb2aa533dd037f6185f43d3652fa8027e5039bac174ddb1124e9b765ccd4514",
+      "steps": 4,
+      "resources": {
+        "allocations": 0,
+        "frees": 0,
+        "allocation_attempts": 0,
+        "owners_created": 0,
+        "owners_dropped": 0,
+        "live_owners": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "loans_started": 0,
+        "loans_ended": 0,
+        "live_local_loans": 0,
+        "chains_created": 0,
+        "chains_consumed": 0,
+        "live_chains": 0,
+        "chain_nodes_created": 0,
+        "chain_nodes_dropped": 0,
+        "live_chain_nodes": 0
+      },
+      "word_bits": 64,
+      "source_used": false,
+      "claims": {
+        "finite_core_execution": true,
+        "whole_language_soundness_proved": false,
+        "backend_refinement_proved": false
+      },
+      "values": [
+        0
+      ],
+      "result": 0
+    }
+  },
+  "phone_calls": 0,
+  "model_inference": false,
+  "android_native_execution": false,
+  "task_dispatch": false
+}

@@ -1,0 +1,31 @@
+--- prior-reader/Mobi048ActualArchiveReplay.java
++++ final-reader/Mobi048ActualArchiveReplay.java
+@@ -92,7 +92,8 @@
+         int uid=((Number)manifest.get("uid")).intValue();String tx=(String)manifest.get("transaction_id");
+         byte[] active=store.read(RecoveryJournalTransaction.ACTIVE);
+         RecoveryJournalTransaction.Proof proof=RecoveryJournalTransaction.verifyReady(store,uid,tx,active);
+-        Map<String,Object> idle=StrictJson.object(text(active));
++        Map<String,Object> alternate=StrictJson.object(text(active));
++        Map<String,Object> idle=MobiMindContract.jsonObject(active);
+         Mobi048RecoveryContract.idle(idle,uid,proof);
+         byte[] history=store.read("session-acknowledgements/"+tx+"/HISTORICAL.json");
+         need(RecoveryJournalTransaction.sha(history).equals(idle.get("historical_evidence_sha256")),
+@@ -100,7 +101,7 @@
+         need(store.pendingChecks>0&&store.reads>0,"original verifier did not read closure");
+         Path expected=Paths.get((String)manifest.get("production_jar")).toRealPath();
+         for(Class<?> c:new Class<?>[]{RecoveryJournalTransaction.class,RecoveryQuiescence.class,
+-                Mobi048RecoveryContract.class,StrictJson.class}){
++                Mobi048RecoveryContract.class,MobiMindContract.class,StrictJson.class}){
+             Path origin=Paths.get(c.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
+             need(expected.equals(origin),"production class shadowed: "+c.getName());
+         }
+@@ -108,6 +109,9 @@
+             +"\"production_idle_predicate_executed\":true,\"production_archive_and_quiescence_chain_verified\":true,"
+             +"\"original_history_bytes_hash_verified\":true,\"old_native_cleanup\":\"unknown\","
+             +"\"historical_native_cleanup_verified_by_host\":false,\"phone_operations\":0,"
++            +"\"production_json_parser\":\"MobiMindContract.jsonObject\","
++            +"\"actual_idle_wall_number_type\":\""+idle.get("updated_wall_ms").getClass().getName()+"\","
++            +"\"prior_reader_wall_number_type\":\""+alternate.get("updated_wall_ms").getClass().getName()+"\","
+             +"\"store_write_methods_unavailable\":true,\"read_count\":"+store.reads
+             +",\"pending_inventory_checks\":"+store.pendingChecks+"}");
+     }

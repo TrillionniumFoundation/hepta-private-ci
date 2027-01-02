@@ -1,0 +1,29 @@
+{
+  "scope": "Unmodified genuine HIA product sources; compile closure only, no scalar evaluation, no stubs, no Android or phone execution",
+  "argv": [
+    "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+    "-m",
+    "jdk.compiler/com.sun.tools.javac.Main",
+    "--release",
+    "8",
+    "-encoding",
+    "UTF-8",
+    "-Xlint:all",
+    "-Werror",
+    "-proc:none",
+    "-implicit:none",
+    "-sourcepath",
+    "/tmp/hia-r5-independent-class-closure-r1/empty",
+    "-d",
+    "/tmp/hia-r5-independent-class-closure-r1/classes",
+    "/tmp/hia-r5-independent-source-audit/java/org/trillionnium/hepta/local/HiaScalarInterpreter.java",
+    "/tmp/hia-r5-independent-source-audit/java/org/trillionnium/hepta/local/HiaCompiledScalar.java",
+    "/tmp/hia-r5-independent-source-audit/java/org/trillionnium/hepta/local/HiaRequestIndexPolicy.java"
+  ],
+  "returncode": 2,
+  "stdout": "",
+  "stderr": "error: release version 8 not supported\nUsage: javac <options> <source files>\nuse --help for a list of possible options\n",
+  "classes": [],
+  "expected_subset_without_synthetic_access_marker": 5,
+  "actual_subset_class_count": 0
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.functional033.local-recipe-checks.v1",
+  "passed": true,
+  "stage": "SOURCE_ONLY_NOT_APK_QUALIFICATION",
+  "checks": [
+    "source preparation does not claim APK execution",
+    "exact source product033_contract.py",
+    "exact source package033.py",
+    "exact source SelectedHistoryScopeBytecodeAudit033.java",
+    "exact source verify_package033.py",
+    "exact source sign_hcsn_candidate033.py",
+    "exact source prepare_signing033.py",
+    "exact source product032_contract.py",
+    "exact source package032.py",
+    "exact source verify_package032.py",
+    "exact source ReadonlyLifecycleBytecodeAudit032.java",
+    "exact source prepare_signing032.py",
+    "exact source sign_hcsn_candidate032.py",
+    "033 candidate is separately bound to actual032 parent",
+    "one class delta cannot replace the fifteen032 lifecycle classes",
+    "two exact old methods and one private helper declared",
+    "actual032 manifest pinned",
+    "only the two version literals change in the exact parent manifest",
+    "compiled manifest parser preserves android: form",
+    "compiled manifest parser preserves http://schemas.android.com/apk/res/android: form",
+    "original D8 command, dependency exclusion and partition gate are byte-identical",
+    "independent recorded-command validator only updates the exact parent APK reference",
+    "original JSON support exclusion date is unchanged",
+    "all original signing helpers, sandbox and credential handling remain byte-identical",
+    "all signer certificate, key, weight, loader and tool-root constants unchanged",
+    "original isolated tool runner and output bounds unchanged",
+    "same certificate lineage retained",
+    "all prepared Python sources parse without importing toolchain or signer entrypoints"
+  ],
+  "check_count": 28,
+  "expected_refusals": [
+    "wrong parent version code rejected",
+    "wrong parent version name rejected",
+    "duplicate version attribute rejected",
+    "compiled manifest missing version rejected"
+  ],
+  "expected_refusal_count": 4,
+  "source_preparation": {
+    "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/SOURCE-PREPARATION.json",
+    "bytes": 15551,
+    "sha256": "50e5f6abb934614073877e86bf761edd58eaede19fbe9aa1c379c3ac9c4d33be"
+  },
+  "checker": {
+    "path": "/tmp/hepta-razr-d1b5e200-work/calculator033_recovery_r1/product033-r2/check_recipe033.py",
+    "bytes": 7966,
+    "sha256": "c35e86964bab699cd876344bbde545046bc4647c3664cd50075cec8c7b6b38be"
+  },
+  "proposed_manifest": {
+    "bytes": 4894,
+    "sha256": "24bfac40c3a1282f73bb2430a361b173ae43e991f6377809274fe8f07901bf27"
+  },
+  "original_parent_archive_sha256": "1d3896b33da01f57aac3d16b5a77f7bd354ec496603939531b04df03ca969c73",
+  "host_calls": 0,
+  "phone_operations": 0,
+  "apk_built": false,
+  "apk_signed": false,
+  "private_key_or_credentials_read": false,
+  "actual_java_regression_rerun": false,
+  "unknown_host_job_replayed": false,
+  "limitations": [
+    "The exact032 full JAR, signed APK and original Android/JDK toolchain remain HOST dependencies.",
+    "The pinned033 production donor and full59-file source archive are known HOST artifacts, not locally recovered binaries.",
+    "Final nested Baseline/CleanupHistory bytecode audit job1a2d49df07a-5600-4048 is UNKNOWN and has not been replayed."
+  ]
+}

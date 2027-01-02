@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/lib/android-sdk/platform-tools/adb",
+    "-H",
+    "127.0.0.1",
+    "-P",
+    "5037",
+    "-s",
+    "192.168.0.3:45001",
+    "shell",
+    "-T",
+    "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec run-as org.trillionnium.hepta.local su -c 'set -eu; [ \"$(id -u)\" = 0 ]; [ ! -L /data/local/tmp/hepta-calculator032-dormant3875-7981e29f-r3/probe.dex ]; [ \"$(sha256sum /data/local/tmp/hepta-calculator032-dormant3875-7981e29f-r3/probe.dex | cut -d \" \" -f 1)\" = 0c7c6fef948b36fd3306acffdc08057b5883f5c766566892722c381ac87cb452 ]; unset LD_PRELOAD LD_AUDIT LD_LIBRARY_PATH; export CLASSPATH=/data/local/tmp/hepta-calculator032-dormant3875-7981e29f-r3/probe.dex; exec app_process /system/bin org.trillionnium.hepta.tools.FixedRecent3875 --remove-fixed3875-once --deadline-elapsed-ms 987921520 --artifact-sha256 0c7c6fef948b36fd3306acffdc08057b5883f5c766566892722c381ac87cb452 --admission-sha256 937389d7e03629a6a8ed31250b15cf8980d4a5ae2aa7df958d3a764fb6a4edba'"
+  ],
+  "exit_code": 0,
+  "host_started_monotonic": 101022.943896439,
+  "host_finished_monotonic": 101023.285309674,
+  "automatic_retry": false
+}

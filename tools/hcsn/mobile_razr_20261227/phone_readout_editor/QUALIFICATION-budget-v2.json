@@ -1,0 +1,108 @@
+{
+  "actual_f32_norm_checked": true,
+  "budget_basis": "L2 norm of all 1988 raw F32 candidate-minus-original readback values",
+  "business_adoption_allowed": false,
+  "canonical_path": "tools/hcsn/mobile_razr_20261227/phone_readout_editor",
+  "checked_result_schema": "hepta.phone-stem.checked-host-edit.v2",
+  "cli_result_schema": "hepta.phone-stem.frozen-edit-cli.v2",
+  "dependency_lock": "numpy==2.4.1",
+  "device_validated": false,
+  "duplicate_json_keys_rejected": true,
+  "duplicate_test_ids": false,
+  "exact_boundary_allowed": true,
+  "files": [
+    {
+      "bytes": 6607,
+      "path": "README.zh.md",
+      "sha256": "f33e95437c2b016d4d8a1af83cdf10dd69534971693d268ba2436b281447734c"
+    },
+    {
+      "bytes": 5410,
+      "path": "qualification/stored-budget-v2.json",
+      "sha256": "339ec7ca34e8fcd88dc007089888fd56982d0639a813f475f6e0b04c6ddfec96"
+    },
+    {
+      "bytes": 4076,
+      "path": "qualification/stored-budget-v2.tests.txt",
+      "sha256": "6720f9328be07473d900adf7f8ce8ea093e19048823520913a3c1435b3a7605f"
+    },
+    {
+      "bytes": 1953,
+      "path": "qualify_budget.py",
+      "sha256": "7992806e85f2a4c5f8b62cc02223064b525d5ad471a39f50d667cb0f4f63bfc2"
+    },
+    {
+      "bytes": 13,
+      "path": "requirements.txt",
+      "sha256": "223e707367991159ca079d2ba375cc2bb7b0eae8e8be7ed837b76b0985ec5182"
+    },
+    {
+      "bytes": 6638,
+      "path": "source/checked_edit.py",
+      "sha256": "a4ca599fe6787edd116256ad67a7a6b5918706d290c669d8070682ffcd794824"
+    },
+    {
+      "bytes": 12248,
+      "path": "source/masked_readout.py",
+      "sha256": "39919c5be52324cc6e77d387b05cebf3f2bed6bf9b7ea7646b2972c3e6e87f0c"
+    },
+    {
+      "bytes": 6436,
+      "path": "tests/test_cli.py",
+      "sha256": "107713b326b3ed499ecd47e09f58e112148124adc0512f1e98e1bbbe33e48d03"
+    },
+    {
+      "bytes": 8186,
+      "path": "tests/test_multi_example_edit.py",
+      "sha256": "695db599b10f007c49d67572795881ea749e0d0a9cf92dfb6f4dab34fd0197e2"
+    },
+    {
+      "bytes": 3466,
+      "path": "tests/test_stored_budget.py",
+      "sha256": "5a68b6c0368f1338e6ad9b841b18327347ffc70eec0e050922b07b8808ad2d0a"
+    },
+    {
+      "bytes": 6289,
+      "path": "tools/propose_edit.py",
+      "sha256": "3127afa524a048a64706f48428b810c8354a64c88550284f8ee821f7f53ed555"
+    }
+  ],
+  "finite_f32_checked": true,
+  "fixture_kind": "authored synthetic numerical examples; no real mobile episodes",
+  "frozen_one_two_target_numerics_unchanged": true,
+  "frozen_r2_source": {
+    "bytes": 9712,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/candidates/020/renewal_phone_readout/masked-readout-r2/source/masked_readout.py",
+    "sha256": "b5d39e3aaeebc5773789fd036afefdd6e73903ffd1d5b5806a233b0fe7575792"
+  },
+  "heldout_episode_and_action_gates_preserved": true,
+  "latest_main_review_ref": "704586985798ce8d989f6f45a8a1e1dfe78b6246",
+  "numpy": "2.4.1",
+  "old_qualification_preserved": true,
+  "old_qualification_sha256": "96042f20ace96246f52c5911a73a993d28ccc1d8ccf3144c3f352796e947fc8a",
+  "original_unchanged_head_and_receipt_protection_preserved": true,
+  "over_budget_rejection": "STORED_UPDATE_NORM_EXCEEDED",
+  "passed": true,
+  "phone_operations": 0,
+  "production_source_commit": "2f047925b7ca40da8a64f6ca644496f5241974be",
+  "python": "3.14.4",
+  "real_training_episodes_added": 0,
+  "rejected_cli_candidate_written": false,
+  "rejected_selected_bytes": "exact original bytes",
+  "request_schema": "hepta.phone-stem.frozen-edit-request.v2",
+  "required_budget": "max_stored_update_norm: finite numeric >0; no implicit default",
+  "schema": "hepta.phone-readout-editor.stored-budget-host-qualification.v1",
+  "skipped_tests": 0,
+  "test_command": "OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tests -v",
+  "test_groups": {
+    "actual_cli_processes": 10,
+    "numerical_and_proposal": 17
+  },
+  "test_result": {
+    "bytes": 5410,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/phone-readout-editor-budget-r1/phone_readout_editor/qualification/stored-budget-v2.json",
+    "sha256": "339ec7ca34e8fcd88dc007089888fd56982d0639a813f475f6e0b04c6ddfec96"
+  },
+  "tests": 27,
+  "unchanged_solver_sha256": "39919c5be52324cc6e77d387b05cebf3f2bed6bf9b7ea7646b2972c3e6e87f0c"
+}
