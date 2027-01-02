@@ -1,10 +1,10 @@
 {
   "schema": "hepta.native-workflow.compute-protocol.v1",
-  "phase": "source_only_pending_review",
+  "phase": "source_only_remaining_normal_case",
   "executions": 0,
   "native_source_commit": "7611b894a564bd1c969460907e9b769b29ec61fc",
   "compute_source_commit": "65494c1cde3f7cdcb6403f80277c732627088b55",
-  "test_names": ["test_native_handoff", "test_native_future_start_fenced"],
+  "test_names": ["test_native_handoff"],
   "runtime_python_major_minor": [3, 12],
   "numpy_version": "2.3.5",
   "limits": {
@@ -37,35 +37,21 @@
       "remaining": 9,
       "completed_stages": 2,
       "program_injections": 0
-    },
-    {
-      "name": "test_native_future_start_fenced",
-      "reservation_sequence": [1, 3, 2],
-      "reserved_total": 6,
-      "operations": 3,
-      "actual_program": 3,
-      "actual_point_axes": 2,
-      "remaining": 14,
-      "completed_stages": 0,
-      "program_injections": 1,
-      "closed_refusals": 2
     }
   ],
   "expected_actual_ffi_returns": {
-    "program": 9,
-    "point": 6
+    "program": 6,
+    "point": 4
   },
-  "expected_total_reserved": 17,
-  "expected_total_operations": 8,
-  "expected_injected_before_ffi": 1,
+  "expected_total_reserved": 11,
+  "expected_total_operations": 5,
+  "expected_injected_before_ffi": 0,
   "invariants": [
     "Every actual FFI entry observes an already committed, matching pending reservation through a fresh SQLite connection.",
-    "Program and Point wrappers invoke the original ctypes entries; the future-start injection is recorded before FFI and is not counted as a native call.",
-    "Verified feedback returns from the first actual Program before the declared future-start failure.",
-    "A failed consumer retains the exact previous public pending proposal and no new completion; valid repeated feedback and observe invoke no native entry.",
-    "The failed run retains unused quota; refusal is caused by the closed consumer rather than quota exhaustion.",
+    "Program and Point wrappers invoke the original ctypes entries; only the normal case is selected.",
     "Reservations are upper bounds and never actual-call measurements; no unused or failed reservation is refunded.",
-    "Ledger SQLite originals, full call traces, raw stdout/stderr and before/after source and input identities are retained."
+    "Ledger SQLite originals, full call traces, raw stdout/stderr and before/after source and input identities are retained.",
+    "The prior failed test assertion does not refund its original ledger; this validation uses a separate fresh fixture and does not restore a Workflow."
   ],
   "scope": {
     "original_nine_case_workflow_rerun": false,
@@ -77,8 +63,30 @@
     "gpu_used": false,
     "cross_process_workflow_recovery": false,
     "device_postcondition_authority": false,
-    "feedback_truth": "Two declared finite host fixtures; not actual device feedback.",
+    "feedback_truth": "One declared finite two-stage host fixture; not actual device feedback.",
     "output_authority": "No dispatch authority is granted by a Workflow proposal.",
-    "actual_cost_scope": "Program FFI entries and individual Point axis entries, excluding wall-clock or kernel-internal instruction accounting."
+    "actual_cost_scope": "Program FFI entries and individual Point axis entries, excluding wall-clock or kernel-internal instruction accounting.",
+    "already_passed_fault_case_reexecuted": false
+  },
+  "prior_attempt": {
+    "run_id": 53268591017,
+    "attempt": 1,
+    "source_head": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "tests": 2,
+    "passed": 1,
+    "failed": 1,
+    "actual_program": 5,
+    "actual_point_axes": 4,
+    "reserved": 10,
+    "artifact_sha256": "238d828c439eecb68c26703427b90168df278bb12fd7daddaa91f53f4498e22c",
+    "retained_passed_case": "test_native_future_start_fenced",
+    "passed_case_reexecuted": false
+  },
+  "point_expectation": {
+    "parent_model_sha256": "7c6a98def835452c386aa1edec91a5fe6e82d9e9dee20ba5a30abb35e01e471d",
+    "bounds": [10, 20, 91, 93],
+    "binary64_le": "000000ba991932400000803a33f34440",
+    "derivation_receipt_sha256": "c35380c8a4960417157339e3037bcea7a966e7ba0b677309cf8e3ef68435408d",
+    "method": "Independent Fraction arithmetic on original F32 words; no model or native calls; no observed output as input."
   }
 }

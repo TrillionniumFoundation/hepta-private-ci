@@ -1,78 +1,85 @@
 {
-  "base_commit": "7611b894a564bd1c969460907e9b769b29ec61fc",
-  "expected_before": "f4b0be763390e7db7b066b75e85a13afbf5b29df",
+  "base_commit": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+  "expectation_derivation": {
+    "model_calls": 0,
+    "native_calls": 0,
+    "observed_native_output_used_as_input": false,
+    "receipt": {
+      "bytes": 2630,
+      "sha256": "c35380c8a4960417157339e3037bcea7a966e7ba0b677309cf8e3ef68435408d"
+    },
+    "source_sha256": "4cfecde846b4c40a37ba836a983b1da7825ce91bd9137833b7001213d9d9d164"
+  },
+  "expected_before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
   "expected_pr": 8951,
-  "native_entries_executed": 0,
-  "old_qualification_reruns": 0,
-  "phase": "source_only",
-  "required_overlay_commit": "65494c1cde3f7cdcb6403f80277c732627088b55",
-  "schema": "hepta.native-workflow.compute-source-ready.v1",
-  "scientific_executions": 0,
-  "scope": "This object chain adds only the new gate; the actual integration must contain every exact file in SOURCE_LOCK.json. No references are changed.",
+  "native_entries_this_revision": 0,
+  "phase": "source_only_normal_case_retry",
+  "prior_attempt_result": {
+    "actual_point_axes": 4,
+    "actual_program": 5,
+    "failed": 1,
+    "passed": 1,
+    "reserved": 10,
+    "tests": 2
+  },
+  "prior_attempt_run": 53268591017,
+  "production_sources_changed": 0,
+  "repair_preparation": {
+    "bytes": 8521,
+    "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/expectation_repair_v2/repair_preparation.tar.gz",
+    "sha256": "7dfb8a9c687c8e3af9aa51b4094313df55a867ffd9121ec82363770b2cbb2dd2"
+  },
+  "retained_passed_case_not_reexecuted": "test_native_future_start_fenced",
+  "runtime_files_unchanged": 17,
+  "schema": "hepta.native-workflow.compute-source-ready.v2",
+  "scientific_executions_this_revision": 0,
+  "scope": "Only the failed normal qualification case is retried in a fresh test fixture. The prior ledger is not reset, resumed or refunded.",
+  "selected_tests": [
+    "test_native_handoff"
+  ],
   "source_files": [
     {
-      "bytes": 2911,
-      "git_blob": "a92343dc588d652586f604231a46358032f482ee",
+      "bytes": 2894,
+      "git_blob": "15843ba03c871cdc2352c82faaf24d7e790dba39",
       "lines": 61,
       "path": ".github/workflows/hcsn-workflow-native-compute.yml",
-      "sha256": "ea52782111494d71b3be880f6a874f602f8aac812f667410672adc45571c8909"
+      "sha256": "4fc288fda53cf1a90469c838d5012bd8efd0b53ae5beaf148cd39489a2dfed0e"
     },
     {
-      "bytes": 3152,
-      "git_blob": "82d734f522fd225aded8d955242deed5a88e717b",
-      "lines": 84,
+      "bytes": 3473,
+      "git_blob": "2fdf8bd81f50d6db4412e5b55f3e69904f5c53c4",
+      "lines": 92,
       "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/PROTOCOL.json",
-      "sha256": "e0330f97d1ea9336d9da138bccd5c8e011561a2db0cc0acd35ea0e0f413f81fe"
+      "sha256": "37c62f22f635134444e42411d0839c1170afb560b3566dc403307a911ef08333"
     },
     {
-      "bytes": 4669,
-      "git_blob": "c6e36b0cbb5096b5a79e5d279b409d6ac32633b0",
-      "lines": 38,
+      "bytes": 3390,
+      "git_blob": "d869d19020f8358f9d9ce8d917a19651f00598e4",
+      "lines": 40,
       "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/README_ZH.md",
-      "sha256": "d4f0214879c6ea8923ab7476617630f6a255e989367d37550d581650c0c62a4a"
+      "sha256": "a85345cd57731f429b4e7adb7e0bfbe9d8ddfbc49c4da1823c389b4986ff8056"
     },
     {
-      "bytes": 12520,
-      "git_blob": "d600113e99d5d1d9da9bdd0b2563a4dc7e082602",
-      "lines": 264,
+      "bytes": 13233,
+      "git_blob": "9cc7abb8ebcbd82bb1b982b90740857f0d3f65d9",
+      "lines": 280,
       "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/SOURCE_LOCK.json",
-      "sha256": "ee41bca09b6ad9da0267592b616992c322ab336b1231207e1b57ce35594aac24"
+      "sha256": "2b09fa0408cced799b3fe32cfa3fe4ba5838627b5d8894141edca16c5d46f11d"
     },
     {
-      "bytes": 17608,
-      "git_blob": "039d74949907cb60a62d857c89f11702209073e6",
-      "lines": 474,
+      "bytes": 17842,
+      "git_blob": "1ac9202c419d4e472a250a8d6004437d7b0562eb",
+      "lines": 479,
       "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/qualify.py",
-      "sha256": "9ee941a1271dc9e03d29c298adf96cedd3823e3758201ff75e95496a2c198c01"
+      "sha256": "e48d1e3de0ccd1be1389a25eeebf4375dd520a382bf2200bb4d90d15e76e7fea"
     },
     {
-      "bytes": 9599,
-      "git_blob": "93b867fad9c27b8b48beb0f0732e5953c4e465e0",
-      "lines": 232,
+      "bytes": 9630,
+      "git_blob": "05af8570349d5e9fd51d83c5a5eaf589315b5de3",
+      "lines": 234,
       "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/run.py",
-      "sha256": "1f16f3e704498dbdfe4e11838c0febf68bce002862b1877384b2444dff856159"
+      "sha256": "0b5404019b425af411ba1e3cb4d4349c6e527fda86729e45610c7cdf58273887"
     }
   ],
-  "source_preparation_archive": {
-    "bytes": 13432,
-    "contents": "Original authored bytes, exact locked formatter commands, complete stdout/stderr and before/after identities. No scientific execution.",
-    "git_blob": "60e46544033437d34906cb5f65cc32036c1ac82f",
-    "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/source_preparation.tar.gz",
-    "sha256": "ae36d3ff60a3cc850bde05a66bf9e048e0cb957049b42fd189728e6b052abe57"
-  },
-  "static_parse": [
-    {
-      "future_imports": 0,
-      "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/run.py",
-      "test_names": []
-    },
-    {
-      "future_imports": 0,
-      "path": "research/hcsn/stem_weight_programming_20270101/native_compute_v1/qualify.py",
-      "test_names": [
-        "test_native_handoff",
-        "test_native_future_start_fenced"
-      ]
-    }
-  ]
+  "weights_changed": false
 }

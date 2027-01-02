@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.native-compute.main-integration-input-review.v1",
+  "normal_candidate": "d8c1052ecc9f7d1c153e85e883b30830ec2f25a3",
+  "ours_before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+  "main_delta_base": "9d4a7524815ae7bf734bd77dde6b6b1d0745d0fa",
+  "main_fixed_head": "431cbc500503849e9381e8a0124ac50b011de7fa",
+  "complete_main_delta_file_count": 91,
+  "repository_lock_count": 27,
+  "runtime_count": 17,
+  "main_delta_repository_intersection": [],
+  "main_delta_runtime_intersection": [],
+  "transitive_materializer_repository_inputs": [
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/SOURCE_LOCK.json",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/ROOT_ADMISSION.json",
+    "research/hcsn/stem_weight_programming_20270101/evidence/HCSN_Weight_Programming_20270101.tar.xz",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/first_run_53255456284/point-native-qualification-53255456284-1.zip",
+    "research/hcsn/stem_weight_programming_20270101/trace_repair_r2/candidate_attempt1/PARENT.model.json",
+    "research/hcsn/stem_weight_programming_20270101/trace_repair_r2/candidate_attempt1/CANDIDATE.model.json",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/PROTOCOL_ZH.md",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/qualify_session.py",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/run_session.py"
+  ],
+  "main_delta_materializer_intersection": [],
+  "required_normal_source_rebindings": [],
+  "source_lock_sha256": "2b09fa0408cced799b3fe32cfa3fe4ba5838627b5d8894141edca16c5d46f11d",
+  "retained_20_repository_inputs_from_first_real_gate": [
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/prepare_hosted.py",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/WORKFLOW_SOURCE_LOCK.json",
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/run_workflow.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/__init__.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/budget_types.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/durable_owner.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/durable_state_v1/shared_budget.py",
+    "tools/hcsn/foundation_20261227/__init__.py",
+    "tools/hcsn/foundation_20261227/editor.py",
+    "tools/hcsn/program_cell_20261231/compiler.py",
+    "tools/hcsn/program_cell_20261231/numeric.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_integer.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_point.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_point_build.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/objects.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/policy.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/session.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/test_workflow_compute.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/workflow_compute.py",
+    "tools/hcsn/program_cell_20261231/object_tasks/workflow_owner.py"
+  ],
+  "seven_corrective_controls_already_bound_at_d8c": [
+    ".github/workflows/hcsn-workflow-native-compute.yml",
+    "research/hcsn/stem_weight_programming_20270101/native_compute_v1/PROTOCOL.json",
+    "research/hcsn/stem_weight_programming_20270101/native_compute_v1/README_ZH.md",
+    "research/hcsn/stem_weight_programming_20270101/native_compute_v1/expectation_repair_v2/POINT_EXPECTATION.json",
+    "research/hcsn/stem_weight_programming_20270101/native_compute_v1/expectation_repair_v2/derive_point_expectation.py",
+    "research/hcsn/stem_weight_programming_20270101/native_compute_v1/qualify.py",
+    "research/hcsn/stem_weight_programming_20270101/native_compute_v1/run.py"
+  ],
+  "retained_runtime_origin_commits": [
+    "65494c1cde3f7cdcb6403f80277c732627088b55",
+    "7611b894a564bd1c969460907e9b769b29ec61fc"
+  ],
+  "unchanged_prepared_input_counts": {
+    "legacy": 23,
+    "point": 22
+  },
+  "source_lock_is_self_excluded": true,
+  "actual_head_is_dynamic_workflow_input": true,
+  "normal_workflow_guard_before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+  "manual_merge_domains_outside_lock": [
+    "codex-rs/hepta-neuron/src/cell_kernel.rs",
+    "codex-rs/utils/hia-native/build.rs",
+    "hia/cargo_owned_object.rs",
+    "hia/consumer_manifest.py"
+  ],
+  "scope": "Static integration review at fixed main431. Current root HIA/Rust production is not rebuilt or executed by this gate: original Program and Point images remain the selected products. Preserve all d8c controls and the 20 retained inputs unchanged; verify actual aggregate head before execution.",
+  "new_qualification_executions": 0,
+  "new_native_or_model_calls": 0,
+  "refs_changed": false
+}

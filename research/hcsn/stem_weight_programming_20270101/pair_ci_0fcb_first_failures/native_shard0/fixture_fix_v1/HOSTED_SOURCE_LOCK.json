@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.drain.fixture.hosted-source.v1",
+  "status": "frozen_source_only",
+  "fixture_commit": "1298ce9a34cd4813870a5fef77beba17be4309d2",
+  "base_main": "3a17a043393dd6f9612f8a1f7d9f85effc7ec86b",
+  "original_failure_commit": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "original_failure_run": 53258592775,
+  "original_failure_job": 164935116811,
+  "original_evidence_commit": "b7ad9a40ca78e1c07017ab4cf2747f00828b4e7a",
+  "workflow": {
+    "path": ".github/workflows/hepta-drain-fixture-recheck.yml",
+    "bytes": 8669,
+    "lines": 183,
+    "sha256": "5df25fd6b8e633b9d8378b6b56e58fae11f98c487cb95e6ad620488851f3b60a",
+    "git_blob": "9608d1f64828e3b5867b0b57a8ee733fb801c146"
+  },
+  "fixture": {
+    "bytes": 25405,
+    "sha256": "3737660246ad4f1475d5f19a51ea17d43eb755496b0dc8863394ce763cd31398",
+    "git_blob": "b5283ae585aee12315a78c927b7db67d2cfc89b9"
+  },
+  "fixture_path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+  "event": {
+    "type": "pull_request",
+    "action": "synchronize",
+    "number": 8951,
+    "before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "run_attempt": 1,
+    "source": "actual event head, checked clean before and after"
+  },
+  "command": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "--lib",
+    "--retries",
+    "0",
+    "--no-tests",
+    "fail",
+    "-E",
+    "test(=owner_service::tests::owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen)"
+  ],
+  "expected_passed_tests": 1,
+  "expected_failed_tests": 0,
+  "scope": "default-feature package unit test; not the old feature-unified workspace shard",
+  "old_passed_tests_not_requested": 23340,
+  "reused_sources": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "git_blob": "ade68b778448f5c2cb92abcdd1deb803bf10405c"
+    },
+    {
+      "path": "justfile",
+      "git_blob": "619dd8663edee70e2511edbaddcee80ebd811145"
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "d6c66d5de62b45279bd88ba1f58b4fcdf6e7ef9d"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "git_blob": "96ebcbadd2172c31acd047ed8c2b092ffb4c8b79"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "git_blob": "0bab9bc08e49f2a2b8f594c16fb49f1a8669a51f"
+    },
+    {
+      "path": ".prettierrc.toml",
+      "git_blob": "4c58c583e5fa327928190f625a1095a9c4d9e72f"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "3301f32b2b426f1e8355c66e3bcfcac044c5e57a"
+    }
+  ],
+  "static_precheck": "Prettier 3.5.3 (zero diff), YAML BaseLoader, five bash -n blocks, two inline Python ASTs; job.env has no runner context",
+  "rust_compiler_or_tests": 0,
+  "models_or_device_tasks": 0,
+  "ref_moved": false,
+  "fixture_concurrent_changes_policy": "retain current main; any changed complete fixture source requires review and a new hash freeze, never overwrite concurrent changes",
+  "large_blob_allowlist_modified": false,
+  "superseded_source_only_commit": "487c7487681ad9338968e7bd3773b7f475c35d1d",
+  "entry_correction": "Set CARGO_TARGET_DIR and DRAIN_EVIDENCE in the first bash step via GITHUB_ENV from RUNNER_TEMP; no runner context in job.env"
+}

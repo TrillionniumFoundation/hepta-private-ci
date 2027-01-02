@@ -1,4 +1,4 @@
-"""Execute only the two frozen native/compute cases, once, with original inputs."""
+"""Recheck only the failed normal native/compute case with original inputs."""
 
 import argparse
 import hashlib
@@ -174,20 +174,22 @@ def main():
         process = h.execute(command, qualification)
         report["process"] = process
         if process.get("exit_code") != 0 or process.get("timed_out"):
-            raise ValueError("the two-case process did not complete successfully")
+            raise ValueError("the normal-case process did not complete successfully")
         result = json.loads((qualification / "RESULT.json").read_bytes())
         if (
             result["success"] is not True
-            or result["tests"] != 2
+            or result["tests"] != 1
             or result["failures"]
             or result["errors"]
             or result["skipped"]
             or result["actual_ffi_returns"] != protocol["expected_actual_ffi_returns"]
         ):
-            raise ValueError("actual two-case result differs from the frozen contract")
+            raise ValueError(
+                "actual normal-case result differs from the frozen contract"
+            )
         report.update(
             status="passed",
-            actual_tests=2,
+            actual_tests=1,
             source_head=before["head"],
             actual_ffi_returns=result["actual_ffi_returns"],
         )
