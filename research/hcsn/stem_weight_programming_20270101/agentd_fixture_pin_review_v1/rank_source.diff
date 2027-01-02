@@ -1,0 +1,20 @@
+--- rank_before.rs
++++ rank_after.rs
+@@ -55,16 +55,17 @@
+ #[path = "native_same_domain_rank_loop_cold.rs"]
+ mod cold;
+ #[path = "native_capture_effect.rs"]
+ mod effect;
+ #[path = "native_capture_observer_endpoint.rs"]
+ mod endpoint;
+ #[path = "native_same_domain_rank_loop_evaluation.rs"]
+ mod evaluation;
++use codex_hepta_agentd as rank_product;
+ #[path = "native_capture_ranker_evaluation_owner.rs"]
+ mod evaluation_owners;
+ #[path = "native_capture_driver_host.rs"]
+ mod host;
+ #[path = "native_objective_product_evaluation.rs"]
+ mod objective_evaluation;
+ #[path = "native_objective_product_inputs.rs"]
+ mod objective_inputs;

@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.hia-cfg-route.stage-a.v1",
+  "base_commit": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "status": "source_only_pending_independent_review",
+  "files": [
+    {
+      "path": "hia/consumer_manifest.py",
+      "before": "c166710fd3296f3238a6f8bd499b26166d84c2b4",
+      "after": "46849d1500899cc6f76cfdaa6a205d2a61acd1dc"
+    },
+    {
+      "path": "hia/tests/test_consumer_manifest_routes.py",
+      "before": "bfd8372b71b94d9ec345f3742e237b7c367ba966",
+      "after": "80336ef8f29c2287118d3d03dc976ea138494576"
+    },
+    {
+      "path": "hia/tests/test_gaussian_pairwise_registration.py",
+      "before": "8446ad152f9f60b081958c4884f9b1a0dd213b23",
+      "after": "64d0aaee92fba23df30639f6718b1dabe0aae1f1"
+    },
+    {
+      "path": "hia/tests/test_gaussian_cfg_route.py",
+      "before": null,
+      "after": "95d8314e4b6d3280db4b33b6b2770f80dd02e361"
+    }
+  ],
+  "protected": {
+    "build_rs_git_blob": "63ac0a85988b72f34306eb5b92348e781801d2e3",
+    "target_provenance_git_blob": "b91f13e275c120e6731acce997d251f32f06f8ba"
+  },
+  "new_tests": {
+    "methods": 3,
+    "route_mutations": 11,
+    "execution": "not_run",
+    "integrated_entry": "hia/tests/test_consumer_manifest_routes.py"
+  },
+  "first_failure": {
+    "run": 53258592725,
+    "attempt": 1,
+    "head": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+    "jobs": [
+      {
+        "id": 164932150083,
+        "name": "consumer-native",
+        "tests": 57,
+        "errors": 2,
+        "log_blob": "844f5372c61e2ca6eae7401457164c3a1a41eb12"
+      },
+      {
+        "id": 164932150471,
+        "name": "consumer-default",
+        "tests": 57,
+        "errors": 2,
+        "log_blob": "5862aa910e93d8bba3c00aa365279f899e2558d4"
+      }
+    ]
+  },
+  "remaining": "The exact Gaussian/Phase/Memory historical source bindings must receive a separately reviewed complete current-source inverse. This stage alone is not a whole-gate repair or a passing qualification."
+}

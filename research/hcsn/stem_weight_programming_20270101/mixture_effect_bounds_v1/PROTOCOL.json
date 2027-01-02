@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.mixture-effect-protocol.v1",
+  "phase": "frozen_before_first_execution",
+  "model_constructions": 0,
+  "forward_calls": 0,
+  "input_identity": {
+    "bytes": 4239,
+    "sha256": "3553441c10600ea9fe7e5a30d6ceaf468fa0ec8c1f07c6010c728cdcff79d71b"
+  },
+  "source_files": [
+    "mixture_effects.py",
+    "qualify.py",
+    "INPUTS.json",
+    "PROTOCOL.json",
+    "THEORY_ZH.md",
+    "materialize_inputs.py"
+  ],
+  "vertex_profiles": {
+    "old": [
+      0.25,
+      0.75
+    ],
+    "children": {
+      "balanced": [
+        0.375,
+        0.625
+      ],
+      "mass_residual": [
+        0.2500000000002274,
+        0.75
+      ],
+      "unchanged": [
+        0.25,
+        0.75
+      ]
+    }
+  },
+  "vertex_rows": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      -2,
+      0.5,
+      -0.25
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "expected_vertex_row_checks": 2304,
+  "actual_memory_intervals": {
+    "balanced_transfer": [
+      -0.001953125,
+      0.001953125
+    ],
+    "normalization_residual": [
+      0,
+      4.547473508864641e-13
+    ]
+  },
+  "qualification": "stdlib exact Fraction enumeration and retained original-model evidence readback only",
+  "runtime_box": "exact rationals of the original Python binary64 comparison endpoints -1e-12 and 1+1e-12",
+  "source_owner_unchanged": "2004907ad3f061f9613e60d1edf00ca3111845e4",
+  "limitations": [
+    "state box includes states not demonstrated reachable from a common history",
+    "exact real algebra does not certify floating-point rounding or closed-loop task outcomes"
+  ]
+}
+

@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.mixture-state-transport.protocol.v1",
+  "source_commit": "2004907ad3f061f9613e60d1edf00ca3111845e4",
+  "model_source_blob": "c3feaf2f06fb22f424b668a4c3076c7284ff2ba9",
+  "scope": "One bounded NumPy Owner integration. No native, GPU, UI, task authority or general model qualification.",
+  "models": {
+    "parent": {
+      "file": "PARENT.model.npz",
+      "sha256": "2b48975f41b4f2a2123cd301b463d6163362fbbb049fa6d4f84472a7bf75ce1f"
+    },
+    "target": {
+      "file": "BALANCED.model.npz",
+      "sha256": "7eff43a818e8c0fcb2974c0ce30265e4e8477b8547c1fbacd652b194e4f3bcd7"
+    }
+  },
+  "transfer": {
+    "first_mode_delta": "1/1024",
+    "last_mode_delta": "-1/1024",
+    "other_mode_deltas": "0",
+    "changed_rates": false,
+    "changed_core": false,
+    "changed_readout": false
+  },
+  "adoption": {
+    "api": "original Owner.adopt",
+    "epoch": 0,
+    "independent_cases": 4,
+    "target_definition": "For each of the four memory coordinates, the prescribed observation is 2*(parent first-mode weight + 1/1024)-1 at a basis memory probe with only that coordinate's first mode equal to 1. The target is defined from frozen parent and prescribed delta, not read from candidate.",
+    "measurement": "Compute the original stored readout on features containing the actual stored mixture weights. Report exact Fraction transfer, actual F64 target errors, and squared four-coordinate loss.",
+    "retention": "For all four memory coordinates at constant-across-modes memory 0, 1/2, and 1, compare the complete 28-output old/new stored readout; tolerance remains original Owner 2e-6.",
+    "limit": "A finite analytic observation-head target, not a task benchmark or physical environment gain."
+  },
+  "events": [
+    {
+      "name": "prefix0",
+      "coordinates": {
+        "0": 1,
+        "5": 0.25
+      },
+      "elapsed": 0.25
+    },
+    {
+      "name": "prefix1",
+      "coordinates": {
+        "3": -0.5
+      },
+      "elapsed": 0.75
+    },
+    {
+      "name": "parent_only",
+      "coordinates": {
+        "6": 0.25
+      },
+      "elapsed": 0.125
+    },
+    {
+      "name": "daughter_only",
+      "coordinates": {
+        "7": -0.75
+      },
+      "elapsed": 0.5
+    },
+    {
+      "name": "future0",
+      "coordinates": {
+        "2": 0.5
+      },
+      "elapsed": 0.25
+    },
+    {
+      "name": "future1",
+      "coordinates": {
+        "9": 0.125
+      },
+      "elapsed": 0.875
+    }
+  ],
+  "sequence": [
+    "Register frozen parent, begin source, apply prefix0 and prefix1: 2 original steps.",
+    "Divide exact source frontier into daughter cell/session. Continue parent with parent_only and daughter with daughter_only: 2 original steps; total4.",
+    "Adopt frozen balanced target into daughter cell through analytic evaluator. Original continue_with_active rejects the changed core identity: 0 steps.",
+    "Original replay_with_active on daughter creates a reference lease from prefix0/prefix1/daughter_only: 3 original steps; total7.",
+    "New continue_mixture_with_active creates a lease with expected_epoch=1: 0 steps. Its complete State equals replayed State byte-for-byte, and source tables/frontier remain intact.",
+    "Apply future0 to old daughter lease, replay lease and transport lease: 3 original steps; total10. Latent numerical state agrees after explicit core-id relabeling; both new leases' outputs and full states agree.",
+    "Replay an identical event request and a conflicting request on each of these three leases: 0 new steps. Identical result returned; conflicts reject without table changes.",
+    "Close and reopen the same database, re-read both new leases, then apply future1 to each: 2 original steps; total12.",
+    "Original replay_with_active on transported lease replays the retained complete five-event ancestry: 5 original steps; total17, complete State and final output agree."
+  ],
+  "negative_controls": {
+    "direct_transport": [
+      "different core bytes",
+      "different rates bytes",
+      "different valid config",
+      "different encoder",
+      "different backend",
+      "different exact_receipt",
+      "different contract",
+      "constructor-time runtime-id fault injection",
+      "invalid source receipt"
+    ],
+    "owner": [
+      "stale epoch",
+      "bool epoch",
+      "session-id collision",
+      "SQLite before-insert failure with all five table rows unchanged",
+      "corrupted source state checksum",
+      "closed source session",
+      "revoked active target",
+      "revoked source model"
+    ]
+  },
+  "positive_controls": [
+    "readout-only transport allowed without a step",
+    "arrays copied into independent non-writable storage",
+    "old leases and parent branch preserve their weights and fixed ancestry",
+    "ordinary continuation remains rejected for changed mixture core identity"
+  ],
+  "cost": {
+    "original_steps_started": 17,
+    "original_steps_completed": 17,
+    "transport_steps": 0,
+    "replay_reference_steps": 8,
+    "no_step_for_controls": true,
+    "comparison_and_copy_cost": "Nonzero O(parameter bytes + state bytes); no energy or timing advantage claimed.",
+    "analytic_readout_products": 14,
+    "analytic_readout_products_explanation": "Eight original stored-readout products for the four loss probes, plus six products for three retention levels. These are additional arithmetic, not Stem.step calls."
+  },
+  "arithmetic_scope": "Original runtime_id binds source files, NumPy version and machine metadata. This panel runs and reopens within one unchanged process/runtime. It does not establish equivalence across different BLAS/libm binaries sharing those metadata.",
+  "evidence": "Create-only output. Save complete pre/post source and input identities, frozen models by their existing artifact references, full state arrays/bytes and NPZ snapshots, every observed original step, actual evaluator values, all failures, final database and result. Source/state comparison is independent of candidate inverse; original replay is the numerical oracle.",
+  "execution": "Freeze all source, inputs, protocol and external freeze digest before first model import. Run once only after root review; preserve any failure and do not tune the panel to it.",
+  "expected_status": "unexecuted"
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.agentd-fixture-pin-targeted-protocol.v1",
+  "status": "frozen proposal; not executed",
+  "source_base": "3636fb37aa1724488ed5922f7e83dbb8107f80c9",
+  "scope": "One invocation of the unchanged 16-method AgentdProfileTests suite. This is validator and real zero-dependency Cargo/nextest harness coverage, not production owner or HIA numerical qualification.",
+  "approved_executor": "root after source review; this candidate does not move a ref, add a workflow, or execute the suite",
+  "command": [
+    "python3",
+    "hia/tests/test_agentd_fixture_policy.py"
+  ],
+  "working_directory": "actual clean Git checkout of the root-approved candidate commit, externally recorded before invocation",
+  "runs": 1,
+  "retries": 0,
+  "changed_code_paths": [
+    "hia/agentd_fixture_policy.py"
+  ],
+  "allowed_code_delta": "Only the two reviewed exact SHA256 literals. All seven source paths, five other literals, functions and exclusion rules remain byte-identical.",
+  "required_tools": {
+    "rust_toolchain": "1.96.0 from codex-rs/rust-toolchain.toml",
+    "python": "record actual version and resolved path",
+    "cargo": "record version",
+    "cargo_nextest": "record version",
+    "just": "record version"
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "temporary_space": "Fresh experiment-specific TEMP/TMP/TMPDIR outside the checkout and evidence output; no existing user's TEMP, fixtures, or target is reused or modified. Record exact resolved paths.",
+  "prerequisite_failure": "Record the actual missing dependency or identity failure and stop. Do not install, fake a checkout, replace the test, skip a method, change a timeout, or auto retry.",
+  "admission": {
+    "actual_git_head": "must equal independently approved source commit",
+    "source_status": "clean before and after; complete stdout/stderr retained",
+    "policy_sha256": "4b019b75b510dfe01cd97c87e47ced21518c712797d07bf5fdd1d58fd20b1239",
+    "test_sha256": "f92da327dc72876ffb8006e611613e406c02f5bcc6a1057251e86816f750e759",
+    "source_hashes": [
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs",
+        "expected": "7b1234d8f3bf3a87d049258789f6d71413e03ebb972dd62b685182cc75ebcfd9"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_cold.rs",
+        "expected": "e69dee4a8cb014f01540bf17d948156b7d64022337e15733ee5327d922bb4cf2"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/optional_module_restart.rs",
+        "expected": "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+        "expected": "6d43ae72639d487f40a908b130d3daa8feade16f9db136d107ddabf58ff101c3"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_tests.rs",
+        "expected": "69443b933fdf99e821fb00ae429f48b2425391e05e3e4aac923081489fdd17b5"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+        "expected": "0feaa3a2c9c936115c41266e2fc7342baeaa0071801ac640a7e72b05a6458bc0"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_supervisor.rs",
+        "expected": "24dcba999e150f532c433b37337a669bb1f969c41e5316e6a2673ac110179637"
+      }
+    ],
+    "validation": "Verify source bytes without importing candidate code before the one formal invocation."
+  },
+  "expected_method_count": 16,
+  "methods": [
+    "test_exact_union_runs_history_and_profiles_without_qualifying_providers",
+    "test_history_watchdog_and_exclusive_slots_change_only_the_exact_case",
+    "test_source_drift_requires_renewed_review",
+    "test_writer_feature_changes_are_not_silently_admitted",
+    "test_missing_mandatory_cases_fail_in_every_compiled_profile",
+    "test_production_process_case_cannot_move_to_another_writer_profile",
+    "test_unknown_ignored_filtered_or_foreign_cases_are_rejected",
+    "test_profile_ignore_semantics_cannot_be_substituted",
+    "test_plan_requires_all_profiles_and_bound_configuration",
+    "test_junit_requires_each_actual_selected_case_exactly_once",
+    "test_colored_output_keeps_exact_test_and_binary_skip_counts",
+    "test_result_rejects_provider_overclaim_and_selection_drift",
+    "test_whole_binary_skips_cannot_hide_an_unreviewed_binary",
+    "test_final_coverage_rechecks_results_inventory_and_source",
+    "test_each_mode_uses_the_same_profile_and_native_is_only_an_added_feature",
+    "test_real_nextest_executes_mutually_exclusive_profiles_and_cfg_only_cases"
+  ],
+  "acceptance": [
+    "Exactly one process invocation with complete original stdout/stderr, exit status, start/end timestamps, and tool versions retained.",
+    "The original unittest summary reports Ran 16 tests and OK with zero failures, errors or skipped methods; expected negative-control diagnostics inside that stream are not reclassified as suite failures.",
+    "All seven declared source byte identities and policy/test byte identities are unchanged after execution.",
+    "Existing tests still reject per-file source mutations, feature drift, missing cases, ignored/filter/profile substitutions, wrong JUnit IDs and skip counts, provider overclaims, and post-execution source/inventory changes."
+  ],
+  "evidence_on_failure": "Retain the first complete log, partial artifacts and before/after identity readings. Report actual counts and first cause; do not reselect pins from the result.",
+  "boundaries": [
+    "No edits to fixture Rust, product owner, typed handles, source permissions, exclusion sets, source-count rules, or old 703 failure evidence.",
+    "The harness test uses its existing isolated Rust fixtures and existing explicit engine mocks; those outcomes cannot be reported as actual product owner, external-provider or native HIA qualification.",
+    "A successful targeted run would close this specific renewed-source-review regression only. The existing native owner matrix and still-running convergence gates retain their separate outcomes."
+  ]
+}

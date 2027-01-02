@@ -120,9 +120,11 @@ class GaussianRegistrationControls(unittest.TestCase):
         self.assertEqual(len(API.GAUSSIAN_SOURCE_LAYER["sources"]), 13)
         self.assertEqual(len(API.GAUSSIAN_SOURCE_LAYER["current_source_inputs"]), 27)
         for row in EXPECTED_FILES:
-            API.exact(row["after"], (ROOT / row["path"]).read_bytes())
-        self.assertEqual(len(self.lock["modules"]), 192)
-        self.assertEqual(self.roles["modules"][-1], API.GAUSSIAN_ROLE)
+            API.exact(row["after"], API.project_reviewed_cfg_source(
+                row["path"], (ROOT / row["path"]).read_bytes()))
+        self.assertEqual(len(self.lock["modules"]), 193)
+        frame, = [row for row in self.roles["modules"] if row["module"] == MODULE]
+        self.assertEqual(frame, API.GAUSSIAN_ROLE)
 
     def test_complete_192_to_191_to_189_without_mutation_or_transferred_qualification(self):
         before = copy.deepcopy((self.lock, self.roles))
@@ -151,7 +153,8 @@ class GaussianRegistrationControls(unittest.TestCase):
                 API.project_gaussian_registration(ROOT, changed, roles)
 
     def test_all_role_metadata_and_authority_types_are_exact(self):
-        original = self.roles["modules"][-1]
+        index, = [i for i, row in enumerate(self.roles["modules"]) if row["module"] == MODULE]
+        original = self.roles["modules"][index]
         variants = []
         for key in original:
             value = copy.deepcopy(original)
@@ -171,7 +174,7 @@ class GaussianRegistrationControls(unittest.TestCase):
             variants.append(variant)
         for variant in variants:
             roles = copy.deepcopy(self.roles)
-            roles["modules"][-1] = variant
+            roles["modules"][index] = variant
             with self.subTest(role=variant):
                 with self.assertRaises(ERRORS):
                     API.project_gaussian_registration(ROOT, self.lock, roles)
@@ -239,7 +242,8 @@ class GaussianRegistrationControls(unittest.TestCase):
         rows = API.GAUSSIAN_SOURCE_LAYER["current_source_inputs"]
         with tempfile.TemporaryDirectory(prefix="gaussian-source-domain-") as directory:
             root = Path(directory)
-            copy_paths(root, [row["path"] for row in rows])
+            copy_paths(root, [row["path"] for row in rows]
+                       + ["hia/toolchain.json", "hia/joint_module_roles.json"])
             API.project_gaussian_registration(root, self.lock, self.roles)
             for row in rows:
                 target = root / row["path"]
@@ -257,7 +261,7 @@ class GaussianRegistrationControls(unittest.TestCase):
     def test_thirteen_full_source_inverses_preserve_the_exact_predecessors(self):
         for row in API.GAUSSIAN_SOURCE_LAYER["sources"]:
             raw = (ROOT / row["path"]).read_bytes()
-            API.exact(row["current_identity"], raw)
+            API.exact(row["current_identity"], API.project_reviewed_cfg_source(row["path"], raw))
             old = API.project_gaussian_source(row["path"], raw)
             API.exact(row["previous_identity"], old)
             self.assertNotEqual(raw, old)
@@ -331,10 +335,11 @@ class GaussianRegistrationControls(unittest.TestCase):
     def test_actual_independent_optional_route_and_both_complete_commands(self):
         self.route(ROOT)
         manifest = VALIDATE.manifest(ROOT)
-        self.assertEqual(manifest["module_count"], 192)
+        self.assertEqual(manifest["module_count"], 193)
         self.assertEqual(manifest["platform_count"], 2)
         owner, = [row for row in manifest["owners"] if row["package"] == "codex-hepta-neuron"]
-        self.assertEqual(owner["additional_native_features"], ["gaussian-pairwise-native"])
+        self.assertEqual(owner["additional_native_features"],
+                         ["gaussian-pairwise-forecast-native", "gaussian-pairwise-native"])
         self.assertIn(MODULE, owner["modules"])
         self.assertNotIn(MODULE, manifest["domain_abi_modules"])
         for command in (
@@ -345,7 +350,9 @@ class GaussianRegistrationControls(unittest.TestCase):
             selected = CONSUMERS.selected_native_command(owner, True, command)
             self.assertEqual(command, original)
             index = selected.index("--features") + 1
-            self.assertEqual(selected[index], "codex-hepta-neuron/hia-native,codex-hepta-neuron/gaussian-pairwise-native")
+            self.assertEqual(selected[index], "codex-hepta-neuron/hia-native,"
+                             "codex-hepta-neuron/gaussian-pairwise-forecast-native,"
+                             "codex-hepta-neuron/gaussian-pairwise-native")
             selected[index] = command[index]
             self.assertEqual(selected, command)
             self.assertIs(CONSUMERS.selected_native_command(owner, False, command), command)
@@ -397,7 +404,7 @@ class GaussianRegistrationControls(unittest.TestCase):
                 else:
                     text = build.read_text()
                     if mode == "wrong-cfg":
-                        text = text.replace('#[cfg(feature = "gaussian-pairwise-frame")]', '#[cfg(feature = "hia-native")]')
+                        text = text.replace('cfg!(feature = "gaussian-pairwise-frame")', 'cfg!(feature = "hia-native")')
                     elif mode == "wrong-include":
                         text = text.replace('include!("../../../hia/cargo_owned_build.rs");', 'include!("../../../hia/cargo_build.rs");')
                     elif mode == "wrong-call":
@@ -460,7 +467,8 @@ class GaussianRegistrationControls(unittest.TestCase):
         # Deliberately incomplete files prove only the original early rejection.
         # Real native qualification must bind the complete build independently.
         variants = []
-        for key in (MODULE, "neuron_phase_belief", "token_budget", "prefix_admission"):
+        for key in (MODULE, "gaussian_pairwise_forecast", "neuron_phase_belief",
+                    "token_budget", "prefix_admission"):
             lock = copy.deepcopy(self.lock)
             del lock["entry_profiles"][key]
             variants.append(lock)
@@ -507,7 +515,9 @@ class GaussianRegistrationControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             OWNED.admitted_profile(self.lock, seed_only=True)
         lock = copy.deepcopy(self.lock)
-        lock["modules"].remove(MODULE)
+        for name in (MODULE, "gaussian_pairwise_forecast"):
+            lock["modules"].remove(name)
+            del lock["entry_profiles"][name]
         with self.assertRaises(ERRORS):
             NATIVE.gaussian_owned_inputs(ROOT / "hia/network_host.hepta", lock, {}, lambda *args: None)
         del lock["gaussian_pairwise_allocator_profile"]

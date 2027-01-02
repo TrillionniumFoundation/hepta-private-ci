@@ -19,6 +19,9 @@ sys.path.insert(0, str(ROOT / "hia"))
 from consumer_manifest import select_consumers
 import validate
 import test_hia_bridge_feature_routes as bridge_features
+from test_gaussian_cfg_route import GaussianCfgRouteTests
+from test_gaussian_cfg_source_revision import GaussianCfgSourceRevisionTests
+from test_python_consumer_source_revision import PythonConsumerSourceRevisionTests
 
 
 class ConsumerRouteTests(unittest.TestCase):

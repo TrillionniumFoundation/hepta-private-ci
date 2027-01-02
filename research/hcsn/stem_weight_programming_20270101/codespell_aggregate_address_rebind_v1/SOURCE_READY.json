@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.codespell.aggregate-address-rebind.v1",
+  "base_commit": "47054355a2590f50ec247c13a787afa886d7c58c",
+  "source_candidate": "d702eb9b7f8f971cba870676d55737c04ebdbf65",
+  "source_tree": "86552e8799b52c960478825bad46352bb4b58bf3",
+  "required_document_commit": "5be885e8dd2ab7aa4e1e90c202dc28e2cdf5badb",
+  "required_document_path": "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md",
+  "document_overlay_in_this_candidate": false,
+  "integration_requirement": "Apply the two source files with the exact 155ab3ce document from the separately reviewed main update. This 470-based candidate still contains the old document and is not a complete runnable admission tree.",
+  "old_document": {
+    "bytes": 8222,
+    "sha256": "7b15ff82e882b21dbdb4d468de8bd70a74168f26908e1fa06fbe9c8020ba19a5",
+    "git_blob": "4d5db0c131ba5705b833ba5d97bd5f088ca49457"
+  },
+  "new_document": {
+    "bytes": 8674,
+    "sha256": "ed063f2ae4520647f077cf158582648860ff92fc6deb2ed82e3c23e34a8be0d5",
+    "git_blob": "155ab3cefab3106cb9c53409e729bbb65d4144f6"
+  },
+  "address_line": 41,
+  "address_line_sha256": "811e91aca5ca712fc9f879d5625f4c44c493e67608247edfa499477f62d7d59f",
+  "exact_prefix": true,
+  "diagnostics": 243,
+  "encoding_warnings": 1,
+  "old_ledger": {
+    "bytes": 44054,
+    "sha256": "15af75f0fa5e8b4e85a2168eef2c53416906dfcf097c6ca72b6b2acaf13d1cc6",
+    "git_blob": "2706ca11b33d78f4930984f7c1a8b76a5d0c9c38"
+  },
+  "new_ledger": {
+    "bytes": 45235,
+    "sha256": "aa81c7e53ff728e5acf4b1beec5dee3d36a03aa52c5e48268dc1374e230b3a47",
+    "git_blob": "a22fdabf144c9734931b85b7de021f1284e62f4b"
+  },
+  "old_checker": {
+    "bytes": 50988,
+    "sha256": "9c12ee2230f82473a3c77faf1646d664884e0681b828b3e9281bb7250ae95495",
+    "git_blob": "542cf1959b31a2ecd64cfe9bd76e5422d9aa355e"
+  },
+  "new_checker": {
+    "bytes": 50988,
+    "sha256": "2b0639d704c7ce91994a923912ba3e8044be67c40247246990123727ff7e2d28",
+    "git_blob": "95e0a729219f09ad5c6d0a72cd3ed79a6c29db65"
+  },
+  "source_tests_executed": 0,
+  "scans_executed": 0,
+  "protected": {
+    "scanner_version_unchanged": true,
+    "original_scan_identity_unchanged": true,
+    "prior_review_identity_unchanged": true,
+    "configuration_unchanged": true,
+    "all_243_diagnostic_tuples_unchanged": true,
+    "encoding_warning_unchanged": true,
+    "previous_followup_source_review_unchanged": true,
+    "other_three_entries_unchanged": true,
+    "loader_functions_unchanged": true,
+    "scanner_command_and_ignore_rules_unchanged": true
+  },
+  "original_scan_identity": {
+    "run_id": 53268590948,
+    "job_id": 164964813124,
+    "attempt": 1,
+    "source_commit": "64750e79652f310ac1511a7db04e8a90f96bc269",
+    "head_commit": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "raw_log_bytes": 293191,
+    "raw_log_sha256": "7587bb1286f49be103aab382232d2cfec9e6ee5fbef7a4d209e3502b71577e7e",
+    "current_diagnostics": 1255,
+    "prior_diagnostics": 1012,
+    "additional_diagnostics": 243,
+    "additional_encoding_warnings": 1
+  },
+  "actual_changes": [
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "scripts/codespell_aggregate_scan_review.json",
+      "additions": 19,
+      "deletions": 2
+    }
+  ],
+  "validation": "Full old and new document text read; exact prefix and address line checked; protected JSON values compared; only the aggregate sealed digest changes in checker. No checker import, scan, unittest, scientific execution or ref update.",
+  "new_source_scan_executed": false,
+  "unittest_executions": 0
+}

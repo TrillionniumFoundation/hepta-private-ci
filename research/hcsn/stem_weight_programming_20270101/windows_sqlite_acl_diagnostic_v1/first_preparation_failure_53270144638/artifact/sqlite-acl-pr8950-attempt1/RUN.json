@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.windows-sqlite-acl-diagnostic.run.v1",
+  "expected_head": "ae3c33d6757e115062c6fdccddef3f37efc34c3b",
+  "qualification_claimed": false,
+  "test_command_attempted": false,
+  "commands": [],
+  "errors": [
+    "System.IO.IOException: The file cannot be accessed by the system. : 'C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe'.\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)\r\n   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)\r\n   at System.IO.File.OpenRead(String path)\r\n   at Microsoft.PowerShell.Commands.GetFileHashCommand.ComputeFileHash(String path, String& hash)"
+  ],
+  "powershell_version": "7.6.11",
+  "python": [
+    "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+    "C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
+  ],
+  "bazel": [
+    "C:\\hostedtoolcache\\windows\\bazelisk\\1.28.1\\x64\\bazel.exe",
+    "C:\\npm\\prefix\\bazel.cmd",
+    "C:\\npm\\prefix\\bazel",
+    "C:\\ProgramData\\Chocolatey\\bin\\bazel.exe"
+  ],
+  "inputs_unchanged": true,
+  "exit_code": 1
+}

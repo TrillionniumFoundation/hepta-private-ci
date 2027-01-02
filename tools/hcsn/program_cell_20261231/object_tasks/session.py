@@ -28,14 +28,20 @@ class Session:
     The session identity isolates equal tasks; it grants no device authority.
     Invalid observations, proposals and failed model steps leave state unchanged.
     """
-    def __init__(self, model, goal, *, max_attempts=2, max_age_ns=250_000_000, program_backend=None):
+    def __init__(self, model, goal, *, max_attempts=2, max_age_ns=250_000_000,
+                 program_backend=None, point_backend=None):
         if not isinstance(model, Model) or not isinstance(goal, Goal):
             raise ValueError("typed model and goal required")
         if program_backend is not None:
             from .hia_integer import NativeIntegerCell
             if not isinstance(program_backend, NativeIntegerCell) or program_backend.weights != model.program:
                 raise ValueError("native program backend must match the exact model weights")
-        self.program_backend = program_backend
+        if point_backend is not None:
+            from .hia_point import NativePointHead
+            if (type(point_backend) is not NativePointHead or type(model) is not Model
+                    or point_backend.binding["model_id"] != model.identity):
+                raise ValueError("native point backend must bind the exact complete model")
+        self.program_backend, self.point_backend = program_backend, point_backend
         attempts = _int(max_attempts, 1, 8)
         age = _int(max_age_ns, 1, 10_000_000_000)
         state, output = model.step(model.program.initial_state, "start",
@@ -83,7 +89,8 @@ class Session:
                     or output != ("act",) or self.state[2] or self.state[3]
                     or attempts >= self.max_attempts):
                 raise ValueError("program action lacks a unique fresh eligible observation")
-            point = self.model.point(nodes[0].bounds)
+            point = (self.model.point(nodes[0].bounds) if self.point_backend is None
+                     else self.point_backend.point(self.model, nodes[0].bounds))
             attempts += 1
             proposal = Proposal(self.session_id, self.model.identity, attempts, frame, nodes[0], point)
             pending = proposal

@@ -115,6 +115,8 @@ def direct_utility_route(repo, workspace, consumer, owner, row):
 
 # BEGIN EXACT GAUSSIAN OWNED CONSUMER ROUTE
 GAUSSIAN_OWNED_ROUTE = "gaussian-pairwise-owned-opt-in-v1"
+# Exact reviewed source; artifact admission remains independent.
+GAUSSIAN_OWNED_BUILD_SHA256 = "0a743a75a307767cd39e2a0aa09046befb6dd1d1baa35f0f06901c18f03789f7"
 GAUSSIAN_CONSUMER = {
     "package": "codex-hepta-neuron",
     "path": "codex-rs/hepta-neuron",
@@ -168,15 +170,28 @@ def gaussian_owned_route(repo, workspace, consumer, owner, row):
                     bridge=True, source_feature=consumer["feature"])
     require(bridge["features"][consumer["link_feature"]] == ["hia-native"],
             "Gaussian bridge feature must enable exactly native linking")
-    build = (bridge_root / "build.rs").read_text()
-    helper_name = ("gaussian_owned" if row["module"] == "gaussian_pairwise_frame"
-                   else "gaussian_forecast_owned")
-    declaration = ('#[cfg(feature = "' + consumer["link_feature"] + '")]\n'
-                   + "mod " + helper_name + " {\n"
-                   + '    include!("../../../hia/cargo_owned_build.rs");\n'
-                   + "}\n")
-    call = ('    #[cfg(feature = "' + consumer["link_feature"] + '")]\n'
-            + "    " + helper_name + '::link_owned_native("' + row["module"] + '");\n')
+    build_path = bridge_root / "build.rs"
+    require(build_path.is_file() and not build_path.is_symlink(),
+            "Gaussian bridge build must be a regular file")
+    build_raw = build_path.read_bytes()
+    require(hashlib.sha256(build_raw).hexdigest() == GAUSSIAN_OWNED_BUILD_SHA256,
+            "Gaussian bridge build differs from the reviewed fixed helper closure")
+    build = build_raw.decode("utf-8")
+    if row["module"] == "gaussian_pairwise_frame":
+        declaration = ('mod gaussian_owned {\n'
+                       '    include!("../../../hia/cargo_owned_build.rs");\n'
+                       '}\n')
+        call = ('    if cfg!(feature = "gaussian-pairwise-frame") {\n'
+                '        gaussian_owned::link_owned_native("gaussian_pairwise_frame");\n'
+                '    }\n')
+    else:
+        helper_name = "gaussian_forecast_owned"
+        declaration = ('#[cfg(feature = "' + consumer["link_feature"] + '")]\n'
+                       + "mod " + helper_name + " {\n"
+                       + '    include!("../../../hia/cargo_owned_build.rs");\n'
+                       + "}\n")
+        call = ('    #[cfg(feature = "' + consumer["link_feature"] + '")]\n'
+                + "    " + helper_name + '::link_owned_native("' + row["module"] + '");\n')
     require(build.count(declaration) == build.count(call) == 1,
             "Gaussian bridge lacks its exact cfg, owned helper include or call")
     helper = repo / "hia/cargo_owned_build.rs"

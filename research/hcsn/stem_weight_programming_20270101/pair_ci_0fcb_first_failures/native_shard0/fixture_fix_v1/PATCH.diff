@@ -1,0 +1,27 @@
+--- a/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
+@@ -326,11 +326,23 @@
+ #[cfg(unix)]
+ #[test]
+ fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
++    use std::io::Write;
++    use std::os::unix::fs::OpenOptionsExt;
++
+     let directory = artifact_test_dir();
+     let config = configuration(&directory);
+     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+     let marker = directory.path().join("writer/DRAIN.v1");
+-    fs::write(&marker, b"incomplete drain record").fixture("write incomplete marker");
++    let mut marker_file = fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .mode(/*mode*/ 0o600)
++        .open(&marker)
++        .fixture("create private incomplete marker");
++    marker_file
++        .write_all(b"incomplete drain record")
++        .fixture("write incomplete marker");
++    drop(marker_file);
+ 
+     assert!(matches!(
+         service.begin_drain_durable(),

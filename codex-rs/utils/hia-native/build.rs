@@ -3,7 +3,8 @@ include!("../../../hia/cargo_fd_build.rs");
 include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
-#[cfg(feature = "gaussian-pairwise-frame")]
+// Keep every literal HIA helper in rustc dep-info in every feature mode.
+// The compile-time feature still controls only the linking call below.
 mod gaussian_owned {
     include!("../../../hia/cargo_owned_build.rs");
 }
@@ -36,8 +37,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             hia_sha256(&archive)
         );
     }
-    #[cfg(feature = "gaussian-pairwise-frame")]
-    gaussian_owned::link_owned_native("gaussian_pairwise_frame");
+    if cfg!(feature = "gaussian-pairwise-frame") {
+        gaussian_owned::link_owned_native("gaussian_pairwise_frame");
+    }
     #[cfg(feature = "gaussian-pairwise-forecast")]
     gaussian_forecast_owned::link_owned_native("gaussian_pairwise_forecast");
     if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {

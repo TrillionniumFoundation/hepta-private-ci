@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hia-cfg-source-gate.protocol.v1",
+  "source_commit": "cbc0a94e61f07e8952b44ca5f5262fb2b3c1b098",
+  "source_tree": "89d6d5d2b41cdfed1ac8f5ca8041f566f03cd27f",
+  "commands": [
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_consumer_manifest_routes.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_validation_matrix.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_gaussian_pairwise_registration.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_neuron_phase_belief_registration.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_memory_projection_digest_source.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_memory_projection_digest_composition.py"
+    ]
+  ],
+  "timeout_seconds_per_command": 120,
+  "execution": "One create-only attempt per frozen command, full stdout/stderr and exit; no native compile or shared-library execution. Actual input hashes before and after. A missing materialized input is a failed attempt, not an automatic pass.",
+  "gate_success": "All six command exit statuses zero; report actual unittest counts. No inherited 5/8 or historical native qualification.",
+  "runtime_expected": "No compiler invocation. Existing process-cleanup controls may launch disposable Python fixture children.",
+  "retry": "No retry within this attempt. Preserve failure before changing source or closure.",
+  "current_status": "protocol frozen before any new unit invocation"
+}

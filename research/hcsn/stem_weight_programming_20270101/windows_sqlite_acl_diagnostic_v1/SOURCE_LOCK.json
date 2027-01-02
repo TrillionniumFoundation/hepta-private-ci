@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.windows-sqlite-acl-diagnostic.source-lock.v2",
+  "baseline": "2eadb0889d28bdbdb4121770419dedff8b3efcd4",
+  "scope": "Exact direct diagnostic, selected test/build and all local hosted setup entry points; actual complete clean checkout is separately bound to external PR head. No execution is claimed.",
+  "prior_unexecuted_candidate": "93a263e9fb2772e19c0e896919ca33c326ad5b10",
+  "old_probe_source_hashes": "unchanged; four-entry prior drift retained in LOCK_REVIEW.json; only Native binding is used under this separate strict contract",
+  "hia_mapping": {
+    "mode": "exact_blob",
+    "source_count": 84,
+    "aggregate_map_before": "94ff7d600e872596b50f6d4eeb06d8e2a41aad09",
+    "source_ancestor": "54978922bf317bbfa11ea3890252eef535235137",
+    "source_tree": "30e0e9e967341e54c6d09e9a4741c70805226889",
+    "security_blob": "f09a888ccbee2db48a75606dda4e1f4b254576c5",
+    "hia_build_blob": "c33f3831831ac1399814d3ac2b02bd085b83170a"
+  },
+  "trigger": {
+    "pull_request": 8951,
+    "event": "synchronize",
+    "before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "run_attempt": 1,
+    "head": "actual same-repository PR head; no merge-SHA substitution"
+  },
+  "files": [
+    {
+      "path": ".bazelrc",
+      "bytes": 16050,
+      "sha256": "a11651218332e172e5407ec2f58f68b3df1429c9f77100d454eef8938c3c656c"
+    },
+    {
+      "path": ".bazelversion",
+      "bytes": 6,
+      "sha256": "1b9487d55bea47fea50d226cc9c53bc548877ad2a318bac8fbc8b320f429e5c5"
+    },
+    {
+      "path": ".github/actions/setup-bazel-ci/action.yml",
+      "bytes": 6705,
+      "sha256": "fcc91f170c3bb1d68eb5e267b6b3c4825963db70a3202b0381ac298b4b724907"
+    },
+    {
+      "path": ".github/actions/setup-ci/action.yml",
+      "bytes": 4342,
+      "sha256": "426fca21afcb2c077d7dec8270280d647bbd584498531f5004867357764ffd04"
+    },
+    {
+      "path": ".github/scripts/compute-bazel-windows-path.ps1",
+      "bytes": 3625,
+      "sha256": "ce283393e6d8987391355de9586133ca35bb38f9da1b4830a3c75b93ebff2f05"
+    },
+    {
+      "path": ".github/scripts/setup-dev-drive.ps1",
+      "bytes": 2242,
+      "sha256": "b6f4b0c0575b18d4c556bcc5ee6c2853c722c4c504a79b43a559c1cd883226dc"
+    },
+    {
+      "path": ".github/scripts/setup-private-windows-temp.ps1",
+      "bytes": 5763,
+      "sha256": "1e387f0c7edffad7803169f6b279082629f2ac6f866d21a7386489bf3f883e1b"
+    },
+    {
+      "path": ".github/workflows/windows-sqlite-acl-diagnostic.yml",
+      "bytes": 3730,
+      "sha256": "732a83687c17b6af5cfc4b0bb6fdc5c6144f2d14f29a95834dd9ab6993e88242"
+    },
+    {
+      "path": "MODULE.bazel",
+      "bytes": 26612,
+      "sha256": "365d9518407ad8205340399d6a717949aa241304e290593159312b68fa0c2a31"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423057,
+      "sha256": "4eb8cbb2839eca79d043e7d7b283115122a491fb25f1d13fbff915a2ff9b3b39"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 25082,
+      "sha256": "64ab7967b43b669b8790ab3fa93b9df362dba93acd2ebce1ff499988c1bd6655"
+    },
+    {
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "bytes": 965,
+      "sha256": "2fe6250cdc97a366d5672f6aaea59a6d10c0c13de4eb4c320dfecf822c11b76d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 76235,
+      "sha256": "3a40522cb1e276dbd9357bc4c6e4a961e68a1a333d5104eeaf520e9b2ba8c5e2"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_test_support.rs",
+      "bytes": 3337,
+      "sha256": "e2fa239a2ceb57e3750068ea9d3f995cb25ed16d9dd7bf4dcb7b22af90a1c29f"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
+      "bytes": 15687,
+      "sha256": "cd795d4f61f4440c7709027ece4fc4ec380cf65a6948b7214e95dadae3fa14f2"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    {
+      "path": "codex-rs/state/BUILD.bazel",
+      "bytes": 1820,
+      "sha256": "65fcf64f4d64b05fe2b7d255ad3eb8dbc9544451ee7de5da51e561702ee30d0f"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_bootstrap_windows.rs",
+      "bytes": 10188,
+      "sha256": "4828072a478fe2b6841034f9fead99b1801a9bcfc8ccf54696eefd33476a5bbc"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_recovery_windows.rs",
+      "bytes": 14357,
+      "sha256": "64a170138c711286c4e595fbeea1c840e9046d7a1fd07ed0ad6d79911c92445a"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_windows_handles.rs",
+      "bytes": 13210,
+      "sha256": "c701f3b0b21c88133cfd74338741658c4b6ba00193b59b2e201821cdcf862a82"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite_windows_security.rs",
+      "bytes": 17476,
+      "sha256": "4c9dd25764da33136800da392e1cc5d0c8750dc686f962d543293cbf83750304"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 20204,
+      "sha256": "0a743a75a307767cd39e2a0aa09046befb6dd1d1baa35f0f06901c18f03789f7"
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 37833,
+      "sha256": "38653f4b4d73d9b5fe3a796730867f57e4fe9e88ac8189fd71358551a3600a25"
+    },
+    {
+      "path": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+      "bytes": 44241,
+      "sha256": "db01d52f5cbe5c6dfaea6b603071a01fe4a8c8968f7136073e34a23e20a275e3"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/windows_sqlite_acl_diagnostic_v1/HOSTED_PROTOCOL_ZH.md",
+      "bytes": 4937,
+      "sha256": "539f01a5a423e2182856d21af6a72a385b1170da71442635a0cb101379ed1107"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/windows_sqlite_acl_diagnostic_v1/LOCK_REVIEW.json",
+      "bytes": 13925,
+      "sha256": "04471478c75b47815d5f782baffdec54272e56ee13fb3bafd2ba162f1cbc69d2"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/windows_sqlite_acl_diagnostic_v1/PROTOCOL_ZH.md",
+      "bytes": 7420,
+      "sha256": "4d390f0b00c36a4a586bfab29de2e4f5d4609f67321e5252d2536c2affbe7e12"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/windows_sqlite_acl_diagnostic_v1/READONLY_DIAGNOSIS_ZH.md",
+      "bytes": 7198,
+      "sha256": "a2e152a067d9fb8ba5e666b039d1869eb914b6373c43d1a2bf3946bb2d16da11"
+    },
+    {
+      "path": "scripts/read_windows_sqlite_test_evidence.py",
+      "bytes": 6375,
+      "sha256": "60da93cfd4bbb7c9a1a951429595b98c6e812e09e1bbabf23fa273d0795ebffa"
+    },
+    {
+      "path": "scripts/run_windows_sqlite_acl_diagnostic.ps1",
+      "bytes": 8784,
+      "sha256": "32fcbac1d5da21fbac987550a3d078a9e8481786715aaac57b6c2bbe7cd7b4d9"
+    },
+    {
+      "path": "scripts/windows_acl_inheritance_probe.py",
+      "bytes": 14708,
+      "sha256": "b41db65cd09c2acc608e8a3edce8832eccbf8123249798d33c6427a034cc32dc"
+    },
+    {
+      "path": "scripts/windows_parent_identity_probe.py",
+      "bytes": 36001,
+      "sha256": "55f88ef3024870481425a25f0cd45c2cc147aebff18185664f84c4179c41ccd3"
+    },
+    {
+      "path": "workspace_root_test_launcher.bat.tpl",
+      "bytes": 7627,
+      "sha256": "4d509f1a57ffb4a890a96b775468af8e2d0d83538af76d358d10628d8b442dae"
+    }
+  ]
+}

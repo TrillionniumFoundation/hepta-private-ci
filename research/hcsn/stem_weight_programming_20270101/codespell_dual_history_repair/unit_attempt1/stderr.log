@@ -1,0 +1,20 @@
+..................E..............................................
+======================================================================
+ERROR: test_original_scanner_inputs_retain_exact_git_blob_identities (test_codespell_evidence.CurrentScanReviewTests.test_original_scanner_inputs_retain_exact_git_blob_identities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/rsi_codespell_repair_26aed_v1/source/scripts/test_codespell_evidence.py", line 448, in test_original_scanner_inputs_retain_exact_git_blob_identities
+    data = (root / path).read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/rsi_codespell_repair_26aed_v1/source/scripts/codespell_reviewed/.codespellrc'
+
+----------------------------------------------------------------------
+Ran 65 tests in 6.248s
+
+FAILED (errors=1)

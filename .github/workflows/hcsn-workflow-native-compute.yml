@@ -1,0 +1,61 @@
+name: HCSN native Workflow compute integration
+
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - ".github/workflows/hcsn-workflow-native-compute.yml"
+      - "research/hcsn/stem_weight_programming_20270101/native_compute_v1/**"
+      - "tools/hcsn/program_cell_20261231/object_tasks/workflow_compute.py"
+      - "tools/hcsn/program_cell_20261231/object_tasks/workflow_owner.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-workflow-compute-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  first-native-compute:
+    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == '703718b8808df99c9e36f888d806ea12d1e6aa20' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout the actual reviewed head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - name: Prepare the frozen numerical dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/native-compute-python"
+          "$RUNNER_TEMP/native-compute-python/bin/python" -m pip install --only-binary=:all: --report "$RUNNER_TEMP/native-compute-dependencies.json" numpy==2.3.5
+      - name: Materialize original images without building or running old tests
+        run: |
+          "$RUNNER_TEMP/native-compute-python/bin/python" -B \
+            "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/prepare_hosted.py" \
+            --repo "$GITHUB_WORKSPACE/source" --expected-head "$SOURCE_SHA" \
+            --output "$RUNNER_TEMP/native-compute-inputs"
+      - name: Recheck only the failed normal case once
+        run: |
+          "$RUNNER_TEMP/native-compute-python/bin/python" -B \
+            "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/native_compute_v1/run.py" \
+            --repo "$GITHUB_WORKSPACE/source" --expected-head "$SOURCE_SHA" \
+            --prepared "$RUNNER_TEMP/native-compute-inputs" \
+            --output "$RUNNER_TEMP/native-compute-attempt1"
+      - name: Preserve success, failure and partial originals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-workflow-compute-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/native-compute-attempt1/
+            ${{ runner.temp }}/native-compute-inputs/MATERIALIZATION.json
+            ${{ runner.temp }}/native-compute-dependencies.json
+          if-no-files-found: warn
+          retention-days: 30

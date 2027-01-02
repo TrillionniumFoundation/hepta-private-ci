@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.hia-cfg-source-gate.result.v1",
+  "passed": true,
+  "source_commit": "d48cd2fd8882f81776483978b5e06a5a5db78ed4",
+  "source_tree": "a466e27a663294edc0677a6fc4fa56b8b504b21b",
+  "source_view": "fixed Git tree file projection; not a Git checkout",
+  "actual_git_head": null,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commands": [
+    {
+      "label": "1-test_consumer_manifest_routes",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "hia/tests/test_consumer_manifest_routes.py",
+        "PythonConsumerSourceRevisionTests"
+      ],
+      "pid": 6,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 0.7682475180045003,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 100,
+        "sha256": "8e570121b4380cbbea10a67e4f81985d65993b61342c1e6bd117affcf543aeff",
+        "git_blob": "4055f572abc99778beff8ac503f16a217ba16467"
+      },
+      "unittest_counts": [
+        2
+      ]
+    },
+    {
+      "label": "2-test_validation_matrix",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "hia/tests/test_validation_matrix.py",
+        "MatrixTests.test_current_complete_matrix_covers_core_both_modes_and_sdk_default",
+        "MatrixTests.test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit"
+      ],
+      "pid": 7,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 9.414213827010826,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 100,
+        "sha256": "e40c497b9b4c04f6fa821aa1ee865e5c0fe461476d1f3a04a6142fb86c547a85",
+        "git_blob": "b3679c0dce3483d39397098d1aff10c5daa0e983"
+      },
+      "unittest_counts": [
+        2
+      ]
+    },
+    {
+      "label": "3-test_gaussian_pairwise_registration",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "hia/tests/test_gaussian_pairwise_registration.py",
+        "GaussianRegistrationControls.test_actual_independent_optional_route_and_both_complete_commands"
+      ],
+      "pid": 40,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 6.5573447450005915,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 98,
+        "sha256": "0c26829babdae5801dfe551ceebe33a4c1f84abe3f272b1e0eee76d4a1859ba2",
+        "git_blob": "acc1cd71def3bfd3619505a8aca03f246fd0684b"
+      },
+      "unittest_counts": [
+        1
+      ]
+    }
+  ],
+  "historical_qualification_transferred": false,
+  "native_qualification_performed": false,
+  "started_unix_ns": 1798875333504783561,
+  "predecessor": {
+    "commit": "c396467123b111bf109374bacaa02330f144f59e",
+    "archive_sha256": "74628019335c520b661386196615ec4e78572a631f6a9886db6e2efb889bc4f7",
+    "outcome": "Consumer 42 passed; Matrix 2 errors among 57 and Gaussian 1 error among 20 from one stale Python current-source descriptor. Earlier Phase30/Memory5/composition8 passed."
+  },
+  "runner": {
+    "bytes": 5228,
+    "sha256": "057460798f501e335a3bec6da63a54d6b752d1a2ba173bfb80b7b8403d1bd287",
+    "git_blob": "ed76201bdc22ce9f32eca643968bb462125cb537"
+  },
+  "protocol": {
+    "bytes": 1973,
+    "sha256": "9eb50ec35a40c89e6b975216a2a262dbf58c353ea5a7ce957b48e0d681f32957",
+    "git_blob": "39b5f06dcd0b98124258a72b4dfb80f327e51a38"
+  },
+  "expected_source": {
+    "bytes": 131121,
+    "sha256": "971be9dc9854c7a738ddb30e1d15288ac74b001a9c413fb19a9338cc1834f896",
+    "git_blob": "e63102b754979a96d6731fc84d3656f7b901b5de"
+  },
+  "inputs_unchanged": true,
+  "controls_unchanged": true,
+  "finished_unix_ns": 1798875351175563290,
+  "seconds": 17.670345851991442
+}

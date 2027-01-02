@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.observation-policy-coupling.readonly-witness.v1",
+  "kind": "post-hoc exact arithmetic on existing original forward trace; not a new task or run",
+  "source_freeze": "f45cf7e57d79fc6575a2fcfb4d5794aaf54d8ff0d1e5891c27f97d3164615f8e",
+  "trace_sha256": "cbbf1de0df95e447d4a68f795b33602b925c0e16cf69b75ee855f8c0c58ad8ac",
+  "result_sha256": "520ff1095c3ae475a7558290299adb416673657f21befeb431a73812eeb3718d",
+  "ordinals": {
+    "old": 8,
+    "replay": 9,
+    "transport": 10
+  },
+  "checks": {
+    "old_new_latent_equal": true,
+    "new_two_complete_state_equal": true,
+    "new_two_output_bytes_equal": true,
+    "protected_24_outputs_equal": true
+  },
+  "memory0": {
+    "old": "-1029003432477745/9007199254740992",
+    "new": "-1027213296743415/9007199254740992",
+    "difference": "895067867165/4503599627370496",
+    "difference_float": 0.00019874499094574283,
+    "threshold_midpoint": "-257027091152645/2251799813685248",
+    "threshold_float": -0.11414295782003814,
+    "old_above": false,
+    "new_above": true
+  },
+  "original_steps_in_source": 17,
+  "new_forward_calls": 0,
+  "new_matrix_products": 0,
+  "interpretation": "A post-hoc threshold downstream of the actually changed MEM value separates old and new at one equal latent state reached by the same actual event history. It proves state equality alone does not imply every downstream policy is preserved. It does not measure real task gain or failure."
+}

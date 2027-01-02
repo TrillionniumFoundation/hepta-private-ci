@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.mixture-state-transport.root-original-review.v1",
+  "source_commit": "2004907ad3f061f9613e60d1edf00ca3111845e4",
+  "qualifier_commit": "be97f11fdd668b4d92a12920cc69b41793d14948",
+  "evidence_commit": "79c714bc5d46916b48025def0d50a748ad3b9e99",
+  "archive_identity": {
+    "bytes": 448111,
+    "sha256": "bf3864c8035a840f28ca9d5a56d4565663859f76a34079f3c5074b760a25c95a",
+    "git_blob": "cc00930bf716cfab75e7bf65379dbe1bd394e378"
+  },
+  "full_remote_bytes_equal": "verified by independent root base64 equality before this read",
+  "members_verified": 45,
+  "pre_post_inputs_byte_equal": true,
+  "original_steps_started": 17,
+  "original_steps_completed": 17,
+  "checks_passed": 41,
+  "expected_rejections": 21,
+  "state_npz_members": 11,
+  "database_tables": {
+    "models": 2,
+    "cells": 2,
+    "lineage": 3,
+    "sessions": 5,
+    "events": 17
+  },
+  "database_integrity": "ok",
+  "new_model_imports": 0,
+  "new_model_forward_calls": 0,
+  "review_environment_note": "First readback used sqlite deserialize into memory and could not open WAL-mode database. Readback then used an exact original-byte copy with mode=ro&immutable=1. No product or qualification was rerun.",
+  "scope": "independent archive/trace/state custody readback; no qualification rerun"
+}

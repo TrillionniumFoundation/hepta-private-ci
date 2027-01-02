@@ -1,0 +1,43 @@
+{
+  "tests": 9,
+  "case_names": [
+    "test_01_parent_child_handoff",
+    "test_02_recovery_shared_budget_no_refill",
+    "test_03_infeasible_does_not_open_future",
+    "test_04_future_binding_rejected_before_any_start",
+    "test_05_pending_uncertain_retains_original",
+    "test_06_pending_expiry_keeps_handle_without_point",
+    "test_07_invalid_clock_frame_before_ffi",
+    "test_08_second_axis_failure_keeps_snapshot_charges_calls",
+    "test_09_next_start_failure_keeps_pending_allows_retry"
+  ],
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "success": true,
+  "counts": {
+    "program_transport_calls": 37,
+    "actual_program_ffi_returns": 36,
+    "injected_program_returns": 1,
+    "point_transport_calls": 24,
+    "actual_point_ffi_returns": 23,
+    "injected_point_returns": 1
+  },
+  "expected_counts": {
+    "program_transport_calls": 37,
+    "actual_program_ffi_returns": 36,
+    "injected_program_returns": 1,
+    "point_transport_calls": 24,
+    "actual_point_ffi_returns": 23,
+    "injected_point_returns": 1
+  },
+  "counts_match": true,
+  "seconds": 0.07633912100000373,
+  "device_calls": 0,
+  "gpu_used": false,
+  "new_compilations": 0,
+  "workflow_integration": true,
+  "workflow_owner_python": true,
+  "whole_foundation_hia_native": false,
+  "cross_process_recovery": false
+}

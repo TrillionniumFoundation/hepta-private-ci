@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.workflow.compute.qualification.v1",
+  "base_commit": "437d56c0805ec85d5fed05106bb9736a6d46b51e",
+  "tested_commit": "8529dd84be33ebec9711d938ce7d1264e15345b9",
+  "evidence_commit": "d7d27d867ecd4dfff7f037ebe0027ad8f1827796",
+  "final_source_commit": "9b83023241807f8a7c806a4144b7ee1839556f21",
+  "tested_source_identity": "202afe74ca4f745318ab5d4d5feeec0eba258629dfa1def879c91d8b48852ee0",
+  "final_source_identity": "f09ffd16651e46f65f9a724a0cbc87915aad32951eb8fd7176a6262fe4ba1063",
+  "tests": {
+    "run": 7,
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "repeated_after_format": false
+  },
+  "actual_calls": {
+    "numeric_forward": 19,
+    "python_point_readouts": 5,
+    "declared_fault_injections": 4
+  },
+  "reservations": {
+    "successful": 18,
+    "neural_calls": 35,
+    "construct": 7,
+    "observe": 6,
+    "feedback": 5,
+    "refunds": 0
+  },
+  "final_bytes_tested": false,
+  "full_ast_equal": [
+    false,
+    true,
+    true
+  ],
+  "executable_ast_equal_excluding_docstrings": true,
+  "sqlite_snapshot_retained": false,
+  "final_files": [
+    {
+      "bytes": 19502,
+      "git_blob": "06f3c384b91f95b51dc458b0d17399858ed9cd1d",
+      "path": "tools/hcsn/program_cell_20261231/object_tasks/workflow_owner.py",
+      "sha256": "dbf86ea2504eb20182ad07149501d1dde682a1405d2e38a1184ee3437a025046"
+    },
+    {
+      "bytes": 7381,
+      "git_blob": "659f1a1607a0acd5029dd2aab6c40e8e7ccd4fb7",
+      "path": "tools/hcsn/program_cell_20261231/object_tasks/workflow_compute.py",
+      "sha256": "1f1840e18c9a3e68a962c396788367b6ee6eccc71eb577cabea36dce84770592"
+    },
+    {
+      "bytes": 9945,
+      "git_blob": "b1ffab360c0953e34c0ff08d91adffc9eefd932a",
+      "path": "tools/hcsn/program_cell_20261231/object_tasks/test_workflow_compute.py",
+      "sha256": "7a13b9700bb11263c034917b4a3ef0e7a718b88ef4e8b6549c4d5e205fe79404"
+    }
+  ],
+  "qualification_archive": {
+    "path": "/tmp/rsi_workflow_compute_26aed_v1/qualification_attempt1.tar.gz",
+    "bytes": 117599,
+    "sha256": "89b7887a6f8a29470bac04bca8a275571acb41d9456b47f927e760f9687dc07f",
+    "git_blob": "1f11ac4733b90e48385b10d9bf6c180d5db4b70a",
+    "members": 27,
+    "member_bytes": 497833
+  },
+  "format_archive": {
+    "path": "/tmp/rsi_workflow_compute_26aed_v1/format_attempt1.tar.gz",
+    "bytes": 17830,
+    "sha256": "560628d6226f49006959424550bf4abd01ac687c22bb3dc23db2690f8e3960a0",
+    "git_blob": "1ee85ddaf19a118bdb7f8bd3faead8895d794bf0",
+    "members": 21,
+    "member_bytes": 79627
+  }
+}

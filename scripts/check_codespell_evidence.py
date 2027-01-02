@@ -36,7 +36,11 @@ HISTORICAL_REPLAY = {
             HISTORICAL_REPLAY_PREFIX + "/19fca2fe7e490e1f214404d8c849fb681f1ee210/"
             "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
         ),
-        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "reviewed_source": (
+            HISTORICAL_REPLAY_PREFIX + "/6452bea856c55a30274e5a892cb93016dac359a6/"
+            "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
+        ),
+        "current_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     },
     "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md": {
         "source": (
@@ -74,8 +78,8 @@ HISTORICAL_REPLAY = {
         "current_blob": "baded297d01098ee1a20430c31430a1f6f55bd8f",
     },
 }
-# This sealed main-ledger review moved one historical diagnostic to the
-# reviewed current source. Its prior source remains independently immutable.
+# This sealed main-ledger review moved one historical diagnostic to a reviewed
+# generation. Keep both historical generations separate from the live source.
 REVIEWED_CURRENT_HISTORICAL_SOURCES = {
     "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md": {
         "ledger_digest": (
@@ -83,6 +87,7 @@ REVIEWED_CURRENT_HISTORICAL_SOURCES = {
         ),
         "prior_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "live_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     }
 }
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
@@ -118,6 +123,54 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
+FIRST_FULL_SCAN_PATH = "scripts/codespell_first_full_scan_review.json"
+FIRST_FULL_SCAN_DIGEST = (
+    "87dfd93e4bfbcc42ae5e5f14ced856504695ef1a8d074bb9d84f07bf7c1949b1"
+)
+FIRST_FULL_SCAN_COMMIT = "4a3f7d4fc96a4322a57325336eab805f56f52f32"
+FIRST_FULL_SCAN_IDENTITY = {
+    "run_id": 53255111474,
+    "job_id": 164921074146,
+    "attempt": 1,
+    "raw_log_bytes": 255841,
+    "raw_log_sha256": "e0403d741c58e170caf1a1d0290aa9502d1cb73cc9b682a12ed3f43c349a10c7",
+    "historical_diagnostics": 224,
+    "current_diagnostics": 1012,
+    "unexpected": 137,
+    "missing_or_stale": 0,
+}
+CURRENT_AGGREGATE_PATH = "scripts/codespell_aggregate_scan_review.json"
+CURRENT_AGGREGATE_DIGEST = (
+    "aa81c7e53ff728e5acf4b1beec5dee3d36a03aa52c5e48268dc1374e230b3a47"
+)
+CURRENT_AGGREGATE_COMMIT = "64750e79652f310ac1511a7db04e8a90f96bc269"
+CURRENT_AGGREGATE_IDENTITY = {
+    "run_id": 53268590948,
+    "job_id": 164964813124,
+    "attempt": 1,
+    "source_commit": CURRENT_AGGREGATE_COMMIT,
+    "head_commit": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "raw_log_bytes": 293191,
+    "raw_log_sha256": "7587bb1286f49be103aab382232d2cfec9e6ee5fbef7a4d209e3502b71577e7e",
+    "current_diagnostics": 1255,
+    "prior_diagnostics": 1012,
+    "additional_diagnostics": 243,
+    "additional_encoding_warnings": 1,
+}
+FROZEN_TECHNICAL_SOURCE = {
+    "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
+    "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+    "bytes": 7881,
+    "sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
+    "freeze_path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/WRAPPER_FREEZE.json",
+    "freeze_blob": "d6ce935a4820894c30e78119450ff293106b1907",
+    "freeze_member": "collect_evidence.py",
+}
+FROZEN_TECHNICAL_DIAGNOSTIC = {
+    "line": 111,
+    "diagnostic_sha256": "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19",
+    "count": 1,
+}
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -387,6 +440,114 @@ def load_integration_review(data, expected_digest):
     )
 
 
+def load_first_full_scan_review(data, expected_digest):
+    """Retain only the 137 reviewed additions from the first complete scan."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("first full scan review changed")
+    review = json.loads(data)
+    entries = review.get("entries")
+    scan = review.get("scan_identity")
+    if (
+        type(review.get("schema")) is not int
+        or review.get("source_commit") != FIRST_FULL_SCAN_COMMIT
+        or review.get("prior_source_capsule_sha256") != CURRENT_SOURCE_CAPSULE_DIGEST
+        or type(review.get("prior_current_diagnostics")) is not int
+        or review["prior_current_diagnostics"] != 875
+        or scan != FIRST_FULL_SCAN_IDENTITY
+        or any(
+            type(scan[key]) is not type(value)
+            for key, value in FIRST_FULL_SCAN_IDENTITY.items()
+        )
+        or review.get("technical_original") != FROZEN_TECHNICAL_SOURCE
+        or not isinstance(entries, list)
+        or any(
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in entries
+        )
+    ):
+        raise ValueError("first full scan source, prior review or authority changed")
+    technical = [
+        entry
+        for entry in entries
+        if entry.get("review_basis") == "preserved frozen technical wording"
+    ]
+    if (
+        len(technical) != 1
+        or technical[0].get("path") != FROZEN_TECHNICAL_SOURCE["path"]
+        or technical[0].get("blob") != FROZEN_TECHNICAL_SOURCE["blob"]
+        or technical[0].get("diagnostics") != [FROZEN_TECHNICAL_DIAGNOSTIC]
+    ):
+        raise ValueError("technical original exception is outside its exact scope")
+    files, expected, warnings = _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-first-full-scan-review",
+        (17, 137, 0),
+        {
+            "encoded source payload",
+            "program identifier",
+            "mathematical identifier or published author address",
+            "preserved frozen technical wording",
+        },
+    )
+    freeze_path = FROZEN_TECHNICAL_SOURCE["freeze_path"]
+    if freeze_path in files:
+        raise ValueError("technical source authority overlaps reviewed diagnostics")
+    files[freeze_path] = FROZEN_TECHNICAL_SOURCE["freeze_blob"]
+    return files, expected, warnings
+
+
+def load_aggregate_review(data, expected_digest):
+    """Bind four later original evidence files to the observed complete scan."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("aggregate scan review changed")
+    review = json.loads(data)
+    scan = review.get("scan_identity")
+    if (
+        review.get("source_commit") != CURRENT_AGGREGATE_COMMIT
+        or review.get("prior_first_full_scan_sha256") != FIRST_FULL_SCAN_DIGEST
+        or scan != CURRENT_AGGREGATE_IDENTITY
+        or any(
+            type(scan[key]) is not type(value)
+            for key, value in CURRENT_AGGREGATE_IDENTITY.items()
+        )
+        or not isinstance(review.get("entries"), list)
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("aggregate source, observed scan or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-aggregate-scan-review",
+        (4, 243, 1),
+        CURRENT_REVIEW_BASES,
+    )
+
+
+def verify_frozen_technical_source(root):
+    """Cross-check the exact member after the normal index/worktree bindings."""
+    authority = FROZEN_TECHNICAL_SOURCE
+    declaration = json.loads((root / authority["freeze_path"]).read_bytes())
+    expected = {"bytes": authority["bytes"], "sha256": authority["sha256"]}
+    if (
+        declaration.get("schema") != "hepta.content-dominance-wrapper-source.v1"
+        or declaration.get("files", {}).get(authority["freeze_member"]) != expected
+    ):
+        raise ValueError("technical source frozen member identity changed")
+    raw = (root / authority["path"]).read_bytes()
+    if (
+        len(raw) != expected["bytes"]
+        or hashlib.sha256(raw).hexdigest() != expected["sha256"]
+    ):
+        raise ValueError("technical source no longer matches its frozen member")
+
+
 def combine_current_reviews(base, supplement):
     """Require disjoint evidence with the identical complete scanner configuration."""
     base_files, base_expected, base_warnings = base
@@ -647,21 +808,24 @@ def historical_replay_plan(files, overrides=None):
         if not isinstance(blob, str) or not HEX40.fullmatch(blob):
             raise ValueError("invalid historical replay object identity")
         source = path
-        replay_current = False
         if path in overrides:
             entry = overrides[path]
-            if not isinstance(entry, dict) or set(entry) != {"source", "current_blob"}:
+            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
+            fields = {"source", "current_blob"}
+            if review is not None:
+                fields.add("reviewed_source")
+            if not isinstance(entry, dict) or set(entry) != fields:
                 raise ValueError("invalid historical replay mapping")
             source = canonical_path(entry["source"])
             archive_blob = blob
-            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
-            if review is not None and blob == review["current_blob"]:
+            if review is not None:
                 if LEDGER_DIGEST != review["ledger_digest"]:
                     raise ValueError(
                         "current historical source lacks its sealed review"
                     )
+                if blob not in {review["prior_blob"], review["current_blob"]}:
+                    raise ValueError("unreviewed historical source generation")
                 archive_blob = review["prior_blob"]
-                replay_current = True
             required = f"{HISTORICAL_REPLAY_PREFIX}/{archive_blob}/{PurePosixPath(path).name}.bin"
             current = entry["current_blob"]
             if (
@@ -670,19 +834,32 @@ def historical_replay_plan(files, overrides=None):
                 or not isinstance(current, str)
                 or not HEX40.fullmatch(current)
                 or current == archive_blob
-                or (replay_current and current != blob)
+                or (review is not None and current != review["live_blob"])
             ):
                 raise ValueError("invalid historical replay source or current identity")
             bindings[source] = archive_blob
             bindings[path] = current
-        if source in reserved_sources:
-            raise ValueError("historical replay sources must not alias")
-        reserved_sources.add(source)
-        if replay_current:
-            source = path
-            if source in reserved_sources:
+            retained = [source]
+            if review is not None:
+                reviewed_source = canonical_path(entry["reviewed_source"])
+                reviewed_blob = review["current_blob"]
+                required = f"{HISTORICAL_REPLAY_PREFIX}/{reviewed_blob}/{PurePosixPath(path).name}.bin"
+                if (
+                    reviewed_source != required
+                    or reviewed_source in files
+                    or reviewed_source == source
+                ):
+                    raise ValueError("invalid reviewed historical replay source")
+                bindings[reviewed_source] = reviewed_blob
+                retained.append(reviewed_source)
+                if blob == reviewed_blob:
+                    source = reviewed_source
+        else:
+            retained = [source]
+        for retained_source in retained:
+            if retained_source in reserved_sources:
                 raise ValueError("historical replay sources must not alias")
-            reserved_sources.add(source)
+            reserved_sources.add(retained_source)
         sources[path] = source
     return sources, bindings
 
@@ -828,11 +1005,28 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
         )
+        first_scan_path = root / FIRST_FULL_SCAN_PATH
+        first_scan = load_first_full_scan_review(
+            first_scan_path.read_bytes(), FIRST_FULL_SCAN_DIGEST
+        )
+        first_scan_blob = actual_blob(root, FIRST_FULL_SCAN_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), first_scan
+        )
+        aggregate_path = root / CURRENT_AGGREGATE_PATH
+        aggregate = load_aggregate_review(
+            aggregate_path.read_bytes(), CURRENT_AGGREGATE_DIGEST
+        )
+        aggregate_blob = actual_blob(root, CURRENT_AGGREGATE_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), aggregate
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
         verify_files(root, files)
         verify_files(root, current_files)
+        verify_frozen_technical_source(root)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
@@ -915,8 +1109,13 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, FIRST_FULL_SCAN_PATH) != first_scan_blob:
+            raise ValueError("first full scan review changed during scan")
+        if actual_blob(root, CURRENT_AGGREGATE_PATH) != aggregate_blob:
+            raise ValueError("aggregate scan review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
+        verify_frozen_technical_source(root)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
         load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
@@ -931,6 +1130,10 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_first_full_scan_review(
+            first_scan_path.read_bytes(), FIRST_FULL_SCAN_DIGEST
+        )
+        load_aggregate_review(aggregate_path.read_bytes(), CURRENT_AGGREGATE_DIGEST)
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -946,6 +1149,11 @@ def main():
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
             "and no encoding warnings. "
+            "The first complete scan review adds exactly 137 diagnostics across "
+            "17 files and no encoding warnings; its single frozen technical "
+            "original remains bound to the exact wrapper member. "
+            "The later aggregate scan adds exactly 243 diagnostics across "
+            "4 unchanged evidence files and 1 encoding warning. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."

@@ -354,6 +354,18 @@ pub(super) fn snapshot(file: &File) -> Result<SecuritySnapshot, SqliteRecoveryEr
         // to the Unix root override. No ordinary other user/group is admitted,
         // including inherit-only grants that would expose later sidecars.
         if ace[0] == 0 && words != current && words != system && words != administrators {
+            // Diagnostics use only the bounded ACE/SID copies already validated above.
+            // This branch still rejects the same principal and returns the same error.
+            let pid = std::process::id();
+            let ace_count = acl.ace_count;
+            let flags = ace[1];
+            let mask = u32::from_ne_bytes([ace[4], ace[5], ace[6], ace[7]]);
+            eprintln!(
+                "Windows SQLite disallowed allow ACE v1: pid={pid} index={index} \
+                 count={ace_count} flags={flags:#04x} mask={mask:#010x} \
+                 control={control:#06x} token_sid_words={current:08x?} \
+                 owner_sid_words={owner:08x?} ace_sid_words={words:08x?}"
+            );
             return failure();
         }
         aces.push(ace.to_vec());

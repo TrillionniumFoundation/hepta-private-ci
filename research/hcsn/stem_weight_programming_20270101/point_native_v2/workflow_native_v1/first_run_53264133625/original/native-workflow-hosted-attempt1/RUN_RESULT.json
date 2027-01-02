@@ -1,0 +1,64 @@
+{
+  "automatic_retries": 0,
+  "device_calls": 0,
+  "elapsed_ns": 728703588,
+  "errors": [],
+  "gpu_used": false,
+  "legacy_source_lock_sha256": "aa47fc2d14e3ab1cb65c7a52a10714bdcca96c23c617c85f8742d7a5c2104a00",
+  "new_compilations": 0,
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "qualification": {
+    "case_names": [
+      "test_01_parent_child_handoff",
+      "test_02_recovery_shared_budget_no_refill",
+      "test_03_infeasible_does_not_open_future",
+      "test_04_future_binding_rejected_before_any_start",
+      "test_05_pending_uncertain_retains_original",
+      "test_06_pending_expiry_keeps_handle_without_point",
+      "test_07_invalid_clock_frame_before_ffi",
+      "test_08_second_axis_failure_keeps_snapshot_charges_calls",
+      "test_09_next_start_failure_keeps_pending_allows_retry"
+    ],
+    "counts": {
+      "actual_point_ffi_returns": 23,
+      "actual_program_ffi_returns": 36,
+      "injected_point_returns": 1,
+      "injected_program_returns": 1,
+      "point_transport_calls": 24,
+      "program_transport_calls": 37
+    },
+    "counts_match": true,
+    "cross_process_recovery": false,
+    "device_calls": 0,
+    "errors": [],
+    "expected_counts": {
+      "actual_point_ffi_returns": 23,
+      "actual_program_ffi_returns": 36,
+      "injected_point_returns": 1,
+      "injected_program_returns": 1,
+      "point_transport_calls": 24,
+      "program_transport_calls": 37
+    },
+    "failures": [],
+    "gpu_used": false,
+    "new_compilations": 0,
+    "seconds": 0.07633912100000373,
+    "skipped": [],
+    "success": true,
+    "tests": 9,
+    "whole_foundation_hia_native": false,
+    "workflow_integration": true,
+    "workflow_owner_python": true
+  },
+  "qualification_result": {
+    "bytes": 1304,
+    "sha256": "80f4eae9d63e90a0cfd794373a19d0e6803c88ac08fa93063dd42fa6792f1569"
+  },
+  "root_admission_sha256": "1018174b19b2067314ef2da28cab594584bc31669c33a7004b5d0546cf8f945d",
+  "schema": "hepta.native-workflow.one-shot.v1",
+  "source_head": "f4b0be763390e7db7b066b75e85a13afbf5b29df",
+  "status": "passed",
+  "workflow_manifest_sha256": "872e387783723794c8f1c552c62425985b68d123432a60558b1128fa2a480775"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.hcsn.effective-clock.static-review.v1",
+  "candidate": "e419e09531cce2d705d3f4b2e0954aa10a66a834",
+  "source_commit": "47054355a2590f50ec247c13a787afa886d7c58c",
+  "decision": "No definite blocking defect found in this read-only review. Execution remains the root agent's separate one-attempt decision.",
+  "controls": [
+    {
+      "path": "THEORY_ZH.md",
+      "bytes": 5597,
+      "sha256": "40195d95bfc108b09b24b54fa2e09576ec7c1cf15799a227a2e9241c688e29d3",
+      "git_blob": "a2a236871130957b7198ceee9cfebb2d6d80ae5a"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 2059,
+      "sha256": "d150906453a99201aa8ccdaed1871d188d9709cce8a38221212630599cec2b35",
+      "git_blob": "cd77eddfdb4b918828933f77b2598d6dc7ab5c18"
+    },
+    {
+      "path": "qualify.py",
+      "bytes": 10016,
+      "sha256": "614b9342ab1ca8d295fda9bf2b651f7559091efba22a38e7845e2a81a833e369",
+      "git_blob": "a34cbc8b46c4cc4790b6f4d11ea65c340865d18a"
+    },
+    {
+      "path": "SOURCE_LOCK.json",
+      "bytes": 3563,
+      "sha256": "22494522887442abf19218bd00a4b26ed4943ee1d23163645071a9a7d95279cf",
+      "git_blob": "fef13aaa1db0dbd0bcbfa6bede52cff09b791406"
+    }
+  ],
+  "source_readback": [
+    {
+      "path": "tools/hcsn/leased_stem_20261230/model.py",
+      "bytes": 15886,
+      "sha256": "886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1",
+      "git_blob": "c3feaf2f06fb22f424b668a4c3076c7284ff2ba9"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892"
+    }
+  ],
+  "checks": [
+    "Actual NumPy memory update is decay * memory + gain * drive; the core transition and drive do not read the memory state.",
+    "For common core state and inputs, the two-trajectory rounding recurrence and finite product expansion are valid.",
+    "Positive actual decay defines a mathematical effective clock; decay zero removes earlier initial-condition terms but not later rounding terms.",
+    "The geometric error floor and the conditional eta*(1-product) bound follow under their explicitly stated uniform assumptions.",
+    "For two multiplications and one addition with gradual underflow, the bound u*(2+u)*S+(3+2*u)*s follows from three basic rounding bounds.",
+    "At memory 1/4 or 3/4 the smaller adjacent half spacing is at least 2^-56. The declared gain below 2^-59 and admitted drive range suffice for the local stagnation implication.",
+    "The qualifier calls the original Stem.step four times and checks actual decay, gain, memory bytes, cursor, stored clock, unchanged parameters, and unchanged source/control bytes.",
+    "The normal comparison uses an independent 100-digit Decimal exp(-1)/2 and the predeclared 2^-50 absolute tolerance."
+  ],
+  "boundaries": [
+    "The four calls have not been executed by this reviewer.",
+    "The explicit initial states are numerically admissible constructions, not demonstrated task histories.",
+    "No infinite floating-point trajectory, device task failure, HIA/native qualification, owner adoption, or universal contraction result is inferred.",
+    "The basic-operation error bound excludes unproved libm error; actual stored coefficients absorb exponent evaluation error.",
+    "The current source and this new diagnostic do not inherit the old 17-step or spectral panel qualification."
+  ],
+  "candidate_imports": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "source_edits": 0
+}
