@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-first-full-scan-review",
+  "review_date": "2027-01-01",
+  "review_timezone": "America/New_York",
+  "source_commit": "4a3f7d4fc96a4322a57325336eab805f56f52f32",
+  "scanner_version": "2.4.3",
+  "prior_source_capsule_sha256": "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02",
+  "prior_current_diagnostics": 875,
+  "scan_identity": {
+    "run_id": 53255111474,
+    "job_id": 164921074146,
+    "attempt": 1,
+    "raw_log_bytes": 255841,
+    "raw_log_sha256": "e0403d741c58e170caf1a1d0290aa9502d1cb73cc9b682a12ed3f43c349a10c7",
+    "historical_diagnostics": 224,
+    "current_diagnostics": 1012,
+    "unexpected": 137,
+    "missing_or_stale": 0
+  },
+  "review_method": "Read all 17 fixed source files and bind every new occurrence to its source blob, line, diagnostic digest and multiplicity. Locate all 118 JSON occurrences in their actual string fields without ambiguity. Strict Base64 decoding verifies 52 encoded objects across eight envelopes against their declared lengths and SHA256 values; the two complete chunked archives also match their contiguous offsets, whole lengths and digests. Embedded source text matches the separately retained reader exactly. No payload, model, scanner or application is rerun by this review. Preserve all previous reviews and the scanner configuration. The single technical-original exception is additionally bound to its exact wrapper manifest and member identity.",
+  "configuration": {
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac"
+  },
+  "technical_original": {
+    "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
+    "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+    "bytes": 7881,
+    "sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
+    "freeze_path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/WRAPPER_FREEZE.json",
+    "freeze_blob": "d6ce935a4820894c30e78119450ff293106b1907",
+    "freeze_member": "collect_evidence.py"
+  },
+  "entries": [
+    {
+      "path": "research/cell_system_review_20261231/fee_aware_act_wide_r1_math_r2/PUBLIC_DELIVERY_TRANSPORT_R2.json",
+      "blob": "97cb6931bad59dc4b5c5da5fb465d08279aa902b",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":38,"diagnostic_sha256":"084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e","count":1},
+        {"line":38,"diagnostic_sha256":"13f596a5ecb582ac25c9f1e64b9ebb1cd8ab391c78e5a97c4a7d24ce2f737e8e","count":1},
+        {"line":38,"diagnostic_sha256":"161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad","count":1},
+        {"line":38,"diagnostic_sha256":"18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa","count":1},
+        {"line":38,"diagnostic_sha256":"19fc14ca978c68047a52246a15d8da4dc14af26e5e97c06acb3491940c00780b","count":1},
+        {"line":38,"diagnostic_sha256":"1a1ba2ec39ed809432bbf56c8c9fbfff8d37d740e7017c8edf8519ce00ea4365","count":1},
+        {"line":38,"diagnostic_sha256":"26b76b136b435472631527d0a50a10d303e5ff0af676d9f98ed758d1da53d866","count":1},
+        {"line":38,"diagnostic_sha256":"343a28d225e4d08ddadf14ff4625da3178e7eceb7fa10d12643e58f66d7f8f6e","count":1},
+        {"line":38,"diagnostic_sha256":"492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e","count":1},
+        {"line":38,"diagnostic_sha256":"613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22","count":1},
+        {"line":38,"diagnostic_sha256":"686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9","count":1},
+        {"line":38,"diagnostic_sha256":"976bc5688a0871d2f3d99b683fa64f357d5213283d80659eb0bc0c8a1b2211be","count":1},
+        {"line":38,"diagnostic_sha256":"9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb","count":1},
+        {"line":38,"diagnostic_sha256":"9b3a0ad30f8404287c407d023e4c534c2ed812a7dca7d52e1e3f26ecfa60b314","count":1},
+        {"line":38,"diagnostic_sha256":"c02bce85c9bf6cf4e39b93bb04e4dc733a4dfa2325b0de76d4dda8b8dd0c1bfa","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/PUBLIC_OUTPUTS_TRANSPORT_R0.json",
+      "blob": "92d8c72464a45538773c6236feace43750df4988",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":9,"diagnostic_sha256":"8037804cdd8d5593000839906de3c2ea45bb8be8757fc70cd4f3b95de17492a0","count":1},
+        {"line":9,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":21,"diagnostic_sha256":"0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98","count":1},
+        {"line":21,"diagnostic_sha256":"4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a","count":1},
+        {"line":21,"diagnostic_sha256":"7baf59183730d2a37f02d223c62f3c608a1f9b1e73b961eb5f7984182021d6d6","count":1},
+        {"line":21,"diagnostic_sha256":"bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f","count":1},
+        {"line":33,"diagnostic_sha256":"4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a","count":1},
+        {"line":33,"diagnostic_sha256":"877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968","count":1},
+        {"line":33,"diagnostic_sha256":"b7012fbbe8e8be9849241df3a0eaa95b954564e6a6e0f4dc459c85c621950c18","count":1},
+        {"line":33,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":1},
+        {"line":33,"diagnostic_sha256":"d0bf1c888c1d858225f4c8d82ef1818feec6c90b0e5b0ae8e29454208c96ae5f","count":1},
+        {"line":33,"diagnostic_sha256":"f056c53f5eed0754fae4218a7581e3b27233cc0cdb6886ea257df70729e1c664","count":1},
+        {"line":45,"diagnostic_sha256":"01c5e1bc57efb8f5b3c7f9c241d30e194e19c89d0141380a9b2649e9a4361f83","count":1},
+        {"line":45,"diagnostic_sha256":"4cba72d94cdf811fb8f971361d8f97ce40d2a6b4374de776c954632055ab6a64","count":1},
+        {"line":45,"diagnostic_sha256":"652cf8293b19dd569b1d0285483ba965c713a4aab03b237dbe3c7b92e9e2bd8a","count":1},
+        {"line":45,"diagnostic_sha256":"993179bc8778ac362b8a8d136eda58dbad4460cfb90fc70da16860996d08f68d","count":2},
+        {"line":45,"diagnostic_sha256":"b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e","count":1},
+        {"line":45,"diagnostic_sha256":"de1af272c6754c48a966bb625a6e09796f3686f9b565b2eb5547335f901fb734","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/SOURCE_PACKET_R0.json",
+      "blob": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
+      "review_basis": "encoded source payload",
+      "review_note": "The serialized Python source text is byte-identical to the separately retained reader. The recorded occurrences name its saved outer-record alias. Preserve the source packet, the alias, and each repeated occurrence.",
+      "diagnostics": [
+        {"line":17,"diagnostic_sha256":"bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f","count":3}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/source/review_saved.py",
+      "blob": "64caa786358018000569619549cae37b0d7f0904",
+      "review_basis": "program identifier",
+      "review_note": "The recorded local identifier aliases the saved outer execution record and is used for process return and group-empty checks. Preserve the original reader bytes.",
+      "diagnostics": [
+        {"line":206,"diagnostic_sha256":"bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f","count":1},
+        {"line":208,"diagnostic_sha256":"bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f","count":2}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/SOURCE_PACKET_R1.original.json",
+      "blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":270,"diagnostic_sha256":"ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/actual_native_r0/SCIENTIFIC_CAPTURE_TRANSPORT_R0.json",
+      "blob": "83ae43269a7e09e5062e12959fde70ddafc1e969",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":12,"diagnostic_sha256":"00e5114a02b7523a86403b988546f485c75040389a8e72caf090234ea3e330e2","count":1},
+        {"line":12,"diagnostic_sha256":"084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e","count":2},
+        {"line":12,"diagnostic_sha256":"2577604b3aacad6be5c93445e2ac1031d73f858a15861f2b8ab132952877a3e0","count":1},
+        {"line":12,"diagnostic_sha256":"492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e","count":1},
+        {"line":12,"diagnostic_sha256":"56df5e0f149fdc9656ba47c0dd35b8d9c470f87799f5ef8bab78b0007b15d3f6","count":1},
+        {"line":12,"diagnostic_sha256":"587f207b3d3096cace4ea6e09bc52f6e0c91fc34bb7bf3938df772e5d1a1d355","count":1},
+        {"line":12,"diagnostic_sha256":"656c63b8b7d57ea866abd3af148775f3540ee6fec143cff41fb82d938d89c803","count":1},
+        {"line":12,"diagnostic_sha256":"6a5216e197c75ce9f82fe757f8239ea27d38d07194c9594a59244e6a082f7dd9","count":1},
+        {"line":12,"diagnostic_sha256":"6beb821c77617577b4ad18a67be7a6d914063122ccf87cb0eb27f5e5488ff520","count":1},
+        {"line":12,"diagnostic_sha256":"6dee06945fa513fe6fd638854f1604c3605ecf112c971e6571bf003ddbc1acbc","count":1},
+        {"line":12,"diagnostic_sha256":"a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525","count":2},
+        {"line":12,"diagnostic_sha256":"bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f","count":1},
+        {"line":12,"diagnostic_sha256":"c73fb826b46df9f550c91125d6149a65abcb78ddd5407c8514701cb6e122eb8d","count":1},
+        {"line":12,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":12,"diagnostic_sha256":"cf3ea64088d4d339c723573572137357a32d87e42bddd362f60ce68eebe83699","count":1},
+        {"line":12,"diagnostic_sha256":"e2d0d34d0e55486d2a0296024b1c72987a83ce6292f7df0d2e97a54a52853506","count":1},
+        {"line":12,"diagnostic_sha256":"e3abd296ded0c7d75e8c43c34bd9d05c535180afd80bfaa26c2e72c34e37e4d9","count":1},
+        {"line":12,"diagnostic_sha256":"f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/retention_native_r0/COMPLETE_RECORDS_TRANSPORT_R0.json",
+      "blob": "f3e108fc33f0e2c6f48246fbf4a1194c69c83685",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":1,"diagnostic_sha256":"215c22be3fbf4e3a12b59cf9af80944236a22eb6712e3e87f98d285252c88844","count":1},
+        {"line":1,"diagnostic_sha256":"2b4de469f007e71e5c233c2e66b29f3e6ae99cfb09957823743f70d30d4d96ea","count":1},
+        {"line":1,"diagnostic_sha256":"4644f6bdcc4e6f188eccf760a0140db4c2a1c5e90e5e9039d0c0702ca7da3326","count":1},
+        {"line":1,"diagnostic_sha256":"4c82da94416d0e4acd6d6cd64ab6b9fd3626fc51f1d58edad0e6edfdefa2faba","count":1},
+        {"line":1,"diagnostic_sha256":"76cb3324b35ecc4bcdb617e41bf3abf1dce46498e159a4c858055f4f63e1538c","count":2},
+        {"line":1,"diagnostic_sha256":"b7ba3bc5de2e405a56711977613eaa549262d718ad6dfef4463addab3f7d0f03","count":2},
+        {"line":1,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/retention_projection_r0/PUBLIC_INPUTS_AND_RECORDS_TRANSPORT_R0.json",
+      "blob": "351c1d82de66fd0702f6fb1d46c5c607b9660cae",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":1,"diagnostic_sha256":"06f2bcca4b0a966010e46e9ecc702da3f91fb04a3e61ab23e1a090dc1eab22f2","count":1},
+        {"line":1,"diagnostic_sha256":"1a1ba211b2871f4e9a72a76844a043810686c4e8809065f2212f33cc82d3b808","count":1},
+        {"line":1,"diagnostic_sha256":"1a8850869add6a572a6f8ec2e6e4cf87eba86178b623fb8891062bb08fb31604","count":1},
+        {"line":1,"diagnostic_sha256":"4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a","count":1},
+        {"line":1,"diagnostic_sha256":"afbc138cf308bd45d3f2d897ece60f9fc83f48d5c2f8a5627949fe3ad37ae7a9","count":1},
+        {"line":1,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":2}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/SOURCE_CONSTRUCTION_R0.json",
+      "blob": "47c0c44e341dcb54858ef8da4ee79981986d4189",
+      "review_basis": "program identifier",
+      "review_note": "The recorded string names the declared unsigned integer node in the authored graph. It is a typed program symbol, not prose; retain the full graph bytes.",
+      "diagnostics": [
+        {"line":4803,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py",
+      "blob": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
+      "review_basis": "program identifier",
+      "review_note": "The recorded identifier names the updated division-count node and its bound checks in the authored graph. Preserve the existing source bytes.",
+      "diagnostics": [
+        {"line":137,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":139,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":2},
+        {"line":140,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1}
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/temporal_secant_hia_q61_r1/proof/check_finite_edit.py",
+      "blob": "d89a3353c6fba4d5eb281cfb5e1aab916a73a1e3",
+      "review_basis": "program identifier",
+      "review_note": "The recorded variable is a rational error bound used in the recurrence, assertion, and final radius. Preserve the mathematical program bytes and multiplicity.",
+      "diagnostics": [
+        {"line":46,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":1},
+        {"line":58,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":2},
+        {"line":63,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":1},
+        {"line":67,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":1}
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
+      "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+      "review_basis": "preserved frozen technical wording",
+      "review_note": "The exact technical description of a parsing failure on source line 111 remains understandable. The independently retained wrapper manifest pins this member to 7881 bytes and the recorded SHA256; changing a comment would change that identity. Accept only this exact path, blob, line, diagnostic digest, and count. The source is frozen preparation; no runtime stage receipt is inferred.",
+      "diagnostics": [
+        {"line":111,"diagnostic_sha256":"1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19","count":1}
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/gamma_history_control_v1/actual_rog_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":29,"diagnostic_sha256":"161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad","count":1},
+        {"line":36,"diagnostic_sha256":"0e76cf62883b9692fbdc107124e05720d880b717aed48ec051dff0efbbc3b3cc","count":1},
+        {"line":36,"diagnostic_sha256":"4a7a500854887c4473ad3a67d33910ec5cfa0a8d7bdcf2e04407d6eee21effcf","count":1},
+        {"line":36,"diagnostic_sha256":"e24c6599de9f3341e073a19c3d9bece6a56e285cbfce6d9ebfe328d9e0303ea7","count":1},
+        {"line":50,"diagnostic_sha256":"877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968","count":1},
+        {"line":64,"diagnostic_sha256":"a9c66806b45b85bc7881d79d810e44b2ecf0badcd2a5fbee15405fb6b390e2b4","count":1},
+        {"line":64,"diagnostic_sha256":"bc1a2e3a4a7ea6258c5bad9550fe7349cda6e2ac14f04aedb9284fcc2105f2bc","count":1},
+        {"line":71,"diagnostic_sha256":"1136fdee98a565ef83fb25af2379038000e89099007eabcea37c534aa7817237","count":1},
+        {"line":78,"diagnostic_sha256":"4d174e47ba51ca3eebc67f4c1f445ce066d607b4cfeb17abd6819adc410203cb","count":1},
+        {"line":78,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":78,"diagnostic_sha256":"d13b602f26c2172e174da0ac842bd5c972f3e8e4e70a9c0d5c3dc2b6df4be18d","count":1},
+        {"line":85,"diagnostic_sha256":"570ad7c411bee44ab13fe06b5a68de9ab3915d9a452ceb3a91cbe334e7135e3d","count":1},
+        {"line":85,"diagnostic_sha256":"613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22","count":1},
+        {"line":85,"diagnostic_sha256":"daaca6894569a03e3f8d1a91d37b2bf80644225ddb3b5c6bacf05c2e1b8d6851","count":1},
+        {"line":92,"diagnostic_sha256":"2c81bdf07150d1f365de96db061a542b6c7b6aebc3580b1c46b480133e284a43","count":1},
+        {"line":99,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":106,"diagnostic_sha256":"fa288876268b34ef2993d063a5c5311a43db4f5a1704752a814b7dea90a49f3f","count":1},
+        {"line":113,"diagnostic_sha256":"18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa","count":2},
+        {"line":113,"diagnostic_sha256":"564eaf3890d466e5a6119292178272408ac9c6449a4b2d00a09374545fe896f8","count":1},
+        {"line":120,"diagnostic_sha256":"43e3d0b4d0f7b3a87f2614a42c70d1df8143c87469c78d1db258aa3e6f963199","count":1},
+        {"line":120,"diagnostic_sha256":"a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5","count":1},
+        {"line":127,"diagnostic_sha256":"8f42715c689d7a7281f8a7a6fe182f3eb92db31aceb74440074ed7210580acaa","count":1},
+        {"line":127,"diagnostic_sha256":"b2f4aac7c52cf4704c68d4155259464c3349e3a22aac0195de897d60d4a6419b","count":1},
+        {"line":134,"diagnostic_sha256":"0153ce12a0f498aaa50d6350451365d60b48142c10f49be6af40562d262d0955","count":1},
+        {"line":134,"diagnostic_sha256":"527f28268b4700e38154f139d0f7aac3e57a9cf119c091cceee1f1599b360df7","count":1},
+        {"line":148,"diagnostic_sha256":"a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5","count":1},
+        {"line":148,"diagnostic_sha256":"b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e","count":1},
+        {"line":155,"diagnostic_sha256":"dafce97d8c91410e49c71f6112d51008304d6ae6dbaf593eae5c2c90e71b785d","count":1},
+        {"line":169,"diagnostic_sha256":"0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98","count":1},
+        {"line":169,"diagnostic_sha256":"686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9","count":1},
+        {"line":190,"diagnostic_sha256":"7d7e8f17f0dddac287ff8257cb34027462995f864093f4f73bda9938c449186b","count":1},
+        {"line":197,"diagnostic_sha256":"17e91a47a8df6bd313be889c8cc5a1610366667b32b521029940ad902494c3a2","count":1}
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_owner_window_python23_actual_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
+      "review_basis": "encoded source payload",
+      "review_note": "Every recorded occurrence is inside an explicitly encoded Base64 string. Strictly decode all encoded objects in this envelope and compare declared lengths and SHA256 values; retain the complete source bytes. This is a lexical and byte-identity review, not an execution or scientific qualification.",
+      "diagnostics": [
+        {"line":17,"diagnostic_sha256":"9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb","count":1},
+        {"line":17,"diagnostic_sha256":"e84aaffb0dc7dffd26d5f743440890020d349590836a70df27934e0b20dd4687","count":1},
+        {"line":23,"diagnostic_sha256":"44d154aefc800d57324bd4e715cf3b9dc0c4487fd7bc7b7a8580c894255b44d9","count":1},
+        {"line":23,"diagnostic_sha256":"acf0f864b92496975875596c243ee689f437f2484a2f0955db6c740a5cdcd442","count":1},
+        {"line":29,"diagnostic_sha256":"b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e","count":1},
+        {"line":41,"diagnostic_sha256":"2d4ec9af34fff435991e469086dbc2cbd796512b812a0898b57ce74b8138d325","count":1},
+        {"line":41,"diagnostic_sha256":"5f42951550dea518753bb8d1a5cdca8acf860501fbc0d0d70ff93b21087c2aa9","count":1},
+        {"line":41,"diagnostic_sha256":"bc18fbe4155ea0d03f7c6177e8124ddf6a664e4ecbdda78d437d3e6883b199a4","count":1},
+        {"line":53,"diagnostic_sha256":"a7f7c87f4160ccf3845e22de9e0eba95ff96381d66b56f5e149350198f5c703e","count":1},
+        {"line":59,"diagnostic_sha256":"8db92b45d19ddb8825ac25e320f3e2a45b90c8bb0268d3319506ea1fbdcf7ba5","count":1}
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/README_ZH.md",
+      "blob": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The recorded occurrence is a component of the cited author's actual university domain. Preserve the published URL and source bytes.",
+      "diagnostics": [
+        {"line":144,"diagnostic_sha256":"c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2","count":1}
+      ]
+    },
+    {
+      "path": "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/evidence.py",
+      "blob": "a54554ce029325312889740d96c7459cbc092e31",
+      "review_basis": "program identifier",
+      "review_note": "The recorded local identifier holds the dispatch row index and constrains subsequent observations in the retained trace. Preserve its definitions and uses.",
+      "diagnostics": [
+        {"line":81,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":85,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1},
+        {"line":134,"diagnostic_sha256":"cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d","count":1}
+      ]
+    },
+    {
+      "path": "tools/hcsn/retention_projection_r0/PROOF_ZH.md",
+      "blob": "eebbc6f90c632f50379d92d656d445fc1e80f9db",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The recorded symbol is the upper representable-word endpoint in the binary64 ordering argument. Both occurrences on the same line are intentional; retain their multiplicity.",
+      "diagnostics": [
+        {"line":46,"diagnostic_sha256":"a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525","count":2}
+      ]
+    }
+  ],
+  "existing_encoding_warnings": []
+}
