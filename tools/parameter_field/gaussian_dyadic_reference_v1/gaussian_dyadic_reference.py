@@ -321,3 +321,4 @@ def to_record(value):
     if value is None or type(value) in (str, int, bool):
         return value
     raise ReferenceRefusal("unsupported record value")
+
