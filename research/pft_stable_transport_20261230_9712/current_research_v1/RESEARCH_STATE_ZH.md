@@ -14,9 +14,11 @@
 
 独立保存字节审计V2已完成384个native容器、16,944,690个有限F64词、345,810个FENV事件及全部精确标量核对。其后置文件检查因对原ZIP误用8 MiB默认cap失败，V2原状态永久保留FAILED；另行一次身份补全R1已核完原2,158件、192,310,726 B，全部与V2保存身份一致，完整child CPU1.275694秒。组合结论是“固定V2已完成数值审阅节＋稍后的完整身份补全”，不证明两次观察之间文件连续不变。V1嵌套/扁平回执错误与补全V1历史路径拒绝均完整保留。[精确修订、有号补偿方案与失败谱系](https://github.com/TrillionniumFoundation/hepta-papers/commit/b084a9423b2b674344d1c0d727ac43d576316745)。
 
-精确优先级索引先完成1,263行合成等价控制，再完成固定三臂172,905条真实保存观察的old/new/original路由与投影逐行比较，408件输入前后身份一致。激活路径重复状态序列化从最多两次减为一次，原优先级和输入拒绝域保留。真实保存记录检查完整child CPU26.181256秒；局部计时仅含lookup/projection，不含模型或新原生head。新索引尚未取得完整Actor执行的匹配成本结论。
+精确优先级索引先完成1,263行合成等价控制，再完成固定三臂172,905条真实保存观察的old/new/original路由与投影逐行比较，408件输入前后身份一致。激活路径重复状态序列化从最多两次减为一次，原优先级和输入拒绝域保留。真实保存记录检查完整child CPU26.181256秒；局部计时仅含lookup/projection，不含模型或新原生head。新索引尚未取得完整Actor执行的匹配成本结论。完整实测lookup原件与补全身份历史已推送[08561ca9](https://github.com/TrillionniumFoundation/hepta-papers/commit/08561ca959891a1a43c1f1a1f018415bee156dac)。
 
-当前300之后的93项缺口已分为16项既有路由锁定、29项实际输入保护冲突、48项旧逐别名非负充分门排除。新有号联合补偿方案以当前300为基线，保留原SAFE/保护和路由优先级，使用候选占用与风险阈值重优化slack；旧205的B和Γ不作为新增益。追加48格式和结构筛查仍为SOURCE_ONLY，覆盖332只是条件上界。先核完整别名与固定候选PMF/J，再决定原生验证，不枚举全部子集试到通过。
+两候选同PMF的原因已经另行闭合：完整60984别名和256动作向量核对后，全部四个动作差异在five296基线下的精确到达概率均为0；seven300同样为0。第一次分歧必须先到达完整差异并集，因此同一已归档状态图上首次分歧概率为0。此论证不能把任意一项零占用编辑独立删除，也不等于权重、完整head输出、执行成本或新环境相同。唯一检查读4个occupancy文件、56个有理数，完整child CPU0.487271秒；无Actor、DP或PMF重算。[完整原件与证明9a5c1d3e](https://github.com/TrillionniumFoundation/hepta-papers/commit/9a5c1d3ed3469f6d237b53f117275113e19ecea0)。
+
+当前300之后的93项缺口已分为16项既有路由锁定、29项实际输入保护冲突、48项旧逐别名非负充分门排除。新有号联合补偿方案以当前300为基线，保留原SAFE/保护和路由优先级，使用候选占用与风险阈值重优化slack；旧205的B和Γ不作为新增益。追加48的V2完整结构筛查已唯一执行完成：12输入8437754 B、全57635物理状态/60984别名、60607保护、original SAFE和旧300优先级通过，计划动作表58171 B，计划覆盖332/377。完整child CPU0.964217秒，658684项join检查；无模型、native、lookup或PMF调用。332仍是计划策略覆盖，未成为实际新head或收益验收。接下来核固定128世界新PMF、pooled分布及当前300下优化J，再决定原生验证，不枚举子集试到通过。
 
 ## 新完成：逐条到达请求的持久原生helper
 
@@ -24,7 +26,7 @@ R2唯一实机执行完成88个已保存请求、176份退出后快照和单help
 
 R1首query发送前的SEND_DEADLINE失败保留。R2将一秒通信窗放在持久准备之后，准备/验证仍受115秒全程预算；新局部时长不是旧端到端窗口的同指标。14组字面控制、7个AST及全文回读先通过，随后唯一实机成功。
 
-外部Runtime generation lease与adoption仍未实现，R2输入仍为已保存query。新[held generation研究接口源码](../runtime_weight_held_generation_v1/README_ZH.md)已基于固定hepta-runtime main准备：真实Session/Dispatcher、单helper逐条hidden、完整输出、provisional回复、最后seal.done确认持久化后提交。61件源码/基线/协议已保全，24个故障控制及真实152/2032接线在本段更新时尚未执行，不能以源码代替资格。该候选使用显式新provider，不改旧布尔HIA协议；旧profiles的done.counts增加provider_budget:null，旧journal不宣称逐字节不变。
+外部Runtime generation lease与adoption仍未实现，R2输入仍为已保存query。新[held generation研究接口源码](../runtime_weight_held_generation_v1/README_ZH.md)已基于固定hepta-runtime main准备：真实Session/Dispatcher、单helper逐条hidden、完整输出、provisional回复、最后seal.done确认持久化后提交。61件V1源码/基线/协议已保全。原控制launch在解释器文件身份检查处失败，尚未启动owner或控制；独立诊断已取得官方Python文件0777的具体观察。V2另修abort的流捕获完整性声明，保留原24控制并另加10项，合34项，目前34控制及真实152/2032接线尚未执行。[诊断原件与具体范围](../runtime_weight_held24_runtime_stat_actual_v1/ACTUAL_RESULT_ZH.md)，[V2源码与协议](../runtime_weight_held_generation_v2/README_V2_ZH.md)。该候选使用显式新provider，不改旧布尔HIA协议；旧profiles的done.counts增加provider_budget:null，旧journal不宣称逐字节不变。
 
 ## 已完成：同一运行时的逐条与批量原生路由对照
 
@@ -73,7 +75,7 @@ Actions V1 在 HIA 安装 roster 对资源文件的检查处失败，0 模型/EL
 | 存储后的真实模型编辑 | Native176当前12Cell完整词表与递归效果通过 | 原生算术图的全域形式证明；历史逐位漂移保持失败 |
 | HIA可用性 | indexed13、Variable24、Indexed152联合运行和已保存88查询的逐条/批量原生对照通过 | 生产调用、全输入机器语义、多平台资格及真实body接入后的端到端成本比较 |
 | 完整F32输出持久保存 | F32 raw sidecar V2原锁offline构建、12父控制和4个受控SIGKILL恢复通过 | 真正checkpoint/lease/驻留tensor生产闭环、断电情形 |
-| Runtime接口 | 原接口控制及Indexed152实际模型后端、持久Session与76参数恢复通过；新held接线源码已固定 | 新held的24故障控制与真实152/2032接线、外部checkpoint/lease、崩溃恢复与多运营商闭环 |
+| Runtime接口 | 原接口控制及Indexed152实际模型后端、持久Session与76参数恢复通过；新held接线源码已固定 | 新held V2的34故障控制与真实152/2032接线、外部checkpoint/lease、崩溃恢复与多运营商闭环 |
 | 去中心化权重编辑 | 本地四分块精确合并通过；四台同一用户主机的保存分布精确归约已核验 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
 | 高效训练与净效用 | 已有具体构造/执行成本，私有NDU逐代完整Actor验收及正负结果 | 匹配任务强基线、净效用转正、独立轨迹与跨来源收益 |
 

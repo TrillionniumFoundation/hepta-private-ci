@@ -1,0 +1,42 @@
+{
+  "schema": "pft.held-v2-current-main-compatibility.v1",
+  "runtime_parent": "837d0b1b78c1230b6953dcc6a35a738799961df7",
+  "candidate_status": "SOURCE_ONLY; no production ref update",
+  "previous_full_integration_diff": {
+    "public_v1_path": "runtime_weight_held_generation_v1/PATCH_CURRENT_MAIN.diff",
+    "bytes": 388132,
+    "sha256": "8f95926ddbbcf8eb8687988417a074e3e6c2149079de3be966c975d7d86817d1",
+    "git_blob": "ddeac13c25bda9acd0b921d706b1d242ffc2cdfe"
+  },
+  "existing_main_modules_preserved_from_v1": [
+    {
+      "path": "candidate/workers/weight/weight_runtime/artifacts.py",
+      "bytes": 9175,
+      "sha256": "325744aa7532d86a27958a966cbafdbc7685ac3d4e3fec29ac80bfb6854ce130"
+    },
+    {
+      "path": "candidate/workers/weight/weight_runtime/providers.py",
+      "bytes": 19015,
+      "sha256": "2ed6b452bcdd85134282f1e125c0abf244c11a7ddbe48e7effa2836422562419"
+    },
+    {
+      "path": "candidate/workers/weight/weight_runtime/session.py",
+      "bytes": 25746,
+      "sha256": "2fcd18b29cdbc1281eab731ebbf9ab3070a1adf7bf74b99731856a2195ca5949"
+    },
+    {
+      "path": "candidate/workers/weight/weight_runtime/transport.py",
+      "bytes": 28665,
+      "sha256": "4e2e8e76e981f65a76efd33edbdc0ae76af6c0a5a712440c9a9067ff6b72f4fe"
+    }
+  ],
+  "additional_runtime_module_changes": [
+    "candidate/workers/weight/weight_runtime/pythia_held_router.py",
+    "candidate/workers/weight/weight_runtime/pythia_held_wire.py"
+  ],
+  "wire_protocol_names_and_limits_changed": false,
+  "original_24_control_sources_changed": false,
+  "additional_control_cases": 10,
+  "external_Rust_generation_authority": false,
+  "private_inputs_copied": false
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "pft.held-v2-literal-delta.v1",
+  "operation": "sequential exact one-occurrence string replacement on each pinned original; metadata-only reconstruction",
+  "files": [
+    {
+      "path": "candidate/workers/weight/weight_runtime/pythia_held_router.py",
+      "old": {
+        "bytes": 23915,
+        "sha256": "f3522e2c9d8ad6f6032502b728fe534ef6fa0459384055bedfab3bc5db27d54c"
+      },
+      "new": {
+        "bytes": 27142,
+        "sha256": "60582ba814cbb575822bdce0cc48fb4ecd16970b9defaf4d11f8d9621a526448"
+      },
+      "replacements": [
+        {
+          "label": "capture_evidence",
+          "old": "    def _retain_all_raw(self):\n",
+          "new": "    def _capture_evidence(self, capture_finished, cleanup_errors):\n        \"\"\"A file inventory is not proof that every pipe byte reached its sink.\"\"\"\n        pipe = self.pipe\n        sinks = ({name: {\"file\": sink.path.name, **sink.identity(),\n                         \"fd_closed\": sink.fd is None}\n                  for name, sink in sorted(pipe.sinks.items())} if pipe is not None else {})\n        reads = dict(pipe.read_counts) if pipe is not None else {}\n        eof = sorted(pipe.eof) if pipe is not None else []\n        capture_errors = list(pipe.capture_errors) if pipe is not None else []\n        owned_errors = list(self.process_record.get(\"cleanup_errors\", []))\n        terminal_complete = (\n            self.process_record.get(\"start_attempted\") is True and\n            self.process_record.get(\"handle_returned\") is True and\n            self.process_record.get(\"primary_terminal_received\") is True and\n            self.process_record.get(\"owned_tree_empty\") is True and\n            self.process_record.get(\"terminal_unknown\") is False and\n            self.process_record.get(\"complete_owned_cost_available\") is True)\n        streams_complete = bool(\n            pipe is not None and capture_finished and terminal_complete and\n            pipe.stdin_closed and eof == [\"stderr\", \"stdout\"] and\n            set(sinks) == {\"stdin\", \"stdout\", \"stderr\"} and\n            all(row[\"all_observed_bytes_retained\"] and row[\"fd_closed\"]\n                for row in sinks.values()) and\n            all(reads.get(name) == sinks[name][\"bytes\"] for name in (\"stdout\", \"stderr\")) and\n            not capture_errors and not owned_errors and not cleanup_errors)\n        return {\"schema\": \"hepta.weight.held-stream-capture-evidence.v2\",\n                \"pipe_owner_created\": pipe is not None, \"capture_finished\": capture_finished,\n                \"stream_capture_complete\": streams_complete,\n                \"terminal_and_owned_cost_complete\": terminal_complete,\n                \"output_eof_observed\": eof, \"sinks\": sinks, \"read_counts\": reads,\n                \"capture_errors\": capture_errors, \"owned_cleanup_errors\": owned_errors,\n                \"abort_cleanup_errors\": list(cleanup_errors), \"io_cutoff\": dict(self.io),\n                \"stdin_scope\": \"Durable prepared intentions; pipe-write counters separately record delivered bytes\",\n                \"no_helper_started\": self.process_record.get(\"start_attempted\") is False}\n\n    def _retain_all_raw(self):\n"
+        },
+        {
+          "label": "inventory_not_complete",
+          "old": "        return {\"schema\": \"hepta.weight.held-raw-custody.v1\", \"complete\": True,\n                \"files\": entries, \"bytes\": total,\n",
+          "new": "        return {\"schema\": \"hepta.weight.held-raw-custody.v2\", \"complete\": False,\n                \"observed_file_inventory_complete\": True,\n                \"stream_capture_complete\": False, \"files\": entries, \"bytes\": total,\n"
+        },
+        {
+          "label": "finish_capture",
+          "old": "            self.pipe.close()\n            self.finish_record = {\"schema\": \"hepta.weight.held-helper-terminal.v1\",",
+          "new": "            self.pipe.close()\n            capture = self._capture_evidence(True, [])\n            need(capture[\"stream_capture_complete\"], \"HELD_FINAL_STREAM_CAPTURE\",\n                 \"Complete raw streams require EOF, intact closed sinks, and clean known cleanup\")\n            raw_custody = self._retain_all_raw()\n            raw_custody.update(complete=True, stream_capture_complete=True, capture=capture,\n                               live_process_may_append=False)\n            self.finish_record = {\"schema\": \"hepta.weight.held-helper-terminal.v1\","
+        },
+        {
+          "label": "finish_raw",
+          "old": "\"raw\": self._retain_all_raw(), \"io_cutoff\": dict(self.io)}",
+          "new": "\"raw\": raw_custody, \"io_cutoff\": dict(self.io)}"
+        },
+        {
+          "label": "abort_initial",
+          "old": "        errors = []\n        if self.process_record[\"start_attempted\"]:",
+          "new": "        errors = []\n        capture_finished = False\n        if self.process_record[\"start_attempted\"]:"
+        },
+        {
+          "label": "capture_marker",
+          "old": "                    self.pipe.finish_capture(cleanup_deadline)\n",
+          "new": "                    self.pipe.finish_capture(cleanup_deadline)\n                    capture_finished = True\n"
+        },
+        {
+          "label": "abort_evidence",
+          "old": "        result = {\"schema\": \"hepta.weight.held-generation-abort.v1\",",
+          "new": "        capture = self._capture_evidence(capture_finished, errors)\n        result = {\"schema\": \"hepta.weight.held-generation-abort.v2\","
+        },
+        {
+          "label": "abort_raw_claims",
+          "old": "            \"retry_allowed\": False, \"raw_retention_complete\": False}\n        try:\n            result[\"raw\"] = self._retain_all_raw()\n            result[\"observed_raw_prefix_complete\"] = True\n            result[\"raw_retention_complete\"] = (\n                not self.process_record[\"terminal_unknown\"] and\n                self.process_record.get(\"owned_tree_empty\") is True)\n            result[\"raw\"][\"complete\"] = result[\"raw_retention_complete\"]\n            result[\"raw\"][\"live_process_may_append\"] = self.process_record[\"terminal_unknown\"]\n",
+          "new": "            \"retry_allowed\": False, \"raw_retention_complete\": False,\n            \"observed_file_inventory_complete\": False,\n            \"stream_capture_complete\": capture[\"stream_capture_complete\"], \"capture\": capture}\n        try:\n            result[\"raw\"] = self._retain_all_raw()\n            result[\"observed_file_inventory_complete\"] = True\n            result[\"raw_retention_complete\"] = capture[\"stream_capture_complete\"]\n            result[\"raw\"].update(complete=result[\"raw_retention_complete\"],\n                stream_capture_complete=capture[\"stream_capture_complete\"], capture=capture,\n                live_process_may_append=bool(self.process_record[\"terminal_unknown\"]))\n"
+        }
+      ]
+    },
+    {
+      "path": "candidate/workers/weight/weight_runtime/pythia_held_wire.py",
+      "old": {
+        "bytes": 12436,
+        "sha256": "d91aab74bb363234502dff71bd181dcb5ec1dcce20d58756bab8d3b13dfeed89"
+      },
+      "new": {
+        "bytes": 12857,
+        "sha256": "3aa087cea3d1bb2135a8068f87aff492dc938aa16b617d04994c4856e8518b73"
+      },
+      "replacements": [
+        {
+          "label": "append_sticky",
+          "old": "    def append(self, raw):\n        need(type(raw) is bytes, 'WRITE_BYTES_TYPE')",
+          "new": "    def append(self, raw):\n        try:\n            self._append(raw)\n        except BaseException:\n            self.complete = False\n            self.io['sink_append_failed'] = self.io.get('sink_append_failed', 0) + 1\n            raise\n\n    def _append(self, raw):\n        need(type(raw) is bytes, 'WRITE_BYTES_TYPE')"
+        },
+        {
+          "label": "sync_sticky",
+          "old": "        os.fsync(self.fd)\n        self.io['file_fsync_returned'] = self.io.get('file_fsync_returned', 0) + 1",
+          "new": "        try:\n            os.fsync(self.fd)\n        except BaseException:\n            self.complete = False\n            self.io['sink_fsync_failed'] = self.io.get('sink_fsync_failed', 0) + 1\n            raise\n        self.io['file_fsync_returned'] = self.io.get('file_fsync_returned', 0) + 1"
+        }
+      ]
+    }
+  ],
+  "unified_reconstruction": [
+    {
+      "hunks": 6,
+      "reconstruction_equal": true
+    },
+    {
+      "hunks": 2,
+      "reconstruction_equal": true
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.weight.held-integration-preexecution.v2",
+  "status": "SOURCE_ONLY",
+  "admission": {
+    "controls": false,
+    "helper": false,
+    "model": false,
+    "only_root_dispatches_or_writes_refs": true
+  },
+  "runtime_parent": "837d0b1b78c1230b6953dcc6a35a738799961df7",
+  "provider": "pythia14m_indexed12_held_v1",
+  "generation": "2",
+  "source_revision": "V2 isolates raw file inventory from pipe-capture completeness; wire/profile namespaces and budgets unchanged.",
+  "worker_package_sha256": "49075b81aaa54ed74591090d212dfc4369c3996f5021f236e8117fd93f6cf185",
+  "upstream_v1": {
+    "commit": "8e67197ccf4e397fe78eaec6715db08f0d3e7011",
+    "tree": "e3dac6f66aa2ecbba2fea3cf48d90a1bd1dfb5a0",
+    "source_freeze_sha256": "4158c1280db4dd7e9433384d120c267efc55d7a980503048bc7ae7379d178aa3",
+    "files_unchanged_in_v1": true,
+    "actual_control_calls": 0,
+    "first_actions_failure": "53217020192 before os.execv"
+  },
+  "kept": {
+    "original_profiles_and_assets": true,
+    "source_or_runtime_checks": true,
+    "helper_count_and_resources": true,
+    "provisional_queries": true,
+    "explicit_seal_done_commit": true,
+    "external_Rust_generation_lease": false,
+    "production_activation": false
+  },
+  "held_limits": {
+    "bootstrap_seconds": 5,
+    "cleanup_seconds": 5,
+    "done_bytes": 65536,
+    "finish_seconds": 5,
+    "helper_as": 268435456,
+    "helper_cpu": 25,
+    "helper_file_bytes": 8388608,
+    "max_operations": 160,
+    "max_queries": 88,
+    "metadata_bytes": 1048576,
+    "pending_bytes": 12288,
+    "query_seconds": 1,
+    "raw_retention_bytes": 16777216,
+    "request_bytes": 8192,
+    "response_bytes": 49152,
+    "session_seconds": 600,
+    "stderr_bytes": 65536,
+    "stdin_bytes": 1048576,
+    "stdout_bytes": 2097152
+  },
+  "software": {
+    "machine": "x86_64",
+    "official_class_source_sha256": {
+      "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2",
+      "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+      "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18",
+    "requested_official_aliases": {
+      "transformers.GPTNeoXConfig": {
+        "resolved_class": "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig",
+        "source_sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+      },
+      "transformers.GPTNeoXForCausalLM": {
+        "resolved_class": "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM",
+        "source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+      },
+      "transformers.GPTNeoXTokenizerFast": {
+        "resolved_class": "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer",
+        "source_sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      }
+    }
+  },
+  "seven_assets": {
+    "candidate_rows.bin": {
+      "bytes": 18432,
+      "sha256": "b7b9ad7b51183facad448d451d29adc5bbbc4b47ac9f0f72e030af43eded924a"
+    },
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "geometry.bin": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+    },
+    "model.safetensors": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "router.so": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    },
+    "tokenizer.json": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+    },
+    "tokenizer_config.json": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    }
+  },
+  "hepta_closure": {
+    "bytes": 76439,
+    "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+    "files": 339,
+    "manifest": "HEPTA_SOURCE_CLOSURE_V1.json",
+    "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7",
+    "total_bytes": 5242035
+  },
+  "raw_predicates": {
+    "observed_file_inventory_complete": "All currently present regular owned raw files were fully inventoried and copied with identity checks.",
+    "stream_capture_complete": [
+      "pipe owner exists",
+      "finish_capture returned",
+      "known start/handle/primary terminal",
+      "owned tree empty and complete owned cost",
+      "stdin closed",
+      "stdout and stderr EOF observed",
+      "exact stdin/stdout/stderr sink roster",
+      "every sink complete and closed",
+      "stdout/stderr read bytes equal corresponding retained bytes",
+      "no capture error",
+      "no owned-cleanup error",
+      "no local abort cleanup/close error"
+    ],
+    "complete": "Conjunction of observed_file_inventory_complete and stream_capture_complete. Failed inventory leaves complete false even if streams were captured.",
+    "stdin_scope": "The input raw file is the complete prepared intention; pipe-write counters separately say how many bytes were sent. raw.complete is not acceptance or delivery of every intended frame.",
+    "known_nonzero_terminal": "Can have complete raw custody; accepted_queries remains0 on abort.",
+    "unknown_or_no_helper": "No full stream-capture claim without required evidence; partial file inventory is separately retained.",
+    "sticky_sink_failure": "Any append/fsync exception marks sink.complete=false, including direct stdin paths; later sync never erases that flag."
+  },
+  "controls": {
+    "original24": {
+      "sources_byte_identical": true,
+      "planned": 24,
+      "normal_returns": 15,
+      "expected_refusals": 9,
+      "executed": 0
+    },
+    "additional_raw10": {
+      "planned": 10,
+      "expected_abort_returns": 10,
+      "executed": 0,
+      "actual_helper_wait4": false,
+      "maximum_assertions": 256,
+      "scenarios": [
+        "complete_known_negative_terminal",
+        "stdout_overflow",
+        "stdout_partial_write_error",
+        "stdin_partial_write_error",
+        "stdin_fsync_error_sticky",
+        "cleanup_reported_error",
+        "cleanup_raised_error",
+        "output_eof_missing",
+        "no_handle_unknown",
+        "raw_inventory_refusal"
+      ]
+    },
+    "combined": {
+      "entry": "controls/check_held_all_v2.py",
+      "planned": 34,
+      "sequence": "unchanged24, then separate10 only if24 returned accepted; no repeated case or retry",
+      "stdout": "combined JSON; complete24 and10 JSON/stdout/stderr retained separately",
+      "all_failed_prefixes": true
+    },
+    "concrete_components": "Real OS pipes, Sink, PipeOwner.pump/finish_capture, raw files, PersistentIndexedRouter.abort and ArtifactStore; synthetic terminal/process records and explicit cleanup doubles.",
+    "no_child_helper_ELF_model_geometry": true,
+    "proposed_owner_limits": {
+      "wall_seconds": 20,
+      "cleanup_seconds": 5,
+      "cpu_soft_seconds": 10,
+      "cpu_hard_seconds": 15,
+      "address_space_bytes": 268435456,
+      "file_bytes": 4194304,
+      "total_output_bytes": 8388608,
+      "one_cpu": true,
+      "nice_minimum": 15
+    },
+    "not_executed": "Requires new Root admission and a compatible unchanged ownership gate; a successful syntax/metadata check is not a control run."
+  },
+  "native152": {
+    "entry_not_dispatched": true,
+    "positive_model_probes": 152,
+    "token_positions": 2032,
+    "live_field_queries": 88,
+    "parent_counterfactuals": 64,
+    "helper_processes": 1,
+    "saved88_substitution": false,
+    "early_negative_padding": false,
+    "matching_parent_and_full_vocab_gates_unchanged": true,
+    "required_after_controls": "new owner fixture binding to this V2 package digest; exact software/7assets; explicit Root admission"
+  },
+  "cost_scope": {
+    "changed_closure_timing": "Parent per-query precheck retained; per-query postcheck replaced by session final checks plus loaded callable bindings; separately admitted mode, not cost-equivalent old API",
+    "final_done_publication": "Accounted by outer request/process; only validation and candidate retention are within held 600-second gate",
+    "helper_whole_wait4": "Required real observation, no synthetic assignment",
+    "independent_query_cpu_rss": null,
+    "session_cost": "Session.dispatch prefix only",
+    "worker_whole_wait4": "Must be supplied by actual owning supervisor, not inherited from saved88"
+  },
+  "unknown_is_not_acceptance": true,
+  "no_retries": true
+}
