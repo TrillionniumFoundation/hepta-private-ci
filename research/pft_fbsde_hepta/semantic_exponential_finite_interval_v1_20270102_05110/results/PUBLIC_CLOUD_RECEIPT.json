@@ -1,0 +1,121 @@
+{
+  "format": "pft-finite-colab-original-receipt-v1",
+  "request_id": "pft-finite-interval-colab-20270102-05110-v1",
+  "adapter_job_id": "e4fc911a-47c0-48c9-8122-221fd8832b9a",
+  "provider": "colab",
+  "source_sha256": "b5de75315b1b30dc292d956d8722932fdb35dff89714e458e8861eec71b5a468",
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "limits": {
+    "max_artifact_bytes": 33554432,
+    "max_output_bytes": 8388608,
+    "max_wall_seconds": 600,
+    "max_work_file_bytes": 1073741824
+  },
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "created_at": "2027-01-02T14:50:18.974800+00:00",
+  "updated_at": "2027-01-02T14:58:10.568215+00:00",
+  "events": [
+    {
+      "at": "2027-01-02T14:50:18.974809+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2027-01-02T14:52:19.554246+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2027-01-02T14:52:25.759049+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2027-01-02T14:52:44.264790+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2027-01-02T14:52:44.269442+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2027-01-02T14:53:02.940582+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2027-01-02T14:53:02.946885+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2027-01-02T14:53:04.390751+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2027-01-02T14:53:04.401620+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2027-01-02T14:53:04.404548+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2027-01-02T14:53:39.312947+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2027-01-02T14:53:46.151715+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T14:57:49.009085+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T14:57:51.979543+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2027-01-02T14:57:51.989978+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2027-01-02T14:58:10.556606+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2027-01-02T14:58:10.568231+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "artifact_manifest": {
+    "pft_finite_interval_v1_05110_artifacts.zip": {
+      "sha256": "5d0c20c5b20bc4ae4ccf0efb8c9a97c34fe50ebf737c4f9ffff8dea8251761a2",
+      "size": 693393
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "8155862ced8e539c16a95afb54b922e60ef514879d08ef9791eb44d1b4c77cf9",
+      "size": 700
+    }
+  },
+  "missing_expected_artifacts": [],
+  "release": {
+    "phase": "released",
+    "updated_at": "2027-01-02T14:58:10.450732+00:00",
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "owned_runtime": true,
+    "owned_kernel": true
+  },
+  "elapsed_plan_to_release_seconds": 471.476,
+  "elapsed_execution_claim_to_observed_terminal_seconds": 86.597,
+  "scope_note": "Elapsed orchestration includes allocation, binding, dispatch, interactions and collection; scientific script cost is separate. No exact elapsed sub-millisecond claim.",
+  "old_unknown_colab_request_reconciled": false
+}

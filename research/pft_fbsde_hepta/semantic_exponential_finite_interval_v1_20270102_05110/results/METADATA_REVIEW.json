@@ -1,0 +1,246 @@
+{
+  "format": "finite-interval-original-metadata-review-v1",
+  "status": "passed",
+  "scientific_modules_imported": 0,
+  "scientific_functions_executed": 0,
+  "method": "original ZIP, manifest, source, typed captures, IO bytes, events and counters only",
+  "checks": 105795,
+  "zip_sha256": "5d0c20c5b20bc4ae4ccf0efb8c9a97c34fe50ebf737c4f9ffff8dea8251761a2",
+  "zip_members": 512,
+  "calls": 237,
+  "captures": 474,
+  "events": 948,
+  "test_groups": 7,
+  "training_returns": [
+    {
+      "call_id": 26,
+      "output_directory": "/content/hepta_jobs/e4fc911a-47c0-48c9-8122-221fd8832b9a/work/pft_finite_interval_v1_05110_once/training/one_step",
+      "status": "inconclusive",
+      "reason": "practical_update_cap",
+      "accepted_updates": 1,
+      "parent_checks": 2,
+      "theoretical_Nmax": 148608,
+      "fresh_reader_A_upper": null,
+      "selected_B": [
+        [
+          "201337429/268435456",
+          "67098027/268435456"
+        ],
+        [
+          "67163053/268435456",
+          "201272403/268435456"
+        ]
+      ],
+      "writes": 3,
+      "reads": 4,
+      "budget_admitted": 15056,
+      "history_gain_lower": [
+        "20137306380327/72057594037927936"
+      ]
+    },
+    {
+      "call_id": 53,
+      "output_directory": "/content/hepta_jobs/e4fc911a-47c0-48c9-8122-221fd8832b9a/work/pft_finite_interval_v1_05110_once/training/complete_stop",
+      "status": "stopped",
+      "reason": "fresh_reader_merit_upper",
+      "accepted_updates": 6,
+      "parent_checks": 7,
+      "theoretical_Nmax": 6597,
+      "fresh_reader_A_upper": "258277/528155",
+      "selected_B": [
+        [
+          "528155/1048576",
+          "520421/1048576"
+        ]
+      ],
+      "writes": 8,
+      "reads": 14,
+      "budget_admitted": 60458,
+      "history_gain_lower": [
+        "10824511679/8796093022208",
+        "2831033045224607/2308695142376144896",
+        "11297941409468537/9246162713875316736",
+        "511956553591665/420796294089408512",
+        "702303360060207/579302440105410560",
+        "11210663533833771/9280133225127084032"
+      ]
+    },
+    {
+      "call_id": 159,
+      "output_directory": "/content/hepta_jobs/e4fc911a-47c0-48c9-8122-221fd8832b9a/work/pft_finite_interval_v1_05110_once/training/initial_stop",
+      "status": "stopped",
+      "reason": "fresh_reader_merit_upper",
+      "accepted_updates": 0,
+      "parent_checks": 1,
+      "theoretical_Nmax": 37152,
+      "fresh_reader_A_upper": "7/8",
+      "selected_B": [
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ]
+      ],
+      "writes": 2,
+      "reads": 2,
+      "budget_admitted": 8671,
+      "history_gain_lower": []
+    },
+    {
+      "call_id": 177,
+      "output_directory": "/content/hepta_jobs/e4fc911a-47c0-48c9-8122-221fd8832b9a/work/pft_finite_interval_v1_05110_once/training/zero_weight",
+      "status": "zero_weight_noop",
+      "reason": "mean_objective_undefined",
+      "accepted_updates": 0,
+      "parent_checks": 1,
+      "theoretical_Nmax": null,
+      "fresh_reader_A_upper": null,
+      "selected_B": [
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ]
+      ],
+      "writes": 2,
+      "reads": 2,
+      "budget_admitted": 6601,
+      "history_gain_lower": []
+    }
+  ],
+  "original_exceptions": [
+    {
+      "call": 194,
+      "api": "finite_exponential.exp_negative_bounds",
+      "type": "FiniteRefusal",
+      "args": [
+        "work_limit"
+      ]
+    },
+    {
+      "call": 195,
+      "api": "finite_exponential.exp_negative_bounds",
+      "type": "FiniteRefusal",
+      "args": [
+        "series_order_admission"
+      ]
+    },
+    {
+      "call": 196,
+      "api": "finite_exponential.exp_negative_bounds",
+      "type": "FiniteRefusal",
+      "args": [
+        "explicit_fraction_required"
+      ]
+    },
+    {
+      "call": 197,
+      "api": "finite_exponential.exp_negative_bounds",
+      "type": "FiniteRefusal",
+      "args": [
+        "explicit_fraction_required"
+      ]
+    },
+    {
+      "call": 199,
+      "api": "finite_storage.read_field_bytes",
+      "type": "FiniteRefusal",
+      "args": [
+        "noncanonical_whitespace"
+      ]
+    },
+    {
+      "call": 200,
+      "api": "finite_storage.read_field_bytes",
+      "type": "FiniteRefusal",
+      "args": [
+        "duplicate_json_key"
+      ]
+    },
+    {
+      "call": 201,
+      "api": "finite_storage.read_field_bytes",
+      "type": "FiniteRefusal",
+      "args": [
+        "input_bytes_limit"
+      ]
+    },
+    {
+      "call": 202,
+      "api": "finite_storage.write_field_bytes",
+      "type": "FiniteRefusal",
+      "args": [
+        "dyadic_B"
+      ]
+    },
+    {
+      "call": 203,
+      "api": "finite_storage.write_field_bytes",
+      "type": "FiniteRefusal",
+      "args": [
+        "B_row_sum"
+      ]
+    },
+    {
+      "call": 204,
+      "api": "finite_producer.propose_candidate",
+      "type": "FiniteRefusal",
+      "args": [
+        "label"
+      ]
+    },
+    {
+      "call": 205,
+      "api": "finite_statistics.enclose_parent",
+      "type": "FiniteRefusal",
+      "args": [
+        "label"
+      ]
+    },
+    {
+      "call": 206,
+      "api": "finite_plan.build_plan",
+      "type": "FiniteRefusal",
+      "args": [
+        "label"
+      ]
+    },
+    {
+      "call": 207,
+      "api": "finite_producer.propose_candidate",
+      "type": "FiniteRefusal",
+      "args": [
+        "number_bits"
+      ]
+    },
+    {
+      "call": 208,
+      "api": "finite_statistics.enclose_parent",
+      "type": "FiniteRefusal",
+      "args": [
+        "number_bits"
+      ]
+    },
+    {
+      "call": 209,
+      "api": "finite_plan.build_plan",
+      "type": "FiniteRefusal",
+      "args": [
+        "number_bits"
+      ]
+    }
+  ],
+  "unique_budget_admitted_total": 124892,
+  "unique_budget_refusals_total": 11,
+  "peak_observed_fraction_bits": 6316,
+  "original_overall_wall_seconds": 2.8092933260002155,
+  "original_overall_cpu_seconds": 1.086673727,
+  "original_archive_wall_seconds": 0.16747100199995657,
+  "original_archive_cpu_seconds": 0.1673952179999999
+}
