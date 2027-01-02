@@ -128,6 +128,10 @@ R19以输入F64的精确有理数表示做边界扣除，最后才舍入；原�
 
 [原件与限定](AUDIT38_ARCHITECTURE_IMPLICATIONS_ZH.md)、[六份源码身份](AUDIT38_SOURCE_RECEIPTS.json)。以上是既有研究的只读复核，没有重新运行。
 
+## 并行语音读出与信息时钟增量
+
+封稿前固定c1a79e58的语音方案只冻结了266240系数最后层ridge编辑候选，未发布真实语音质量结果；它无BP但使用训练数据。03695343已实际通过8个80位Decimal的pending信息树案例，神经/native/owner调用均为0。需把observer可见receipt的信息时钟加入状态合同；事务pending本身不是已校准的物理存活证据。该有限结果不等于异步生产执行或全模态语义完成。[固定原件与适用范围](PENDING_AND_SPEECH_INCREMENT_ZH.md)。
+
 ## 文献依据
 
 最新核对的Weight-Space Programming系统研究为2026-12-30预印本；最强程序往往仍依赖数据拟合。WeightCode在已训练网络中安装可复用计算。Agent直接改权重的研究显示行为控制和故障修复有收益，新推理能力证据较有限。这里采用其程序构造、独立评估和保留思想，未据此宣称从零构造全模态大模型已解决。

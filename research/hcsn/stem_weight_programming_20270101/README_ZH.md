@@ -22,6 +22,7 @@
 - [BRANCH_SCOPE.json](BRANCH_SCOPE.json)：265个HCSN命名分支及13个精选固定引用的范围。
 - [DIRECT_STEM_BRANCH_REVIEW_ZH.md](DIRECT_STEM_BRANCH_REVIEW_ZH.md)：已有大张量、真实应用、角色和冷恢复，以及失败与限制。
 - [AUDIT38_ARCHITECTURE_IMPLICATIONS_ZH.md](AUDIT38_ARCHITECTURE_IMPLICATIONS_ZH.md)：记忆再生界、概率坐标读出、精确时刻的原件复核。
+- [PENDING_AND_SPEECH_INCREMENT_ZH.md](PENDING_AND_SPEECH_INCREMENT_ZH.md)：封稿前只读增量，区分语音冻结候选与8例pending信息树实际数值结果。
 - [EXECUTION.json](EXECUTION.json)：固定源码与实际执行汇总。
 
 旧分支的六份关键构建源已在主线。按内容身份和具体消费者增量复用，不按祖先关系推定未合并，不删除冻结上下文和原始失败。
