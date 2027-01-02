@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.video.validation-ndu.binding-template.v1",
+  "status": "NOT_EXECUTABLE_PENDING_ABC_ACTUAL",
+  "producer_source_packet": "403dbdfbf28af0bae350d7fff22a3b2b2f895860",
+  "producer_source": {
+    "bytes": 15958,
+    "sha256": "350f9514ec533a7032c0a3f5ce843eb2f6e77db0105b905b08ada156b0034bd4"
+  },
+  "producer_result_pin": null,
+  "producer_terminal_receipt_pin": null,
+  "row_identities": null,
+  "result_cap_bytes": 1048576,
+  "required_schema": "hepta.video.validation-exact-quadratic.v1",
+  "required_status": "COMPLETE",
+  "required_first_error": null,
+  "required_zero_fields": [
+    "model_calls",
+    "torch_imports",
+    "tensor_object_loads",
+    "neural_forward",
+    "test_payloads_decoded"
+  ],
+  "required_false_fields": [
+    "test_used_for_weight_selection",
+    "new_policy_weight_frozen"
+  ],
+  "row_count": 34,
+  "pixels_per_atom": 12288,
+  "exact_word_scale_exponent": -149,
+  "coefficient_convention": "A=mean((STEP100-COPY)^2); B=2mean((COPY-target)*(STEP100-COPY)); c=mean((COPY-target)^2)",
+  "authoritative_fields": [
+    "numerator",
+    "denominator"
+  ],
+  "ignored_field": "approximate_binary64",
+  "fraction_parsing": "canonical signed decimal numerator; canonical positive decimal denominator; exact Fraction, no float; max512bits; denominator divides12288*2^298",
+  "objective": {
+    "beta": "1/4",
+    "d": "1",
+    "Y": "-1/4-MSE",
+    "law": "uniform34 windows",
+    "fees_included": false,
+    "split": "validation"
+  },
+  "parameters": {
+    "iterations": 40,
+    "precision": 64
+  },
+  "invocation": "maximize_video_validation(tuple34_of_exact_ABC_tuples,caller_owned_empty_journal,iterations=40,precision=64)",
+  "actual_provenance_admitted": false,
+  "no_test_read": true,
+  "no_neural_forward": true,
+  "no_training": true,
+  "no_Machine32_change": true,
+  "on_failed_or_unknown_binding": "REJECT_DO_NOT_SOLVE",
+  "on_COPY_PROVEN_OPTIMAL": "keep COPY; stop this direction",
+  "on_interval_overlap": "INCONCLUSIVE; preserve evidence; no automatic rerun",
+  "producer_successor_packet": "aa8c1b809e5584ed8411bfb7407455ec041827d3",
+  "producer_successor_pin": {
+    "bytes": 15957,
+    "sha256": "4564f294b7193869b62fe1b971bd0387d9de4d210d2302138675abcdd940f474"
+  },
+  "prior_result_cap_failure_retained": "fa91f4cbfe23a263fdb29c44f55a5a63def0305a"
+}
