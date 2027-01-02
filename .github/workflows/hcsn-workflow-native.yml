@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   first-native-workflow:
-    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == '0583697510166c60384088d26f08fd06e7ba1144' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == '76fdc5d74812604c9e919e0ac6b3080fe56bbcee' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
