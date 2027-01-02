@@ -27,6 +27,10 @@ use crate::shared_terminal_process_ledger::trust::parse;
 #[path = "shared_terminal_process_pins.rs"]
 mod pins;
 
+#[path = "selected_startup.rs"]
+mod selected;
+pub use selected::load_selected_shared_terminal_process_v2;
+
 /// Consumed once by AgentdConfig; Memory is attached by the existing runtime.
 pub struct SharedTerminalProcessBootstrapV1 {
     identity: AgentdIdentity,
@@ -60,6 +64,21 @@ impl SharedTerminalProcessBootstrapV1 {
             ));
         }
         Ok(())
+    }
+
+    /// Derive retrieval's adapter from this exact recovered writer. This does
+    /// not open a file, create trust or provide a retrieval currentness source.
+    pub(crate) fn retrieval_learning_for(
+        &self,
+        identity: &AgentdIdentity,
+    ) -> Result<Arc<crate::CognitiveRetrievalLearningSink>, AgentdError> {
+        self.require_identity(identity)?;
+        self.host
+            .require_learning_sink(&self.learning)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        Ok(Arc::new(
+            crate::CognitiveRetrievalLearningSink::from_shared(Arc::clone(&self.learning)),
+        ))
     }
 
     pub(crate) fn compose(

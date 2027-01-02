@@ -2,10 +2,10 @@
 //!
 //! `cognitive_context_core.rs` prepares the established store and ranking read.
 //! This layer authenticates the control plan and binds the exact response to a
-//! bounded process-generation lease. A configured learning owner records
-//! exposure only after the product consumer echoes that published response
-//! through final-use revalidation; constructing or cancelling a read is not
-//! evidence that its response reached a consumer.
+//! bounded process-generation lease. The existing publication route records
+//! its assignment only after the consumer echoes the exact response. Explicit
+//! typed V2 separately retains operation-append facts before lease return;
+//! neither constructing a read nor an append proves physical model exposure.
 
 #[cfg(test)]
 use std::collections::BTreeMap;
@@ -42,9 +42,17 @@ mod clock;
 mod candidates;
 #[path = "cognitive_context_core.rs"]
 mod core;
+#[path = "cognitive_context_recording.rs"]
+mod recording;
+#[path = "cognitive_context_typed.rs"]
+mod typed;
 pub(crate) use candidates::CandidateReadBoundary;
 pub(crate) use candidates::CandidateReadError;
 pub(crate) use candidates::read_objective_candidates;
+#[cfg(test)]
+pub(crate) use recording::CognitiveContextLearningCompletionV2;
+use recording::ContextLearningRecordV1;
+pub(crate) use typed::read_with_learning_receipt;
 #[cfg(feature = "hia-native")]
 #[path = "cognitive_context_lease_native.rs"]
 mod lease_native;
@@ -183,6 +191,36 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<PreparedCognitiveContextPublication<'host>, CognitiveContextError> {
+    prepare_with_recording(
+        context_plans,
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        current_retrieval,
+        learning_sink,
+        request_id,
+        &mut ContextLearningRecordV1::Legacy,
+    )
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn prepare_with_recording<'host>(
+    context_plans: &'host ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
+    request_id: Option<u64>,
+    recording: &mut ContextLearningRecordV1<'_>,
+) -> Result<PreparedCognitiveContextPublication<'host>, CognitiveContextError> {
     if learning_sink.is_some() && request_id.is_none() {
         return Err(CognitiveContextError::RetrievalLearningUnavailable);
     }
@@ -299,28 +337,85 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
             |error| CognitiveStoreError::Invalid(error.to_string()),
         )?))
     };
-    // Retain only the canonical compact Ledger fact, never a second writer or
-    // raw candidate text, while awaiting a consumer's exact-response ACK.
-    let learning = match (learning_sink, learning) {
-        (Some(sink), Some(prepared)) => Some(ContextLearningPublication {
-            sink: Arc::clone(sink),
-            assignment: CognitiveRetrievalLearningSink::prepare_assignment(
-                owner,
-                body_generation,
-                request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?,
-                publication_id,
-                &prepared.observation,
-                &prepared.delivered_candidates,
-                prepared.context_exposed,
-                published_context_digest,
-                prepared.downstream_policy_digest,
-                prepared.delivery_propensity,
-            )
-            .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?,
-            acknowledgment: Mutex::new(LearningAcknowledgmentState::Pending),
-        }),
-        (None, None) => None,
-        _ => return Err(CognitiveContextError::RetrievalLearningUnavailable),
+    // The existing publication-selector route defers its Ledger fact until
+    // the exact-response ACK. Typed V2 retains a distinct operation fact before
+    // returning a lease; neither profile proves physical model exposure.
+    let (learning, expires_at) = match recording {
+        ContextLearningRecordV1::Legacy => {
+            let learning = match (learning_sink, learning) {
+                (Some(sink), Some(prepared)) => Some(ContextLearningPublication {
+                    sink: Arc::clone(sink),
+                    assignment: CognitiveRetrievalLearningSink::prepare_assignment(
+                        owner,
+                        body_generation,
+                        request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?,
+                        publication_id,
+                        &prepared.observation,
+                        &prepared.delivered_candidates,
+                        prepared.context_exposed,
+                        published_context_digest,
+                        prepared.downstream_policy_digest,
+                        prepared.delivery_propensity,
+                    )
+                    .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?,
+                    acknowledgment: Mutex::new(LearningAcknowledgmentState::Pending),
+                }),
+                (None, None) => None,
+                _ => return Err(CognitiveContextError::RetrievalLearningUnavailable),
+            };
+            let expires_at = context_plans
+                .clock
+                .now()
+                .checked_add(CONTEXT_PLAN_LEASE_DURATION)
+                .ok_or_else(|| conflict("context plan lease expiry overflow"))?;
+            (learning, expires_at)
+        }
+        ContextLearningRecordV1::Tracked { .. } => {
+            let (sink, prepared) = match (learning_sink, learning) {
+                (Some(sink), Some(prepared)) => (sink, prepared),
+                _ => return Err(CognitiveContextError::RetrievalLearningUnavailable),
+            };
+            // Do not restart the authenticated window while awaiting the writer.
+            let expires_at = context_plans
+                .started
+                .checked_add(std::time::Duration::from_micros(expires_at_micros))
+                .ok_or_else(|| conflict("context plan lease expiry overflow"))?;
+            if context_plans.clock.now() >= expires_at {
+                return Err(conflict("typed context plan expired before its append"));
+            }
+            recording
+                .append(
+                    sink,
+                    owner,
+                    body_generation,
+                    request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?,
+                    prepared.observation,
+                    prepared.delivered_candidates,
+                    prepared.context_exposed,
+                    published_context_digest,
+                    prepared.downstream_policy_digest,
+                    prepared.delivery_propensity,
+                )
+                .await?;
+            // All failures after append retain the original typed progress.
+            source::current_binding(current_retrieval, store, owner, body_generation)
+                .await?
+                .revalidate(source::RetrievalBinding {
+                    digest: prepared_retrieval_digest,
+                    owner_engram: owner_engram_binding,
+                })?;
+            if current_ranker_policy_digest(ranker, owner, body_generation).await?
+                != ranker_policy_digest
+            {
+                return Err(CognitiveContextError::RankerUnavailable);
+            }
+            core::revalidate_owner_cut(store, owner, &cut).await?;
+            if context_plans.clock.now() >= expires_at {
+                return Err(conflict("typed context plan expired after its append"));
+            }
+            // No second publication-domain assignment can be issued on ACK.
+            (None, expires_at)
+        }
     };
     let registration = register_plan_lease(
         context_plans,
@@ -335,11 +430,7 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
             retrieval_context_digest,
             owner_engram_binding,
             ranker_policy_digest,
-            expires_at: context_plans
-                .clock
-                .now()
-                .checked_add(CONTEXT_PLAN_LEASE_DURATION)
-                .ok_or_else(|| conflict("context plan lease expiry overflow"))?,
+            expires_at,
         },
         learning,
     )?;

@@ -44,6 +44,8 @@
 
 R0 的 just ENOENT 失败仍保留，R1 只修隔离 PATH 与工具绑定。这个结果属于固定源码工程门，不替代新 Gaussian 集合、全 workspace 或自然任务收益。
 
+**生产路径更新：** 本次已将原 120 件冻结内容逐字晋升到实际 `codex-rs/` 路径（75 新增、45 修改），旧胶囊发布与这次生产路径合入分别留证。[晋升范围与三层验证](current120_production_integration_r0/README_ZH.md)记录原 Current134、Current140 R3 和此次 Current120 R1 的关系；相关服务没有因此被自动部署或替换。
+
 ### 3.2 Gaussian 因果 forecast 与概率转换：分别通过
 
 Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使用上一真实输出，T64 后明确拒绝继续。独立科学面板涵盖 12 条固定结构轨迹、每条 64 步，两实现共 1,524 个 Fraction 比较、48 项拒绝和 1,560 个完整状态帧；它们是有限结构面板。
@@ -67,6 +69,14 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 [F1 原锁内重试同步](composite_retry_profile_r0/PROFILE_ENTRY_REVIEW_ZH.md)修复 replace 成功、目录 fsync 失败后的过早 ACK。两个真实 EIO 回归保留基线失败与候选通过；实际 CLI create/snapshot 通过。精确重试在原 flock 内再次同步目录，不重写状态或重复模型调用。
 
 [F2 完整产物合同](composite_artifact_binding_v2_r1/F2_COMPLETE_ARTIFACT_BINDING_REVIEW_ZH.md)把 18 件完整原产物纳入 FINAL V2：消费者语义检查与清单核对复用同一批已读字节，保留无跟随符号链接、前后 fstat、单件／总量上限。12 项测试和 3 个 NO_MODEL 夹具通过；原 reader tar 根表示失败被单独只读 R2 修正并保留历史。**真实科学生产→新 V2 消费者→原 owner 采用尚未执行通过**，当前准备冻结复用旧 12,000 种子的机械链验证，不计为新增独立样本。
+
+### 3.5 新并发 HCSN 结果：因果 belief、局部记忆与连续反馈
+
+本轮全文审读了最新提交 `1431adb67bea9686da75c99925ab13796f2026e3` 下的[因果 belief 实际审计](../ndu_portfolio_continuation_20261229/hcsn_progress_readback_20270101/CAUSAL_BELIEF_ACTUAL_AUDIT_ZH.md)、[独立数组审阅](../../tools/hcsn/causal_belief_readout_20270101/runs/github_v1/review/INDEPENDENT_REVIEW_ZH.md)及[连续反馈 V4 报告](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc/runs/github_v4/RESULT_REVIEW_ZH.md)。以下为这些已发布原运行报告的结论；本轮没有重新计算其全部数组或重新运行科学。
+
+因果 belief＋两份监督原型记忆在旧 768 条上从 637 到 643 正确，新预冻结 192 条从 153 到 156，两个面板均未观察到回退。新面板含 96 镜像种子对，不能按 192 个独立随机样本推断。在线消费者使用实际历史和时钟，未接收族标签、真值或 seed；生成律及混合先验则已知。纯 Bayes 同信息事后基线在新面板达到 172，但 markov 族从 50 降至 48，而且不满足候选原有的逐点保持与位移预算。下一轮必须保留这项强基线并匹配保持合同，分别测推断、决策约束和费用。当前仍无 live adoption、全模型 FP32、HIA 或端侧资格。
+
+连续有界反馈 V4 在固定单 Cell、全观测、单事件窗口内完成 2,584 格精确包络；报告的首达风险区间约 [0.27662,0.32432]，上界低于原 0.35 门。它给出该固定反馈的连续可行性与费用区间；多 reset、多 Cell 共享预算、部分观测和端侧执行仍需新资格。该报告还保留了优先 Colab 路由不可提交、Kaggle 401 与后继同源 CI 成功的不同事实，不能把其他原 allocation 的状态归给本轮操作。
 
 ## 4. 当前尚在执行或待实测的具体项
 
@@ -109,4 +119,5 @@ HIA 适合实现可独立审查的数值内核、状态 codec、原生 ABI 和�
 一个可检验的净收益定义是独立任务上效用差的保守估计，减去搜索、训练／编辑、评价、部署、通信、恢复和失败成本。成本缺失保留未知；不能以局部 NLL、动作一致、单个 benchmark 或一次构建通过替代该目标。保持历史能力与获得新能力分别评价；IID、突变、多模态、延迟反馈及跨来源任务分层保留，负向结果用于改进设计。
 
 本次的审计覆盖包含固定全树／分支清单、相关核心源全文审阅、实际构建和定向回归。早期树清单 55,836 路径／6,092 分支与本次不同基线的 56,493 件预期源码并非同一时间切片；清单覆盖也不等于逐文件形式证明。当前工作未擅自删除 HIA 分支，未以定时续研替代执行，所有已发布修改按原回执记录。持续推进以上具体闭合点，完成一项即更新实际状态。
+
 

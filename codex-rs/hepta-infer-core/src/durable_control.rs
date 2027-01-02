@@ -40,6 +40,20 @@ pub use retrieval_terminal::NativeRetrievalTerminalViewV1;
 mod retrieval_selector;
 pub use retrieval_selector::NativeRetrievalAssignmentSelectorV1;
 pub use retrieval_selector::NativeRetrievalAssignmentTerminalViewV1;
+#[path = "native_retrieval_admission.rs"]
+mod retrieval;
+pub use retrieval::NativeRetrievalAdmissionV1;
+pub use retrieval::NativeRetrievalDispatchInputV1;
+pub use retrieval::NativeRetrievalExchangeKindV1;
+pub use retrieval::NativeRetrievalExchangeTicketV1;
+pub use retrieval::NativeRetrievalExchangeV1;
+pub use retrieval::NativeRetrievalFirstAttemptV1;
+pub use retrieval::NativeRetrievalInputV1;
+pub use retrieval::NativeRetrievalIntentV1;
+pub use retrieval::NativeRetrievalPreparedDispatchV1;
+pub use retrieval::NativeRetrievalPreparedV1;
+pub use retrieval::NativeRetrievalReplyReceiptV1;
+pub use retrieval::NativeRetrievalSendProofV1;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -202,6 +216,7 @@ pub struct DurableInferenceControl {
     native_pre_effect_owner: std::sync::Arc<()>,
     capture: capture::NativeCaptureJournal,
     neuron: neuron::NeuronFeatureJournal,
+    native_retrieval: retrieval::NativeRetrievalJournal,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -243,6 +258,7 @@ impl DurableInferenceControl {
         let mut retrieval_selectors = retrieval_selector::NativeRetrievalSelectorJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
+        let mut native_retrieval = retrieval::NativeRetrievalJournal::default();
         let input = file.try_clone()?;
         #[cfg(feature = "hia-native")]
         let input = native_reader::NativeJournalReader(input);
@@ -274,28 +290,41 @@ impl DurableInferenceControl {
                 continue;
             }
             if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
-                native.replay(json)?;
+                native.replay(json, &native_retrieval.records)?;
             } else if let Some(json) = line.strip_prefix(retrieval_selector::JOURNAL_PREFIX) {
-                retrieval_selectors.replay(json, &native.records)?;
+                retrieval_selectors.replay(json, &native.records, &native_retrieval.records)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(retrieval::JOURNAL_PREFIX) {
+                native_retrieval.replay(json, &mut native)?;
+            } else if let Some(json) = line.strip_prefix(retrieval::EXCHANGE_JOURNAL_PREFIX) {
+                native_retrieval.replay_exchange(json)?;
+            } else if let Some(json) = line.strip_prefix(retrieval::DELIVERY_JOURNAL_PREFIX) {
+                native_retrieval.replay_delivery(json, &mut native)?;
             } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
                 neuron.replay(json, &records)?;
             } else {
                 apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
             }
+            native_retrieval.validate_native_cut(&native.records)?;
             if records.len() + native.records.len() > capacity
                 || capture.records.len() > capacity
                 || neuron.records.len() > capacity
+                || native_retrieval.records.len() > capacity
                 || records.keys().any(|id| native.records.contains_key(id))
             {
                 return Err(Error::CapacityExceeded);
             }
         }
+        // Retain both original capture and retrieval recovery obligations on cold replay.
+        let capture_and_retrieval_reserved = capture
+            .pending_response_bytes()
+            .checked_add(native_retrieval.pending_response_bytes())
+            .ok_or(Error::ArithmeticOverflow)?;
         journal_budget::Budget {
             journal_bytes,
             encoded_bytes: 0,
-            capture_reserved_bytes: capture.pending_response_bytes(),
+            capture_reserved_bytes: capture_and_retrieval_reserved,
             neuron_reserved_bytes: neuron.pending_receipt_bytes(),
             new_response_reserved_bytes: 0,
             dispatch_output_headroom_bytes: 0,
@@ -324,6 +353,7 @@ impl DurableInferenceControl {
             native_pre_effect_owner: std::sync::Arc::new(()),
             capture,
             neuron,
+            native_retrieval,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -533,6 +563,7 @@ impl DurableInferenceControl {
     ) -> Result<(), Error> {
         let reserved = pending_response_bytes
             .checked_add(self.neuron.pending_receipt_bytes())
+            .and_then(|bytes| bytes.checked_add(self.native_retrieval.pending_response_bytes()))
             .ok_or(Error::ArithmeticOverflow)?;
         self.append_with_reserved_bytes(encoded, reserved)
     }

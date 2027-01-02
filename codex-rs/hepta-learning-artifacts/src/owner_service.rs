@@ -7,6 +7,8 @@
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::RwLock;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -37,6 +39,14 @@ use crate::verify_artifact_admission_v3;
 
 #[path = "owner_service_history.rs"]
 mod history;
+
+#[path = "owner_live_dataset.rs"]
+mod live_dataset;
+pub use live_dataset::LiveArtifactDatasetBindingV1;
+pub use live_dataset::LiveArtifactDatasetErrorV1;
+
+#[path = "owner_service_withdrawal.rs"]
+mod withdrawal_frontier;
 
 #[path = "owner_request_journal.rs"]
 mod request_journal;
@@ -93,8 +103,10 @@ pub struct LearningArtifactOwnerServiceStatusV1 {
 }
 
 pub struct LearningArtifactOwnerService {
+    live_reads: Arc<RwLock<live_dataset::LiveOwnerReadStateV1>>,
     host: LearningArtifactOwnerHost,
     withdrawal_registry: DatasetWithdrawalRegistry,
+    signed_withdrawal_frontier: Option<crate::SignedDatasetWithdrawalFrontierV1>,
     registry: ArtifactRegistry,
     storage_binding: Digest32,
     recovery_required: Option<StableId>,
@@ -130,23 +142,16 @@ impl LearningArtifactOwnerService {
         {
             return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
         }
-        let trust = config.trust.clone();
-        let lease = config.writer_lease.clone();
-        let host = match config.required_current_head {
-            Some(current) => LearningArtifactOwnerHost::open_with_required_current_head(
+        let (host, signed_withdrawal_frontier) =
+            LearningArtifactOwnerHost::open_with_withdrawal_registry(
                 &config.root,
-                config.trust,
-                config.writer_lease,
-                current,
+                config.trust.clone(),
+                config.writer_lease.clone(),
+                config.required_current_head.clone(),
+                &config.withdrawal_registry,
+                config.storage_binding,
                 config.now,
-            )?,
-            None => LearningArtifactOwnerHost::open(
-                &config.root,
-                config.trust,
-                config.writer_lease,
-                config.now,
-            )?,
-        };
+            )?;
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
         host.require_publication_capacity(&registry, None)?;
@@ -160,14 +165,23 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
         let recovery_required = recovery.first().cloned();
+        let live_reads = live_dataset::LiveOwnerReadStateV1::new(
+            &config,
+            &registry,
+            host.live_read_authority(),
+            draining,
+            recovery_required.is_some(),
+        );
         Ok(Self {
+            live_reads,
             host,
             withdrawal_registry: config.withdrawal_registry,
+            signed_withdrawal_frontier,
             registry,
             storage_binding: config.storage_binding,
             recovery_required,
-            trust,
-            lease,
+            trust: config.trust,
+            lease: config.writer_lease,
             last_now: config.now,
             draining,
             successful_requests: 0,
@@ -289,6 +303,7 @@ impl LearningArtifactOwnerService {
     /// `&mut self`, so the host serializes drain after an in-flight call. Drop
     /// the drained service only after the transport has stopped admitting work.
     pub fn begin_shutdown(&mut self) {
+        self.close_live_readers();
         self.draining = true;
     }
 
@@ -309,21 +324,26 @@ impl LearningArtifactOwnerService {
         &mut self,
         next: DatasetWithdrawalRegistry,
     ) -> Result<(), LearningArtifactOwnerServiceError> {
-        if self.draining {
-            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
-        }
-        if next.scope_digest() != self.withdrawal_registry.scope_digest() {
-            return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
-        }
-        let current = self.withdrawal_registry.snapshot();
-        let next_snapshot = next.snapshot();
-        if next_snapshot.records().len() < current.records().len()
-            || &next_snapshot.records()[..current.records().len()] != current.records()
-        {
-            return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
-        }
-        self.withdrawal_registry = next;
-        Ok(())
+        self.with_live_read_excluded(|service| {
+            if service.draining {
+                return Err(LearningArtifactOwnerServiceError::ShuttingDown);
+            }
+            if service.signed_withdrawal_frontier.is_some() {
+                return Err(ArtifactOwnerHostError::WithdrawalFrontierRequired.into());
+            }
+            if next.scope_digest() != service.withdrawal_registry.scope_digest() {
+                return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
+            }
+            let current = service.withdrawal_registry.snapshot();
+            let next_snapshot = next.snapshot();
+            if next_snapshot.records().len() < current.records().len()
+                || &next_snapshot.records()[..current.records().len()] != current.records()
+            {
+                return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
+            }
+            service.withdrawal_registry = next;
+            Ok(())
+        })
     }
 
     pub fn publish(
@@ -352,61 +372,63 @@ impl LearningArtifactOwnerService {
         request: LearningArtifactPublishRequestV1,
         payload: PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
-        if self.draining {
-            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
-        }
-        if request.now < self.last_now {
-            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
-        }
-        self.last_now = request.now;
-        if let Some(blocked) = &self.recovery_required
-            && blocked != &request.operation_id
-        {
-            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
-                blocked.clone(),
-            ));
-        }
-        let operation_id = request.operation_id.clone();
-        match self.publish_inner(&request, &payload) {
-            Ok(receipt) => {
-                self.recovery_required = None;
-                self.successful_requests = self.successful_requests.saturating_add(1);
-                Ok(receipt)
+        self.with_live_read_excluded(|service| {
+            if service.draining {
+                return Err(LearningArtifactOwnerServiceError::ShuttingDown);
             }
-            Err(error) => {
-                self.rejected_requests = self.rejected_requests.saturating_add(1);
-                // A failed recovery read is itself an uncertainty fence. Do not
-                // let `?` discard this guard and admit a different operation ID.
-                match self.host.recover_publication(&operation_id) {
-                    Ok(Some(recovery))
-                        if recovery.checkpoint.phase
-                            != ArtifactPublicationPhaseV1::Acknowledged =>
-                    {
-                        self.recovery_required = Some(operation_id);
-                    }
-                    Err(recovery_error) => {
-                        self.recovery_required = Some(operation_id);
-                        return Err(recovery_error.into());
-                    }
-                    Ok(Some(_))
-                        if matches!(
-                            &error,
-                            LearningArtifactOwnerServiceError::Host(
-                                ArtifactOwnerHostError::Indeterminate
-                            ) | LearningArtifactOwnerServiceError::Host(
-                                ArtifactOwnerHostError::Storage(
-                                    crate::ArtifactStorageError::Indeterminate
-                                )
-                            )
-                        ) =>
-                    {
-                        self.recovery_required = Some(operation_id);
-                    }
-                    Ok(Some(_)) | Ok(None) => {}
+            if request.now < service.last_now {
+                return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+            }
+            service.last_now = request.now;
+            if let Some(blocked) = &service.recovery_required
+                && blocked != &request.operation_id
+            {
+                return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                    blocked.clone(),
+                ));
+            }
+            let operation_id = request.operation_id.clone();
+            match service.publish_inner(&request, &payload) {
+                Ok(receipt) => {
+                    service.recovery_required = None;
+                    service.successful_requests = service.successful_requests.saturating_add(1);
+                    Ok(receipt)
                 }
-                Err(error)
+                Err(error) => {
+                    service.rejected_requests = service.rejected_requests.saturating_add(1);
+                    // A failed recovery read is itself an uncertainty fence. Do not
+                    // let `?` discard this guard and admit a different operation ID.
+                    match service.host.recover_publication(&operation_id) {
+                        Ok(Some(recovery))
+                            if recovery.checkpoint.phase
+                                != ArtifactPublicationPhaseV1::Acknowledged =>
+                        {
+                            service.recovery_required = Some(operation_id);
+                        }
+                        Err(recovery_error) => {
+                            service.recovery_required = Some(operation_id);
+                            return Err(recovery_error.into());
+                        }
+                        Ok(Some(_))
+                            if matches!(
+                                &error,
+                                LearningArtifactOwnerServiceError::Host(
+                                    ArtifactOwnerHostError::Indeterminate
+                                ) | LearningArtifactOwnerServiceError::Host(
+                                    ArtifactOwnerHostError::Storage(
+                                        crate::ArtifactStorageError::Indeterminate
+                                    )
+                                )
+                            ) =>
+                        {
+                            service.recovery_required = Some(operation_id);
+                        }
+                        Ok(Some(_)) | Ok(None) => {}
+                    }
+                    Err(error)
+                }
             }
-        }
+        })
     }
 
     fn publish_inner(

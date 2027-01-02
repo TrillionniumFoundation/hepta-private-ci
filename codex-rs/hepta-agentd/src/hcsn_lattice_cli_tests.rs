@@ -34,7 +34,8 @@ fn write(root: &Path, name: &str, value: Value) -> Value {
 }
 
 fn pinned(path: &Path) -> Value {
-    let bytes = std::fs::read(path).expect("original immutable artifact");
+    let path = path.canonicalize().expect("canonical immutable artifact");
+    let bytes = std::fs::read(&path).expect("original immutable artifact");
     json!({"path":path,"digest":Digest32::of_bytes(&bytes).to_string()})
 }
 

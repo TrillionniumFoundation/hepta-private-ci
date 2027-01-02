@@ -21,6 +21,14 @@ _NATIVE_TERMINAL_TEST_DEPENDENCIES = _UNIT_TEST_DEPENDENCIES | {
     "//codex-rs/hepta-supervisor": "//codex-rs/hepta-supervisor:hepta-supervisor-agentd-test-lib",
 }
 
+# The ordinary selected-startup unit fixture shares the unchanged production
+# evaluation fixture; these explicit source inputs lie outside src/**/*.rs.
+_SELECTED_STARTUP_FIXTURE_SOURCES = [
+    "tests/support/native_same_domain_rank_loop_evaluation.rs",
+    "tests/support/native_capture_ranker_evaluation_owner.rs",
+    "tests/support/native_same_domain_rank_loop_wire.rs",
+]
+
 _HCSN_MODEL_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-lattice-stopping-v1.json",
     "//codex-rs/hepta-neuron:fixtures/hcsn-three-step-stopping-v1.json",
@@ -56,12 +64,13 @@ codex_rust_crate(
         "hepta-agentd-native_terminal_capture_driver-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
         "hepta-agentd-native_terminal_capture_durable_driver-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
         "hepta-agentd-native_terminal_capture_durable_history-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+        "hepta-agentd-native_retrieval_physical_continuation-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
     },
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
     test_data_extra = [":infer-worker-test-data"],
-    unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"],
+    unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"] + _SELECTED_STARTUP_FIXTURE_SOURCES,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
 
@@ -95,7 +104,7 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
-    compile_data = ["//codex-rs/state:sqlite-test-fixture-source"],
+    compile_data = ["//codex-rs/state:sqlite-test-fixture-source"] + _SELECTED_STARTUP_FIXTURE_SOURCES,
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [

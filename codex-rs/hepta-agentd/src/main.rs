@@ -7,6 +7,7 @@ use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_intuition_policy_process_bootstrap_v1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
+use codex_hepta_agentd::load_selected_shared_terminal_process_v2;
 use codex_hepta_agentd::load_shared_terminal_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -104,6 +105,8 @@ fn main() -> anyhow::Result<()> {
         let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
         let mut shared_terminal_descriptor: Option<PathBuf> = None;
         let mut shared_terminal_descriptor_digest: Option<Digest32> = None;
+        let mut selected_startup_descriptor: Option<PathBuf> = None;
+        let mut selected_startup_descriptor_digest: Option<Digest32> = None;
         let mut intuition_bootstrap_descriptor: Option<PathBuf> = None;
         let mut intuition_bootstrap_descriptor_digest: Option<Digest32> = None;
         let mut objective_profile = None;
@@ -179,6 +182,21 @@ fn main() -> anyhow::Result<()> {
                     Some(value.parse::<Digest32>().map_err(|error| {
                         anyhow::anyhow!("invalid shared terminal descriptor digest: {error}")
                     })?);
+            } else if flag == "--selected-shared-terminal-descriptor-v2" {
+                anyhow::ensure!(
+                    selected_startup_descriptor.is_none(),
+                    "duplicate --selected-shared-terminal-descriptor-v2"
+                );
+                selected_startup_descriptor = Some(path.into());
+            } else if flag == "--selected-shared-terminal-descriptor-v2-digest" {
+                anyhow::ensure!(
+                    selected_startup_descriptor_digest.is_none(),
+                    "duplicate --selected-shared-terminal-descriptor-v2-digest"
+                );
+                let value = path.into_string().map_err(|_| {
+                    anyhow::anyhow!("selected startup descriptor digest must be UTF-8")
+                })?;
+                selected_startup_descriptor_digest = Some(value.parse::<Digest32>()?);
             } else if flag == "--intuition-policy-bootstrap-descriptor" {
                 anyhow::ensure!(
                     intuition_bootstrap_descriptor.is_none(),
@@ -277,6 +295,20 @@ fn main() -> anyhow::Result<()> {
                 anyhow::bail!("unknown Agentd argument {flag:?}");
             }
         }
+        anyhow::ensure!(
+            selected_startup_descriptor.is_some() == selected_startup_descriptor_digest.is_some(),
+            "selected shared terminal V2 descriptor and digest must be supplied together"
+        );
+        anyhow::ensure!(
+            selected_startup_descriptor.is_none()
+                || (shared_terminal_descriptor.is_none()
+                    && shared_terminal_descriptor_digest.is_none()
+                    && plasticity_bootstrap_descriptor.is_none()
+                    && plasticity_bootstrap_descriptor_digest.is_none()
+                    && intuition_bootstrap_descriptor.is_none()
+                    && intuition_bootstrap_descriptor_digest.is_none()),
+            "selected shared terminal V2 and legacy shared/plasticity/intuition descriptors are mutually exclusive"
+        );
         match (
             production_writer_bootstrap_file,
             production_writer_authority_signer,
@@ -421,6 +453,14 @@ fn main() -> anyhow::Result<()> {
             ),
         }
 
+        if let (Some(path), Some(expected_digest)) = (
+            selected_startup_descriptor,
+            selected_startup_descriptor_digest,
+        ) {
+            let (selected, _activation) =
+                load_selected_shared_terminal_process_v2(&path, expected_digest, config)?;
+            config = selected;
+        }
         codex_hepta_agentd::run(config, arg0_paths).await?;
         Ok(())
     })
