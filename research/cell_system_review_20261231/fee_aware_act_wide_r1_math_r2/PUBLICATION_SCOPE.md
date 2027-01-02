@@ -1,0 +1,9 @@
+# ACT R2 数学公开交付
+
+本目录保存同一wide R1 Core的数学期望面板。原R0超时失败保留；R2只计算197条剩余输入，合并为8633条。读取器没有重新生成或挑选原前缀。
+
+PUBLIC_DELIVERY_INDEX_R2.json与PUBLIC_DELIVERY_TRANSPORT_R2.json保留准备时冻结的原对象。其中main_ref_updated=false和native_calls=0描述准备/数学阶段；发布commit不改写原件，后续原生资格另行记录。
+
+MATHEMATICAL_EXPECTATIONS_R2.zip的951996个原始字节也在完整UTF-8传输对象的base64负载中保存。根端已核传输全文、19个负载的完整字节/Git身份及ZIP CRC；不声称Git连接器已直接二进制读回ZIP。其SHA256为06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215，Git对象274c05656fa18a2d9fce0270658fc914264366ba。Git连接器只能返回UTF-8时，使用传输对象可恢复同一完整ZIP。
+
+全部原调用、失败边界、费用和资格范围见[实际报告](ACTUAL_QUALIFICATION_R2_ZH.md)与[摘要](ACTUAL_RESULT_SUMMARY_R2.json)。本目录没有新增业务样本、模型训练或owner采用。

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.hcsn.terminal-sign-projection.protocol.v1",
+  "status": "FIXED_BEFORE_ANY_NEW_POLICY_OR_NEW192_MODEL_EVALUATION",
+  "base_capsule_tree": "7a12ece18b62b8204326f2c2d7245bd8f75e209e",
+  "base_capsule_source_binding_blob": "aeab0c3d9c3e35cee7d15787a8db3842dba6a776",
+  "base_capsule_published_commit": "1fbb6a2fab3cabf34121c6b45b46274f3fff5fac",
+  "prior_executed_result_blob": "946ccf42b77e599640c363703233587abdbbc45c",
+  "prior_result_scope": "Original two-word polynomial: 49985 actual steps and 639/precision passed; original event RMSE failed. This result is retained and is not rewritten by this policy.",
+  "parent_sha256": "53a6d90aed6aceca8b24a690330bc03b2a8bf217e13b84e7818d942df98972be",
+  "witness_sha256": "7e3f80e21acf499013afad6f20e40f37f251190354df1045b17615e13b51a0e5",
+  "policy": {
+    "schema": "hepta.hcsn.terminal-sign-projection.v1",
+    "tau_hex": "0x1.47b248p-6",
+    "tau": 0.02000100165605545,
+    "radius_hex": "0x1p-3",
+    "radius": 0.125,
+    "budget_admission": "abs(native_parent_margin) <= radius - tau; this difference is exactly representable in binary64.",
+    "query": "Explicit terminal_query supplied by the task owner; original next cursor must equal65 and original absolute physical time must equal65.",
+    "observation": "Original outputs are retained byte-for-byte; no quadratic readout call.",
+    "terminal": "If proposal is zero or has the parent sign, keep parent outputs. If signs disagree, project to sign(proposal)*tau only when budget admission passes; otherwise keep parent.",
+    "tie_rule": "Score>0 => +1; else -1. Zero proposal is explicitly refused as an edit.",
+    "prohibited_inputs": [
+      "labels",
+      "episode IDs",
+      "row IDs",
+      "family names",
+      "input hashes",
+      "future events"
+    ]
+  },
+  "clock_owner": {
+    "name": "numeric32-task-clock-65-v1",
+    "observations": 64,
+    "terminal_queries": 1,
+    "query_cursor": 65,
+    "query_absolute_time": 65,
+    "source": "Original Stem State cursor and physical_time, not an independent shadow clock.",
+    "continuation": "The returned completed state refuses further steps; replaying an earlier state is not claimed to be globally prevented by this pure functional interface."
+  },
+  "old_panel": {
+    "trajectories": 768,
+    "cold_trajectories": 1,
+    "actual_calls": 49985,
+    "strict_constraint_rows": 639,
+    "original_target_rhs": 0.020001,
+    "original_other_rhs": 0.0001,
+    "old_correct": 637,
+    "known_parent_min_signed": 0.0009494408455693881,
+    "cold_parent_margin": 0.006377284463806615,
+    "target_parent_margin": -0.07905040106348458,
+    "original_event_margin_rmse_cap": 0.01,
+    "other767_events": 49855,
+    "other767_old_errors": 130,
+    "theoretical_other767_mse_bound": {
+      "numerator": "13",
+      "denominator": "319072"
+    },
+    "cold_mse_bound": 0,
+    "target_nonterminal_change": 0
+  },
+  "new192": {
+    "input_sha256": "b024720e2a2dc8a25bc8bb828aee0cd4df5ee22cc84a3b5e40dc2a281676965f",
+    "input_git_blob": "b8dba622bf047d766cc60f44f3dd2013f71d37c3",
+    "episodes_git_blob": "103e4a40064e4e6878a2daabc8c24bac25b4e2bf",
+    "families": [
+      "static",
+      "markov",
+      "forced_switch"
+    ],
+    "pairs": [
+      384,
+      415
+    ],
+    "mirrors": [
+      1,
+      -1
+    ],
+    "trajectories": 192,
+    "mirror_seed_pairs": 96,
+    "actual_calls": 12480,
+    "status": "Generated and hashed before any evaluation of this policy or this new panel.",
+    "scope": "Pre-frozen same-family new inputs relative to P3. Parent construction was authored, parent readout fitting used COLD65, original authored evaluation pairs0..127, P3 exposed panel pairs128..255. This does not claim these inputs were never used anywhere else in the repository.",
+    "report": [
+      "paired parent/candidate correct/error transitions",
+      "per-family results",
+      "96 mirror-pair count deltas",
+      "event margin RMSE",
+      "all actual call counts and instrumented timing"
+    ],
+    "no_retuning": true
+  },
+  "qualification": {
+    "old": "All639 strict original inequalities, original COLD/other767 RMSE<=.01, actual49985 producer feature/teacher consistency, inactive head preservation, explicit clock refusal tests, and source immutability.",
+    "new": "Always preserve complete results. Report no-classification-regression and aggregate event RMSE<=.01 separately; strict same-family gain additionally requires net correct count>0.",
+    "execution_exit": "Success requires old qualification, completed new stage, no new-panel regressions, new-panel aggregate event RMSE<=.01 and unchanged sources. No net gain yields a separate false gain flag; never infer improvement from process success.",
+    "arithmetic": "Reuse fixed native binary32 two-word readout; exact Fraction reference on original639 inputs and independent software final bits. Projection uses exact dyadic constants and original F64 margin.",
+    "full_scope_actual_model_calls": 62465,
+    "query_readout_calls_in_replay": 961,
+    "LP_calls": 0,
+    "QP_calls": 0,
+    "training_calls": 0,
+    "inputs_frozen_before_model_calls": true,
+    "failure_policy": "Retain raw arrays, source/inputs, partial call counts and failures. Any repair is a separately identified revision."
+  },
+  "limits": [
+    "This is a new piecewise policy, not recovery of the unmodified polynomial's event behavior.",
+    "F64 producer and budget logic remain; not an all-FP32 model or one-word polynomial storage qualification.",
+    "The old aggregate RMSE bound is a finite-panel conditional theorem, not a universal per-trajectory or unseen-panel bound.",
+    "No cross-task generalization, HIA/device qualification, global clock exactly-once authority, or live adoption.",
+    "Instrumented counters/times are not an independent speed benchmark. Original 28-head parent readout remains."
+  ],
+  "pre_execution_state": {
+    "new_policy_model_calls": 0,
+    "new192_model_calls": 0,
+    "readout_fitting_calls": 0
+  }
+}

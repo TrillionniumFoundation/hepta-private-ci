@@ -1,0 +1,711 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-main-research-scan-review",
+  "review_date": "2027-01-01",
+  "review_timezone": "America/New_York",
+  "source_commit": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+  "scanner_version": "2.4.3",
+  "prior_review_sha256": {
+    "scripts/codespell_current_scan_review.json": "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a",
+    "scripts/codespell_current_scan_supplement.json": "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565",
+    "scripts/codespell_integration_scan_review.json": "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed",
+    "scripts/codespell_main_sync_scan_review.json": "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81",
+    "scripts/codespell_main_continuation_review.json": "3a21fe7404b12bba54ef82ef115d61d27c48484d1cf70bbf68e5288dcd5e1626",
+    "scripts/codespell_fixed_source_capsule_review.json": "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
+  },
+  "review_method": "The original full repository scan at the fixed synthetic merge reports 983 occurrences: all 875 existing findings remain present and these exact 108 occurrences are additional. Of these, 75 match previously reviewed source blobs and diagnostic coordinates exactly. The remaining 33 were reviewed from the exact current source: 27 encoded payload occurrences, 5 program or mathematical identifiers, and 1 comment retained by two original source records. This partition adds no encoding warnings. No source, scanner option, ignore list or earlier review is changed. The carrier review verifies declared bytes, digests, CRC and complete member bindings without executing research programs or assessing scientific claims.",
+  "scan_evidence": {
+    "head": "3053fba97665681a16477de2181985b06edff6a1",
+    "synthetic_merge": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+    "job_id": 164917826849,
+    "current_findings": 983,
+    "prior_findings": 875,
+    "missing_prior_findings": 0,
+    "new_findings": 108,
+    "prior_exact_matches": 75,
+    "new_context_review": 33
+  },
+  "configuration": {
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac"
+  },
+  "entries": [
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/PUBLIC_OUTPUTS_TRANSPORT_R0.json",
+      "blob": "92d8c72464a45538773c6236feace43750df4988",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "92d8c72464a45538773c6236feace43750df4988",
+      "review_basis": "encoded source payload",
+      "review_note": "The exact encoded source or public output transport is preserved. Every member was decoded without executing research code and checked against its declared byte count and digest. Gzip members also passed their checksum and exact end-of-stream checks. The diagnostic occurs inside that encoding and changing it would corrupt the recorded bytes.",
+      "diagnostics": [
+        {
+          "line": 9,
+          "diagnostic_sha256": "8037804cdd8d5593000839906de3c2ea45bb8be8757fc70cd4f3b95de17492a0",
+          "count": 1
+        },
+        {
+          "line": 9,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "7baf59183730d2a37f02d223c62f3c608a1f9b1e73b961eb5f7984182021d6d6",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "b7012fbbe8e8be9849241df3a0eaa95b954564e6a6e0f4dc459c85c621950c18",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "d0bf1c888c1d858225f4c8d82ef1818feec6c90b0e5b0ae8e29454208c96ae5f",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "f056c53f5eed0754fae4218a7581e3b27233cc0cdb6886ea257df70729e1c664",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "01c5e1bc57efb8f5b3c7f9c241d30e194e19c89d0141380a9b2649e9a4361f83",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "4cba72d94cdf811fb8f971361d8f97ce40d2a6b4374de776c954632055ab6a64",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "652cf8293b19dd569b1d0285483ba965c713a4aab03b237dbe3c7b92e9e2bd8a",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "993179bc8778ac362b8a8d136eda58dbad4460cfb90fc70da16860996d08f68d",
+          "count": 2
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "de1af272c6754c48a966bb625a6e09796f3686f9b565b2eb5547335f901fb734",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_main_transport_review.json",
+        "blob": "06ddd1eafff33d467005d74c838a3d9724cd01e9",
+        "sha256": "b416fa3dfdc0acfa1f124227735df4d0e9bcd93129c8364306607277b3b936e4"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/SOURCE_PACKET_R0.json",
+      "blob": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
+      "review_basis": "preserved source identifier",
+      "review_note": "The original saved outer-run record uses a short local variable name. Its three AST name occurrences remain identical in the original Python file and the sealed source packet. They are executable-source identifiers, not prose. The packet member and physical source have the same Git object and digest.",
+      "diagnostics": [
+        {
+          "line": 17,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 3
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_main_transport_review.json",
+        "blob": "06ddd1eafff33d467005d74c838a3d9724cd01e9",
+        "sha256": "b416fa3dfdc0acfa1f124227735df4d0e9bcd93129c8364306607277b3b936e4"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/source/review_saved.py",
+      "blob": "64caa786358018000569619549cae37b0d7f0904",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "64caa786358018000569619549cae37b0d7f0904",
+      "review_basis": "preserved source identifier",
+      "review_note": "The original saved outer-run record uses a short local variable name. Its three AST name occurrences remain identical in the original Python file and the sealed source packet. They are executable-source identifiers, not prose. The packet member and physical source have the same Git object and digest.",
+      "diagnostics": [
+        {
+          "line": 206,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 208,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 2
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_main_transport_review.json",
+        "blob": "06ddd1eafff33d467005d74c838a3d9724cd01e9",
+        "sha256": "b416fa3dfdc0acfa1f124227735df4d0e9bcd93129c8364306607277b3b936e4"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/SOURCE_PACKET_R1.original.json",
+      "blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+      "review_basis": "encoded source payload",
+      "review_note": "The exact encoded source or public output transport is preserved. Every member was decoded without executing research code and checked against its declared byte count and digest. Gzip members also passed their checksum and exact end-of-stream checks. The diagnostic occurs inside that encoding and changing it would corrupt the recorded bytes.",
+      "diagnostics": [
+        {
+          "line": 270,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_main_transport_review.json",
+        "blob": "06ddd1eafff33d467005d74c838a3d9724cd01e9",
+        "sha256": "b416fa3dfdc0acfa1f124227735df4d0e9bcd93129c8364306607277b3b936e4"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/actual_native_r0/SCIENTIFIC_CAPTURE_TRANSPORT_R0.json",
+      "blob": "83ae43269a7e09e5062e12959fde70ddafc1e969",
+      "origin_commit": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+      "origin_blob": "83ae43269a7e09e5062e12959fde70ddafc1e969",
+      "review_basis": "encoded source payload",
+      "review_note": "All 20 findings are in the unchanged gzip and Base64 field. Strict decoding matches the declared 752571 compressed bytes and 2569944 decoded bytes and both SHA256 values. Every one of the 314 byte objects matches its length and SHA256, and all 554 path bindings match those objects. This checks only the public capture subset; the original full archive was not fetched and no captured program was executed.",
+      "diagnostics": [
+        {
+          "line": 12,
+          "diagnostic_sha256": "00e5114a02b7523a86403b988546f485c75040389a8e72caf090234ea3e330e2",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 2
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "2577604b3aacad6be5c93445e2ac1031d73f858a15861f2b8ab132952877a3e0",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "56df5e0f149fdc9656ba47c0dd35b8d9c470f87799f5ef8bab78b0007b15d3f6",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "587f207b3d3096cace4ea6e09bc52f6e0c91fc34bb7bf3938df772e5d1a1d355",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "656c63b8b7d57ea866abd3af148775f3540ee6fec143cff41fb82d938d89c803",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "6a5216e197c75ce9f82fe757f8239ea27d38d07194c9594a59244e6a082f7dd9",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "6beb821c77617577b4ad18a67be7a6d914063122ccf87cb0eb27f5e5488ff520",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "6dee06945fa513fe6fd638854f1604c3605ecf112c971e6571bf003ddbc1acbc",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 2
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "c73fb826b46df9f550c91125d6149a65abcb78ddd5407c8514701cb6e122eb8d",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "cf3ea64088d4d339c723573572137357a32d87e42bddd362f60ce68eebe83699",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "e2d0d34d0e55486d2a0296024b1c72987a83ce6292f7df0d2e97a54a52853506",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "e3abd296ded0c7d75e8c43c34bd9d05c535180afd80bfaa26c2e72c34e37e4d9",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/retention_projection_r0/PUBLIC_INPUTS_AND_RECORDS_TRANSPORT_R0.json",
+      "blob": "351c1d82de66fd0702f6fb1d46c5c607b9660cae",
+      "origin_commit": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+      "origin_blob": "351c1d82de66fd0702f6fb1d46c5c607b9660cae",
+      "review_basis": "encoded source payload",
+      "review_note": "All 7 findings are in the unchanged Base64 ZIP field. The 437728 decoded bytes match SHA256 3062549d7e1d577cc9df0524211c513207ec08e84c60bdf8535045773b70f3a0. All 34 members pass CRC checks, and the 33 original index rows match every member length and SHA256. No archive was extracted and no recorded program was executed.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "06f2bcca4b0a966010e46e9ecc702da3f91fb04a3e61ab23e1a090dc1eab22f2",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "1a1ba211b2871f4e9a72a76844a043810686c4e8809065f2212f33cc82d3b808",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "1a8850869add6a572a6f8ec2e6e4cf87eba86178b623fb8891062bb08fb31604",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "afbc138cf308bd45d3f2d897ece60f9fc83f48d5c2f8a5627949fe3ad37ae7a9",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/SOURCE_CONSTRUCTION_R0.json",
+      "blob": "47c0c44e341dcb54858ef8da4ee79981986d4189",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "47c0c44e341dcb54858ef8da4ee79981986d4189",
+      "review_basis": "preserved source identifier",
+      "review_note": "The division-count identifier occurs in the retained generator or its construction graph. The original protocol and recorded before-and-after results bind these exact source bytes.",
+      "diagnostics": [
+        {
+          "line": 4803,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_research_continuation_review.json",
+        "blob": "7c1ff4ade3924550eb51255a14928650c7bc6883",
+        "sha256": "96ffa01c7e406229a52039b8cc30728cf0fd07f8adbd3fa5b09df0a4dcf92f2f"
+      }
+    },
+    {
+      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py",
+      "blob": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
+      "review_basis": "preserved source identifier",
+      "review_note": "The division-count identifier occurs in the retained generator or its construction graph. The original protocol and recorded before-and-after results bind these exact source bytes.",
+      "diagnostics": [
+        {
+          "line": 137,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 139,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 2
+        },
+        {
+          "line": 140,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_research_continuation_review.json",
+        "blob": "7c1ff4ade3924550eb51255a14928650c7bc6883",
+        "sha256": "96ffa01c7e406229a52039b8cc30728cf0fd07f8adbd3fa5b09df0a4dcf92f2f"
+      }
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
+      "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+      "origin_commit": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+      "origin_blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+      "review_basis": "frozen source comment",
+      "review_note": "The single diagnostic is in the retained collector comment describing rejection of unknown evidence. The complete 7881 source bytes match SHA256 f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53 in both the original wrapper freeze and its projection qualification record. This exact comment is retained as part of those bound source bytes; it does not create a general word exception.",
+      "diagnostics": [
+        {
+          "line": 111,
+          "diagnostic_sha256": "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/gamma_history_control_v1/actual_rog_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+      "origin_commit": "387b242aa86ea8a43f9c0dc779db48c00d7fb461",
+      "origin_blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+      "review_basis": "encoded source payload",
+      "review_note": "All reported tokens are inside unchanged base64 archive chunks. Every chunk and the reconstructed original ZIP match their embedded byte counts and SHA-256 values; every ZIP member was read with CRC verification. No archived program was executed.",
+      "diagnostics": [
+        {
+          "line": 29,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "0e76cf62883b9692fbdc107124e05720d880b717aed48ec051dff0efbbc3b3cc",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "4a7a500854887c4473ad3a67d33910ec5cfa0a8d7bdcf2e04407d6eee21effcf",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "e24c6599de9f3341e073a19c3d9bece6a56e285cbfce6d9ebfe328d9e0303ea7",
+          "count": 1
+        },
+        {
+          "line": 50,
+          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
+          "count": 1
+        },
+        {
+          "line": 64,
+          "diagnostic_sha256": "a9c66806b45b85bc7881d79d810e44b2ecf0badcd2a5fbee15405fb6b390e2b4",
+          "count": 1
+        },
+        {
+          "line": 64,
+          "diagnostic_sha256": "bc1a2e3a4a7ea6258c5bad9550fe7349cda6e2ac14f04aedb9284fcc2105f2bc",
+          "count": 1
+        },
+        {
+          "line": 71,
+          "diagnostic_sha256": "1136fdee98a565ef83fb25af2379038000e89099007eabcea37c534aa7817237",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "4d174e47ba51ca3eebc67f4c1f445ce066d607b4cfeb17abd6819adc410203cb",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "d13b602f26c2172e174da0ac842bd5c972f3e8e4e70a9c0d5c3dc2b6df4be18d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "570ad7c411bee44ab13fe06b5a68de9ab3915d9a452ceb3a91cbe334e7135e3d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "daaca6894569a03e3f8d1a91d37b2bf80644225ddb3b5c6bacf05c2e1b8d6851",
+          "count": 1
+        },
+        {
+          "line": 92,
+          "diagnostic_sha256": "2c81bdf07150d1f365de96db061a542b6c7b6aebc3580b1c46b480133e284a43",
+          "count": 1
+        },
+        {
+          "line": 99,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 106,
+          "diagnostic_sha256": "fa288876268b34ef2993d063a5c5311a43db4f5a1704752a814b7dea90a49f3f",
+          "count": 1
+        },
+        {
+          "line": 113,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 2
+        },
+        {
+          "line": 113,
+          "diagnostic_sha256": "564eaf3890d466e5a6119292178272408ac9c6449a4b2d00a09374545fe896f8",
+          "count": 1
+        },
+        {
+          "line": 120,
+          "diagnostic_sha256": "43e3d0b4d0f7b3a87f2614a42c70d1df8143c87469c78d1db258aa3e6f963199",
+          "count": 1
+        },
+        {
+          "line": 120,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 127,
+          "diagnostic_sha256": "8f42715c689d7a7281f8a7a6fe182f3eb92db31aceb74440074ed7210580acaa",
+          "count": 1
+        },
+        {
+          "line": 127,
+          "diagnostic_sha256": "b2f4aac7c52cf4704c68d4155259464c3349e3a22aac0195de897d60d4a6419b",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "0153ce12a0f498aaa50d6350451365d60b48142c10f49be6af40562d262d0955",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "527f28268b4700e38154f139d0f7aac3e57a9cf119c091cceee1f1599b360df7",
+          "count": 1
+        },
+        {
+          "line": 148,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 148,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 155,
+          "diagnostic_sha256": "dafce97d8c91410e49c71f6112d51008304d6ae6dbaf593eae5c2c90e71b785d",
+          "count": 1
+        },
+        {
+          "line": 169,
+          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+          "count": 1
+        },
+        {
+          "line": 169,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 190,
+          "diagnostic_sha256": "7d7e8f17f0dddac287ff8257cb34027462995f864093f4f73bda9938c449186b",
+          "count": 1
+        },
+        {
+          "line": 197,
+          "diagnostic_sha256": "17e91a47a8df6bd313be889c8cc5a1610366667b32b521029940ad902494c3a2",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_rust_consolidation_review.json",
+        "blob": "c9d10812382348770d260944b6ca8182125db45a",
+        "sha256": "0e7a970ab3eb544764d0207a229ec8150e07e388c7680cfcb0cdd161dda7ebd3"
+      }
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_owner_window_python23_actual_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
+      "origin_commit": "387b242aa86ea8a43f9c0dc779db48c00d7fb461",
+      "origin_blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
+      "review_basis": "encoded source payload",
+      "review_note": "All reported tokens are inside unchanged base64 archive chunks. Every chunk and the reconstructed original ZIP match their embedded byte counts and SHA-256 values; every ZIP member was read with CRC verification. No archived program was executed.",
+      "diagnostics": [
+        {
+          "line": 17,
+          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
+          "count": 1
+        },
+        {
+          "line": 17,
+          "diagnostic_sha256": "e84aaffb0dc7dffd26d5f743440890020d349590836a70df27934e0b20dd4687",
+          "count": 1
+        },
+        {
+          "line": 23,
+          "diagnostic_sha256": "44d154aefc800d57324bd4e715cf3b9dc0c4487fd7bc7b7a8580c894255b44d9",
+          "count": 1
+        },
+        {
+          "line": 23,
+          "diagnostic_sha256": "acf0f864b92496975875596c243ee689f437f2484a2f0955db6c740a5cdcd442",
+          "count": 1
+        },
+        {
+          "line": 29,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "2d4ec9af34fff435991e469086dbc2cbd796512b812a0898b57ce74b8138d325",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "5f42951550dea518753bb8d1a5cdca8acf860501fbc0d0d70ff93b21087c2aa9",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "bc18fbe4155ea0d03f7c6177e8124ddf6a664e4ecbdda78d437d3e6883b199a4",
+          "count": 1
+        },
+        {
+          "line": 53,
+          "diagnostic_sha256": "a7f7c87f4160ccf3845e22de9e0eba95ff96381d66b56f5e149350198f5c703e",
+          "count": 1
+        },
+        {
+          "line": 59,
+          "diagnostic_sha256": "8db92b45d19ddb8825ac25e320f3e2a45b90c8bb0268d3319506ea1fbdcf7ba5",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_rust_consolidation_review.json",
+        "blob": "c9d10812382348770d260944b6ca8182125db45a",
+        "sha256": "0e7a970ab3eb544764d0207a229ec8150e07e388c7680cfcb0cdd161dda7ebd3"
+      }
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/README_ZH.md",
+      "blob": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
+      "origin_commit": "0883431f220195b4a2a58be66566f5bf7fba0d42",
+      "origin_blob": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
+      "review_basis": "citation URL hostname",
+      "review_note": "The finding is part of the university hostname in a retained citation URL. Changing the hostname would change the referenced resource. The identical citation line moved from line 121 to line 144 in the reviewed main source continuation; the complete new file was rescanned with the original pinned scanner and configuration.",
+      "diagnostics": [
+        {
+          "line": 144,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        }
+      ],
+      "prior_review": {
+        "path": "scripts/codespell_research_continuation_review.json",
+        "blob": "7c1ff4ade3924550eb51255a14928650c7bc6883",
+        "sha256": "96ffa01c7e406229a52039b8cc30728cf0fd07f8adbd3fa5b09df0a4dcf92f2f"
+      }
+    },
+    {
+      "path": "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/evidence.py",
+      "blob": "a54554ce029325312889740d96c7459cbc092e31",
+      "origin_commit": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+      "origin_blob": "a54554ce029325312889740d96c7459cbc092e31",
+      "review_basis": "preserved source identifier",
+      "review_note": "The three diagnostics identify the same local dispatch line number in the recorded trace: its assignment, the later line ordering check, and its exported line number. They are source identifiers used by the evidence check, rather than prose.",
+      "diagnostics": [
+        {
+          "line": 81,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/retention_projection_r0/PROOF_ZH.md",
+      "blob": "eebbc6f90c632f50379d92d656d445fc1e80f9db",
+      "origin_commit": "91402508f196aa982ba13515c2e6be7fbc0fe01b",
+      "origin_blob": "eebbc6f90c632f50379d92d656d445fc1e80f9db",
+      "review_basis": "mathematical identifier",
+      "review_note": "Both diagnostics are the upper endpoint word in a pair of binary64 bound identifiers on line 46, including the repeated interval endpoint. They are mathematical identifiers in the retained text. This review checks lexical context and exact source bytes, not the scientific claim.",
+      "diagnostics": [
+        {
+          "line": 46,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "existing_encoding_warnings": []
+}

@@ -1,0 +1,5412 @@
+{
+  "main": [
+    {
+      "grid_index": 0,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "passive",
+        "dual": 1.2,
+        "penalized_value": 0.7114793710848767,
+        "original_value": 0.054729182391144354,
+        "risk": 0.5472918239114435,
+        "energy": 0.0,
+        "risk_dual_derivative": 0.0,
+        "start_action": 0.0,
+        "action_min": 0.0,
+        "action_max": 0.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 7.771561172376096e-16,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.547441671847156e-09,
+            "risk": 1.190339747574736e-09,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.5411772348517532e-08,
+            "risk": 1.1855209498859644e-08,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.24271290516436292,
+            "risk": 0.18670223474181766,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.47769668024326306,
+            "risk": 0.36745898480251,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.7114793710848767,
+            "risk": 0.5472918239114435,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.5472918239114436,
+        "upper_boundary_mass": 1.300902739222365e-22,
+        "surviving_mass": 0.45270817608857467,
+        "energy": 0.0,
+        "original_value": 0.05472918239114436,
+        "penalized_value": 0.7114793710848766,
+        "maximum_mass_error": 1.8207657603852567e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.1102230246251565e-16,
+        "energy_difference": 0.0,
+        "objective_difference": 6.938893903907228e-18,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -2.7852228164149118e-05,
+        "energy": 0.0,
+        "penalized_value": -3.620789661318291e-05
+      }
+    },
+    {
+      "grid_index": 0,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "maximum",
+        "dual": 1.2,
+        "penalized_value": 0.6067873033235743,
+        "original_value": 0.27767902346760354,
+        "risk": 0.27425689987997404,
+        "energy": 0.25025333347960615,
+        "risk_dual_derivative": 0.0,
+        "start_action": 1.0,
+        "action_min": 1.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 2.3314683517128287e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 0.0005769239187435367,
+            "risk": 6.478417035150531e-10,
+            "energy": 0.0005769230765493222,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 0.0011538545365486232,
+            "risk": 6.451383212266916e-09,
+            "energy": 0.0011538461497504473,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.20071169636370487,
+            "risk": 0.09882210714888275,
+            "energy": 0.07224295707015717,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3833420653444578,
+            "risk": 0.19022571902830623,
+            "energy": 0.1360486306076589,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.6067873033235743,
+            "risk": 0.27425689987997404,
+            "energy": 0.25025333347960615,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.2742568998799742,
+        "upper_boundary_mass": 4.54523973451124e-19,
+        "surviving_mass": 0.7257431001200498,
+        "energy": 0.25025333347960715,
+        "original_value": 0.2776790234676046,
+        "penalized_value": 0.6067873033235736,
+        "maximum_mass_error": 2.4202861936828413e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.6653345369377348e-16,
+        "energy_difference": 9.992007221626409e-16,
+        "objective_difference": 1.0547118733938987e-15,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -0.00011787327903695077,
+        "energy": 1.0331582479150558e-05,
+        "penalized_value": -0.0001429036802669259
+      }
+    },
+    {
+      "grid_index": 0,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "minimum",
+        "dual": 1.2,
+        "penalized_value": 1.2030437689956206,
+        "original_value": 0.2297000397560937,
+        "risk": 0.8111197743662757,
+        "energy": 0.14858806231946614,
+        "risk_dual_derivative": 0.0,
+        "start_action": -1.0,
+        "action_min": -1.0,
+        "action_max": -1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 4.218847493575595e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 0.0005769258434990991,
+            "risk": 2.1290802596880815e-09,
+            "energy": 0.0005769230756947615,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 0.001153873698335583,
+            "risk": 2.119842123300968e-08,
+            "energy": 0.0011538461403879804,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.47308329031447904,
+            "risk": 0.3129967343926991,
+            "energy": 0.06618753560396969,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.8673773053883651,
+            "risk": 0.585433775523691,
+            "energy": 0.10631339720756612,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 1.2030437689956206,
+            "risk": 0.8111197743662757,
+            "energy": 0.14858806231946614,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.8111197743662746,
+        "upper_boundary_mass": 1.644152832636586e-26,
+        "surviving_mass": 0.1888802256337404,
+        "energy": 0.1485880623194666,
+        "original_value": 0.22970003975609407,
+        "penalized_value": 1.2030437689956235,
+        "maximum_mass_error": 1.509903313490213e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -1.1102230246251565e-15,
+        "energy_difference": 4.718447854656915e-16,
+        "objective_difference": 3.608224830031759e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -8.007945736576705e-05,
+        "energy": -5.11286095233876e-06,
+        "penalized_value": -0.00010921615553183273
+      }
+    },
+    {
+      "grid_index": 0,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5023190325264436,
+        "original_value": 0.14280888012069884,
+        "risk": 0.29959179367145305,
+        "energy": 0.11284970075355354,
+        "risk_dual_derivative": -0.03413120484030321,
+        "start_action": 1.0,
+        "action_min": 3.856964682912e-132,
+        "action_max": 1.0,
+        "howard_iterations": 635,
+        "linear_solves": 1418,
+        "maximum_hjb_residual": 3.313738172749936e-13,
+        "maximum_optimal_action_gap": 9.899943309576997e-09,
+        "maximum_value_decomposition_error": 1.4432899320127035e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.4444047022221795e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.3959815926367453e-09,
+            "risk": 1.0410564044651855e-09,
+            "energy": 4.260826683200343e-11,
+            "risk_dual_derivative": -1.188365118707535e-11
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.3817958993613198e-08,
+            "risk": 1.028298578927858e-08,
+            "energy": 4.50077467551035e-10,
+            "risk_dual_derivative": -1.8462561809114355e-10
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16574039516669972,
+            "risk": 0.10662082813430367,
+            "energy": 0.027133318592104903,
+            "risk_dual_derivative": -0.009590316741151756
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3266182968585624,
+            "risk": 0.2034548768831901,
+            "energy": 0.062126956910414755,
+            "risk_dual_derivative": -0.018221015497859733
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5023190325264436,
+            "risk": 0.29959179367145305,
+            "energy": 0.11284970075355354,
+            "risk_dual_derivative": -0.03413120484030321
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.2995917936714531,
+        "upper_boundary_mass": 2.4301798934569536e-22,
+        "surviving_mass": 0.7004082063285672,
+        "energy": 0.11284970075355377,
+        "original_value": 0.1428088801206991,
+        "penalized_value": 0.5023190325264428,
+        "maximum_mass_error": 2.020605904817785e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 5.551115123125783e-17,
+        "energy_difference": 2.3592239273284576e-16,
+        "objective_difference": 2.498001805406602e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 0,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5031387246440439,
+        "original_value": 0.1348825431964838,
+        "risk": 0.3068801512062993,
+        "energy": 0.10419452807585387,
+        "risk_dual_derivative": -0.02745237855988358,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.2212453270876722e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 7.916491115111945e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.4321784288365737e-09,
+            "risk": 1.095439970629676e-09,
+            "energy": 8.106467017995055e-12,
+            "risk_dual_derivative": -1.6065422428691726e-12
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.4161209402873914e-08,
+            "risk": 1.0813865257444155e-08,
+            "energy": 1.031845681965146e-10,
+            "risk_dual_derivative": -1.826595507696194e-11
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16671138297015473,
+            "risk": 0.1113935180752611,
+            "energy": 0.02189980947231516,
+            "risk_dual_derivative": -0.00662658088055946
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3276388745795834,
+            "risk": 0.20987160606700675,
+            "energy": 0.05480578669247432,
+            "risk_dual_derivative": -0.013985795909083016
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5031387246440439,
+            "risk": 0.3068801512062993,
+            "energy": 0.10419452807585387,
+            "risk_dual_derivative": -0.02745237855988358
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.3068801512062997,
+        "upper_boundary_mass": 2.321370431642264e-22,
+        "surviving_mass": 0.693119848793721,
+        "energy": 0.10419452807585408,
+        "original_value": 0.13488254319648404,
+        "penalized_value": 0.5031387246440436,
+        "maximum_mass_error": 2.0650148258027912e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 3.885780586188048e-16,
+        "energy_difference": 2.0816681711721685e-16,
+        "objective_difference": 2.498001805406602e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 1,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "passive",
+        "dual": 1.2,
+        "penalized_value": 0.7115066112865417,
+        "original_value": 0.054731277791272404,
+        "risk": 0.547312777912724,
+        "energy": 0.0,
+        "risk_dual_derivative": 0.0,
+        "start_action": 0.0,
+        "action_min": 0.0,
+        "action_max": 0.0,
+        "howard_iterations": 0,
+        "linear_solves": 4164,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.3322676295501878e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 1.63502007927725e-18,
+            "risk": 1.257707753290192e-18,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 3.093320582604711e-17,
+            "risk": 2.379477371234393e-17,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.2425760692769927,
+            "risk": 0.18659697636691733,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.4777088640179082,
+            "risk": 0.36746835693685237,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.7115066112865417,
+            "risk": 0.547312777912724,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.5473127779127249,
+        "upper_boundary_mass": 6.8034364974939e-23,
+        "surviving_mass": 0.4526872220872989,
+        "energy": 0.0,
+        "original_value": 0.054731277791272494,
+        "penalized_value": 0.7115066112865424,
+        "maximum_mass_error": 2.398081733190338e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 8.881784197001252e-16,
+        "energy_difference": 0.0,
+        "objective_difference": 9.020562075079397e-17,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -6.898226883600422e-06,
+        "energy": 0.0,
+        "penalized_value": -8.967694948180949e-06
+      }
+    },
+    {
+      "grid_index": 1,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "maximum",
+        "dual": 1.2,
+        "penalized_value": 0.606894540591654,
+        "original_value": 0.27768012917423274,
+        "risk": 0.27434534284785744,
+        "energy": 0.250245594889447,
+        "risk_dual_derivative": 0.0,
+        "start_action": 1.0,
+        "action_min": 1.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 4164,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 9.547918011776346e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 0.00014423076923077017,
+            "risk": 6.873992948471912e-19,
+            "energy": 0.00014423076923076927,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 0.00028846153846155546,
+            "risk": 1.3004588463803357e-17,
+            "energy": 0.0002884615384615386,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.20071624116016631,
+            "risk": 0.09881892089164211,
+            "energy": 0.07225164400103175,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3834435038380847,
+            "risk": 0.19029990337074018,
+            "energy": 0.13605362945612642,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.606894540591654,
+            "risk": 0.27434534284785744,
+            "energy": 0.250245594889447,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.27434534284785644,
+        "upper_boundary_mass": 2.41458188749702e-19,
+        "surviving_mass": 0.7256546571521778,
+        "energy": 0.2502455948894422,
+        "original_value": 0.27768012917422785,
+        "penalized_value": 0.6068945405916556,
+        "maximum_mass_error": 3.419486915845482e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -9.992007221626409e-16,
+        "energy_difference": -4.773959005888173e-15,
+        "objective_difference": -4.884981308350689e-15,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -2.943031115354433e-05,
+        "energy": 2.5929923199718985e-06,
+        "penalized_value": -3.5666412187218555e-05
+      }
+    },
+    {
+      "grid_index": 1,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "minimum",
+        "dual": 1.2,
+        "penalized_value": 1.2031258169724985,
+        "original_value": 0.22970991314255113,
+        "risk": 0.8111799198582993,
+        "energy": 0.1485919211567212,
+        "risk_dual_derivative": 0.0,
+        "start_action": -1.0,
+        "action_min": -1.0,
+        "action_max": -1.0,
+        "howard_iterations": 0,
+        "linear_solves": 4164,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.7208456881689926e-14,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 0.0001442307692307722,
+            "risk": 2.270240564327415e-18,
+            "energy": 0.00014423076923076924,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 0.0002884615384615943,
+            "risk": 4.294774166733752e-17,
+            "energy": 0.0002884615384615385,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.47310956869838455,
+            "risk": 0.3129968835058776,
+            "energy": 0.06621362014074626,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.8675628838877769,
+            "risk": 0.5855625211900221,
+            "energy": 0.10633160634075477,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 1.2031258169724985,
+            "risk": 0.8111799198582993,
+            "energy": 0.1485919211567212,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.8111799198583001,
+        "upper_boundary_mass": 9.008410908701528e-27,
+        "surviving_mass": 0.1888200801417102,
+        "energy": 0.14859192115672024,
+        "original_value": 0.22970991314255024,
+        "penalized_value": 1.2031258169725103,
+        "maximum_mass_error": 1.021405182655144e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 7.771561172376096e-16,
+        "energy_difference": -9.71445146547012e-16,
+        "objective_difference": -8.881784197001252e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -1.993396534216707e-05,
+        "energy": -1.254023697272455e-06,
+        "penalized_value": -2.7168178653891317e-05
+      }
+    },
+    {
+      "grid_index": 1,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5022932893943688,
+        "original_value": 0.1426992794370379,
+        "risk": 0.2996616749644457,
+        "energy": 0.11273311194059332,
+        "risk_dual_derivative": -0.035573701675067744,
+        "start_action": 1.0,
+        "action_min": 1.8514742033644942e-266,
+        "action_max": 1.0,
+        "howard_iterations": 2260,
+        "linear_solves": 5383,
+        "maximum_hjb_residual": 1.263600335477122e-12,
+        "maximum_optimal_action_gap": 9.82865788756726e-09,
+        "maximum_value_decomposition_error": 5.551115123125783e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 2.6437628066755536e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 1.5379699414812147e-18,
+            "risk": 1.167201451393058e-18,
+            "energy": 2.060805467023917e-20,
+            "risk_dual_derivative": -1.401859692077436e-20
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 2.903217529055998e-17,
+            "risk": 2.201753231705021e-17,
+            "energy": 4.093832783947205e-19,
+            "risk_dual_derivative": -2.671106412615597e-19
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.1655231757214659,
+            "risk": 0.1065515873814395,
+            "energy": 0.02700611212559503,
+            "risk_dual_derivative": -0.009573856015840612
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.32654267641661044,
+            "risk": 0.20347869339630428,
+            "energy": 0.06202037500141736,
+            "risk_dual_derivative": -0.01769122827481179
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5022932893943688,
+            "risk": 0.2996616749644457,
+            "energy": 0.11273311194059332,
+            "risk_dual_derivative": -0.035573701675067744
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.2996616749644449,
+        "upper_boundary_mass": 1.2670650065227732e-22,
+        "surviving_mass": 0.700338325035601,
+        "energy": 0.1127331119405931,
+        "original_value": 0.14269927943703758,
+        "penalized_value": 0.5022932893943715,
+        "maximum_mass_error": 4.618527782440651e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -7.771561172376096e-16,
+        "energy_difference": -2.220446049250313e-16,
+        "objective_difference": -3.0531133177191805e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 1,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5030894076453845,
+        "original_value": 0.13483810359714934,
+        "risk": 0.3068760867068661,
+        "energy": 0.10415049492646272,
+        "risk_dual_derivative": -0.02839033840510923,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 4164,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 5.995204332975845e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.2561152510359719e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 1.5676476185108792e-18,
+            "risk": 1.2040129197362062e-18,
+            "energy": 2.430822853811696e-21,
+            "risk_dual_derivative": -1.751992702029982e-21
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 2.9591357513160246e-17,
+            "risk": 2.2721701768651847e-17,
+            "energy": 5.3145213912845624e-20,
+            "risk_dual_derivative": -3.5685622255463595e-20
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16643256575632184,
+            "risk": 0.11116581253277419,
+            "energy": 0.0219170094637158,
+            "risk_dual_derivative": -0.006640443335741033
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3275214472254569,
+            "risk": 0.20978712288189838,
+            "energy": 0.054798187478990956,
+            "risk_dual_derivative": -0.014302886653660968
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5030894076453845,
+            "risk": 0.3068760867068661,
+            "energy": 0.10415049492646272,
+            "risk_dual_derivative": -0.02839033840510923
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.3068760867068661,
+        "upper_boundary_mass": 1.2107292775663605e-22,
+        "surviving_mass": 0.6931239132931813,
+        "energy": 0.10415049492646275,
+        "original_value": 0.13483810359714937,
+        "penalized_value": 0.5030894076453887,
+        "maximum_mass_error": 4.75175454539567e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 0.0,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 2.7755575615628914e-17,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 2,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "passive",
+        "dual": 1.2,
+        "penalized_value": 0.7115133423225699,
+        "original_value": 0.05473179556327459,
+        "risk": 0.5473179556327459,
+        "energy": 0.0,
+        "risk_dual_derivative": 0.0,
+        "start_action": 0.0,
+        "action_min": 0.0,
+        "action_max": 0.0,
+        "howard_iterations": 0,
+        "linear_solves": 16644,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.3322676295501878e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 1.824586994969875e-36,
+            "risk": 1.4035284576691352e-36,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 6.721483186740496e-35,
+            "risk": 5.170371682108075e-35,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.2425401577415587,
+            "risk": 0.18656935210889114,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.47771148783336315,
+            "risk": 0.36747037525643306,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.7115133423225699,
+            "risk": 0.5473179556327459,
+            "energy": 0.0,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.5473179556327243,
+        "upper_boundary_mass": 5.84681055030413e-23,
+        "surviving_mass": 0.45268204436712683,
+        "energy": 0.0,
+        "original_value": 0.054731795563272435,
+        "penalized_value": 0.7115133423225416,
+        "maximum_mass_error": 2.0861090632706691e-13,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.1538326677728037e-14,
+        "energy_difference": 0.0,
+        "objective_difference": -2.157996004115148e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -1.7205068617576202e-06,
+        "energy": 0.0,
+        "penalized_value": -2.2366589199629416e-06
+      }
+    },
+    {
+      "grid_index": 2,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "maximum",
+        "dual": 1.2,
+        "penalized_value": 0.6069212941182452,
+        "original_value": 0.27768039257175237,
+        "risk": 0.27436741795541925,
+        "energy": 0.2502436507762104,
+        "risk_dual_derivative": 0.0,
+        "start_action": 1.0,
+        "action_min": 1.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 16644,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.9317880628477724e-14,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 3.605769230769231e-05,
+            "risk": 7.686916181385583e-37,
+            "energy": 3.605769230769231e-05,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 7.211538461538462e-05,
+            "risk": 2.8317115513266684e-35,
+            "energy": 7.211538461538462e-05,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.20071637510411156,
+            "risk": 0.09881741013836795,
+            "energy": 0.07225374192423595,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3834686069718025,
+            "risk": 0.1903182764960886,
+            "energy": 0.1360548475268929,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.6069212941182452,
+            "risk": 0.27436741795541925,
+            "energy": 0.2502436507762104,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.2743674179554274,
+        "upper_boundary_mass": 2.0830669800899796e-19,
+        "surviving_mass": 0.7256325820445547,
+        "energy": 0.25024365077621546,
+        "original_value": 0.2776803925717582,
+        "penalized_value": 0.6069212941182711,
+        "maximum_mass_error": 1.1002310174035301e-13,
+        "minimum_mass": 0.0,
+        "risk_difference": 8.1601392309949e-15,
+        "energy_difference": 5.051514762044462e-15,
+        "objective_difference": 5.828670879282072e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -7.355203591741244e-06,
+        "energy": 6.488790834091596e-07,
+        "penalized_value": -8.912885596012998e-06
+      }
+    },
+    {
+      "grid_index": 2,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "minimum",
+        "dual": 1.2,
+        "penalized_value": 1.2031462015864316,
+        "original_value": 0.2297123507546628,
+        "risk": 0.8111948756931233,
+        "energy": 0.14859286318535045,
+        "risk_dual_derivative": 0.0,
+        "start_action": -1.0,
+        "action_min": -1.0,
+        "action_max": -1.0,
+        "howard_iterations": 0,
+        "linear_solves": 16644,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 2.1760371282653068e-14,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": null,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 3.6057692307692304e-05,
+            "risk": 2.545312336867105e-36,
+            "energy": 3.6057692307692304e-05,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 7.21153846153846e-05,
+            "risk": 9.376333583324152e-35,
+            "energy": 7.21153846153846e-05,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.47311290407079537,
+            "risk": 0.3129946060348837,
+            "energy": 0.06621991622544911,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.867608498366573,
+            "risk": 0.5855941755927971,
+            "energy": 0.10633607009593597,
+            "risk_dual_derivative": 0.0
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 1.2031462015864316,
+            "risk": 0.8111948756931233,
+            "energy": 0.14859286318535045,
+            "risk_dual_derivative": 0.0
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.8111948756931084,
+        "upper_boundary_mass": 7.831081482297406e-27,
+        "surviving_mass": 0.18880512430688817,
+        "energy": 0.14859286318534493,
+        "original_value": 0.2297123507546558,
+        "penalized_value": 1.2031462015863859,
+        "maximum_mass_error": 5.1514348342607263e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -1.4876988529977098e-14,
+        "energy_difference": -5.523359547510154e-15,
+        "objective_difference": -6.994405055138486e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      },
+      "reference_errors": {
+        "risk": -4.9781305181406665e-06,
+        "energy": -3.1199506803081256e-07,
+        "penalized_value": -6.783564720835855e-06
+      }
+    },
+    {
+      "grid_index": 2,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5022874896266386,
+        "original_value": 0.14267998628951692,
+        "risk": 0.2996729194476063,
+        "energy": 0.1127126943447563,
+        "risk_dual_derivative": -0.036369086469868125,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 8550,
+        "linear_solves": 21033,
+        "maximum_hjb_residual": 6.542627550842894e-12,
+        "maximum_optimal_action_gap": 9.324442107327968e-09,
+        "maximum_value_decomposition_error": 6.772360450213455e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 6.2584788992348095e-06,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 1.7603368826037292e-36,
+            "risk": 1.3438441460370677e-36,
+            "energy": 1.3339492755539132e-38,
+            "risk_dual_derivative": -4.118154224267158e-39
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 6.480312098986788e-35,
+            "risk": 4.945820768678979e-35,
+            "energy": 5.074509970410907e-37,
+            "risk_dual_derivative": -1.8831966922274915e-37
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.1654699920286051,
+            "risk": 0.10653405462249689,
+            "energy": 0.02697572101936038,
+            "risk_dual_derivative": -0.009617585689429517
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.32652489944532204,
+            "risk": 0.20348463409795725,
+            "energy": 0.061994875117980505,
+            "risk_dual_derivative": -0.017617329378003994
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5022874896266386,
+            "risk": 0.2996729194476063,
+            "energy": 0.1127126943447563,
+            "risk_dual_derivative": -0.036369086469868125
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.2996729194476109,
+        "upper_boundary_mass": 1.0880887980701325e-22,
+        "surviving_mass": 0.700327080552403,
+        "energy": 0.11271269434475645,
+        "original_value": 0.14267998628951753,
+        "penalized_value": 0.5022874896266506,
+        "maximum_mass_error": 4.873879078104437e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 4.551914400963142e-15,
+        "energy_difference": 1.5265566588595902e-16,
+        "objective_difference": 6.106226635438361e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 2,
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5030771340369268,
+        "original_value": 0.13483485505041395,
+        "risk": 0.30686856582209787,
+        "energy": 0.10414799846820416,
+        "risk_dual_derivative": -0.02892766657078582,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 16644,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 5.773159728050814e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.934325420283045e-06,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 1.7821221667461996e-36,
+            "risk": 1.3701089385387282e-36,
+            "energy": 9.805466458533395e-40,
+            "risk_dual_derivative": -1.98589594489378e-39
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 6.5605119712076e-35,
+            "risk": 5.043520400653706e-35,
+            "energy": 3.9354503577793416e-38,
+            "risk_dual_derivative": -7.607443700800277e-38
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.1663640361277747,
+            "risk": 0.1111102998795848,
+            "energy": 0.02192064628431527,
+            "risk_dual_derivative": -0.006619523879765857
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.327492997124047,
+            "risk": 0.20976656488499762,
+            "energy": 0.05479646277355244,
+            "risk_dual_derivative": -0.014178669822618012
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5030771340369268,
+            "risk": 0.30686856582209787,
+            "energy": 0.10414799846820416,
+            "risk_dual_derivative": -0.02892766657078582
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "forward": {
+        "hit": 0.30686856582210276,
+        "upper_boundary_mass": 1.0398126094982067e-22,
+        "surviving_mass": 0.6931314341779182,
+        "energy": 0.10414799846820413,
+        "original_value": 0.13483485505041443,
+        "penalized_value": 0.5030771340369378,
+        "maximum_mass_error": 4.0190073491430667e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 4.884981308350689e-15,
+        "energy_difference": -2.7755575615628914e-17,
+        "objective_difference": 4.718447854656915e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    }
+  ],
+  "upwind_baseline": [
+    {
+      "result": {
+        "policy_kind": "passive",
+        "dual": 1.2,
+        "penalized_value": 0.7117031782547167,
+        "original_value": 0.05474639832728593,
+        "risk": 0.5474639832728593,
+        "energy": 0.0,
+        "start_action": 0.0,
+        "action_min": 0.0,
+        "action_max": 0.0,
+        "howard_iterations": 0,
+        "maximum_hjb_residual": 0.0,
+        "maximum_value_decomposition_error": 1.7763568394002505e-15,
+        "grid": {
+          "extent": 9,
+          "space_steps": 1200,
+          "time_steps": 1200
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "step": 1,
+            "remaining": 0.000625,
+            "value": 3.504408044132066e-15,
+            "risk": 2.695698495486204e-15,
+            "energy": 0.0
+          },
+          {
+            "step": 300,
+            "remaining": 0.1875,
+            "value": 0.2426766897277776,
+            "risk": 0.186674376713675,
+            "energy": 0.0
+          },
+          {
+            "step": 600,
+            "remaining": 0.375,
+            "value": 0.4778576222743759,
+            "risk": 0.36758278636490427,
+            "energy": 0.0
+          },
+          {
+            "step": 1200,
+            "remaining": 0.75,
+            "value": 0.7117031782547167,
+            "risk": 0.5474639832728593,
+            "energy": 0.0
+          }
+        ],
+        "policy_shape": [
+          1200,
+          1199
+        ],
+        "recorded_full_fields": false
+      },
+      "reference_errors": {
+        "risk": 0.00014430713325164213,
+        "energy": 0.0
+      },
+      "comparison_scope": "accuracy and observed costs; not an equal-grid claim"
+    },
+    {
+      "result": {
+        "policy_kind": "maximum",
+        "dual": 1.2,
+        "penalized_value": 0.6086986000511673,
+        "original_value": 0.2774534879283742,
+        "risk": 0.27603759343566986,
+        "energy": 0.2498497285848072,
+        "start_action": 1.0,
+        "action_min": 1.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "maximum_hjb_residual": 0.0,
+        "maximum_value_decomposition_error": 5.967448757360216e-14,
+        "grid": {
+          "extent": 9,
+          "space_steps": 1200,
+          "time_steps": 1200
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "step": 1,
+            "remaining": 0.000625,
+            "value": 0.00025000000000207007,
+            "risk": 1.5930136853753863e-15,
+            "energy": 0.0002499999999999992
+          },
+          {
+            "step": 300,
+            "remaining": 0.1875,
+            "value": 0.20189187971726294,
+            "risk": 0.0997617470681055,
+            "energy": 0.07220160852872676
+          },
+          {
+            "step": 600,
+            "remaining": 0.375,
+            "value": 0.38508217559483165,
+            "risk": 0.1916764715897321,
+            "energy": 0.13590276252818456
+          },
+          {
+            "step": 1200,
+            "remaining": 0.75,
+            "value": 0.6086986000511673,
+            "risk": 0.27603759343566986,
+            "energy": 0.2498497285848072
+          }
+        ],
+        "policy_shape": [
+          1200,
+          1199
+        ],
+        "recorded_full_fields": false
+      },
+      "reference_errors": {
+        "risk": 0.0016628202766588718,
+        "energy": -0.00039327331231980844
+      },
+      "comparison_scope": "accuracy and observed costs; not an equal-grid claim"
+    }
+  ],
+  "sensitivities": [
+    {
+      "panel": "unsaturated",
+      "policy": "optimal",
+      "base": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 0.01,
+        "penalized_value": 0.005457473497174758,
+        "original_value": 1.5450715323515844e-05,
+        "risk": 0.5442022781851247,
+        "energy": 1.5450715323515844e-05,
+        "risk_dual_derivative": -0.3091318416214392,
+        "start_action": 0.00884183168997598,
+        "action_min": 3.27665273731128e-134,
+        "action_max": 0.14619443870580415,
+        "howard_iterations": 532,
+        "linear_solves": 1315,
+        "maximum_hjb_residual": 2.632117614143059e-15,
+        "maximum_optimal_action_gap": 9.579349938282355e-09,
+        "maximum_value_decomposition_error": 7.806255641895632e-18,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 0.8538055612940546,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.1859447207067215e-11,
+            "risk": 1.1815549281555764e-09,
+            "energy": 4.389792551144582e-14,
+            "risk_dual_derivative": -8.769133064567538e-10
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.1810327285970824e-10,
+            "risk": 1.1765505041628727e-08,
+            "energy": 4.4822244342096117e-13,
+            "risk_dual_derivative": -8.95247494363522e-09
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.0018577055623429301,
+            "risk": 0.18484125350790662,
+            "energy": 9.293027263863212e-06,
+            "risk_dual_derivative": -0.18538563277783401
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.0036601741893972114,
+            "risk": 0.36457743356520894,
+            "energy": 1.439985374512166e-05,
+            "risk_dual_derivative": -0.28767955183402155
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.005457473497174758,
+            "risk": 0.5442022781851247,
+            "energy": 1.5450715323515844e-05,
+            "risk_dual_derivative": -0.3091318416214392
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences": [
+        {
+          "step": 0.0001,
+          "value_central_difference": 0.5442022781298149,
+          "value_envelope_gap": -5.5309756774590824e-11,
+          "risk_central_difference": -0.3091318417386413,
+          "risk_sensitivity_gap": -1.1720208137333543e-10,
+          "risk_left_difference": -0.30913010769739735,
+          "risk_right_difference": -0.3091335757798852,
+          "minimum_switch_distance": 0.8523432650592957
+        },
+        {
+          "step": 5e-05,
+          "value_central_difference": 0.5442022781731917,
+          "value_envelope_gap": -1.193301013557857e-11,
+          "risk_central_difference": -0.3091318420278544,
+          "risk_sensitivity_gap": -4.064151792881887e-10,
+          "risk_left_difference": -0.30913097499807307,
+          "risk_right_difference": -0.3091327090576357,
+          "minimum_switch_distance": 0.8530744140468922
+        }
+      ]
+    },
+    {
+      "panel": "unsaturated",
+      "policy": "clipped_free",
+      "base": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 0.01,
+        "penalized_value": 0.0054574742260026805,
+        "original_value": 1.5476976760427635e-05,
+        "risk": 0.5441997249242254,
+        "energy": 1.5476976760427635e-05,
+        "risk_dual_derivative": -0.3093831712527995,
+        "start_action": 0.008845116046087865,
+        "action_min": -0.0,
+        "action_max": 0.15089475008952224,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 5.204170427930421e-18,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 0.8491052499104778,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.1862091189909768e-11,
+            "risk": 1.1822385040610209e-09,
+            "energy": 3.970614929956117e-14,
+            "risk_dual_derivative": -8.070616041604796e-10
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.1812829304354604e-10,
+            "risk": 1.1771509086378213e-08,
+            "energy": 4.13202179763924e-13,
+            "risk_dual_derivative": -8.337291537393084e-09
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.0018577083715003945,
+            "risk": 0.18483625323456043,
+            "energy": 9.345839154789465e-06,
+            "risk_dual_derivative": -0.18586482968833867
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.0036601758058515416,
+            "risk": 0.3645730783268021,
+            "energy": 1.4445022583520477e-05,
+            "risk_dual_derivative": -0.28810350083308595
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.0054574742260026805,
+            "risk": 0.5441997249242254,
+            "energy": 1.5476976760427635e-05,
+            "risk_dual_derivative": -0.3093831712527995
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences": [
+        {
+          "step": 0.0001,
+          "value_central_difference": 0.5442024233319985,
+          "value_envelope_gap": 2.6984077731162515e-06,
+          "risk_central_difference": -0.3093831708578243,
+          "risk_sensitivity_gap": 3.9497521919784617e-10,
+          "risk_left_difference": -0.309381477345827,
+          "risk_right_difference": -0.3093848643698216,
+          "minimum_switch_distance": 0.8476002455631076
+        },
+        {
+          "step": 5e-05,
+          "value_central_difference": 0.544202423375436,
+          "value_envelope_gap": 2.69845121059209e-06,
+          "risk_central_difference": -0.30938317115425384,
+          "risk_sensitivity_gap": 9.854567162292938e-11,
+          "risk_left_difference": -0.3093823243949245,
+          "risk_right_difference": -0.30938401791358316,
+          "minimum_switch_distance": 0.8483527379526552
+        }
+      ]
+    },
+    {
+      "panel": "switching",
+      "policy": "optimal",
+      "base": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5023190325264436,
+        "original_value": 0.14280888012069884,
+        "risk": 0.29959179367145305,
+        "energy": 0.11284970075355354,
+        "risk_dual_derivative": -0.03413120484030321,
+        "start_action": 1.0,
+        "action_min": 3.856964682912e-132,
+        "action_max": 1.0,
+        "howard_iterations": 635,
+        "linear_solves": 1418,
+        "maximum_hjb_residual": 3.313738172749936e-13,
+        "maximum_optimal_action_gap": 9.899943309576997e-09,
+        "maximum_value_decomposition_error": 1.4432899320127035e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.4444047022221795e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.3959815926367453e-09,
+            "risk": 1.0410564044651855e-09,
+            "energy": 4.260826683200343e-11,
+            "risk_dual_derivative": -1.188365118707535e-11
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.3817958993613198e-08,
+            "risk": 1.028298578927858e-08,
+            "energy": 4.50077467551035e-10,
+            "risk_dual_derivative": -1.8462561809114355e-10
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16574039516669972,
+            "risk": 0.10662082813430367,
+            "energy": 0.027133318592104903,
+            "risk_dual_derivative": -0.009590316741151756
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3266182968585624,
+            "risk": 0.2034548768831901,
+            "energy": 0.062126956910414755,
+            "risk_dual_derivative": -0.018221015497859733
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5023190325264436,
+            "risk": 0.29959179367145305,
+            "energy": 0.11284970075355354,
+            "risk_dual_derivative": -0.03413120484030321
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences": [
+        {
+          "step": 2e-05,
+          "value_central_difference": 0.29959179361771504,
+          "value_envelope_gap": -5.373801403862899e-11,
+          "risk_central_difference": -0.03413120477496756,
+          "risk_sensitivity_gap": 6.533564661515001e-11,
+          "risk_left_difference": -0.03413124269047163,
+          "risk_right_difference": -0.03413116685946349,
+          "minimum_switch_distance": 5.960839517538119e-07
+        },
+        {
+          "step": 1e-05,
+          "value_central_difference": 0.29959179362881727,
+          "value_envelope_gap": -4.2635783792377424e-11,
+          "risk_central_difference": -0.03413120477635534,
+          "risk_sensitivity_gap": 6.394786783436857e-11,
+          "risk_left_difference": -0.0341312237195357,
+          "risk_right_difference": -0.03413118583317498,
+          "minimum_switch_distance": 7.520066747312981e-06
+        }
+      ]
+    },
+    {
+      "panel": "switching",
+      "policy": "clipped_free",
+      "base": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5031387246440439,
+        "original_value": 0.1348825431964838,
+        "risk": 0.3068801512062993,
+        "energy": 0.10419452807585387,
+        "risk_dual_derivative": -0.02745237855988358,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.2212453270876722e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 7.916491115111945e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.4321784288365737e-09,
+            "risk": 1.095439970629676e-09,
+            "energy": 8.106467017995055e-12,
+            "risk_dual_derivative": -1.6065422428691726e-12
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.4161209402873914e-08,
+            "risk": 1.0813865257444155e-08,
+            "energy": 1.031845681965146e-10,
+            "risk_dual_derivative": -1.826595507696194e-11
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16671138297015473,
+            "risk": 0.1113935180752611,
+            "energy": 0.02189980947231516,
+            "risk_dual_derivative": -0.00662658088055946
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3276388745795834,
+            "risk": 0.20987160606700675,
+            "energy": 0.05480578669247432,
+            "risk_dual_derivative": -0.013985795909083016
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5031387246440439,
+            "risk": 0.3068801512062993,
+            "energy": 0.10419452807585387,
+            "risk_dual_derivative": -0.02745237855988358
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences": [
+        {
+          "step": 2e-05,
+          "value_central_difference": 0.3025151516233837,
+          "value_envelope_gap": -0.004364999582915585,
+          "risk_central_difference": -0.027452378562053955,
+          "risk_sensitivity_gap": -2.1703749908397185e-12,
+          "risk_left_difference": -0.027452666326310823,
+          "risk_right_difference": -0.027452090797797087,
+          "minimum_switch_distance": 7.063076921265399e-05
+        },
+        {
+          "step": 1e-05,
+          "value_central_difference": 0.3025151516233837,
+          "value_envelope_gap": -0.004364999582915585,
+          "risk_central_difference": -0.027452378559278397,
+          "risk_sensitivity_gap": 6.051825707231728e-13,
+          "risk_left_difference": -0.027452522449733504,
+          "risk_right_difference": -0.02745223466882329,
+          "minimum_switch_distance": 7.489786172287793e-05
+        }
+      ]
+    }
+  ],
+  "time_separation": [
+    {
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5023114987016267,
+        "original_value": 0.14280611922070885,
+        "risk": 0.2995878162341001,
+        "energy": 0.11284733759729883,
+        "risk_dual_derivative": -0.03414296595818842,
+        "start_action": 1.0,
+        "action_min": 1.3423947354130274e-176,
+        "action_max": 1.0,
+        "howard_iterations": 1182,
+        "linear_solves": 2745,
+        "maximum_hjb_residual": 5.193623309196482e-13,
+        "maximum_optimal_action_gap": 9.957496716062053e-09,
+        "maximum_value_decomposition_error": 3.6637359812630166e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.1897216986800352e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.5492788461538131,
+        "stage_count": 521,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 520
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 1.4528653251387712e-12,
+            "risk": 1.0964488545230884e-12,
+            "energy": 2.7481814258756312e-14,
+            "risk_dual_derivative": -1.9040734957189103e-14
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.718780181927283e-11,
+            "risk": 1.2940215384322494e-11,
+            "energy": 3.655218196535895e-13,
+            "risk_dual_derivative": -2.0866108897931984e-13
+          },
+          {
+            "stage": 130,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16572154328347524,
+            "risk": 0.10661035791148794,
+            "energy": 0.027128077998540827,
+            "risk_dual_derivative": -0.009674946760768657
+          },
+          {
+            "stage": 260,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.326604912623587,
+            "risk": 0.2034474801554805,
+            "energy": 0.062123188421462514,
+            "risk_dual_derivative": -0.018240558231544045
+          },
+          {
+            "stage": 520,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5023114987016267,
+            "risk": 0.2995878162341001,
+            "energy": 0.11284733759729883,
+            "risk_dual_derivative": -0.03414296595818842
+          }
+        ],
+        "policy_shape": [
+          521,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0007211538461538462,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0007211538461538462,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0007211538461538462,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 520,
+            "time_index": 520,
+            "old": 0.7485576923076923,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0014423076923076872,
+            "policy_time": 0.7492788461538462
+          }
+        ]
+      },
+      "coarse_differences": {
+        "risk": -3.97743735297551e-06,
+        "energy": -2.3631562547088425e-06,
+        "penalized_value": -7.5338248168854705e-06,
+        "original_value": -2.76089998998974e-06
+      }
+    },
+    {
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5031333445538728,
+        "original_value": 0.1348804001694024,
+        "risk": 0.3068774536537275,
+        "energy": 0.10419265480402963,
+        "risk_dual_derivative": -0.02744781279240626,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 2084,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 4.107825191113079e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 2.686797374606975e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.5492788461538131,
+        "stage_count": 521,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 520
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 1.5031877601993414e-12,
+            "risk": 1.154499199492518e-12,
+            "energy": 2.33880085906812e-15,
+            "risk_dual_derivative": -4.1011632671103204e-15
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.7776937613049716e-11,
+            "risk": 1.3646120790537628e-11,
+            "energy": 3.69805853508034e-14,
+            "risk_dual_derivative": -4.5773919191681056e-14
+          },
+          {
+            "stage": 130,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16669979615751607,
+            "risk": 0.11138891047926514,
+            "energy": 0.021894212534471432,
+            "risk_dual_derivative": -0.006623820848332287
+          },
+          {
+            "stage": 260,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3276298018963804,
+            "risk": 0.2098673748622783,
+            "energy": 0.05480221457541888,
+            "risk_dual_derivative": -0.01401261834888661
+          },
+          {
+            "stage": 520,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5031333445538728,
+            "risk": 0.3068774536537275,
+            "energy": 0.10419265480402963,
+            "risk_dual_derivative": -0.02744781279240626
+          }
+        ],
+        "policy_shape": [
+          521,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0007211538461538462,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0007211538461538462,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0007211538461538462,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 520,
+            "time_index": 520,
+            "old": 0.7485576923076923,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0014423076923076872,
+            "policy_time": 0.7492788461538462
+          }
+        ]
+      },
+      "coarse_differences": {
+        "risk": -2.6975525718175852e-06,
+        "energy": -1.8732718242431279e-06,
+        "penalized_value": -5.380090171036578e-06,
+        "original_value": -2.143027081402682e-06
+      }
+    }
+  ],
+  "far_separation": [
+    {
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5023190325264436,
+        "original_value": 0.14280888012069884,
+        "risk": 0.29959179367145305,
+        "energy": 0.11284970075355354,
+        "risk_dual_derivative": -0.03413120484030321,
+        "start_action": 1.0,
+        "action_min": 1.6139533722454004e-87,
+        "action_max": 1.0,
+        "howard_iterations": 635,
+        "linear_solves": 1418,
+        "maximum_hjb_residual": 3.313738172749936e-13,
+        "maximum_optimal_action_gap": 9.899943309576997e-09,
+        "maximum_value_decomposition_error": 1.4432899320127035e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.4444047022221795e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 6,
+          "space_steps": 150,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.3959815926367453e-09,
+            "risk": 1.0410564044651855e-09,
+            "energy": 4.260826683200343e-11,
+            "risk_dual_derivative": -1.188365118707535e-11
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.3817958993613198e-08,
+            "risk": 1.028298578927858e-08,
+            "energy": 4.50077467551035e-10,
+            "risk_dual_derivative": -1.8462561809114355e-10
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16574039516669972,
+            "risk": 0.10662082813430367,
+            "energy": 0.027133318592104903,
+            "risk_dual_derivative": -0.009590316741151756
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3266182968585624,
+            "risk": 0.2034548768831901,
+            "energy": 0.062126956910414755,
+            "risk_dual_derivative": -0.018221015497859733
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5023190325264436,
+            "risk": 0.29959179367145305,
+            "energy": 0.11284970075355354,
+            "risk_dual_derivative": -0.03413120484030321
+          }
+        ],
+        "policy_shape": [
+          261,
+          149
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences_from_extent_9": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      },
+      "continuous_tail_reference": {
+        "upper_exit_probability_bound": 2.6951628141030872e-08,
+        "return_probability_bound": 3.3962477970551947e-09,
+        "value_boundary_comparison_bound": 4.415122136171754e-09,
+        "optimal_value_tail_bound": 1.1899473001133497e-16,
+        "same_policy_risk_tail_bound": 9.15344077010269e-17,
+        "bounded_extension_cost_tail_bound": 8.085488561303992e-09,
+        "decimal_strings": {
+          "upper_exit_probability_bound": "0.000000026951628141030873202796342502683548217006419503091163723495350083046150405564997",
+          "return_probability_bound": "0.0000000033962477970551948886731222714483188540458101825841548574779651988281630606572225",
+          "value_boundary_comparison_bound": "0.0000000044151221361717535060987590178085460078764772723170698379287264868730920817934015",
+          "optimal_value_tail_bound": "0.00000000000000011899473001133497476536738013380687170810273156315016918365681896576186138052889",
+          "same_policy_risk_tail_bound": "0.000000000000000091534407701026900538787000868888145325631676390389478406767503704116155500910259",
+          "bounded_extension_cost_tail_bound": "0.000000008085488561303992421008649215789161578911445677875183150947741531645422363411951"
+        },
+        "decimal_precision": 80,
+        "working_guard_digits": 25
+      },
+      "tail_scope": "continuous tail only; not a bound on grid error"
+    },
+    {
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5031387246440439,
+        "original_value": 0.1348825431964838,
+        "risk": 0.3068801512062993,
+        "energy": 0.10419452807585387,
+        "risk_dual_derivative": -0.02745237855988358,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.2212453270876722e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 7.916491115111945e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 6,
+          "space_steps": 150,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.4321784288365737e-09,
+            "risk": 1.095439970629676e-09,
+            "energy": 8.106467017995055e-12,
+            "risk_dual_derivative": -1.6065422428691726e-12
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.4161209402873914e-08,
+            "risk": 1.0813865257444155e-08,
+            "energy": 1.031845681965146e-10,
+            "risk_dual_derivative": -1.826595507696194e-11
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16671138297015473,
+            "risk": 0.1113935180752611,
+            "energy": 0.02189980947231516,
+            "risk_dual_derivative": -0.00662658088055946
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3276388745795834,
+            "risk": 0.20987160606700675,
+            "energy": 0.05480578669247432,
+            "risk_dual_derivative": -0.013985795909083016
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5031387246440439,
+            "risk": 0.3068801512062993,
+            "energy": 0.10419452807585387,
+            "risk_dual_derivative": -0.02745237855988358
+          }
+        ],
+        "policy_shape": [
+          261,
+          149
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences_from_extent_9": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      },
+      "continuous_tail_reference": {
+        "upper_exit_probability_bound": 2.6951628141030872e-08,
+        "return_probability_bound": 3.3962477970551947e-09,
+        "value_boundary_comparison_bound": 4.415122136171754e-09,
+        "optimal_value_tail_bound": 1.1899473001133497e-16,
+        "same_policy_risk_tail_bound": 9.15344077010269e-17,
+        "bounded_extension_cost_tail_bound": 8.085488561303992e-09,
+        "decimal_strings": {
+          "upper_exit_probability_bound": "0.000000026951628141030873202796342502683548217006419503091163723495350083046150405564997",
+          "return_probability_bound": "0.0000000033962477970551948886731222714483188540458101825841548574779651988281630606572225",
+          "value_boundary_comparison_bound": "0.0000000044151221361717535060987590178085460078764772723170698379287264868730920817934015",
+          "optimal_value_tail_bound": "0.00000000000000011899473001133497476536738013380687170810273156315016918365681896576186138052889",
+          "same_policy_risk_tail_bound": "0.000000000000000091534407701026900538787000868888145325631676390389478406767503704116155500910259",
+          "bounded_extension_cost_tail_bound": "0.000000008085488561303992421008649215789161578911445677875183150947741531645422363411951"
+        },
+        "decimal_precision": 80,
+        "working_guard_digits": 25
+      },
+      "tail_scope": "continuous tail only; not a bound on grid error"
+    },
+    {
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 1.2,
+        "penalized_value": 0.5023190325264436,
+        "original_value": 0.14280888012069884,
+        "risk": 0.29959179367145305,
+        "energy": 0.11284970075355354,
+        "risk_dual_derivative": -0.03413120484030321,
+        "start_action": 1.0,
+        "action_min": 9.217228218021009e-177,
+        "action_max": 1.0,
+        "howard_iterations": 635,
+        "linear_solves": 1418,
+        "maximum_hjb_residual": 3.313738172749936e-13,
+        "maximum_optimal_action_gap": 9.899943309576997e-09,
+        "maximum_value_decomposition_error": 1.4432899320127035e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 1.4444047022221795e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 12,
+          "space_steps": 300,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.3959815926367453e-09,
+            "risk": 1.0410564044651855e-09,
+            "energy": 4.260826683200343e-11,
+            "risk_dual_derivative": -1.188365118707535e-11
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.3817958993613198e-08,
+            "risk": 1.028298578927858e-08,
+            "energy": 4.50077467551035e-10,
+            "risk_dual_derivative": -1.8462561809114355e-10
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16574039516669972,
+            "risk": 0.10662082813430367,
+            "energy": 0.027133318592104903,
+            "risk_dual_derivative": -0.009590316741151756
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3266182968585624,
+            "risk": 0.2034548768831901,
+            "energy": 0.062126956910414755,
+            "risk_dual_derivative": -0.018221015497859733
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5023190325264436,
+            "risk": 0.29959179367145305,
+            "energy": 0.11284970075355354,
+            "risk_dual_derivative": -0.03413120484030321
+          }
+        ],
+        "policy_shape": [
+          261,
+          299
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences_from_extent_9": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      },
+      "continuous_tail_reference": {
+        "upper_exit_probability_bound": 1.0245355158960954e-35,
+        "return_probability_bound": 1.2231941601355736e-37,
+        "value_boundary_comparison_bound": 1.5901524081762458e-37,
+        "optimal_value_tail_bound": 1.6291676178642684e-72,
+        "same_policy_risk_tail_bound": 1.253205859895591e-72,
+        "bounded_extension_cost_tail_bound": 3.073606547688286e-36,
+        "decimal_strings": {
+          "upper_exit_probability_bound": "1.0245355158960953632877266112703900301351979056122153319448502919204850879726577e-35",
+          "return_probability_bound": "1.223194160135573682014538675322118162591411236398011072331331266145189451375335e-37",
+          "value_boundary_comparison_bound": "1.5901524081762458409396330847005413168784544673785539715718305956982738516143974e-37",
+          "optimal_value_tail_bound": "1.6291676178642684433012414149667497530711251742374884898508095543627050013164138e-72",
+          "same_policy_risk_tail_bound": "1.2532058598955910674213241576281681500288485888294729532114232104711579161542378e-72",
+          "bounded_extension_cost_tail_bound": "3.0736065476882862604826177279198914940980743682361828653683327878979476848353397e-36"
+        },
+        "decimal_precision": 80,
+        "working_guard_digits": 25
+      },
+      "tail_scope": "continuous tail only; not a bound on grid error"
+    },
+    {
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 1.2,
+        "penalized_value": 0.5031387246440439,
+        "original_value": 0.1348825431964838,
+        "risk": 0.3068801512062993,
+        "energy": 0.10419452807585387,
+        "risk_dual_derivative": -0.02745237855988358,
+        "start_action": 1.0,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 1.2212453270876722e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 7.916491115111945e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 12,
+          "space_steps": 300,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 1.4321784288365737e-09,
+            "risk": 1.095439970629676e-09,
+            "energy": 8.106467017995055e-12,
+            "risk_dual_derivative": -1.6065422428691726e-12
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 1.4161209402873914e-08,
+            "risk": 1.0813865257444155e-08,
+            "energy": 1.031845681965146e-10,
+            "risk_dual_derivative": -1.826595507696194e-11
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.16671138297015473,
+            "risk": 0.1113935180752611,
+            "energy": 0.02189980947231516,
+            "risk_dual_derivative": -0.00662658088055946
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.3276388745795834,
+            "risk": 0.20987160606700675,
+            "energy": 0.05480578669247432,
+            "risk_dual_derivative": -0.013985795909083016
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.5031387246440439,
+            "risk": 0.3068801512062993,
+            "energy": 0.10419452807585387,
+            "risk_dual_derivative": -0.02745237855988358
+          }
+        ],
+        "policy_shape": [
+          261,
+          299
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "differences_from_extent_9": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      },
+      "continuous_tail_reference": {
+        "upper_exit_probability_bound": 1.0245355158960954e-35,
+        "return_probability_bound": 1.2231941601355736e-37,
+        "value_boundary_comparison_bound": 1.5901524081762458e-37,
+        "optimal_value_tail_bound": 1.6291676178642684e-72,
+        "same_policy_risk_tail_bound": 1.253205859895591e-72,
+        "bounded_extension_cost_tail_bound": 3.073606547688286e-36,
+        "decimal_strings": {
+          "upper_exit_probability_bound": "1.0245355158960953632877266112703900301351979056122153319448502919204850879726577e-35",
+          "return_probability_bound": "1.223194160135573682014538675322118162591411236398011072331331266145189451375335e-37",
+          "value_boundary_comparison_bound": "1.5901524081762458409396330847005413168784544673785539715718305956982738516143974e-37",
+          "optimal_value_tail_bound": "1.6291676178642684433012414149667497530711251742374884898508095543627050013164138e-72",
+          "same_policy_risk_tail_bound": "1.2532058598955910674213241576281681500288485888294729532114232104711579161542378e-72",
+          "bounded_extension_cost_tail_bound": "3.0736065476882862604826177279198914940980743682361828653683327878979476848353397e-36"
+        },
+        "decimal_precision": 80,
+        "working_guard_digits": 25
+      },
+      "tail_scope": "continuous tail only; not a bound on grid error"
+    }
+  ],
+  "fits": [
+    {
+      "grid_index": 0,
+      "policy": "optimal",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 0.6198560896852433,
+        "penalized_value": 0.3175353301657112,
+        "original_value": 0.10058576075845446,
+        "risk": 0.34999990000488895,
+        "energy": 0.06558577075796557,
+        "risk_dual_derivative": -0.17351095938979633,
+        "start_action": 0.620000335230875,
+        "action_min": 2.1735757466140097e-132,
+        "action_max": 1.0,
+        "howard_iterations": 601,
+        "linear_solves": 1384,
+        "maximum_hjb_residual": 1.6330686802845662e-13,
+        "maximum_optimal_action_gap": 9.817631263508986e-09,
+        "maximum_value_decomposition_error": 6.661338147750939e-16,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 0.00021714767954339464,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 7.866993818310594e-10,
+            "risk": 1.0638539809531736e-09,
+            "energy": 2.08776151060285e-11,
+            "risk_dual_derivative": -5.016148942168194e-11
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 7.795198000844396e-09,
+            "risk": 1.0515118952929138e-08,
+            "energy": 2.258255888136354e-10,
+            "risk_dual_derivative": -4.863876634450614e-10
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.10146823252440215,
+            "risk": 0.11680570793849089,
+            "energy": 0.01738493235488348,
+            "risk_dual_derivative": -0.030069645729585388
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.2034630255206613,
+            "risk": 0.2264744700949918,
+            "energy": 0.04043399906454294,
+            "risk_dual_derivative": -0.07616026132272101
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.3175353301657112,
+            "risk": 0.34999990000488895,
+            "energy": 0.06558577075796557,
+            "risk_dual_derivative": -0.17351095938979633
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162907627541933,
+          "objective": 0.05318039547457317,
+          "risk_dual_derivative": -0.3101761917118527,
+          "step_kind": "base"
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.3255288065923364,
+          "objective": 0.1177748794503696,
+          "risk_dual_derivative": -0.10596096825730553,
+          "step_kind": "bracket"
+        },
+        {
+          "dual": 0.5690555889576218,
+          "risk": 0.3594449115406139,
+          "objective": 0.09497661387300607,
+          "risk_dual_derivative": -0.19902346726593842,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6165123621229358,
+          "risk": 0.3505824815469628,
+          "objective": 0.10022561951716595,
+          "risk_dual_derivative": -0.17497354709522342,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6198419028257129,
+          "risk": 0.35000236158531556,
+          "objective": 0.10058423495029728,
+          "risk_dual_derivative": -0.17351164366725522,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6198560896852433,
+          "risk": 0.34999990000488895,
+          "objective": 0.10058576075845446,
+          "risk_dual_derivative": -0.17351095938979633,
+          "step_kind": "newton"
+        }
+      ],
+      "solve_entries": 6,
+      "cpu_seconds": 0.7578523230000016,
+      "forward": {
+        "hit": 0.3499999000048885,
+        "upper_boundary_mass": 1.9404049655301942e-22,
+        "surviving_mass": 0.6500000999951293,
+        "energy": 0.06558577075796553,
+        "original_value": 0.10058576075845438,
+        "penalized_value": 0.3175353301657107,
+        "maximum_mass_error": 1.7985612998927536e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -4.440892098500626e-16,
+        "energy_difference": -4.163336342344337e-17,
+        "objective_difference": -8.326672684688674e-17,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 0,
+      "policy": "clipped_free",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 0.6268469463750398,
+        "penalized_value": 0.32002076176402283,
+        "original_value": 0.10062439317019864,
+        "risk": 0.34999990007538506,
+        "energy": 0.06562440316266013,
+        "risk_dual_derivative": -0.16075377225112555,
+        "start_action": 0.6266865626697465,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 6.661338147750939e-16,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 0.0003139021838179934,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 8.051565031479239e-10,
+            "risk": 1.0967853767623905e-09,
+            "energy": 7.961401219382635e-12,
+            "risk_dual_derivative": -3.2868186178101154e-12
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 7.978041737548895e-09,
+            "risk": 1.0851530346227593e-08,
+            "energy": 9.064004189729063e-11,
+            "risk_dual_derivative": -9.726970747197195e-11
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.1023875141634963,
+            "risk": 0.11883801533495843,
+            "energy": 0.01601046560401158,
+            "risk_dual_derivative": -0.023569296448465896
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20512129427590023,
+            "risk": 0.2284103672856617,
+            "energy": 0.03910191629391549,
+            "risk_dual_derivative": -0.06433101269887506
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.32002076176402283,
+            "risk": 0.34999990007538506,
+            "energy": 0.06562440316266013,
+            "risk_dual_derivative": -0.16075377225112555
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162712103497682,
+          "objective": 0.05318046268401369,
+          "risk_dual_derivative": -0.3103331909361683,
+          "step_kind": "base"
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.3286076559891656,
+          "objective": 0.11544136889660517,
+          "risk_dual_derivative": -0.09265422736767578,
+          "step_kind": "bracket"
+        },
+        {
+          "dual": 0.5691174529366645,
+          "risk": 0.36019006694040073,
+          "objective": 0.0945809987064855,
+          "risk_dual_derivative": -0.19339460380103365,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.621808514321627,
+          "risk": 0.3508159778213552,
+          "objective": 0.10011930841394173,
+          "risk_dual_derivative": -0.16324450442949873,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6268076279163372,
+          "risk": 0.3500062207413259,
+          "objective": 0.10062046639949576,
+          "risk_dual_derivative": -0.16075760684684948,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6268469463750398,
+          "risk": 0.34999990007538506,
+          "objective": 0.10062439317019864,
+          "risk_dual_derivative": -0.16075377225112555,
+          "step_kind": "newton"
+        }
+      ],
+      "solve_entries": 6,
+      "cpu_seconds": 0.5179592710000023,
+      "forward": {
+        "hit": 0.34999990007538484,
+        "upper_boundary_mass": 1.9374265833007188e-22,
+        "surviving_mass": 0.6500000999246337,
+        "energy": 0.06562440316266016,
+        "original_value": 0.10062439317019864,
+        "penalized_value": 0.3200207617640227,
+        "maximum_mass_error": 1.865174681370263e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.220446049250313e-16,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 0.0,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 1,
+      "policy": "optimal",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 0.6196619619336673,
+        "penalized_value": 0.31742784395198864,
+        "original_value": 0.10054621916228322,
+        "risk": 0.34999990012768056,
+        "energy": 0.06554622914951516,
+        "risk_dual_derivative": -0.1729046468257409,
+        "start_action": 0.6197165501920614,
+        "action_min": 1.0331797873733013e-266,
+        "action_max": 1.0,
+        "howard_iterations": 2197,
+        "linear_solves": 5320,
+        "maximum_hjb_residual": 7.158718062783009e-13,
+        "maximum_optimal_action_gap": 9.881152451818309e-09,
+        "maximum_value_decomposition_error": 2.1649348980190553e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 2.846330962680277e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 8.582347268132317e-19,
+            "risk": 1.1753532009097598e-18,
+            "energy": 1.23777362814983e-20,
+            "risk_dual_derivative": -1.4074565761682666e-20
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 1.6209129844053812e-17,
+            "risk": 2.2180623836524192e-17,
+            "energy": 2.465785769481381e-19,
+            "risk_dual_derivative": -3.456511355999695e-19
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.10129176394881763,
+            "risk": 0.11665309716708329,
+            "energy": 0.01734096717591581,
+            "risk_dual_derivative": -0.029482008138182376
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20334568623969368,
+            "risk": 0.22642990358069223,
+            "energy": 0.04039269758836217,
+            "risk_dual_derivative": -0.07526692742737846
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.31742784395198864,
+            "risk": 0.34999990012768056,
+            "energy": 0.06554622914951516,
+            "risk_dual_derivative": -0.1729046468257409
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162593399785174,
+          "objective": 0.053179719114833275,
+          "risk_dual_derivative": -0.3108546528081951,
+          "step_kind": "base"
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.32553783585638957,
+          "objective": 0.11772637349669104,
+          "risk_dual_derivative": -0.105081400721129,
+          "step_kind": "bracket"
+        },
+        {
+          "dual": 0.567208431028349,
+          "risk": 0.359775431994934,
+          "objective": 0.09475128970940776,
+          "risk_dual_derivative": -0.19977098556164755,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6161421236136387,
+          "risk": 0.35061156100611635,
+          "objective": 0.10016827440911547,
+          "risk_dual_derivative": -0.17462166322848421,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6196449021051942,
+          "risk": 0.350002849864773,
+          "objective": 0.10054439134757048,
+          "risk_dual_derivative": -0.17291292099778066,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6196619619336673,
+          "risk": 0.34999990012768056,
+          "objective": 0.10054621916228322,
+          "risk_dual_derivative": -0.1729046468257409,
+          "step_kind": "newton"
+        }
+      ],
+      "solve_entries": 6,
+      "cpu_seconds": 3.1706896019999995,
+      "forward": {
+        "hit": 0.3499999001276803,
+        "upper_boundary_mass": 1.0124280927868993e-22,
+        "surviving_mass": 0.6500000998723677,
+        "energy": 0.06554622914951538,
+        "original_value": 0.10054621916228342,
+        "penalized_value": 0.31742784395198936,
+        "maximum_mass_error": 4.796163466380676e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.7755575615628914e-16,
+        "energy_difference": 2.220446049250313e-16,
+        "objective_difference": 1.942890293094024e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 1,
+      "policy": "clipped_free",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 0.6263350458450115,
+        "penalized_value": 0.3197970870049977,
+        "original_value": 0.10057988342724555,
+        "risk": 0.34999990026424144,
+        "energy": 0.0655798934008214,
+        "risk_dual_derivative": -0.16106570844784507,
+        "start_action": 0.6261486852914515,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 4164,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 2.220446049250313e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 2.1871141989482368e-05,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230762612,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 450,
+          "time_steps": 1040
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0003605769230769231,
+            "theta": 1.0,
+            "value": 8.778554571917299e-19,
+            "risk": 1.2054819734136948e-18,
+            "energy": 2.2716527669590127e-21,
+            "risk_dual_derivative": -3.586706045049221e-21
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0007211538461538462,
+            "theta": 1.0,
+            "value": 1.6574789425997837e-17,
+            "risk": 2.2751625026691944e-17,
+            "energy": 4.948681918702301e-20,
+            "risk_dual_derivative": -7.305959007311036e-20
+          },
+          {
+            "stage": 260,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.10215844341827211,
+            "risk": 0.11859196855730349,
+            "energy": 0.016020940499353136,
+            "risk_dual_derivative": -0.023955127878153324
+          },
+          {
+            "stage": 520,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20492209138933992,
+            "risk": 0.22829566376077035,
+            "energy": 0.039102949985444294,
+            "risk_dual_derivative": -0.0650177844342621
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.3197970870049977,
+            "risk": 0.34999990026424144,
+            "energy": 0.0655798934008214,
+            "risk_dual_derivative": -0.16106570844784507
+          }
+        ],
+        "policy_shape": [
+          1041,
+          449
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0003605769230769231,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0003605769230769231
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0003605769230769231,
+            "new": 0.0007211538461538462,
+            "theta": 1.0,
+            "duration": 0.0003605769230769231,
+            "policy_time": 0.0007211538461538462
+          },
+          {
+            "index": 1040,
+            "time_index": 1040,
+            "old": 0.7492788461538462,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0007211538461537881,
+            "policy_time": 0.7496394230769231
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162553413271963,
+          "objective": 0.05317973396523629,
+          "risk_dual_derivative": -0.31085102610647714,
+          "step_kind": "base"
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.3285485646860554,
+          "objective": 0.11543787734735479,
+          "risk_dual_derivative": -0.09299336491206686,
+          "step_kind": "bracket"
+        },
+        {
+          "dual": 0.5693240229103591,
+          "risk": 0.3600687300952172,
+          "objective": 0.09460805370316527,
+          "risk_dual_derivative": -0.19255603572640678,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6216144123402887,
+          "risk": 0.35076675414930397,
+          "objective": 0.10010542582398718,
+          "risk_dual_derivative": -0.16389622412457383,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6262933129885497,
+          "risk": 0.35000662246286723,
+          "objective": 0.10057570941940278,
+          "risk_dual_derivative": -0.16108321924747795,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6263350458450115,
+          "risk": 0.34999990026424144,
+          "objective": 0.10057988342724555,
+          "risk_dual_derivative": -0.16106570844784507,
+          "step_kind": "newton"
+        }
+      ],
+      "solve_entries": 6,
+      "cpu_seconds": 2.3297626839999985,
+      "forward": {
+        "hit": 0.3499999002642414,
+        "upper_boundary_mass": 1.0109266857553867e-22,
+        "surviving_mass": 0.6500000997358066,
+        "energy": 0.06557989340082142,
+        "original_value": 0.10057988342724555,
+        "penalized_value": 0.31979708700499865,
+        "maximum_mass_error": 4.8183679268731794e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -5.551115123125783e-17,
+        "energy_difference": 1.3877787807814457e-17,
+        "objective_difference": 0.0,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 2,
+      "policy": "optimal",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 0.6196170283592405,
+        "penalized_value": 0.3174025787175797,
+        "original_value": 0.10053668070900995,
+        "risk": 0.3499999000718822,
+        "energy": 0.06553669070182173,
+        "risk_dual_derivative": -0.1729293201106677,
+        "start_action": 0.6196482693300032,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 8488,
+        "linear_solves": 20971,
+        "maximum_hjb_residual": 3.185229857649574e-12,
+        "maximum_optimal_action_gap": 9.999439609664762e-09,
+        "maximum_value_decomposition_error": 2.9976021664879227e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 2.800997566776431e-06,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 9.78845770941212e-37,
+            "risk": 1.3508443209440896e-36,
+            "energy": 6.755194927469972e-39,
+            "risk_dual_derivative": -1.6586476912810676e-38
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 3.603757442551385e-35,
+            "risk": 4.972488170214427e-35,
+            "energy": 2.547028195019961e-37,
+            "risk_dual_derivative": -6.140474334617928e-37
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.10124850290130233,
+            "risk": 0.11661697718068657,
+            "energy": 0.01732894032629987,
+            "risk_dual_derivative": -0.029555477678615934
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20331770140827513,
+            "risk": 0.2264190121155136,
+            "energy": 0.04038272474567561,
+            "risk_dual_derivative": -0.0752925104259594
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.3174025787175797,
+            "risk": 0.3499999000718822,
+            "energy": 0.06553669070182173,
+            "risk_dual_derivative": -0.1729293201106677
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162516388251567,
+          "objective": 0.05317949550924305,
+          "risk_dual_derivative": -0.31087922781282074,
+          "step_kind": "base"
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.32554018325691747,
+          "objective": 0.11771467736970975,
+          "risk_dual_derivative": -0.10481637860549134,
+          "step_kind": "bracket"
+        },
+        {
+          "dual": 0.5666422264487484,
+          "risk": 0.359879271192477,
+          "objective": 0.09468332011152049,
+          "risk_dual_derivative": -0.20009196259749232,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6160163795342998,
+          "risk": 0.3506260362154768,
+          "objective": 0.10014984546609293,
+          "risk_dual_derivative": -0.17484345952773905,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6195975041423808,
+          "risk": 0.35000327647825213,
+          "objective": 0.10053458866308965,
+          "risk_dual_derivative": -0.17293796091394084,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6196170283592405,
+          "risk": 0.3499999000718822,
+          "objective": 0.10053668070900995,
+          "risk_dual_derivative": -0.1729293201106677,
+          "step_kind": "newton"
+        }
+      ],
+      "solve_entries": 6,
+      "cpu_seconds": 14.883748160999996,
+      "forward": {
+        "hit": 0.3499999000718835,
+        "upper_boundary_mass": 8.695710466185903e-23,
+        "surviving_mass": 0.6500000999281693,
+        "energy": 0.06553669070182183,
+        "original_value": 0.10053668070901017,
+        "penalized_value": 0.3174025787175817,
+        "maximum_mass_error": 5.284661597215745e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.27675647831893e-15,
+        "energy_difference": 9.71445146547012e-17,
+        "objective_difference": 2.220446049250313e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "grid_index": 2,
+      "policy": "clipped_free",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 0.6262237370952973,
+        "penalized_value": 0.31974714225591133,
+        "original_value": 0.10056889661163423,
+        "risk": 0.34999990045239066,
+        "energy": 0.06556890656639516,
+        "risk_dual_derivative": -0.16107195260509038,
+        "start_action": 0.6260272554349335,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 16644,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 2.886579864025407e-15,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 3.270949433531456e-08,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230748734,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 900,
+          "time_steps": 4160
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 9.014423076923077e-05,
+            "theta": 1.0,
+            "value": 9.970170342776583e-37,
+            "risk": 1.3717745759197694e-36,
+            "energy": 8.017753008864592e-40,
+            "risk_dual_derivative": -4.066132241181088e-39
+          },
+          {
+            "stage": 1,
+            "remaining": 0.00018028846153846155,
+            "theta": 1.0,
+            "value": 3.6705622223884654e-35,
+            "risk": 5.049901097624354e-35,
+            "energy": 3.2041753100625947e-38,
+            "risk_dual_derivative": -1.557666800186618e-37
+          },
+          {
+            "stage": 1040,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.1021027852531074,
+            "risk": 0.1185282269519445,
+            "energy": 0.016024773324787276,
+            "risk_dual_derivative": -0.023795372680462085
+          },
+          {
+            "stage": 2080,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20487624254833495,
+            "risk": 0.2282722399030616,
+            "energy": 0.03909952341082064,
+            "risk_dual_derivative": -0.06497272631967102
+          },
+          {
+            "stage": 4160,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.31974714225591133,
+            "risk": 0.34999990045239066,
+            "energy": 0.06556890656639516,
+            "risk_dual_derivative": -0.16107195260509038
+          }
+        ],
+        "policy_shape": [
+          4161,
+          899
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 9.014423076923077e-05,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 9.014423076923077e-05
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 9.014423076923077e-05,
+            "new": 0.00018028846153846155,
+            "theta": 1.0,
+            "duration": 9.014423076923077e-05,
+            "policy_time": 0.00018028846153846155
+          },
+          {
+            "index": 4160,
+            "time_index": 4160,
+            "old": 0.7498197115384616,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0001802884615383915,
+            "policy_time": 0.7499098557692307
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162507918002938,
+          "objective": 0.053179499040256796,
+          "risk_dual_derivative": -0.31087236466131546,
+          "step_kind": "base"
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.3285341218808019,
+          "objective": 0.11543700781756376,
+          "risk_dual_derivative": -0.09278901974713155,
+          "step_kind": "bracket"
+        },
+        {
+          "dual": 0.5686603632876328,
+          "risk": 0.3601748539137799,
+          "objective": 0.09453762428611656,
+          "risk_dual_derivative": -0.1927604573724052,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6214458466407997,
+          "risk": 0.3507757644611749,
+          "objective": 0.10008892033955633,
+          "risk_dual_derivative": -0.16372455297843663,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6261846866440894,
+          "risk": 0.350006190846501,
+          "objective": 0.10056499105786021,
+          "risk_dual_derivative": -0.16109536014088954,
+          "step_kind": "newton"
+        },
+        {
+          "dual": 0.6262237370952973,
+          "risk": 0.34999990045239066,
+          "objective": 0.10056889661163423,
+          "risk_dual_derivative": -0.16107195260509038,
+          "step_kind": "newton"
+        }
+      ],
+      "solve_entries": 6,
+      "cpu_seconds": 11.708008274,
+      "forward": {
+        "hit": 0.34999990045239315,
+        "upper_boundary_mass": 8.682970821542162e-23,
+        "surviving_mass": 0.6500000995476596,
+        "energy": 0.0655689065663956,
+        "original_value": 0.1005688966116349,
+        "penalized_value": 0.3197471422559146,
+        "maximum_mass_error": 5.284661597215745e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 2.4980018054066022e-15,
+        "energy_difference": 4.3021142204224816e-16,
+        "objective_difference": 6.661338147750939e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    }
+  ],
+  "bisection": [
+    {
+      "grid_index": 0,
+      "policy": "optimal",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "optimal",
+        "dual": 0.6198562622070314,
+        "penalized_value": 0.3175353905483175,
+        "original_value": 0.10058577931348947,
+        "risk": 0.34999987007046923,
+        "energy": 0.06558579230644254,
+        "risk_dual_derivative": -0.17351095106846665,
+        "start_action": 0.6200004714125911,
+        "action_min": 2.1735762537120606e-132,
+        "action_max": 1.0,
+        "howard_iterations": 601,
+        "linear_solves": 1384,
+        "maximum_hjb_residual": 1.7896795156957523e-13,
+        "maximum_optimal_action_gap": 9.817635593378782e-09,
+        "maximum_value_decomposition_error": 6.661338147750939e-16,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 0.000216888271622806,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 7.866995653690492e-10,
+            "risk": 1.063853972299223e-09,
+            "energy": 2.0877621335627722e-11,
+            "risk_dual_derivative": -5.0161489190769354e-11
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 7.795199814931512e-09,
+            "risk": 1.0515118869016668e-08,
+            "energy": 2.2582564921854458e-10,
+            "risk_dual_derivative": -4.863876608746518e-10
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.10146825267593128,
+            "risk": 0.11680570275082197,
+            "energy": 0.017384936089259014,
+            "risk_dual_derivative": -0.03006964450797256
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20346306459244087,
+            "risk": 0.22647445695568752,
+            "energy": 0.04043400852295216,
+            "risk_dual_derivative": -0.07616025801920136
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.3175353905483175,
+            "risk": 0.34999987007046923,
+            "energy": 0.06558579230644254,
+            "risk_dual_derivative": -0.17351095106846665
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162907627541933,
+          "objective": 0.05318039547457317
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.3255288065923364,
+          "objective": 0.1177748794503696
+        },
+        {
+          "dual": 0.4,
+          "risk": 0.39889535905151136,
+          "objective": 0.07600511788792387
+        },
+        {
+          "dual": 0.6000000000000001,
+          "risk": 0.3535377448864192,
+          "objective": 0.09842824410484374
+        },
+        {
+          "dual": 0.7000000000000001,
+          "risk": 0.33759561826764495,
+          "objective": 0.10875238427817019
+        },
+        {
+          "dual": 0.6500000000000001,
+          "risk": 0.34498694075407527,
+          "objective": 0.10376748515543549
+        },
+        {
+          "dual": 0.6250000000000001,
+          "risk": 0.3491136783905053,
+          "objective": 0.10113736478111562
+        },
+        {
+          "dual": 0.6125,
+          "risk": 0.351288550101381,
+          "objective": 0.09979173864322927
+        },
+        {
+          "dual": 0.6187500000000001,
+          "risk": 0.3501920176360401,
+          "objective": 0.10046678176551682
+        },
+        {
+          "dual": 0.6218750000000002,
+          "risk": 0.3496506487141768,
+          "objective": 0.10080259853390189
+        },
+        {
+          "dual": 0.6203125000000002,
+          "risk": 0.34992078076788286,
+          "objective": 0.10063482134746565
+        },
+        {
+          "dual": 0.6195312500000001,
+          "risk": 0.3500562731719299,
+          "objective": 0.1005508266645869
+        },
+        {
+          "dual": 0.6199218750000002,
+          "risk": 0.349988485636322,
+          "objective": 0.1005928363997704
+        },
+        {
+          "dual": 0.6197265625000001,
+          "risk": 0.3500223747952765,
+          "objective": 0.10057183107832096
+        },
+        {
+          "dual": 0.6198242187500002,
+          "risk": 0.350005429985855,
+          "objective": 0.10058233305419884
+        },
+        {
+          "dual": 0.6198730468750002,
+          "risk": 0.3499969577536,
+          "objective": 0.10058758455578007
+        },
+        {
+          "dual": 0.6198486328125001,
+          "risk": 0.3500011938553555,
+          "objective": 0.10058495876218737
+        },
+        {
+          "dual": 0.6198608398437502,
+          "risk": 0.34999907580088474,
+          "objective": 0.10058627164828333
+        },
+        {
+          "dual": 0.6198547363281252,
+          "risk": 0.3500001348272219,
+          "objective": 0.10058561520256028
+        },
+        {
+          "dual": 0.6198577880859377,
+          "risk": 0.3499996053138287,
+          "objective": 0.10058594342475302
+        },
+        {
+          "dual": 0.6198562622070314,
+          "risk": 0.34999987007046923,
+          "objective": 0.10058577931348947
+        }
+      ],
+      "solve_entries": 21,
+      "cpu_seconds": 2.682809216999999
+    },
+    {
+      "grid_index": 0,
+      "policy": "clipped_free",
+      "result": {
+        "method": "central-hamiltonian-midpoint-rannacher",
+        "policy_kind": "clipped_free",
+        "dual": 0.6268470764160157,
+        "penalized_value": 0.32002080716193104,
+        "original_value": 0.100624406157751,
+        "risk": 0.3499998791708083,
+        "energy": 0.06562441824067017,
+        "risk_dual_derivative": -0.1607537595685621,
+        "start_action": 0.6266866648032089,
+        "action_min": -0.0,
+        "action_max": 1.0,
+        "howard_iterations": 0,
+        "linear_solves": 1044,
+        "maximum_hjb_residual": 0.0,
+        "maximum_optimal_action_gap": 0.0,
+        "maximum_value_decomposition_error": 6.661338147750939e-16,
+        "maximum_risk_dual_derivative": 0.0,
+        "minimum_clipping_distance": 0.00031376844880615096,
+        "near_switch_nodes_1e8": 0,
+        "minimum_explicit_diagonal": 0.09855769230766076,
+        "stage_count": 261,
+        "stage_duration_total": 0.75,
+        "grid": {
+          "extent": 9,
+          "space_steps": 225,
+          "time_steps": 260
+        },
+        "problem": {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "horizon": 0.75,
+          "refractory": 1,
+          "start": 0.6,
+          "temperature": 0.8,
+          "hit_cost": 0.1,
+          "bound": 1
+        },
+        "traces": [
+          {
+            "stage": 0,
+            "remaining": 0.0014423076923076924,
+            "theta": 1.0,
+            "value": 8.051566455031387e-10,
+            "risk": 1.09678537633497e-09,
+            "energy": 7.961401258226402e-12,
+            "risk_dual_derivative": -3.2868180841660074e-12
+          },
+          {
+            "stage": 1,
+            "remaining": 0.0028846153846153848,
+            "theta": 1.0,
+            "value": 7.978043143191981e-09,
+            "risk": 1.0851530333578546e-08,
+            "energy": 9.064004559070162e-11,
+            "risk_dual_derivative": -9.726969181680959e-11
+          },
+          {
+            "stage": 65,
+            "remaining": 0.1875,
+            "theta": 0.5,
+            "value": 0.10238752940672206,
+            "risk": 0.11883801226998432,
+            "energy": 0.01601046762119329,
+            "risk_dual_derivative": -0.023569292937737255
+          },
+          {
+            "stage": 130,
+            "remaining": 0.375,
+            "theta": 0.5,
+            "value": 0.20512132372877784,
+            "risk": 0.22841035891999456,
+            "energy": 0.039101922124646825,
+            "risk_dual_derivative": -0.0643310047062993
+          },
+          {
+            "stage": 260,
+            "remaining": 0.75,
+            "theta": 0.5,
+            "value": 0.32002080716193104,
+            "risk": 0.3499998791708083,
+            "energy": 0.06562441824067017,
+            "risk_dual_derivative": -0.1607537595685621
+          }
+        ],
+        "policy_shape": [
+          261,
+          224
+        ],
+        "recorded_full_fields": false,
+        "stage_samples": [
+          {
+            "index": 0,
+            "time_index": 1,
+            "old": 0.0,
+            "new": 0.0014423076923076924,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0014423076923076924
+          },
+          {
+            "index": 1,
+            "time_index": 1,
+            "old": 0.0014423076923076924,
+            "new": 0.0028846153846153848,
+            "theta": 1.0,
+            "duration": 0.0014423076923076924,
+            "policy_time": 0.0028846153846153848
+          },
+          {
+            "index": 260,
+            "time_index": 260,
+            "old": 0.7471153846153846,
+            "new": 0.75,
+            "theta": 0.5,
+            "duration": 0.0028846153846153744,
+            "policy_time": 0.7485576923076923
+          }
+        ]
+      },
+      "history": [
+        {
+          "dual": 0.0,
+          "risk": 0.5162712103497682,
+          "objective": 0.05318046268401369
+        },
+        {
+          "dual": 0.8,
+          "risk": 0.3286076559891656,
+          "objective": 0.11544136889660517
+        },
+        {
+          "dual": 0.4,
+          "risk": 0.39904869083107275,
+          "objective": 0.07595059179394886
+        },
+        {
+          "dual": 0.6000000000000001,
+          "risk": 0.35450202710811857,
+          "objective": 0.09788504020891059
+        },
+        {
+          "dual": 0.7000000000000001,
+          "risk": 0.3395065144553839,
+          "objective": 0.10748455754777228
+        },
+        {
+          "dual": 0.6500000000000001,
+          "risk": 0.34640822920764647,
+          "objective": 0.10289410058203503
+        },
+        {
+          "dual": 0.6250000000000001,
+          "risk": 0.35029754979886496,
+          "objective": 0.10043972767631351
+        },
+        {
+          "dual": 0.6375000000000002,
+          "risk": 0.3483158285077753,
+          "objective": 0.10167900423802473
+        },
+        {
+          "dual": 0.6312500000000001,
+          "risk": 0.3492970805203933,
+          "objective": 0.10106248484687219
+        },
+        {
+          "dual": 0.628125,
+          "risk": 0.3497949235065698,
+          "objective": 0.10075186401877301
+        },
+        {
+          "dual": 0.6265625000000001,
+          "risk": 0.35004562984847304,
+          "objective": 0.10059598851565085
+        },
+        {
+          "dual": 0.6273437500000001,
+          "risk": 0.34992006663167896,
+          "objective": 0.10067401119036526
+        },
+        {
+          "dual": 0.6269531250000001,
+          "risk": 0.34998283201065583,
+          "objective": 0.10063499805091597
+        },
+        {
+          "dual": 0.6267578125000002,
+          "risk": 0.3500142290694482,
+          "objective": 0.10061549149597396
+        },
+        {
+          "dual": 0.6268554687500001,
+          "risk": 0.34999853007500326,
+          "objective": 0.10062524432673806
+        },
+        {
+          "dual": 0.6268066406250001,
+          "risk": 0.3500063794559661,
+          "objective": 0.10062036779966424
+        },
+        {
+          "dual": 0.6268310546875001,
+          "risk": 0.3500024547364196,
+          "objective": 0.10062280603528012
+        },
+        {
+          "dual": 0.62684326171875,
+          "risk": 0.3500004923984451,
+          "objective": 0.10062402517402903
+        },
+        {
+          "dual": 0.6268493652343751,
+          "risk": 0.34999951123490763,
+          "objective": 0.10062463474863856
+        },
+        {
+          "dual": 0.6268463134765625,
+          "risk": 0.35000000181622243,
+          "objective": 0.10062432996089757
+        },
+        {
+          "dual": 0.6268478393554688,
+          "risk": 0.34999975652545123,
+          "objective": 0.10062448235465898
+        },
+        {
+          "dual": 0.6268470764160157,
+          "risk": 0.3499998791708083,
+          "objective": 0.100624406157751
+        }
+      ],
+      "solve_entries": 22,
+      "cpu_seconds": 1.8888879240000023
+    }
+  ],
+  "regressions": [
+    {
+      "label": "unconverged_budget",
+      "exception": {
+        "type": "ArithmeticError",
+        "message": "root-dual safeguarded Newton exhausted the declared budget"
+      },
+      "solve_entries": 2
+    },
+    {
+      "label": "below_floor",
+      "exception": {
+        "type": "ValueError",
+        "message": "risk limit does not clear the FP64 analytic-floor admission screen"
+      },
+      "solve_entries": 0
+    },
+    {
+      "label": "nan_tolerance",
+      "exception": {
+        "type": "ValueError",
+        "message": "positive bounded risk tolerance required"
+      },
+      "solve_entries": 0
+    }
+  ],
+  "constant_references": {
+    "passive": {
+      "probability": 0.5473196761396076,
+      "survival": 0.45268032386039236,
+      "active_time": 0.5075465313520712,
+      "hit_time_moment": 0.16803628845677684,
+      "density": 0.32198798484077856,
+      "probability_x": -0.7067084461044767,
+      "probability_xx": 0.3612925912397664,
+      "probability_drift": 0.29478454799240916,
+      "energy": 0.0,
+      "original_value": 0.054731967613960764,
+      "penalized_value": 0.7115155789814899,
+      "overflow_probability": 0.5473196761396076,
+      "decimal_strings": {
+        "probability": "0.54731967613960760840778371887624302945951471551632868059097132345271804507999001",
+        "survival": "0.45268032386039239159221628112375697054048528448367131940902867654728195492000999",
+        "active_time": "0.50754653135207113276001925883605769352177587579281630879710974618788938781409368",
+        "hit_time_moment": "0.16803628845677683906585704799323996561641191243006281924033823877742792162408618",
+        "density": "0.32198798484077857334920618099330353590779046455348253926996634975452474013353677",
+        "probability_x": "-0.7067084461044767263342108191626452351378531228381517700082901971621463274105062",
+        "probability_xx": "0.36129259123976644047264826307641741169597574143165797257736497921117550405919616",
+        "probability_drift": "0.29478454799240918321298313194289161294885331625161982089760636206106502260425053",
+        "energy": "0.0",
+        "original_value": "0.054731967613960763879012903290505705051536783154547431689829588159396323002851698",
+        "penalized_value": "0.71151557898148986966247711471894612355827194895082533935313552978966182914001813",
+        "overflow_probability": "0.54731967613960760840778371887624302945951471551632868059097132345271804507999001"
+      },
+      "decimal_precision": 80,
+      "working_guard_digits": 25
+    },
+    "maximum": {
+      "probability": 0.274374773159011,
+      "survival": 0.725625226840989,
+      "active_time": 0.6256075047428176,
+      "hit_time_moment": 0.08138858461207578,
+      "density": 0.1411064021105028,
+      "probability_x": -0.6590803140563466,
+      "probability_xx": 1.3367413067111602,
+      "probability_drift": 0.22973573158506722,
+      "energy": 0.250243001897127,
+      "original_value": 0.27768047921302813,
+      "penalized_value": 0.6069302070038413,
+      "overflow_probability": 0.274374773159011,
+      "decimal_strings": {
+        "probability": "0.27437477315901099846935819885923770052153511914608875917268790044835358592803092",
+        "survival": "0.72562522684098900153064180114076229947846488085391124082731209955164641407196908",
+        "active_time": "0.62560750474281753520102205351132455570272731328074187412273584768413835624512571",
+        "hit_time_moment": "0.081388584612075784053040702655752831093878652640308443502251773020403545691148897",
+        "density": "0.14110640211050279144127546627615733908155102293051261304492580327660879153789561",
+        "probability_x": "-0.65908031405634662451390683057623921293415448662058266934902360307822532135722031",
+        "probability_xx": "1.3367413067111601674702790666235929217215795210956978124335613220866001696676139",
+        "probability_drift": "0.22973573158506721932810886491158423569170734149009107757024658463365309625813619",
+        "energy": "0.2502430018971270279716859442798868130648049873516425587394639664600379790390759",
+        "original_value": "0.27768047921302812934170771685300262080453979595194022955491144020641707828298602",
+        "penalized_value": "0.60693020700384131532024993398655155992973156544173638137670745113209145618776688",
+        "overflow_probability": "0.27437477315901099846935819885923770052153511914608875917268790044835358592803092"
+      },
+      "decimal_precision": 80,
+      "working_guard_digits": 25
+    },
+    "minimum": {
+      "probability": 0.8111998538236415,
+      "survival": 0.1888001461763585,
+      "active_time": 0.37148293795104614,
+      "hit_time_moment": 0.22988282831877727,
+      "density": 0.3470657456351562,
+      "probability_x": -0.4459433274645862,
+      "probability_xx": -0.3761324946446945,
+      "probability_drift": 0.21086051831165217,
+      "energy": 0.14859317518041848,
+      "original_value": 0.22971316056278263,
+      "penalized_value": 1.2031529851511524,
+      "overflow_probability": 0.8111998538236415,
+      "decimal_strings": {
+        "probability": "0.81119985382364147876180746880980679652994888097535439777439331881205900840020143",
+        "survival": "0.18880014617635852123819253119019320347005111902464560222560668118794099159979857",
+        "active_time": "0.37148293795104614559098532318308445416044157159972978060861555696973074017369994",
+        "hit_time_moment": "0.22988282831877725466234092479043955155790323233124557893941054607877499647385101",
+        "density": "0.34706574563515621278181319070440464901283658571638598862540495934734893144544991",
+        "probability_x": "-0.44594332746458622236043157856966590417176291418344348616968446326050245983848673",
+        "probability_xx": "-0.37613249464469451800334040374118000239652134450788635016866086975241787806597151",
+        "probability_drift": "0.21086051831165216109780817613140989394021676914719702806964618360274221500596566",
+        "energy": "0.1485931751804184664849723486462298624131891701082588260859615338990461624467137",
+        "original_value": "0.22971316056278261886421687196505103932272949831261059362638986520468592893708241",
+        "penalized_value": "1.2031529851511523573538756230340952171063046346285052488517498523836858138145356",
+        "overflow_probability": "0.81119985382364147876180746880980679652994888097535439777439331881205900840020143"
+      },
+      "decimal_precision": 80,
+      "working_guard_digits": 25
+    }
+  },
+  "field_capture": {
+    "shape": [
+      262,
+      226
+    ],
+    "time_count": 262,
+    "stage_count": 261,
+    "minimum_time": 0.0,
+    "maximum_time": 0.75,
+    "decomposition_error": 1.4432899320127035e-15,
+    "scope": "actual complete time layers checked at runtime; not serialized or a continuous reconstruction"
+  }
+}

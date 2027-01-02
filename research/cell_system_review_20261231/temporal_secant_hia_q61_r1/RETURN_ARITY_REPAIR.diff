@@ -1,0 +1,31 @@
+--- compile-local-001/temporal_secant_q61.hepta
++++ compile-local-002/temporal_secant_q61.hepta
+@@ -354,7 +354,7 @@
+   next_low:u64,next_high:u64 = call(old_low,old_high,target_low,target_high,tau,dt) {"function":"integrate_state"}
+   ret(next_low,next_high)
+ end
+-fn finite_ratio(r_low:u64,r_high:u64,tau:u64,candidate_tau:u64) -> (u64,u64,u64,u64) effects(trap) entry(entry)
++fn finite_ratio(r_low:u64,r_high:u64,tau:u64,candidate_tau:u64) -> (u64,u64) effects(trap) entry(entry)
+ block entry(r_low:u64,r_high:u64,tau:u64,candidate_tau:u64)
+   sign:u64 = const() {"value":9223372036854775808}
+   edit_raw:u64 = int.sub.wrap(candidate_tau,tau)
+@@ -373,8 +373,7 @@
+   minus_low:u64,minus_high:u64 = call(product_low,numerator_high) {"function":"pair_negate"}
+   result_low:u64 = select(negative,minus_low,product_low)
+   result_high:u64 = select(negative,minus_high,numerator_high)
+-  denominator_low:u64,denominator_high:u64 = call(candidate_tau) {"function":"drive_state"}
+-  ret(result_low,result_high,denominator_low,denominator_high)
++  ret(result_low,result_high)
+ end
+ fn emit(source:readbuf,output:mutbuf,low:u64,high:u64,g_low:u64,g_high:u64,rounds:u64) -> (u32) effects(read,write,trap) entry(entry)
+ block entry(source:readbuf,output:mutbuf,low:u64,high:u64,g_low:u64,g_high:u64,rounds:u64)
+@@ -399,7 +398,8 @@
+   candidate_tau_at:usize = const() {"value":80}
+   base_tau:u64 = buffer.load.u64.le(r_source,base_tau_at)
+   candidate_tau:u64 = buffer.load.u64.le(r_source,candidate_tau_at)
+-  numerator_low:u64,numerator_high:u64,denominator_low:u64,denominator_high:u64 = call(r_g_low,r_g_high,base_tau,candidate_tau) {"function":"finite_ratio"}
++  numerator_low:u64,numerator_high:u64 = call(r_g_low,r_g_high,base_tau,candidate_tau) {"function":"finite_ratio"}
++  denominator_low:u64,denominator_high:u64 = call(candidate_tau) {"function":"drive_state"}
+   difference:u64 = int.sub.wrap(projection,prediction)
+   error:u64 = call(difference) {"function":"magnitude"}
+   zero:u64 = const() {"value":0}

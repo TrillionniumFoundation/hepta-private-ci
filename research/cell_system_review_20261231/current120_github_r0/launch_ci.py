@@ -1,0 +1,81 @@
+"""One aggregate cgroup-bounded CI gate, with original unit result retained."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import source_guard as guard
+
+package = Path(__file__).resolve().parent
+evidence = Path(os.environ['CURRENT120_EVIDENCE']).resolve(strict=True)
+unit = 'hepta-current120-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'single attempt')
+guard.require(os.environ['GITHUB_RUN_ID'].isdecimal(), 'numeric original GitHub run identity')
+plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+env_names = ('HOME', 'PATH', 'RUSTUP_HOME', 'RUSTUP_TOOLCHAIN', 'CARGO_HOME', 'CARGO_TARGET_DIR',
+ 'CARGO_BUILD_JOBS', 'CARGO_NET_RETRY', 'CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG',
+ 'CARGO_INCREMENTAL', 'CURRENT120_BASE', 'CURRENT120_COMPILER', 'CURRENT120_EVIDENCE',
+ 'CURRENT120_RESOURCE_ROOT', 'CODEX_HIA_NATIVE_LIB_DIR', 'CODEX_HIA_TOOLCHAIN_JSON',
+ 'DOTSLASH_CACHE', 'TMPDIR', 'TMP', 'TEMP', 'PYTHONDONTWRITEBYTECODE',
+ 'HEPTA_NEXTTEST_FULL_METADATA', 'NEXTEST_PROFILE', 'RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH',
+ 'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_ACTIONS', 'RUNNER_OS', 'RUNNER_ENVIRONMENT')
+env = {key: os.environ[key] for key in env_names if key in os.environ}
+env.update(CARGO_NET_OFFLINE='true', RUST_BACKTRACE='1', LANG='C.UTF-8')
+for key in ('RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH'):
+    guard.require(key in env and Path(env[key]).is_file(), 'complete original verified V8 pair')
+guard.save(evidence / 'QUALIFICATION_ENVIRONMENT.json', env)
+argv = ['sudo', '-n', 'systemd-run', '--wait', '--pipe', '--unit=' + unit,
+ '--slice=system.slice',
+ '--uid=' + str(os.getuid()), '--gid=' + str(os.getgid()),
+ '--working-directory=' + os.environ['CURRENT120_BASE'] + '/codex-rs',
+ '--property=MemoryMax=12884901888', '--property=MemorySwapMax=0', '--property=CPUQuota=200%',
+ '--property=TasksMax=4096', '--property=RuntimeMaxSec=7200', '--property=TimeoutStopSec=15',
+ '--property=KillMode=control-group', '--property=OOMPolicy=stop',
+ '/usr/bin/env', '-i', *[key + '=' + value for key, value in sorted(env.items())],
+ sys.executable, str(package / 'qualify_ci.py')]
+guard.save(evidence / 'OUTER_INTENT.json', {'argv': argv, 'unit': unit, 'retry': 0,
+ 'wall_trigger_seconds': 7200, 'outer_wait_seconds': 7240, 'scope': 'new CI identity'})
+started = time.monotonic()
+code = None
+failure = None
+try:
+    with (evidence / 'OUTER.stdout').open('xb') as out, (evidence / 'OUTER.stderr').open('xb') as err:
+        result = subprocess.run(argv, stdout=out, stderr=err, timeout=7240, check=False)
+        code = result.returncode
+        for stream in (out, err):
+            stream.flush()
+            os.fsync(stream.fileno())
+except BaseException as error:
+    failure = {'type': type(error).__name__, 'error': str(error)}
+finally:
+    observation = subprocess.run(['sudo', '-n', 'systemctl', 'show', unit,
+       '--property=Result,ExecMainCode,ExecMainStatus,ActiveState,SubState,ControlGroup,MemoryPeak,CPUUsageNSec,TasksCurrent'],
+       capture_output=True, timeout=15, check=False)
+    guard.save(evidence / 'UNIT.stdout', observation.stdout)
+    guard.save(evidence / 'UNIT.stderr', observation.stderr)
+    properties = dict(line.split('=', 1) for line in observation.stdout.decode().splitlines() if '=' in line)
+    closed = properties.get('ActiveState') in ('inactive', 'failed') and properties.get('SubState') in ('dead', 'failed')
+    group = properties.get('ControlGroup', '')
+    expected_group = '/system.slice/' + unit + '.service'
+    group_empty = False
+    if group == expected_group or (not group and closed):
+        events = Path('/sys/fs/cgroup') / expected_group.lstrip('/') / 'cgroup.events'
+        if events.exists():
+            guard.save(evidence / 'CGROUP.events', events.read_bytes())
+            group_empty = 'populated 0' in events.read_text().splitlines()
+        else:
+            group_empty = closed
+    gate = evidence / 'gate'
+    result_file = gate / 'RESULT.json'
+    accepted = (code == 0 and failure is None and observation.returncode == 0 and closed and group_empty
+       and properties.get('Result') == 'success' and properties.get('ExecMainStatus') == '0'
+       and result_file.is_file() and guard.strict_json(guard.read(result_file, 16*1024**2)).get('status') == 'passed'
+       and not (gate/'FAILURE.json').exists() and not (gate/'CUSTODY_FAILURE.json').exists())
+    guard.save(evidence / 'OUTER_RESULT.json', {'accepted': accepted, 'returncode': code,
+      'failure': failure, 'unit_query_returncode': observation.returncode,
+      'unit_properties': properties, 'cgroup_closed': closed, 'cgroup_observed_empty': group_empty,
+      'elapsed_before_publication_seconds': time.monotonic()-started,
+      'complete_acceptance_also_requires_artifact_upload_success': True})
+if not accepted:
+    raise SystemExit(code if isinstance(code, int) and 0 < code < 126 else 1)
