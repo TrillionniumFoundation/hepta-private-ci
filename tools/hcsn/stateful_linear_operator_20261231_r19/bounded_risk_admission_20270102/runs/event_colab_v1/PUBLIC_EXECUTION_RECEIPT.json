@@ -1,0 +1,59 @@
+{
+  "schema": "hcsn-event-hold-public-execution-v1",
+  "backend": "HeptaRuntime routed Google Colab CPU",
+  "provider": "colab",
+  "route_source_location": "documented absolute source file under task-owned home directory",
+  "prior_tmp_uid_byte_quota_circumvention": false,
+  "original_tmp_quota_unchanged": true,
+  "resource_profile": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "task_provider_wall_seconds": 180,
+  "scientific_child_wall_seconds": 140,
+  "actual_child_cpu_seconds": [
+    120,
+    120
+  ],
+  "actual_child_address_space_bytes": [
+    536870912,
+    536870912
+  ],
+  "actual_child_per_file_fsize_bytes": [
+    67108864,
+    67108864
+  ],
+  "limits_before_import_and_after_finally_confirmed": true,
+  "limit_scope": "per process, not aggregate cgroup",
+  "observed_task_directory_budget_bytes": 268435456,
+  "directory_budget_enforcement": "periodic observed logical bytes, not filesystem quota",
+  "provider_artifact_aggregate_limit_bytes": 33554432,
+  "actual_artifact_bytes": 142215,
+  "peak_observed_task_directory_bytes": 1906922,
+  "scientific_entries": 1,
+  "science_process_submissions": 1,
+  "python": "3.13.18",
+  "scientific_assertions": 3380,
+  "passed_scientific_assertions": 3380,
+  "scientific_wall_seconds": 2.3099328370000194,
+  "scientific_cpu_seconds": 2.2643381870000003,
+  "child_peak_rss_kib": 26340,
+  "frozen_sources": 8,
+  "source_freeze_sha256": "2b073296424ce026f588064f9aee2a49d7d3a4fb0557aa3ffd9072300904d4d7",
+  "wrapper_sha256": "02d2767de0f71891cc83c6427cc12b3f728fc152fa48e9f33143166a9da5422a",
+  "original_artifact_sha256": "a3288b345bbf84747beaf7c0d4b90b8c90009bd7f8c5ff147af7be95f266e77e",
+  "saved_record_checks": 3658,
+  "saved_record_scientific_replays": 0,
+  "physical_execution_observed": false,
+  "actual_stopping_time_observations": 0,
+  "owner_writes": 0,
+  "all_hcsn_blockers_closed": false
+}
+

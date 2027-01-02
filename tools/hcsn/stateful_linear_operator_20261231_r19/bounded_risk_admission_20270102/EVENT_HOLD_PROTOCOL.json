@@ -1,0 +1,553 @@
+{
+  "schema": "hcsn_event_hold_qualification_v1",
+  "candidate_sha256": "675503ee90f20dbd68ec80876672a6c68c5e7d41c70bd0f312c6b8f21d523f66",
+  "original_hold_protocol_sha256": "1d84d632d30de6a51378018b055bcb5c0b781d43557962ab28ef60e6abaf9244",
+  "candidate_precision": 100,
+  "scope": "Finite implementation qualification of a prepaid known-parameter event-hold ledger; external stopping times/gating/+U semantics are assumed, not observed.",
+  "profiles": [
+    {
+      "name": "single_two",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1"
+      ],
+      "epsilon": "7/20",
+      "delta": "6/5",
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "-3",
+          "2"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ]
+    },
+    {
+      "name": "multi_mixed",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1/2"
+      ],
+      "epsilon": "9/10",
+      "delta": "6/5",
+      "weights": [
+        1,
+        2
+      ],
+      "initial": 0,
+      "budget": 2,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "2",
+          "1/2",
+          "6/5",
+          "1/4",
+          "active",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "3/4",
+          "4/5",
+          "1/5",
+          "active",
+          "9/10"
+        ]
+      ],
+      "nominals": [
+        [
+          "-1",
+          "-1/2"
+        ],
+        [
+          "-2",
+          "1/4"
+        ],
+        [
+          "0",
+          "-9"
+        ]
+      ]
+    },
+    {
+      "name": "zero_weight",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1"
+      ],
+      "epsilon": "9/10",
+      "delta": "6/5",
+      "weights": [
+        0,
+        1
+      ],
+      "initial": 0,
+      "budget": 0,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "0",
+          "1/2",
+          "1",
+          "1/4",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1/4",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "-17",
+          "-1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ]
+      ]
+    },
+    {
+      "name": "refractory",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1/2"
+      ],
+      "epsilon": "9/10",
+      "delta": "0",
+      "weights": [
+        2,
+        1
+      ],
+      "initial": 0,
+      "budget": 2,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1/4",
+          "refractory",
+          "1/10"
+        ],
+        [
+          "-1/5",
+          "3/4",
+          "4/5",
+          "1/5",
+          "active",
+          "9/10"
+        ]
+      ],
+      "nominals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1/2"
+        ],
+        [
+          "1/8",
+          "1/4"
+        ]
+      ]
+    },
+    {
+      "name": "zero_balance",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1"
+      ],
+      "epsilon": "0",
+      "delta": "6/5",
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 2,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-9",
+          "-9"
+        ]
+      ]
+    },
+    {
+      "name": "zero_caps",
+      "duration": "3/4",
+      "caps": [
+        "0",
+        "0"
+      ],
+      "epsilon": "1",
+      "delta": "0",
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "3",
+          "-4"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "zero_horizon",
+      "duration": "0",
+      "caps": [
+        "1"
+      ],
+      "epsilon": "0",
+      "delta": "0",
+      "weights": [
+        1
+      ],
+      "initial": 0,
+      "budget": 0,
+      "grid": [
+        "42"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1/4",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": []
+    }
+  ],
+  "fixed_grid_compatibility": {
+    "profiles": 7,
+    "positive_length_profiles": 6,
+    "accepted_prepares": 18,
+    "accepted_closes": 18,
+    "allowance_rule": "current balance / (remaining nominal count + 1)",
+    "old_gradient_panel_reexecuted": false
+  },
+  "event_schedule": {
+    "applies_to": "six strictly positive duration original profiles",
+    "max_segments": 5,
+    "allowance_rule": "current balance / (remaining schedule segments + 1)",
+    "fraction_of_root_duration": [
+      {
+        "start": "0",
+        "latest": "1/3",
+        "stop": "1/8",
+        "nominal_index": 0
+      },
+      {
+        "start": "1/4",
+        "latest": "1/2",
+        "stop": "1/4",
+        "nominal_index": 1
+      },
+      {
+        "start": "1/4",
+        "latest": "3/4",
+        "stop": "1/2",
+        "nominal_index": 2
+      },
+      {
+        "start": "5/8",
+        "latest": "1",
+        "stop": "3/4",
+        "nominal_index": 0
+      },
+      {
+        "start": "3/4",
+        "latest": "1",
+        "stop": "1",
+        "nominal_index": 1
+      }
+    ],
+    "accepted_prepares": 30,
+    "accepted_closes": 30,
+    "early_close_refunds": 0
+  },
+  "constructor_rejections": [
+    "caps_not_list",
+    "cap_negative",
+    "cap_not_binary64",
+    "cap_bool",
+    "cap_nan",
+    "cap_inf",
+    "cap_length",
+    "epsilon_negative",
+    "epsilon_above_one",
+    "epsilon_bool",
+    "epsilon_nan",
+    "epsilon_decimal_snan",
+    "start_bool",
+    "start_nan",
+    "delta_negative",
+    "delta_bool",
+    "delta_inf",
+    "segments_zero",
+    "segments_too_many",
+    "segments_bool",
+    "segments_float",
+    "precision_low",
+    "precision_bool",
+    "duration_negative",
+    "diffusion_zero",
+    "active_coordinate_zero",
+    "physical_fields_extra",
+    "weight_bool",
+    "initial_bool",
+    "minimum_risk_above_epsilon",
+    "root_start_over_bit_budget"
+  ],
+  "idle_prepare_rejections": [
+    "stale_start",
+    "start_bool",
+    "start_nan",
+    "start_decimal_inf",
+    "end_equal_start",
+    "end_before_start",
+    "end_after_deadline",
+    "end_bool",
+    "end_nan",
+    "negative_allowance",
+    "allowance_over_balance",
+    "allowance_bool",
+    "allowance_nan",
+    "allowance_inf",
+    "allowance_decimal_snan",
+    "nominal_tuple",
+    "nominal_short",
+    "nominal_empty",
+    "nominal_bool",
+    "nominal_nan",
+    "nominal_inf",
+    "nominal_string",
+    "nominal_over_bit_budget",
+    "start_at_deadline"
+  ],
+  "pending_close_rejections": [
+    "id_mismatch",
+    "id_stale",
+    "id_bool",
+    "id_float",
+    "id_string",
+    "id_list",
+    "stop_before_start",
+    "stop_after_latest",
+    "stop_nan",
+    "stop_inf",
+    "stop_bool",
+    "stop_decimal_snan",
+    "stop_over_bit_budget"
+  ],
+  "additional_rejections": [
+    "close_without_pending",
+    "prepare_second_pending",
+    "prepare_pending_nan",
+    "close_repeated",
+    "prepare_stale_after_close",
+    "prepare_after_completed",
+    "close_after_completed",
+    "zero_horizon_prepare",
+    "zero_horizon_close",
+    "max_segments_before_deadline"
+  ],
+  "additional_admissions": [
+    "input_and_return_alias_isolation",
+    "zero_time_close_retains_positive_prepaid_charge",
+    "finite_budget_two_zero_time_closes",
+    "future_start_after_early_close"
+  ],
+  "checker": {
+    "independent_exact_root_contract": true,
+    "independent_ledger_transition_model": true,
+    "exact_saved_action_QP_KKT": true,
+    "exact_binary64_ceiling_and_actual_charge": true,
+    "all_rejections_ordinary_validation_or_arithmetic_atomic": true,
+    "gradient_upper_reference": "unmodified previously qualified gradient_integral function; shared numerical trust boundary",
+    "minimum_risk_reference": "unmodified previously qualified bounded_risk_floor function; shared numerical trust boundary",
+    "new_independent_integral_quadrature": 0,
+    "posterior_weighted_claim": false,
+    "owner_execution_observed": false,
+    "physical_stopping_times_observed": false,
+    "process_crash_recovery_claim": false,
+    "concurrent_or_malicious_private_member_mutation_claim": false
+  },
+  "expected_output_files": [
+    "SUMMARY.json",
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "CHECKS.json",
+    "RECORDS.json",
+    "REJECTIONS.json",
+    "PROFILES_INDEX.json"
+  ],
+  "resource_plan": {
+    "stdlib_only": true,
+    "scientific_cpu_seconds": 120,
+    "scientific_address_space_bytes": 536870912,
+    "per_file_limit_bytes": 67108864,
+    "scientific_wall_seconds": 140,
+    "outer_timeout_seconds": 180,
+    "task_directory_observed_budget_bytes": 268435456
+  },
+  "science_entries_before_freeze": 0,
+  "sampled_paths": 0,
+  "time_steps": 0,
+  "owner_writes": 0,
+  "all_hcsn_blockers_closed": false,
+  "planned_execution_counts": {
+    "event_constructions": 17,
+    "constructor_attempts": 48,
+    "prepare_attempts": 84,
+    "accepted_prepares": 54,
+    "close_attempts": 71,
+    "accepted_closes": 54,
+    "reference_floor_calls": 17,
+    "reference_gradient_calls": 108,
+    "legacy_compatibility_advances": 18
+  },
+  "frozen_rejection_count": 78,
+  "maximum_qualified_cells": 2,
+  "timestamp_cases": "Deterministic API input vectors only; actual stopping-time observations remain zero."
+}
