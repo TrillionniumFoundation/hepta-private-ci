@@ -72,10 +72,12 @@ def main():
             raise ValueError("Recorded command does not select the frozen single test")
         report["test_command_exit_code"] = command["exit_code"]
         for stream in ("test.stdout", "test.stderr"):
-            raw = (output / stream).read_bytes()
-            report["sources"].append({"path": stream, "bytes": len(raw), "sha256": digest(raw)})
+            with (output / stream).open("rb") as source:
+                raw = source.read(64 * 1024 * 1024 + 1)
             if len(raw) > 64 * 1024 * 1024:
+                report["sources"].append({"path": stream, "reader_rejected": True})
                 raise ValueError("Captured stream exceeds the bounded reader")
+            report["sources"].append({"path": stream, "bytes": len(raw), "sha256": digest(raw)})
             for number, line in enumerate(raw.decode("utf-8-sig").splitlines(), 1):
                 normalized = ANSI.sub("", line)
                 evidence = {"stream": stream, "line": number, "text": normalized}
