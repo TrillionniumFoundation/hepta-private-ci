@@ -1,0 +1,239 @@
+name: ACT complete production B3 and typed calculation qualification
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/hepta-fee-act-production-r1.yml
+      - research/cell_system_review_20261231/fee_act_production_qualification_r1/**
+
+permissions:
+  contents: read
+concurrency:
+  group: fee-act-production-r1-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  qualification:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-PRODUCTION-R1-ONCE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CAPSULE_REL: research/cell_system_review_20261231/fee_act_production_qualification_r1
+      CAPSULE_SHA256: DRAFT_UNBOUND_MANIFEST_SHA256
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+    steps:
+      - name: Record original attempt
+        id: bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/('hepta-fee-act-production-r1-'+os.environ['GITHUB_RUN_ID']+'-1-bootstrap')
+          root.mkdir(mode=0o700)
+          with (root/'START.json').open('x') as f:
+              json.dump({k:os.environ[k] for k in ('GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_REPOSITORY')},f,sort_keys=True)
+              f.write('\n');f.flush();os.fsync(f.fileno())
+          PY
+
+      - name: Checkout exact reviewed capsule
+        id: control
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/cell_system_review_20261231/fee_act_production_qualification_r1/
+            /.github/workflows/hepta-fee-act-production-r1.yml
+
+      - name: Reject every unbound production parent
+        id: binding
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" admit \
+            "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+
+      - name: Checkout exact production parent
+        id: production
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ steps.binding.outputs.production_parent_commit }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout full original dc7 compiler
+        id: compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Apply fixed repository runner disk policy
+        id: disk
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+            --output "$RUNNER_TEMP/hepta-fee-act-production-r1-$GITHUB_RUN_ID-1-bootstrap/DISK_PREPARE.json"
+
+      - name: Bind complete source and prepare byte-only panel
+        id: preflight
+        timeout-minutes: 11
+        run: |
+          set -euo pipefail
+          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" preflight \
+            "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256" \
+            "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/compiler"
+
+      - name: Install exact Rust release
+        id: rust
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: clippy,rustfmt,rust-src
+
+      - name: Install exact command tools
+        id: commands
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.58.0,nextest@0.9.143
+
+      - name: Install Linux prerequisites once
+        id: prerequisites
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=0 update > "$ACT_EVIDENCE/APT_UPDATE.stdout" 2> "$ACT_EVIDENCE/APT_UPDATE.stderr"
+          sudo apt-get -o Acquire::Retries=0 install -y build-essential binutils pkg-config libssl-dev libcap-dev \
+            clang libclang-dev cmake protobuf-compiler > "$ACT_EVIDENCE/APT_INSTALL.stdout" 2> "$ACT_EVIDENCE/APT_INSTALL.stderr"
+
+      - name: Install pinned DotSlash and Bazel
+        id: fixed_tools
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          tool_dir="$ACT_RESOURCE/dotslash-install"
+          mkdir -m 700 "$tool_dir"
+          curl --fail --location --retry 0 --max-time 120 \
+            https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+            --output "$tool_dir/dotslash.tar.gz"
+          printf '%s  %s\n' ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+            "$tool_dir/dotslash.tar.gz" | sha256sum --check --strict
+          tar -xzf "$tool_dir/dotslash.tar.gz" -C "$tool_dir"
+          install -m 0755 "$tool_dir/dotslash" "$ACT_RESOURCE/bin/dotslash"
+          printf '%s\n' "$ACT_RESOURCE/bin" >> "$GITHUB_PATH"
+          export PATH="$ACT_RESOURCE/bin:$PATH"
+          timeout --signal=TERM --kill-after=5s 120s dotslash "$ACT_SOURCE/tools/buildifier" -version \
+            > "$ACT_EVIDENCE/BUILDIFIER.stdout" 2> "$ACT_EVIDENCE/BUILDIFIER.stderr"
+          curl --fail --location --retry 0 --max-time 120 \
+            https://github.com/bazelbuild/bazel/releases/download/9.2.0/bazel-9.2.0-linux-x86_64 \
+            --output "$ACT_RESOURCE/tools/bazel-real"
+          printf '%s  %s\n' 7668a95db1250f12c40407251e4e203b4ec8bf39bc495d2f485b2d8c99048694 \
+            "$ACT_RESOURCE/tools/bazel-real" | sha256sum --check --strict
+          test "$(stat -c %s "$ACT_RESOURCE/tools/bazel-real")" = 65942537
+          chmod 0755 "$ACT_RESOURCE/tools/bazel-real"
+          install -m 0755 "control/$CAPSULE_REL/controls/bazel_entry.py" "$ACT_RESOURCE/bin/bazel"
+
+      - name: Resolve original checksum-bound V8 pair
+        id: v8
+        timeout-minutes: 15
+        working-directory: source
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}/source
+        run: python3 -B scripts/hepta_ci_v8.py
+
+      - name: Populate one original locked Cargo cache
+        id: cargo_fetch
+        timeout-minutes: 31
+        working-directory: source/codex-rs
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 1800s cargo fetch --locked \
+            > "$ACT_EVIDENCE/CARGO_FETCH.stdout" 2> "$ACT_EVIDENCE/CARGO_FETCH.stderr"
+
+      - name: Freeze actual complete environment
+        id: environment
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" environment \
+            "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+
+      - name: Run original B3 and fixed raw and typed qualification
+        id: qualification
+        timeout-minutes: 122
+        run: |
+          set -euo pipefail
+          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" launch \
+            "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+
+      - name: Preserve complete or failed original evidence
+        id: custody
+        if: always() && steps.binding.outcome == 'success'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" collect \
+            "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+
+      - name: Record original status before upload
+        id: status
+        if: always()
+        env:
+          OBSERVED_STATUS: ${{ job.status }}
+        run: |
+          python3 -I -S -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/('hepta-fee-act-production-r1-'+os.environ['GITHUB_RUN_ID']+'-1-bootstrap')
+          root.mkdir(exist_ok=True,mode=0o700)
+          with (root/'STATUS_BEFORE_UPLOAD.json').open('x') as f:
+              json.dump({'status':os.environ['OBSERVED_STATUS'],'run':os.environ['GITHUB_RUN_ID'],
+                  'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'head':os.environ['GITHUB_SHA'],
+                  'final_original_run_job_and_upload_required':True},f,sort_keys=True)
+              f.write('\n');f.flush();os.fsync(f.fileno())
+          PY
+
+      - name: Upload original artifact without overwrite
+        id: upload
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fee-act-production-r1-${{ github.sha }}-${{ github.run_id }}-1
+          path: |
+            ${{ runner.temp }}/hepta-fee-act-production-r1-${{ github.run_id }}-1-bootstrap/
+            ${{ runner.temp }}/hepta-fee-act-production-r1-${{ github.run_id }}-1-artifact/
+          overwrite: false
+          include-hidden-files: false
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Require all original qualification and custody steps
+        id: require
+        if: always()
+        env:
+          QUALIFICATION: ${{ steps.qualification.outcome }}
+          CUSTODY: ${{ steps.custody.outcome }}
+          UPLOAD: ${{ steps.upload.outcome }}
+          DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          test "$QUALIFICATION" = success
+          test "$CUSTODY" = success
+          test "$UPLOAD" = success
+          test -n "$DIGEST"
+          test -n "$ARTIFACT_ID"
