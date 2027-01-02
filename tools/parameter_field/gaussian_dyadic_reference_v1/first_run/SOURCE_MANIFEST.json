@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.gaussian-dyadic-first-run-source.v1",
+  "target_repository": "TrillionniumFoundation/hepta-private-ci",
+  "target_commit": "518e1e99783b8d4770d27a8b5b3647bbdd71316d",
+  "target_files": {
+    "gaussian_dyadic_reference.py": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c",
+    "PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39"
+  },
+  "runner_files": {
+    "run_gaussian_dyadic_reference.py": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0",
+    "gaussian_dyadic_first_run_fixtures.py": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149",
+    "GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95"
+  },
+  "preparation_status": "static_review_and_ast_parse_only",
+  "target_imported_during_preparation": false,
+  "numerical_execution_count_during_preparation": 0,
+  "fixture_cases": 37,
+  "expected_call_graph": {
+    "exp_negative_bounds": {
+      "attempts": 41,
+      "returns": 33,
+      "raises": 8
+    },
+    "reference_row": {
+      "attempts": 14,
+      "returns": 3,
+      "raises": 11
+    },
+    "reference_counts": {
+      "attempts": 8,
+      "returns": 5,
+      "raises": 3
+    },
+    "to_record": {
+      "attempts": 5,
+      "returns": 5,
+      "raises": 0
+    }
+  },
+  "frozen_limits": {
+    "decimal_precision": 120,
+    "decimal_rounding": "ROUND_HALF_EVEN",
+    "decimal_emin": -999999,
+    "decimal_emax": 999999,
+    "oracle_fraction_bits": 131072,
+    "suite_declared_work": 2000000,
+    "wall_seconds": 120,
+    "cpu_soft_seconds": 60,
+    "cpu_hard_seconds": 65,
+    "address_space_bytes": 536870912,
+    "journal_bytes": 16777216,
+    "event_bytes": 1048576,
+    "receipt_bytes": 131072
+  },
+  "persistence": "bounded buffered events; three stage checkpoints and terminal checkpoint; incomplete suffix unknown on hard interruption",
+  "target_source_modified": false,
+  "branch_updated": false,
+  "preparation_revision": 2,
+  "supersedes_manifest_sha256": "cef33248ff48027e9d3463fd9bbea18f070415a187f7771a42b1aac9fb5b8d62",
+  "audit_counters": [
+    "attempts",
+    "original_invocations",
+    "original_returns",
+    "original_raises",
+    "wrapper_returns",
+    "wrapper_raises",
+    "blocked_before_original",
+    "evidence_failures"
+  ],
+  "audit_completion_order": "original completion counted before terminal evidence encoding; evidence failure disqualifies the run"
+}
