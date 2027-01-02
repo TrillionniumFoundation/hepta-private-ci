@@ -406,7 +406,11 @@ fn normalize(mut p: [f64; 4]) -> Result<[f64; 4], CellExecutionError> {
     Ok(p)
 }
 
-fn propagate(prior: [f64; 4], rate: f64, micros: u64) -> Result<[f64; 4], CellExecutionError> {
+pub(crate) fn propagate(
+    prior: [f64; 4],
+    rate: f64,
+    micros: u64,
+) -> Result<[f64; 4], CellExecutionError> {
     if micros == 0 {
         return Ok(prior);
     }
