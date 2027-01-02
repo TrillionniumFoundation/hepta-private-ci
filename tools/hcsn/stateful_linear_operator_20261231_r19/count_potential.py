@@ -38,11 +38,16 @@ def weighted_exact(values, weights):
 
 
 class CountPotential:
-    def __init__(self, hit_costs, pairs, prior, temperature):
+    def __init__(self, hit_costs, pairs, prior, temperature, *, history_increments=None):
         if not 1 <= len(prior) <= 128 or len(hit_costs) != len(prior):
             raise ValueError("bounded matching potential dimensions required")
         if any(type(n) is not int or not 0 <= n <= 64 for n in prior):
             raise ValueError("bounded integer history required")
+        if history_increments is not None:
+            if len(history_increments) != len(prior) or any(
+                    type(n) is not int or not 0 <= n <= 8 for n in history_increments):
+                raise ValueError("one bounded reachable history increment per cell required")
+            prior = [n + increment for n, increment in zip(prior, history_increments)]
         self.temperature = binary_fraction(temperature)
         if self.temperature < Fraction(sys.float_info.min):
             raise ValueError("positive normal temperature required")
