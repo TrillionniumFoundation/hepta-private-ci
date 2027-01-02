@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.pft.append-heat-cell.result.v1",
+  "status": "completed",
+  "stages": {
+    "parent_evaluation_seconds": 0.007582815999739978,
+    "batch_solve_seconds": 0.04231546099981642,
+    "sequential_solve_and_evaluation_seconds": 0.14701045299989346
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "freeze_sha256": "cf8a4745360ae25ad784bf7b735ec36120b0e44c460f9b9fc14980c3123311a9",
+  "protocol": {
+    "schema": "hepta.pft.append-heat-cell.first-run.v1",
+    "declared_before_first_digits_edit_execution": true,
+    "historical_results_known": "Earlier probability mixture and same-gate softmax train/test scores were known when this method and protocol were designed.",
+    "parent": "Saved same_gates_softmax.npz from the previous strong-baseline run; no refitting",
+    "parent_sha256": "17863d297eff50497f128143fed46594bacd4092ea6638ef3d4d5845025487f6",
+    "frozen_split_sha256": "96fd374d610fe583b67dd76c5f95d68771933feb4d67f9719262c1d2fe4896a3",
+    "features": "Original 64 digit pixels/16 and original eight training centers",
+    "continuous_parent": "Reevaluate ideal Gaussian gates at variance2 using the saved coefficients; separately report difference from the original Q24 parent",
+    "edit_rows": "First20 training rows in frozen train order misclassified by the continuous parent; use all if fewer",
+    "protected_rows": "First16 training rows per true class, excluding edit rows, in frozen train order",
+    "target": "For each edit row, Euclidean projection of its parent logits onto target-vs-all-rivals margin>=1",
+    "new_cells": "Gaussian numerator kernels at protected and edit coordinates; fixed original denominator H0; variance2",
+    "solve": "Unregularized Cholesky solves of KPP and its edit Schur complement; max condition2=1e10; refuse duplicate coordinates or unsupported numerics",
+    "comparison": "One joint batch solve, one two-block sequential conditional solve using the same target logits; no hyperparameter search",
+    "saved_forms": "Float64 and Float32 payloads, both read back before scoring; Float32 evaluation accumulates in Float64 and is explicitly not an all-F32 runtime",
+    "measurements": [
+      "edit margin and target success",
+      "protected logit/probability residual",
+      "held-out test accuracy and NLL",
+      "unprotected training changes",
+      "new and lost test correct predictions",
+      "matrix conditions",
+      "RKHS numerator norm",
+      "central-vs-sequential residual",
+      "payload bytes",
+      "wall and CPU time"
+    ],
+    "promotion": "Research artifact only; no production pointer update or automatic replacement based on this test set",
+    "execution": "Run once in a new directory; exclusive mkdir; every failure is retained; no automatic scientific retry",
+    "claim_scope": "Direct finite-anchor logit editing in a fixed heat reference field, not recovery of an unknown LLM or uniform semantic preservation"
+  },
+  "protocol_sha256": "8cdfc733f5cfc6c80c3137b46c90053dd4968521d4ef1cedee1878e03e35c7bd",
+  "batch_diagnostics": {
+    "protected_anchors": 160,
+    "edit_anchors": 20,
+    "protected_solve": {
+      "condition_2": 253.7783268206403,
+      "min_eigenvalue": 0.08249869846603208,
+      "max_abs_solve_residual": 5.551115123125783e-16
+    },
+    "schur_solve": {
+      "condition_2": 3.5295625262821524,
+      "min_eigenvalue": 0.252679537377162,
+      "max_abs_solve_residual": 3.3306690738754696e-16
+    },
+    "numerator_rkhs_norm_squared": 24.92582955593984,
+    "numerator_scalars": 1800,
+    "center_scalars": 11520,
+    "max_abs_protected_logit_change": 2.94903684904014e-15,
+    "max_abs_edit_logit_residual": 1.5328826979990919e-15
+  },
+  "max_abs_sequential_batch_delta_difference": 4.829470157119431e-15,
+  "continuous_parent": {
+    "train": {
+      "rows": 1347,
+      "correct": 1037,
+      "accuracy": 0.7698589458054937,
+      "mean_nll": 0.9592886325383888
+    },
+    "test": {
+      "rows": 450,
+      "correct": 347,
+      "accuracy": 0.7711111111111111,
+      "mean_nll": 0.9779672471059571
+    }
+  },
+  "rounded_parent": {
+    "train": {
+      "rows": 1347,
+      "correct": 1037,
+      "accuracy": 0.7698589458054937,
+      "mean_nll": 0.959288627910745
+    },
+    "test": {
+      "rows": 450,
+      "correct": 347,
+      "accuracy": 0.7711111111111111,
+      "mean_nll": 0.9779672468444646
+    }
+  },
+  "continuous_vs_rounded_max_abs_logit_difference": 4.944810285678614e-07,
+  "edits": 20,
+  "protected": 160,
+  "results": {
+    "float64": {
+      "train": {
+        "rows": 1347,
+        "correct": 1136,
+        "accuracy": 0.8433556050482554,
+        "mean_nll": 0.9066249709389309
+      },
+      "test": {
+        "rows": 450,
+        "correct": 373,
+        "accuracy": 0.8288888888888889,
+        "mean_nll": 0.9271856803965904
+      },
+      "edits_correct": 20,
+      "minimum_edit_margin": 0.9999999999999988,
+      "max_abs_target_logit_residual": 1.5543122344752192e-15,
+      "max_abs_protected_delta_logit_vs_same_precision_parent": 2.94903684904014e-15,
+      "max_abs_protected_logit_change_vs_f64_parent": 2.942091015256665e-15,
+      "max_abs_protected_probability_change": 3.885780586188048e-16,
+      "test_previously_wrong_now_correct": 30,
+      "test_previously_correct_now_wrong": 4,
+      "payload_bytes": 112632,
+      "payload_sha256": "654bd999742e45a0e422cc8cc4c037d1971afb17e44b1f6b13304c6dbafc51c6",
+      "accumulation": "float64 after loading the declared storage dtype"
+    },
+    "float32": {
+      "train": {
+        "rows": 1347,
+        "correct": 1136,
+        "accuracy": 0.8433556050482554,
+        "mean_nll": 0.9066249690730483
+      },
+      "test": {
+        "rows": 450,
+        "correct": 373,
+        "accuracy": 0.8288888888888889,
+        "mean_nll": 0.9271856769443705
+      },
+      "edits_correct": 20,
+      "minimum_edit_margin": 0.9999998650038768,
+      "max_abs_target_logit_residual": 1.6935267210804739e-07,
+      "max_abs_protected_delta_logit_vs_same_precision_parent": 1.4934901103296007e-07,
+      "max_abs_protected_logit_change_vs_f64_parent": 3.01156132920255e-07,
+      "max_abs_protected_probability_change": 3.7787760864826936e-08,
+      "test_previously_wrong_now_correct": 30,
+      "test_previously_correct_now_wrong": 4,
+      "payload_bytes": 56980,
+      "payload_sha256": "760d9a645608ea8e550ae6bb1ef48805abfd4fc4986105a7ef18ecfe2897bd97",
+      "accumulation": "float64 after loading the declared storage dtype"
+    }
+  },
+  "wall_seconds": 0.453249887000311,
+  "cpu_seconds": 0.40878609600000004
+}
