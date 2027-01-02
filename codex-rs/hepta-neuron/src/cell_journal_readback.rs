@@ -185,7 +185,9 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W, TemporalTraceConfigV2>
             .as_ref()
             .and_then(|receipt| match receipt {
                 genesis::GenesisReceipt::Temporal(receipt) => Some(receipt.clone()),
-                genesis::GenesisReceipt::Phase(_) | genesis::GenesisReceipt::Forecast(_) => None,
+                genesis::GenesisReceipt::Phase(_)
+                | genesis::GenesisReceipt::Forecast(_)
+                | genesis::GenesisReceipt::Pair(_) => None,
             })
             .ok_or(CellExecutionError::OperationConflict)
     }

@@ -265,6 +265,8 @@ pub use phase_belief_cell::warm_clone::CellPhaseCloneGenesisV1;
 pub use phase_belief_cell::warm_clone::CellPhaseCloneReceiptV1;
 pub use phase_pair_program::PhasePairProgramCheckpointV1;
 pub use phase_pair_program::PhasePairProgramConfigV1;
+pub use phase_pair_program::exact_clone::CellPhasePairCloneGenesisV1;
+pub use phase_pair_program::exact_clone::CellPhasePairCloneReceiptV1;
 pub use plasticity::EligibilityTraceSampleV1;
 pub use plasticity::FrozenTemporalCreditProposalV1;
 pub use plasticity::IndependentModulatorV1;

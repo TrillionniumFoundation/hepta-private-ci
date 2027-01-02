@@ -4,6 +4,7 @@ use super::*;
 use crate::CellCheckpointV1;
 use crate::CellPhaseCloneReceiptV1;
 use crate::CellPhaseForecastReceiptV1;
+use crate::CellPhasePairCloneReceiptV1;
 use crate::CellTemporalSplitChildV1;
 use crate::CellTemporalSplitGenesisV1;
 use crate::CellTemporalSplitReceiptV1;
@@ -14,6 +15,7 @@ const GENESIS_MAGIC: &[u8; 8] = b"HPTACG01";
 pub(super) enum GenesisReceipt {
     Temporal(CellTemporalSplitReceiptV1),
     Phase(CellPhaseCloneReceiptV1),
+    Pair(CellPhasePairCloneReceiptV1),
     Forecast(CellPhaseForecastReceiptV1),
 }
 
@@ -22,6 +24,7 @@ impl GenesisReceipt {
         match self {
             Self::Temporal(receipt) => receipt.genesis_digest,
             Self::Phase(receipt) => receipt.genesis_digest,
+            Self::Pair(receipt) => receipt.genesis_digest,
             Self::Forecast(receipt) => receipt.lineage.genesis_digest,
         }
     }
@@ -165,7 +168,9 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
             .as_ref()
             .and_then(|g| match &g.receipt {
                 GenesisReceipt::Temporal(receipt) => Some(receipt.clone()),
-                GenesisReceipt::Phase(_) | GenesisReceipt::Forecast(_) => None,
+                GenesisReceipt::Phase(_)
+                | GenesisReceipt::Pair(_)
+                | GenesisReceipt::Forecast(_) => None,
             })
             .ok_or(CellExecutionError::OperationConflict)
     }
