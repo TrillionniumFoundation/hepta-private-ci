@@ -1450,5 +1450,375 @@ class HistoricalReplayTests(unittest.TestCase):
             gate.verify_findings(old_coordinates, selected)
 
 
+class RetainedEvidenceReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_RETAINED_EVIDENCE_PATH).name)
+            .read_bytes()
+        )
+
+    def load(self, value):
+        raw = json.dumps(value).encode()
+        return gate.load_retained_evidence_review(raw, hashlib.sha256(raw).hexdigest())
+
+    def prior(self):
+        root = Path(__file__).parent
+        rows = [
+            (
+                gate.CURRENT_REVIEW_PATH,
+                gate.CURRENT_REVIEW_DIGEST,
+                gate.load_current_review,
+            ),
+            (
+                gate.CURRENT_SUPPLEMENT_PATH,
+                gate.CURRENT_SUPPLEMENT_DIGEST,
+                gate.load_current_supplement,
+            ),
+            (
+                gate.CURRENT_INTEGRATION_PATH,
+                gate.CURRENT_INTEGRATION_DIGEST,
+                gate.load_integration_review,
+            ),
+            (
+                gate.CURRENT_MAIN_SYNC_PATH,
+                gate.CURRENT_MAIN_SYNC_DIGEST,
+                gate.load_main_sync_review,
+            ),
+            (
+                gate.CURRENT_MAIN_CONTINUATION_PATH,
+                gate.CURRENT_MAIN_CONTINUATION_DIGEST,
+                gate.load_main_continuation_review,
+            ),
+            (
+                gate.CURRENT_SOURCE_CAPSULE_PATH,
+                gate.CURRENT_SOURCE_CAPSULE_DIGEST,
+                gate.load_source_capsule_review,
+            ),
+        ]
+        current = None
+        for path, digest, loader in rows:
+            value = loader((root / Path(path).name).read_bytes(), digest)
+            if current is None:
+                current = value
+            elif path == gate.CURRENT_MAIN_SYNC_PATH:
+                current = gate.combine_main_sync_review(current, value)
+            else:
+                current = gate.combine_current_reviews(current, value)
+        return current
+
+    def test_complete_separate_scopes_preserve_all_previous_findings(self):
+        prior = self.prior()
+        retained = gate.load_retained_evidence_review(
+            self.data(), gate.CURRENT_RETAINED_EVIDENCE_DIGEST
+        )
+        self.assertEqual((sum(prior[1].values()), sum(prior[2].values())), (875, 16))
+        self.assertEqual(
+            (
+                len({x[0] for x in retained[1]}),
+                sum(retained[1].values()),
+                sum(retained[2].values()),
+            ),
+            (27, 472, 1),
+        )
+        current = gate.combine_current_reviews(prior, retained)
+        raw = (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_FROZEN_WRAPPER_PATH).name)
+            .read_bytes()
+        )
+        _, wrapper = gate.load_frozen_wrapper_review(
+            raw, gate.CURRENT_FROZEN_WRAPPER_DIGEST
+        )
+        current = gate.combine_current_reviews(current, wrapper)
+        self.assertEqual(
+            (sum(current[1].values()), sum(current[2].values())), (1348, 17)
+        )
+        self.assertEqual(current[1] - retained[1] - wrapper[1], prior[1])
+
+    def test_sealed_record_source_prior_identity_and_review_basis_are_required(self):
+        with self.assertRaises(ValueError):
+            gate.load_retained_evidence_review(
+                self.data() + b" ", gate.CURRENT_RETAINED_EVIDENCE_DIGEST
+            )
+        for change in ("source", "prior", "state", "scanner", "note", "basis"):
+            value = json.loads(self.data())
+            if change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "prior":
+                value["prior_reviews"][gate.CURRENT_SOURCE_CAPSULE_PATH] = "0" * 64
+            elif change == "state":
+                value["review_state"] = "proposal"
+            elif change == "scanner":
+                value["scanner_version"] = "0.0.0"
+            elif change == "note":
+                value["entries"][0]["review_note"] = " "
+            else:
+                value["entries"][0]["review_basis"] = "general prose"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(value)
+
+    def test_source_scope_and_configuration_cannot_expand(self):
+        prior = self.prior()
+        for path in gate.CURRENT_CONFIG_PATHS:
+            value = json.loads(self.data())
+            value["configuration"][path] = "0" * 40
+            changed = self.load(value)
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gate.combine_current_reviews(prior, changed)
+        for change in (
+            "missing file",
+            "extra file",
+            "missing diagnostic",
+            "extra count",
+        ):
+            value = json.loads(self.data())
+            if change == "missing file":
+                value["entries"].pop()
+            elif change == "extra file":
+                value["entries"].append(dict(value["entries"][0], path="other.txt"))
+            elif change == "missing diagnostic":
+                next(row for row in value["entries"] if len(row["diagnostics"]) > 1)[
+                    "diagnostics"
+                ].pop()
+            else:
+                value["entries"][0]["diagnostics"][0]["count"] += 1
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(value)
+
+    def test_retained_program_coordinates_and_multiplicities_are_exact(self):
+        _, expected, _ = gate.load_retained_evidence_review(
+            self.data(), gate.CURRENT_RETAINED_EVIDENCE_DIGEST
+        )
+        path = "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py"
+        findings = [
+            (path, line, "n" + "d", "and, 2nd") for line in (137, 139, 139, 140)
+        ]
+        selected = Counter(
+            {key: value for key, value in expected.items() if key[0] == path}
+        )
+        gate.verify_findings(findings, selected)
+        for changed in (
+            findings[:-1],
+            findings + [findings[0]],
+            [(path, 138, "n" + "d", "and, 2nd"), *findings[1:]],
+            [("other.py", *findings[0][1:]), *findings[1:]],
+            [(*findings[0][:2], "wrong", "correct"), *findings[1:]],
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.verify_findings(changed, selected)
+
+    def test_one_binary_warning_does_not_authorize_new_missing_or_repeated_warnings(
+        self,
+    ):
+        value = json.loads(self.data())
+        _, _, warnings = self.load(value)
+        path = next(iter(warnings))
+        warning = (
+            f'WARNING: Cannot decode file using encoding "utf-8": ./{path}\n'
+            'WARNING: Trying next encoding "iso-8859-1"\n'
+        )
+        self.assertEqual(gate.parse_output("", warning + "0\n", 0, warnings), [])
+        for text in (
+            "0\n",
+            warning * 2 + "0\n",
+            warning.replace(path, "other.bin") + "0\n",
+            warning.replace("iso-8859-1", "utf-16") + "0\n",
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                gate.parse_output("", text, 0, warnings)
+        for change in ("blob", "count", "duplicate", "missing"):
+            altered = json.loads(self.data())
+            rows = altered["existing_encoding_warnings"]
+            if change == "blob":
+                rows[0]["blob"] = "0" * 40
+            elif change == "count":
+                rows[0]["count"] = 2
+            elif change == "duplicate":
+                rows.append(dict(rows[0]))
+            else:
+                rows.clear()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(altered)
+
+    def test_retained_source_is_bound_to_actual_index_and_working_bytes(self):
+        value = json.loads(self.data())
+        path = value["entries"][0]["path"]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            source = root / path
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b"retained fixture\n")
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            value["entries"][0]["blob"] = gate.actual_blob(root, path)
+            files, _, _ = self.load(value)
+            binding = {path: files[path]}
+            gate.verify_files(root, binding)
+            source.write_bytes(b"changed fixture\n")
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, binding)
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, binding)
+
+
+class FrozenWrapperReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_FROZEN_WRAPPER_PATH).name)
+            .read_bytes()
+        )
+
+    def load(self, value):
+        raw = json.dumps(value).encode()
+        return gate.load_frozen_wrapper_review(raw, hashlib.sha256(raw).hexdigest())
+
+    def fixture(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        review = json.loads(self.data())
+
+        def write(path, raw):
+            target = root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            return {
+                "blob": gate.actual_blob(root, path),
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+
+        entry = review["entries"][0]
+        entry.update(write(entry["path"], b"original source fixture\n"))
+        identity = {key: entry[key] for key in ("bytes", "sha256")}
+        records = {
+            "source_freeze": {
+                "schema": "hepta.content-dominance-wrapper-source.v1",
+                "files": {"collect_evidence.py": identity},
+            },
+            "projection_qualification": {
+                "schema": "hepta.r5.wrapper-projection-qualification.v1",
+                "source_prepost_equal": True,
+                "sources": {"collect_evidence.py": identity},
+            },
+        }
+        for key, record in records.items():
+            row = review["bindings"][key]
+            row.update(write(row["path"], json.dumps(record).encode()))
+        for path in gate.CURRENT_CONFIG_PATHS:
+            review["configuration"][path] = write(path, b"fixture configuration\n")[
+                "blob"
+            ]
+        return root, review, write
+
+    def test_single_comment_is_separate_and_rejects_other_diagnostic_coordinates(self):
+        _, (_, expected, warnings) = gate.load_frozen_wrapper_review(
+            self.data(), gate.CURRENT_FROZEN_WRAPPER_DIGEST
+        )
+        path = gate.FROZEN_WRAPPER_PREFIX + "/collect_evidence.py"
+        finding = (path, 111, "un" + "parseable", "unparsable")
+        gate.verify_findings([finding], expected)
+        self.assertFalse(warnings)
+        for changed in (
+            [],
+            [finding, finding],
+            [(path, 112, *finding[2:])],
+            [("other.py", *finding[1:])],
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.verify_findings(changed, expected)
+
+    def test_frozen_source_provenance_and_configuration_changes_are_rejected(self):
+        root, review, write = self.fixture()
+        loaded, (files, _, _) = self.load(review)
+        gate.verify_files(root, files)
+        gate.verify_frozen_wrapper_bindings(root, loaded)
+        for path in files:
+            original = (root / path).read_bytes()
+            (root / path).write_bytes(original + b" ")
+            with self.subTest(path=path, staged=False), self.assertRaises(ValueError):
+                gate.verify_files(root, files)
+            write(path, original + b" ")
+            with self.subTest(path=path, staged=True), self.assertRaises(ValueError):
+                gate.verify_files(root, files)
+            write(path, original)
+        gate.verify_frozen_wrapper_bindings(root, loaded)
+
+    def test_each_provenance_record_must_bind_the_same_source_even_after_repinning(
+        self,
+    ):
+        for key, field in (
+            ("source_freeze", "files"),
+            ("projection_qualification", "sources"),
+        ):
+            root, review, write = self.fixture()
+            row = review["bindings"][key]
+            record = json.loads((root / row["path"]).read_bytes())
+            record[field]["collect_evidence.py"]["sha256"] = "0" * 64
+            row.update(write(row["path"], json.dumps(record).encode()))
+            loaded, (files, _, _) = self.load(review)
+            gate.verify_files(root, files)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                gate.verify_frozen_wrapper_bindings(root, loaded)
+
+    def test_comment_scope_and_both_provenance_bindings_are_mandatory(self):
+        with self.assertRaises(ValueError):
+            gate.load_frozen_wrapper_review(
+                self.data() + b" ", gate.CURRENT_FROZEN_WRAPPER_DIGEST
+            )
+        for change in (
+            "source",
+            "prior",
+            "retained",
+            "line",
+            "count",
+            "digest",
+            "basis",
+            "path",
+            "missing binding",
+            "wrong binding",
+            "new warning",
+        ):
+            value = json.loads(self.data())
+            entry = value["entries"][0]
+            if change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "prior":
+                value["prior_reviews"] = {}
+            elif change == "retained":
+                value["retained_evidence_review_sha256"] = "0" * 64
+            elif change == "line":
+                entry["diagnostics"][0]["line"] += 1
+            elif change == "count":
+                entry["diagnostics"][0]["count"] += 1
+            elif change == "digest":
+                entry["diagnostics"][0]["diagnostic_sha256"] = "0" * 64
+            elif change == "basis":
+                entry["review_basis"] = "program identifier"
+            elif change == "path":
+                entry["path"] = "other.py"
+            elif change == "missing binding":
+                value["bindings"].pop("source_freeze")
+            elif change == "wrong binding":
+                value["bindings"]["projection_qualification"]["path"] = "other.json"
+            else:
+                value["existing_encoding_warnings"] = [
+                    {
+                        "path": entry["path"],
+                        "blob": entry["blob"],
+                        "from_encoding": "utf-8",
+                        "to_encoding": "iso-8859-1",
+                        "count": 1,
+                    }
+                ]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(value)
+
+
 if __name__ == "__main__":
     unittest.main()
