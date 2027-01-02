@@ -342,6 +342,9 @@ impl CellKernelV1 for PhasePairProgramConfigV1 {
     }
 }
 
+#[path = "phase_pair_clone.rs"]
+pub(crate) mod exact_clone;
+
 #[cfg(test)]
 #[path = "phase_pair_program_tests.rs"]
 mod tests;
