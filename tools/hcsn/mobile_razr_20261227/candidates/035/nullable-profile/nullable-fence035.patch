@@ -1,0 +1,19 @@
+--- baseline/PublicOwnGroupPhysicalFence.java
++++ candidate/PublicOwnGroupPhysicalFence.java
+@@ -1441,6 +1441,16 @@
+                 need(n(one("^"+Pattern.quote(indent)+"launchedFromUid=[0-9]+ launchedFromPackage=[A-Za-z0-9_.$]+ launchedFromFeature=[^ \\r\\n]+ userId=([0-9]+)$",
+                         body,"PHYSICAL_OMITTED_PROFILE_FRAGMENT_INITIALIZING_USER").group(1))==row.user,
+                         "PHYSICAL_OMITTED_PROFILE_FRAGMENT_INITIALIZING_USER");
++            }else if(root!=null&&row.omittedProfilePhysical&&!resolvedFragments&&"null".equals(
++                    one("^"+Pattern.quote(indent)+"app=([^\\r\\n]+)$",body,
++                            "PHYSICAL_OMITTED_PROFILE_ACTIVITY_PROCESS_MISSING").group(1))){
++                PublicForeignNullableActivity nullable=PublicForeignNullableActivity.observe(row,want,expected,
++                        declared.group(2),root,raw,windowRaw,body,indent);
++                need(nullable.taskPresent&&nullable.activityPresent&&nullable.childProcessRecord==null
++                        &&!nullable.provesResourceAbsence&&!nullable.grantsActionAuthority,
++                        "PHYSICAL_NULLABLE_PROFILE_TYPED_OBSERVATION");
++                for(PublicForeignNullableActivity.PersonalWindow personal:nullable.personalWindows)
++                    requireDistinctPersonalWindow(census,hierarchy,raw,windowRaw,personal.display,personal.component,pkg);
+             }else if(root!=null){
+                 String[] actual=omittedProfileProcess(body,indent+"app",row.uid,pkg);
+                 need(actual[2].equals(declared.group(2))&&(!actual[2].equals(root[2])

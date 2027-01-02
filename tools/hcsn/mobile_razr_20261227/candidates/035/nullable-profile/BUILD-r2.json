@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.nullable-foreign-profile-fence035.v1",
+  "passed": true,
+  "phone_calls": 0,
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/empty-source",
+        "-classpath",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/candidate-classes",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/source/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/source/org/trillionnium/hepta/background/PublicForeignNullableActivity.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "compile-overlay",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/tool-classes",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/tools/NullableFence035Overlay.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "overlay",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "-cp",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/tool-classes",
+        "NullableFence035Overlay",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/actual034-fence.class",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/candidate-classes/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.class",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/product-classes/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.class"
+      ],
+      "exit_code": 0,
+      "stdout": "fence_retained_methods=90\nfence_approved_method=requireOmittedProfileActivityProcesses(Lorg/trillionnium/hepta/background/PublicOwnGroupPhysicalFence$RecentRecord;Ljava/lang/String;Ljava/lang/String;Lorg/trillionnium/hepta/background/PublicOwnGroupPhysicalFence$RecentCensus;Lorg/trillionnium/hepta/background/PublicOwnGroupPhysicalFence$Hierarchy;)V\nfence_fields_access_interfaces_retained=true\n",
+      "stderr": ""
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/source-coldbuild020-r1/source/src/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+      "bytes": 164396,
+      "sha256": "8976c3e96027b383718aab8648ed351953c9c188ae136cd42f3e7653808641b1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+      "bytes": 8383529,
+      "sha256": "d2328b8ec6014b6e0eb4236f419c7c7837f3831e352e5cf0e2c7f246036ebaba"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/launch035-r1/physical-fence-source-review-r1/semantic-r1/RESULT.json",
+      "bytes": 3340,
+      "sha256": "8203cd5e39d1ff70caa19df2512bf692b00cff9bed7cd6a6641a3c62a77a7cec"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/source/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+      "bytes": 165338,
+      "sha256": "738a313c33f1de5b3f2232c48f83af1adeb14b52e0cbd1d81254ce72b51bcfec"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/source/org/trillionnium/hepta/background/PublicForeignNullableActivity.java",
+      "bytes": 15240,
+      "sha256": "f5601bb4684c641cc1711fcd126305f2af3af36582e4827fc78319ca47602162"
+    }
+  ],
+  "jar": {
+    "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/nullable-fence035-replacements.jar",
+    "bytes": 37255,
+    "sha256": "bbe8fcc39b59180de890de0c1ff0b1516a7ce3a12de534d512404cd20fe3a7fe"
+  },
+  "classes": [
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/product-classes/org/trillionnium/hepta/background/PublicForeignNullableActivity$PersonalWindow.class",
+      "bytes": 516,
+      "sha256": "3de2d7dcc338274aee9a6f4017c590777f861e90c11ff118c133e4767aa02273"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/product-classes/org/trillionnium/hepta/background/PublicForeignNullableActivity$SnapshotReference.class",
+      "bytes": 751,
+      "sha256": "6292ebf3389fe3fd84593d6f229007c0fac6b99c92b913746fac5c300c2b1dc0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/product-classes/org/trillionnium/hepta/background/PublicForeignNullableActivity.class",
+      "bytes": 15897,
+      "sha256": "de737863b21487c3eca95f4503cb658b29d030ecdc37b10e3d5b9a97a52ce35b"
+    },
+    {
+      "path": "/home/qq/hepta-razr-7981e29f-production035-r1/nullable-fence035-r2/product-classes/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.class",
+      "bytes": 91536,
+      "sha256": "993a31a933ecca1082b9a12394d7d4509207737681f0bf811a6322769d2cf327"
+    }
+  ]
+}
