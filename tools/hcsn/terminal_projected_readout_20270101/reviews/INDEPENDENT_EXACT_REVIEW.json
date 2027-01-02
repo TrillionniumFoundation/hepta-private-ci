@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.hcsn.terminal-projection.independent-exact-review.v1",
+  "candidate_tree": "4539948de3605923fef03b9fefb58a2576a4bbcd",
+  "projection_blob": "d33ccdbf7e3cde2e599788234500fd00538fc28b",
+  "source_npz_sha256": "bb4a6235f01eef94e8d6038657f729328777218c5e472c48748976194ebcb420",
+  "method": "Independent ECMAScript BigInt rational arithmetic; IEEE binary64/32 decoded using DataView. No candidate imports, model/readout/optimizer calls, new sample evaluation or floats in inequality decisions.",
+  "checks": {
+    "tau_rational_exact": true,
+    "tau_at_least_original_rhs": true,
+    "tau_predecessor_below_original_rhs": true,
+    "budget_difference_exact_in_binary64": true,
+    "target_budget_strict": true,
+    "parent_old637_original_b_strict": true,
+    "parent_cold_original_b_strict": true,
+    "aggregate_budget_exact": true,
+    "aggregate_budget_strict": true
+  },
+  "tau": {
+    "numerator": "2684489",
+    "denominator": "134217728"
+  },
+  "budget_margin": {
+    "numerator": "14092727",
+    "denominator": "134217728"
+  },
+  "target_displacement": {
+    "numerator": "7137405766051927",
+    "denominator": "72057594037927936"
+  },
+  "target_budget_gap": {
+    "numerator": "1869793488689065",
+    "denominator": "72057594037927936"
+  },
+  "other767_mse_bound": {
+    "numerator": "1",
+    "denominator": "24544"
+  },
+  "mse_gap_to_original_decimal_cap": {
+    "numerator": "909",
+    "denominator": "15340000"
+  },
+  "conditional_scope": "Requires fixed P3 proposal signs on original637/COLD and the explicit one-query policy. No bound on errors or RMSE for new192 is inherited.",
+  "halfline_projection": "When parent and nonzero proposal signs disagree, the closest point in {s*z>=tau, |z-m|<=R} is s*tau exactly iff |m|<=R-tau. Infeasible and same-sign cases return parent. The original margin cap is preserved because all protected parent margins exceed their original b.",
+  "new_model_calls": 0,
+  "new_readout_calls": 0,
+  "new_optimizer_calls": 0,
+  "source_scalar_read": {
+    "kind": "read_only_frozen_input_metadata_no_model_calls",
+    "input_sha256": "bb4a6235f01eef94e8d6038657f729328777218c5e472c48748976194ebcb420",
+    "target_native_margin": -0.07905040106348458,
+    "target_label": 1,
+    "old_correct_count": 637,
+    "old_correct_min_signed_margin": 0.0009494408455693881,
+    "cold_native_margin": 0.006377284463806615,
+    "target_rhs": 0.020001,
+    "remaining_rhs_min": 0.0001,
+    "remaining_rhs_max": 0.0001,
+    "tau": 0.02000100165605545,
+    "tau_hex": "0x1.47b2480000000p-6",
+    "target_displacement": 0.09905140271954004,
+    "radius": 0.125,
+    "parent_panel_margin_min": -0.2921770823263412,
+    "parent_panel_margin_max": 0.28902098067310117,
+    "original_other_group_count": 49855,
+    "other_group_wrong_count": 130,
+    "exact_rmse_squared_bound": {
+      "numerator": 13,
+      "denominator": 319072
+    },
+    "displayed_rmse_bound": 0.006383036514852066
+  }
+}
