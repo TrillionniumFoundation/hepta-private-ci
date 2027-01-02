@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.fit-risk-saved-gate.protocol.v1",
+  "declared_before_optimizer_results": true,
+  "assembly": "Use only the unique upstream COEFFICIENTS.npy with cache P32/E8, variance and active16. Direct Residual assembly; no construct, projection, optimization or coefficient solve.",
+  "modes": [
+    {
+      "name": "saved_f64",
+      "saved_dtype": "<f8",
+      "arithmetic": "float64",
+      "max_protected_change": 1e-8,
+      "min_target_margin": 0.99999999
+    },
+    {
+      "name": "saved_f32",
+      "saved_dtype": "<f4",
+      "arithmetic": "float32",
+      "max_protected_change": 0.0002,
+      "min_target_margin": 0.9998
+    }
+  ],
+  "common_gates": {
+    "protected_argmax_changes": 0,
+    "target_correct": 8,
+    "fit_mean_nll_change_max": 0,
+    "fit_quarter_article_cvar_max": 0,
+    "fit_mean_kl_max": 0.01,
+    "parent_bytes_unchanged": true
+  },
+  "upstream": "Exact frozen source and original cache. Require numerical_candidate_accepted=true and optimizer.success=true. Bind actual request/result/COEFFICIENTS hashes before replay. Missing/rejected upstream produces ineligible terminal receipt, not a replacement candidate.",
+  "order": [
+    "admit upstream/cache and existing parent",
+    "save F64 once and F32 once; reload both exact byte models",
+    "target/protection/fit for both actual dtypes",
+    "write immutable QUALIFICATION.json",
+    "only then read fixed old128 diagnostic NPZ and replay both dtypes",
+    "final identity checks; terminal gate_receipt"
+  ],
+  "selection_basis": "target+protection+fit",
+  "old_diagnostic_used_for_eligibility": false,
+  "diagnostic": "Already observed 128 rows,64 articles. Diagnostic outcome or failure cannot alter the saved qualification; later integrity failure can invalidate eligibility. No parameter change or retry.",
+  "calls": {
+    "target": 2,
+    "protection": 4,
+    "fit": 32,
+    "qualification_total": 38,
+    "diagnostic": 16,
+    "total_head_calls": 54,
+    "coefficient_solves": 0,
+    "projections": 0,
+    "optimizations": 0,
+    "backbone_calls": 0
+  },
+  "runtime": {
+    "environment": "Original desktop",
+    "numpy": "1.26.4",
+    "threads": 1,
+    "soft_wall_seconds": 450,
+    "external_hard_deadline_seconds": 600,
+    "existing_readonly_parent_required": true,
+    "downloads": 0,
+    "dependency_installs": 0,
+    "attempts": 1,
+    "scipy_required": false
+  },
+  "output_limits": {
+    "max_artifact_bytes": 3145728
+  },
+  "receipt_schema": "hepta.fit-risk-saved-gate.receipt.v1",
+  "source_files": [
+    "constant_heat.py",
+    "replay_metrics.py",
+    "head_io.py",
+    "vendor_root_heat_cell.py",
+    "cache_io.py",
+    "CACHE_SCHEMA.json",
+    "PINNED_IDENTITY.json",
+    "ORIGINAL_PROTOCOL.json",
+    "ORIGINAL_SOURCE_MANIFEST.json",
+    "PARENT_STREAMS.json",
+    "GATE_PROTOCOL.json",
+    "gate_logic.py",
+    "gate_driver.py",
+    "test_gate_logic.py",
+    "README.md"
+  ],
+  "frozen_observation": "This agent has not read the pending optimizer outcome or candidate."
+}
