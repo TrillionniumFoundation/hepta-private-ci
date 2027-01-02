@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.ci.readonly-observation.v1",
+  "source_head": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+  "run_attempt": 1,
+  "blocking": {
+    "run_id": 53268590948,
+    "status": "in_progress",
+    "total_count": 39,
+    "retrieved": 39,
+    "pagination": "per_page=100&page=1; total_count=39, all jobs in this snapshot retrieved",
+    "counts": {
+      "success": 17,
+      "failure": 2,
+      "in_progress": 14,
+      "cancelled": 3,
+      "skipped": 3
+    }
+  },
+  "owner": {
+    "run_id": 53268590867,
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": 3,
+    "actual_checkout": "64750e79652f310ac1511a7db04e8a90f96bc269",
+    "consumer_fixture_policy": {
+      "test_methods": 16,
+      "failures": 76,
+      "errors": 8,
+      "classification": "subtest failures and method errors, not 84 independent Rust cases",
+      "scope": "both consumer jobs"
+    }
+  },
+  "convergence": {
+    "run_id": 53268590843,
+    "status": "in_progress",
+    "jobs": 2,
+    "observed_step": "Compiled service lifecycle and actual process restart",
+    "conclusion": null
+  },
+  "cancelled_job_logs": "Three xcode-27 jobs have cancelled metadata; each log retrieval returned BlobNotFound. No cancellation cause inferred.",
+  "actions_started_by_auditor": 0,
+  "tests_or_validators_run_by_auditor": 0
+}
