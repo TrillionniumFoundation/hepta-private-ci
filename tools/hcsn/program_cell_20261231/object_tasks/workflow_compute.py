@@ -3,6 +3,7 @@
 This consumes the existing DurableOwner. Stored bytes are accounting receipts,
 not a Workflow/Session codec; this module provides no cross-process resume.
 """
+
 from contextlib import contextmanager
 from dataclasses import dataclass
 from threading import RLock
@@ -130,8 +131,13 @@ class WorkflowComputeBudget:
         """Read accounting evidence without resuming or invoking the Workflow."""
         with self._lock:
             return ComputeStatus(
-                self._closed, self._frontier, self._ticket, self._action,
-                self._failure_phase, self._failure_type, self._settlement,
+                self._closed,
+                self._frontier,
+                self._ticket,
+                self._action,
+                self._failure_phase,
+                self._failure_type,
+                self._settlement,
             )
 
     @contextmanager
