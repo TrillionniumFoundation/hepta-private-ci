@@ -1,0 +1,130 @@
+{
+  "authoring_status": {
+    "git_branch_updates": 0,
+    "github_blobs_may_be_created": true,
+    "numerical_cases_executed": 0,
+    "runner_invoked": false,
+    "tests_executed": false
+  },
+  "files": [
+    {
+      "bytes": 3008,
+      "git_blob_sha1": "87b97a5dde0c1d3b758167a922b40833c0618d6f",
+      "lines": 53,
+      "path": "README.md",
+      "sha256": "e226e426461ea52a66edf7892d7446c084843fc1c9bd775e9b068b4ee74523d1"
+    },
+    {
+      "bytes": 7680,
+      "git_blob_sha1": "2250c8a023bf43d59429c62f812847ffdfe98c11",
+      "lines": 56,
+      "path": "RUNNER_SPEC.md",
+      "sha256": "82b171c23bbdbd06c4eba4b3d6e79e7ce426b93b1b18d1a2b6707c5aa25fcfa5"
+    },
+    {
+      "bytes": 1239,
+      "git_blob_sha1": "7c7341bc3c963be7b3589d1d0a39d6c8b40caf61",
+      "lines": 54,
+      "path": "RUNNER_STATIC_PARSE.json",
+      "sha256": "fd0820672e9c5d3f9b3d8480139259ca9d3b954f3bb1863eecd3704ab3bdeec4"
+    },
+    {
+      "bytes": 4065,
+      "git_blob_sha1": "d1caf2caa7530626a32ab4d81375f14526b56563",
+      "lines": 27,
+      "path": "RUNNER_STATIC_REVIEW.md",
+      "sha256": "f9c1c90b34f8d032c7745b1c5d7ab67b85905ee64e4f558931ef6c54ecd9c842"
+    },
+    {
+      "bytes": 2169,
+      "git_blob_sha1": "77f290c9741e11fbe9f8f8e12a5bfc6cd94ac1bd",
+      "lines": 64,
+      "path": "SOURCE_FREEZE.json",
+      "sha256": "1e7945fd66c0f3e7ab0bba68f7779c30b7498b7e83fef8e60786cbafb692c203"
+    },
+    {
+      "bytes": 9384,
+      "git_blob_sha1": "f7fa681b8c33db9c2f1cd2db6b4ce4ab17302503",
+      "lines": 75,
+      "path": "SPEC.md",
+      "sha256": "bb10a62139a41157892be6cc7c844ff8186b818d8f96238bf7e369d6f629ad3a"
+    },
+    {
+      "bytes": 1382,
+      "git_blob_sha1": "b02eacf8f5d6d3d292a2aaae83dce52b44e737eb",
+      "lines": 52,
+      "path": "STATIC_PARSE.json",
+      "sha256": "0da736797181c82dcf606484f3ad0c338140d18ebc1747bba72c319007527f7c"
+    },
+    {
+      "bytes": 4936,
+      "git_blob_sha1": "a00e222e70b3e1fcc51e15a92edb4ea59c97e2b6",
+      "lines": 40,
+      "path": "STATIC_REVIEW.md",
+      "sha256": "80800e836813a0b2c111b169e58374cb5609859b3a2fac42ba16dafec2147348"
+    },
+    {
+      "bytes": 19758,
+      "git_blob_sha1": "8bd79ce161bd76f5bd62211ca48575b04459af78",
+      "lines": 399,
+      "path": "run_waterfill_once.py",
+      "sha256": "309dfc8b6ffcd9b11f21c34d9316e757e7e53ccfcc8ceaf113bebd24a3a290e9"
+    },
+    {
+      "bytes": 8804,
+      "git_blob_sha1": "da70fc8beb3202d7c3534b4a010a801f0981c038",
+      "lines": 171,
+      "path": "test_waterfill_exact.py",
+      "sha256": "6172d77c810d1ce6a96b8f0c6cde71a744dd385a9a77c153ab979678f01ce573"
+    },
+    {
+      "bytes": 14365,
+      "git_blob_sha1": "c07f9f752e5990d13a8473d95215d330c61b7c4e",
+      "lines": 298,
+      "path": "verify_waterfill_exact.py",
+      "sha256": "9bc931e6da891149a832cd5022f6d91afb16706eb39e79d1f68083ba3c48e07c"
+    },
+    {
+      "bytes": 14368,
+      "git_blob_sha1": "8fb9ef5ecd54957fae50406b46b74f9756ea383d",
+      "lines": 329,
+      "path": "waterfill_exact.py",
+      "sha256": "a5ab58decd7075b787007296a1fd8abf663a15691b88c900c2ba8ed4f01bdecd"
+    },
+    {
+      "bytes": 11537,
+      "git_blob_sha1": "17a7803f0caefc2928780bfb2367f329918fd223",
+      "lines": 251,
+      "path": "waterfill_run_audit.py",
+      "sha256": "fed976e8e20edb21f581f4743854855eaf7e3d81ad523b852f6731509078d78b"
+    }
+  ],
+  "original_files_unchanged": true,
+  "original_freeze_sha256": "1e7945fd66c0f3e7ab0bba68f7779c30b7498b7e83fef8e60786cbafb692c203",
+  "runtime_limits": {
+    "address_space_bytes": 536870912,
+    "audited_calls": 20000,
+    "cpu_seconds": 120,
+    "emergency_bytes": 65536,
+    "managed_bytes": 33554432,
+    "minimum_output_free_bytes": 67108864,
+    "per_file_bytes": 16777216,
+    "single_capture_bytes": 8388608,
+    "wall_seconds": 180
+  },
+  "schema": "hepta.waterfill-once-runner-freeze.v1",
+  "test_methods": [
+    "test_01_unconstrained_zero_floor_and_tie",
+    "test_02_active_floors",
+    "test_03_probability_scaled_counts_and_zero_row",
+    "test_04_retention_after_floor_redistribution",
+    "test_05_invalid_domains_and_budget_refusals",
+    "test_06_independent_certificate_controls"
+  ],
+  "theory_source": {
+    "commit": "477a6b0c262c86f5e85c5b5bf52ac3ca3919c904",
+    "git_blob_sha1": "a425b17d91e45a7832207faa4c496a685f434b95",
+    "path": "research/pft_fbsde_hepta/shared_gaussian_field_20270102/PROBABILITY_FIELD_GLOBAL_CONVERGENCE_ZH.md",
+    "repository": "TrillionniumFoundation/hepta-papers"
+  }
+}
