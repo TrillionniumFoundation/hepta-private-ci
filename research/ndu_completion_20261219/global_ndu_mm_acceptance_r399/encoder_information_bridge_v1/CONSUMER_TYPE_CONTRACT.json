@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.encoder-information-physical-ndu.consumer-type-contract.v1",
+  "status": "TYPE_SPEC_ONLY_NO_IMPLEMENTATION",
+  "objective": {
+    "family": "global_terminal_ndu",
+    "formula": "mu-beta*delta*(sqrt(1+variance/delta)-1)",
+    "beta": "exact rational >=0",
+    "delta": "exact rational >0",
+    "support": "exact rational support_low<=support_high; shared by all physical, declared and intermediate terminal values",
+    "units": "one frozen terminal-payoff unit and cost conversion",
+    "population": "one frozen initial input/context law and conditioning convention"
+  },
+  "required_originals": {
+    "declared_problem": "whole bytes/pin, original admission, complete information partition",
+    "oracle": "whole COMPLETE global_ndu call with all policy journals, L/U/B and selected assignment",
+    "encoder_information_lift": "causal actor observations to declared information history; separate verifier tree projection",
+    "kernel_bounds": "uniform initial and each-step joint-event TV over the complete comparison class",
+    "terminal_bound": "same-physical-path uniform terminal difference and common-support evidence",
+    "costs": "typed original settled/pending/reserved/released evidence plus payoff conversion and episode/action mapping",
+    "deployment": "executable selected assignment under the same versions, actions and feasibility"
+  },
+  "binding_requirements": {
+    "tree_projection": "prefix consistent; may retain hidden analysis branches",
+    "actor_view": "causal and actually observable; must equal declared information-history readout",
+    "policy_class": "exact complete finite Pi or explicit restriction; physical larger-class loss separate",
+    "scope": "all histories reachable under comparison Pi and each relevant legal action",
+    "unknown": "preserve None and source; no conversion to zero or physical admission",
+    "calibration": "simultaneous event covering data-adaptive encoder/model/policy selection; no point estimate substitution"
+  },
+  "formulas": {
+    "K": "D+beta*D^2/2",
+    "q": "1-(1-epsilon_init)*product_t(1-epsilon_t)",
+    "C_monotone": "1 if beta*D<=1",
+    "C_general": "either 1+beta*D or 1+beta*s_delta with s_delta>=0 and s_delta^2>=delta",
+    "E": "C*epsilon_Y+K*q",
+    "selected_lower": "oracle.global_lower-E",
+    "class_upper": "oracle.global_upper+E",
+    "same_class_regret_upper": "oracle.selected_global_gap_upper+2*E",
+    "larger_class_regret_upper": "A_class+same_class_regret_upper only when A_class supplied with a valid proof",
+    "D": "support_high-support_low; never oracle.global_upper-oracle.global_lower",
+    "B": "oracle.global_upper-oracle.global_lower; equals original selected_global_gap_upper"
+  },
+  "integration": {
+    "B": "already contains original oracle numerical gap; do not add the same root width twice",
+    "prior_flags": "retain original False admission fields unchanged",
+    "result_kinds": [
+      "declared_numeric_bound",
+      "conditional_physical_bound",
+      "unresolved_physical_bridge"
+    ],
+    "physical_claims": "require actual evidence; this specification grants none",
+    "new_numerical_solver": "none",
+    "HIA": "existing arithmetic/codec semantics do not establish conditional law or paid cost"
+  },
+  "execution": {
+    "ast": 0,
+    "imports": 0,
+    "candidate_calls": 0,
+    "model_calls": 0,
+    "optimizer_calls": 0,
+    "H_calls": 0,
+    "HIA_calls": 0,
+    "Rust_calls": 0,
+    "CI_calls": 0,
+    "ordinary_ref_mutations": 0
+  },
+  "revision": {
+    "parent_source_blob": "3793b09c8e2a1d939c58a0a2479be5ac7bdb3970",
+    "change": "Disambiguate support endpoints from oracle value bounds. No new physical evidence or candidate execution."
+  }
+}
