@@ -1,0 +1,13 @@
+# 信息集一致性：首次实际结果
+
+唯一运行 ndu-information-partition-282018-r399-v1，原exec33e18f，exit0，owner accepted=true。173项原检查全部通过；额外89项只读原件核验通过。完整原START、RESULT、FINISH和双流已保存在普通Git分支的ORIGINAL_ARCHIVE.base64.json及Library ZIP。首次Library批量上传因空stderr文件被接口拒绝；空文件随后原样进入完整ZIP，无候选重放。
+
+7次构造中3次接纳、4次预期拒绝；10次oracle请求中9次返回、1次因总工作预算不足拒绝。完整求值26份策略，原候选受检算术913次，最大Fraction7位；旧solver、旧Bellman、root和模型调用均0。
+
+隐藏状态与可观察状态采用同一7节点树，仅改变信息集。隐藏问题两份合法纯策略的均值和二阶矩均1/2，固定辅助中心值15/32；可观察问题四份合法策略的最小均值0、最大均值1、最大二阶矩1，中心值31/32。第二决策节点刻意反转动作数组顺序，已核按标签一致而非按索引一致。
+
+另外三种信息结构错误（动作标签不匹配、同信息集重复访问、遗忘自身历史动作）与策略基数越界均在求值前拒绝。总工作预算拒绝保留前一次完整中心返回，未开始第二次策略枚举。
+
+这补上声明信息集的可行策略约束及精确有限oracle。当前旧contact consumer仍按fully-observed Bellman调用，尚需一个直接消费新oracle的后继接合；真实producer的观察等价、动作完备、机会核和费用来源仍未由该实验验证。枚举规模显式有界，不能据此宣称大POMDP高效或全模态模型训练完成。
+
+全原件：ZIP23574B/a6891fd069b49e2c71e0e116a62da10bd41c63b8ae493558eb7bf7fdad8cacf5；RESULT382056B/d9abd0ba112c5d5fab94e68406893f0023d7fae828ffc29acd1b05fc5e4a9ffb。新运行完整保留，不改变旧contact原RESULT/START仍缺失的记录。
