@@ -119,14 +119,20 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
         if abstain_count != 1 {
             return Err(CellExecutionError::InvalidDefinition);
         }
-        let original = Digest32::of_bytes(&bytes);
-        let Some(seal) = self.native.role_seal() else {
-            return Ok(original);
-        };
-        if original != seal.original {
-            return Err(CellExecutionError::IncompatibleBundle);
+        let mut digest = Digest32::of_bytes(&bytes);
+        if let Some(seal) = self.native.role_seal() {
+            if digest != seal.original {
+                return Err(CellExecutionError::IncompatibleBundle);
+            }
+            digest = seal.bound;
         }
-        Ok(seal.bound)
+        if let Some(seal) = self.native.auxiliary_seal() {
+            if digest != seal.original {
+                return Err(CellExecutionError::IncompatibleBundle);
+            }
+            digest = seal.bound;
+        }
+        Ok(digest)
     }
 }
 

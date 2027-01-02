@@ -85,6 +85,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         if let Some(seal) = definition.native.role_seal() {
             seal.check_scope(&scope)?;
         }
+        if let Some(seal) = definition.native.auxiliary_seal() {
+            seal.check_owner(&scope, source_frontier)?;
+        }
         if scope.cell_id != definition.cell_id
             || scope.principal_digest.is_zero()
             || source_frontier.is_zero()

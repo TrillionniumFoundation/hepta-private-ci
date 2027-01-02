@@ -150,6 +150,7 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
             return Err(CellExecutionError::ScopeMismatch);
         }
         if self.native.role_seal().is_some()
+            || self.native.auxiliary_seal().is_some()
             || !family.admits(role.role)
             || self.cell_id != role.cell_id
             || self.runtime.generation != role.generation
@@ -232,19 +233,22 @@ impl<K: CellKernelV1> CellKernelV1 for CellRoleKernelV1<K> {
     }
 }
 
-impl<K: CellKernelV1> CellDefinitionV1<CellRoleKernelV1<K>> {
+impl<K: CellKernelV1> CellDefinitionV1<K> {
     /// Join a host-verified observation artifact to the owner's committed decision.
     /// A proposal, including one that missed its delivery deadline, is insufficient.
     pub fn role_evidence_digest(
         &self,
-        owner: &impl CellStateOwnerV1<CellRoleKernelV1<K>>,
+        owner: &impl CellStateOwnerV1<K>,
         input: &CellStepInputV1,
         observation_artifact: Digest32,
     ) -> Result<Digest32, CellExecutionError> {
         if observation_artifact.is_zero() {
             return Err(CellExecutionError::InvalidInput);
         }
-        self.native.seal.check_step(
+        self.native
+            .role_seal()
+            .ok_or(CellExecutionError::InvalidDefinition)?
+            .check_step(
             input.scope.digest(),
             input.objective_digest,
             self.bundle_digest,
@@ -282,12 +286,15 @@ impl<K: CellKernelV1> CellDefinitionV1<CellRoleKernelV1<K>> {
     /// measurement and any acceptance decision remain with the external owner.
     pub fn check_role_metrics(
         &self,
-        owner: &impl CellStateOwnerV1<CellRoleKernelV1<K>>,
+        owner: &impl CellStateOwnerV1<K>,
         input: &CellStepInputV1,
         observation_artifact: Digest32,
         metrics: &CellRoleMetricReceiptV1,
     ) -> Result<Digest32, CellExecutionError> {
-        let role = self.native.role();
+        let seal = self.native
+            .role_seal()
+            .ok_or(CellExecutionError::InvalidDefinition)?;
+        let role = &seal.role;
         if metrics.cell_id != role.cell_id
             || metrics.generation != role.generation
             || metrics.proposer_id != role.owner_module
@@ -298,7 +305,7 @@ impl<K: CellKernelV1> CellDefinitionV1<CellRoleKernelV1<K>> {
             return Err(CellExecutionError::InvalidInput);
         }
         metrics
-            .content_digest(self.native.metric_profile())
+            .content_digest(&seal.profile)
             .map_err(|_| CellExecutionError::InvalidInput)
     }
 }

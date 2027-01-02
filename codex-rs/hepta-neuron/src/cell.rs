@@ -95,6 +95,12 @@ pub(crate) fn prepare_from_snapshot<K: CellKernelV1>(
     {
         return Err(CellExecutionError::IncompleteCandidates);
     }
+    if let Some(seal) = definition.native.auxiliary_seal() {
+        seal.check_input(
+            &input,
+            snapshot.checkpoint.as_ref().map_or(Digest32::ZERO, CellCheckpointV1::digest),
+        )?;
+    }
     let sequence = snapshot
         .checkpoint
         .as_ref()
@@ -236,19 +242,23 @@ pub fn decide_cell<K: CellKernelV1>(
         .ok_or(CellExecutionError::InvalidDefinition)?;
     let abstain_candidate = definition.candidates[selected].candidate_id.clone();
     if !calibrated_abstain && !over_budget {
-        // Canonical order breaks ties. The mask prevents any masked output
-        // from being selected; no positive legal signal results in abstention.
-        let mut best = 0;
-        for (index, (candidate, mask)) in definition
-            .candidates
-            .iter()
-            .zip(&input.candidates)
-            .enumerate()
-        {
-            let score = signal.activation_q24[candidate.activation_index];
-            if mask.allowed && score > best {
-                best = score;
-                selected = index;
+        if let Some(seal) = definition.native.auxiliary_seal() {
+            selected = seal.selected_index()?;
+        } else {
+            // V1 activation policy: canonical ties and no positive legal
+            // signal select Abstain. Auxiliary values use their own scale.
+            let mut best = 0;
+            for (index, (candidate, mask)) in definition
+                .candidates
+                .iter()
+                .zip(&input.candidates)
+                .enumerate()
+            {
+                let score = signal.activation_q24[candidate.activation_index];
+                if mask.allowed && score > best {
+                    best = score;
+                    selected = index;
+                }
             }
         }
     }

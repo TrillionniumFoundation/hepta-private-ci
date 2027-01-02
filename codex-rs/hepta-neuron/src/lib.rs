@@ -16,6 +16,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 mod cell;
+mod cell_auxiliary;
 mod cell_batch;
 mod cell_binding;
 mod cell_composite;
@@ -97,6 +98,10 @@ pub use cell::commit_cell_step;
 pub use cell::decide_cell;
 pub use cell::enter_cell_step;
 pub use cell::prepare_cell_step;
+pub use cell_auxiliary::CellAuxiliaryEncoderV1;
+pub use cell_auxiliary::CellAuxiliaryKernelV1;
+pub use cell_auxiliary::CellAuxiliaryValueV1;
+pub use cell_auxiliary::CellDeclaredAuxiliaryV1;
 pub use cell_batch::CellBatchQueueV1;
 pub use cell_batch::CellBatchResultV1;
 pub use cell_batch::CellMicrobatchInferenceControlPortV1;

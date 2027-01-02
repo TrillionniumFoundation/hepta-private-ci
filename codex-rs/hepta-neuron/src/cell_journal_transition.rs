@@ -20,7 +20,7 @@ pub(crate) fn validate_commit<K: CellKernelV1>(
     decided_at_micros: u64,
     committed_at_micros: u64,
 ) -> Result<K::Checkpoint, CellExecutionError> {
-    let (checkpoint, _) = spec
+    let (checkpoint, signal) = spec
         .definition
         .native
         .step(tick, snapshot.checkpoint.as_ref())
@@ -87,6 +87,9 @@ pub(crate) fn validate_commit<K: CellKernelV1>(
         .ok_or(CellExecutionError::InvalidInput)?;
     if receipt.deadline_exceeded && receipt.selected_candidate != abstain_candidate.candidate_id {
         return Err(CellExecutionError::InvalidInput);
+    }
+    if let Some(seal) = spec.definition.native.auxiliary_seal() {
+        seal.check_commit(&spec.definition, tick, &signal, receipt, deadline_micros)?;
     }
     Ok(checkpoint)
 }

@@ -28,6 +28,10 @@ pub(crate) mod sealed {
         fn role_seal(&self) -> Option<&crate::cell_role::RoleSeal> {
             None
         }
+
+        fn auxiliary_seal(&self) -> Option<&crate::cell_auxiliary::AuxiliarySeal> {
+            None
+        }
     }
     /// Marker limiting checkpoint creation to those transition implementations.
     pub trait Checkpoint {}
