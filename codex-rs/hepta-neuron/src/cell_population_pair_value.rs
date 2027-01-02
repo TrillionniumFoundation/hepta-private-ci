@@ -32,7 +32,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
             .checkpoint
             .as_ref()
             .ok_or(CellExecutionError::CommitConflict)?;
-        head.advise(checkpoint.as_phase_pair_checkpoint()?, clock_epoch, now_micros)
+        head.advise(
+            checkpoint.as_phase_pair_checkpoint()?,
+            clock_epoch,
+            now_micros,
+        )
     }
 
     /// Reacquire this owner's current state before consuming previously observed

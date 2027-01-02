@@ -14,7 +14,9 @@ fn phase_pair_population_value_pending_recovery_retains_cost_and_invalidates_old
     let old = checked(run.current_phase_pair_value(&first, &head, d("pair-clock"), START));
     let next = request("pending-value", START + 100, [0, 0], Goal::Keep);
     let ready = checked(run.prepare_deferred_step(&encoder, next.clone(), START + 100));
-    let CellDeferredPreparationV1::Ready(ready) = ready else { panic!("fresh step replayed") };
+    let CellDeferredPreparationV1::Ready(ready) = ready else {
+        panic!("fresh step replayed")
+    };
     let pending = checked(run.admit_deferred_step(*ready, START + 101));
     let pending_bytes = retained(&fixture);
     for input in [&first, &next] {
@@ -59,7 +61,8 @@ fn phase_pair_population_value_pending_recovery_retains_cost_and_invalidates_old
     assert_eq!(retained(&fixture), after_recovery);
     assert_eq!(transport.contacts(&encoder), contacts);
     save_evidence(
-        "population-value-pending-recovery", &[("population", &fixture)],
+        "population-value-pending-recovery",
+        &[("population", &fixture)],
         &format!("old={old:?}\ncurrent={current:?}\nreceipt={receipt:?}\ncontacts={contacts:?}\n"),
     );
 }
@@ -84,8 +87,16 @@ fn phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_r
     wrong_source.source_frontier = d("different-source");
     let mut wrong_scope = input.clone();
     wrong_scope.scope.run_id = id("different-run");
-    for changed in [&wrong_operation, &wrong_request, &wrong_source, &wrong_scope] {
-        assert!(run.current_phase_pair_value(changed, &head, d("pair-clock"), START).is_err());
+    for changed in [
+        &wrong_operation,
+        &wrong_request,
+        &wrong_source,
+        &wrong_scope,
+    ] {
+        assert!(
+            run.current_phase_pair_value(changed, &head, d("pair-clock"), START)
+                .is_err()
+        );
     }
     for (clock, time) in [(d("other-clock"), START), (d("pair-clock"), START + 1)] {
         assert_eq!(
@@ -96,7 +107,10 @@ fn phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_r
     let mut law: serde_json::Value = checked(serde_json::from_slice(NUMERIC));
     law["rate_bits"][0] = 2.0_f32.to_bits().into();
     let changed = pair_from(&checked(serde_json::to_vec(&law)));
-    let other_head = checked(PhasePairGateValueHeadV1::parse_numeric(VALUE, &changed.native));
+    let other_head = checked(PhasePairGateValueHeadV1::parse_numeric(
+        VALUE,
+        &changed.native,
+    ));
     assert_eq!(
         run.current_phase_pair_value(&input, &other_head, d("pair-clock"), START),
         Err(CellExecutionError::StateTransitionRejected)
@@ -112,10 +126,14 @@ fn phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_r
     assert_eq!(transport.contacts(&encoder), (1, 0, 1, 0, 0, 0));
     checked(run.reset_at_frontier(&input.scope, d("new-frontier"), /*writer_epoch*/ 2));
     let after_reset = retained(&fixture);
-    assert!(run.current_phase_pair_value(&input, &head, d("pair-clock"), START).is_err());
+    assert!(
+        run.current_phase_pair_value(&input, &head, d("pair-clock"), START)
+            .is_err()
+    );
     assert_eq!(retained(&fixture), after_reset);
     save_evidence(
-        "population-value-rejections", &[("population", &fixture)],
+        "population-value-rejections",
+        &[("population", &fixture)],
         &format!("original={original:?}\noriginal_snapshot={snapshot:?}\n"),
     );
 }
@@ -139,7 +157,9 @@ impl AnchorWitnessStore for ReadFaultWitness {
     }
 
     fn compare_and_swap(
-        &mut self, expected: Option<JournalAnchor>, next: JournalAnchor,
+        &mut self,
+        expected: Option<JournalAnchor>,
+        next: JournalAnchor,
     ) -> Result<(), WitnessStoreError> {
         self.original.compare_and_swap(expected, next)
     }
@@ -149,9 +169,15 @@ impl AnchorWitnessStore for ReadFaultWitness {
 fn phase_pair_population_value_checks_current_independent_witness_on_every_read() {
     let fixture = Fixture::new();
     let mode = Rc::new(Cell::new(/*value*/ 0));
-    let witness = ReadFaultWitness { original: fixture.witness(), mode: Rc::clone(&mode) };
+    let witness = ReadFaultWitness {
+        original: fixture.witness(),
+        mode: Rc::clone(&mode),
+    };
     let mut run = checked(CellPopulationRunV1::open_with_kernel(
-        fixture.file(JOURNAL), witness, table(), /*max_records*/ 64,
+        fixture.file(JOURNAL),
+        witness,
+        table(),
+        /*max_records*/ 64,
     ));
     let encoder = MixedEncoder::new();
     let mut transport = MixedTransport::new();
@@ -169,14 +195,25 @@ fn phase_pair_population_value_checks_current_independent_witness_on_every_read(
             run.current_phase_pair_value(&input, &head, d("pair-clock"), START),
             Err(expected)
         );
-        assert!(run.revalidate_current_phase_pair_value(
-            &input, &head, &original, d("pair-clock"), START,
-        ).is_err());
+        assert!(
+            run.revalidate_current_phase_pair_value(
+                &input,
+                &head,
+                &original,
+                d("pair-clock"),
+                START,
+            )
+            .is_err()
+        );
         assert_eq!(retained(&fixture), before);
     }
     mode.set(/*value*/ 0);
     checked(run.revalidate_current_phase_pair_value(
-        &input, &head, &original, d("pair-clock"), START,
+        &input,
+        &head,
+        &original,
+        d("pair-clock"),
+        START,
     ));
     assert_eq!(retained(&fixture), before);
     assert_eq!(transport.contacts(&encoder), (1, 0, 1, 0, 0, 0));

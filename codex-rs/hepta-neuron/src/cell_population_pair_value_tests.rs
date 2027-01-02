@@ -12,12 +12,18 @@ mod recovery;
 
 fn open_run(fixture: &Fixture) -> Run {
     checked(Run::open_with_kernel(
-        fixture.file(JOURNAL), fixture.witness(), table(), /*max_records*/ 64,
+        fixture.file(JOURNAL),
+        fixture.witness(),
+        table(),
+        /*max_records*/ 64,
     ))
 }
 
 fn value_head() -> PhasePairGateValueHeadV1 {
-    checked(PhasePairGateValueHeadV1::parse_numeric(VALUE, &pair().native))
+    checked(PhasePairGateValueHeadV1::parse_numeric(
+        VALUE,
+        &pair().native,
+    ))
 }
 
 #[test]
@@ -43,7 +49,11 @@ fn phase_pair_population_value_reads_original_commit_peer_progress_and_cold_reop
     assert_eq!(advice.checkpoint_digest, receipt.checkpoint_after);
     let before_reads = retained(&fixture);
     checked(run.revalidate_current_phase_pair_value(
-        &first, &head, &advice, d("pair-clock"), START,
+        &first,
+        &head,
+        &advice,
+        d("pair-clock"),
+        START,
     ));
     assert_eq!(retained(&fixture), before_reads);
 
@@ -68,13 +78,18 @@ fn phase_pair_population_value_reads_original_commit_peer_progress_and_cold_reop
         receipt
     );
     checked(run.revalidate_current_phase_pair_value(
-        &first, &head, &advice, d("pair-clock"), START,
+        &first,
+        &head,
+        &advice,
+        d("pair-clock"),
+        START,
     ));
     assert_eq!(retained(&fixture), before_reopen);
     assert_eq!(transport.contacts(&encoder), contacts);
     assert_eq!(contacts, (1, 1, 1, 1, 0, 0));
     save_evidence(
-        "population-value-reopen", &[("population", &fixture)],
+        "population-value-reopen",
+        &[("population", &fixture)],
         &format!("receipt={receipt:?}\nadvice={advice:?}\ncontacts={contacts:?}\n"),
     );
 }
@@ -87,20 +102,25 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
         value.cell_id = id("other-pair");
         value
     }];
-    let table = scopes.iter().map(|scope| {
-        let mut definition = pair().into_mixed();
-        definition.cell_id = scope.cell_id.clone();
-        let (mut role, metrics) = super::super::super::roles::describe(
-            &definition, CellRoleV1::Value,
-        );
-        role.scope_digest = scope.digest();
-        partition(
-            checked(definition.bind_role(CellFamilyV1::Control, scope, role, metrics)),
-            scope.clone(),
-        )
-    }).collect();
+    let table = scopes
+        .iter()
+        .map(|scope| {
+            let mut definition = pair().into_mixed();
+            definition.cell_id = scope.cell_id.clone();
+            let (mut role, metrics) =
+                super::super::super::roles::describe(&definition, CellRoleV1::Value);
+            role.scope_digest = scope.digest();
+            partition(
+                checked(definition.bind_role(CellFamilyV1::Control, scope, role, metrics)),
+                scope.clone(),
+            )
+        })
+        .collect();
     let mut run = checked(CellPopulationRunV1::open_with_kernel(
-        fixture.file(JOURNAL), fixture.witness(), table, /*max_records*/ 64,
+        fixture.file(JOURNAL),
+        fixture.witness(),
+        table,
+        /*max_records*/ 64,
     ));
     let encoder = MixedEncoder::new();
     let mut transport = MixedTransport::new();
@@ -111,7 +131,10 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
         let mut input = request("same-operation-label", START, [2, 2], Goal::Keep);
         input.scope = scope;
         let receipt = checked(run.step(
-            &CellRoleEncoderV1(&encoder), &mut transport, input.clone(), || START,
+            &CellRoleEncoderV1(&encoder),
+            &mut transport,
+            input.clone(),
+            || START,
         ));
         assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
         assert_eq!(
@@ -119,21 +142,35 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
             Some((CellFamilyV1::Control, CellRoleV1::Value))
         );
         observed.push(checked(run.current_phase_pair_value(
-            &input, &head, d("pair-clock"), START,
+            &input,
+            &head,
+            d("pair-clock"),
+            START,
         )));
         inputs.push(input);
     }
     assert_eq!(observed[0].head_digest, observed[1].head_digest);
-    assert_eq!(observed[0].expected_net_value_bits, observed[1].expected_net_value_bits);
+    assert_eq!(
+        observed[0].expected_net_value_bits,
+        observed[1].expected_net_value_bits
+    );
     assert_ne!(observed[0].checkpoint_digest, observed[1].checkpoint_digest);
     let retained_before = retained(&fixture);
     for index in 0..2 {
         checked(run.revalidate_current_phase_pair_value(
-            &inputs[index], &head, &observed[index], d("pair-clock"), START,
+            &inputs[index],
+            &head,
+            &observed[index],
+            d("pair-clock"),
+            START,
         ));
         assert_eq!(
             run.revalidate_current_phase_pair_value(
-                &inputs[index], &head, &observed[1 - index], d("pair-clock"), START,
+                &inputs[index],
+                &head,
+                &observed[1 - index],
+                d("pair-clock"),
+                START,
             ),
             Err(CellExecutionError::StateTransitionRejected)
         );
@@ -141,7 +178,8 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
     assert_eq!(retained(&fixture), retained_before);
     assert_eq!(transport.contacts(&encoder), (2, 0, 2, 0, 0, 0));
     save_evidence(
-        "population-value-role-contexts", &[("population", &fixture)],
+        "population-value-role-contexts",
+        &[("population", &fixture)],
         &format!("inputs={inputs:?}\nadvice={observed:?}\n"),
     );
 }

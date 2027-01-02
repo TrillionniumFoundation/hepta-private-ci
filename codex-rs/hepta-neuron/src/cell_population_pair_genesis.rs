@@ -12,9 +12,15 @@ fn versions(
     if specs.len() != 2 {
         return Err(CellExecutionError::CapacityExceeded);
     }
-    specs.iter().map(|spec| {
-        Ok((spec.scope.cell_id.clone(), spec.definition.semantic_digest()?))
-    }).collect()
+    specs
+        .iter()
+        .map(|spec| {
+            Ok((
+                spec.scope.cell_id.clone(),
+                spec.definition.semantic_digest()?,
+            ))
+        })
+        .collect()
 }
 
 impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
@@ -31,7 +37,11 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
     ) -> Result<CellPhasePairCloneGenesisV1, CellExecutionError> {
         self.partition_index(scope)?;
         self.journal.prepare_phase_pair_clone_genesis(
-            scope, source_operation, source_request_digest, clone_operation, targets,
+            scope,
+            source_operation,
+            source_request_digest,
+            clone_operation,
+            targets,
         )
     }
 
@@ -47,9 +57,16 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
         let specs = genesis.targets.clone();
         let versions = versions(&specs)?;
         let journal = CellOwnerJournalV1::open_with_phase_pair_clone_genesis(
-            file, witness, genesis, max_records,
+            file,
+            witness,
+            genesis,
+            max_records,
         )?;
-        Ok(Self { specs, versions, journal })
+        Ok(Self {
+            specs,
+            versions,
+            journal,
+        })
     }
 
     /// Reopen retained child bytes using the host's exact original source,
@@ -65,9 +82,18 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
     ) -> Result<Self, CellExecutionError> {
         let versions = versions(&specs)?;
         let journal = CellOwnerJournalV1::reopen_with_phase_pair_clone_genesis(
-            file, witness, source, specs.clone(), identity, max_records,
+            file,
+            witness,
+            source,
+            specs.clone(),
+            identity,
+            max_records,
         )?;
-        Ok(Self { specs, versions, journal })
+        Ok(Self {
+            specs,
+            versions,
+            journal,
+        })
     }
 
     /// Read lineage at this owner's current independent witness. This is neither
