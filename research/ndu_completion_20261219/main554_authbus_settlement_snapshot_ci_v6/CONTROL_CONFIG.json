@@ -1,0 +1,358 @@
+{
+  "schema": "hepta.main554.plasticity-identity.ci-control.v1",
+  "status": "SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_branch": "research/ndu-production-binding-282018-r399-v1",
+  "branch_binding": "Exact root-selected isolated main554 branch; stage sources first, then one separate marker-only commit.",
+  "workflow_path": ".github/workflows/main554-authbus-settlement-snapshot-282018-v6.yml",
+  "source_directory": "research/ndu_completion_20261219/main554_authbus_settlement_snapshot_ci_v6",
+  "base_commit": "554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1",
+  "patch_packet_blob": "d26fa8e034849c65fcfdf916e9fab9cdbd5a1efd",
+  "changes": [
+    {
+      "path": "codex-rs/hepta-authbus/src/lib.rs",
+      "before_absent": false,
+      "before_git_blob": "e574cd82221e19136ac0a7c856f259ce1a9818a2",
+      "before": {
+        "bytes": 7498,
+        "sha256": "136295858dcaaedc2848cf4a1c326dcad827de18107d615b43ec9177fdcb81ee"
+      },
+      "after": {
+        "bytes": 7581,
+        "sha256": "ab36166d338ea20f86a48e1f789c459d8e8cfe2f47185c48ef52194933563386"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/host.rs",
+      "before_absent": false,
+      "before_git_blob": "c96f938bead77cf092b78d04ac2557bc61d727ca",
+      "before": {
+        "bytes": 20058,
+        "sha256": "ffce3893c17130ba3a73858f3c79f6a9e07fe7fca07238ae23a7bbd3658812a9"
+      },
+      "after": {
+        "bytes": 20586,
+        "sha256": "cce7e4fc29f93aa6280ea3a259667eb20dc049cd20f86c6843b36929096ea062"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota_store.rs",
+      "before_absent": false,
+      "before_git_blob": "309810d2818c725d087c19a01a2c654a58e25212",
+      "before": {
+        "bytes": 23277,
+        "sha256": "ae13d86ff49431b21b9ed1d1177422bfe2feb7d0700f8737f459c753af1de84c"
+      },
+      "after": {
+        "bytes": 23288,
+        "sha256": "674ca5d71c0ec89df160b78aaf05d4cb7102348ed1d1c34234de81675ab19c84"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_store_tests.rs",
+      "before_absent": false,
+      "before_git_blob": "9aad38745dfd4d0359a32245d9321afbfacdb078",
+      "before": {
+        "bytes": 14273,
+        "sha256": "81edd82f80f71d270c08e5076dabe22a9c6d44326e02868b8afe36e2baeb5ecf"
+      },
+      "after": {
+        "bytes": 14335,
+        "sha256": "ed44ce54bd69f2e0ed9cc7d4e66a7f73620292e115f0744f705909815bdc6c5c"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_snapshot.rs",
+      "before_absent": true,
+      "before_git_blob": null,
+      "before": null,
+      "after": {
+        "bytes": 2815,
+        "sha256": "ac74240bcc34d871f3851775574e00a3f14d9f8c84f1f8aecbf281eefa1e3459"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_snapshot_tests.rs",
+      "before_absent": true,
+      "before_git_blob": null,
+      "before": null,
+      "after": {
+        "bytes": 12235,
+        "sha256": "f1119c9c4987eb13542504032c349bf04345a6e2b72212f2ddba0b747bc282a1"
+      }
+    }
+  ],
+  "build_inputs": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "path": "justfile",
+      "git_blob": "619dd8663edee70e2511edbaddcee80ebd811145",
+      "bytes": 8121,
+      "sha256": "8f0566b32f7c54bbc1bc6ce9ed777da277e33d9031ae6a5f4ef2f35db99162ed"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "git_blob": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b",
+      "bytes": 423057,
+      "sha256": "4eb8cbb2839eca79d043e7d7b283115122a491fb25f1d13fbff915a2ff9b3b39"
+    },
+    {
+      "path": "codex-rs/.cargo/config.toml",
+      "git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "git_blob": "96ebcbadd2172c31acd047ed8c2b092ffb4c8b79",
+      "bytes": 11537,
+      "sha256": "d838335233a82d54289e0b4183d3b67a5ce0821afcb727ccec043a61121b98a9"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "d6c66d5de62b45279bd88ba1f58b4fcdf6e7ef9d",
+      "bytes": 15229,
+      "sha256": "5efad4a09c28a097698fc30bf53cb798e47ac3a7fa2739b265602536dfc804aa"
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "5970d2055dd4f75fd62d1384b97746afa8cf3675",
+      "bytes": 52579,
+      "sha256": "bbb4bc571908f561fd51da92ba431464848e195e15bd6fdfd7e25087aa61596e"
+    },
+    {
+      "path": ".github/workflows/hepta-artifact-storage.yml",
+      "git_blob": "b6e05d76c3ee4b5e94994937bef77278bb6a1c22",
+      "bytes": 2706,
+      "sha256": "8ed36d944999cc62e3923d93c66b11f8f3611f138aea047a9b54838f26c1711b"
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "git_blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "bytes": 12377,
+      "sha256": "9fb6bc4376b6771ab098e8a1751c4aa26a7e6a0961eb298a1372a5f8d775b910"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "git_blob": "0bab9bc08e49f2a2b8f594c16fb49f1a8669a51f",
+      "bytes": 1148,
+      "sha256": "21df34acf42166b7d651fe6b7b90833e305fbdf97804067f62d1f070e30a5c00"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "git_blob": "6c995a6197032575551e2941ae4427999cdb6240",
+      "bytes": 25082,
+      "sha256": "64ab7967b43b669b8790ab3fa93b9df362dba93acd2ebce1ff499988c1bd6655"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/Cargo.toml",
+      "git_blob": "8d9e5d2ff96a9ebc936ac036e5786ac9501f4bd3",
+      "bytes": 932,
+      "sha256": "ef7611a58cec51d2c6ad82cb2b5955b90d2a0cec2d8ae42f2280c8bb51684c20"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/Cargo.toml",
+      "git_blob": "957e84031c6b995778935d59144dfec6422f31e3",
+      "bytes": 1230,
+      "sha256": "0006076597a8a537fae338d01c01ed7f8171c41eda91c4129d375a80954dbd86"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/Cargo.toml",
+      "git_blob": "deeda5bb1c539ae9cea9f1205061c01c4fab66c0",
+      "bytes": 1195,
+      "sha256": "46b157d338e37cc6a40e9cc4384e1e91d08999626dd04e2d33e655505d63f7e6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "git_blob": "4b1d02171ffcd48c99dbbdef922710ea1884f91f",
+      "bytes": 1153,
+      "sha256": "444e3b738bd42395d03f16349d98a09d6ab98d4e87e7622620b5463ab489805f"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "git_blob": "3950f02ac7451ba56c3a867de0884f6c56e7123b",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "git_blob": "0cab45e0945b4c80c13b4254f70145955369b866",
+      "bytes": 898,
+      "sha256": "71ad698e4842e31eb73ca822f9049a9d6d9c9036248e750e53d1a5e6adad1678"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "git_blob": "1505da9e0c55612627997a47585de7e13a05ffec",
+      "bytes": 1224,
+      "sha256": "2120eafdbcc6ffd08e5da3de0834b6db99d26e0290d677b7c5479888490e3874"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "git_blob": "62d6ca4e6c45ba40849093031affea9e603788e2",
+      "bytes": 2138,
+      "sha256": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/Cargo.toml",
+      "git_blob": "5e417987284a04fb795a337c3e70d8530a193b9d",
+      "bytes": 492,
+      "sha256": "66a7c2e9432c53666d04699f051c847a32be62c7534471c706fbcc1c688efd02"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "git_blob": "5b90e8a28ae265ac992b4a37594ca8262f799f96",
+      "bytes": 1569,
+      "sha256": "b2ddd1a516607f59651014a2c3d8a8a286a34714c1a88c6c806b8353213cb553"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/Cargo.toml",
+      "git_blob": "3ffb3a988f3feb92cfa1a6dbb22aec0af11b5ead",
+      "bytes": 994,
+      "sha256": "41d880bdae8e6fe7443297049b82adfcc770e33d47776d1705d252321ae96165"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob": "30919b0fc7bfda31e1cc5b1a7d937cfa4f4fb63c",
+      "bytes": 6668,
+      "sha256": "c945c41adc593b9f35f0d8110bf588563dcefd82b05f2c5e1e15e7c3aec6e8b7"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "git_blob": "5ab68056ee52cf8ad7f6e2e872c21c9e7e3a1737",
+      "bytes": 2929,
+      "sha256": "cf85139e0168500e66eaecf876b959a2d17f60886dc18bf367f9f2e65051334c"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/Cargo.toml",
+      "git_blob": "5b14273ea4ff6ff2e71dda151560ae6ba7f90dba",
+      "bytes": 724,
+      "sha256": "e9519193bdc938523023a66cd9776d78f1be7a13d493e3c1204765a1adc2a8a5"
+    }
+  ],
+  "phases": [
+    {
+      "name": "TEST",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-authbus"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "FIX",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-authbus"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "name": "FMT",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 120
+    }
+  ],
+  "limits": {
+    "work_wall_seconds": 2400,
+    "command_memory_as_bytes": 8589934592,
+    "disk_free_floor_bytes": 17179869184,
+    "stream_bytes_total": 33554432,
+    "evidence_bytes_total": 67108864,
+    "final_reserve_bytes": 2097152,
+    "cleanup_seconds": 5,
+    "final_retention_grace_seconds": 30
+  },
+  "tool_versions": {
+    "rust": "1.96.0",
+    "just": "1.51.0",
+    "nextest": "0.9.103"
+  },
+  "observations": {
+    "first_failure_and_framework_retry": "The original nextest retries=1 stays unchanged; no whole-command retry.",
+    "stdout_stderr_scope": "Complete outer CLI stdout/stderr, plus original JUnit when produced. The original formatter/nextest may not expose every internal successful child stream; do not claim otherwise.",
+    "format_scope": "Original formatter; actual retained BEFORE_FMT changed Rust paths including declared additions and normal FIX effects. No --all. Complete extra Git-baseline/physical-after bytes and complete diffs are retained.",
+    "memory_scope": "RLIMIT_AS is per child process, not aggregate cgroup memory; real runner memory and command termination are recorded.",
+    "once_scope": "One marker creation commit whose only changed path is the exact marker and whose sole parent equals marker.source_commit; marker absent in that parent; run_attempt=1. No workflow rerun or automatic resubmission.",
+    "new_file_scope": "Fixed base Git ls-tree must return no entries for the two declared new AuthBus paths; filesystem absence is separately observed with named real directory ancestry. O_EXCL creates each actual target; staged A/AM is admitted only for those paths. Sampled path identity checks do not claim an adversarial filesystem transaction."
+  },
+  "marker_path": "research/ndu_completion_20261219/main554_authbus_settlement_snapshot_ci_v6/LAUNCH_282018_v6.json",
+  "operation_id": "ndu-main554-authbus-settlement-snapshot-testfixfmt-282018-v6",
+  "helpers": [
+    {
+      "name": "validation_io.py",
+      "pin": {
+        "bytes": 9696,
+        "sha256": "d260a8dfd4913cb798d7d6bdf085ad4a8b2551a6231d6c83a1b5780876f61363"
+      }
+    },
+    {
+      "name": "validation_process.py",
+      "pin": {
+        "bytes": 15354,
+        "sha256": "5d3db5482045e3bdc2499c297f109176acd929b2a2669ec59c2952c779faebf5"
+      }
+    },
+    {
+      "name": "validation_effects.py",
+      "pin": {
+        "bytes": 11661,
+        "sha256": "0701b6cc267d69995ac253a8b1bf948df5a16dd007662879d0b6d9003cd0a377"
+      }
+    }
+  ],
+  "revision": {
+    "identity": "v6_explicit_macro_import_after_actual_compilation_failure",
+    "reviewed_control_source_blob": "a042af35048e80d077b9d44accec849a3c3ced28",
+    "reviewed_scope_checkpoint_blob": "647d268f5473c4f5c5ddf0505e99bd21c56d128a",
+    "reviewed_scope_peer_blob": "f1b1575e4973bd0f6faaf76af6f08577f4e266ed",
+    "reviewed_final_peer_blob": "924a8ceb3a659f8ca2a0b1cc2cd9894aeb507c04",
+    "production_source_blob": "d26fa8e034849c65fcfdf916e9fab9cdbd5a1efd",
+    "production_source_peer_blob": "f7550c357c30cd2ec4fd615c2446e8e85f643ce2",
+    "prior_v3_run": 53277051667,
+    "prior_v3_job": 164990857742,
+    "prior_v3_status_at_root_observation": "Completed failure: original missing fixture/binary prerequisites. Separate V5 remains independent.",
+    "normal_nextest_retries": 1,
+    "control_code_changes": "RUN_VALIDATION and all three helper bytes are unchanged from reviewed V4.",
+    "build_guard_delta": "All 26 prior fixed build-input guards are retained; the unchanged AuthBus Cargo.toml is added as guard 27. This is not a claim that these 27 files enumerate all transitive build inputs.",
+    "scope": "Same full main554 baseline and six AuthBus postimages, with one reviewed test import correction; same normal TEST/FIX/FMT, retries and all resource limits.",
+    "prior_v4_run": 53280778253,
+    "prior_v4_job": 165002768699,
+    "prior_v4_state": "Completed failure, TEST compilation exit101 with 27 E0659 assert_eq diagnostics; no test case ran; FIX/FMT not entered.",
+    "new_source_delta": "One explicit use pretty_assertions::assert_eq import. Five original fixtures and all assertion expressions unchanged."
+  },
+  "postprocess": {
+    "fix_tracked_rust_prefix": "codex-rs/hepta-authbus/",
+    "catalog_entries_max": 4096,
+    "extra_files_max": 128,
+    "extra_bytes_per_snapshot_max": 8388608,
+    "scope": "Additional files must be fixed-base tracked regular .rs files in the normal FIX package. FMT is restricted to its actual BEFORE_FMT dirty paths. No deletion, extra creation, mode changes, staged-patch drift, HEAD drift, or build-input drift.",
+    "before_scope": "Full extra before bytes are Git objects from base_commit read after FIX and are explicitly not pre-FIX physical-file observations.",
+    "stdin_scope": "At most 65536 bytes, fully retained and verified, reopened O_RDONLY|O_NOFOLLOW at zero offset. No PIPE writer; complete cat-file framing and final output exhaustion must match."
+  }
+}
