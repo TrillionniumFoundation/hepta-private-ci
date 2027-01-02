@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.calculator032.management-recovery-targeted-replay-regression.v1",
+  "passed": true,
+  "positive_checks": 9,
+  "expected_refusals": 18,
+  "checks": [
+    "missing-both-builds-read-count-zero",
+    "missing-getter-build-read-count-zero",
+    "actual-guard-full-private-bracket-replay",
+    "actual-guard-archived-active-absence-replay",
+    "nine-original-reads-replay-live-pair",
+    "nine-original-reads-replay-absent-pair",
+    "physical-state-and-unrelated-tasks-preserved",
+    "getter-stage-short-commands-single-exclusive-directory",
+    "complete-getter-stage-raw-command-proof"
+  ],
+  "refusals": [
+    "missing-both-builds-refuses",
+    "missing-getter-build-refuses",
+    "foreign-user10-marker-rejected",
+    "real-control-parser-rejects-running",
+    "duplicate-control-json-rejected",
+    "actual-service-parser-rejects-model-service",
+    "scoped-users-parser-rejects-changed-uid",
+    "wrong-wireless-selector-rejected",
+    "missing-last-marker-command-rejected",
+    "reordered-domain-command-rejected",
+    "service-summary-not-from-raw-rejected",
+    "management-read-deadline-extension-rejected",
+    "physical-summary-cannot-replace-seven-raw-reads",
+    "census-argv-extra-command-rejected",
+    "wrong-raw-role-rejected",
+    "physical-user-activity-change-not-equal",
+    "getter-stage-final-hash-required",
+    "getter-stage-no-existing-dir-fallback"
+  ],
+  "source": {
+    "path": "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/source-r2/calculator032_emergency_candidate.py",
+    "bytes": 53320,
+    "sha256": "651717db6c27fb112cafc8994e0ce305e95d39c7d700cce9603ebe1bb3bf5c5f"
+  },
+  "frozen_guard": {
+    "path": "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/frozen-actual032/CURRENT_DOMAIN_GUARD.py",
+    "bytes": 29368,
+    "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+  },
+  "fixtures": "SIMULATED_HOST_READS_NOT_PHONE_AUTHORITY",
+  "synthetic_journal_digest_only_during_fixture": true,
+  "production_build_pins_bound": false,
+  "phone_calls": 0,
+  "adb_calls": 0,
+  "h_calls": 0,
+  "native_executed": false,
+  "getter_executed": false,
+  "arm_build_status": "UNKNOWN",
+  "getter_dex_build_status": "UNKNOWN",
+  "phone_qualified": false
+}

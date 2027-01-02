@@ -1,0 +1,2729 @@
+{
+  "schema": "hepta.hia-r4-local-scalar-qualification.v1",
+  "passed": true,
+  "identity": "new-r4-execution-not-reconstructed-r3",
+  "phone_calls": 0,
+  "android_execution": false,
+  "native_elf_execution": false,
+  "actual032_adapter_compiled": false,
+  "actual_main_activity_callsite_patched": false,
+  "product_consumer_executed": false,
+  "commands": [
+    {
+      "label": "compile-A",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-A.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-A.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-A-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-A-0.stdout",
+        "bytes": 338,
+        "sha256": "bfece817c6f6e2214e6df72a9d228fb25f2f2ec39be0d5e0b540032bdb993c79"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-A-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-A-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-A-1.stdout",
+        "bytes": 339,
+        "sha256": "e19e63e78787ee9dd621f7ec568cfc6dace34986f06d9683134b2a7aa00b6797"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-A-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-B",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-B.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-B.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-B-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-B-0.stdout",
+        "bytes": 339,
+        "sha256": "1d28ddb9b2faef6d9652af338229e86d0fb351c9ea627081fccdc2bedc3eb663"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-B-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-C",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/C/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/C/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-C.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-C.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-C-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/C/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/C/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-C-0.stdout",
+        "bytes": 338,
+        "sha256": "c68b7f60cb55652cb7ec85c329b7e8a94ab93cb7883e7c18d0dbfb2d6c624219"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-C-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-arithmetic_u8",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-arithmetic_u8.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-arithmetic_u8.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u8-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-0.stdout",
+        "bytes": 324,
+        "sha256": "90a8d1584e8fa0390de1d372805e468b6c9fd695d4034b572a0126169f6afb2d"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u8-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/core.json",
+        "-",
+        "-",
+        "255",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-1.stdout",
+        "bytes": 324,
+        "sha256": "d1082c13449abfd6d9bd8d5b52b63ebce09ab7047dc7940e901c0c8dd1070451"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u8-2",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/core.json",
+        "-",
+        "-",
+        "255",
+        "255"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-2.stdout",
+        "bytes": 324,
+        "sha256": "d1082c13449abfd6d9bd8d5b52b63ebce09ab7047dc7940e901c0c8dd1070451"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u8-3",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/core.json",
+        "-",
+        "-",
+        "128",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-3.stdout",
+        "bytes": 324,
+        "sha256": "1b63e5661678ee389b432b03ef7ec872df5faaf2069930fdf4af15d870675a33"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u8-3.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-arithmetic_u32",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-arithmetic_u32.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-arithmetic_u32.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u32-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-0.stdout",
+        "bytes": 325,
+        "sha256": "ca8877bc0bb1ef43292c2b96b5d4b49ff98985d1fcc504e7cc2444ee3b22446d"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u32-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/core.json",
+        "-",
+        "-",
+        "4294967295",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-1.stdout",
+        "bytes": 325,
+        "sha256": "5a1619ca6918ca0b54ffa0bc626184abe2b07587847af107de66da2070d851a6"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u32-2",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/core.json",
+        "-",
+        "-",
+        "4294967295",
+        "4294967295"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-2.stdout",
+        "bytes": 325,
+        "sha256": "5a1619ca6918ca0b54ffa0bc626184abe2b07587847af107de66da2070d851a6"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u32-3",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/core.json",
+        "-",
+        "-",
+        "2147483648",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-3.stdout",
+        "bytes": 325,
+        "sha256": "d4843f4c4d2f7e807e9cf4b0e1b5bcb14b60f855b65ba9fbd2d97447a9ed0ec9"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u32-3.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-arithmetic_u64",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-arithmetic_u64.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-arithmetic_u64.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u64-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-0.stdout",
+        "bytes": 325,
+        "sha256": "97e3ff209d0f68d8d674fea52c5ae59bb37df16d3c88454ed5b712b96b561995"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u64-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/core.json",
+        "-",
+        "-",
+        "18446744073709551615",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-1.stdout",
+        "bytes": 325,
+        "sha256": "047a1634322392efcd9a7fc5c92d9332e6643c2b9ac239d2221e14ce3db5d54a"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u64-2",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/core.json",
+        "-",
+        "-",
+        "18446744073709551615",
+        "18446744073709551615"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-2.stdout",
+        "bytes": 325,
+        "sha256": "047a1634322392efcd9a7fc5c92d9332e6643c2b9ac239d2221e14ce3db5d54a"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-arithmetic_u64-3",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/core.json",
+        "-",
+        "-",
+        "9223372036854775808",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-3.stdout",
+        "bytes": 325,
+        "sha256": "44da578b09174b23b7d3e027a075752b0e396e8172a6300d0d450a10c44c99f9"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-arithmetic_u64-3.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-zero_args",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/zero_args/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/zero_args/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-zero_args.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-zero_args.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-zero_args-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/zero_args/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/zero_args/prepared/core.json",
+        "-",
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-zero_args-0.stdout",
+        "bytes": 325,
+        "sha256": "6b99698c982fcd10d3ba860882c2508c540e78b31e1b66fd2bd1f682466ba1c1"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-zero_args-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-six_args",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-six_args.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-six_args.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-six_args-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "18446744073709551615"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-six_args-0.stdout",
+        "bytes": 344,
+        "sha256": "ac4cc0643cc7b119c3db7c027bb22b24582a2a6ea157a8ec9abb1250f8bdb333"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-six_args-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-max64_ops",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/max64_ops/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/max64_ops/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-max64_ops.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-max64_ops.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-max64_ops-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/max64_ops/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/max64_ops/prepared/core.json",
+        "-",
+        "-",
+        "255"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-max64_ops-0.stdout",
+        "bytes": 326,
+        "sha256": "20fe6232c41f26346c0088b3992db676b698cddecfe19157583e99dc6c60ea6d"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-max64_ops-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-ordered_subtraction",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-ordered_subtraction.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-ordered_subtraction.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-ordered_subtraction-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/core.json",
+        "-",
+        "-",
+        "7",
+        "100"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-ordered_subtraction-0.stdout",
+        "bytes": 326,
+        "sha256": "1b323f6b51a5ed16b56161662bde9ea85525a626251999c4a2f171400a8545a3"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-ordered_subtraction-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-ordered_subtraction-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/core.json",
+        "-",
+        "-",
+        "4294967295",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-ordered_subtraction-1.stdout",
+        "bytes": 325,
+        "sha256": "5306f959f46baa8adcfb4015a479a16eb159b048d15d59ef0cccbd425f435651"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-ordered_subtraction-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-ordered_subtraction-2",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "4294967295"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-ordered_subtraction-2.stdout",
+        "bytes": 334,
+        "sha256": "98c49e57aea4e0b39de46fc77e397e1dcc1aefc00075c6eef2364190da22dacc"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-ordered_subtraction-2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-return_early",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-return_early.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-return_early.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-return_early-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/prepared/core.json",
+        "-",
+        "-",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-return_early-0.stdout",
+        "bytes": 344,
+        "sha256": "06bf188a3920e29a673f0e6aeea2342fd8c4182b7ca096e494d3ff1ab9655d81"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-return_early-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-return_early-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/prepared/core.json",
+        "-",
+        "-",
+        "18446744073709551615"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-return_early-1.stdout",
+        "bytes": 325,
+        "sha256": "1819316c81a25445d5fce98dee8706afaafb025b04fcb43b2912d5a18c8c8934"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-return_early-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile-mixed_parameters",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-d",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/classes",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/prepared/HiaCompiledScalar.java"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-mixed_parameters.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/compile-mixed_parameters.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-mixed_parameters-0",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/prepared/core.json",
+        "-",
+        "-",
+        "255",
+        "4294967295",
+        "5",
+        "1",
+        "7",
+        "8"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-mixed_parameters-0.stdout",
+        "bytes": 325,
+        "sha256": "1b178e5e57bfccd2919a1a904c2665f75c75d1755d24dfb42a3b38db3ddcb943"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-mixed_parameters-0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "execute-mixed_parameters-1",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "0",
+        "18446744073709551615",
+        "255",
+        "4294967295",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-mixed_parameters-1.stdout",
+        "bytes": 325,
+        "sha256": "49b9ba020b75808da8d00693c87c296b8ae38cde322b1acd3dad91a1c814c365"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/execute-mixed_parameters-1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-standard-ceiling",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/prepared/core.json",
+        "standard_5m_20r",
+        "-",
+        "0"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-standard-ceiling.stdout",
+        "bytes": 275,
+        "sha256": "c04104695b8a6a1725bf2875841830e1d4f38430350fd7cdc198738bcb8a5bbc"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-standard-ceiling.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-return-two",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "2"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-return-two.stdout",
+        "bytes": 275,
+        "sha256": "c04104695b8a6a1725bf2875841830e1d4f38430350fd7cdc198738bcb8a5bbc"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-return-two.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-negative",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "-1"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-negative.stdout",
+        "bytes": 243,
+        "sha256": "16a3d74281b35cd8729917e4efec43e93aad596283d78eea62be34e00823f6e4"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-negative.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-u8-overflow",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/core.json",
+        "-",
+        "-",
+        "256",
+        "0"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-u8-overflow.stdout",
+        "bytes": 227,
+        "sha256": "412394ae3dbc325f9d2cdaa8f83453573f908132d1e57c817621bb7ffff59b1e"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-u8-overflow.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-u32-overflow",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "4294967296"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-u32-overflow.stdout",
+        "bytes": 227,
+        "sha256": "412394ae3dbc325f9d2cdaa8f83453573f908132d1e57c817621bb7ffff59b1e"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-u32-overflow.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-leading-zero",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "00"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-leading-zero.stdout",
+        "bytes": 243,
+        "sha256": "16a3d74281b35cd8729917e4efec43e93aad596283d78eea62be34e00823f6e4"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-leading-zero.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-not-number",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-",
+        "true"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-not-number.stdout",
+        "bytes": 243,
+        "sha256": "16a3d74281b35cd8729917e4efec43e93aad596283d78eea62be34e00823f6e4"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-not-number.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-wrong-arity",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "extended_10m_40r",
+        "-"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-wrong-arity.stdout",
+        "bytes": 223,
+        "sha256": "743bc067b3486439dba157a67735fac2aaf93ebf8afd526cede4783374547d4d"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-wrong-arity.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-unknown-ceiling",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "untrusted_budget",
+        "-",
+        "0"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-unknown-ceiling.stdout",
+        "bytes": 255,
+        "sha256": "e7bbe743cd51b42175e6e05584153b0f9efc1290f5d18cbbb4a00a8a73efb829"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-unknown-ceiling.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-u64-overflow",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/prepared/core.json",
+        "-",
+        "-",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551616"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-u64-overflow.stdout",
+        "bytes": 227,
+        "sha256": "412394ae3dbc325f9d2cdaa8f83453573f908132d1e57c817621bb7ffff59b1e"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-u64-overflow.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "reject-changed-core",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/changed-core.json",
+        "extended_10m_40r",
+        "-",
+        "0"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-changed-core.stdout",
+        "bytes": 227,
+        "sha256": "d29bfd89ebdf50298caef37756f1cf5e979909efa87a63a682775517adc526dd"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/reject-changed-core.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-zero",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "-",
+        "2",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-zero.stdout",
+        "bytes": 440,
+        "sha256": "0d66c79905e2459346e0444dd3580a9e7b5b509bd3c25919b507a7b1f368098f"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-zero.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-one",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "-",
+        "2",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-one.stdout",
+        "bytes": 440,
+        "sha256": "a212f3eacb2e65d31632ddd8ef3e98069d2753d0f126b71c33eb048651ed8be7"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-one.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-different-program",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/prepared/core.json",
+        "-",
+        "2",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-different-program.stdout",
+        "bytes": 440,
+        "sha256": "251bae3e165d2fd953dc4b3f472a6e7022108f1d5022c9c6111cf47fb67eab8c"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-different-program.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-singleton",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "-",
+        "1",
+        "1"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-singleton.stdout",
+        "bytes": 275,
+        "sha256": "5e43a0ad85e77c618e6f2a8c236424f31e62d879a9b7cafb280e0e808973dcd7"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-singleton.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-outside",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "-",
+        "2",
+        "2"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-outside.stdout",
+        "bytes": 275,
+        "sha256": "5e43a0ad85e77c618e6f2a8c236424f31e62d879a9b7cafb280e0e808973dcd7"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-outside.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-empty",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "-",
+        "0",
+        "0"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-empty.stdout",
+        "bytes": 251,
+        "sha256": "66f347dec22d8001fc8a6a339e3f9ba2a6510b02b52660d60efd41ae018cd366"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-empty.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "request-too-many",
+      "argv": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-cp",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/classes",
+        "org.trillionnium.hepta.local.HiaScalarProbeR4",
+        "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/core.json",
+        "-",
+        "17",
+        "0"
+      ],
+      "exit_code": 65,
+      "stdout": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-too-many.stdout",
+        "bytes": 251,
+        "sha256": "66f347dec22d8001fc8a6a339e3f9ba2a6510b02b52660d60efd41ae018cd366"
+      },
+      "stderr": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/request-too-many.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "program": "A",
+      "arguments": [
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/original-core-0.json",
+        "bytes": 950,
+        "sha256": "b3043f1a2158dc08cccf3f6c8d01634dab02cace931f96b3c8f92cc11d49d1f5"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "0",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": "standard_5m_20r",
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/MAPPING-AUDIT.json",
+        "bytes": 972,
+        "sha256": "126c939524b244852ee852386e374fe77bb8e788c38215184f28ca41218b3168"
+      }
+    },
+    {
+      "program": "A",
+      "arguments": [
+        1
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/original-core-1.json",
+        "bytes": 950,
+        "sha256": "35fe69937cda7c6e97a0d08e91cd255df6235b2b4155355fa788e4aba163fade"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": "extended_10m_40r",
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/A/prepared/MAPPING-AUDIT.json",
+        "bytes": 972,
+        "sha256": "126c939524b244852ee852386e374fe77bb8e788c38215184f28ca41218b3168"
+      }
+    },
+    {
+      "program": "B",
+      "arguments": [
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/original-core-0.json",
+        "bytes": 950,
+        "sha256": "136690cafcd4523d969f8db91e854294dd6c5d412e02e6007c18f11f034e7922"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "45125685a294d7b4fac0e38ef504c2e6edc2c17818df01600fcc74592aba9842",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": "extended_10m_40r",
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/B/prepared/MAPPING-AUDIT.json",
+        "bytes": 972,
+        "sha256": "553e76cad95bda3db181c3ecc4d0ff2dcf1f1c8807c75612c837f6e7421f3ff5"
+      }
+    },
+    {
+      "program": "C",
+      "arguments": [
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/C/original-core-0.json",
+        "bytes": 950,
+        "sha256": "fd3cd023533468d4b1a6933d489a0b7a8411122884da52d907bda7dfdaa9f957"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "0",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "edb2aa533dd037f6185f43d3652fa8027e5039bac174ddb1124e9b765ccd4514",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": "standard_5m_20r",
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/C/prepared/MAPPING-AUDIT.json",
+        "bytes": 972,
+        "sha256": "dda8f08d48cef2dffabd4c6e9741feb97c837d63be272877fc6d6845f89e2e2d"
+      }
+    },
+    {
+      "program": "arithmetic_u8",
+      "arguments": [
+        0,
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/original-core-0.json",
+        "bytes": 946,
+        "sha256": "c846f8d25b0e6d1217a5edcf6c398fef90beb39d579467b9eec106f24f8960ce"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "0",
+        "width": 8,
+        "steps": 6,
+        "core_sha256": "262f2477954924eb0dd65566f1de0afc022aa263e2b506d548bb00266f01db49",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/MAPPING-AUDIT.json",
+        "bytes": 1423,
+        "sha256": "cca488fbb11966107fa908c1c8a5ef289608afcd983d9dd414136e04170f76ac"
+      }
+    },
+    {
+      "program": "arithmetic_u8",
+      "arguments": [
+        255,
+        1
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/original-core-1.json",
+        "bytes": 946,
+        "sha256": "159a366739dcd52300c26d175fca392f6676bf9fce766440207c4375da16f20d"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 8,
+        "steps": 6,
+        "core_sha256": "262f2477954924eb0dd65566f1de0afc022aa263e2b506d548bb00266f01db49",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/MAPPING-AUDIT.json",
+        "bytes": 1423,
+        "sha256": "cca488fbb11966107fa908c1c8a5ef289608afcd983d9dd414136e04170f76ac"
+      }
+    },
+    {
+      "program": "arithmetic_u8",
+      "arguments": [
+        255,
+        255
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/original-core-2.json",
+        "bytes": 946,
+        "sha256": "159a366739dcd52300c26d175fca392f6676bf9fce766440207c4375da16f20d"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 8,
+        "steps": 6,
+        "core_sha256": "262f2477954924eb0dd65566f1de0afc022aa263e2b506d548bb00266f01db49",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/MAPPING-AUDIT.json",
+        "bytes": 1423,
+        "sha256": "cca488fbb11966107fa908c1c8a5ef289608afcd983d9dd414136e04170f76ac"
+      }
+    },
+    {
+      "program": "arithmetic_u8",
+      "arguments": [
+        128,
+        2
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/original-core-3.json",
+        "bytes": 946,
+        "sha256": "77fed50ca9962e18bf4662d8c4546e7d8955c331824379ae7722ec58cc4e8b4c"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "6",
+        "width": 8,
+        "steps": 6,
+        "core_sha256": "262f2477954924eb0dd65566f1de0afc022aa263e2b506d548bb00266f01db49",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u8/prepared/MAPPING-AUDIT.json",
+        "bytes": 1423,
+        "sha256": "cca488fbb11966107fa908c1c8a5ef289608afcd983d9dd414136e04170f76ac"
+      }
+    },
+    {
+      "program": "arithmetic_u32",
+      "arguments": [
+        0,
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/original-core-0.json",
+        "bytes": 946,
+        "sha256": "7ffc277f091289b1384b8a7a2b1db141299df8afddb3e99a2c15e5a6c1571523"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "0",
+        "width": 32,
+        "steps": 6,
+        "core_sha256": "5139e592768ad02afc08a8469ac05a5284720c12dca3ef4f6ff5f44ae33ab09b",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "ef68f600564227f3d59819ae7944c00bd246f19379026db33d43eb8feba68e01"
+      }
+    },
+    {
+      "program": "arithmetic_u32",
+      "arguments": [
+        4294967295,
+        1
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/original-core-1.json",
+        "bytes": 946,
+        "sha256": "a62ba6b9848a1e43be5dd15b3cee9aa492025f6845dc929a0d90983c33c47069"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 32,
+        "steps": 6,
+        "core_sha256": "5139e592768ad02afc08a8469ac05a5284720c12dca3ef4f6ff5f44ae33ab09b",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "ef68f600564227f3d59819ae7944c00bd246f19379026db33d43eb8feba68e01"
+      }
+    },
+    {
+      "program": "arithmetic_u32",
+      "arguments": [
+        4294967295,
+        4294967295
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/original-core-2.json",
+        "bytes": 946,
+        "sha256": "a62ba6b9848a1e43be5dd15b3cee9aa492025f6845dc929a0d90983c33c47069"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 32,
+        "steps": 6,
+        "core_sha256": "5139e592768ad02afc08a8469ac05a5284720c12dca3ef4f6ff5f44ae33ab09b",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "ef68f600564227f3d59819ae7944c00bd246f19379026db33d43eb8feba68e01"
+      }
+    },
+    {
+      "program": "arithmetic_u32",
+      "arguments": [
+        2147483648,
+        2
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/original-core-3.json",
+        "bytes": 946,
+        "sha256": "a6f331a69b5a79a64ec3879f6899e0722834ca3ec2b7b2d195bec93e8b8d51f9"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "6",
+        "width": 32,
+        "steps": 6,
+        "core_sha256": "5139e592768ad02afc08a8469ac05a5284720c12dca3ef4f6ff5f44ae33ab09b",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u32/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "ef68f600564227f3d59819ae7944c00bd246f19379026db33d43eb8feba68e01"
+      }
+    },
+    {
+      "program": "arithmetic_u64",
+      "arguments": [
+        0,
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/original-core-0.json",
+        "bytes": 946,
+        "sha256": "43db37930e48864beaff193aed8cad2c4fbd3444597a504373b224d2c0a07790"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "0",
+        "width": 64,
+        "steps": 6,
+        "core_sha256": "550419c7d0255284a19ca62c5251708f826e9df3c99feb2d87dc401081ef61ea",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "866568dfbf0e1e2625f95cf5328622a0b3db54aa5744e57e31b22f53ceb78117"
+      }
+    },
+    {
+      "program": "arithmetic_u64",
+      "arguments": [
+        18446744073709551615,
+        1
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/original-core-1.json",
+        "bytes": 946,
+        "sha256": "43ca5c141dce031f7170a0d708fa15bdce85d1be8352c7af05a9ffcdd4acb9f6"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 64,
+        "steps": 6,
+        "core_sha256": "550419c7d0255284a19ca62c5251708f826e9df3c99feb2d87dc401081ef61ea",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "866568dfbf0e1e2625f95cf5328622a0b3db54aa5744e57e31b22f53ceb78117"
+      }
+    },
+    {
+      "program": "arithmetic_u64",
+      "arguments": [
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/original-core-2.json",
+        "bytes": 946,
+        "sha256": "43ca5c141dce031f7170a0d708fa15bdce85d1be8352c7af05a9ffcdd4acb9f6"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 64,
+        "steps": 6,
+        "core_sha256": "550419c7d0255284a19ca62c5251708f826e9df3c99feb2d87dc401081ef61ea",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "866568dfbf0e1e2625f95cf5328622a0b3db54aa5744e57e31b22f53ceb78117"
+      }
+    },
+    {
+      "program": "arithmetic_u64",
+      "arguments": [
+        9223372036854775808,
+        2
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/original-core-3.json",
+        "bytes": 946,
+        "sha256": "97da8f3b5dad056d2ab5a57cbfbc04ba66044be473a5175666e985477d4c908f"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "6",
+        "width": 64,
+        "steps": 6,
+        "core_sha256": "550419c7d0255284a19ca62c5251708f826e9df3c99feb2d87dc401081ef61ea",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/arithmetic_u64/prepared/MAPPING-AUDIT.json",
+        "bytes": 1429,
+        "sha256": "866568dfbf0e1e2625f95cf5328622a0b3db54aa5744e57e31b22f53ceb78117"
+      }
+    },
+    {
+      "program": "zero_args",
+      "arguments": [],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/zero_args/original-core-0.json",
+        "bytes": 946,
+        "sha256": "d155b1aa0278887b632af986292d84bbddff76309f1aa234638679a9830aab10"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 64,
+        "steps": 3,
+        "core_sha256": "f37861bf2fb67a153567328d92251840014252ddfcab2cf89cc4d0aa44847f61",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/zero_args/prepared/MAPPING-AUDIT.json",
+        "bytes": 689,
+        "sha256": "37f0aa82b5159611fec24b889a604d00f94b66678199b9d77218cd8cec67bc3e"
+      }
+    },
+    {
+      "program": "six_args",
+      "arguments": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        18446744073709551615
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/original-core-0.json",
+        "bytes": 984,
+        "sha256": "50577f20e24402b70317547d692bbe5bd9944e6c59cd8584a2742605285d2d4b"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "18446744073709551615",
+        "width": 64,
+        "steps": 2,
+        "core_sha256": "a51ad1d2988b9c9edd2f62736acd506c4dd719ca5a66848d9c1fd7882ae4e3de",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/six_args/prepared/MAPPING-AUDIT.json",
+        "bytes": 926,
+        "sha256": "34ea489d4f01aafbd25f670c306994571f9668f124ef05885aeb6f654fa4c59a"
+      }
+    },
+    {
+      "program": "max64_ops",
+      "arguments": [
+        255
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/max64_ops/original-core-0.json",
+        "bytes": 949,
+        "sha256": "180aaedfc10411da6676d38b9dd088f54df5dbdc2d461f0ab6fcc6dd3c402273"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "62",
+        "width": 8,
+        "steps": 66,
+        "core_sha256": "7795df119ae6a7261f58ff9774c7013fb0ec646d98d6ef2c6fe9f6115b7aff25",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/max64_ops/prepared/MAPPING-AUDIT.json",
+        "bytes": 13009,
+        "sha256": "36dfbb7ffdbae31a1859918f26c6343bdd1547d8a7b6d1b790dcc30f55b838e1"
+      }
+    },
+    {
+      "program": "ordered_subtraction",
+      "arguments": [
+        7,
+        100
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/original-core-0.json",
+        "bytes": 948,
+        "sha256": "576f10caf9ae752008202329318a95dae0e33e0a879b3779e98b9a44caa98b3c"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "93",
+        "width": 32,
+        "steps": 3,
+        "core_sha256": "b40ac0562335bad104e5a4fb6329d1bfcc80bb22bc52be9700aa0a5afccf84a6",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/MAPPING-AUDIT.json",
+        "bytes": 850,
+        "sha256": "45201c271fb02a2bb3a757297e021b1b45364cb01cd1d0e6bcb7028c67c1c870"
+      }
+    },
+    {
+      "program": "ordered_subtraction",
+      "arguments": [
+        4294967295,
+        1
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/original-core-1.json",
+        "bytes": 946,
+        "sha256": "e686f204ddc6026238cd4c7d91d4464e2934f36a252799fda6baff661c45096b"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "2",
+        "width": 32,
+        "steps": 3,
+        "core_sha256": "b40ac0562335bad104e5a4fb6329d1bfcc80bb22bc52be9700aa0a5afccf84a6",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/MAPPING-AUDIT.json",
+        "bytes": 850,
+        "sha256": "45201c271fb02a2bb3a757297e021b1b45364cb01cd1d0e6bcb7028c67c1c870"
+      }
+    },
+    {
+      "program": "ordered_subtraction",
+      "arguments": [
+        0,
+        4294967295
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/original-core-2.json",
+        "bytes": 964,
+        "sha256": "6c030e86e209d54812051da246fea1cd5e0925a5f2000025ba5ef881f84556a5"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "4294967295",
+        "width": 32,
+        "steps": 3,
+        "core_sha256": "b40ac0562335bad104e5a4fb6329d1bfcc80bb22bc52be9700aa0a5afccf84a6",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/ordered_subtraction/prepared/MAPPING-AUDIT.json",
+        "bytes": 850,
+        "sha256": "45201c271fb02a2bb3a757297e021b1b45364cb01cd1d0e6bcb7028c67c1c870"
+      }
+    },
+    {
+      "program": "return_early",
+      "arguments": [
+        1
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/original-core-0.json",
+        "bytes": 984,
+        "sha256": "b07041451c48004f551620b3e897c2da19842e320c8c6a7bed38e369e0f8f5e8"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "18446744073709551615",
+        "width": 64,
+        "steps": 5,
+        "core_sha256": "2a721f4cc3de6c76384f07001ec9d63868208dd8a97825709a20ffa2ca49d643",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/prepared/MAPPING-AUDIT.json",
+        "bytes": 1165,
+        "sha256": "5438407560ceb69e1bc8cf44b9c76e494e93487928930028a5666eb1b3b53414"
+      }
+    },
+    {
+      "program": "return_early",
+      "arguments": [
+        18446744073709551615
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/original-core-1.json",
+        "bytes": 946,
+        "sha256": "81630d526979e5894db3a6c2239376b4b090d22e8fc224e0379eed788fb4e387"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 64,
+        "steps": 5,
+        "core_sha256": "2a721f4cc3de6c76384f07001ec9d63868208dd8a97825709a20ffa2ca49d643",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/return_early/prepared/MAPPING-AUDIT.json",
+        "bytes": 1165,
+        "sha256": "5438407560ceb69e1bc8cf44b9c76e494e93487928930028a5666eb1b3b53414"
+      }
+    },
+    {
+      "program": "mixed_parameters",
+      "arguments": [
+        255,
+        4294967295,
+        5,
+        1,
+        7,
+        8
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/original-core-0.json",
+        "bytes": 946,
+        "sha256": "ccd9b3d8f68a5c56011acb8e15d08cdd43615aea2ad67ba70af9e035047a7994"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "3",
+        "width": 64,
+        "steps": 5,
+        "core_sha256": "8c1ddb5467e9d4d08111e72098e86b8b34a4a34b94ec544878e984b59e34fce7",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/prepared/MAPPING-AUDIT.json",
+        "bytes": 1528,
+        "sha256": "9d7588e093e93e6a81296d2b5039505f3582ebf118974ee1efa6fb34aceb7ffe"
+      }
+    },
+    {
+      "program": "mixed_parameters",
+      "arguments": [
+        0,
+        0,
+        18446744073709551615,
+        255,
+        4294967295,
+        0
+      ],
+      "formal_execution": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/original-core-1.json",
+        "bytes": 946,
+        "sha256": "8e51b353147b34eeca9185d19b0276cea5ad9b8997e00f59d77a4a61730869fd"
+      },
+      "actual_java": {
+        "passed": true,
+        "value": "1",
+        "width": 64,
+        "steps": 5,
+        "core_sha256": "8c1ddb5467e9d4d08111e72098e86b8b34a4a34b94ec544878e984b59e34fce7",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": null,
+        "selected_request_fixture_base64": null,
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      },
+      "mapping_audit": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mixed_parameters/prepared/MAPPING-AUDIT.json",
+        "bytes": 1528,
+        "sha256": "9d7588e093e93e6a81296d2b5039505f3582ebf118974ee1efa6fb34aceb7ffe"
+      }
+    }
+  ],
+  "runtime_refusals": [
+    {
+      "name": "standard-ceiling",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogYWN0dWFsIHNjYWxhciByZXN1bHQgZXhjZWVkcyBvcmlnaW5hbCBVSSBidWRnZXQgY2FuZGlkYXRlcw==",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: actual scalar result exceeds original UI budget candidates"
+      }
+    },
+    {
+      "name": "return-two",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogYWN0dWFsIHNjYWxhciByZXN1bHQgZXhjZWVkcyBvcmlnaW5hbCBVSSBidWRnZXQgY2FuZGlkYXRlcw==",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: actual scalar result exceeds original UI budget candidates"
+      }
+    },
+    {
+      "name": "negative",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogY2Fub25pY2FsIHVuc2lnbmVkIGRlY2ltYWwgYXJndW1lbnQ=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: canonical unsigned decimal argument"
+      }
+    },
+    {
+      "name": "u8-overflow",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogdW5zaWduZWQgYXJndW1lbnQgcmFuZ2U=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: unsigned argument range"
+      }
+    },
+    {
+      "name": "u32-overflow",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogdW5zaWduZWQgYXJndW1lbnQgcmFuZ2U=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: unsigned argument range"
+      }
+    },
+    {
+      "name": "leading-zero",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogY2Fub25pY2FsIHVuc2lnbmVkIGRlY2ltYWwgYXJndW1lbnQ=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: canonical unsigned decimal argument"
+      }
+    },
+    {
+      "name": "not-number",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogY2Fub25pY2FsIHVuc2lnbmVkIGRlY2ltYWwgYXJndW1lbnQ=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: canonical unsigned decimal argument"
+      }
+    },
+    {
+      "name": "wrong-arity",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogb3JpZ2luYWwgc2NhbGFyIGFyaXR5",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: original scalar arity"
+      }
+    },
+    {
+      "name": "unknown-ceiling",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogb3JpZ2luYWwgcHJvZHVjdCBVSSBidWRnZXQgY2VpbGluZyByZXF1aXJlZA==",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: original product UI budget ceiling required"
+      }
+    },
+    {
+      "name": "u64-overflow",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogdW5zaWduZWQgYXJndW1lbnQgcmFuZ2U=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: unsigned argument range"
+      }
+    },
+    {
+      "name": "changed-core",
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogY2Fub25pY2FsIENvcmUgY2hhbmdlZA==",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0,
+        "decoded_error": "java.lang.IllegalArgumentException: hia_scalar_interpreter: canonical Core changed"
+      }
+    }
+  ],
+  "formal_refusals": [
+    {
+      "name": "seven-params",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/seven-params.hia",
+        "bytes": 162,
+        "sha256": "15cd920887112f38f11813e3be7b8a4fd8b737b719aa8a4abbe4c1ea326a2014"
+      },
+      "error_class": "hepta.hia_android_arm64_scalar.AndroidArm64ScalarRejected",
+      "error": "E_HIA_ANDROID_ARM64_SCALAR: function is outside the effect-free unsigned register scalar ABI",
+      "no_generated_output": true
+    },
+    {
+      "name": "entry-mismatch",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/entry-mismatch.hia",
+        "bytes": 131,
+        "sha256": "3fbc28694ce9c61ec85bdd8e1bf85504bc3e1f1b541ae2f9c564a8042c6da59f"
+      },
+      "error_class": "hepta.hia_agent_assembly.HIAAssemblyRejected",
+      "error": "E_HIA_CFG: entry parameters must equal the function signature",
+      "no_generated_output": true
+    },
+    {
+      "name": "duplicate-ssa",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/duplicate-ssa.hia",
+        "bytes": 140,
+        "sha256": "f38a2775c7ba639f62b84b94d7722deb78df17f1dfc20c4454906a302341fc9c"
+      },
+      "error_class": "hepta.hia_agent_assembly.HIAAssemblyRejected",
+      "error": "E_HIA_SSA: SSA value a is defined more than once",
+      "no_generated_output": true
+    },
+    {
+      "name": "effectful-checked",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/effectful-checked.hia",
+        "bytes": 169,
+        "sha256": "6e5aed7095b354a7a77debaf5af8979e6cab05777b3856c25acf50b0f956021a"
+      },
+      "error_class": "hepta.hia_android_arm64_scalar.AndroidArm64ScalarRejected",
+      "error": "E_HIA_ANDROID_ARM64_SCALAR: function is outside the effect-free unsigned register scalar ABI",
+      "no_generated_output": true
+    },
+    {
+      "name": "signed-entry",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/signed-entry.hia",
+        "bytes": 119,
+        "sha256": "038301f0cbb0098213271c13fffd86dd7982e3c8de59f818c7903766b7fa6746"
+      },
+      "error_class": "hepta.hia_android_arm64_scalar.AndroidArm64ScalarRejected",
+      "error": "E_HIA_ANDROID_ARM64_SCALAR: function is outside the effect-free unsigned register scalar ABI",
+      "no_generated_output": true
+    },
+    {
+      "name": "two-blocks",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/two-blocks.hia",
+        "bytes": 166,
+        "sha256": "11f4206ae7d9a57ae7f0e599a78a8c95da6147bfad20a90f4ce4fe1ee9ec24b1"
+      },
+      "error_class": "hepta.hia_android_arm64_scalar.AndroidArm64ScalarRejected",
+      "error": "E_HIA_ANDROID_ARM64_SCALAR: one block is required",
+      "no_generated_output": true
+    },
+    {
+      "name": "missing-return",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/missing-return.hia",
+        "bytes": 133,
+        "sha256": "c0093f769a10876dfb0b9f35f26b226f19707386e986363cc2b2b717ab3cebf9"
+      },
+      "error_class": "hepta.hia_agent_assembly.HIAAssemblyRejected",
+      "error": "E_HIA_SSA: calculate/entry: undefined/nonlocal value unknown",
+      "no_generated_output": true
+    },
+    {
+      "name": "sixty-five-ops",
+      "source": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/formal-refusals/sixty-five-ops.hia",
+        "bytes": 2236,
+        "sha256": "7a4a5b706d64c8d1e78688a792c34a2c26f567527f6ad031770482d3605186cb"
+      },
+      "error_class": "hepta.hia_android_arm64_scalar.AndroidArm64ScalarRejected",
+      "error": "E_HIA_ANDROID_ARM64_SCALAR: bounded straight-line block with one scalar return is required",
+      "no_generated_output": true
+    }
+  ],
+  "mapping_mutations": [
+    {
+      "name": "opcode",
+      "same_original_core_sha": true,
+      "mutated_java": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mapping-mutations/opcode.java",
+        "bytes": 530,
+        "sha256": "916d47c78cd1fba1c7d2dbf903c52e8841e31c9f0c9dfad361a8c4b84751924a"
+      },
+      "error": "hia_r4_mapping: opcode mapping at 0"
+    },
+    {
+      "name": "operand-order",
+      "same_original_core_sha": true,
+      "mutated_java": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mapping-mutations/operand-order.java",
+        "bytes": 530,
+        "sha256": "de9c8789692a859b7627af12fdeff559fde2c0213f7124a1b2351dfeb7bb42de"
+      },
+      "error": "hia_r4_mapping: ordered operand identities at 0"
+    },
+    {
+      "name": "constant",
+      "same_original_core_sha": true,
+      "mutated_java": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mapping-mutations/constant.java",
+        "bytes": 526,
+        "sha256": "027a8476ab7303390077444f198ab28159e8f727293213d2d03f959fbb00f5d0"
+      },
+      "error": "hia_r4_mapping: exact constant and absent operands"
+    },
+    {
+      "name": "returned-ssa",
+      "same_original_core_sha": true,
+      "mutated_java": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mapping-mutations/returned-ssa.java",
+        "bytes": 587,
+        "sha256": "d9aa9b9fe2a2e61b63301fdc98833af7f8d33c0b694250ebf877a25036c0f253"
+      },
+      "error": "hia_r4_mapping: exact returned SSA value, not last slot"
+    },
+    {
+      "name": "unused-parameter-width",
+      "same_original_core_sha": true,
+      "mutated_java": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mapping-mutations/unused-parameter-width.java",
+        "bytes": 598,
+        "sha256": "e43a9e96976a11f8e90604289a2e811f332c8334c466e9622215be5fd83ac7ae"
+      },
+      "error": "hia_r4_mapping: each SSA width and slot order"
+    },
+    {
+      "name": "extra-java-body",
+      "same_original_core_sha": true,
+      "mutated_java": {
+        "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/qualification-r1/mapping-mutations/extra-java-body.java",
+        "bytes": 550,
+        "sha256": "796aafd962286544d4c5ddd54a0d159d4e9291f1042f04ecc6e66ed40ed36b70"
+      },
+      "error": "hia_r4_mapping: whole generated class differs from closed constructor template"
+    }
+  ],
+  "request_cases": [
+    {
+      "name": "zero",
+      "expected_exit": 0,
+      "actual": {
+        "passed": true,
+        "value": "0",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": 0,
+        "selected_request_fixture_base64": "5Zyo5omA6YCJ5bqU55So6K+75Y+W5b2T5YmN6aG155qE5qCH6aKY77yb5Y+q5YWB6K645omT5byA5bqU55So44CB562J5b6F44CB57uT5p2f5Lu75Yqh44CC",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    },
+    {
+      "name": "one",
+      "expected_exit": 0,
+      "actual": {
+        "passed": true,
+        "value": "1",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": 1,
+        "selected_request_fixture_base64": "5Zyo5omA6YCJ5bqU55So6K+75Y+W5b2T5YmN6aG155qE5pel5pyf77yb5Y+q5YWB6K645omT5byA5bqU55So44CB562J5b6F44CB57uT5p2f5Lu75Yqh44CC",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    },
+    {
+      "name": "different-program",
+      "expected_exit": 0,
+      "actual": {
+        "passed": true,
+        "value": "1",
+        "width": 32,
+        "steps": 4,
+        "core_sha256": "45125685a294d7b4fac0e38ef504c2e6edc2c17818df01600fcc74592aba9842",
+        "execution_kind": "java_scalar_interpreter",
+        "budget_id": null,
+        "request_index": 1,
+        "selected_request_fixture_base64": "5Zyo5omA6YCJ5bqU55So6K+75Y+W5b2T5YmN6aG155qE5pel5pyf77yb5Y+q5YWB6K645omT5byA5bqU55So44CB562J5b6F44CB57uT5p2f5Lu75Yqh44CC",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    },
+    {
+      "name": "singleton",
+      "expected_exit": 65,
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogYWN0dWFsIHNjYWxhciByZXN1bHQgaXMgb3V0c2lkZSBvcmlnaW5hbCByZXF1ZXN0IGNhbmRpZGF0ZXM=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    },
+    {
+      "name": "outside",
+      "expected_exit": 65,
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogYWN0dWFsIHNjYWxhciByZXN1bHQgaXMgb3V0c2lkZSBvcmlnaW5hbCByZXF1ZXN0IGNhbmRpZGF0ZXM=",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    },
+    {
+      "name": "empty",
+      "expected_exit": 65,
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogYm91bmRlZCBvcmlnaW5hbCBVSSByZXF1ZXN0IGFycmF5IHJlcXVpcmVk",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    },
+    {
+      "name": "too-many",
+      "expected_exit": 65,
+      "actual": {
+        "passed": false,
+        "error_utf8_base64": "amF2YS5sYW5nLklsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbjogaGlhX3NjYWxhcl9pbnRlcnByZXRlcjogYm91bmRlZCBvcmlnaW5hbCBVSSByZXF1ZXN0IGFycmF5IHJlcXVpcmVk",
+        "product_consumer_executed": false,
+        "native_execution": false,
+        "phone_calls": 0
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "/tmp/hepta-hia-r4-deps/hepta-hia-budget-causal-r2/SOURCE-MANIFEST.json",
+      "bytes": 9161,
+      "sha256": "b4276d87656feef5a531c84817b8f50816273720f7b38a96976ff6a68613da03"
+    },
+    {
+      "path": "/tmp/hepta-hia-r4-deps/hepta-hia-budget-causal-r2/formal-d5d9b688/SOURCE-MANIFEST.json",
+      "bytes": 14900,
+      "sha256": "3094933b76f160ee0f7e9833c6ed4bd056ac1aeb2ecf5b2a194b2da390fc4541"
+    },
+    {
+      "path": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "bytes": 14384,
+      "sha256": "4b384afb65f3d79edb5b8d0a089e7d50073c954e7a0b2775fc4c47ca50355d70"
+    },
+    {
+      "path": "/usr/lib/jvm/java-21-openjdk-amd64/lib/modules",
+      "bytes": 141124896,
+      "sha256": "04c6a3549da9ce4b86d5c84c786709531dec5cb1f28389b719ec64bd75e023ac"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaInitialBudgetPolicy.java",
+      "bytes": 1259,
+      "sha256": "6ac7ee039ffeaaa3329d5748a668d18e13060522be4fc72eb851778ffb018b38"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaRuntimeBudgetAdmission.java",
+      "bytes": 6636,
+      "sha256": "2b51572b8ef334cd500d22a455608279f8f9f61be988b60b6f4d0321a70aaba8"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/HiaScalarInterpreter.java",
+      "bytes": 6521,
+      "sha256": "39d024ceb9bdb2796b72be30b73ace193e8cbf6f73c1ff9850bdc6d1365d2fe4"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/mapping_audit_r4.py",
+      "bytes": 6404,
+      "sha256": "e52c279a68b0c935bd0650a986ae4e60739fc79b5504a45a5c2e97e06552d453"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/source/prepare_app_scalar_r4.py",
+      "bytes": 7101,
+      "sha256": "1eaf8347c4de13202df2d4f66f01d6a704814382b95cfdbd3693071101f4efe6"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRequestIndexPolicy.java",
+      "bytes": 1031,
+      "sha256": "46b36c80e5f89d24e95a6ceaceeda0f375a9715a288afb604da10bf65c9be44f"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/next-request-choice/HiaRuntimeTaskAdmission.java",
+      "bytes": 9215,
+      "sha256": "bfcb82bbe73253fe58b3247e371b8ab9660228ee78ce4320c089754b1168734f"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/HiaScalarProbeR4.java",
+      "bytes": 2656,
+      "sha256": "a0a41e62e1f74aa40ddbc3509bd979f61c99c412acc5cf599aa8712f39318c5b"
+    },
+    {
+      "path": "/tmp/hepta-razr-d1b5e200-hia-app-r4/tests/qualify_r4.py",
+      "bytes": 15531,
+      "sha256": "708ee08ff2e4070afd4076cd097561618a3aa54e35f76b818f58ce04ed09d984"
+    }
+  ],
+  "positive_invocations": 26,
+  "program_count": 12,
+  "runtime_expected_refusals": 11,
+  "formal_expected_refusals": 8,
+  "semantic_mapping_mutation_refusals": 6,
+  "request_positive_invocations": 3,
+  "request_expected_refusals": 4,
+  "source_mapping_audited_for_every_program": true,
+  "generated_budget_id_constant": false,
+  "same_program_runtime_arguments_change_budget": true,
+  "product_task_dispatch": false,
+  "formal_dependency_reused_unchanged": true
+}

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/source-r2/targeted_replay_regression_r2.py", line 83, in <module>
+    check('actual-guard-full-private-bracket-replay',lambda:op.verify_private_domain(v,True,b,state,w))
+  File "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/source-r2/targeted_replay_regression_r2.py", line 12, in check
+    def check(name,fn):fn();checks.append(name)
+                       ^^^^
+  File "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/source-r2/targeted_replay_regression_r2.py", line 83, in <lambda>
+    check('actual-guard-full-private-bracket-replay',lambda:op.verify_private_domain(v,True,b,state,w))
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/source-r2/calculator032_emergency_candidate.py", line 441, in verify_private_domain
+    need(original==copy_value,'PRIVATE_DOMAIN_SUMMARY_IS_ORIGINAL_RESULT')
+  File "/tmp/hepta-razr-d1b5e200-calculator032-postreconnect-review-r1/source-r2/calculator032_emergency_candidate.py", line 95, in need
+    if not ok:raise RuntimeError('CALCULATOR032_EMERGENCY_'+why)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CALCULATOR032_EMERGENCY_PRIVATE_DOMAIN_SUMMARY_IS_ORIGINAL_RESULT
