@@ -1,0 +1,298 @@
+{
+  "acceptance": [
+    "GitHub job conclusion success",
+    "systemd Result=success/ExecMainStatus=0",
+    "RESULT passed and no FAILURE/CUSTODY_FAILURE",
+    "exact five JUnit/listing/log identities",
+    "all original child groups closed/reaped",
+    "complete source/products unchanged",
+    "evidence artifact upload success"
+  ],
+  "authoring_status": {
+    "Cargo_commands": 0,
+    "HIA_builds": 0,
+    "Rust_tests": 0,
+    "local_checks": "AST/JSON/YAML/source hashes and saved-input mechanical checks only",
+    "workflow_dispatches": 0
+  },
+  "commands": {
+    "build_codex": {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-cli",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--bin",
+        "codex",
+        "--features",
+        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native",
+        "--message-format",
+        "json"
+      ],
+      "timeout_seconds": 1800
+    },
+    "build_hia": {
+      "argv": [
+        "python3",
+        "@SOURCE@/hia/build.py",
+        "--hepta-root",
+        "@COMPILER@",
+        "--output",
+        "@NATIVE@"
+      ],
+      "timeout_seconds": 1200
+    },
+    "cargo_version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "clippy": {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native"
+      ],
+      "timeout_seconds": 2400
+    },
+    "fmt_check": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "timeout_seconds": 600
+    },
+    "just_version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "list_neuron": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/hia-native,codex-hepta-neuron/gaussian-pairwise-native",
+        "--lib",
+        "-E",
+        "test(phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints) | test(phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions) | test(phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes) | test(phase_pair_gate_rejects_stale_config_clock_and_altered_advice)"
+      ],
+      "timeout_seconds": 1200
+    },
+    "list_physical": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native",
+        "--test",
+        "native_retrieval_physical_continuation"
+      ],
+      "timeout_seconds": 1200
+    },
+    "metadata": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--locked",
+        "--offline",
+        "--all-features",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "timeout_seconds": 300
+    },
+    "neuron_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/hia-native,codex-hepta-neuron/gaussian-pairwise-native",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints) | test(phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions) | test(phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes) | test(phase_pair_gate_rejects_stale_config_clock_and_altered_advice)"
+      ],
+      "timeout_seconds": 900
+    },
+    "nextest_version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "physical_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native",
+        "--test",
+        "native_retrieval_physical_continuation",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate"
+      ],
+      "timeout_seconds": 900
+    },
+    "rustc_version": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "timeout_seconds": 60
+    }
+  },
+  "fixed_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+  "fixed_source_commit": "da321d218b4bb5444322873aa05080b9a8cb50c5",
+  "new_CI_cold_profile": {
+    "V8_step_timeout_minutes": 15,
+    "assertions_overflow_checks": "Original dev/test defaults unchanged",
+    "cargo_fetch_trigger_seconds": 1800,
+    "cargo_home_max_bytes": 6442450944,
+    "cold_download_bytes": null,
+    "cold_network": "One locked online cargo fetch, fixed V8 resolver, pinned official tools and apt; all later Cargo commands offline",
+    "cpu_affinity_count": 2,
+    "cpu_quota_percent": 200,
+    "debug_info": 0,
+    "download_accounting": "No measured cold CI transfer. Installed Cargo closure capped at 6GiB/native4GiB; time/capacity overflow rejects. Rust/tool/apt download bytes are not claimed premeasured.",
+    "evidence_max_bytes": 536870912,
+    "gate_internal_trigger_seconds": 7185,
+    "gate_service_runtime_seconds": 7200,
+    "historical_remote_memory_GiB": 24,
+    "incremental": false,
+    "initial_min_free_bytes": 64424509440,
+    "memory_max_bytes": 12884901888,
+    "memory_swap_max_bytes": 0,
+    "native_output_max_bytes": 4294967296,
+    "outer_wait_timeout_seconds": 7240,
+    "remaining_min_free_bytes": 8589934592,
+    "remote_caches_or_binaries_reused": false,
+    "runner_default": "ubuntu-24.04; actual capacity guards may refuse it",
+    "target_max_bytes": 48318382080,
+    "tasks_max": 4096,
+    "tree_entry_cap": 500000,
+    "workflow_timeout_minutes": 240
+  },
+  "new_execution_identity": "GitHub triggering commit/run_id/run_attempt; not an h continuation",
+  "physical_binary_id": "codex-hepta-agentd::native_retrieval_physical_continuation",
+  "prior_h_read_only_prepare": "UNKNOWN retained; not queried, restarted, replaced or counted as CI execution",
+  "qualification": {
+    "Clippy_includes_tests": true,
+    "ELF_custody": "Complete SHA256/size/metadata plus Cargo/listing source bindings. Large binary bytes are not uploaded by this first CI profile.",
+    "both_explicit_worker_and_neuron_features_preserved": true,
+    "complete_physical_target_cases": 1,
+    "exact_executed_cases": 5,
+    "external_gaussian_worker_binary_required_by_these_five_fixtures": false,
+    "full_listing_before_execution": true,
+    "ignored_and_expression_filtered_cases_recorded_separately": true,
+    "metadata_full_all_features_platform_filtered_not_no_deps": true,
+    "neuron_selected_cases": 4,
+    "new_same_source_codex": true,
+    "new_worker_process_cases": false,
+    "old_2395_cases_reexecuted": false,
+    "test_retry": 0,
+    "test_threads": 2
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "required_neuron_tests": [
+    "cell_journal::tests::phase_pair::mixed::phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints",
+    "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions",
+    "cell_journal::tests::phase_pair::exact_clone::recovery::phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes",
+    "phase_pair_gate_value::tests::phase_pair_gate_rejects_stale_config_clock_and_altered_advice"
+  ],
+  "required_physical_tests": [
+    "original_retrieval_ack_reaches_one_real_turn_and_cold_history_cannot_send_again"
+  ],
+  "revision": "r0",
+  "schema": "hepta.current120.github-qualification.v1",
+  "source_capsule_bytes": 1763815,
+  "source_capsule_sha256": "b1864a256d3bbf390c23c4ff63e9a24b9290c88b7b2377d0ef4cece12866bf88",
+  "source_inputs": {
+    "Bazel_lock_rewritten": false,
+    "Cargo_lock_rewritten": false,
+    "V8_resolver": "scripts/hepta_ci_v8.py",
+    "compiler_exact_clean_required": true,
+    "disk_helper": ".github/scripts/hepta_runner_disk.py",
+    "disk_helper_cleanup_only": [
+      "/usr/local/lib/android",
+      "/opt/ghc",
+      "/usr/local/.ghcup"
+    ],
+    "full_fixed_checkout": true,
+    "research_model_or_provider_workload": false,
+    "root_docs_MODULES_required": true,
+    "root_hidden_cargo_config_required": true,
+    "source_guard_all_tracked_and_overlay": true
+  },
+  "source_scope": "Fixed complete da321 checkout plus exact 120 final current140 files; preserve every other tracked path.",
+  "tools": {
+    "HIA_bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "HIA_build": "Original default native-selfhost, complete B1/B2/B3, original allocator profile; no seed-only/alternate producer",
+    "HIA_modules": 192,
+    "compiler_repository": "TrillionniumFoundation/Hepta",
+    "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "dotslash": "0.5.9",
+    "just": "1.58.0",
+    "nextest": "0.9.143",
+    "python": "Ubuntu system Python; exact executable/version recorded",
+    "rust": "1.96.0"
+  }
+}

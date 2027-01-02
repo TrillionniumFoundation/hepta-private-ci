@@ -1,0 +1,169 @@
+{
+  "candidates": [
+    1024,
+    1025,
+    32768,
+    65535,
+    65536,
+    65537,
+    98304,
+    130047,
+    130048
+  ],
+  "denominators": [
+    2,
+    3,
+    5,
+    1001,
+    4294967295
+  ],
+  "exhaustive_profiles": [
+    [
+      1024,
+      50,
+      2
+    ],
+    [
+      65536,
+      50,
+      1001
+    ],
+    [
+      130048,
+      50,
+      4294967295
+    ],
+    [
+      32768,
+      0,
+      3
+    ]
+  ],
+  "fees": [
+    0,
+    1,
+    5,
+    10,
+    50
+  ],
+  "invalid_inputs": [
+    [
+      true,
+      65536,
+      0,
+      2
+    ],
+    [
+      65536,
+      false,
+      0,
+      2
+    ],
+    [
+      65536,
+      65536,
+      true,
+      2
+    ],
+    [
+      65536,
+      65536,
+      0,
+      true
+    ],
+    [
+      1023,
+      65536,
+      0,
+      2
+    ],
+    [
+      130049,
+      65536,
+      0,
+      2
+    ],
+    [
+      65536,
+      1023,
+      0,
+      2
+    ],
+    [
+      65536,
+      130049,
+      0,
+      2
+    ],
+    [
+      65536,
+      65536,
+      2,
+      2
+    ],
+    [
+      65536,
+      65536,
+      50,
+      1
+    ],
+    [
+      65536,
+      65536,
+      50,
+      4294967296
+    ],
+    [
+      65536.0,
+      65536,
+      0,
+      2
+    ]
+  ],
+  "limits": {
+    "AS_bytes": 268435456,
+    "CPU_soft_hard_seconds": [
+      20,
+      25
+    ],
+    "file_bytes": 4194304,
+    "outer_kill_seconds": 3,
+    "outer_seconds": 35,
+    "wall_seconds": 30
+  },
+  "output": "/tmp/hepta-a77714-net-return-retention-r0/execution-001",
+  "parents": [
+    1024,
+    1025,
+    32768,
+    65535,
+    65536,
+    65537,
+    98304,
+    130047,
+    130048
+  ],
+  "schema": "hepta.act-net-return-retention.reference.r0",
+  "scope": {
+    "HIA_calls": 0,
+    "automatic_retries": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_statistical_samples": 0,
+    "owner_calls": 0
+  },
+  "source_files": {
+    "PROOF_ZH.md": {
+      "bytes": 6422,
+      "sha256": "ffa060305c333519cb397e91b797ef98acb9fece612a95670b5ce655ea27b464"
+    },
+    "net_return.py": {
+      "bytes": 3434,
+      "sha256": "4bc7851cdd1642cefd10e949dff8f2251fb7d64eeba849d8ed524a54a32859c1"
+    },
+    "qualify_reference.py": {
+      "bytes": 8276,
+      "sha256": "01717410e2cd3686a8bca5fe46a3de6ec737d91653c0bbb42fcbc11b5be847dc"
+    }
+  }
+}

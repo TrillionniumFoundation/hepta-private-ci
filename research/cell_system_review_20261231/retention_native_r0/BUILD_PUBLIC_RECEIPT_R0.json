@@ -1,0 +1,59 @@
+{
+  "artifact_bytes": 21984,
+  "artifact_sha256": "0633c567df2308880aace69e398214fa924c8bc1ed710af5569a0e70e384356d",
+  "claims": {
+    "assembler_used": false,
+    "backend_refinement_proved": false,
+    "c_codegen_used": false,
+    "direct_machine_code": true,
+    "external_linker_used": true,
+    "fallback_used": false,
+    "foreign_buffer_entrypoints_exposed": true,
+    "llvm_codegen_used": false,
+    "llvm_ir_used": false,
+    "native_execution_qualified": false,
+    "rust_codegen_used": false,
+    "rust_reference_required": false,
+    "self_hosted": false,
+    "source_ast_required": false,
+    "standalone_core_reverified": true,
+    "whole_language_soundness_proved": false
+  },
+  "core_sha256": "4e1e546872119db6c53c152636ca855e0289da6cad57797ad70af41bdaccc389",
+  "exports": [
+    "f0",
+    "retention_numerator"
+  ],
+  "foreign_buffer_exports": [
+    [
+      "f0",
+      97
+    ]
+  ],
+  "function_frames": {
+    "f0": 1840,
+    "retention_numerator": 144
+  },
+  "implementation_sha256": "fa3a1064a78f0a3c292e42cee36453e6627366c23e39793dc3db17e9308334f9",
+  "input_sha256": "4e1e546872119db6c53c152636ca855e0289da6cad57797ad70af41bdaccc389",
+  "kind": "shared",
+  "machine_plan_sha256": null,
+  "machine_text_bytes": 8543,
+  "machine_text_sha256": "f4c89178955d048d07c1c3171056f6a70fe29b4432b86206db51feb4d8800d7e",
+  "object_sha256": "7942f13191720f0360b1c87e588a6272495a0dce7455758f697ae4a2296aac2d",
+  "ok": true,
+  "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+  "runtime_assumptions": [
+    "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+    "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+    "free releases a live allocation; libc memory functions implement their standard byte semantics",
+    "abort terminates execution; traps do not promise cleanup",
+    "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+    "foreign caller supplies live, correctly sized allocations for the synchronous call",
+    "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+    "numeric guards do not prove allocation provenance or pointer liveness"
+  ],
+  "schema": "hepta.hia.program.direct-native.v1",
+  "status": "native_emitted_not_executed",
+  "target": "x86_64-unknown-linux-gnu"
+}

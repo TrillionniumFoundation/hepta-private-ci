@@ -1,0 +1,168 @@
+--- r0/PROTOCOL.json
++++ r1/PROTOCOL.json
+@@ -261,7 +261,7 @@
+   "required_physical_tests": [
+     "original_retrieval_ack_reaches_one_real_turn_and_cold_history_cannot_send_again"
+   ],
+-  "revision": "r0",
++  "revision": "r1",
+   "schema": "hepta.current120.github-qualification.v1",
+   "source_capsule_bytes": 1763815,
+   "source_capsule_sha256": "b1864a256d3bbf390c23c4ff63e9a24b9290c88b7b2377d0ef4cece12866bf88",
+@@ -294,5 +294,15 @@
+     "nextest": "0.9.143",
+     "python": "Ubuntu system Python; exact executable/version recorded",
+     "rust": "1.96.0"
++  },
++  "environment_handoff": {
++    "prior_revision": "r0",
++    "prior_run_archive_sha256": "b4e0db72211bbb86560dc20f728dbc68f8e6bfa67df0c0116f455e1dbf7e9615",
++    "prior_observed_failure": "just_version Popen ENOENT; rustc_version and cargo_version succeeded; HIA/Cargo build/Rust tests zero",
++    "cause": "Pinned install-action fell back to cargo-binstall; just and cargo-nextest were installed into the isolated CARGO_HOME/bin, absent from the original inherited PATH.",
++    "change": "Prepend the already-installed isolated CARGO_HOME/bin before the original PATH; resolve and SHA256-bind just,cargo-nextest,cargo,rustc before passing that exact environment to the original systemd command.",
++    "new_evidence": "TOOL_PATH_BINDINGS.json; existing QUALIFICATION_ENVIRONMENT.json and OUTER_INTENT.json retain the exact new PATH",
++    "unchanged": "120 source bytes; all qualify_ci.py bytes including 14 supervisor/acceptance helpers; commands, five test identities, tools and all resource/acceptance limits",
++    "mechanical_fixture": "Eight local helper/PATH tests; fixture executables are labelled fixtures and cannot qualify real tool versions, systemd, HIA, Cargo or Rust."
+   }
+ }
+--- r0/README_ZH.md
++++ r1/README_ZH.md
+@@ -1,6 +1,20 @@
+-# current120：独立 GitHub Ubuntu 4+1 冻结候选 R0
++# current120：独立 GitHub Ubuntu 4+1 冻结候选 R1
+ 
+-这是一个**尚未派发**的新 CI 候选。原远端只读准备的 UNKNOWN 事实保持不变；本包不读取或重启该任务，不复用其缓存、二进制或执行身份，也不复跑旧 2395 项。
++这是一个**尚未派发**的修订 R1 CI 候选。原远端只读准备的 UNKNOWN 事实保持不变；本包不读取或重启该任务，不复用其缓存、二进制或执行身份，也不复跑旧 2395 项。
++
++## R0 原失败与本版唯一运行修订
++
++原 attempt 1 已终态失败，证据 ZIP 为 8,352,838 B / SHA256 `b4e0db72211bbb86560dc20f728dbc68f8e6bfa67df0c0116f455e1dbf7e9615`。源码/容量准备、固定工具安装、V8 配对和 locked Cargo fetch 成功；gate 内只有 rustc/cargo 两条版本命令成功，`just_version` 在 Popen 时 ENOENT。HIA 编译、Cargo 构建、五项 Rust 测试均为 0，原失败不改写。
++
++完整安装日志证实：固定 taiki action 对这两个精确版本走 cargo-binstall，实际将 just 与 cargo-nextest 安装至本轮独立 `CARGO_HOME/bin`。原 `QUALIFICATION_ENVIRONMENT.json` 与 `OUTER_INTENT.json` 的 PATH 均没有这个目录。固定 action 的 fallback 分支只有在找不到 cargo 时补默认 Cargo bin；本次已有 cargo，因此未补独立安装目录。这是交付的 PATH 不完整，不能称为已经证实的 systemd 丢失环境。
++
++R1 只在 `launch_ci.py` 将现有独立 `CARGO_HOME/bin` 放到原 PATH 前面；同时在真正派发前解析 just、cargo-nextest、cargo、rustc 的实际绝对路径，并读取普通可执行文件的完整 SHA256/长度，保存 `TOOL_PATH_BINDINGS.json`。两个新安装工具须确实来自同一独立 Cargo bin。原 `/usr/bin/env -i` 将这份完整 PATH 交给同一个 systemd 路径；Cargo 子命令也由该 PATH 找到 cargo-nextest。gate 仍执行原四条精确版本命令，实际版本不符仍拒绝。
++
++`SOURCE_CAPSULE.json`、`source_guard.py`、`prepare_ci.py`、整个 `qualify_ci.py` 均逐字不变，包括 14 个原监督/验收函数、五项测试、全部 Cargo/HIA 命令、超时、RAM/CPU/空间与接受条件。活动工作流仅将 capsule 路径切到独立 `current120_github_r1`。R0 目录和原失败证据保留。
++
++本地只有 8 项 PATH 机械回归实际通过：旧 PATH 缺两个工具、补齐后全部四项字节绑定、真实 env-i 启动带标签的 fixture just、fixture cargo 子进程寻找同一个 fixture nextest、安装目录优先，以及缺失/不可执行工具拒绝。这些是明确的临时脚本夹具，不是实际工具版本、systemd、HIA 或 Rust 资格。R1 workflow 尚未派发，root 审阅后决定新 commit 的首次运行；本子代理未移 ref 或重试旧 run。
++
++固定安装源码：<https://github.com/taiki-e/install-action/blob/44c6d64aa62cd779e873306675c7a58e86d6d532/main.sh>。原 fallback 的完整内容与实际安装日志另保管；`R0_TO_R1.patch` 给出逐项差异。
+ 
+ ## 固定源码与交付位置
+ 
+@@ -10,7 +24,7 @@
+ 
+ Root 可将本目录的公开交付文件置于：
+ 
+-`research/cell_system_review_20261231/current120_github_r0/`
++`research/cell_system_review_20261231/current120_github_r1/`
+ 
+ 并将同字节 `current120-frozen-gate-20270101.yml` 同时置于 `.github/workflows/`。工作流会核两份 YAML 逐字相同；触发 capsule 使用 `github.sha`，生产检出始终使用固定 da321。没有任何 ref 操作由本子代理执行。
+ 
+@@ -72,4 +86,4 @@
+ 
+ 只有 GitHub job 最终 success、systemd 原 Result=success/ExecMainStatus=0、driver RESULT=passed、FAILURE/CUSTODY_FAILURE 缺失、原子组关闭与证据上传成功同时成立才接受。若 RESULT 后超时，原 FAILURE 和外层退出仍可否决。任何未运行/解析/容量/构建/上传失败须保留自己的层级，不拼接成旧 2395 或最新主线全绿。
+ 
+-当前只完成代码构造、AST/YAML/JSON 解析、全 120 字节/hash/Git blob 检查和原监督/验收函数逐字对比。workflow dispatch、Rust/Cargo/HIA 执行次数均为 0。最终启用由 root 审阅完整候选后创建独立 commit；本包没有移动任何 ref。
++本版完成代码构造、AST/YAML/JSON 解析、全 120 字节/hash/Git blob 检查、原监督/验收函数逐字对比，以及上述 8 项机械回归。R1 workflow dispatch、Rust/Cargo/HIA 执行次数均为 0；R0 的实际失败另保留。最终启用由 root 审阅完整候选后创建独立 commit；本包没有移动任何 ref。
+--- r0/SOURCE_INDEX.json
++++ r1/SOURCE_INDEX.json
+@@ -63,6 +63,23 @@
+       "git_blob": "4f0d8143b0959a814787e739a120dfd2a6dc352b",
+       "bytes": 6638,
+       "sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6"
++    },
++    {
++      "repository": "taiki-e/install-action",
++      "revision": "44c6d64aa62cd779e873306675c7a58e86d6d532",
++      "path": "action.yml",
++      "git_blob": "98cadc334c15b33dab5b9750af33506e151f5850",
++      "bytes": 1795,
++      "sha256": "225eb01eed78c354fd51af7c9a25dd37d14a71bd7b9dc5877847f43e4ce41334"
++    },
++    {
++      "repository": "taiki-e/install-action",
++      "revision": "44c6d64aa62cd779e873306675c7a58e86d6d532",
++      "path": "main.sh",
++      "git_blob": "1645a3962fa161b765dc7870882909809a5c1b16",
++      "read_scope": "Complete original retained; fallback and install-path sections inspected with actual run logs.",
++      "bytes": 31824,
++      "sha256": "872511cfcb0c52e730b98afd18eaf2e4fd6853010101d97b45cee31a459d528f"
+     }
+   ],
+   "compiler_repository_public_verified": true,
+--- r0/current120-frozen-gate-20270101.yml
++++ r1/current120-frozen-gate-20270101.yml
+@@ -5,7 +5,7 @@
+     branches: [main, "qualification/current120-*"]
+     paths:
+       - ".github/workflows/current120-frozen-gate-20270101.yml"
+-      - "research/cell_system_review_20261231/current120_github_r0/**"
++      - "research/cell_system_review_20261231/current120_github_r1/**"
+   workflow_dispatch:
+ 
+ permissions:
+@@ -28,7 +28,7 @@
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/current120_github_r0
++      CAPSULE_REL: research/cell_system_review_20261231/current120_github_r1
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+@@ -48,7 +48,7 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/current120_github_r0/
++            /research/cell_system_review_20261231/current120_github_r1/
+             /.github/workflows/current120-frozen-gate-20270101.yml
+ 
+       - name: Checkout complete fixed production baseline
+--- r0/launch_ci.py
++++ r1/launch_ci.py
+@@ -1,11 +1,34 @@
+ """One aggregate cgroup-bounded CI gate, with original unit result retained."""
+ import json
+ import os
++import shutil
+ from pathlib import Path
+ import subprocess
+ import sys
+ import time
+ import source_guard as guard
++
++def bind_command_path(environment):
++    """Bind tools installed into the isolated Cargo home before systemd handoff."""
++    bound = dict(environment)
++    cargo_bin = (Path(bound['CARGO_HOME']) / 'bin').resolve(strict=True)
++    guard.require(cargo_bin.is_dir() and bound.get('PATH'), 'installed Cargo bin and original PATH')
++    original_path = bound['PATH']
++    bound['PATH'] = str(cargo_bin) + os.pathsep + original_path
++    tools = []
++    for name in ('just', 'cargo-nextest', 'cargo', 'rustc'):
++        selected = shutil.which(name, path=bound['PATH'])
++        guard.require(selected is not None, 'installed executable missing: ' + name)
++        path = Path(selected).resolve(strict=True)
++        guard.require(os.access(path, os.X_OK), 'executable tool: ' + name)
++        if name in ('just', 'cargo-nextest'):
++            guard.require(path == (cargo_bin / name).resolve(strict=True),
++                          'original isolated Cargo install: ' + name)
++        raw = guard.read(path, 64 * 1024**2)
++        tools.append({'name': name, 'selected_path': selected, 'resolved_path': str(path),
++                      'bytes': len(raw), 'sha256': guard.sha(raw)})
++    return bound, {'original_path': original_path, 'qualified_path': bound['PATH'], 'tools': tools}
++
+ 
+ package = Path(__file__).resolve().parent
+ evidence = Path(os.environ['CURRENT120_EVIDENCE']).resolve(strict=True)
+@@ -22,6 +45,8 @@
+  'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_ACTIONS', 'RUNNER_OS', 'RUNNER_ENVIRONMENT')
+ env = {key: os.environ[key] for key in env_names if key in os.environ}
+ env.update(CARGO_NET_OFFLINE='true', RUST_BACKTRACE='1', LANG='C.UTF-8')
++env, tool_binding = bind_command_path(env)
++guard.save(evidence / 'TOOL_PATH_BINDINGS.json', tool_binding)
+ for key in ('RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH'):
+     guard.require(key in env and Path(env[key]).is_file(), 'complete original verified V8 pair')
+ guard.save(evidence / 'QUALIFICATION_ENVIRONMENT.json', env)

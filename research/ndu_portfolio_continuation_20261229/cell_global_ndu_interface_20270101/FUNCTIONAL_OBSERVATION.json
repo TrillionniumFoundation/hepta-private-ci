@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.cell-global-advisory-functional-observation.v1",
+  "record_kind": "new summary of actual tool output; not a restored original result artifact",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_cell_global_contract"
+  ],
+  "python": "3.12.16",
+  "exit_code": 0,
+  "unittest_test_groups": 15,
+  "unittest_observed_seconds": 0.086,
+  "subprocess_wall_seconds": 0.307637354999315,
+  "source_before": {
+    "cell_global_contract.py": {
+      "bytes": 13002,
+      "sha256": "24e6d54399876dba914871102831bdee55864908c6e88205c89bbc7600997f01"
+    },
+    "test_cell_global_contract.py": {
+      "bytes": 8914,
+      "sha256": "30651c033de7cdd76b245440886ee10401ed3a590a610e68aedb301c8b87f6a3"
+    }
+  },
+  "source_before_after_identical": true,
+  "original_result_artifact": {
+    "name": "FUNCTIONAL_RESULT.json",
+    "write_error": "[Errno 28] No space left on device",
+    "valid_receipt_formed": false,
+    "observed_file_bytes": 0,
+    "original_bytes_restored": false
+  },
+  "scope": "synthetic metadata contract checks; not real Cell/solver/native/model qualification",
+  "real_Cell_owner_calls": 0,
+  "NDU_solver_calls": 0,
+  "HIA_calls": 0,
+  "model_calls": 0,
+  "global_policy_activation": false,
+  "checks": [
+    "explicit abstain value",
+    "all-negative utilities",
+    "masked best candidate",
+    "frozen-order ties",
+    "objective-family mismatch",
+    "law/cost/clock/prefix/terminal/profile/horizon identities",
+    "source request/menu identity",
+    "complete ordered unique rows",
+    "two observation-point currentness",
+    "deadline and clock rollback",
+    "finite words and exact types",
+    "missing/disallowed abstain",
+    "aliased frozen-input mutation",
+    "callback failure without dispatch/retry",
+    "string subclass rejection"
+  ]
+}
+

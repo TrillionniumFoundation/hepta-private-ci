@@ -1,0 +1,146 @@
+--- a/gaussian_owner_github_r0/gaussian-owner-frozen-gate-20270101.yml
++++ b/gaussian_owner_github_r1/gaussian-owner-frozen-gate-20270101.yml
+@@ -1,6 +1,11 @@
+ name: Gaussian original owner fixed 680b 43-source
+ 
+ "on":
++  push:
++    branches: [main]
++    paths:
++      - ".github/workflows/gaussian-owner-frozen-gate-20270101.yml"
++      - "research/cell_system_review_20261231/gaussian_owner_github_r1/**"
+   workflow_dispatch:
+     inputs:
+       expected_control_sha:
+@@ -22,15 +27,15 @@
+     timeout-minutes: 240
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+-      EXPECTED_CONTROL_SHA: ${{ inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-original-owner-680b43-r0
++      EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
++      QUALIFICATION_KEY: a77714-gaussian-original-owner-680b43-r1
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_owner_github_r0
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_owner_github_r1
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+@@ -51,7 +56,7 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_owner_github_r0/
++            /research/cell_system_review_20261231/gaussian_owner_github_r1/
+             /.github/workflows/gaussian-owner-frozen-gate-20270101.yml
+ 
+       - name: Checkout complete fixed production baseline
+--- a/gaussian_owner_github_r0/PROTOCOL.json
++++ b/gaussian_owner_github_r1/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.gaussian.original-owner.github-qualification.v1",
+-  "revision": "r0",
++  "revision": "r1",
+   "status": "authored_not_dispatched",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "fixed_source_commit": "680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf",
+@@ -10,8 +10,8 @@
+   "source_capsule_git_blob": "f1892ffdd772c12767f929d7fd6b301fecc4708e",
+   "initial_overlay_count": 43,
+   "full_original_parents": 26,
+-  "new_execution_identity": "One root-authorized first-attempt GitHub workflow dispatch and exact control commit; no old CI or h job replay.",
+-  "qualification_key": "a77714-gaussian-original-owner-680b43-r0",
++  "new_execution_identity": "One root-authorized first-attempt GitHub main push for exactly this workflow/new capsule paths, or explicit workflow_dispatch with matching approved control SHA; no prior R0 execution or old CI/h job replay.",
++  "qualification_key": "a77714-gaussian-original-owner-680b43-r1",
+   "tools": {
+     "HIA_bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+     "HIA_build": "Original complete native-selfhost B1/B2/B3; fixed allocator profile; no alternate producer or seed-only selector.",
+@@ -516,5 +516,15 @@
+     "Rust_tests": 0,
+     "new_native_calls": 0,
+     "workflow_dispatches": 0
++  },
++  "trigger_binding": {
++    "main_push_paths": [
++      ".github/workflows/gaussian-owner-frozen-gate-20270101.yml",
++      "research/cell_system_review_20261231/gaussian_owner_github_r1/**"
++    ],
++    "push_expected_control": "github.sha",
++    "manual_expected_control": "required explicit input must equal github.sha",
++    "prior_unexecuted_control_manifest": "f4058369eb9e0ffc040d6aba74f709acf18d7829",
++    "old_r0_dispatches": 0
+   }
+ }
+--- a/gaussian_owner_github_r0/check_static_ci.py
++++ b/gaussian_owner_github_r1/check_static_ci.py
+@@ -147,12 +147,19 @@
+           "required authored function exists once:" + leaf)
+ 
+ workflow = yaml.safe_load(read("gaussian-owner-frozen-gate-20270101.yml"))
+-check(set(workflow["on"]) == {"workflow_dispatch"}, "manual exact dispatch only; no push trigger")
++check(set(workflow["on"]) == {"push", "workflow_dispatch"}, "only bounded main push and explicit manual dispatch")
++check(workflow["on"]["push"] == {"branches": ["main"], "paths": [
++      ".github/workflows/gaussian-owner-frozen-gate-20270101.yml",
++      "research/cell_system_review_20261231/gaussian_owner_github_r1/**"]},
++      "main push matches only this workflow and this new capsule")
++check(workflow["on"]["workflow_dispatch"]["inputs"]["expected_control_sha"]["required"] is True
++      and workflow["on"]["workflow_dispatch"]["inputs"]["expected_control_sha"]["type"] == "string",
++      "manual dispatch requires explicit control SHA")
+ check(workflow["permissions"] == {"contents": "read"}, "read-only repository permissions")
+ job = workflow["jobs"]["fixed-source"]
+ check(job["if"] == "github.run_attempt == 1" and job["runs-on"] == "ubuntu-24.04",
+       "new first-attempt Linux CI profile")
+-check(job["env"]["EXPECTED_CONTROL_SHA"] == "${{ inputs.expected_control_sha }}" and
++check(job["env"]["EXPECTED_CONTROL_SHA"] == "${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}" and
+       job["env"]["QUALIFICATION_KEY"] == plan["qualification_key"], "root-approved exact control binding")
+ check(job["timeout-minutes"] == 240 and workflow["concurrency"]["cancel-in-progress"] is False,
+       "finite workflow; no concurrent cancellation")
+--- a/gaussian_owner_github_r0/README_ZH.md
++++ b/gaussian_owner_github_r1/README_ZH.md
+@@ -1,4 +1,4 @@
+-# Gaussian 原 CellJournal 与 worker：固定 680b / 43 源 GitHub 资格 R0
++# Gaussian 原 CellJournal 与 worker：固定 680b / 43 源 GitHub 资格 R1
+ 
+ 本目录是待执行的独立 CI 封套。当前完成的是源码文本、AST、YAML、shell 语法与身份复核；Cargo、正式 HIA 构建、新 native 调用及 workflow dispatch 均为 0。它不继承 current120 的 4+1 结果，也不代表当前 main 已组合通过。
+ 
+@@ -12,9 +12,9 @@
+ 
+ ## 唯一新执行身份
+ 
+-拟用 key 为 `a77714-gaussian-original-owner-680b43-r0`。workflow 只有手动 `workflow_dispatch`，没有 push 自动触发；必须传入 root 已审的实际 control commit，并在准备与内门中核 `GITHUB_SHA == expected_control_sha`。只接受第一次 run attempt。每个 run 使用全新源码 checkout、Cargo home、target、native 输出、Bazel cache 与 evidence 目录，不共享旧 CI 或远端作业的缓存和 executable。发布 ref 和一次 dispatch 由 root 完成，本交付没有修改 ref 或启动 CI。另一次手动 dispatch 不是此封套自动授权的重试。
++拟用 key 为 `a77714-gaussian-original-owner-680b43-r1`。workflow 增加 main push，但路径仅匹配本唯一 workflow 和新 `gaussian_owner_github_r1/**` 目录。push 下 `EXPECTED_CONTROL_SHA` 绑定 `github.sha`；保留的 `workflow_dispatch` 必须显式输入同一 commit。在准备与内门中继续核 `GITHUB_SHA == EXPECTED_CONTROL_SHA`。只接受第一次 run attempt。每个 run 使用全新源码 checkout、Cargo home、target、native 输出、Bazel cache 与 evidence 目录，不共享旧 CI 或远端作业的缓存和 executable。发布 ref 和一次 dispatch 由 root 完成，本交付没有修改 ref 或启动 CI。另一次手动 dispatch 或以后再次改动本专属路径的 push，都不是对已执行身份的自动重试授权；需在原任务中明确新的冻结身份。此次 R1 是未执行控制的首次可触发版本。
+ 
+-完整控制 diff 为 `CURRENT120_R1_TO_GAUSSIAN_OWNER_R0.patch`。参照是已公开的 `current120_github_r1`；其旧 R0 PATH 失败及 R1 自身运行结果保持独立。新 `qualify_ci.py` 有 23 个顶层函数逐字保持，其中 8 个是原 held-leader / WNOWAIT / PGID 清理函数；`source_guard.py` 有 11 个不变函数；`launch_ci.py::bind_command_path` 也逐字相同。这些是本轮机械比较结果，不是新执行结果。
++R0 完整控制 diff 仍为 `CURRENT120_R1_TO_GAUSSIAN_OWNER_R0.patch`；本次只读触发修订另见 `CI_CONTROL_R0_TO_R1.patch`。原 R0 manifest `f4058369eb9e0ffc040d6aba74f709acf18d7829` 保留且从未发布/派发。参照是已公开的 `current120_github_r1`；其旧 R0 PATH 失败及 R1 自身运行结果保持独立。新 `qualify_ci.py` 有 23 个顶层函数逐字保持，其中 8 个是原 held-leader / WNOWAIT / PGID 清理函数；`source_guard.py` 有 11 个不变函数；`launch_ci.py::bind_command_path` 也逐字相同。这些是本轮机械比较结果，不是新执行结果。
+ 
+ ## 顺序与真实来源
+ 
+@@ -48,6 +48,6 @@
+ 
+ ## 当前证据状态
+ 
+-`STATIC_RECONCILIATION.json` 是本轮实际静态验证：226 条检查、5 个控制 Python AST、workflow YAML 和 Bash 语法、43+26 完整内容身份、28 名字及原监督函数比较。候选模块没有被 import，Rust/HIA/native/CI 均为 0。
++`STATIC_RECONCILIATION.json` 是本轮实际静态验证：228 条检查、5 个控制 Python AST、workflow YAML 和 Bash 语法、43+26 完整内容身份、28 名字及原监督函数比较。候选模块没有被 import，Rust/HIA/native/CI 均为 0。
+ 
+ 完整 source capsule 和上游文档已经有独立 Library 保管；本目录交付仍需 root 全文审、发布 control commit 与唯一新 run 才能产生真实资格。通过固定 680b 也不自动覆盖后续 main 并发变化；发布活动源码前必须按实际新父检查并保留原有贡献。
+--- a/gaussian_owner_github_r0/SOURCE_ORIGINS.json
++++ b/gaussian_owner_github_r1/SOURCE_ORIGINS.json
+@@ -62,5 +62,12 @@
+     "new_native": 0,
+     "workflow_dispatches": 0,
+     "ref_updates": 0
++  },
++  "control_revision": "r1",
++  "original_unexecuted_r0": {
++    "manifest": "f4058369eb9e0ffc040d6aba74f709acf18d7829",
++    "workflow": "a11f0a147be095f2c49413439b6b483b9021a4c7",
++    "protocol": "6ac34e09101af6fc62d198fccf16b17a5904c380",
++    "dispatches": 0
+   }
+ }

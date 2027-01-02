@@ -1,0 +1,164 @@
+name: ACT native fixed panel R1
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hepta-fee-act-native-actions-r1.yml"
+      - "research/cell_system_review_20261231/fee_act_native_actions_r1/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-fee-act-native-actions-r1
+  cancel-in-progress: false
+
+jobs:
+  native:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-NATIVE-R1-ONCE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CAPSULE_REL: research/cell_system_review_20261231/fee_act_native_actions_r1
+      CAPSULE_SHA256: "23b8b0aec40643b8650ce016d7078c36d1ae7dfb356e8dff67a0cfae38abd897"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Record original Actions identity
+        id: identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/hepta-fee-act-native-actions-r1-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
+          mkdir -m 700 "$evidence"
+          printf '{"repository":"%s","sha":"%s","run_id":"%s","run_attempt":"%s","event_name":"%s","native_calls":0}\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_EVENT_NAME" > "$evidence/START.json"
+
+      - name: Checkout the exact reviewed capsule and workflow
+        id: capsule
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/cell_system_review_20261231/fee_act_native_actions_r1/
+            /.github/workflows/hepta-fee-act-native-actions-r1.yml
+
+      - name: Checkout only fixed official compiler inputs
+        id: official
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: official
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /hepta/
+            /docs/HIA_BYTE_WRAPPER_ABI.json
+            /docs/HIA_CORE_EMITTER_ABI.json
+            /docs/HIA_CORE_LOWERING_ABI.json
+            /docs/HIA_MACHINE_OBJECT_ABI.json
+            /pyproject.toml
+
+      - name: Select the fixed interpreter version
+        id: python
+        timeout-minutes: 3
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12.16"
+          architecture: "x64"
+          check-latest: false
+          allow-prereleases: false
+
+      - name: Freeze actual environment and exact single-run request
+        id: prepare
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -I -S -B -c 'import ast,sys; from pathlib import Path; root=Path(sys.argv[1]); names=sorted(root.rglob("*.py")); assert len(names)==9; [ast.parse(p.read_bytes(), filename=str(p)) for p in names]' "$GITHUB_WORKSPACE/$CAPSULE_REL"
+          python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/prepare_actions.py" \
+            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256" "$GITHUB_WORKSPACE/official"
+
+      - name: Run one native service and independently read its saved outputs
+        id: native
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/launch_actions.py" \
+            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256"
+
+      - name: Preserve original complete or partial evidence
+        id: custody
+        if: always() && steps.capsule.outcome == 'success' && steps.python.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/collect_artifact.py" \
+            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256"
+
+      - name: Record status before immutable upload
+        id: status
+        if: always()
+        shell: bash
+        env:
+          OBSERVED_JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 -I -S -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-fee-act-native-actions-r1-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
+          path.mkdir(mode=0o700, exist_ok=True)
+          with (path / "STATUS_BEFORE_UPLOAD.json").open("x") as stream:
+              json.dump({"status_before_upload": os.environ["OBSERVED_JOB_STATUS"],
+                         "sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+                         "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                         "requires_external_final_run_job_and_artifact_acceptance": True}, stream, sort_keys=True)
+              stream.write("\n")
+              stream.flush()
+              os.fsync(stream.fileno())
+          PY
+
+      - name: Upload immutable original evidence even after failure
+        id: upload
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fee-act-native-r1-${{ github.sha }}-${{ github.run_id }}-1
+          path: |
+            ${{ runner.temp }}/hepta-fee-act-native-actions-r1-${{ github.run_id }}-1-bootstrap/
+            ${{ runner.temp }}/hepta-fee-act-native-actions-r1-${{ github.run_id }}-1-artifact/
+          overwrite: false
+          compression-level: 0
+          include-hidden-files: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Require every original qualification and custody step
+        if: always()
+        shell: bash
+        env:
+          PREPARATION_OUTCOME: ${{ steps.prepare.outcome }}
+          NATIVE_OUTCOME: ${{ steps.native.outcome }}
+          CUSTODY_OUTCOME: ${{ steps.custody.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          test "$PREPARATION_OUTCOME" = success
+          test "$NATIVE_OUTCOME" = success
+          test "$CUSTODY_OUTCOME" = success
+          test "$UPLOAD_OUTCOME" = success
+          test -n "$ARTIFACT_ID"
+          test -n "$ARTIFACT_DIGEST"

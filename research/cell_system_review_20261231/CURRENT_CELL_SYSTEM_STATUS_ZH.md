@@ -458,3 +458,45 @@ current140 的完整 Clippy tests 检查曾发现23处测试 fixture 的 expect_
 窄域参考实际5,011行通过，其中4,984数值、27拒绝；另含幂等复核，共9,995次窄域参考和4,984次原通用参考，wall约3.20361s。全部输入前后相同，最大观测比较数109；完整3,055,356 B记录已保管。官方HIA/VM/native、模型和owner调用仍为0。这一源与参考资格不替代正式机器接入。
 
 已读并保留主干safe_binary_blend的独立浮点补数合同。两种guard不保证相同边界，不移用16输入对/174断言。生产接入仍须经完整state/model/cursor、CellJournal epoch/revision/fence、机器ABI、全成本和独立新任务采用门。
+
+
+## 19. 保持算子原生完成与宽域费用 ACT 数学面板补齐
+
+[Retention完整原生结果](retention_native_r0/ACTUAL_NATIVE_RESULT_ZH.md)把第18节同一9,051字节HIA源推进到官方dc7c2d hosted direct x86-64路线。实际assemble1、build1、emit2、compile1、verify6，原进程exit0。总计**10,009 entered/completed：9,970 success、27 Core拒绝、12 ABI拒绝**，包括全部4,984次选择值幂等检查与2次相邻非重叠区间检查。5,011条BASE完整记录逐字节等于执行前参考。独立原件读取完成139,873项检查，其中4,984个成功输出的两标签保持不等式及binary64端点紧性均用精确有理数核验；读取没有再执行候选。完整公开记录、原镜像及私密环境/命令/封套已分别保管。
+
+父进程RESULT写入前wall为4.955560952992528秒、CPU为3.9654399350000005秒，子进程CPU为0.797922759秒。这些范围不包含全部研发与部署成本。原生固定面板通过未完成整个worker自举、通用机器精化、业务采用或RSI净收益。
+
+[ACT实际数学资格](fee_aware_act_wide_r1_math_r2/ACTUAL_QUALIFICATION_R2_ZH.md)保留原R0在150秒墙时边界退出1的结果，仅对缺少的197条执行独立R2后缀，后缀exit0。另一原件读取器合并前缀/后缀，得到**8,633条唯一连续原记录：8,591数值成功、39 Core拒绝、2 ABI extent、1 ABI alias、不确定0**。8,525个既有动作全部保持；三份实际causal forecast在五档费用下形成15个额外成功输入。合并报告写出前345,297项检查，包含ZIP回读后的终态为345,305项。原R0额外开始但未完整结束的limb调用及失败成本保留，不能称一次新跑的8,633项全绿。本数学阶段native调用为0，同源原生封套另行推进。
+
+Gaussian完整state journal候选沿用原owner、File/witness和单写者。R1补上正常Observe提交后完整checkpoint/cursor推进、冷重开及下一request从新帧构造的回归。旧FIRST夹具与当前seed的nonce不一致已定位；R1只在明确标注的结构夹具副本中重绑回显，原捕获件不变。该源码11项测试目前仅已编写，Rust/worker/native执行为0。原worker迟到/取消时已正常返回的完整帧保管、实际invocation绑定和同journal可信端口继续接线。
+
+当前120候选的最小4+1工程门正在准备独立GitHub cold-build封套。原h操作尚无可确认终态，继续按原身份观察。全局CI另有旧codespell源身份过期及并发main更新后的取消，不能写当前main全绿。既有2395分层资格、后来的定向资格及新候选各自绑定源码。下一个完整闭合点仍是原worker真实完成→同一journal接纳→forecast/有费动作→原学习owner独立选择→不同新任务实际采用。维持7族/11角色/17合法绑定和当前6个Mixed核，按实际状态差异、负迁移与净成本决定新增分化类型。
+
+
+## 20. 持久化修复、有限网格可塑性与新的原生保持算子
+
+本节延续上述固定版本，不把不同运行合并为一次全仓通过。当前仍采用7功能族／11角色／17合法绑定与6个Mixed内核；Gaussian新接线是待同源Rust资格的候选，尚未成为生产Mixed的第七内核。
+
+### 20.1 两个具体研究存储缺口
+
+[独立重试同步profile](composite_retry_profile_r0/PROFILE_ENTRY_REVIEW_ZH.md)与完整30件工具目录已发布。修复的是状态replace成功、目录fsync失败后，精确重试过早返回原ACK的问题；新路径在原锁内再次同步目录，不重写状态或重做模型调用。原两个真实EIO回归分别保留基线失败与候选通过，新增实际CLI create/snapshot均返回0，旧冻结profile原字节保留。
+
+[完整产物V2合同](composite_artifact_binding_v2_r1/F2_COMPLETE_ARTIFACT_BINDING_REVIEW_ZH.md)修复未来FINAL只绑定协议／决策、未绑定完整原产物集合的问题。新增helper将18件完整产物的有序路径、长度和摘要绑定到新FINAL，消费者复用同批已核字节。12项完整性测试和3个明确无模型生产器夹具实际通过；原总门outer1源于保存件reader的tar父目录表示，独立R2只读核对19件后outer0，原失败保留。V2真实科学生产、新consumer profile冻结及采用仍未执行。原私密生产器和科学归档保存在原私密仓与Library，公开仓只交付通用代码、测试及脱敏合同。
+
+### 20.2 约束动作保持与可塑性阈值
+
+[含费净收益保持R0](net_return_retention_r0/RESULT_AND_SCOPE_ZH.md)已有实际精确参考：225区间、2025完整投影记录、4050投影调用、516100完整网格可行性检查和12非法输入拒绝。原数值全文通过压缩运输和Library保管；这不产生新统计样本或采用权限。
+
+进一步证明并[完整枚举](net_return_finite_grid_r0/PROOF_ZH.md)：当前K网格、五费率和β=(d−1)/d合同下，d≥130378时所有父动作只能保持原动作。645125个父动作／费率组合与1290240个合法有向邻格均核对；这限制本动作保护算子的可采用变化，不等于内部学习停止。控制器应显式记录允许变化的范围，而非不断收紧预算后仍声称持续采用改进。
+
+同一推导得到无二分紧端点：用N₀−floor(N₀/d)改写阈值，再分段线性反演，固定4次整数除法。新的[精确参考](net_return_closed_form_r0/RESULT.json)比较原225区间，并检查全网格在各父动作最大非平凡d与下一d的两侧，共1290475个区间、6452273项检查，原返回成功。算法操作数不替代原生计时或端到端成本。
+
+对应新HIA为8636B、5函数／9块／186操作及终结。唯一原生执行已实际outer0，官方dc7 hosted direct路线完成assemble1/build1/emit2/compile1/verify6；4095次调用包含4052成功、31Core拒绝、12ABI拒绝、2025选中动作幂等和2相邻区间。22216B原镜像SHA256为2e8ef0c84aca05f06177340a8af4ab96581c20e1a31836a1b40ab9e612e9c984。完整32成员原件已在持久目录与Library保存，原工具终态还携带完整压缩字节；独立保存件reader在本节写入时仍未完成，故本节不把原进程返回成功写成全部资格闭合。该执行没有模型、训练、owner采用、新任务样本或B3资格。
+
+### 20.3 保留两项原失败与当前工程门
+
+[宽域ACT原生R0](fee_act_native_r0/CUSTODY_LOSS_R0.json)实际终态为0，程序报告8633次完成且未见unexpected/uncertain；但执行器重置前未完成原大归档上传，原始缓冲记录丢失，独立reader执行数为0。因此整体qualification_accepted=false。现有终态原文、源／协议／执行环境和丢失事实分别保管；不由数学期望重造原机器输出。新的Actions存储修订须另立运行身份。
+
+Current120 GitHub原R0在just版本启动时ENOENT，HIA构建和五项Rust测试都没有开始。全部原43件与完整日志已保管。R1修订只把实际独立CARGO_HOME/bin补入原PATH，并逐字记录四个工具身份；120源、整个qualifier、五项验收和全部资源限制不变。新commit55b05c53f17cdedb61f1c78bfde5c7cd0e12eb15触发独立run53257250874；本节写入时实际进入有界HIA／Rust执行门，整体仍in_progress。各阶段结果须以原终态、日志和artifact判定，不能从step名称推定已通过。
+
+当前最关键的下一链仍是同源worker→原journal完整状态→因果forecast／同费用动作→独立学习选择→不同新任务采用与全部成本。局部数学正确、ABI正确、存储完整和代码编译是不同必要条件；现有结果还没有给出无条件递归自我改进或全面超越现存Agent的证明。

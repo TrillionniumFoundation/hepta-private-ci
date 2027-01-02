@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.current120.path-handoff-mechanical.v1",
+  "status": "frozen_before_first_execution",
+  "scope": "stdlib fixture-only PATH binding and exact env -i; no real systemd/Cargo/Rust/HIA",
+  "cases": 8,
+  "command": [
+    "python",
+    "-B",
+    "test_environment_handoff.py"
+  ],
+  "cpu_soft_seconds": 10,
+  "cpu_hard_seconds": 15,
+  "wall_alarm_seconds": 20,
+  "child_timeout_seconds": 2,
+  "automatic_retries": 0,
+  "inputs": [
+    {
+      "name": "launch_ci.py",
+      "bytes": 6411,
+      "sha256": "a43d4c32c1a73f1fd00b22b9fd6ff45b237959dfa45fcde6ca4b631733b581e6"
+    },
+    {
+      "name": "source_guard.py",
+      "bytes": 6900,
+      "sha256": "06334cf6e2447d48181f41adbd68b0103604db7a07b3d328efe859541e44b534"
+    },
+    {
+      "name": "test_environment_handoff.py",
+      "bytes": 4467,
+      "sha256": "b82bace71a06c9ce71e489a370d1f4e57182881cdf6e70779e7d4f42494c9121"
+    }
+  ]
+}

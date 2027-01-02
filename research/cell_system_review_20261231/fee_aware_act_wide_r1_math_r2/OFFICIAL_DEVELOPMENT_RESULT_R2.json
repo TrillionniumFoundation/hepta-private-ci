@@ -1,0 +1,84 @@
+{
+  "schema": "fee-act.wide-r1.official-development-result.r0",
+  "status": "official_syntax_types_loans_passed",
+  "candidate_source": {
+    "bytes": 79438,
+    "sha256": "243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174",
+    "git_blob": "30e88f4480280245505e8bb0055578584386f0d0"
+  },
+  "compiler": {
+    "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "files": 3546,
+    "bytes": 97229285,
+    "inventory_sha256": "dc4acae04d2af74499192c661918873467ba9d72b0b39e83f58d196e81031954",
+    "before_after_all_bytes_equal": true
+  },
+  "original_execution": {
+    "controller_exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "assemble_program_entered": 1,
+    "assemble_program_return_event": 1,
+    "verify_program_entered": 3,
+    "verify_program_return_event": 3,
+    "wall_seconds": 1.153170321995276,
+    "cpu_seconds": 0.917866941,
+    "max_rss_kib": 49172,
+    "stderr_bytes": 0
+  },
+  "graph": {
+    "functions": 23,
+    "blocks": 173,
+    "ops_and_terminators": 1253
+  },
+  "canonical": {
+    "bytes": 171076,
+    "sha256": "59e09865013b15fe42b765cde50be47c23dc26b307be45e21040069d86b3cde4"
+  },
+  "official_report": {
+    "bytes": 1513,
+    "sha256": "448dac3e8565fc8fc9059e686eb37356303d0e1a3402051da621e6969b056dc3"
+  },
+  "retained_prior_attempts": [
+    {
+      "revision": "development_r0",
+      "controller_exit_code": 1,
+      "scope": "Pre-import exact input namespace rejection because the staging tool created an extra empty lock file.",
+      "official_assemble_calls": 0,
+      "official_verify_calls": 0
+    },
+    {
+      "revision": "development_r1",
+      "controller_exit_code": 1,
+      "scope": "Pre-import exact compiler namespace rejection: the original compiler checkout had 25 extra .git files; no declared source was missing.",
+      "official_assemble_calls": 0,
+      "official_verify_calls": 0
+    }
+  ],
+  "recovery": {
+    "original_directory_retained": true,
+    "full_frozen_source_copy_checked_before_after": true,
+    "independent_readonly_snapshot_files": 3546,
+    "source_contents_unchanged": true,
+    "guard_unchanged": true
+  },
+  "not_qualified": {
+    "candidate_arithmetic_calls": 0,
+    "machine_emissions": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "fits": 0,
+    "new_samples": 0,
+    "owner_calls": 0,
+    "backend_refinement": false,
+    "whole_language_soundness": false
+  },
+  "custody": {
+    "private_archive_bytes": 656877,
+    "private_archive_sha256": "f909bc424dac42b424f4a6565dfd065c551bad0f632b1644228c4832bf0a4323",
+    "members": 33,
+    "payloads": 32,
+    "all_crc_and_sha_verified": true,
+    "original_r2_closed_payloads": 11
+  }
+}

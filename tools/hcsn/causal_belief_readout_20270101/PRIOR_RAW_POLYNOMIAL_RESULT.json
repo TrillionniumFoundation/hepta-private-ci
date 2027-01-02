@@ -1,0 +1,131 @@
+{
+  "artifact_sha256": "2f2b073efefec4f46087169b0fab0f4d9d969346d917af7a41792f18f8c885f7",
+  "evaluation": {
+    "single_word": {
+      "correct_768": 642,
+      "event_retention": {
+        "cold": {
+          "original_gate_applies": true,
+          "rmse": 2075.074762345993,
+          "rmse_le_001": false,
+          "rows": 65
+        },
+        "other767": {
+          "original_gate_applies": true,
+          "rmse": 1797.776904932541,
+          "rmse_le_001": false,
+          "rows": 49855
+        },
+        "target_nonterminal": {
+          "original_gate_applies": false,
+          "rmse": 1433.3182109958213,
+          "rmse_le_001": false,
+          "rows": 64
+        }
+      },
+      "old637_lost_indices": [
+        7
+      ],
+      "original_retention_gate": false,
+      "repaired_indices": [
+        0,
+        44,
+        285,
+        390,
+        490,
+        718
+      ]
+    },
+    "two_word": {
+      "correct_768": 643,
+      "event_retention": {
+        "cold": {
+          "original_gate_applies": true,
+          "rmse": 2075.074749563439,
+          "rmse_le_001": false,
+          "rows": 65
+        },
+        "other767": {
+          "original_gate_applies": true,
+          "rmse": 1797.776972011861,
+          "rmse_le_001": false,
+          "rows": 49855
+        },
+        "target_nonterminal": {
+          "original_gate_applies": false,
+          "rmse": 1433.3181281927327,
+          "rmse_le_001": false,
+          "rows": 64
+        }
+      },
+      "old637_lost_indices": [],
+      "original_retention_gate": false,
+      "repaired_indices": [
+        0,
+        44,
+        285,
+        390,
+        490,
+        718
+      ]
+    }
+  },
+  "execution_complete": true,
+  "finite_input_consumer_qualified": true,
+  "fitted_on_new_inputs": false,
+  "generalization": "not_evaluated; all panels already exposed",
+  "live_adopted": false,
+  "new_LP_calls": 0,
+  "new_QP_calls": 0,
+  "new_model_steps": 49985,
+  "new_training_calls": 0,
+  "precision": {
+    "exact_single_input_failed_rows": [],
+    "exact_single_weight_failed_rows": [],
+    "max_reserve_ratio": 1.5109403660291423e-06,
+    "reserve_gate": true,
+    "software_bit_mismatches": []
+  },
+  "producer_replay": {
+    "error": null,
+    "feature_reference_rows": 49985,
+    "full_model_FP32": false,
+    "mode": "full",
+    "new_model_steps": 49985,
+    "original_runtime_guard_preserved": true,
+    "passed": true,
+    "producer_step_returns": 49985,
+    "readout_arithmetic": "binary32 two-word",
+    "saved_receipts": 49985,
+    "seconds": 17.896682422,
+    "source_parent_sha256": "53a6d90aed6aceca8b24a690330bc03b2a8bf217e13b84e7818d942df98972be",
+    "status": "ACTUAL_PRODUCER_REPLAY_PASSED",
+    "stored_teacher_reference_rows": 49984,
+    "unchanged_producer_F64_state": true
+  },
+  "schema": "hepta.hcsn.q77.fp32-qualification.v1",
+  "seconds": 20.985073585,
+  "source_and_inputs_unchanged": true,
+  "terminal_gates": {
+    "single_word": {
+      "cold_sign": true,
+      "min_strict_slack": -0.000191552734375,
+      "old637_signs": false,
+      "strict_639": false,
+      "target_margin": 0.04046630859375,
+      "target_operational": true,
+      "violated_rows": [
+        6
+      ]
+    },
+    "two_word": {
+      "cold_sign": true,
+      "min_strict_slack": 9.999999494757503e-05,
+      "old637_signs": true,
+      "strict_639": true,
+      "target_margin": 0.0400019995868206,
+      "target_operational": true,
+      "violated_rows": []
+    }
+  }
+}
