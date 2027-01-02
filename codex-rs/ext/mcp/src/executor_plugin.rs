@@ -61,6 +61,7 @@ impl SelectedExecutorPluginMcpContributor {
     /// Successful resolution, including a root that is not a plugin or declares no capabilities,
     /// is cached until the thread state is dropped. Environment availability never invalidates
     /// this cache; it only controls whether the cached metadata is projected into a model step.
+    /// Failed component reads or parses remain retryable; successful siblings still contribute now.
     #[tracing::instrument(name = "mcp.executor_plugin.metadata.load", skip_all)]
     async fn metadata_for_root(
         &self,
@@ -88,6 +89,7 @@ impl SelectedExecutorPluginMcpContributor {
                 return None;
             }
         };
+        let mut cacheable = true;
         let metadata = match plugin {
             Some(plugin) => {
                 // MCP server declarations and app connector declarations are separate
@@ -97,6 +99,7 @@ impl SelectedExecutorPluginMcpContributor {
                     self.mcp_provider.load(&plugin),
                     self.connector_provider.load(&plugin)
                 );
+                cacheable = servers.is_ok() && connector_declarations.is_ok();
                 let servers = servers.unwrap_or_else(|err| {
                     tracing::warn!(
                         selected_root = selected_root.id,
@@ -133,10 +136,12 @@ impl SelectedExecutorPluginMcpContributor {
         if let Some(cached) = cache.iter().find(|cached| cached.root == *selected_root) {
             return cached.metadata.clone();
         }
-        cache.push(CachedSelectedRoot {
-            root: selected_root.clone(),
-            metadata: metadata.clone(),
-        });
+        if cacheable {
+            cache.push(CachedSelectedRoot {
+                root: selected_root.clone(),
+                metadata: metadata.clone(),
+            });
+        }
         metadata
     }
 }
