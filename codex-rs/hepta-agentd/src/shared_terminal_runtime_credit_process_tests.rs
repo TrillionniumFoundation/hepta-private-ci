@@ -255,11 +255,18 @@ async fn lost_credit_reply_reopens_in_a_new_process() {
             .args(["--exact", SELECTOR, "--nocapture", "--test-threads", "1"])
             .current_dir(files.path())
             .env_clear()
-            .env("TMPDIR", tmp)
+            .env("TMPDIR", &tmp)
+            .env("HEPTA_TEST_SOCKET_TMPDIR", &tmp)
             .env(CHILD, &pins)
             .output()
             .expect("native test reader");
-        assert!(out.status.success(), "reader process did not complete");
+        assert!(
+            out.status.success(),
+            "reader process did not complete: status={} stdout={} stderr={}",
+            out.status,
+            String::from_utf8_lossy(&out.stdout),
+            String::from_utf8_lossy(&out.stderr)
+        );
         assert_eq!(
             String::from_utf8_lossy(&out.stderr)
                 .lines()

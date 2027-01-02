@@ -590,7 +590,13 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
 
     // Keep the real Unix socket within Darwin's address limit while retaining
     // independent sibling paths for the agent state and the worker journal.
-    let temporary = tempfile::Builder::new().prefix("hc").tempdir_in("/tmp")?;
+    let fixture_parent = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::path::PathBuf::from("/tmp"));
+    assert!(fixture_parent.is_absolute());
+    let temporary = tempfile::Builder::new()
+        .prefix("hc")
+        .tempdir_in(&fixture_parent)?;
     let root = temporary.path().canonicalize()?.join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
     // This is a physical Agentd/App Server integration test: a real
@@ -621,7 +627,9 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .await
         .map_err(|error| format!("physical worker accepted memory seed: {error}"))?;
 
-    let authority_directory = tempfile::Builder::new().prefix("hf").tempdir_in("/tmp")?;
+    let authority_directory = tempfile::Builder::new()
+        .prefix("hf")
+        .tempdir_in(&fixture_parent)?;
     let authority_root = authority_directory.path().canonicalize()?;
     let (authorizer, issuer) =
         crate::final_use_authorizer::tests::independent_test_authorizer(&authority_root, 4)

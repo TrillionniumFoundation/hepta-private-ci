@@ -32,6 +32,7 @@ pub(super) fn compare_fresh_process(
     let output = std::process::Command::new(std::env::current_exe()?)
         .env_clear()
         .env("PATH", "/usr/bin:/bin")
+        .env("TMPDIR", host.root.path())
         .current_dir(host.root.path())
         .args(["--ignored", "--exact", "--nocapture"])
         .arg(format!("{module}::child_reads_existing_cell_checkpoint"))
@@ -48,7 +49,9 @@ pub(super) fn compare_fresh_process(
     assert!(fs::read(host.root.path().join("acquire"))? == acquire);
     assert!(
         output.status.success(),
-        "independent readback process failed"
+        "independent readback process failed: status={} stderr={}",
+        output.status,
+        String::from_utf8_lossy(&output.stderr)
     );
     let stderr = std::str::from_utf8(&output.stderr)?;
     let mut markers = stderr
