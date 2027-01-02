@@ -425,3 +425,68 @@ async fn add_cant_add_command_and_url() -> Result<()> {
 
     Ok(())
 }
+
+const EMPTY_TOOL_ALLOWLIST_CONFIGS: [&str; 2] = [
+    r#"[mcp_servers.deny_all]
+command = "echo"
+enabled_tools = []
+
+[mcp_servers.unrestricted]
+command = "echo"
+
+[mcp_servers.limited]
+command = "echo"
+enabled_tools = ["read"]
+
+[mcp_servers.temporary]
+command = "echo"
+"#,
+    r#"[mcp_servers]
+deny_all = { command = "echo", enabled_tools = [] }
+unrestricted = { command = "echo" }
+limited = { command = "echo", enabled_tools = ["read"] }
+temporary = { command = "echo" }
+"#,
+];
+
+#[tokio::test]
+async fn adding_other_server_preserves_empty_tool_allowlist() -> Result<()> {
+    for config in EMPTY_TOOL_ALLOWLIST_CONFIGS {
+        let codex_home = TempDir::new()?;
+        std::fs::write(codex_home.path().join("config.toml"), config)?;
+        let expected = load_global_mcp_servers(codex_home.path()).await?;
+        assert_eq!(expected["deny_all"].enabled_tools, Some(Vec::new()));
+
+        let mut add_cmd = codex_command(codex_home.path())?;
+        add_cmd
+            .args(["mcp", "add", "added", "--", "echo", "hello"])
+            .assert()
+            .success();
+
+        let mut actual = load_global_mcp_servers(codex_home.path()).await?;
+        assert!(actual.remove("added").is_some());
+        assert_eq!(actual, expected);
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn removing_other_server_preserves_empty_tool_allowlist() -> Result<()> {
+    for config in EMPTY_TOOL_ALLOWLIST_CONFIGS {
+        let codex_home = TempDir::new()?;
+        std::fs::write(codex_home.path().join("config.toml"), config)?;
+        let mut expected = load_global_mcp_servers(codex_home.path()).await?;
+        assert_eq!(expected["deny_all"].enabled_tools, Some(Vec::new()));
+        assert!(expected.remove("temporary").is_some());
+
+        let mut remove_cmd = codex_command(codex_home.path())?;
+        remove_cmd
+            .args(["mcp", "remove", "temporary"])
+            .assert()
+            .success();
+
+        let actual = load_global_mcp_servers(codex_home.path()).await?;
+        assert_eq!(actual, expected);
+    }
+    Ok(())
+}
