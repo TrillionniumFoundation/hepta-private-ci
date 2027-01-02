@@ -20,6 +20,9 @@ use std::os::unix::fs::PermissionsExt;
 
 use codex_hepta_agentd as recovery_api;
 
+#[path = "final_use_process_identity_test_support.rs"]
+mod issuer_process_fixture;
+
 #[path = "../../hepta-agentd/tests/support/recovery.rs"]
 mod evidence_recovery;
 
@@ -524,6 +527,7 @@ async fn inputs(
             "revocation_revision": 1,
             "revoked_grant_ids": [],
             "issuer_timeout_ms": 2000,
+            "issuer_process_identity": issuer_process_fixture::current_issuer_identity()?,
         }))?,
     )?;
     fs::set_permissions(&path, fs::Permissions::from_mode(0o600))?;

@@ -30,7 +30,10 @@ codex_rust_crate(
     ],
     crate_name = "codex_hepta_infer_worker_host",
     extra_binaries = ["//codex-rs/cli:codex"],
-    integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
+    integration_compile_data_extra = [
+        "src/final_use_issuer_test_support.rs",
+        "src/final_use_process_identity_test_support.rs",
+    ],
     integration_test_dependency_replacements = {
         "hepta-infer-worker-host-generation_execution-test": {
             "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
@@ -61,7 +64,10 @@ joint_generation_binary()
 
 # Shared signed protocol fixture for the explicit cross-process Agentd test.
 exports_files(
-    ["src/final_use_issuer_test_support.rs"],
+    [
+        "src/final_use_issuer_test_support.rs",
+        "src/final_use_process_identity_test_support.rs",
+    ],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
 

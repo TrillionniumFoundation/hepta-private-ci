@@ -338,7 +338,7 @@ fn prepare_initial(
         material.selection_digest().as_array(),
     ]);
     let authorizer = Arc::new(
-        UnixFinalUseAuthorizer::open(&inputs.final_use_authorizer_config)
+        UnixFinalUseAuthorizer::open_production(&inputs.final_use_authorizer_config)
             .map_err(|e| e.to_string())?,
     );
     let control = Arc::new(Mutex::new(

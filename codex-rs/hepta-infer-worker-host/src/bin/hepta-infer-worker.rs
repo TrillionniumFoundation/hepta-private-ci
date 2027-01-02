@@ -123,7 +123,8 @@ async fn run(
         .capture_record_path
         .map(NativeTurnRecordDestinationV1::prepare)
         .transpose()?;
-    let final_use_authorizer = UnixFinalUseAuthorizer::open(&options.final_use_authority_config)?;
+    let final_use_authorizer =
+        UnixFinalUseAuthorizer::open_production(&options.final_use_authority_config)?;
     let config = NativeWorkerConfig {
         agentd_socket: options.agentd_socket,
         agent_id,

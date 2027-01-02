@@ -263,7 +263,7 @@ fn prepare(
     // started until the original qualification and selection factories succeed.
     load_execution.check()?;
     let authorizer = Arc::new(
-        UnixFinalUseAuthorizer::open(&inputs.final_use_authorizer_config)
+        UnixFinalUseAuthorizer::open_production(&inputs.final_use_authorizer_config)
             .map_err(|error| format!("neural original FinalUse owner: {error}"))?,
     );
     // Protected clock/frontier RPCs consume the original startup window.

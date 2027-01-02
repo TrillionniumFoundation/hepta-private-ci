@@ -3,6 +3,10 @@
 // One controlled Responses turn crosses the real Worker CLI, Agentd control
 // socket, separate-UID owner and sealed writer. This establishes no teacher
 // correctness, external-user consent, Verified Replay, training or cost grant.
+#[cfg(unix)]
+#[path = "../../hepta-infer-worker-host/src/final_use_process_identity_test_support.rs"]
+mod issuer_process_fixture;
+
 #[path = "../../hepta-infer-worker-host/src/final_use_issuer_test_support.rs"]
 mod issuer_fixture;
 #[path = "support/dev_memory_owner_fixture.rs"]
@@ -184,7 +188,15 @@ async fn native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory()
         revocation_revision: 1,
         revoked_grant_ids: BTreeSet::new(),
         issuer_timeout_ms: 2_000,
-        issuer_process_identity: None,
+        issuer_process_identity: issuer_process_fixture::current_issuer_identity()?.map(
+            |observed| {
+                codex_hepta_infer_worker_host::final_use_authorizer::IssuerProcessIdentityConfig {
+                    executable_sha256: observed.executable_sha256,
+                    cgroup_sha256: observed.cgroup_sha256,
+                    boot_id_sha256: observed.boot_id_sha256,
+                }
+            },
+        ),
     };
     let authority_path = root.join("authority.json");
     std::fs::write(&authority_path, serde_json::to_vec(&authority)?)?;

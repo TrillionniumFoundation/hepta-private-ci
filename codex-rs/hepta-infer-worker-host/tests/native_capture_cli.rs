@@ -23,6 +23,10 @@ use tokio::net::UnixListener;
 use tokio::process::Command;
 use tokio::time::timeout;
 
+#[cfg(unix)]
+#[path = "../src/final_use_process_identity_test_support.rs"]
+mod issuer_process_fixture;
+
 #[path = "../src/final_use_issuer_test_support.rs"]
 mod issuer_fixture;
 
@@ -129,7 +133,15 @@ async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Res
         revocation_revision: 1,
         revoked_grant_ids: BTreeSet::new(),
         issuer_timeout_ms: 2_000,
-        issuer_process_identity: None,
+        issuer_process_identity: issuer_process_fixture::current_issuer_identity()?.map(
+            |observed| {
+                codex_hepta_infer_worker_host::final_use_authorizer::IssuerProcessIdentityConfig {
+                    executable_sha256: observed.executable_sha256,
+                    cgroup_sha256: observed.cgroup_sha256,
+                    boot_id_sha256: observed.boot_id_sha256,
+                }
+            },
+        ),
     };
     let config_path = root.join("authority.json");
     std::fs::write(&config_path, serde_json::to_vec(&config)?)?;
@@ -374,5 +386,87 @@ async fn native_cli_capture_preflight_refuses_context_and_existing_destination()
     assert_eq!(std::fs::read(&path)?, b"preserve existing record");
     assert_eq!(std::fs::read_dir(&root)?.count(), 1);
     assert!(result.stdout.is_empty());
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn production_worker_rejects_missing_and_invalid_process_pins_before_owner_io() -> Result<()>
+{
+    let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let root = directory.path().canonicalize()?;
+    let signer = SigningKey::from_bytes(&[93; 32]);
+    let authority_path = root.join("authority.json");
+    let journal = root.join("must-not-open.journal");
+    let binary = codex_utils_cargo_bin::cargo_bin("hepta-infer-worker")?;
+    for (pin, reason) in [
+        (
+            None,
+            "Linux production final-use authority requires issuer process identity",
+        ),
+        (
+            Some(
+                codex_hepta_infer_worker_host::final_use_authorizer::IssuerProcessIdentityConfig {
+                    executable_sha256: String::new(),
+                    cgroup_sha256: "1".repeat(64),
+                    boot_id_sha256: "2".repeat(64),
+                },
+            ),
+            "invalid issuer executable SHA-256 digest",
+        ),
+    ] {
+        let config = FinalUseAuthorizerConfig {
+            issuer_socket: root.join("must-not-connect.sock"),
+            issuer_uid: rustix::process::geteuid().as_raw(),
+            signer_id: "authority-owner".into(),
+            verifying_key: signer.verifying_key().to_bytes(),
+            authority_state_dir: root.join("must-not-create-state"),
+            authority_epoch: 9,
+            revocation_revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+            issuer_timeout_ms: 2_000,
+            issuer_process_identity: pin,
+        };
+        let raw = serde_json::to_vec(&config)?;
+        std::fs::write(&authority_path, &raw)?;
+        std::fs::set_permissions(&authority_path, std::fs::Permissions::from_mode(0o600))?;
+        let mut command = Command::new(&binary);
+        command
+            .args(["--profile", "native-app-server", "--agentd-socket"])
+            .arg(root.join("must-not-connect-agentd.sock"))
+            .args([
+                "--agent-id",
+                "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c14",
+                "--generation",
+                "1",
+                "--model",
+                "mock-model",
+                "--journal",
+            ])
+            .arg(&journal)
+            .args([
+                "--request-id",
+                "strict-process-pin-preflight",
+                "--maximum-in-flight",
+                "1",
+                "--final-use-authority-config",
+            ])
+            .arg(&authority_path)
+            .stdin(Stdio::null())
+            .kill_on_drop(true);
+        let output = timeout(Duration::from_secs(30), command.output()).await??;
+        assert!(!output.status.success());
+        assert!(
+            String::from_utf8_lossy(&output.stderr).contains(reason),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(output.stdout.is_empty());
+        assert!(!journal.exists());
+        assert!(!root.join("must-not-create-state").exists());
+        assert_eq!(std::fs::read(&authority_path)?, raw);
+        assert_eq!(std::fs::read_dir(&root)?.count(), 1);
+    }
     Ok(())
 }

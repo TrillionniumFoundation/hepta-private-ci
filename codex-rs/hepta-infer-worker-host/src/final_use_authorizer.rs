@@ -127,6 +127,21 @@ impl UnixFinalUseAuthorizer {
         Self::from_config(config)
     }
 
+    /// Open the governed production configuration without accepting an
+    /// unpinned Linux authority. The compatibility `open` and `from_config`
+    /// APIs retain their original callers and validation.
+    pub fn open_production(config_path: &Path) -> Result<Self> {
+        let config: FinalUseAuthorizerConfig =
+            serde_json::from_slice(&read_private_config(config_path)?)?;
+        #[cfg(target_os = "linux")]
+        if config.issuer_process_identity.is_none() {
+            return Err(
+                "Linux production final-use authority requires issuer process identity".into(),
+            );
+        }
+        Self::from_config(config)
+    }
+
     pub fn from_config(config: FinalUseAuthorizerConfig) -> Result<Self> {
         if !config.issuer_socket.is_absolute() || !config.authority_state_dir.is_absolute() {
             return Err("final-use authority socket and state directory must be absolute".into());

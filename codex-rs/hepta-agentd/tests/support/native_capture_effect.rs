@@ -1,4 +1,8 @@
 //! Qualification issuer on a real Unix socket; unrelated to learning trust.
+#[cfg(unix)]
+#[path = "../../../hepta-infer-worker-host/src/final_use_process_identity_test_support.rs"]
+mod issuer_process_fixture;
+
 use std::collections::BTreeSet;
 use std::os::unix::fs::MetadataExt;
 use std::os::unix::fs::PermissionsExt;
@@ -83,7 +87,15 @@ pub(super) async fn start_gated(
         revocation_revision: 1,
         revoked_grant_ids: BTreeSet::new(),
         issuer_timeout_ms: 2_000,
-        issuer_process_identity: None,
+        issuer_process_identity: issuer_process_fixture::current_issuer_identity()?.map(
+            |observed| {
+                codex_hepta_infer_worker_host::final_use_authorizer::IssuerProcessIdentityConfig {
+                    executable_sha256: observed.executable_sha256,
+                    cgroup_sha256: observed.cgroup_sha256,
+                    boot_id_sha256: observed.boot_id_sha256,
+                }
+            },
+        ),
     };
     let authorizer = UnixFinalUseAuthorizer::from_config(config.clone())?;
     let task = tokio::spawn(async move {

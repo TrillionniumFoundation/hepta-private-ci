@@ -4,6 +4,10 @@ use codex_utils_cargo_bin::cargo_bin;
 use pretty_assertions::assert_eq;
 
 #[cfg(unix)]
+#[path = "../src/final_use_process_identity_test_support.rs"]
+mod issuer_process_fixture;
+
+#[cfg(unix)]
 #[path = "../src/final_use_issuer_test_support.rs"]
 mod issuer_fixture;
 
@@ -140,7 +144,15 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
         revocation_revision: 1,
         revoked_grant_ids: BTreeSet::new(),
         issuer_timeout_ms: 2000,
-        issuer_process_identity: None,
+        issuer_process_identity: issuer_process_fixture::current_issuer_identity()?.map(
+            |observed| {
+                codex_hepta_infer_worker_host::final_use_authorizer::IssuerProcessIdentityConfig {
+                    executable_sha256: observed.executable_sha256,
+                    cgroup_sha256: observed.cgroup_sha256,
+                    boot_id_sha256: observed.boot_id_sha256,
+                }
+            },
+        ),
     };
     let authority_file = temporary.path().join("authority.json");
     std::fs::write(&authority_file, serde_json::to_vec(&config)?)?;
