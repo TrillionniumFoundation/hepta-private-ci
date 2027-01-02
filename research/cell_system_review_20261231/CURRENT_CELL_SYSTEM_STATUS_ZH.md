@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 与独立 reader R1 已通过；78 次 native 首次 run `53306869636` 已失败：汇编与 verifier 返回后，scalar-entrypoint 空集合断言拒绝；原计数为机器码编译、链接、native 调用均0。830成员原ZIP已回收并全量CRC/SHA核对。48 源／52 项首次 run `53306869735` 仍在排队。本版继续发布 artifact-selection 新五源／20 项 R1 与 ACT preparation R1；两份旧 R0 失败完整保留，新任务尚无资格结果。selection capture 的九场景机械回归通过，ACT 链接的40场景机械R2通过。近期 HCSN 恒定策略五场景原费用优化、PRED 原 crate／执行器修复及其193模块HIA feature后继分别有新的已发布结果，保留它们的限定范围。历史小节保留当时事实，当前状态以本段与第4节为准。
+**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 与独立 reader R1 已通过；78 次 native 首次 run `53306869636` 已失败：汇编与 verifier 返回后，scalar-entrypoint 空集合断言拒绝；原计数为机器码编译、链接、native 调用均0。830成员原ZIP已回收并全量CRC/SHA核对。48 源／52 项首次 run `53306869735` 在原scoped_fix退出101：仅测试用重导出被移除，随后lib test E0432；52项测试0。其完整原件和实际partial fix末态已核，新R1仅修复带cfg(test)的重导出并进入独立资格。R67已发布artifact-selection五源／20项R1（run53310246382）与ACT preparation R1（run53310246420）；旧R0失败完整保留，新任务尚无完整资格验收。selection capture 的九场景机械回归通过，ACT 链接的40场景机械R2通过。近期 HCSN 恒定策略五场景原费用优化、PRED 原 crate／执行器修复及其193模块HIA feature后继分别有新的已发布结果，保留它们的限定范围。历史小节保留当时事实，当前状态以本段与第4节为准。
 
 ## 1. 三个核心判断
 
@@ -291,7 +291,7 @@ PRED的原default-feature crate和实际资格执行器已给出前像一通过�
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
 | 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | typed与source fence在19源组合中的首次Rust资格已通过；继续78-call数值资格、真实参数改动native接面、单目标genesis／route交接及新任务净收益 |
 | Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 六源及19源组合的固定结构资格均已接受；实际19源末态随本版纳入生产。公开DTO不授予采用权限 |
-| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；native78首次在scalar-entrypoint合同检查失败，机器码编译/链接/native均0；48源／52项首次任务排队 | 核固定编译器导出合同后做最小独立修复；原 native 全缓冲与服务终态、48源实际格式末态／ELF／52项；可信 selection／clock、冷恢复与原 owner 交接分别闭合 |
+| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；native78首次在scalar-entrypoint合同检查失败，机器码编译/链接/native均0；migration48原R0因测试重导出编译失败，新R1保留原末态只加两行cfg(test)重导出 | 核固定编译器导出合同后做最小独立修复；原 native 全缓冲与服务终态、48源实际格式末态／ELF／52项；可信 selection／clock、冷恢复与原 owner 交接分别闭合 |
 | 完整产物与选择绑定 | 原17项任务在 Clippy exit0 后因清单外测试变更而失败；新五源／20项R1已全读与独立核对，新增capture九场景通过，本版首次发布 | 原13命令、20项实际测试、真实格式末态／ELF／终态；后继不同任务消费者接入。机械结果不替代Rust资格 |
 | ACT正式准备 | 原run53298011884在唯一合法链接盘点处失败；四控最小修复及单次40场景文件系统回归通过，本版按真实触发父发布独立R1 | 新实际双B3、fmt/fix、锁末态及原服务/完整原件验收；其后另门执行正式8676应用调用 |
 | Linux真实时钟域 | 四源/两父像、七测试已编写；独立源码审阅与文本合成检查通过，Rust0 | host feature构建、七测试、Bazel锁门；新起点同owner/witness绑定；跨boot显式epoch-cut |
@@ -340,3 +340,9 @@ ACT workflow 的三处 capsule 路径在派发前从旧 R0 目录更正到 R1；
 PRED 的独立[HIA193后继报告](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/56d7be57950f247f11f6acd432ed72382296673b/tools/hcsn/predictor_contract_20270102/HIA193_REPORT.md)及完整公开结果已读取：原193模块＋2平台组件重建后，原28项crate测试全过，实际执行器7非法预测全拒绝。它使用同一PRED源、独立原执行身份；durable owner和业务结果仍0，完整二进制未托管。本文没有重新运行，也没有把此报告的440原件重新做独立保管验收。
 
 本地临时目录重置后的恢复范围和未恢复件见[恢复记录](successor_control_review_r67/RESET_RECOVERY_NOTE_R0_ZH.md)。已冻结源码和已生成结果按原Git字节身份恢复；没有重跑旧实验或补造缺失的fixture/工具原件。
+
+## R68：原失败原件已核，最小迁移修复进入后继
+
+[完整原失败与修复](gaussian_first_failures_r68/FAILURE_AND_SUCCESSOR_R68_ZH.md)记录native78原830成员与migration48原76成员的保存件验收；均保持原失败身份。migration48 R1消费原实际partial fix完整48源，仅加测试条件重导出，原52项测试、13命令、四控和资源保持。数值78次与业务采用仍各需原执行证据。
+
+并发main新增的NDU精确OOF方向与Copy5可选前缀记录已完整保留。新的[已知参数事件保持Colab报告](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e6f052a4b649ed3e9326a2f02ba79b0a034264b/tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/RESULT_ZH.md)报告一次科学执行3380项断言、独立保存件3658项检查，保持预付风险、提前关闭不退款与有限段数。它验证有限已知参数API账本，不含真实设备动作、owner写入或后验加权策略；本轮读取原报告，没有重新运行或独立重核其全部私件。

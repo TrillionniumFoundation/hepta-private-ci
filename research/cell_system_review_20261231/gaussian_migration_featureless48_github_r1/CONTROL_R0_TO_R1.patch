@@ -1,0 +1,127 @@
+--- r0/PROTOCOL.json
++++ r1/PROTOCOL.json
+@@ -241,7 +241,7 @@
+     },
+     "no_candidate_execution": true,
+     "overlay_file_count": 58654,
+-    "overlay_total_blob_bytes": 1525247753,
++    "overlay_total_blob_bytes": 1525256553,
+     "recursive_partitions": 431,
+     "root_tree": "847949d1b1242a374ba4ef707adc2629b7770a42",
+     "schema": "hepta.gaussian.migration48.complete-fixed-tree-capacity.r0",
+@@ -287,7 +287,7 @@
+     "source_guard_git_blob": "4607ce0c70876bb5268d85325740a39ec1964cf5",
+     "workflow_git_blob": "aac585fca9fb08331aafbcdba25af411a68f7cda"
+   },
+-  "qualification_key": "a77714-gaussian-migration-featureless48-github-r0",
++  "qualification_key": "a77714-gaussian-migration-featureless48-github-r1",
+   "registration": {
+     "no_Bazel_lock_update_trigger": "No Cargo manifest, feature, dependency, lock or HIA registry changes. Existing Rust source glob includes the added modules; fixture inputs remain the original Gaussian four blobs.",
+     "no_Cargo_or_HIA_registration_change": true,
+@@ -601,7 +601,7 @@
+     "total_evidence_max_bytes": 536870912,
+     "wall_trigger_seconds": 7185
+   },
+-  "reviewed_source_plan_git_blob": "97271386b2ce8e078c7e13fccae3da203ab1d5ba",
++  "reviewed_source_plan_git_blob": "38b02e9630b926b3d4985ac4cf3883b735b84622",
+   "schema": "hepta.gaussian.migration-featureless48.github-protocol.r0",
+   "scope": {
+     "business_adoption": 0,
+@@ -625,7 +625,7 @@
+     "target": "lib",
+     "writable_target_activation": 0
+   },
+-  "source_capsule_sha256": "d04d64bb340b2411b9faf3a8e300024f3d69c1f367a7eebd8f68ece2e06ec22b",
++  "source_capsule_sha256": "0613a7bf2feb18840d2d75364eacbf6a96a83ea34769b1a4e9742b4186e93970",
+   "source_mutations": {
+     "allowed": [
+       "codex-rs/hepta-neuron/src/cell_fence.rs",
+@@ -680,6 +680,22 @@
+   },
+   "source_parent_requirement": "Complete fixed dcf checkout; all 26 full parent bytes and 22 absent additions. Candidate content equals the reviewed 48 capsule. Eleven context paths remain immutable through fmt/fix.",
+   "status": "frozen_for_root_review_and_single_execution",
++  "successor_revision": {
++    "all52_exact_test_identities_unchanged": true,
++    "all_control_Python_sources_byte_identical": true,
++    "new_authored_tests": 0,
++    "no_original_run_retry": true,
++    "original_artifact": 18471100916,
++    "original_failed_run": 53306869735,
++    "original_failure_retained": true,
++    "original_postfix_source": {
++      "bytes": 684048,
++      "git_blob": "5a0035c3bd70f34b4fb9a9e747b4030607d1902b",
++      "sha256": "5966a7a25d128e015c5cacc4d0ea230a264803e3d757663ad45aad225ecdb799"
++    },
++    "revision": "r1",
++    "source_edit": "cfg(test) reexport only after original complete partial rustfix"
++  },
+   "tools": {
+     "dotslash": "0.5.9",
+     "just": "1.58.0",
+--- r0/workflow.yml
++++ r1/workflow.yml
+@@ -1,11 +1,11 @@
+-name: Gaussian migration forty-eight-source fifty-two structural tests R0
++name: Gaussian migration forty-eight-source fifty-two structural tests R1
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/gaussian-migration-featureless48-gate-r0.yml"
+-      - "research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/**"
++      - ".github/workflows/gaussian-migration-featureless48-gate-r1.yml"
++      - "research/cell_system_review_20261231/gaussian_migration_featureless48_github_r1/**"
+   workflow_dispatch:
+     inputs:
+       expected_control_sha:
+@@ -22,20 +22,20 @@
+ 
+ jobs:
+   fixed-source:
+-    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[GAUSSIAN-MIGRATION48-R0-ONCE]'))
++    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[GAUSSIAN-MIGRATION48-R1-ONCE]'))
+     runs-on: ubuntu-24.04
+     timeout-minutes: 240
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+       EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-migration-featureless48-github-r0
++      QUALIFICATION_KEY: a77714-gaussian-migration-featureless48-github-r1
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_migration_featureless48_github_r1
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+@@ -56,8 +56,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/
+-            /.github/workflows/gaussian-migration-featureless48-gate-r0.yml
++            /research/cell_system_review_20261231/gaussian_migration_featureless48_github_r1/
++            /.github/workflows/gaussian-migration-featureless48-gate-r1.yml
+ 
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+@@ -79,10 +79,10 @@
+         run: |
+           set -euo pipefail
+           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+-          cmp "control/.github/workflows/gaussian-migration-featureless48-gate-r0.yml" \
+-            "control/$CAPSULE_REL/gaussian-migration-featureless48-gate-r0.yml"
++          cmp "control/.github/workflows/gaussian-migration-featureless48-gate-r1.yml" \
++            "control/$CAPSULE_REL/gaussian-migration-featureless48-gate-r1.yml"
+           python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source"
+-          cp "control/.github/workflows/gaussian-migration-featureless48-gate-r0.yml" \
++          cp "control/.github/workflows/gaussian-migration-featureless48-gate-r1.yml" \
+             "$RUNNER_TEMP/gaussian-migration-featureless48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+ 
+       - name: Install exact Rust release and components

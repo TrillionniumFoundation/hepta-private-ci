@@ -1,0 +1,183 @@
+name: Gaussian migration forty-eight-source fifty-two structural tests R1
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gaussian-migration-featureless48-gate-r1.yml"
+      - "research/cell_system_review_20261231/gaussian_migration_featureless48_github_r1/**"
+  workflow_dispatch:
+    inputs:
+      expected_control_sha:
+        description: "Exact root-reviewed control commit"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gaussian-migration-featureless48-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed-source:
+    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[GAUSSIAN-MIGRATION48-R1-ONCE]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+      QUALIFICATION_KEY: a77714-gaussian-migration-featureless48-github-r1
+      GIT_OPTIONAL_LOCKS: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      CAPSULE_REL: research/cell_system_review_20261231/gaussian_migration_featureless48_github_r1
+    steps:
+      - name: Create distinct CI evidence identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/gaussian-migration-featureless48-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$GITHUB_SHA" = "$EXPECTED_CONTROL_SHA"
+          mkdir -m 700 "$evidence"
+          printf '{"status":"started","workflow_commit":"%s","run_id":"%s","attempt":"%s","remote_h_retry":false}\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/START.json"
+
+      - name: Checkout exact triggering control capsule
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/cell_system_review_20261231/gaussian_migration_featureless48_github_r1/
+            /.github/workflows/gaussian-migration-featureless48-gate-r1.yml
+
+      - name: Checkout complete fixed production baseline
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: dcf5832b31b24b0d8463a5d5b29901f5515d0f44
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Reuse fixed repository disk policy
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+            --output "$RUNNER_TEMP/gaussian-migration-featureless48-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
+
+      - name: Admit exact complete source and cold capacity
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp "control/.github/workflows/gaussian-migration-featureless48-gate-r1.yml" \
+            "control/$CAPSULE_REL/gaussian-migration-featureless48-gate-r1.yml"
+          python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source"
+          cp "control/.github/workflows/gaussian-migration-featureless48-gate-r1.yml" \
+            "$RUNNER_TEMP/gaussian-migration-featureless48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+
+      - name: Install exact Rust release and components
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: clippy,rustfmt,rust-src
+
+      - name: Install exact command tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.58.0,nextest@0.9.143
+
+      - name: Install original Linux build prerequisites
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=0 update
+          sudo apt-get -o Acquire::Retries=0 install -y build-essential binutils pkg-config libssl-dev libcap-dev \
+            clang libclang-dev cmake protobuf-compiler
+
+      - name: Install checksum-pinned DotSlash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          tool_dir="$GAUSSIAN_MIGRATION_RESOURCE_ROOT/dotslash-install"
+          mkdir -m 700 "$tool_dir"
+          curl --fail --location --retry 0 --max-time 120 \
+            https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+            --output "$tool_dir/dotslash.tar.gz"
+          printf '%s  %s\n' ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+            "$tool_dir/dotslash.tar.gz" | sha256sum --check --strict
+          tar -xzf "$tool_dir/dotslash.tar.gz" -C "$tool_dir"
+          install -m 0755 "$tool_dir/dotslash" "$GAUSSIAN_MIGRATION_RESOURCE_ROOT/bin/dotslash"
+          printf '%s\n' "$GAUSSIAN_MIGRATION_RESOURCE_ROOT/bin" >> "$GITHUB_PATH"
+          export PATH="$GAUSSIAN_MIGRATION_RESOURCE_ROOT/bin:$PATH"
+          dotslash --version
+          # Use the original dotfile and its built-in content hash in this
+          # network preparation phase; later fmt retains the original command.
+          timeout --signal=TERM --kill-after=5s 120s \
+            dotslash "$GAUSSIAN_MIGRATION_BASE/tools/buildifier" -version \
+            > "$GAUSSIAN_MIGRATION_EVIDENCE/BUILDIFIER_VERSION.stdout" \
+            2> "$GAUSSIAN_MIGRATION_EVIDENCE/BUILDIFIER_VERSION.stderr"
+
+      - name: Populate the new exact locked Cargo cache once
+        timeout-minutes: 31
+        working-directory: source/codex-rs
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 1800s \
+            cargo fetch --locked > "$GAUSSIAN_MIGRATION_EVIDENCE/CARGO_FETCH.stdout" \
+            2> "$GAUSSIAN_MIGRATION_EVIDENCE/CARGO_FETCH.stderr"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['CARGO_HOME'])
+          files = [p for p in root.rglob('*') if p.is_file() and not p.is_symlink()]
+          total = sum(p.stat().st_size for p in files)
+          if total > 6*1024**3 or len(files) > 500000:
+              raise RuntimeError('cold Cargo cache exceeds frozen capacity')
+          lock = Path('Cargo.lock').read_bytes()
+          Path(os.environ['GAUSSIAN_MIGRATION_EVIDENCE'],'CARGO_FETCH_RESULT.json').write_text(json.dumps({
+              'status':'completed', 'files':len(files), 'installed_bytes':total,
+              'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+          PY
+
+      - name: Execute bounded format, Neuron library and required 52 structural tests
+        timeout-minutes: 122
+        run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+
+      - name: Retain workflow terminal observation
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/('gaussian-migration-featureless48-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+          root.mkdir(mode=0o700, exist_ok=True)
+          (root/'JOB_STATUS.json').write_text(json.dumps({'status_before_upload':os.environ['JOB_STATUS'],
+            'workflow_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+            'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'full_acceptance_requires_upload_success':True},sort_keys=True)+'\n')
+          PY
+
+      - name: Upload all original successful and failed gate evidence
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: gaussian-migration-featureless48-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/gaussian-migration-featureless48-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
+            ${{ runner.temp }}/gaussian-migration-featureless48-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
