@@ -1,0 +1,14 @@
+{
+  "kind": "Offline parsing of the already completed job; no scanner or scientific execution",
+  "first_attempt": {
+    "exit_code": 1,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/rsi_codespell_repair_26aed_v1/scan_attempt1/extract_first_scan.py\", line 16, in <module>\n    spec.loader.exec_module(gate)\n  File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1132, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1190, in get_data\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/rsi_codespell_repair_26aed_v1/source/scripts/check_codespell_evidence.py'\n",
+    "reason": "The local environment rebuilt /tmp and removed the parser's fixed source inputs."
+  },
+  "restoration": "Restored the already frozen checker and eight review JSON files from byte-identical cached Git inputs.",
+  "second_attempt": {
+    "exit_code": 0,
+    "source_or_test_condition_change": false,
+    "raw_log_unchanged": true
+  }
+}
