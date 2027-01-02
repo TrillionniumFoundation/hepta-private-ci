@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.native-shard0.failure-diagnosis.v1",
+  "run_id": 53258592775,
+  "job_id": 164935116811,
+  "attempt": 1,
+  "tested_head": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "base_head": "07e5265b02853da34c97aed44e2bdeeb85c1831d",
+  "actual_checkout_before_after_clean": true,
+  "observed_tests_run": 23341,
+  "observed_passed": 23340,
+  "observed_failed": 1,
+  "observed_skipped": 92,
+  "ci_builtin_flaky_passed": 1,
+  "persistent_failure": "owner_service::tests::owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen",
+  "assertion_path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+  "assertion_line": 335,
+  "expected_variant": "LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::IdentityConflict)",
+  "actual_variant_in_original_log": null,
+  "reported_assertion_failed_twice": true,
+  "first_assertion_timestamp": "2027-01-02T07:31:47.8523116Z",
+  "test_source_blob": "9f45ad4f3ebd0d0768c21463fb976eeb0262a612",
+  "production_base_comparison": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "base_blob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d",
+      "tested_blob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_drain_control.rs",
+      "base_blob": "1245bd14677f91fc00c3bacfe3bad88aa2069224",
+      "tested_blob": "1245bd14677f91fc00c3bacfe3bad88aa2069224",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "base_blob": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf",
+      "tested_blob": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf",
+      "exact": true
+    }
+  ],
+  "static_route": [
+    "begin_drain_durable -> persist_durable_drain",
+    "write_create_only_or_exact -> existing file -> open_small_record",
+    "open_owner_file -> owner_file_metadata -> reject any Unix group/other permission as PathBoundary",
+    "only after those checks does unequal payload yield IdentityConflict"
+  ],
+  "conditional_explanation": "The fixture uses fs::write without explicit permissions. If its process umask permits group/other file permissions, the marker fails the private-record admission before the payload mismatch. With umask 0022, a newly created marker is 0644 and yields PathBoundary. The original log does not record the actual mode or returned variant.",
+  "proposed_scope": "Construct the invalid-payload fixture explicitly private, retaining the exact IdentityConflict assertion; separately cover unsafe metadata if needed. Do not relax the production permission gate or broaden the assertion.",
+  "rerun_by_this_agent": false,
+  "production_modified": false
+}
