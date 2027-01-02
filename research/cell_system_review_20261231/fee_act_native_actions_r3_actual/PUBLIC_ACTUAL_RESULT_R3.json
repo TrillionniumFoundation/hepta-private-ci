@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.fee-act.hosted-native-complete-qualification.r3",
+  "status": "passed",
+  "source_commit": "484f361e823139f03866db6702f6f6f96a025d7e",
+  "source": {
+    "core": {
+      "bytes": 79438,
+      "sha256": "243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"
+    },
+    "canonical": {
+      "bytes": 171076,
+      "sha256": "59e09865013b15fe42b765cde50be47c23dc26b307be45e21040069d86b3cde4"
+    },
+    "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "compiler_route": "official hosted Python direct backend; not B3/native-source",
+    "artifact": {
+      "bytes": 84408,
+      "sha256": "3b4852e3c3b7781f8ca0b328ebbbd6135a58e7a8ac3377435a49e59572b220a1"
+    }
+  },
+  "panel": {
+    "total": 8633,
+    "saved_probability_fee_cases": 8525,
+    "original_forecast_values": 3,
+    "fees_per_forecast": 5,
+    "original_forecast_fee_cases": 15,
+    "positive_numeric_boundary_cases": 51,
+    "Core_refusal_cases": 39,
+    "ABI_extent_cases": 2,
+    "ABI_alias_cases": 1,
+    "probability_domain": [
+      "1/128",
+      "127/128"
+    ],
+    "fee_codes": [
+      0,
+      1,
+      5,
+      10,
+      50
+    ],
+    "input_bytes": 32,
+    "output_bytes": 96,
+    "workspace_bytes": 0,
+    "common_foreign_extent_bytes": 97,
+    "action_word_domain": [
+      1024,
+      130048
+    ],
+    "action_formula": "z=(K-65536)/65536"
+  },
+  "actual_native_calls": {
+    "abi_alias": 1,
+    "abi_extent": 2,
+    "completed": 8633,
+    "core_refusal": 39,
+    "entered": 8633,
+    "success": 8591,
+    "uncertain": 0,
+    "unexpected": 0
+  },
+  "official_calls": {
+    "VM_function_entries": 0,
+    "assemble_program_entered": 1,
+    "assemble_program_return_event": 1,
+    "build_program_machine_entered": 0,
+    "build_program_machine_return_event": 0,
+    "compile_program_machine_entered": 1,
+    "compile_program_machine_return_event": 1,
+    "emit_program_machine_entered": 2,
+    "emit_program_machine_return_event": 2,
+    "verify_program_entered": 5,
+    "verify_program_return_event": 5
+  },
+  "graph": {
+    "blocks": 173,
+    "functions": 23,
+    "ops_and_terminators": 1253
+  },
+  "groups": {
+    "abi_alias": 1,
+    "abi_extent": 2,
+    "bad_fee": 5,
+    "bad_header": 3,
+    "bad_probability": 14,
+    "core_length": 7,
+    "deadzone_neighbors": 19,
+    "domain_neighbors": 30,
+    "original_forecast": 15,
+    "saved_rational": 8525,
+    "signed_brackets": 12
+  },
+  "success_modes": {
+    "0": 289,
+    "1": 4,
+    "2": 4148,
+    "3": 4150
+  },
+  "terminal_layers": {
+    "original_actions_run": "completed/success",
+    "original_actions_job": "completed/success",
+    "all_required_steps": "completed/success",
+    "original_native_service_exit_code": 0,
+    "original_native_child_exit_code": 0,
+    "original_child_pidfd_bound_and_reaped": true,
+    "in_job_saved_reader_exit_code": 0,
+    "external_saved_artifact_reader_exit_code": 0,
+    "automatic_retries": 0
+  },
+  "checks": {
+    "in_job_saved_result": 526028,
+    "in_job_final_stdout": 526031,
+    "external_saved_result": 3493,
+    "external_final_stdout": 3494,
+    "definition": "Saved-result counts precede final closure/source/write/wall guards; original final stdout counters are retained separately.",
+    "all_8633_full_buffers_and_redzones_checked": true,
+    "all_original_intent_and_return_bytes_public": true
+  },
+  "actual_cgroup_observation": {
+    "terminal_ControlGroup_was_empty": true,
+    "captured_while_original_running": true,
+    "held_original_directory_identity_preserved": true,
+    "observed_mode": "removed_held_original",
+    "observations": 4,
+    "both_path_observations_absent": true,
+    "original_fd_links_had_deleted_suffix": true,
+    "original_pidfd_exited": true,
+    "stop_returncode": 0,
+    "scope_closed": true,
+    "present_directory_branch_coverage_claimed": false,
+    "arbitrary_foreign_or_permission_failure_coverage_claimed": false,
+    "prior49_cases_were_mechanical_not_kernel_qualification": true
+  },
+  "costs": {
+    "native_elapsed_ns_sum": 1683921597,
+    "native_child_CPU_seconds": 4.30963409,
+    "native_child_wall_seconds": 8.402187866000006,
+    "parent_CPU_seconds_at_RESULT": 10.580478041000001,
+    "parent_CPU_seconds_at_FINAL": 11.265384972000001,
+    "parent_wall_before_archive_seconds": 19.388191993000007,
+    "parent_wall_at_FINAL_seconds": 20.201516802,
+    "control_CPU_seconds": 0.172279815,
+    "control_wall_seconds": 21.686099475000006,
+    "in_job_reader_CPU_seconds": 0.537594343,
+    "in_job_reader_wall_seconds": 0.5231171049999972,
+    "collector_CPU_seconds": 0.206334003,
+    "collector_wall_seconds": 0.36888302199999146,
+    "external_reader_CPU_seconds": 0.725399115,
+    "external_reader_wall_seconds": 0.5329977749934187,
+    "maximum_parent_rss_kib": 76156,
+    "maximum_child_rss_kib": 105036,
+    "maximum_in_job_reader_rss_kib": 94524,
+    "captured_bytes": 15389644,
+    "interpretation": "Nested wall times overlap; native elapsed sum is included within child execution. These are observed qualification costs, not an independent benchmark or business-cost estimate."
+  },
+  "custody": {
+    "original_artifact": {
+      "bytes": 27185033,
+      "sha256": "55263669feb918e4f730870e853bfbb1b1bfe5ef12cf7d68cbe41e0584fe12ae"
+    },
+    "original_native_archive": {
+      "bytes": 22547665,
+      "sha256": "054c9ccd0d29f997b68958f5f419b9e6a75f7b402d572da815e89b3eac76cd5b"
+    },
+    "original_native_members": 362,
+    "original_native_payload_files": 361,
+    "original_native_all_CRC_SHA": true,
+    "external_complete_artifact_CRC_SHA": true,
+    "public_numerical_archive": {
+      "bytes": 1293634,
+      "sha256": "10e266befb49e53330d7c97bf937a84fee1538a0f6907ebf1d4e9801a46f93c3"
+    },
+    "public_members": 42,
+    "public_payload_bytes": 15394454,
+    "public_intent_records": 8633,
+    "public_return_records": 8633,
+    "all_capture_records_copied_byte_for_byte": true,
+    "private_operational_originals_retained": true,
+    "public_storage_revision": "r2-deterministic-manifest-after-executor-reset",
+    "prior_public_derivative_zip_lost_before_upload": {
+      "bytes": 1293634,
+      "sha256": "cfa02d8ec42d68bc981a2ef930c42328e55cee5ee21b8650a8e56320a8d85050"
+    },
+    "original_private_Library_restoration_exact": true,
+    "native_and_qualification_readers_reexecuted_during_public_recovery": 0
+  },
+  "retained_history": [
+    {
+      "stage": "local native R0",
+      "actual_native_calls": 8633,
+      "status": "terminal0_but_raw_custody_lost_not_accepted",
+      "saved_reader_calls": 0
+    },
+    {
+      "stage": "Actions R1",
+      "actual_native_calls": 0,
+      "status": "environment_probe_failure_not_accepted"
+    },
+    {
+      "stage": "Actions R2",
+      "actual_native_calls": 8633,
+      "status": "native_terminal0_but_service_terminal_identity_failure_not_accepted",
+      "saved_reader_calls": 0
+    },
+    {
+      "stage": "Actions R3",
+      "actual_native_calls": 8633,
+      "status": "complete_original_and_saved_review_passed"
+    }
+  ],
+  "cumulative_observed_native_calls_in_these_four_stages": 25899,
+  "scope": {
+    "new_samples": 0,
+    "new_fits": 0,
+    "reference_regeneration_calls": 0,
+    "VM_calls": 0,
+    "owner_calls": 0,
+    "adoption_calls": 0,
+    "B3_qualification": false,
+    "native_source_toolchain_qualification": false,
+    "production_typed_caller_qualification": false,
+    "universal_arbitrary_probability_refinement": false,
+    "prior_failures_unchanged": true
+  }
+}

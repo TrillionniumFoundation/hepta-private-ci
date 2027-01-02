@@ -1,0 +1,23 @@
+# ACT、完整帧 prior 与浮点界：根复核及本次发布范围
+
+## 已验收的原对象
+
+ACT 的源提交为484f361e823139f03866db6702f6f6f96a025d7e，原run53272849816／job164977350574／attempt1。根从GitHub重新取得run、job与artifact权威回执，并核唯一artifact的27,185,033B/SHA55263669feb918e4f730870e853bfbb1b1bfe5ef12cf7d68cbe41e0584fe12ae。原全部15步骤成功。原in-job数值读者与外层原件读者均已独立阅读，数值与终态范围按各原件保持。
+
+本次根的另一段只读检查将公开包42成员的全部41 payload逐件与原artifact、原内ZIP及原external stdout比较。17个intent和17个return分片共17,266行全部同字节，ordinal各0至8632；四个公开JSON与原件仅相差列出的删除字段。公开交付19个payload的完整SHA256/Git对象均与交付索引一致。它没有执行任何数值算法、native、编译器或模型。
+
+ACT R3的8,633次原调用、8,591成功、39 Core拒绝、2 extent、1 alias均保持原计数。原RESULT中的526,028和外层3,493，与各自最终stdout中的526,031和3,494分别保留。原cgroup真实覆盖removed_held_original；另一空目录分支仍为机械用例。所有更早失败、公共提取标签修正和临时派生ZIP丢失都原样列出，不将新的存储版本伪装成丢失原件。
+
+prior参考的12个完整源、协议与合同在执行前已经逐件审读。根现完整阅读原50,120B RESULT、全部七案与32拒绝、原外层启动/退出/保管回执；并将12项SOURCE_BEFORE/SOURCE_AFTER与冻结胶囊一一对齐。原GNU timeout与包装exit0，实际7案、32拒绝、148隐路径访问、6非seed反演通过。root没有重跑参考或旧252网格；native/model/owner均0。packed夹具与有限参考节点的范围按报告保持，不能解释为真实Gaussian节点的新采样或已安装帧。
+
+范围证明由root核原68,108B HIA及配套独立静审，冻结RNE前提、完整算法和资源后只运行一次Fraction常数控制。65个cursor、归一化区间、一次ratio编辑及两项metadata局部误差界均通过，全部原件已在Library保管。精确运算恒等式、有限舍入界、native实现与owner权限是不同的证明义务，当前没有把前两项替代后两项。
+
+## 此次 main 的写入边界
+
+新目录分别为fee_act_native_actions_r3_actual、prior_frame_metadata_reference_r0、gaussian_range_error_control_r0与本审阅目录。ACT R3／Gaussian failure49的原冻结触发目录及workflow保持原字节。本文只发布已完成资格、源码与保存原件的安全公开部分；没有部署服务、安装模型或删除分支。
+
+同时维护CURRENT：ACT从排队推进为真实通过，prior参考与浮点界列为已完成；Gaussian failure49仍按原in-progress状态保留。source-pair六源只读实现静审完成而Rust0，故尚未晋升生产。
+
+根完整读取了当前main自30df6ff1至ca2d9a74的七个并发提交差分清单：40路径均在原NDU研究目录，与本次allowlist无交集。新copy15的325结构检查、binary64头缩放25控制只按各自有限范围计入。NDU c4d226e9的R5实际执行与固定目录统一最优性报告已经全文读取，因此CURRENT不再写“11项输入仍缺失”；这项根阅读不冒充重新核其102私件或重跑原科学任务。
+
+发布使用最新原树加精确allowlist、非force CAS。推送后逐件核完整文件内容，binary以base64完整比较；最终回执另保存。当前尚未关闭生产typed ACT、完整HIA prior变换／owner安装、新未来任务净收益和多代改进器效率。

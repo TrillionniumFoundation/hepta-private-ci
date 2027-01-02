@@ -1,0 +1,73 @@
+{
+  "bounds": {
+    "address_space_bytes": 134217728,
+    "cpu_hard_seconds": 6,
+    "cpu_soft_seconds": 5,
+    "file_bytes": 1048576,
+    "internal_alarm_seconds": 10,
+    "outer_kill_after_seconds": 2,
+    "outer_timeout_seconds": 15
+  },
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "15s",
+    "frozen_python",
+    "-I",
+    "prove_gaussian_positive_range_r0.py"
+  ],
+  "files": {
+    "DYADIC_FLOOR_STATIC_REVIEW_R1.md": {
+      "bytes": 7835,
+      "git_blob": "98fcb20fc0330eeecbeda66e60d052038a85b091",
+      "sha256": "b0cfe94ac8b5c90555759f94c87b545c58e14de6562f83b765aacfe20a663c96"
+    },
+    "GAUSSIAN_CORE_SOURCE_R0.hepta": {
+      "bytes": 68108,
+      "git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
+      "sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4"
+    },
+    "GAUSSIAN_RANGE_AND_METADATA_ERROR_R0_ZH.md": {
+      "bytes": 4691,
+      "git_blob": "0205727d80ab71fc559bbf228f143d37d43cdeb5",
+      "sha256": "e638d90c22b36f65cb90cef173d74a8bc0478a33a4aded46f111d6df9f3823ae"
+    },
+    "prove_gaussian_positive_range_r0.py": {
+      "bytes": 6077,
+      "git_blob": "f4347c20bfd4694fe40d840f3bddb729bb67239a",
+      "sha256": "99304834c70b72ea2b352d0409a5b15ed60320b78dfa77692b4d555645c4581b"
+    },
+    "run_gaussian_range_control_once_r0.py": {
+      "bytes": 4898,
+      "git_blob": "9f57cd2972a0c0411f0c339ccfd809ac84393760",
+      "sha256": "0d2543aa362ddfe40a68f7923e5511225ee24fe43bdefb760474e5fb1a256ab4"
+    }
+  },
+  "max_attempts": 1,
+  "new_HIA_compile_calls": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_owner_calls": 0,
+  "new_trajectory_samples": 0,
+  "not_proved": [
+    "arithmetic helper formal correctness",
+    "fresh-history bit equivalence",
+    "unbounded repeated edits",
+    "production owner migration or adoption"
+  ],
+  "runtime": {
+    "executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "timeout_sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "schema": "hepta.gaussian.range-control.protocol.r0",
+  "stage": "frozen_before_one_execution",
+  "success_requires": [
+    "original_exit_zero",
+    "RESULT_R0.json exists",
+    "result status passed",
+    "all frozen files before after exact",
+    "source hash unchanged"
+  ]
+}
