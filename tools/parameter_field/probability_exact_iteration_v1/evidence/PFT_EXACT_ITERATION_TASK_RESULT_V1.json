@@ -1,0 +1,479 @@
+{
+  "actual_backend": "HeptaRuntime ROG operator process",
+  "archive": {
+    "bytes": 45076,
+    "filename": "PFT_EXACT_ITERATION_EVIDENCE_V1.zip",
+    "files": 12,
+    "sha256": "3ed07502de7ded3fb5262bbcb6737dcf497f70bfbb9eda3ccb5ccce9e2c55a1e"
+  },
+  "archive_members": [
+    {
+      "bytes": 8360,
+      "path": "source/probability_exact_iteration_v1/EXACT_ITERATION_SPEC_V1.md",
+      "sha256": "12bd1dbf1a712b36d77811c2c7efbce47a23dd5b313f5b6fa5c09c3aeeee3fc8"
+    },
+    {
+      "bytes": 3131,
+      "path": "source/probability_exact_iteration_v1/SOURCE_MANIFEST.json",
+      "sha256": "038bb0245f59fc10781601eab0c487fd02c79fd8ef7d0d70f4431482e5169bf7"
+    },
+    {
+      "bytes": 23828,
+      "path": "source/probability_exact_iteration_v1/run_exact_probability_iterations.py",
+      "sha256": "c87ff16b4b80015561ce965a5f3ef0d4556d0fe507b6e22819c8b5fadb6544dd"
+    },
+    {
+      "bytes": 12452,
+      "path": "source/probability_gap_exact_v1/probability_gap_exact.py",
+      "sha256": "9d8ec573836ee9c8421df6f2017d3b1ad305fe86698ead9af01ae363c3a54c00"
+    },
+    {
+      "bytes": 14365,
+      "path": "source/probability_waterfill_v1/verify_waterfill_exact.py",
+      "sha256": "9bc931e6da891149a832cd5022f6d91afb16706eb39e79d1f68083ba3c48e07c"
+    },
+    {
+      "bytes": 14368,
+      "path": "source/probability_waterfill_v1/waterfill_exact.py",
+      "sha256": "a5ab58decd7075b787007296a1fd8abf663a15691b88c900c2ba8ed4f01bdecd"
+    },
+    {
+      "bytes": 290044,
+      "path": "results/CALLS.jsonl",
+      "sha256": "b4417c5af95b57890471c9649bf1bb0ebfa49707f8f1043180aac9b43f6b131f"
+    },
+    {
+      "bytes": 65536,
+      "path": "results/EMERGENCY.json",
+      "sha256": "1d561ec334eef9f4a66842d6f18b63b871cf4a97e8553b46c9d506c53bb08e90"
+    },
+    {
+      "bytes": 65536,
+      "path": "results/FINAL.json",
+      "sha256": "7664405c1e20dc510349a024bdf41ea16421130d23e190ecc103bc4c4cc6ff36"
+    },
+    {
+      "bytes": 65536,
+      "path": "results/STATE.json",
+      "sha256": "3b998e2e3fab824b36ceb09886748b7b119933688eb50001f39b36ca6f40d9bd"
+    },
+    {
+      "bytes": 0,
+      "path": "results/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "results/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "automatic_retry": false,
+  "manifest_sha256": "038bb0245f59fc10781601eab0c487fd02c79fd8ef7d0d70f4431482e5169bf7",
+  "outer_wall_seconds_before_receipt_serialization": 3.261852450988954,
+  "runner_exit_code": 0,
+  "runner_final": {
+    "automatic_pon_credit": false,
+    "child_peak_rss_platform_units": 23640,
+    "child_system_cpu_seconds": 0.016182,
+    "child_user_cpu_seconds": 0.10249,
+    "controller_cost": {
+      "cpu_ns": 3214899,
+      "wall_ns": 3029910655
+    },
+    "controller_error": null,
+    "declared_frozen_commit": "f03c95c35db0113596a7581683eade30a94842df",
+    "finished_utc": "2027-01-02T08:33:33.207051+00:00",
+    "fixture_names": [
+      "A",
+      "B"
+    ],
+    "manifest_sha256": "038bb0245f59fc10781601eab0c487fd02c79fd8ef7d0d70f4431482e5169bf7",
+    "no_float_log_nll_claim": true,
+    "no_original_data_or_native_execution_authentication": true,
+    "remote_commit_authenticated": false,
+    "schema": "hepta.probability-exact-iteration-run.v1",
+    "source_hashes_after": {
+      "EXACT_ITERATION_SPEC_V1.md": "12bd1dbf1a712b36d77811c2c7efbce47a23dd5b313f5b6fa5c09c3aeeee3fc8",
+      "gap": "9d8ec573836ee9c8421df6f2017d3b1ad305fe86698ead9af01ae363c3a54c00",
+      "run_exact_probability_iterations.py": "c87ff16b4b80015561ce965a5f3ef0d4556d0fe507b6e22819c8b5fadb6544dd",
+      "verifier": "9bc931e6da891149a832cd5022f6d91afb16706eb39e79d1f68083ba3c48e07c",
+      "waterfill": "a5ab58decd7075b787007296a1fd8abf663a15691b88c900c2ba8ed4f01bdecd"
+    },
+    "source_hashes_before": {
+      "EXACT_ITERATION_SPEC_V1.md": "12bd1dbf1a712b36d77811c2c7efbce47a23dd5b313f5b6fa5c09c3aeeee3fc8",
+      "gap": "9d8ec573836ee9c8421df6f2017d3b1ad305fe86698ead9af01ae363c3a54c00",
+      "run_exact_probability_iterations.py": "c87ff16b4b80015561ce965a5f3ef0d4556d0fe507b6e22819c8b5fadb6544dd",
+      "verifier": "9bc931e6da891149a832cd5022f6d91afb16706eb39e79d1f68083ba3c48e07c",
+      "waterfill": "a5ab58decd7075b787007296a1fd8abf663a15691b88c900c2ba8ed4f01bdecd"
+    },
+    "source_unchanged": true,
+    "started_utc": "2027-01-02T08:33:30.122150+00:00",
+    "status": "gap_passed_both",
+    "worker": {
+      "audit": {
+        "active_call_ids": [],
+        "assigned_call_ids": 105,
+        "bytes": 290044,
+        "counts": {
+          "gap._gradient_gap": {
+            "attempts": 15,
+            "blocked_before_original": 0,
+            "invocations": 15,
+            "raises": 0,
+            "returns": 15,
+            "wrapper_returns": 15
+          },
+          "gap.recompute_candidate_gap": {
+            "attempts": 15,
+            "blocked_before_original": 0,
+            "invocations": 15,
+            "raises": 0,
+            "returns": 15,
+            "wrapper_returns": 15
+          },
+          "verifier.row_check": {
+            "attempts": 18,
+            "blocked_before_original": 0,
+            "invocations": 18,
+            "raises": 0,
+            "returns": 18,
+            "wrapper_returns": 18
+          },
+          "verifier.verify_step": {
+            "attempts": 13,
+            "blocked_before_original": 0,
+            "invocations": 13,
+            "raises": 0,
+            "returns": 13,
+            "wrapper_returns": 13
+          },
+          "waterfill._solve": {
+            "attempts": 18,
+            "blocked_before_original": 0,
+            "invocations": 18,
+            "raises": 0,
+            "returns": 18,
+            "wrapper_returns": 18
+          },
+          "waterfill.probability_step": {
+            "attempts": 13,
+            "blocked_before_original": 0,
+            "invocations": 13,
+            "raises": 0,
+            "returns": 13,
+            "wrapper_returns": 13
+          },
+          "waterfill.to_record": {
+            "attempts": 13,
+            "blocked_before_original": 0,
+            "invocations": 13,
+            "raises": 0,
+            "returns": 13,
+            "wrapper_returns": 13
+          }
+        },
+        "faults": [],
+        "inclusive_timings_include_nested_audit": true,
+        "nested_api_intervals_overlap": true,
+        "phases": {
+          "io_cpu_ns": 49558307,
+          "io_wall_ns": 2339715038,
+          "serialization_cpu_ns": 1807860,
+          "serialization_wall_ns": 9940093
+        }
+      },
+      "cases": [
+        {
+          "current_candidate": [
+            [
+              {
+                "denominator": "512",
+                "numerator": "341"
+              },
+              {
+                "denominator": "512",
+                "numerator": "171"
+              }
+            ]
+          ],
+          "equals_reference_optimum": false,
+          "fixture": {
+            "c": {
+              "denominator": "2",
+              "numerator": "1"
+            },
+            "cap": 64,
+            "delta": {
+              "denominator": "10",
+              "numerator": "1"
+            },
+            "epsilon": {
+              "denominator": "1000",
+              "numerator": "1"
+            },
+            "gates": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            "initial": [
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "labels": [
+              0,
+              1
+            ],
+            "name": "A",
+            "reference": [
+              [
+                {
+                  "denominator": "3",
+                  "numerator": "2"
+                },
+                {
+                  "denominator": "3",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "weights": [
+              {
+                "denominator": "3",
+                "numerator": "2"
+              },
+              {
+                "denominator": "3",
+                "numerator": "1"
+              }
+            ]
+          },
+          "gap_checks_attempted": 9,
+          "last_fresh_gap": {
+            "at_updates_completed": 8,
+            "candidate_sha256": "3f5ccbc6ca5b980b0cb5a490ea128e65f0ebde432fd05794daae874030621ba1",
+            "input_binding_sha256": "9e8bdea90c9ab56211c64d6ebfb37df755326e1a2232fdc8f6869f10baa3ec74",
+            "mean_gap": {
+              "denominator": "874665",
+              "numerator": "599"
+            },
+            "raw_gap": "599/874665"
+          },
+          "status": "gap_passed",
+          "theoretical_budget": {
+            "A_upper": {
+              "denominator": "1",
+              "numerator": "8"
+            },
+            "K_rat": 4096000000,
+            "M_Q": {
+              "denominator": "1",
+              "numerator": "256"
+            },
+            "alpha": {
+              "denominator": "5",
+              "numerator": "4"
+            },
+            "d_epsilon": {
+              "denominator": "512000000",
+              "numerator": "1"
+            },
+            "practical_cap": 64,
+            "practical_cap_is_not_the_theorem_budget": true
+          },
+          "updates_completed": 8
+        },
+        {
+          "current_candidate": [
+            [
+              {
+                "denominator": "10",
+                "numerator": "9"
+              },
+              {
+                "denominator": "10",
+                "numerator": "1"
+              }
+            ],
+            [
+              {
+                "denominator": "10",
+                "numerator": "1"
+              },
+              {
+                "denominator": "10",
+                "numerator": "9"
+              }
+            ]
+          ],
+          "equals_reference_optimum": true,
+          "fixture": {
+            "c": {
+              "denominator": "2",
+              "numerator": "1"
+            },
+            "cap": 16,
+            "delta": {
+              "denominator": "10",
+              "numerator": "1"
+            },
+            "epsilon": {
+              "denominator": "100000",
+              "numerator": "1"
+            },
+            "gates": [
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "3"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "3"
+                }
+              ]
+            ],
+            "initial": [
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "labels": [
+              0,
+              1
+            ],
+            "name": "B",
+            "reference": [
+              [
+                {
+                  "denominator": "10",
+                  "numerator": "9"
+                },
+                {
+                  "denominator": "10",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "10",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "10",
+                  "numerator": "9"
+                }
+              ]
+            ],
+            "weights": [
+              {
+                "denominator": "2",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            ]
+          },
+          "gap_checks_attempted": 6,
+          "last_fresh_gap": {
+            "at_updates_completed": 5,
+            "candidate_sha256": "af9da66ba0270ab30730f440b579019defa4b49d37f69f6fa79efb7d89f76c95",
+            "input_binding_sha256": "32ecda02ac2c1d23e166bafdc189d7c811c1e659e716edb70668cd757cb6debe",
+            "mean_gap": {
+              "denominator": "1",
+              "numerator": "0"
+            },
+            "raw_gap": "0/1"
+          },
+          "status": "gap_passed",
+          "theoretical_budget": {
+            "A_upper": {
+              "denominator": "1",
+              "numerator": "8"
+            },
+            "K_rat": 40960000000000,
+            "M_Q": {
+              "denominator": "1",
+              "numerator": "256"
+            },
+            "alpha": {
+              "denominator": "5",
+              "numerator": "4"
+            },
+            "d_epsilon": {
+              "denominator": "5120000000000",
+              "numerator": "1"
+            },
+            "practical_cap": 16,
+            "practical_cap_is_not_the_theorem_budget": true
+          },
+          "updates_completed": 5
+        }
+      ],
+      "loaded_from_verified_bytes": true,
+      "loaded_source_sha256": {
+        "EXACT_ITERATION_SPEC_V1.md": "12bd1dbf1a712b36d77811c2c7efbce47a23dd5b313f5b6fa5c09c3aeeee3fc8",
+        "gap": "9d8ec573836ee9c8421df6f2017d3b1ad305fe86698ead9af01ae363c3a54c00",
+        "run_exact_probability_iterations.py": "c87ff16b4b80015561ce965a5f3ef0d4556d0fe507b6e22819c8b5fadb6544dd",
+        "verifier": "9bc931e6da891149a832cd5022f6d91afb16706eb39e79d1f68083ba3c48e07c",
+        "waterfill": "a5ab58decd7075b787007296a1fd8abf663a15691b88c900c2ba8ed4f01bdecd"
+      },
+      "peak_rss_platform_units": 23640,
+      "status": "gap_passed_both",
+      "worker_cost": {
+        "cpu_ns": 75810588,
+        "wall_ns": 2942124802
+      }
+    },
+    "worker_exit_code": 0
+  },
+  "runner_stderr": "",
+  "runner_stdout": "{\"status\": \"gap_passed_both\", \"receipt\": \"/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/exact_iteration_once_v1/FINAL.json\"}\n",
+  "runner_wall_seconds": 3.1502298439881997,
+  "schema": "pft.exact-iteration.task-launch.v1",
+  "scientific_launches": 1,
+  "source_archive_sha256": "04900a575d1d3ac936d076fc847e155331a525baa2d23197f978021836ffb618",
+  "source_commit": "f03c95c35db0113596a7581683eade30a94842df",
+  "status": "gap_passed_both"
+}
