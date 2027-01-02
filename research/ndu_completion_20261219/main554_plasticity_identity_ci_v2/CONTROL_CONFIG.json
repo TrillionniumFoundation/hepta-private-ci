@@ -1,0 +1,278 @@
+{
+  "schema": "hepta.main554.plasticity-identity.ci-control.v1",
+  "status": "SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_branch": "research/ndu-production-binding-282018-r399-v1",
+  "branch_binding": "Exact root-selected isolated main554 branch; stage sources first, then one separate marker-only commit.",
+  "workflow_path": ".github/workflows/main554-plasticity-identity-282018-v2.yml",
+  "source_directory": "research/ndu_completion_20261219/main554_plasticity_identity_ci_v2",
+  "base_commit": "554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1",
+  "patch_packet_blob": "7a2c30fb26173bdc6287494f72dbb5b84302905a",
+  "changes": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/plasticity_owner.rs",
+      "before_git_blob": "0b27a8ba9f9ca6242d86e99797d7552a20259524",
+      "before": {
+        "bytes": 18768,
+        "sha256": "9943ed3816c85e2e14200baa7a74aa673dcb03b2519f3fba61aafa3b4fabd5fb"
+      },
+      "after": {
+        "bytes": 19047,
+        "sha256": "17025695025277f0e00b07c72abf3016fef2a93b74b593277232db8fde715d06"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/plasticity_owner_tests.rs",
+      "before_git_blob": "5657871bbaf04fcd6edd3b2eacd1543244efb3f0",
+      "before": {
+        "bytes": 7970,
+        "sha256": "d4846dad98f8c3ba83744262b6aeba26846942ac083b364144f3c58fb3820b14"
+      },
+      "after": {
+        "bytes": 20063,
+        "sha256": "81946947c764b87cd9fbde89730c593d4ba567ba96c18aef7129e80cd49e95aa"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+      "before_git_blob": "9f45ad4f3ebd0d0768c21463fb976eeb0262a612",
+      "before": {
+        "bytes": 24945,
+        "sha256": "00bd816607fda2623c9a68b112f214e963efb68ae4bc832f5dea2dc638d5b52b"
+      },
+      "after": {
+        "bytes": 25573,
+        "sha256": "880fcb72f2072cb601a91ff73f009f054701aae81fd4ec9e639904f84691ac85"
+      }
+    }
+  ],
+  "build_inputs": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "path": "justfile",
+      "git_blob": "619dd8663edee70e2511edbaddcee80ebd811145",
+      "bytes": 8121,
+      "sha256": "8f0566b32f7c54bbc1bc6ce9ed777da277e33d9031ae6a5f4ef2f35db99162ed"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "git_blob": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b",
+      "bytes": 423057,
+      "sha256": "4eb8cbb2839eca79d043e7d7b283115122a491fb25f1d13fbff915a2ff9b3b39"
+    },
+    {
+      "path": "codex-rs/.cargo/config.toml",
+      "git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "git_blob": "96ebcbadd2172c31acd047ed8c2b092ffb4c8b79",
+      "bytes": 11537,
+      "sha256": "d838335233a82d54289e0b4183d3b67a5ce0821afcb727ccec043a61121b98a9"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "d6c66d5de62b45279bd88ba1f58b4fcdf6e7ef9d",
+      "bytes": 15229,
+      "sha256": "5efad4a09c28a097698fc30bf53cb798e47ac3a7fa2739b265602536dfc804aa"
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "5970d2055dd4f75fd62d1384b97746afa8cf3675",
+      "bytes": 52579,
+      "sha256": "bbb4bc571908f561fd51da92ba431464848e195e15bd6fdfd7e25087aa61596e"
+    },
+    {
+      "path": ".github/workflows/hepta-artifact-storage.yml",
+      "git_blob": "b6e05d76c3ee4b5e94994937bef77278bb6a1c22",
+      "bytes": 2706,
+      "sha256": "8ed36d944999cc62e3923d93c66b11f8f3611f138aea047a9b54838f26c1711b"
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "git_blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db",
+      "bytes": 12377,
+      "sha256": "9fb6bc4376b6771ab098e8a1751c4aa26a7e6a0961eb298a1372a5f8d775b910"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "git_blob": "0bab9bc08e49f2a2b8f594c16fb49f1a8669a51f",
+      "bytes": 1148,
+      "sha256": "21df34acf42166b7d651fe6b7b90833e305fbdf97804067f62d1f070e30a5c00"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "git_blob": "6c995a6197032575551e2941ae4427999cdb6240",
+      "bytes": 25082,
+      "sha256": "64ab7967b43b669b8790ab3fa93b9df362dba93acd2ebce1ff499988c1bd6655"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/Cargo.toml",
+      "git_blob": "8d9e5d2ff96a9ebc936ac036e5786ac9501f4bd3",
+      "bytes": 932,
+      "sha256": "ef7611a58cec51d2c6ad82cb2b5955b90d2a0cec2d8ae42f2280c8bb51684c20"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/Cargo.toml",
+      "git_blob": "957e84031c6b995778935d59144dfec6422f31e3",
+      "bytes": 1230,
+      "sha256": "0006076597a8a537fae338d01c01ed7f8171c41eda91c4129d375a80954dbd86"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/Cargo.toml",
+      "git_blob": "deeda5bb1c539ae9cea9f1205061c01c4fab66c0",
+      "bytes": 1195,
+      "sha256": "46b157d338e37cc6a40e9cc4384e1e91d08999626dd04e2d33e655505d63f7e6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "git_blob": "4b1d02171ffcd48c99dbbdef922710ea1884f91f",
+      "bytes": 1153,
+      "sha256": "444e3b738bd42395d03f16349d98a09d6ab98d4e87e7622620b5463ab489805f"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "git_blob": "3950f02ac7451ba56c3a867de0884f6c56e7123b",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "git_blob": "0cab45e0945b4c80c13b4254f70145955369b866",
+      "bytes": 898,
+      "sha256": "71ad698e4842e31eb73ca822f9049a9d6d9c9036248e750e53d1a5e6adad1678"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "git_blob": "1505da9e0c55612627997a47585de7e13a05ffec",
+      "bytes": 1224,
+      "sha256": "2120eafdbcc6ffd08e5da3de0834b6db99d26e0290d677b7c5479888490e3874"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "git_blob": "62d6ca4e6c45ba40849093031affea9e603788e2",
+      "bytes": 2138,
+      "sha256": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/Cargo.toml",
+      "git_blob": "5e417987284a04fb795a337c3e70d8530a193b9d",
+      "bytes": 492,
+      "sha256": "66a7c2e9432c53666d04699f051c847a32be62c7534471c706fbcc1c688efd02"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "git_blob": "5b90e8a28ae265ac992b4a37594ca8262f799f96",
+      "bytes": 1569,
+      "sha256": "b2ddd1a516607f59651014a2c3d8a8a286a34714c1a88c6c806b8353213cb553"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/Cargo.toml",
+      "git_blob": "3ffb3a988f3feb92cfa1a6dbb22aec0af11b5ead",
+      "bytes": 994,
+      "sha256": "41d880bdae8e6fe7443297049b82adfcc770e33d47776d1705d252321ae96165"
+    }
+  ],
+  "phases": [
+    {
+      "name": "TEST",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "FIX",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts"
+      ],
+      "timeout_seconds": 480
+    },
+    {
+      "name": "FMT",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 120
+    }
+  ],
+  "limits": {
+    "work_wall_seconds": 2400,
+    "command_memory_as_bytes": 8589934592,
+    "disk_free_floor_bytes": 17179869184,
+    "stream_bytes_total": 33554432,
+    "evidence_bytes_total": 67108864,
+    "final_reserve_bytes": 2097152,
+    "cleanup_seconds": 5,
+    "final_retention_grace_seconds": 30
+  },
+  "tool_versions": {
+    "rust": "1.96.0",
+    "just": "1.51.0",
+    "nextest": "0.9.103"
+  },
+  "observations": {
+    "first_failure_and_framework_retry": "The original nextest retries=1 stays unchanged; no whole-command retry.",
+    "stdout_stderr_scope": "Complete outer CLI stdout/stderr, plus original JUnit when produced. The original formatter/nextest may not expose every internal successful child stream; do not claim otherwise.",
+    "format_scope": "Verified original formatter with exactly three dirty Rust files; preserve complete before/after diff and reject its explicit no-changed-files message.",
+    "memory_scope": "RLIMIT_AS is per child process, not aggregate cgroup memory; real runner memory and command termination are recorded.",
+    "once_scope": "One marker creation commit whose only changed path is the exact marker and whose sole parent equals marker.source_commit; marker absent in that parent; run_attempt=1. No workflow rerun or automatic resubmission.",
+    "legacy_controller_labels": "Unchanged controller retains STAGE_TWO_FILES command label and 'two frozen edits' scope prose. These are inherited non-authoritative labels, not cardinality checks. cfg.changes, all snapshot targets/changed_paths, exact staged index and source pins define the three actual postimages."
+  },
+  "marker_path": "research/ndu_completion_20261219/main554_plasticity_identity_ci_v2/LAUNCH_282018_v2.json",
+  "operation_id": "ndu-main554-plasticity-identity-testfixfmt-282018-v2",
+  "helpers": [
+    {
+      "name": "validation_io.py",
+      "pin": {
+        "bytes": 5447,
+        "sha256": "7250003b2eedf85bcb4aae7f5df92db41447d8d77699539b0e90f0bdc28836f2"
+      }
+    },
+    {
+      "name": "validation_process.py",
+      "pin": {
+        "bytes": 11653,
+        "sha256": "143886f4e814dec1cd0ec8ba0e968a713f207de4efaf040290f99bcdf9d0971d"
+      }
+    }
+  ],
+  "revision": {
+    "identity": "v2_three_postimages_private_drain_fixture",
+    "prior_source_blob": "84857f9dc067dd3004e2fee1f33259e8679c0f35",
+    "prior_actual_run": 53267873539,
+    "prior_actual_job": 164961418359,
+    "prior_status": "FAILED_OR_INCOMPLETE",
+    "new_control_code": false,
+    "normal_nextest_retries": 1,
+    "scope": "A new source revision adds a private malformed-record fixture; original failed run is preserved and is not rerun."
+  }
+}
