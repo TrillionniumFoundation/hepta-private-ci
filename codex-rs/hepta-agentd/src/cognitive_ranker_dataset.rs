@@ -31,7 +31,7 @@ impl CognitiveDatasetBindingV1 {
 
 impl PinnedCognitiveRanker {
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn load(
+    pub(crate) fn load_legacy_dataset(
         owner: AgentId,
         body_generation: u64,
         snapshot: File,
