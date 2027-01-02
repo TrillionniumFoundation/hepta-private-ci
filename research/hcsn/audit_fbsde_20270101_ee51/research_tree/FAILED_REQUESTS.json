@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.research-tree.failed-requests.v1",
+  "prior_whole_research_recursive": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "partition_failures": [
+    {
+      "path": "ndu_portfolio_continuation_20261229",
+      "expected_sha": "c606ad48373f4b74abb72ecacc2f6e96b4d9af65",
+      "request_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c606ad48373f4b74abb72ecacc2f6e96b4d9af65?recursive=1",
+      "status": "error",
+      "error": "Error: {\"content\":[{\"type\":\"text\",\"text\":\"tool call error: tool call failed for `codex_apps/github.fetch`\\n\\nCaused by:\\n    Transport closed\"}],\"isError\":true}",
+      "raw_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/github.fetch`\n\nCaused by:\n    Transport closed"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ]
+}
