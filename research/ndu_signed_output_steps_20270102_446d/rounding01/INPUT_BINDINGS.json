@@ -1,0 +1,417 @@
+{
+  "schema": "hepta.oof-output-direction-input-bindings.v1",
+  "status": "predeclared_not_executed",
+  "scientific_scope": "four fixed OOF post-tanh output rays at zero; no model, fitting, inverse root, lambda or alpha selection",
+  "basis_source_freeze_sha256": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4",
+  "original_actual_wrapper_freeze_sha256": "dec8d8b2546b648fed604d8e9cc54f642c4077f325bfa3dcf30a7658d4f7bf53",
+  "inputs": {
+    "INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    "speech.train.s16le": {
+      "bytes": 524288,
+      "sha256": "0d7e3eaf61bc3eb2a975490cf622e984f992039349212aad6027a6c2495aa184"
+    },
+    "speech.train.valid.u32le": {
+      "bytes": 256,
+      "sha256": "71fe59d6fb26dd64d574361a26e0270c45ac985d03a1fedcdf36784ba385fd8e"
+    },
+    "CV_SELECTION.json": {
+      "bytes": 165534,
+      "sha256": "9bb306e16a0a4a3e745fb36e2ee99203fbb2165574742fb304a6158d712d3ff3"
+    },
+    "OOF.0.npy": {
+      "bytes": 2097280,
+      "sha256": "fbd9c9524ad781dee5d6323d172cc424519d58777c0513b40db8282b58e686c8"
+    },
+    "OOF.1.npy": {
+      "bytes": 2097280,
+      "sha256": "425719aa91a5d23f8b36d8769391a2a99e3fc721ce17542e720fc5ce9fef8ac7"
+    },
+    "OOF.2.npy": {
+      "bytes": 2097280,
+      "sha256": "cb519ec5592e968b84221ac1fa923dcc43954d430a4ac8e1164a5ae5f6a09761"
+    },
+    "OOF.3.npy": {
+      "bytes": 2097280,
+      "sha256": "a9a79d89cfd2044a26640f96f6cc9970995b77ece222c2e63bbf1e919b1ced05"
+    }
+  },
+  "original_fourteen_input_pins": {
+    "INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    "image.config.json": {
+      "bytes": 1267,
+      "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+    },
+    "image.pt": {
+      "bytes": 282357,
+      "sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185"
+    },
+    "image.test.u8": {
+      "bytes": 50176,
+      "sha256": "ac25e433397a21f6568348d78a053c33a9d798a8aa921f2e734d2abf78b5351b"
+    },
+    "image.train.u8": {
+      "bytes": 50176,
+      "sha256": "d247b7888d2ec3e48dc395f27ac4ee6427e13dbf5bd98e29d7e22c308b198248"
+    },
+    "image.validation.u8": {
+      "bytes": 50176,
+      "sha256": "607f871edb4a3048501e002fb1b7052345a4246684bb8e47474d13a0e843422e"
+    },
+    "speech.config.json": {
+      "bytes": 1388,
+      "sha256": "d066de8b22d6d6865e252a40343853c46ca3a5cdaab3f860814af934181bb5a1"
+    },
+    "speech.pt": {
+      "bytes": 1148085,
+      "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+    },
+    "speech.test.s16le": {
+      "bytes": 524288,
+      "sha256": "69ef40323b7b136057e7c3ed43548c665275094205400417424cd215003b0087"
+    },
+    "speech.test.valid.u32le": {
+      "bytes": 256,
+      "sha256": "db41f662b71428ac10eb45185cae0af13e1586db477b1538a723218f0a3ed55c"
+    },
+    "speech.train.s16le": {
+      "bytes": 524288,
+      "sha256": "0d7e3eaf61bc3eb2a975490cf622e984f992039349212aad6027a6c2495aa184"
+    },
+    "speech.train.valid.u32le": {
+      "bytes": 256,
+      "sha256": "71fe59d6fb26dd64d574361a26e0270c45ac985d03a1fedcdf36784ba385fd8e"
+    },
+    "speech.validation.s16le": {
+      "bytes": 524288,
+      "sha256": "cebdf5da1eb9d5bf4064835d51de3e93f326790d2a686e2d2057f066724f8ac3"
+    },
+    "speech.validation.valid.u32le": {
+      "bytes": 256,
+      "sha256": "4e9d38fd458fd8e2e93c26e93f81c275cad8c79599025f214bc0f56eb34d20e4"
+    }
+  },
+  "original_speech_parameter_identities": {
+    "speech.decoder.0.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "dff41cd006f972d1eea405ea44492a41b4863f7b0a15cc1ce65d772961a80744",
+      "shape": [
+        64
+      ]
+    },
+    "speech.decoder.0.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b9ee4722361d0d06e8b087b513205a77cd2ec6d3f7893dc57767a70a9280686f",
+      "shape": [
+        64,
+        128
+      ]
+    },
+    "speech.decoder.2.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "71b63cb3ff3978604770396c3bb125fa0ba9641873e2e77022ab9a343fdbb02b",
+      "shape": [
+        4096
+      ]
+    },
+    "speech.decoder.2.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "45799da23980969dbec6c3ca7eb84664bb6bfed2829d35a7bc7813f87455a98f",
+      "shape": [
+        4096,
+        64
+      ]
+    },
+    "speech.stem.blocks.0.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "87195d3d7f76aa7f178b6e968147724e252ce9589a00b72f0752fb70dce0dc1c",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "ea3decdb8af3aec689cb547542c91de40b9eac6e47e6ce81978fe8ec7da33fc8",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.0.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b00025cd9b7789f53432c84c900045cd5c8db04ed23653268642711796100f6b",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "fc6191b0b260b4ad42869cfd8554a3940831a70f448032267a62b1be786e8142",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.0.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "98ddec75e3166558c4472efd86ed1bfee1b064085f1da35e87b804d03ee5ff76",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "ab7bd67a9121966102b4a98458ea751ca576b83fc1088c779c35729a9c473c98",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.0.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "6e82429b9a080feb21c3c359202c72fb75567d061d2b98f35a08acb7a9071940",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "7ff1c3e134f3d078eca63a0a80291ba4ff67aea5ce120e7dbc5635180d08b025",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "408ec492c520141d9ce6e19881104cb0604bf658b815ac7e29fa2db95858cd79",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "33128fe8305bcb82853ef7d6ca0342173ba57529ecc21427a1851bc5046519e3",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "c9def36d2cd7585ea18d13a3861ce871d3e5e708fbd3d0ecea43acfe0eda488f",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "d57f7a601cfb85440a8a71e764a35873b72c8fa2b1c7966d2de394cfebc740af",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "ba04479d7ced2bd2cd3b74dd74384921d7c50012061c6ddb41aa3c481698b100",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "a3860287ff7c8ddaf31552945a0c650e3b12189e9e074b37198a2f07efbbd216",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "2a4f4715de4612cec4958130ec3089a1979f86eb3b7a522f3d4c8d5199da6dbd",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "9aa6004da6e39ea3e75e4513cd47f1e17ded90b16f3efba34ae4e8b1497948ba",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.input_projection.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "2dfe6cd437aac00225184613439d1076d5eee82352114fcc2b6fa31426a52a4b",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.input_projection.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "85e433181338fab27e1696e88ee361863206a112fa986ad6e16da143a689a3dd",
+      "shape": [
+        32,
+        64
+      ]
+    }
+  },
+  "original_actual_provenance": {
+    "rank8_result": {
+      "bytes": 87269,
+      "sha256": "16cb14c779dc1c69e96eecaa6d952d90a01680631f041ed821ecd774c1b74d92"
+    },
+    "rank8_cv_selection": {
+      "bytes": 165534,
+      "sha256": "9bb306e16a0a4a3e745fb36e2ee99203fbb2165574742fb304a6158d712d3ff3"
+    },
+    "rank8_actual_archive": {
+      "bytes": 10705132,
+      "sha256": "25713c1f8a6b1e090b8186bca5061e1d1eb0f4bafe5a1f4f385b655039d772e1"
+    },
+    "OOF_outputs_exactly_match_original_result_artifact_pins": true,
+    "encoder_pretrained_on_original_training_speakers": true,
+    "OOF_already_used_for_lambda_selection": true,
+    "validation_test_previously_exposed": true,
+    "pristine_confirmation": false
+  },
+  "output_path": "alpha_times_stored_post_tanh_output",
+  "head_scaling_equivalence_claimed": false,
+  "all_four_rays_predeclared": true,
+  "select_lambda_or_alpha": false,
+  "validation_test_numeric_inputs_authorized": false,
+  "train_source_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207
+  ],
+  "ridge_order": [
+    0.000001,
+    0.001,
+    1,
+    1000
+  ],
+  "npy_descriptor": "<f8",
+  "npy_shape": [
+    64,
+    4096
+  ],
+  "npy_fortran_order": false,
+  "original_cost": {
+    "image_constant_hex": "-0x1.0000000000000p-2",
+    "speech_constant_hex": "-0x1.0000000000000p-2",
+    "speech_loss_scale_hex": "0x1.0000000000000p-1",
+    "extra_stage_fee_hex": "0x0.0p+0",
+    "probability_denominator": 128,
+    "atom_counts": {
+      "image": 64,
+      "speech": 64
+    }
+  },
+  "parameter_words": {
+    "beta_hex": "0x1.999999999999ap-4",
+    "a_H_hex": "0x1.051eb851eb852p+0",
+    "lambda_hex": "0x1.47ae147ae147bp-8",
+    "a_H_used_for_F_direction": false,
+    "a_H_used_for_U_direction_enclosure": true
+  },
+  "input_payload_bytes": 9169990,
+  "exact_input_count": 8,
+  "actual_numeric_execution_count": 0,
+  "audit_integer_work_deducted_from_original_quality_objective": false,
+  "new_model_calls_authorized": 0,
+  "new_tanh_calls_authorized": 0,
+  "new_svd_or_fit_calls_authorized": 0,
+  "new_ndu_inverse_roots_authorized": 0,
+  "original_tanh_finite_step_certificate_authorized": false
+}

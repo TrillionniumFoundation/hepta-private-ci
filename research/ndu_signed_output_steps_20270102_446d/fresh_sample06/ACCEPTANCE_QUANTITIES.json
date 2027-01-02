@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.m02.fixed-candidate-fresh-sample-statistical-acceptance.v1",
+  "status": "SYMBOLIC_THEOREM_ONLY_NO_FRESH_DATA",
+  "passed": null,
+  "new_experiments": 0,
+  "changed_gelsd_candidate": false,
+  "activity": {
+    "fresh_samples_read": 0,
+    "H_or_OOF_numeric_reads": 0,
+    "weight_values_read": 0,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "H_or_Cloud_jobs": 0,
+    "old_development_rows_reclassified": false
+  },
+  "protocol": {
+    "candidate_full_function_identity": null,
+    "zero_head_identity": null,
+    "source_family_identity": null,
+    "source_populations": null,
+    "independent_sampling_unit": null,
+    "development_independence_evidence": null,
+    "G": null,
+    "n_by_source": null,
+    "m": null,
+    "beta": null,
+    "m_domain": "0 < m <= 1",
+    "beta_domain": "0 <= beta <= 1/4",
+    "delta_mom": null,
+    "delta_transfer": null,
+    "delta_cost": null,
+    "delta_total": null,
+    "mask_preprocessing_and_quality_identity": null,
+    "sample_counts_fixed_before_outcomes": null,
+    "quality": "Y_s = -1/4 - mean_j((t_j-s*p_j)^2)/2",
+    "offset_distinct_from_actual_cost": true
+  },
+  "output_bound": {
+    "rho": null,
+    "allowed_domain_proof": null,
+    "frozen_before_fresh_data": null,
+    "actual_float_implementation_error_coverage": null,
+    "default_theorem_bound": "rho=1",
+    "old_or_fresh_empirical_max_is_not_domain_bound": true,
+    "real_arithmetic_example": "if ||H(x)||_infinity <= 1 for all allowed x, rho=max_j tanh(||W_j||_1+abs(b_j))"
+  },
+  "moments": {
+    "definitions": {
+      "S": "E_g Y0",
+      "A": "E_g mean_j(t_j*p_j)",
+      "B": "E_g [Y0*mean_j(t_j*p_j)]",
+      "Q": "E_g mean_j(p_j^2)"
+    },
+    "B_is_not_product_of_means": true,
+    "supports": {
+      "S": [
+        "-3/4",
+        "-1/4"
+      ],
+      "A": [
+        "-rho",
+        "rho"
+      ],
+      "B": [
+        "-3*rho/4",
+        "3*rho/4"
+      ],
+      "Q": [
+        "0",
+        "rho^2"
+      ]
+    },
+    "widths": {
+      "S": "1/2",
+      "A": "2*rho",
+      "B": "3*rho/2",
+      "Q": "rho^2"
+    },
+    "per_source_empirical_means": null,
+    "per_source_computation_error_bounds": null,
+    "h": "sqrt(log(8*G/delta_mom)/(2*n_g))",
+    "interval": "[computed_mean-width*h-eta, computed_mean+width*h+eta] intersect deterministic support",
+    "per_source_intervals": null,
+    "rounding": "rigorous outward bounds; missing eta must not be set to zero",
+    "observations_must_not_be_clipped_or_silently_removed": true
+  },
+  "finite_gain": {
+    "mu_lower": "m*min_g(S_lower[g])-4*(1-m)",
+    "mu_upper": "m*max_g(S_upper[g])",
+    "theta_endpoints": [
+      "4*beta/9",
+      "beta"
+    ],
+    "corner_count": "4*G",
+    "corner": "(1+theta*mu)*A_lower[g]-theta*B_upper[g]-(1+8*beta)*Q_upper[g]/2",
+    "ell_g": "min of the four source corners",
+    "L_stat": "m*min_g(ell_g)",
+    "corners": null,
+    "ell_values": null,
+    "L_stat_value": null,
+    "conditional_coverage": "P(all pi in Delta_G, all unchanged image laws supported in [-4,0]: gain>=L_stat | development information)>=1-delta_mom",
+    "output_path": "abstract s*p; not the tanh head-parameter scaling path",
+    "curvature": "(1+8*beta)*m*sum_g(pi_g*Q_g)"
+  },
+  "transfer": {
+    "K": "1+4*beta",
+    "D0_uniform": null,
+    "D1_uniform": null,
+    "real_cost_definition": null,
+    "cost_quality_conversion_identity": null,
+    "C_uniform": null,
+    "same_input_target_mask_probability_evidence": null,
+    "all_reference_deployed_net_qualities_in_minus4_0_proof": null,
+    "per_source_error_and_cost_bounds": null,
+    "uniform_image_budget": null,
+    "combined_budget": "Rbar=m*max_g(d0_g+d1_g+c_g)+(1-m)*r_image",
+    "L_net": "L_stat-K*(D0_uniform+D1_uniform+C_uniform)",
+    "alternative_L_net": "L_stat-K*Rbar",
+    "L_net_value": null,
+    "strict_positive_proven": null,
+    "unknown_costs_or_errors_must_not_be_zero_filled": true,
+    "required_confidence_accounting": "delta_mom+delta_transfer+delta_cost<=delta_total"
+  },
+  "adaptivity": {
+    "fixed_candidate_before_fresh_data_required": true,
+    "finite_predeclared_family_extension": "for J candidates independent of fresh sample, replace 8*G by 8*G*J in log; retain all candidates",
+    "fixed_n_only": true,
+    "optional_stopping_supported": false,
+    "unlisted_sources_or_distribution_shift_covered": false,
+    "all_mixture_weights_covered_on_common_event": true
+  },
+  "references": [
+    {
+      "kind": "original_paper",
+      "author": "Wassily Hoeffding",
+      "year": 1963,
+      "title": "Probability Inequalities for Sums of Bounded Random Variables",
+      "theorem": "Theorem 2, equation (2.6), printed page 16",
+      "doi": "10.1080/01621459.1963.10500830",
+      "url": "https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf"
+    },
+    {
+      "kind": "project_quality_source",
+      "name": "run_single_head_once.py",
+      "sha256": "6871040103a46d75a5aeb941ad6db62f66167fd4ce34ed001b0f7af5fc37fac8",
+      "lines": [
+        514,
+        516
+      ]
+    },
+    {
+      "kind": "reviewed_project_theorem",
+      "sha256": "9abecff7742b87be121ab56355327aabf153ed7e17695d271ab9e354720b03c1"
+    }
+  ]
+}

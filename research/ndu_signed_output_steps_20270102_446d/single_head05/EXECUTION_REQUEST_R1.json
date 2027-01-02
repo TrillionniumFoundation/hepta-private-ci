@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.m02.single-head-one-shot-execution-request.v1",
+  "status": "PREPARED_PENDING_ROOT_FINAL_SOURCE_REVIEW",
+  "owner": "/root",
+  "request_preparer": "/root/pq_migration/git_pack_review",
+  "freeze": {
+    "path": "/tmp/chain446d-m02-single-head-plan-v1/HEAD_FREEZE.json",
+    "bytes": 22383,
+    "sha256": "fdd2ed8cb11200719dd63d117aa142e3abcdfd96439dca6e25344ebb6fd78102"
+  },
+  "worker": {
+    "path": "/tmp/chain446d-m02-single-head-plan-v1/run_single_head_once.py",
+    "bytes": 41455,
+    "sha256": "6871040103a46d75a5aeb941ad6db62f66167fd4ce34ed001b0f7af5fc37fac8"
+  },
+  "launcher": {
+    "path": "/tmp/chain446d-m02-single-head-plan-v1/launch_single_head_once.py",
+    "bytes": 7841,
+    "sha256": "62404c3334fba66b176786a1405de1b340a9d119e8a8c2ca59c5980895b20995"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/tmp/chain446d-m02-single-head-plan-v1/launch_single_head_once.py",
+    "--freeze-sha256",
+    "fdd2ed8cb11200719dd63d117aa142e3abcdfd96439dca6e25344ebb6fd78102"
+  ],
+  "cwd": "/tmp/chain446d-m02-single-head-plan-v1",
+  "stdin": "DEVNULL",
+  "invocation_limit": 1,
+  "automatic_retry": false,
+  "create_only_execution_directory": "/tmp/chain446d-m02-single-head-plan-v1/execution01",
+  "create_only_launcher_directory": "/tmp/chain446d-m02-single-head-plan-v1/launcher01",
+  "required_pre_dispatch_checks": [
+    "final exact source/freeze identity",
+    "root sole owner and no existing/running same construction",
+    "independent peer static review",
+    "execution01 and launcher01 absent"
+  ],
+  "resources": {
+    "scientific_worker_processes": 1,
+    "independent_outer_launcher_processes": 1,
+    "cpu_affinity_count": 1,
+    "numeric_threads": 1,
+    "cpu_hard_seconds": 40,
+    "body_wall_seconds": 60,
+    "outer_wall_seconds": 80,
+    "address_space_bytes": 536870912,
+    "per_file_or_stream_bytes": 16777216,
+    "total_new_artifact_bytes": 67108864,
+    "validation_test_numeric_reads": 0,
+    "image_numeric_reads": 0,
+    "H_or_Cloud_jobs": 0,
+    "new_original_full_model_forward_calls": 0
+  },
+  "scientific_execution_started": false,
+  "new_fit_started": false,
+  "runtime_files": [
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "bytes": 25034001,
+      "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 10808937,
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 231833,
+      "sha256": "64bfb8bb8a1a09ca31f7a6e307a87b4c78a75f3489aaf3c61ed8aa4ffada9845"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/linalg/lapack_lite.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 30001,
+      "sha256": "93ca06e05991d23cc5fa02e76c757b97cf20b5ef29ec0ef69fb88a2432ddf5d5"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "bytes": 24805561,
+      "sha256": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/linalg/_flapack.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 2568753,
+      "sha256": "95502d302bd1c2889c1ce7f0583c86baf06a9128e0c9c07640214dde988bbf85"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 125368,
+      "sha256": "6ba6a17ee7be0b8d22c92e492d57c1c5843c2e0b0180930286a5d8437ddcdbb3"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "bytes": 1995216,
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "bytes": 977112,
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/linalg/_basic.py",
+      "bytes": 87870,
+      "sha256": "05ca5289ae653016b77138d9abb4028bcc56abb379d59ddd8ecb2e3c3a002362"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/threadpoolctl.py",
+      "bytes": 50722,
+      "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+    }
+  ],
+  "prepared_input_direct_path_count": 17,
+  "prepared_archive_member_allowlist": [
+    {
+      "member": "results/private/HIDDEN.train.npy",
+      "bytes": 32896,
+      "sha256": "85b3434b5f1eac52bc0abe2ef22242d4b2092d4e11ac12efbb53e34b3ac1b050"
+    },
+    {
+      "member": "results/private/SELECTED_PROVISIONAL.speech.pt",
+      "bytes": 2288721,
+      "sha256": "246c6bddff9a759cb6592934a2f34986ade8f5d5b4508b980d887914e67c8291"
+    }
+  ],
+  "root_byte_recovery": {
+    "path": "/tmp/chain446d-m02-recovery-v2/BYTE_RESTORATION_1424.json",
+    "bytes": 34880,
+    "sha256": "2b0906fa02c44caa1a6004eb25c2feefb462fae25a28b1e98d71e8e72ef99275"
+  },
+  "qualification_boundaries": {
+    "passed_and_protocol_completed": "protocol gates completed, independent of A or B positivity",
+    "transfer_A_positive": "strictly positive exact transfer bound on four fixed development sources",
+    "direct_B_positive": "strictly positive exact direct bound for the same candidate and all mixtures of those four sources",
+    "B_only_does_not_prove_OOF_function_reproduction": true,
+    "one_data_fit_one_candidate_no_search_no_retry": true,
+    "fixed_H_scalar_replay_only": "F32 serialization then F64 promotion; separate Python float products/adds and math.tanh; no Torch/HIA or full-model replay"
+  },
+  "direct_B_comparison_path": "For the actual stored-head output P, use the abstract output-space ray s*P from zero to P at s=1. No assertion tanh(s*z)=s*tanh(z); no certification of the complete head-parameter scaling path.",
+  "original_plan_preserved_as_historical_record": true
+}

@@ -1,0 +1,245 @@
+{
+  "schema": "hepta.m02.mixed-v2.peer-aggregate-readback",
+  "reviewer": "/root/pq_migration/git_pack_review",
+  "passed": true,
+  "scope": "Saved receipts and four-group aggregate algebra only. No source-array reads, no per-row oracle, no recovery/mixed/model execution.",
+  "checks": {
+    "exact_final_freeze": true,
+    "exact_main_result": true,
+    "main_completed_and_positive": true,
+    "main_freeze_binding": true,
+    "custody_attestations": true,
+    "outer_completed": true,
+    "outer_main_identity": true,
+    "outer_command_freeze": true,
+    "outer_stream_stdout.bin": true,
+    "outer_stream_stderr.bin": true,
+    "stderr_empty": true,
+    "stdout_exact_fields": true,
+    "no_retry_flags": true,
+    "source_pin_run_mixed_output_once.py": true,
+    "source_pin_exact_helpers.py": true,
+    "source_pin_UNIFORM_MIXTURE_THEOREM_FINAL_ZH.md": true,
+    "source_pin_launch_once.py": true,
+    "input_pin_RECOVERED_AGGREGATES.json": true,
+    "input_pin_RECOVERY_FREEZE.json": true,
+    "previous_freeze_pin": true,
+    "original_input_manifest_binding_EXACT_OOF_RAYS.private.json": true,
+    "original_input_manifest_binding_INPUT_MANIFEST.json": true,
+    "original_input_manifest_binding_speech.train.s16le": true,
+    "original_input_manifest_binding_speech.train.valid.u32le": true,
+    "original_input_manifest_binding_OOF.0.npy": true,
+    "original_input_manifest_binding_OOF.1.npy": true,
+    "original_input_manifest_binding_OOF.2.npy": true,
+    "original_input_manifest_binding_OOF.3.npy": true,
+    "recovery_passed_bound": true,
+    "recovery_manifest_binding_EXACT_OOF_RAYS.private.json": true,
+    "recovery_manifest_binding_INPUT_MANIFEST.json": true,
+    "recovery_manifest_binding_PREVIOUS_ROUNDING_RESULT.json": true,
+    "recovery_manifest_binding_PREVIOUS_ROUNDING_FREEZE.json": true,
+    "fixed_coefficients": true,
+    "binary52_weights": true,
+    "group_names": true,
+    "global_mu_box": true,
+    "group_recovery_binding_george": true,
+    "group_gamma_george": true,
+    "group_Q_bound_george": true,
+    "group_recovery_binding_jackson": true,
+    "group_gamma_jackson": true,
+    "group_Q_bound_jackson": true,
+    "group_recovery_binding_lucas": true,
+    "group_gamma_lucas": true,
+    "group_Q_bound_lucas": true,
+    "group_recovery_binding_nicolas": true,
+    "group_gamma_nicolas": true,
+    "group_Q_bound_nicolas": true,
+    "uniform_gamma_16_corners": true,
+    "exact_q_max": true,
+    "curvature": true,
+    "step_rule_this_run": true,
+    "ideal_global_B": true,
+    "Rmax_four_groups": true,
+    "exact_B_minus_R": true,
+    "group_actual_F_lower_george": true,
+    "group_ideal_MSE_george": true,
+    "uniform_lower_below_group_george": true,
+    "group_actual_F_lower_jackson": true,
+    "group_ideal_MSE_jackson": true,
+    "uniform_lower_below_group_jackson": true,
+    "group_actual_F_lower_lucas": true,
+    "group_ideal_MSE_lucas": true,
+    "uniform_lower_below_group_lucas": true,
+    "group_actual_F_lower_nicolas": true,
+    "group_ideal_MSE_nicolas": true,
+    "uniform_lower_below_group_nicolas": true,
+    "conditional_U_lower": true,
+    "conditional_cost_budget": true,
+    "float_hex_3f74312b23133ffe": true,
+    "float_hex_3f74312bc0743798": true,
+    "two_aggregate_MSE_words": true,
+    "work_counts": true,
+    "qualification_false_tensor_weight_mapping_qualified": true,
+    "qualification_false_actual_execution_cost_to_quality_measured": true,
+    "qualification_false_fresh_cross_source_adoption": true,
+    "qualification_false_production_adoption_authorized": true,
+    "qualification_false_actual_F_scalar_or_H_inverse_executed": true,
+    "qualification_false_new_model_or_training_calls": true,
+    "fixed_scope_retained": true,
+    "old_group_failures_retained": true,
+    "reported_resource_gates": true
+  },
+  "identities": {
+    "mixed_execution01/RESULT.json": {
+      "bytes": 81893,
+      "sha256": "6b4324955ef34e117fb91ba0e91e6d2478478f6421a7ddcea997df97bb4e07e6"
+    },
+    "mixed_launcher01/RESULT.json": {
+      "bytes": 1178,
+      "sha256": "73606d1f343c2c92b1878e0465362067cc72fb31dc69581539b26173bff2bda1"
+    },
+    "mixed_launcher01/stdout.bin": {
+      "bytes": 1202,
+      "sha256": "41e42eb9feeda8f2e55583c791b14f4218a94b702efb221fdf44aedf86bc818e"
+    },
+    "mixed_launcher01/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MIXED_FREEZE.json": {
+      "bytes": 4413,
+      "sha256": "a3024b2038e67ac2ce741bd51e0934c974e484ca6bbc62e365b1df4dd959e406"
+    },
+    "recovery_execution01/RESULT.json": {
+      "bytes": 45048,
+      "sha256": "9acf0858a17506d209e33b495fcda0717725cb5dd19ff7377a16695a1d2d6f41"
+    },
+    "RECOVERY_FREEZE.json": {
+      "bytes": 2115,
+      "sha256": "e54f682662a612c462b7abddb3f5ec42a131941e5379d1bf0d6c26192a64ad76"
+    },
+    "run_mixed_output_once.py": {
+      "bytes": 12950,
+      "sha256": "63c5225c7ce156afec3ee49b4daef52d12bbce5af651bcfd5ba8ad887471798f"
+    },
+    "exact_helpers.py": {
+      "bytes": 1297,
+      "sha256": "a4bdef05b80b5aee712ab3416c5073ddeb694912826e6d5f10d7c14d88b9a2c8"
+    },
+    "UNIFORM_MIXTURE_THEOREM_FINAL_ZH.md": {
+      "bytes": 4967,
+      "sha256": "18ffe5786cc71a65efc09ef950068cc40a312cb74bcdf3de8e8e18b4b0d5974d"
+    },
+    "launch_once.py": {
+      "bytes": 2996,
+      "sha256": "0ea95751838d7b4ec1a91628c1d4c28cadcf83a296006bf8f0b6901e7cf60172"
+    }
+  },
+  "error": null,
+  "main_display": {
+    "alpha": "1",
+    "gamma": "4.7749025708489464e-10",
+    "q_max": "7.0946577994651114e-11",
+    "ideal_F_lower": "4.1363833688970864e-10",
+    "rounding_error": "1.8682830579244916e-17",
+    "actual_F_lower": "4.1363831820687803e-10",
+    "native_mean_mse_word_drop": "2.2901626376553574e-09"
+  },
+  "group_summary": [
+    {
+      "name": "george",
+      "gamma": "4.7766850335071345e-10",
+      "q_exact": "6.5103835364297834e-12",
+      "q_cauchy": "4.7280311603380183e-07",
+      "rounding_error": "1.3863474257551001e-17",
+      "actual_F_lower": "4.7180914430445232e-10",
+      "ideal_MSE_decrease": "2.3384115303996424e-09"
+    },
+    {
+      "name": "jackson",
+      "gamma": "4.788052154149412e-10",
+      "q_exact": "7.0946577994651114e-11",
+      "q_cauchy": "1.7957752065863292e-06",
+      "rounding_error": "1.8682830579244916e-17",
+      "actual_F_lower": "4.1495327653692459e-10",
+      "ideal_MSE_decrease": "2.2095391414835134e-09"
+    },
+    {
+      "name": "lucas",
+      "gamma": "4.7776421901876258e-10",
+      "q_exact": "3.5407999229765919e-11",
+      "q_cauchy": "1.1194697487236041e-06",
+      "rounding_error": "1.323695255163966e-17",
+      "actual_F_lower": "4.4589700647502069e-10",
+      "ideal_MSE_decrease": "2.280616299011326e-09"
+    },
+    {
+      "name": "nicolas",
+      "gamma": "4.7749025708489464e-10",
+      "q_exact": "9.6743611315642148e-12",
+      "q_cauchy": "3.0170783295859731e-06",
+      "rounding_error": "1.8619893613456219e-17",
+      "actual_F_lower": "4.6878331344659326e-10",
+      "ideal_MSE_decrease": "2.3320835752101589e-09"
+    }
+  ],
+  "uniform_gamma_witness": "nicolas",
+  "q_max_witness": "jackson",
+  "rounding_max_witness": "jackson",
+  "conditional_U_gain_display": "4.0552776294791965e-10",
+  "conditional_cost_strict_upper_display": "2.9545594157634144e-10",
+  "work": {
+    "new_exact_cross_ray_square_terms": 219723,
+    "exact_mixture_source_words": 878892,
+    "new_exact_mixed_Q_rows": 64,
+    "new_saved_A_linear_combinations": 64,
+    "actual_source_float_reads": 878892,
+    "actual_output_words": 219723,
+    "actual_quality_rows": 64,
+    "actual_target_word_checks": 219723,
+    "new_target_ray_dot_products": 0,
+    "new_model_calls": 0,
+    "new_training": 0,
+    "new_tanh": 0,
+    "new_inverse_roots": 0,
+    "image_numeric_reads": 0,
+    "validation_test_numeric_reads": 0,
+    "prediction_arrays_written": 0,
+    "model_weights_written": 0
+  },
+  "runtime": {
+    "elapsed_seconds": 2.6184812629944645,
+    "cpu_seconds": 2.613270225,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "max_rss_KiB_Linux": 31236,
+    "cpu_affinity": [
+      0
+    ],
+    "nice": 10,
+    "rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "rlimit_cpu": [
+      40,
+      40
+    ]
+  },
+  "outer_elapsed_seconds": 2.7735409650049405,
+  "old_group_sign_counts": {
+    "positive": 8,
+    "negative": 8
+  },
+  "method": {
+    "aggregate_corner_evaluations": 16,
+    "group_bound_checks": 4,
+    "row_quality_error_oracles_recomputed": 0,
+    "exact_Q_rows_recomputed": 0,
+    "raw_coordinate_reads": 0,
+    "matrix_solves": 0,
+    "model_or_science_executions": 0,
+    "baseline_MSE_check": "Exact difference of the two retained aggregate binary64 words only; no 64-row resummation."
+  },
+  "custody_limit": "Raw source-array input identities and before/after equality are the executing controller attestations; reviewer checked frozen manifest agreement, exact retained source/receipt/stream bytes, and four-group aggregate algebra without re-reading those arrays.",
+  "qualification": "Fixed development sources and uniform within-source weights only; unchanged image law in [-4,0]. Conditional F/U certificates, not an executed F scalar or H inverse. Execution cost and deployable weight mapping remain unqualified; old failed validation and eight negative prior groups remain retained."
+}

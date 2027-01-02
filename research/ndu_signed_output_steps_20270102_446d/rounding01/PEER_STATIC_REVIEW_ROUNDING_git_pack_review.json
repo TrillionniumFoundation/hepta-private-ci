@@ -1,0 +1,84 @@
+{
+  "schema": "m02.signed-output-rounding-independent-static-review.v1",
+  "reviewer": "/root/pq_migration/git_pack_review",
+  "status": "no_mathematical_or_word_decoding_blocker_found",
+  "scope": "Read-only review of ROUNDING_BRIDGE_ZH.md, run_rounding_bridge.py and FREEZE.json. No evaluator, model, restored numeric input or scientific computation was executed or read by this review.",
+  "freeze_sha256": "5faed7424ffab374ce81d79defda08e87b5fc44c30e43e9d4d8f130d91a8f4c3",
+  "sources": [
+    {
+      "path": "ROUNDING_BRIDGE_ZH.md",
+      "sha256": "458df53222d09064e576874dc4beeccecc3c95ef71a017a1c9a174ce349cf4c3"
+    },
+    {
+      "path": "run_rounding_bridge.py",
+      "sha256": "262dfc117c34d7ca433a3aec4045581cabb676a4d37ff86226608f29fb120892"
+    },
+    {
+      "path": "FREEZE.json",
+      "sha256": "5faed7424ffab374ce81d79defda08e87b5fc44c30e43e9d4d8f130d91a8f4c3"
+    }
+  ],
+  "findings": [
+    {
+      "id": "NEGATIVE-RAY",
+      "status": "consistent",
+      "detail": "predicted=-alpha*value agrees with the ideal MSE polynomial C+2*alpha*A+alpha^2*Q. The four alpha magnitudes are fixed at 2^-10, 2^-10, 2^-10 and 2^-1."
+    },
+    {
+      "id": "TWO-ENDPOINT-ERROR",
+      "status": "consistent",
+      "detail": "R=(1+4*beta)/128 times the sum of candidate and baseline absolute quality-word errors includes both endpoints. With the unchanged image atoms and retained box conditions, F(Z_k)-F(Z_0)>=B_k-R. Runtime success requires B_k-R>0 and R<=B_k/4; this review does not predeclare those gates passed."
+    },
+    {
+      "id": "BINARY64-DECODING",
+      "status": "consistent",
+      "detail": "units() correctly decodes finite normal/subnormal words in units of 2^-1074 and applies the sign. Signed zeros represent the same exact real zero; saved word hex and digests retain actual bits. The PCM conversion identity and little-endian NPY format/shape checks are consistent."
+    },
+    {
+      "id": "SCALING-COUNT",
+      "status": "scope_preserved",
+      "detail": "scaled_output_exact is an observation count, not a requirement that all scaled words be exact. Quality-word error R includes scaling discrepancies. Success must not be reported as general bit-exact multiplication qualification."
+    },
+    {
+      "id": "U-AND-COST",
+      "status": "conditional_bounds_consistent",
+      "detail": "The conditional exact-U lower bound is (B-R)/a_H under the prior H relation and work-domain conditions. Added nonnegative quality costs must satisfy the stated same-measure and box conditions; actual cost mapping is not measured by this evaluator."
+    },
+    {
+      "id": "WORK-ACCOUNTING",
+      "status": "explicit",
+      "detail": "Planned work includes 878892 valid scaled outputs, 1048576 source-word bound checks, 219723 PCM integer square terms to bind C_i, 64 baseline and 256 candidate quality values, and five mean reductions with 320 sum terms. It does not recompute t*r dot products or original A/Q aggregates."
+    },
+    {
+      "id": "RESOURCE-SCOPE",
+      "status": "qualified",
+      "detail": "The script's 70-second alarm covers the main body; source-pin checks precede limits and finally cancels the alarm before result publication. A CPU hard kill or SIGKILL may prevent RESULT.json publication. STARTED.json and exclusive execution01 preserve the attempt, while the external launcher must retain exit/stdout/stderr and treat missing or incomplete results as unfinished."
+    }
+  ],
+  "root_execution_plan_acknowledged": {
+    "source": "Root follow-up instruction after this static review",
+    "outer_subprocess_wall_timeout_seconds": 90,
+    "retain_exit_stdout_stderr": true,
+    "unchanged_reviewed_scientific_source_and_freeze": true,
+    "report_scaled_output_exact_as_observed_count": true,
+    "record_integer_square_and_full_word_check_work": true,
+    "executed_or_verified_by_reviewer": false
+  },
+  "qualification": {
+    "current_status": "frozen_plan_not_execution_evidence",
+    "no_actual_result_seen": true,
+    "prospective_success_scope": "Fixed saved development data; CPython scalar output and quality words and a mathematical F bound.",
+    "actual_F_scalar_or_H_inverse_qualified": false,
+    "torch_or_numpy_reduction_qualified": false,
+    "tensor_weight_mapping_qualified": false,
+    "actual_cost_mapping_measured": false,
+    "fresh_source_or_production_qualification": false
+  },
+  "reviewer_actions": {
+    "candidate_or_source_changes": false,
+    "evaluator_execution": false,
+    "numeric_input_reads": false,
+    "scientific_recomputation": false,
+    "peer_report_created": true
+  }
+}

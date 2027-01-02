@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.m02.common-direction-gram-fw-static-theorem.v1",
+  "status": "PROOF_AND_STATIC_DESIGN_ONLY",
+  "scientific_execution_count": 0,
+  "activity": {
+    "H_targets_or_weights_read": false,
+    "Gram_constructed": false,
+    "solver_or_model_run": false,
+    "executor_written_or_modified": false,
+    "H_or_Cloud_called": false,
+    "old_gelsd_candidate_changed": false
+  },
+  "definitions": {
+    "phi": "phi_i=(H_i,1), row i of Phi",
+    "v": "v_ij=t_ij/n_i for j in J_i; zero otherwise",
+    "T": "row i is v_i^T, not raw target t_i",
+    "A": "a_ki=m/N_g*1_{i in g(k)}*(1+theta_k*mu_k-theta_k*Y0_i)",
+    "V": "V_k=sum_i a_ki phi_i v_i^T",
+    "K": "K_ij=(phi_i dot phi_j)*(v_i dot v_j)",
+    "G": "A*K*A^T; exact symmetric PSD Gram of V_k",
+    "lambda": "nonnegative and sums exactly to one in its declared interpretation",
+    "b": "A^T*lambda",
+    "C": "Phi^T*diag(b)*T=sum_k lambda_k V_k",
+    "objective": "f(C)=||C||_F^2/2",
+    "q": "G*lambda",
+    "r": "lambda^T*G*lambda=||C||_F^2",
+    "gamma": "min_k q_k",
+    "gap": "r-gamma >= 0",
+    "suboptimality": "f(C)-f(Cstar)<=gap"
+  },
+  "fw": {
+    "selected_corner": "argmin q; fixed tie rule",
+    "D": "G_kk-2*q_k+r=||V_k-C||_F^2",
+    "eta": "if D>0, clip(gap/D,0,1)",
+    "zero_D_case": "D=0 implies V_k=C and gap=0; choose eta=0",
+    "lambda_update": "(1-eta)*lambda+eta*e_k",
+    "q_update": "(1-eta)*q+eta*G[:,k]",
+    "eta_is_not_model_alpha": true,
+    "exact_descent_identity": "f(C_eta)=f(C)-eta*gap+eta^2*D/2"
+  },
+  "approximation": {
+    "entrywise_epsilon": null,
+    "assembly_tau": null,
+    "matvec_error_xi_q": null,
+    "quadratic_error_xi_r": null,
+    "M_upper": null,
+    "epsilon_scope": "all errors between declared exact G and G_tilde, including A/K/source interpretation if applicable",
+    "tau_scope": "Frobenius error of actual declared assembled direction versus the exact C; final scaling/casting errors need their own coverage",
+    "gamma_lower_exact_Gtilde_arithmetic": "min(G_tilde*lambda)-epsilon-M_upper*tau",
+    "gamma_lower_machine_arithmetic": "min(q_hat)-epsilon-xi_q-M_upper*tau",
+    "ideal_C_gap_upper": "r_hat-min(q_hat)+2*epsilon+xi_r+xi_q",
+    "assembled_norm_objective_upper": "gap+sqrt(r)*tau+tau^2/2",
+    "assembled_C_not_necessarily_in_convex_hull": true,
+    "unknown_errors_must_not_be_zero_filled": true,
+    "approximate_Gram_not_automatically_PSD": true
+  },
+  "model_path": {
+    "type": "p_ij(alpha)=tanh(alpha*phi_i^T*C_hat[:,j])",
+    "qmax": "max_g mean_i_in_g(mean_j_in_J_i((phi_i^T*C_hat[:,j])^2))",
+    "L": "(4*(1+4*beta)/3+1024*beta/729)*m*qmax",
+    "gamma_lower": null,
+    "L_upper": null,
+    "alpha": null,
+    "step": "0<alpha<=gamma_lower/L_upper when gamma_lower>0 and L_upper>=L>0",
+    "ideal_gain_lower": "alpha*gamma_lower-alpha^2*L_upper/2 >= alpha*gamma_lower/2",
+    "same_baseline_input_target_mask_probability_required": true,
+    "actual_endpoint_errors_and_real_costs_still_required": true
+  },
+  "alternative_without_error_certificate": {
+    "Gram_role": "construction and diagnostic only",
+    "final_gate": "actual stored-head output exact C/A/Q direct B with both endpoint quality errors",
+    "output_B_path": "abstract output sP, curvature 1+8*beta",
+    "parameter_path_qualification_transferred": false,
+    "negative_B_must_be_retained": true,
+    "fresh_holdout_full_model_cost_or_production_qualification": false
+  },
+  "future_execution_registration": {
+    "inputs_and_source_identity": null,
+    "precision_and_lambda_representation": null,
+    "initial_lambda": null,
+    "tie_rule": null,
+    "iteration_budget": null,
+    "stop_rule": null,
+    "final_candidate_count": null,
+    "resource_caps": null,
+    "internal_iterations_and_submitted_candidates_counted_separately": true,
+    "this_document_authorizes_no_execution": true
+  },
+  "references": [
+    {
+      "author": "Martin Jaggi",
+      "year": 2013,
+      "title": "Revisiting Frank-Wolfe: Projection-Free Sparse Convex Optimization",
+      "publication": "ICML 2013, PMLR 28(1):427-435",
+      "official_page": "https://proceedings.mlr.press/v28/jaggi13.html",
+      "official_pdf": "https://proceedings.mlr.press/v28/jaggi13.pdf",
+      "used": "Section 2 equation (2), Section 3 Algorithm 3; specialization proved in text"
+    },
+    {
+      "project_theorem_sha256": "9abecff7742b87be121ab56355327aabf153ed7e17695d271ab9e354720b03c1"
+    }
+  ]
+}

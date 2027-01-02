@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.m02.common-direction-fw-head-overlay.v1",
+  "replacement_state_dict_keys": [
+    "decoder.2.weight",
+    "decoder.2.bias"
+  ],
+  "runtime_identity_name_prefix_only": "speech.",
+  "original_F32_loading_checkpoint_identity": {
+    "bytes": 1148085,
+    "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+  },
+  "original_checkpoint_raw_bytes_reverified_this_execution": false,
+  "comparison_silence_checkpoint_identity": {
+    "bytes": 2288721,
+    "sha256": "246c6bddff9a759cb6592934a2f34986ade8f5d5b4508b980d887914e67c8291"
+  },
+  "zero_head_parameter_identities": {
+    "speech.decoder.2.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "shape": [
+        4096
+      ]
+    },
+    "speech.decoder.2.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "shape": [
+        4096,
+        64
+      ]
+    }
+  },
+  "hidden_source": {
+    "identity": {
+      "bytes": 32896,
+      "sha256": "85b3434b5f1eac52bc0abe2ef22242d4b2092d4e11ac12efbb53e34b3ac1b050"
+    },
+    "metadata_identity": {
+      "path": "/tmp/chain446d-m02-single-head-mapping-audit-v1/bindings/HIDDEN.train.META.private.json",
+      "bytes": 24761,
+      "sha256": "d4e7fe7affc2a94f7c680a244a21ce4d1c459e4420f4a402a0dbe548bf2f1f12"
+    },
+    "original_checkpoint_identity": {
+      "bytes": 1148085,
+      "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+    },
+    "scientific_source_freeze_sha256": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4"
+  },
+  "direction_axes": [
+    "64 hidden coordinates followed by bias",
+    "4096 output samples"
+  ],
+  "weight_axes": [
+    "4096 output samples",
+    "64 hidden coordinates"
+  ],
+  "direction_identity": {
+    "bytes": 2130048,
+    "sha256": "513da53a453e69ae9e6c04312db1bbf614c53721bfc22e520dc4250e77d23e35"
+  },
+  "parameter_alpha": {
+    "word_hex": "40a11ecb20b6206e",
+    "float_hex": "0x1.11ecb20b6206ep+11"
+  },
+  "parameter_step_uses_uncertified_construction_diagnostics": true,
+  "conversion": "alpha times assembled C64 -> F32 stored tensors -> exact F64 promotion",
+  "artifacts": {
+    "DIRECTION.C64.npy": {
+      "bytes": 2130048,
+      "sha256": "513da53a453e69ae9e6c04312db1bbf614c53721bfc22e520dc4250e77d23e35"
+    },
+    "SCALED.C64.npy": {
+      "bytes": 2130048,
+      "sha256": "4d5626826a3028b1c5dbe633766c96112f1782b9323cc246d2e4752cb3ba42fe"
+    },
+    "HEAD.weight.f32.npy": {
+      "bytes": 1048704,
+      "sha256": "2395c2c5d1101a4245201f5fe75017a75d90a446406842f1cc4d4062ae1b64f1"
+    },
+    "HEAD.bias.f32.npy": {
+      "bytes": 16512,
+      "sha256": "0b7592995628e2ee1fa7a417f4b0097dfe1cb2531b6ce9bd33aa6e867219ec51"
+    }
+  },
+  "full_checkpoint": false,
+  "checkpoint_loaded_or_installed": false,
+  "Torch_or_HIA_forward_executed": false,
+  "fixed_development_only": true
+}
