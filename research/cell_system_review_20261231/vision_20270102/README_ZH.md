@@ -174,6 +174,14 @@ R2两段HIA完成896不同夹具、1792实际原生调用，零不匹配；cross
 
 两次HeptaRuntime远端CPU实际运行均成功：首次验证原冻结版，第二次验证发布前Codespell发现的四个局部变量命名修复；独立复核确认名称归一化后的AST相同。各次原结果3,659字节且与对应本地结果完全相同，四份冻结源码和结果独立读回，首次原结果和执行身份逐字保留。桥接没有原生产认证或写权限；即使数值越界，`selection_eligible`、`next_use_verified`、`authorizes_adoption`仍为false。真实任务、参数更新和生产采用为0。[原结果](../rsi_owner_bridge_r0/REPLAY_RESULT.json)、[执行读回](../rsi_owner_bridge_r0/EXECUTION_VERIFICATION.json)、[独立复核](../rsi_owner_bridge_r0/REVIEW_ZH.md)
 
+## 7C. 新单侧协议的原生 HIA 预算核
+
+[HIA预算核](../rsi_owner_bridge_r0/hia_budget_profile/README_ZH.md)已把第7B节的新协议换算落实为27行HIA源码：A为预算百万分量，K为冻结比较数，返回D=ceil(1,000,000K/A)，或明确拒绝。合法形状为1≤A≤100000、1≤K≤1024，且D必须位于[10,2²⁰]。非法原输入在危险算术之前替换为安全操作数；全部中间量小于2³⁰，分母非零。向下取整或把超界D截到上限均会破坏风险预算，因此均不可用。
+
+参考实际检查5,366对输入及全部1,024个K的准入边界。冻结361个夹具在两侧同ELF上实际调用722次，逐例原始返回与独立商余公式一致，零不匹配、零trap；结果为unchanged，adopted=false。[原生逐例结果](../rsi_owner_bridge_r0/hia_budget_profile/NATIVE_CASE_RESULTS.json)、[独立复核](../rsi_owner_bridge_r0/hia_budget_profile/REVIEW_ZH.md)分别保存执行与审查范围。首context准备期限超时、进入native前拒绝，以及Python辅助接口误收布尔值后的修复均保留。成功原生执行只有一次，未把两个准备请求计作两次成功实验。
+
+本核取得实际Core准入和encoding_check，checked除法及乘法尚未取得独立Core→ELF全输入精化证明。全u64源级算术推导和有限原生调用分别成立，不能合并成完整机器正确性定理。它不建立或消费另一份预算，不改原OPE合同；还需由原owner绑定新单侧协议、全部比较方向及原消费历史，才可进入生产采纳路径。
+
 ## 8. 下一阶段具体实施与通过条件
 
 | 优先级 | 工作 | 通过条件 |

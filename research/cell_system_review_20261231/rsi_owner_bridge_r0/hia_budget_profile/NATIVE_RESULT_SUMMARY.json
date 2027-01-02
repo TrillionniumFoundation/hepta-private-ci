@@ -1,0 +1,314 @@
+{
+  "actual_native_calls": 722,
+  "adoptions": 0,
+  "budget_allocations": 0,
+  "build_receipt_sha256": "13d0631ac29dde8b1d05906e9ee121eae1453a8668fe97af3f9985122c161202",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "classification": {
+    "admitted_divisible": 93,
+    "admitted_nondivisible": 129,
+    "invalid_shape_rejected": 16,
+    "valid_shape_profile_rejected": 123
+  },
+  "core_checks": [
+    {
+      "assumptions": [
+        {
+          "id": "identified_checker_execution",
+          "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+        }
+      ],
+      "checker_method": "core_admission",
+      "claim": "core_admission",
+      "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+      "property": {
+        "id": "core_admission",
+        "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+      },
+      "status": "proved",
+      "unproved_obligations": [
+        {
+          "id": "checker_soundness",
+          "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+        },
+        {
+          "id": "whole_language_soundness",
+          "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+        },
+        {
+          "id": "core_to_machine_refinement",
+          "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+        },
+        {
+          "id": "abi_ffi_loading",
+          "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+        },
+        {
+          "id": "native_resources",
+          "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+        },
+        {
+          "id": "termination_outside_profile",
+          "statement": "Termination outside the checker's stated domain is not established."
+        },
+        {
+          "id": "concurrency_and_side_channels",
+          "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+        }
+      ]
+    }
+  ],
+  "core_sha256": "ebd673c741e4407bd5fc35622e2564e66c6fb915a4a7b61c6e6a7b472a35fc87",
+  "core_verification_receipt_sha256": "20b663834d4b97be0c4a1eea82e07ba97a233b50404d2d12f0def419bcd4e7f7",
+  "cost": {
+    "cost_ledger_prefix_bytes_read": 65536,
+    "discovery_wall_ns": null,
+    "external_costs_complete": false,
+    "full_cost_ledger_downloaded": false,
+    "full_cost_ledger_sha256": "bc98bdad6767c95b5ea774ca4315346e165cb766503051b3538b96d312f346f0",
+    "model_tokens": null,
+    "model_wall_ns": null,
+    "net_benefit_proved": false
+  },
+  "date": "2027-01-02",
+  "distinct_cases": 361,
+  "evaluation": {
+    "adopted": false,
+    "outcome": "unchanged",
+    "planned_workload_complete": true,
+    "report_complete": true,
+    "termination_confirmed": true
+  },
+  "evaluation_receipt_sha256": "2ca2dacf53ee62d8baa2ccf52313befbbc3f9e5173c0ca1494ae9b77a0344f13",
+  "evidence": {
+    "NATIVE_CASE_RESULTS.json": {
+      "bytes": 196153,
+      "git_blob": "5a8274e5c4c274261b065d18c2794fcdc0bdee0e",
+      "sha256": "5ae4c0c90c6942c862367d6dbc4939cef80c9b589e0b82ec61f3d98e7911586b"
+    },
+    "REFERENCE_CHECK.json": {
+      "bytes": 1125,
+      "git_blob": "81e6cc87efef47023dfc28d8a90db4ef731431a3",
+      "sha256": "fb0f9e9e3cf4a1cb8082d4965bda6c445d2f1be5fee18cad47b1b795e1a2e023"
+    }
+  },
+  "independent_implementations": false,
+  "independent_native_refinement": {
+    "machine_validation_guide_sha256": "a3907ed1290fdea13e9803514d74617a68d7732671406029c4a87b9e81236d7e",
+    "r2_crossing_receipt_reused": false,
+    "status": "outside_declared_profile_not_requested",
+    "unsupported_operations": [
+      "int.div.checked",
+      "int.mul.checked"
+    ]
+  },
+  "installation": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "measurement_readback": {
+    "complete_measurement_downloaded": false,
+    "extracted_native_runs_identity": {
+      "bytes": 137328,
+      "git_blob": "3b593730695480f407bfc107e6c6699bdb012472",
+      "sha256": "2769894afb63b7333342f48ecdf2151ed6ff9f498a980a8728c1fc6889d1cb37"
+    },
+    "native_runs_complete": true,
+    "native_runs_end_character": 61352,
+    "prefix_bytes": 65536,
+    "prefix_identity": {
+      "bytes": 65536,
+      "git_blob": "998ea3d18bbcfe49c037dfb7332a5eaaea246a3a",
+      "sha256": "1e79804e1551f2c6504ba036cc982b1b41bc16b274a1ab9b9f71fc452fa16604"
+    }
+  },
+  "measurement_sha256": "894584b2251476ce797c0286c88c72af81be9e6a539e512557a3dcbf8eb1c9cc",
+  "mismatches": 0,
+  "native_checks": [
+    {
+      "assumptions": [
+        {
+          "id": "identified_checker_execution",
+          "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+        },
+        {
+          "id": "same_implementation_rederivation",
+          "statement": "The retained Core/plan is rechecked and emitted with the same identified lowering, encoder and linkage implementation; matching bytes can preserve a common implementation defect."
+        }
+      ],
+      "checker_method": "complete_native_rederivation",
+      "claim": "encoding_check",
+      "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+      "property": {
+        "id": "encoding_check",
+        "statement": "The retained native bytes and object identity equal complete reemission and linkage by the same installed implementation with the checked symbol and ABI inventory."
+      },
+      "status": "proved",
+      "unproved_obligations": [
+        {
+          "id": "checker_soundness",
+          "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+        },
+        {
+          "id": "whole_language_soundness",
+          "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+        },
+        {
+          "id": "core_to_machine_refinement",
+          "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+        },
+        {
+          "id": "abi_ffi_loading",
+          "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+        },
+        {
+          "id": "native_resources",
+          "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+        },
+        {
+          "id": "termination_outside_profile",
+          "statement": "Termination outside the checker's stated domain is not established."
+        },
+        {
+          "id": "concurrency_and_side_channels",
+          "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+        },
+        {
+          "id": "independent_encoding_semantics",
+          "statement": "Reemission equality is not an independent decoder/ISA semantics check or a verified backend."
+        }
+      ]
+    }
+  ],
+  "native_sha256": "ca97ad8e28631381f59f95b76ee04d492bf8f7ec587426ab844bb2efe3214a78",
+  "native_verification_receipt_sha256": "58d8f6782161114ca45faa18fd842718b60609d77b70af670a8f6833fafe3b60",
+  "numeric_profile": {
+    "accepted_inverse_alpha_range": [
+      10,
+      1048576
+    ],
+    "alpha_ppm_range": [
+      1,
+      100000
+    ],
+    "comparison_count_range": [
+      1,
+      1024
+    ],
+    "formula": "ceil(1000000 * comparison_count / alpha_ppm)",
+    "new_one_sided_r2_protocol_only": true,
+    "old_ope_reinterpreted": false,
+    "rejection_sentinel": 4611686018427387904
+  },
+  "owner_writes": 0,
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "same_elf_both_sides": true,
+  "schema": "hepta.rsi-budget-profile.native-summary.v1",
+  "side_summaries": {
+    "baseline": {
+      "artifact_sha256": "ca97ad8e28631381f59f95b76ee04d492bf8f7ec587426ab844bb2efe3214a78",
+      "complete": true,
+      "completed_cases": 361,
+      "measured_calls": 361,
+      "planned_cases": 361,
+      "repetitions": 1,
+      "returncode": 0,
+      "started": true,
+      "status": "returned",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ef76afea072bcc4472b03f0db5eb0f061dcd6368b746f80f6642da10651e022d",
+      "termination_confirmed": true,
+      "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+      "total_native_ns": "573316",
+      "wall_ns": "243121361",
+      "warmup": 0
+    },
+    "candidate": {
+      "artifact_sha256": "ca97ad8e28631381f59f95b76ee04d492bf8f7ec587426ab844bb2efe3214a78",
+      "complete": true,
+      "completed_cases": 361,
+      "measured_calls": 361,
+      "planned_cases": 361,
+      "repetitions": 1,
+      "returncode": 0,
+      "started": true,
+      "status": "returned",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8813fd26e6d19873b58e4ffbfab9bffb9395aa1e4cec870cb8df2d86347eeae9",
+      "termination_confirmed": true,
+      "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+      "total_native_ns": "577205",
+      "wall_ns": "260955936",
+      "warmup": 0
+    }
+  },
+  "sources": {
+    "budget_profile.workload.json": {
+      "bytes": 42275,
+      "git_blob": "2744253af2ed96334a379bf4c48f38f4bf165975",
+      "sha256": "8b71b6bff9f5aceb80a786653b8f73c37b7cceba86dc13376acc024cb7abab19"
+    },
+    "check_reference.py": {
+      "bytes": 3464,
+      "git_blob": "220e99c1ab28be60a52f26bcc76586fc4342490f",
+      "sha256": "8baddb7f7b2555727eee67c9b408f42b2d48cb528bc4d61b936ff5b7c5978a9a"
+    },
+    "make_workload.py": {
+      "bytes": 2222,
+      "git_blob": "b9c6db23cf1efb43d5a1ed82dd0a68f554043a09",
+      "sha256": "1019e49a93719f9dee9d88e664d5e1d42991821a8f30f6bd2a7e8ffdba49a337"
+    },
+    "reference.py": {
+      "bytes": 1440,
+      "git_blob": "3dc724f5af57870c168736b85e5cb95f5c515272",
+      "sha256": "bf38051012c6698873553cdacd6eee49850b1829d4445bb41d9e9f6ab4496586"
+    },
+    "rsi_budget_inverse_alpha.hepta": {
+      "bytes": 1339,
+      "git_blob": "16fdf9b45052a1b9b1b76080f3fa0e7ede3edf81",
+      "sha256": "6bc2fbc38421e995059095fbcb888fd2dbaf33f24fa225e8b30f4c7606d6a75b"
+    },
+    "verify_native.py": {
+      "bytes": 3555,
+      "git_blob": "ef0426fe12a7dc843643c4aa3f7c84652ed8a6f2",
+      "sha256": "ad59074fa6f210f5478399c3283e8cb5026fd7033f5c898adad3fb5818fb998e"
+    }
+  },
+  "task_episodes": 0,
+  "traps": 0
+}
