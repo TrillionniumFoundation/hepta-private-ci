@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.gaussian-source-pair.root-actual-review.r1",
+  "original_control": {
+    "artifact_id": 18463900368,
+    "attempt": 1,
+    "conclusion": "success",
+    "expired_at_observation": false,
+    "head_sha": "3f5d53f69a584709cfc268a554e249d1ee4c7c1c",
+    "job_id": 165025987336,
+    "run_id": 53288079198
+  },
+  "accepted_scope": "fixed six-source structure qualification; exact formatted source accepted as input for combined19 qualification",
+  "original_archive": {
+    "bytes": 27881490,
+    "sha256": "4da5826766ad7c2fb5f3caad55b0cf09beec691d27032820cce52c5b60c12b2d"
+  },
+  "reader_result": {
+    "bytes": 113022,
+    "sha256": "953ce1213bf749b93820f0584acd592edde817d813474ced155cbf15a83a4011"
+  },
+  "reader_checks": 59671,
+  "reader_seconds": 6.719996436993824,
+  "whole_reader_seconds": 6.964618142999825,
+  "original_commands": [
+    {
+      "label": "rustc_version",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "cargo_version",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "just_version",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "nextest_version",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "fmt_initial",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "metadata",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "scoped_fix",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "fmt_final",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "fmt_check",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "scoped_clippy",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "build_library",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "list_selected",
+      "returncode": 0,
+      "original_group_closed": true
+    },
+    {
+      "label": "selected_tests",
+      "returncode": 0,
+      "original_group_closed": true
+    }
+  ],
+  "tests": {
+    "inventory": 571,
+    "selected_pass": 4,
+    "filtered": 566,
+    "ignored": 1,
+    "required": [
+      {
+        "binary_id": "codex-hepta-neuron",
+        "name": "cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen"
+      },
+      {
+        "binary_id": "codex-hepta-neuron",
+        "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes"
+      },
+      {
+        "binary_id": "codex-hepta-neuron",
+        "name": "cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair"
+      },
+      {
+        "binary_id": "codex-hepta-neuron",
+        "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair"
+      }
+    ]
+  },
+  "source": {
+    "base": "f9357e12607725ac29e957b7dc683a20b9009025",
+    "files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+        "mode": "100644",
+        "bytes": 7965,
+        "sha256": "af11eef282444fe00f267613c55f9c875c31377e28b755b41a3ef89eb081e22c",
+        "git_blob": "23d1c5d756ce046fe68b42ff66d9fd4442c2728e"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+        "mode": "100644",
+        "bytes": 21770,
+        "sha256": "39edc8324410b95ed00501e8a115dab035843a4a843d4b19e5ceef9368949959",
+        "git_blob": "a5bb950504c8085a404446d32ce0eb1be9f0db7e"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+        "mode": "100644",
+        "bytes": 11928,
+        "sha256": "5121d2f02230a4c04f0c496b6015b6295d4f425a5f067ede2c9bc7f9d9bc7e60",
+        "git_blob": "d0c1e126f386d0a5b013aac43560fc1c3405cb7e"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "mode": "100644",
+        "bytes": 22192,
+        "sha256": "f70a490c11f21823025cfc2c43ee15de801a24c9c0c17e89ed5425b26112b783",
+        "git_blob": "3e92dae7d513e2cd01ffe12b8a1a922f853787e2"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+        "mode": "100644",
+        "bytes": 13745,
+        "sha256": "bd1c48c4acd2573dac805cd222ed280b03410af615ef5b9809efc8384ed6faaa",
+        "git_blob": "70568d8c6a8a95bcffd652567a2babd971cd5bd8"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "mode": "100644",
+        "bytes": 24723,
+        "sha256": "395d0559c5c130afebc32c4cf4695ece8a95be058e3e2e5278edfba027cace98",
+        "git_blob": "917de865675ab8fed26776bad8a3b096b4f8a337"
+      }
+    ],
+    "original_formatted_capsule": {
+      "bytes": 187317,
+      "sha256": "378128e37e091575f0ebbe8f4e9122437665405225dcd3b1378c73f835173ed0"
+    },
+    "normalized_reader_capsule": {
+      "bytes": 187194,
+      "sha256": "077d3a46c7bc6d664768dfa4c0902928a7ebdc42c508324ada8fc629d6e348e9"
+    },
+    "mutation": "Only two use declarations reordered; all other candidate bytes and all four parents equal reviewed input",
+    "semantics_change_from_frozen_r1": false
+  },
+  "products": {
+    "archive": {
+      "bytes": 5649410,
+      "sha256": "f7cc4e1def0821e2aa0fab184d2bc1d92aecab8caf20e99af41f455f3bffd7b9"
+    },
+    "complete_payloads_hashed": 1,
+    "crc_complete": true,
+    "executable": {
+      "bytes": 22633384,
+      "sha256": "3fe6b48c6b73c12d00fb55354af5ed0ec4fc0f4222992e4a52b78237933ca43c"
+    },
+    "full_test_executable_bytes_retained": true,
+    "members": 2,
+    "original_runner_full_pin_checks_before_custody_after_custody_and_after_tests": true
+  },
+  "outer": {
+    "aggregate_cpu_usage_nsec": {
+      "measured_value": null,
+      "original_value": "[not set]"
+    },
+    "aggregate_peak_memory_bytes": {
+      "measured_value": null,
+      "original_value": "[not set]"
+    },
+    "cgroup_closed": true,
+    "cgroup_observed_empty": true,
+    "elapsed_seconds": 247.201258637,
+    "outer_returncode": 0,
+    "stat_bytes_and_log_bytes_are_not_rss": true,
+    "tool_bytes_not_reacquired": true,
+    "tool_count": 9,
+    "unit_query_returncode": 0
+  },
+  "new_root_build_test_native_calls": 0,
+  "original_source_checks_not_reacquired_checkout": true,
+  "live_migration_adoption_qualification": false,
+  "combined19_qualification_inherited": false
+}

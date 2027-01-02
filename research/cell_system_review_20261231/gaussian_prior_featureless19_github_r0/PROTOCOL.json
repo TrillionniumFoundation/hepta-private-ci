@@ -331,7 +331,7 @@
     "original_parent_fence_regressions": 8,
     "selected_total": 25
   },
-  "source_capsule_sha256": "425b12f3d5316d1bdce7c0fb5f43f20a5df7498f062221e311aa296460bb3515",
+  "source_capsule_sha256": "9df9309ac5c5a4ce6c18b9b1400ba7f6bdfe38658441207fcf60b538ae4766ed",
   "source_mutations": {
     "all_other_tracked_and_unignored_paths_immutable": true,
     "allowed": [
@@ -364,17 +364,28 @@
     "semantic_changes_require_separate_root_review_before_promotion": true
   },
   "source_pair_r1_prerequisite": {
-    "accepted": false,
-    "actual_fmt_final_capsule_sha256": null,
-    "independent_saved_reader_result_sha256": null,
+    "accepted": true,
+    "actual_fmt_final_capsule_sha256": "378128e37e091575f0ebbe8f4e9122437665405225dcd3b1378c73f835173ed0",
+    "actual_source_delta": "only two independent use declarations reordered; three shared wiring parents unchanged",
+    "independent_saved_reader_checks": 59671,
+    "independent_saved_reader_result_sha256": "953ce1213bf749b93820f0584acd592edde817d813474ced155cbf15a83a4011",
+    "observed_main_codex_tree": "09685eb4dd9406292e68cfda8b061de6a141f94c",
+    "observed_main_commit": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
+    "original_artifact_bytes": 27881490,
+    "original_artifact_id": 18463900368,
+    "original_artifact_sha256": "4da5826766ad7c2fb5f3caad55b0cf09beec691d27032820cce52c5b60c12b2d",
     "original_attempt": 1,
+    "original_conclusion": "success",
     "original_control_commit": "3f5d53f69a584709cfc268a554e249d1ee4c7c1c",
+    "original_job_id": 165025987336,
     "original_run_id": 53288079198,
-    "production_parent_binding_final": false,
-    "this_draft_is_not_dispatchable": true
+    "production_parent_binding_final": true,
+    "root_review_and_single_publication_still_required": true,
+    "this_draft_is_not_dispatchable": false,
+    "whole_reader_exit": 0
   },
-  "source_parent_requirement": "Prospective fixed production plus three reviewed capsules. No execution before the original source-pair R1 final bytes are reconciled and a new final binding is reviewed.",
-  "status": "unbound_waiting_source_pair_R1_actual_fmt_final_and_root_review",
+  "source_parent_requirement": "Fixed f935 complete checkout; actual source-pair R1 final bytes reconciled. Observed current main Codex tree exactly equals fixed production baseline; unrelated paths must be preserved at publication.",
+  "status": "frozen_for_root_review_and_single_execution",
   "tools": {
     "dotslash": "0.5.9",
     "just": "1.58.0",

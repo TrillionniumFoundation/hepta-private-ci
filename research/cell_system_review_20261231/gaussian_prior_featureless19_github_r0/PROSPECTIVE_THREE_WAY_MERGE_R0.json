@@ -1,0 +1,271 @@
+{
+  "future_base_and_actual_format_reconciliation_required_before_execution": true,
+  "inputs": [
+    {
+      "bytes": 187221,
+      "filename": "SOURCE_PAIR_R1.json",
+      "git_blob": "71cc76559979e2e7c790285a76a1d2aaf320ef24",
+      "label": "pair",
+      "sha256": "37102e5eb7d7f4c5c4668aac18c1876a0dbe11025fd92e1a5196f4a5fa652b42"
+    },
+    {
+      "bytes": 171846,
+      "filename": "TYPED_PRIOR_R0.json",
+      "git_blob": "7c2377333f478e62be3000c8146fd11a68a85abc",
+      "label": "typed",
+      "sha256": "b407669a43edadfc8c6ffeb43900599ecff90ab6214552cecabf96cc38209d5c"
+    },
+    {
+      "bytes": 244681,
+      "filename": "SOURCE_FENCE_R0.json",
+      "git_blob": "25c891699b8aef10ce3880b7cff52ac80b485aa9",
+      "label": "fence",
+      "sha256": "358bd571914bc6fc0299d7a9a25ab073a5678c64b2d37c603aac2e544e3ba64e"
+    }
+  ],
+  "method": "exact source-pair to typed parent guard; unique original-context fence hunks",
+  "production_base": "f9357e12607725ac29e957b7dc683a20b9009025",
+  "schema": "hepta.gaussian.prior-featureless19.merge.r0",
+  "shared_fence_hunks": [
+    {
+      "hunk": 1,
+      "new_lines": [
+        597,
+        602
+      ],
+      "old_lines": [
+        597,
+        599
+      ],
+      "original_context": "\n#[path = \"cell_gaussian_failure_tests.rs\"]\nmod failure;\n",
+      "original_context_identity": {
+        "bytes": 57,
+        "git_blob": "b5dafb149f4468a74eb016cd3d3122ba3761145c",
+        "sha256": "c0edcf691316481f4117e8586c6fe8d3c1603a7e7f0c7dadacfb07a8f1521c46"
+      },
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "replacement_context": "\n#[path = \"cell_gaussian_failure_tests.rs\"]\nmod failure;\n\n#[path = \"cell_gaussian_source_fence_tests.rs\"]\nmod source_fence;\n",
+      "replacement_context_identity": {
+        "bytes": 124,
+        "git_blob": "efbb90086c8eeee0714363e8a6347728f5dcd2b4",
+        "sha256": "770dc111361b89bca3b29682936b7be3cdc179f836149ae5b5c99cd175998e13"
+      }
+    },
+    {
+      "hunk": 1,
+      "new_lines": [
+        77,
+        86
+      ],
+      "old_lines": [
+        77,
+        82
+      ],
+      "original_context": "mod fence;\n#[path = \"cell_journal_fence_codec.rs\"]\nmod fence_codec;\n\nconst MAGIC: &[u8; 8] = b\"HPTACJ03\";\nconst HEADER_BYTES: usize = 40;\n",
+      "original_context_identity": {
+        "bytes": 138,
+        "git_blob": "e3323b96fbc7fce74c5aecc0915b07f95e23c242",
+        "sha256": "1d8807d44e09f0619964b7e0f080642ecc8f3d75fa3f1bad8cf5fe8422cc8c6b"
+      },
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "replacement_context": "mod fence;\n#[path = \"cell_journal_fence_codec.rs\"]\nmod fence_codec;\n#[path = \"cell_journal_gaussian_fence.rs\"]\nmod gaussian_fence;\n#[path = \"cell_journal_gaussian_fence_codec.rs\"]\nmod gaussian_fence_codec;\n\nconst MAGIC: &[u8; 8] = b\"HPTACJ03\";\nconst HEADER_BYTES: usize = 40;\n",
+      "replacement_context_identity": {
+        "bytes": 276,
+        "git_blob": "1aa68604deef37771237b58fa801c408e41b7843",
+        "sha256": "42faf9f2c1d0b16a4ca380d416be0c6299190517f7d684de52bf26d664b01359"
+      }
+    },
+    {
+      "hunk": 2,
+      "new_lines": [
+        463,
+        471
+      ],
+      "old_lines": [
+        459,
+        464
+      ],
+      "original_context": "    if payload.first() == Some(&fence_codec::TAG) {\n        return fence_codec::apply_record(payload, specs, owner, frame);\n    }\n    apply_record(payload, specs, owner)\n}\n\n",
+      "original_context_identity": {
+        "bytes": 173,
+        "git_blob": "b7ebef55b19d479120d73dc951eb0620c7b5570d",
+        "sha256": "563d2225962352c450cf8d8f0995cb06e711b70ced83269355ddd09b5eb54cf2"
+      },
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "replacement_context": "    if payload.first() == Some(&fence_codec::TAG) {\n        return fence_codec::apply_record(payload, specs, owner, frame);\n    }\n    if payload.first() == Some(&gaussian_fence_codec::TAG) {\n        return gaussian_fence_codec::apply_record(payload, specs, owner, frame);\n    }\n    apply_record(payload, specs, owner)\n}\n\n",
+      "replacement_context_identity": {
+        "bytes": 321,
+        "git_blob": "3288cbbaeff68e33f71b0c436fd9955e0ca55651",
+        "sha256": "0d9caa07b8f566255491b6bed8fee6ef14cd9471a03118e88e687df13351382a"
+      }
+    },
+    {
+      "hunk": 1,
+      "new_lines": [
+        25,
+        31
+      ],
+      "old_lines": [
+        25,
+        30
+      ],
+      "original_context": "mod cell_gaussian_failure_types;\nmod cell_gaussian_journal_types;\nmod cell_gaussian_kernel;\nmod cell_head;\nmod cell_head_artifact;\nmod cell_inference;\n",
+      "original_context_identity": {
+        "bytes": 151,
+        "git_blob": "481f1a9b908966fa8de919131d9927ba143e1e6c",
+        "sha256": "305a2a94e898f4eaf3ab183cd1c008834b7651b38c31693de9dd4fb593705e28"
+      },
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "replacement_context": "mod cell_gaussian_failure_types;\nmod cell_gaussian_journal_types;\nmod cell_gaussian_kernel;\nmod cell_gaussian_source_fence;\nmod cell_head;\nmod cell_head_artifact;\nmod cell_inference;\n",
+      "replacement_context_identity": {
+        "bytes": 183,
+        "git_blob": "2b16c5047e54b486ba6b74af96063bee96f775cd",
+        "sha256": "953c8c9e37d671d52b0573432395a1e8d31da429fd2dc306a18cc67f3719784c"
+      }
+    },
+    {
+      "hunk": 2,
+      "new_lines": [
+        144,
+        152
+      ],
+      "old_lines": [
+        143,
+        148
+      ],
+      "original_context": "pub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;\npub use cell_gaussian_kernel::CellGaussianKernelV1;\npub use cell_head::CellHeadError;\npub use cell_head::CellHeadOutputV1;\npub use cell_head::CellHeadV1;\n",
+      "original_context_identity": {
+        "bytes": 283,
+        "git_blob": "07fbf218ed9316dd9555e579a1f730eaada95e36",
+        "sha256": "0804ccaec488bfe54a3a707bf1035247caa16520659a1f30f558eee3899dfa98"
+      },
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "replacement_context": "pub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;\npub use cell_gaussian_kernel::CellGaussianKernelV1;\npub use cell_gaussian_source_fence::CellGaussianSourceFenceBindingV1;\npub use cell_gaussian_source_fence::CellGaussianSourceFenceReceiptV1;\npub use cell_gaussian_source_fence::CellGaussianSourceFenceRequestV1;\npub use cell_head::CellHeadError;\npub use cell_head::CellHeadOutputV1;\npub use cell_head::CellHeadV1;\n",
+      "replacement_context_identity": {
+        "bytes": 493,
+        "git_blob": "ca376b4f4d760e4b16e8adcd174878d0632d17cd",
+        "sha256": "39ce6ec33f9e173e9e4acc73eb2332737fa146c104b72a68427dfeff9da51d89"
+      }
+    }
+  ],
+  "shared_paths": [
+    "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "sixteen_unchanged_original_rows": [
+    {
+      "bytes": 3462,
+      "git_blob": "38e3c385510d7cad9f26d13d7bd1dd8e386acda1",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_fence.rs",
+      "sha256": "6b53853cc09e129ebeb9f592d4f94008b98675d425924a12edc3ab2627e23003"
+    },
+    {
+      "bytes": 7965,
+      "git_blob": "23d1c5d756ce046fe68b42ff66d9fd4442c2728e",
+      "origin": "pair",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+      "sha256": "af11eef282444fe00f267613c55f9c875c31377e28b755b41a3ef89eb081e22c"
+    },
+    {
+      "bytes": 5376,
+      "git_blob": "79ee458dd839ef8190351caece652319a5c60d81",
+      "origin": "typed",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs",
+      "sha256": "384fa83c36e502346004d306442002f3619c21d9a3389e236ef10131d426637b"
+    },
+    {
+      "bytes": 2920,
+      "git_blob": "9ba0f38fc382e829177a942f69d0b8276d2e29aa",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs",
+      "sha256": "380dd9de806d39c7d68cdb0c9557d855cd9bbb5a2e06a078afd695836964e4b2"
+    },
+    {
+      "bytes": 6382,
+      "git_blob": "ddde3bcfcca03d54e86808976b374865ed4caf3c",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs",
+      "sha256": "55430f7121c5bf17fc1cc5d3ef9ac148ea2093d7b7d1db7935f261baa8423336"
+    },
+    {
+      "bytes": 10071,
+      "git_blob": "f9cba4cb2e18dcdcfca2b2d5fc010ed9f2a98b2c",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs",
+      "sha256": "c971317c8efe4e622ca58c2c23b1e7921647a30e7a80dbde4b8cfedfbf605c66"
+    },
+    {
+      "bytes": 11928,
+      "git_blob": "d0c1e126f386d0a5b013aac43560fc1c3405cb7e",
+      "origin": "pair",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+      "sha256": "5121d2f02230a4c04f0c496b6015b6295d4f425a5f067ede2c9bc7f9d9bc7e60"
+    },
+    {
+      "bytes": 5338,
+      "git_blob": "7fcf580ea9d5fd78aec1fd7bcb18c14e72b2f8b6",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs",
+      "sha256": "99e703c7620d5c9b1c4c9d0ff24b39d4483eb35ee255c272c38a99340d401589"
+    },
+    {
+      "bytes": 3854,
+      "git_blob": "de865206981342307d55c5c3283a8554e2b62884",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs",
+      "sha256": "9535611505c093f7ce774094ed4dd86ebbb27fd7ed4cd33228c9fa137f240d30"
+    },
+    {
+      "bytes": 3264,
+      "git_blob": "2c1477a9fc3d20f86e9aca00b5ca4ef95077fd02",
+      "origin": "typed",
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs",
+      "sha256": "7a9f78eea7e2147bee0ad3df43eba253fdc240c3b97ade1ee2c381ab45a9d8c8"
+    },
+    {
+      "bytes": 13745,
+      "git_blob": "57f055357346359f90a0d817956b016a9afdfc63",
+      "origin": "pair",
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+      "sha256": "b4741bcbf15bb3f25d35d5b21e0e015474ccdedeaaee6ffd250ac4e1eb8334fe"
+    },
+    {
+      "bytes": 20989,
+      "git_blob": "8b98939a65790e88e4bdab93108dffc1840918a5",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "sha256": "e1420283a79ca90eb7800259fcdad37ab2a19baef32406d7f62d826515783401"
+    },
+    {
+      "bytes": 3793,
+      "git_blob": "53c6a1504cef3fbd5e90a66ecffc8bfd341a3532",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+      "sha256": "85cd631dd92beb4ac1bede2dcc5aa7434b1404cbc048258e3a5675f8168d18b3"
+    },
+    {
+      "bytes": 4687,
+      "git_blob": "bc190967ad7d009d4aae0e0de1c19540898f0779",
+      "origin": "fence",
+      "path": "codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs",
+      "sha256": "0bb6052d5d66660e51217b8a3820f0bbde271d7c207cfafe4aa778dc848f5482"
+    },
+    {
+      "bytes": 10127,
+      "git_blob": "9f54d1424f6da1166d20379f5447736528ddb5bd",
+      "origin": "typed",
+      "path": "codex-rs/hepta-neuron/src/gaussian_prior_migration.rs",
+      "sha256": "bccc1e080aeaef1a8266fb14c0cefba6c082cd71b4b88e6f6bbe75fa45c704f6"
+    },
+    {
+      "bytes": 6592,
+      "git_blob": "90c628a223d42b77291b81c193d83653cace44db",
+      "origin": "typed",
+      "path": "codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs",
+      "sha256": "e09a70faa91e50cae4f5ac0cb2f30651460a97e87b0c0ad7f7cd2c7c1918e22c"
+    }
+  ],
+  "source_pair_R1_actual_fmt_final_pending": true
+}

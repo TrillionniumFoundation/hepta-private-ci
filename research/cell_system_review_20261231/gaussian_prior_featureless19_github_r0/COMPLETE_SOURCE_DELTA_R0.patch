@@ -46,7 +46,7 @@
 +
 +#[path = "cell_gaussian_source_fence_tests.rs"]
 +mod source_fence;
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
 +++ b/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
 @@ -0,0 +1,114 @@
 +use super::*;
@@ -163,7 +163,7 @@
 +    ), Err(CellExecutionError::InferencePending));
 +    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), pending);
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs
 +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs
 @@ -0,0 +1,78 @@
 +//! A source-only Gaussian lifecycle record. These public values are claims and
@@ -244,7 +244,7 @@
 +        Ok(())
 +    }
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
 +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
 @@ -0,0 +1,144 @@
 +use super::*;
@@ -391,7 +391,7 @@
 +        assert_eq!(checked(fs::read(copy.0.join("witness"))), witness_before);
 +    }
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
 +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
 @@ -0,0 +1,195 @@
 +//! Real file/witness lifecycle fixtures; imported numeric frames are structural
@@ -589,7 +589,7 @@
 +
 +#[path = "cell_gaussian_source_fence_fault_tests.rs"]
 +mod faults;
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
 +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
 @@ -0,0 +1,367 @@
 +use super::*;
@@ -996,7 +996,7 @@
      apply_record(payload, specs, owner)
  }
  
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs
 +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs
 @@ -0,0 +1,117 @@
 +//! Source-only fencing under the original exclusive File and independent witness.
@@ -1116,7 +1116,7 @@
 +        }
 +    }
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs
 +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs
 @@ -0,0 +1,113 @@
 +//! Separate source-fence domain in CJ03; old readers refuse this new tag.
@@ -1232,7 +1232,7 @@
 +        .install_gaussian_source_fence(request, frame.anchor)
 +        .map_err(|_| CellExecutionError::JournalCorrupt)
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs
 +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs
 @@ -0,0 +1,90 @@
 +//! A source-owned immutable calculation request; this is not an adoption API.
@@ -1325,7 +1325,7 @@
 +        })
 +    }
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
 +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
 @@ -0,0 +1,306 @@
 +//! Live Gaussian source material from the original locked CJ03 journal.
@@ -1354,8 +1354,8 @@
 +use crate::CellStateOwnerV1;
 +use crate::JournalAnchor;
 +use crate::cell_gaussian_checkpoint::CHECKPOINT_BYTES;
-+use crate::cell_journal_codec::gaussian::RETURN_TAG;
 +use crate::cell_journal_codec::MAX_FRAME_BYTES;
++use crate::cell_journal_codec::gaussian::RETURN_TAG;
 +
 +// Two original return payloads and two complete 19,512-byte checkpoints.
 +// This bounds source material, not total replay heap or process cost.
@@ -1703,7 +1703,7 @@
          Ok(())
      }
  }
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
 +++ b/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
 @@ -0,0 +1,126 @@
 +//! The same current-source check runs before append and on original replay.
@@ -1832,7 +1832,7 @@
 +        Ok(())
 +    }
 +}
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
 +++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
 @@ -0,0 +1,291 @@
 +//! Full-byte request and reply for the independent one-edit Gaussian profile.
@@ -2126,7 +2126,7 @@
 +#[cfg(test)]
 +#[path = "gaussian_prior_migration_tests.rs"]
 +mod tests;
---- /dev/null
+--- a/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
 +++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
 @@ -0,0 +1,137 @@
 +use pretty_assertions::assert_eq;

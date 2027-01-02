@@ -1,0 +1,12 @@
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
+@@ -24,8 +24,8 @@
+ use crate::CellStateOwnerV1;
+ use crate::JournalAnchor;
+ use crate::cell_gaussian_checkpoint::CHECKPOINT_BYTES;
++use crate::cell_journal_codec::MAX_FRAME_BYTES;
+ use crate::cell_journal_codec::gaussian::RETURN_TAG;
+-use crate::cell_journal_codec::MAX_FRAME_BYTES;
+ 
+ // Two original return payloads and two complete 19,512-byte checkpoints.
+ // This bounds source material, not total replay heap or process cost.
