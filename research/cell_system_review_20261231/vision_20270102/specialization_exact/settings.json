@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "cell_specialization_exact_20270102_r1",
+  "evidence_class": "analytical_toy_exact_rational_not_agent_or_RSI_improvement",
+  "date": "2027-01-02",
+  "utility_definition": "expected_reward - per_task_operating_cost - one_time_cost / horizon",
+  "cost_unit": "assumed utility-equivalent cost; not measured hardware cost",
+  "sampling": "none; exhaustive expectations over two finite contexts",
+  "base_operating_cost": "1/20",
+  "per_task_operating_cost_cap": "3/20",
+  "one_time_cost_cap": "6/5",
+  "fixed_operator_costs": {
+    "design": "1/20",
+    "compile": "1/20",
+    "validation": "1/20",
+    "migration": "1/20"
+  },
+  "specialized_costs": {
+    "design": "1/2",
+    "compile": "1/4",
+    "validation": "1/4",
+    "migration": "1/5"
+  },
+  "efficient_contextual_costs": {
+    "design": "1/4",
+    "compile": "1/8",
+    "validation": "1/4",
+    "migration": "1/8"
+  },
+  "efficient_contextual_dispatch_multiplier": "1/2",
+  "weak_generic_reward": ["13/20", "13/20"],
+  "scenarios": {
+    "complementary": {
+      "A": ["9/10", "1/2"],
+      "B": ["1/2", "9/10"]
+    },
+    "redundant": {
+      "A": ["4/5", "4/5"],
+      "B": ["4/5", "4/5"]
+    },
+    "one_operator_dominates": {
+      "A": ["9/10", "4/5"],
+      "B": ["7/10", "3/5"]
+    },
+    "asymmetric_complementary": {
+      "A": ["9/10", "11/20"],
+      "B": ["13/20", "17/20"]
+    }
+  },
+  "grid": {
+    "context_0_probability": ["1/5", "1/2", "4/5"],
+    "context_0_routing_error": ["0", "1/10", "1/2"],
+    "context_1_routing_error": ["0", "1/10", "1/2"],
+    "dispatch_cost": ["1/50", "1/20"],
+    "horizons": [1, 5, 10, 100]
+  },
+  "phase_grid": {
+    "context_0_probability": "1/2",
+    "dispatch_cost": "1/50",
+    "routing_error_numerator_start": 0,
+    "routing_error_numerator_stop": 50,
+    "routing_error_denominator": 100,
+    "horizons": [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500, 750, 1000],
+    "scenarios": ["complementary", "redundant"]
+  },
+  "declared_comparators": {
+    "weak_generic": "same context information and common budget caps, fixed low reward; deliberately weak comparator",
+    "best_fixed_operator": "best of A and B on the declared distribution; restricted to one fixed operator",
+    "matched_contextual_monolith": "same noisy conditional map, information and all cost entries as specialized system; exact functional-and-cost control",
+    "efficient_contextual_monolith": "same noisy conditional map with explicitly lower assumed dispatch and setup costs; counterexample to architectural superiority"
+  },
+  "interpretation_limits": [
+    "Payoffs and costs are declared assumptions, not measured agent outcomes.",
+    "Matching means identical information, conditional map and costs for the matched contextual comparator; no neural parameter count is asserted.",
+    "A shared budget cap does not establish that any comparator is optimal under that cap.",
+    "No model training, HIA execution, future-task evaluation or recursive improvement occurs in this experiment."
+  ]
+}
