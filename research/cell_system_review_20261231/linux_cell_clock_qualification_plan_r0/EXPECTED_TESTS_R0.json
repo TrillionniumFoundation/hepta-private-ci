@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.linux-cell-clock.expected-tests.r0",
+  "package": "codex-hepta-infer-worker-host",
+  "lib_target": "codex_hepta_infer_worker_host",
+  "feature": "linux-cell-clock",
+  "target": "x86_64-unknown-linux-gnu",
+  "tests": [
+    "linux_cell_clock::tests::offsets_preserve_negative_seconds_and_refuse_ambiguous_domains",
+    "linux_cell_clock::tests::boot_identity_requires_complete_kernel_uuid_bytes",
+    "linux_cell_clock::tests::integer_time_conversion_never_wraps_or_invents_strict_progress",
+    "linux_cell_clock::tests::canonical_record_distinguishes_boot_namespace_and_both_offsets",
+    "linux_cell_clock::tests::ordinary_file_cannot_supply_namespace_or_proc_identity",
+    "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+    "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+  ],
+  "expected_count": 7,
+  "real_linux_tests": [
+    "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+    "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+  ],
+  "allow_ignored": false,
+  "allow_skip": false,
+  "retries": 0,
+  "test_threads": 1,
+  "filter": "test(=linux_cell_clock::tests::offsets_preserve_negative_seconds_and_refuse_ambiguous_domains) | test(=linux_cell_clock::tests::boot_identity_requires_complete_kernel_uuid_bytes) | test(=linux_cell_clock::tests::integer_time_conversion_never_wraps_or_invents_strict_progress) | test(=linux_cell_clock::tests::canonical_record_distinguishes_boot_namespace_and_both_offsets) | test(=linux_cell_clock::tests::ordinary_file_cannot_supply_namespace_or_proc_identity) | test(=linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers) | test(=linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace)"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.readonly-execution-observation.r0",
+  "provenance": "Summary of visible original tool returns; not reconstructed original stdout files. Inputs and original output files survive the functions-runtime reset.",
+  "commands": [
+    {
+      "command": "python /tmp/hepta-a77714-r30/eval_dependency_review/audit_manifest_closure.py",
+      "tool_chunk_id": "c074c4",
+      "exit_code": 0,
+      "tool_wall_seconds": 0.772063451,
+      "observed_summary": {
+        "active_local_count": 7,
+        "missing": [],
+        "hia": null,
+        "v8_direct": [],
+        "bytes": 45771
+      }
+    },
+    {
+      "command": "python /tmp/hepta-a77714-r30/eval_dependency_review/audit_lock_upper_closure.py",
+      "tool_chunk_id": "a1cd13",
+      "exit_code": 0,
+      "tool_wall_seconds": 0.819282873,
+      "observed_summary": {
+        "all_lock_packages": 1534,
+        "manifest_active_external_names": 7,
+        "reachable_lock_packages": 127,
+        "reachable_dependency_edges": 227,
+        "markers": [],
+        "selected_manifest_features": []
+      }
+    }
+  ],
+  "Rust_builds_or_tests": 0,
+  "HIA_or_model_calls": 0,
+  "ref_updates": 0
+}

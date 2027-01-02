@@ -1,0 +1,260 @@
+{
+  "schema": "hepta.linux-cell-clock.qualification-plan.r0",
+  "state": "UNBOUND_NOT_AUTHORIZED_FOR_DISPATCH",
+  "binding": {
+    "schema": "hepta.linux-cell-clock.qualification-binding.draft.r0",
+    "execution_enabled": false,
+    "production_revision": "dcf5832b31b24b0d8463a5d5b29901f5515d0f44",
+    "production_tree": "847949d1b1242a374ba4ef707adc2629b7770a42",
+    "codex_tree": "ba2c908a3895ad835326007b50756eba099f0f2f",
+    "source_capsule": {
+      "git_blob": "e566d91ab176200a6ed8cc41e392ddd6d75be729",
+      "bytes": 47983,
+      "sha256": "30d178007fd1896077dccf64419e4bb125700e0200b5b1eceacfa10db1cd5648"
+    },
+    "trigger_parent": null,
+    "trigger_commit": null,
+    "operation_key": null,
+    "workflow_run_id": null,
+    "workflow_run_attempt": null,
+    "environment": null,
+    "control_source_manifest": null,
+    "final_formatted_source_manifest": null,
+    "reason": "Plan only; source, environment, controls and original one-run authority must all be frozen before activation."
+  },
+  "scope": {
+    "root": "codex-hepta-infer-worker-host",
+    "clock": [
+      "linux-cell-clock"
+    ],
+    "default": false,
+    "ordinary_library_default": true,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "resources": {
+    "service_wall_seconds": 7200,
+    "worker_wall_seconds": 7185,
+    "controller_wall_seconds": 7250,
+    "workflow_minutes": 240,
+    "cgroup_memory_bytes": 12884901888,
+    "cpu_quota_percent": 200,
+    "tasks_max": 4096,
+    "cargo_jobs": 2,
+    "nextest_threads": 1,
+    "minimum_free_start_bytes": 64424509440,
+    "minimum_free_remaining_bytes": 8589934592,
+    "source_bytes": 4294967296,
+    "target_bytes": 51539607552,
+    "cargo_cache_bytes": 6442450944,
+    "bazel_cache_bytes": 4294967296,
+    "single_test_elf_bytes": 1073741824,
+    "product_raw_including_manifest_bytes": 2147483648,
+    "product_archive_bytes": 2164260864,
+    "evidence_bytes": 3238002688,
+    "each_stdout_or_stderr_bytes": 33554432,
+    "all_logs_bytes": 268435456,
+    "git_tree_response_bytes": 16777216,
+    "default_control_response_bytes": 4194304,
+    "source_inventory_bytes": 33554432,
+    "custody_reserve_seconds": 240,
+    "all_retries": 0
+  },
+  "phases": [
+    {
+      "name": "preflight_environment",
+      "wall_seconds": 300,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "dependency_graph_clock",
+      "wall_seconds": 300,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "dependency_graph_default",
+      "wall_seconds": 300,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "scoped_fix",
+      "wall_seconds": 2400,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "changed_fmt",
+      "wall_seconds": 600,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "bazel_lock_update",
+      "wall_seconds": 900,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "changed_fmt_check",
+      "wall_seconds": 600,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "bazel_lock_check",
+      "wall_seconds": 300,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "ordinary_default_lib_build",
+      "wall_seconds": 1800,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "clock_clippy",
+      "wall_seconds": 1800,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "nextest_exact_list",
+      "wall_seconds": 1800,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "nextest_exact_run",
+      "wall_seconds": 600,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    },
+    {
+      "name": "saved_reader",
+      "wall_seconds": 180,
+      "retries": 0,
+      "also_limited_by_global_remaining": true
+    }
+  ],
+  "expected_tests": {
+    "schema": "hepta.linux-cell-clock.expected-tests.r0",
+    "package": "codex-hepta-infer-worker-host",
+    "lib_target": "codex_hepta_infer_worker_host",
+    "feature": "linux-cell-clock",
+    "target": "x86_64-unknown-linux-gnu",
+    "tests": [
+      "linux_cell_clock::tests::offsets_preserve_negative_seconds_and_refuse_ambiguous_domains",
+      "linux_cell_clock::tests::boot_identity_requires_complete_kernel_uuid_bytes",
+      "linux_cell_clock::tests::integer_time_conversion_never_wraps_or_invents_strict_progress",
+      "linux_cell_clock::tests::canonical_record_distinguishes_boot_namespace_and_both_offsets",
+      "linux_cell_clock::tests::ordinary_file_cannot_supply_namespace_or_proc_identity",
+      "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+      "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+    ],
+    "expected_count": 7,
+    "real_linux_tests": [
+      "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+      "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+    ],
+    "allow_ignored": false,
+    "allow_skip": false,
+    "retries": 0,
+    "test_threads": 1,
+    "filter": "test(=linux_cell_clock::tests::offsets_preserve_negative_seconds_and_refuse_ambiguous_domains) | test(=linux_cell_clock::tests::boot_identity_requires_complete_kernel_uuid_bytes) | test(=linux_cell_clock::tests::integer_time_conversion_never_wraps_or_invents_strict_progress) | test(=linux_cell_clock::tests::canonical_record_distinguishes_boot_namespace_and_both_offsets) | test(=linux_cell_clock::tests::ordinary_file_cannot_supply_namespace_or_proc_identity) | test(=linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers) | test(=linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace)"
+  },
+  "source_policy": {
+    "candidate_files": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "bytes": 3039,
+        "sha256": "73c652b816f69ed3e6295dfe6f4392c8ee93a28d0a449b835c4ef1c6871e67f4",
+        "git_blob": "c120f19a36e53201417d4562791e0e7bc532341c"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "bytes": 12157,
+        "sha256": "df657607ab4842cff258c1135714c05af8efda0c5fffec58e6d29dd9d66e9580",
+        "git_blob": "fa14571552ae961ee0f8d24316096096189a8743"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/linux_cell_clock.rs",
+        "bytes": 10273,
+        "sha256": "662bfc5d0edb74fef8875551de53165192704580586b04100aca31499044682a",
+        "git_blob": "86b27c13633440e06e1ee7f92b0e098eb25c979b"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/linux_cell_clock_tests.rs",
+        "bytes": 3812,
+        "sha256": "853187914885b9152245927fd1cfce59cd5531780faaa27b702f13312ae2b3f3",
+        "git_blob": "8a98c59a7fe4ea28cc47697399c96d0eb4efec2c"
+      }
+    ],
+    "parent_files": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "bytes": 2929,
+        "sha256": "cf85139e0168500e66eaecf876b959a2d17f60886dc18bf367f9f2e65051334c",
+        "git_blob": "5ab68056ee52cf8ad7f6e2e872c21c9e7e3a1737"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "bytes": 11956,
+        "sha256": "59391c866ca9237b2b932e53dfbc9000cde6ef90be616688e5ae148c6a9ade37",
+        "git_blob": "29c0815257c00086f0da8e5a119cf3b018e73034"
+      }
+    ],
+    "unique_paths_required": true,
+    "allow_changes_before_final_snapshot": [
+      "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/linux_cell_clock.rs",
+      "codex-rs/hepta-infer-worker-host/src/linux_cell_clock_tests.rs",
+      "codex-rs/Cargo.lock",
+      "MODULE.bazel.lock"
+    ],
+    "dependency_or_semantic_change_requires_new_review": true,
+    "post_snapshot_changes_allowed": false,
+    "source_only_production_promotion": false
+  },
+  "qualification_claims": {
+    "clock_tests": 7,
+    "ordinary_default_library_builds": 1,
+    "actual_os_tests": 2,
+    "HIA_or_B3_builds": 0,
+    "application_forecast_ACT_or_prior_calls": 0,
+    "worker_dispatches": 0,
+    "owner_adoptions": 0
+  },
+  "readiness_gate": {
+    "linux_only": true,
+    "target": "x86_64-unknown-linux-gnu",
+    "proc_namespace_support_required": true,
+    "missing_os_support": "FAIL_NOT_SKIP",
+    "actual_cargo_graph_required": true,
+    "unexpected_HIA_or_V8": "STOP_BEFORE_COMPILE"
+  },
+  "control_policy": {
+    "reuse_from_commit": "fdfff2da823549ec86fc0f7765e8daddda47caba",
+    "original_unit_identity_required": true,
+    "pidfd_and_held_cgroup_required": true,
+    "WNOWAIT_group_before_reap": true,
+    "failed_terminal_cleanup_only": true,
+    "success_terminal_not_relaxed": true,
+    "closed_archive_requires_receipt_and_full_validation": true,
+    "unblock_alarm_and_cpu": true
+  },
+  "not_executed": [
+    "clock candidates",
+    "cargo",
+    "build scripts",
+    "Rust tests",
+    "HIA",
+    "B3",
+    "model",
+    "worker",
+    "owner"
+  ]
+}
