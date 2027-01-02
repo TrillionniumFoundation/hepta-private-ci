@@ -4,11 +4,13 @@
 
 ## 基座状态
 
-状态可写成 S=(b,z,f,g,a,r,t,n)，其中b是需要保留相关性的联合后验，z是连续多尺度状态，f是持久事实，g是目标/程序状态，a是物理不应期年龄，r是资源与动作回执状态，t是物理时钟，n是事件序号。动作时钟另设，不把事件数当物理时间。
+状态可写成 S=(b,z,f,g,a,N,r,t,n)，其中b是需要保留相关性的联合后验，z是连续多尺度状态，f是持久事实，g是目标/程序状态，a是物理不应期年龄，N是任务成本所需的各细胞计数，r是资源与动作回执状态，t是物理时钟，n是事件序号。动作时钟另设，不把事件数当物理时间。各项应按任务的充分状态需求取用，并非每个部件当前都实现了这个总状态。
 
 已知生成元的连续预测和观测校正分别为 b_minus=b exp(Q dt)，b_plus=normalize(b_minus * likelihood)。未知且跨路径共享的速率必须进入联合后验；逐步重混合成相同先验会改变路径律。事实和目标通过显式事件改变，不应随连续核自然衰减。
 
 Pair当前使用已知快慢C4生成元、16维联合概率与持久目标位，已经有实际Rust P32实现。HIA Phase路径和新对象ProgramCell整数路径各有独立ABI/产物身份，不能因为开启同名feature就视为同一后端。
+
+累计成本依赖各细胞计数时，不能只保存总资源。例如交叉势J N1 N2中，(N1,N2)=(2,0)与(1,1)具有相同N1+N2，但下一次细胞1触发的增量成本分别为0与J；未来控制问题不同。原终点、预算和固定对偶参数也须随任务保留。最新[固定双细胞全状态核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b892c6542b3b52fc780efdcdfb300feb9aa6862b/tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/full_state_kernel_20270101/THEORY.md)明确保存计数层和年龄原子；其有限数值协议不等于一般随机系统或开放任务已解决。
 
 ## 沿用七类细胞
 
@@ -31,6 +33,8 @@ SharedEncoderOwner输入已经是Q24特征，不等于拥有多模态encoder。C
 基座共享不可变参数，子细胞持有独立状态、角色头和增量。编辑连续本体后需要重放并重提特征；固定头编辑以实际存储后的参数差检验保护。分裂不自动令旧状态适配新生成元。
 
 object_tasks有264整数程序参数、10个F32几何参数和7个独立固定选择器系数。恢复分化只改四个数字，保留其它143个单步映射及point字节。它不含连续belief；接续工作应在原owner内消费Pair预测状态，并通过消融验证连续状态对决定的因果贡献。
+
+Pair现已接入CellMixed，六种内核之间的分派、交错日志和恢复经过真实包测试；[最终源码提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5d7cd63d0b8b4fa4c33e41bc99dfe81def5be0a2)。这不自动赋予Pair现有Temporal split或单轴Phase warm-clone能力：联合后验和嵌套Program都要在原见证历史下重绑定子代身份。影子复制是同一历史的分支，不能把已发生的执行与预算消耗重复计作两个新主体的资源。
 
 ## 全局目标与采用
 
@@ -69,4 +73,12 @@ NDU绑定整项任务的终值质量、行动代价、时间、风险、观测�
 
 ## 仍需闭合
 
-原始多模态输入与实际decoder、真实电脑/手机端到端完成、CellSplit真实ports、完整组合状态的动态分派和恢复、参数变更后的历史重放、未来任务多轮编辑净收益仍分别需要实现与证据。全仓目录清点不等于每篇证明逐行复核。新增对象HIA路径不自动修复旧ProgramCell消费者缺失历史模块的问题。
+原始多模态输入与实际decoder、一般电脑/手机任务、CellSplit真实ports、生产SequenceBridge接入、参数变更后的历史重放、未来任务多轮编辑净收益仍分别需要实现与证据。全仓目录清点不等于每篇证明逐行复核。新增对象HIA路径不自动修复旧ProgramCell消费者缺失历史模块的问题。
+
+## 手机消费者的已验证范围与参数接口
+
+已有027版在本机NPU完成并独立重开一项NotallyX笔记任务；[原运行摘要](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc8f8db5ab9bc4c5fb279ba13a210af7ce6bff75/tools/hcsn/mobile_razr_20261227/candidates/027/continuation030/ACTUAL-NPU-NOTES-AND-RELEASE.json)记录16次模型forward、176次dense与195份JNI回执，无CPU dense回退或外部模型。这是一项已存在的真实设备成功，不能抹去，也不能记成本轮新编辑收益。
+
+其实际316维F64状态、39368个F32输入权重和独立28×71读出，与[当前GPU模型4092参数及28×33头](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f2a70f9a28cfc224261149d2c66e2674d1013e60)不是同一ABI。原JNI逐位校验编译进产物的权重；换头需要现有生成器产出新C/header、JNI与配置身份及新代际，不能只替换asset。[真实轨迹与ABI核验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/864fd4b4c658c6ce0fb780b93856d83a01509894/tools/hcsn/mobile_razr_20261227/candidates/027/learning-data/notes-b1-leased316/README.zh.md)从同一episode提取12个候选、336个坐标，仅4个有实际动作、独立结果与owner提交支持的正标签，其余332个未知。不同轮次不能充作独立保留集，未知输出也不能填为零目标。
+
+同一历史工作流的[成本记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/079125d24aab6e799b5865233b44f8b4de38bbb9/tools/hcsn/mobile_razr_20261227/candidates/027/learning-data/notes-b1-leased316/cost/results-r1/SUMMARY.json)中，界面读取调用区间并集占所列22751ms边界的58.885%，所列14次模型event边界占4.252%。这指向整条观测—决策—执行链的优化，不能由算子更快直接推导任务加速；该比例限于一项历史任务。

@@ -8,7 +8,13 @@
     "heads_read": 41,
     "hcsn_module_directories": 207,
     "hcsn_files": 4768,
-    "scope": "Complete directory inventory at the fixed baseline; selected source/proof/consumer audit, not every file or historical branch."
+    "scope": "Complete directory inventory at the fixed baseline; selected source/proof/consumer audit, not every file or historical branch.",
+    "followup_references": {
+      "ndu_retention_v3": "565e0daa7b861b4f1d2f731a4bc57c58f8fe5570",
+      "full_state_kernel_protocol": "b892c6542b3b52fc780efdcdfb300feb9aa6862b",
+      "phone_episode_and_abi": "864fd4b4c658c6ce0fb780b93856d83a01509894",
+      "phone_historical_cost": "079125d24aab6e799b5865233b44f8b4de38bbb9"
+    }
   },
   "editor": {
     "commit": "7bd0250504cce73da07a19ec45705852ed5a27e6",
@@ -29,7 +35,38 @@
       "hia_feature_package": 566
     },
     "numeric_backend": "Rust P32",
-    "current_main_rust_gate": "pending isolated dependency closure"
+    "current_main_rust_gate": {
+      "status": "passed",
+      "base_commit": "a6131f1d00a6821f4faf4bdaf6f4c6ea9832a3a4",
+      "baseline_targeted_passed": 7,
+      "baseline_not_selected": 554,
+      "mixed_targeted_passed": 13,
+      "mixed_not_selected": 554,
+      "mixed_default_package_passed": 566,
+      "mixed_default_package_skipped": 1,
+      "test_binary_count": 9,
+      "counts_overlap": true,
+      "source_identity": "20bd766cfee637531f1d7f250f9ad0062a38740ee22b451813e78ae3a535677d",
+      "final_fix_and_fmt_passed": true,
+      "post_test_source_changes": [],
+      "current_hia_feature_gate_run": false,
+      "ignored_test": "multimodal_f32_input::tests::e64::saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet",
+      "ignored_reason": "requires the original E64 private ZIP fixture and its accepted whole SHA256",
+      "pretest_discovery_failures_preserved": 2
+    },
+    "mixed": {
+      "commits": [
+        "c1b4b64bb388241b9ea50b585f4495e6c2530fba",
+        "f391f74877c287bd22a1dded08194b47c615d047",
+        "5d7cd63d0b8b4fa4c33e41bc99dfe81def5be0a2"
+      ],
+      "files": 8,
+      "exact_remote_readback": true,
+      "new_tests": 6,
+      "numeric_and_selector_changed": false,
+      "journal_wire_changed": false,
+      "source_manifest_sha256": "6098b0f8d0a6654d8e087993f0af705aae9a5dd622dd7711560552eb2c08c6f2"
+    }
   },
   "object_tasks": {
     "commits": [
