@@ -1,0 +1,350 @@
+--- old27f809/run_alpha_once.py
++++ durable-v2/run_alpha_once.py
+@@ -1,7 +1,6 @@
+ """One new read-only exact train-ray execution; never replay a previous request."""
+ import argparse
+ import hashlib
+-import importlib.metadata
+ import json
+ import math
+ import os
+@@ -12,9 +11,9 @@
+ import traceback
+ import zipfile
+ 
+-REQUEST = "ndu-zerohead-rank8-288d085a-local-v1"
+-SOURCE_SCHEMA = "hepta.zerohead-direction-execution-source.v1"
+-PLAN_SCHEMA = "hepta.zerohead-direction-local-plan.v1"
++REQUEST = "ndu-zerohead-rank8-288d085a-stdlib-local-v2"
++SOURCE_SCHEMA = "hepta.zerohead-direction-execution-source.v2"
++PLAN_SCHEMA = "hepta.zerohead-direction-local-plan.v2"
+ THREAD_ENV = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+               "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS", "TBB_NUM_THREADS")
+ IO = {"file_reads": 0, "bytes_read": 0, "sha256_bytes": 0, "file_writes": 0, "bytes_written": 0}
+@@ -68,6 +67,11 @@
+         if f.write(raw) != len(raw):
+             raise OSError("short evidence write")
+         f.flush(); os.fsync(f.fileno())
++    directory_fd = os.open(Path(path).parent, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        os.fsync(directory_fd)
++    finally:
++        os.close(directory_fd)
+     IO["file_writes"] += 1; IO["bytes_written"] += len(raw)
+     return identity(raw)
+ 
+@@ -85,7 +89,8 @@
+             or freeze["new_model_calls"] != 0 or freeze["new_ndu_inverse_roots"] != 0):
+         raise ValueError("new read-only source contract")
+     required = {"run_alpha_once.py", "run_zero_direction.py", "alpha_input_binding.py",
+-                "alpha_child_entry.py", "local_supervisor.py", "INPUT_BINDINGS.json", "RESOURCE_PROTOCOL_ZH.md"}
++                "alpha_child_entry.py", "local_supervisor.py", "INPUT_BINDINGS.json", "RESOURCE_PROTOCOL_ZH.md",
++                "stdlib_binary64_profile.py"}
+     if not required <= set(freeze["files"]) or not 7 <= len(freeze["files"]) <= 24:
+         raise ValueError("complete bounded execution closure")
+     observed = {}
+@@ -104,9 +109,10 @@
+ 
+ 
+ def environment(plan):
+-    if sys.version.split()[0] != "3.12.3" or plan["environment"] != {
+-            "python":"3.12.3","torch":"2.9.1+cpu","numpy":"2.3.5"}:
+-        raise ValueError("same exact preobserved environment")
++    from stdlib_binary64_profile import EXPECTED_PYTHON, PROFILE
++    if sys.version.split()[0] != EXPECTED_PYTHON or plan["environment"] != {
++            "python":EXPECTED_PYTHON,"numeric_profile":PROFILE}:
++        raise ValueError("exact newly observed stdlib environment")
+     executable = Path(sys.executable).resolve()
+     if executable != Path(plan["python"]).resolve():
+         raise ValueError("same exact interpreter path")
+@@ -115,18 +121,6 @@
+         raise ValueError("exact Python binary")
+     if "torch" in sys.modules or "numpy" in sys.modules:
+         raise ValueError("stdlib-only wrapper")
+-    records = {}
+-    for name, pin in plan["distribution_records"].items():
+-        dist = importlib.metadata.distribution(name)
+-        members = [p for p in dist.files or [] if len(p.parts) == 2 and str(p).endswith(".dist-info/RECORD")]
+-        if dist.version != pin["version"] or len(members) != 1:
+-            raise ValueError("exact top-level distribution metadata")
+-        got = identity(read(Path(dist.locate_file(members[0])).resolve(), 4*1024**2))
+-        if got["sha256"] != pin["record_sha256"]:
+-            raise ValueError("preobserved distribution RECORD")
+-        records[name] = {"version":dist.version,"record":got}
+-    if len(records) != 11:
+-        raise ValueError("all eleven fixed distribution records")
+     status = dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+     if os.getuid() == 0 or os.geteuid() == 0 or int(status["CapEff"].strip(),16) != 0:
+         raise ValueError("unprivileged resource contract")
+@@ -148,13 +142,13 @@
+         raise ValueError("cannot raise lower inherited priority")
+     os.nice(15-priority)
+     return {
+-        "python":sys.version,"python_executable":executable_pin,"distribution_records":records,
++        "python":sys.version,"python_executable":executable_pin,"numeric_profile":PROFILE,
+         "affinity":sorted(os.sched_getaffinity(0)),
+         "as_bytes":list(resource.getrlimit(resource.RLIMIT_AS)),
+         "parent_data_bytes":list(resource.getrlimit(resource.RLIMIT_DATA)),
+         "real_uid":os.getuid(),"effective_uid":os.geteuid(),"effective_capabilities":status["CapEff"].strip(),
+         "numpy_imported":False,"torch_imported":False,
+-        "record_hashes_are_metadata_pins_not_full_installed_file_audit":True,
++        "original_cache_environment_is_provenance_not_an_import_dependency":True,
+         "cgroup_memory_hard_limit_claimed":False,"cgroup_cpu_quota_claimed":False}
+ 
+ 
+@@ -194,7 +188,7 @@
+                 raise ValueError("archived member bytes")
+     archive_pin = identity(read(archive, 96*1024**2, empty=False))
+     report = {
+-        "schema":"hepta.zerohead-direction-private-evidence.v1",
++        "schema":"hepta.zerohead-direction-private-evidence.v2",
+         "archive":archive_pin,"members":rows,"original_bytes":total,
+         "quiescent_before_collection":True,"input_files_excluded":True,
+         "source_files_saved_in_separate_frozen_bundle":True,
+@@ -206,7 +200,7 @@
+ def review_result(directory, freeze_sha, bindings_pin):
+     raw = read(directory/"RESULT.json", 4*1024**2)
+     result = strict(raw)
+-    if (result["schema"] != "hepta.zerohead-direction-actual.v1"
++    if (result["schema"] != "hepta.zerohead-direction-actual.v2"
+             or result["source_freeze_sha256"] != freeze_sha
+             or result["input_bindings_identity"] != bindings_pin
+             or result["functional_completion"] is not True
+@@ -218,7 +212,7 @@
+             or result["validation_test_numeric_inputs_read"] is not False
+             or result["numpy_imported"] is not False or result["torch_imported"] is not False):
+         raise ValueError("exact read-only result contract")
+-    return {"schema":"hepta.zerohead-direction-result-review.v1","passed":True,
++    return {"schema":"hepta.zerohead-direction-result-review.v2","passed":True,
+             "result":identity(raw),"direction_status":result["direction_status"],
+             "scope":"schema/identity/forbidden-work guards; no recomputation of the train algebra",
+             "new_train_dot_products":0,"new_model_calls":0,"new_ndu_inverse_roots":0}
+@@ -229,6 +223,7 @@
+     p.add_argument("--mode",choices=("preflight","run"),required=True)
+     p.add_argument("--source-freeze-sha256",required=True)
+     p.add_argument("--plan",required=True); p.add_argument("--plan-sha256",required=True)
++    p.add_argument("--preflight-sha256")
+     a = p.parse_args()
+     bundle = Path(__file__).resolve().parent
+     freeze, source_before, freeze_pin = verify_source(bundle, a.source_freeze_sha256)
+@@ -242,7 +237,8 @@
+             or plan["source_freeze_sha256"] != a.source_freeze_sha256):
+         raise ValueError("new once-only local request")
+     sys.path.insert(0, str(bundle))
+-    from alpha_input_binding import Meter, check_bindings, decode_json, exact_read
++    from alpha_input_binding import Meter, check_bindings, decode_json, exact_read, load_train, check_unchanged
++    from stdlib_binary64_profile import qualify
+     from local_supervisor import supervise
+     bindings_raw = read(bundle/"INPUT_BINDINGS.json",131072)
+     bindings_pin = identity(bindings_raw)
+@@ -251,31 +247,91 @@
+     if set(paths) != set(bindings["inputs"]):
+         raise ValueError("seven explicit input mappings")
+     input_meter = Meter()
+-    before = {name: identity(exact_read(paths[name],pin,input_meter))
+-              for name,pin in sorted(bindings["inputs"].items())}
+-    env = environment(plan)
+     root, marker_path = Path(plan["root"]), Path(plan["durable_once_marker"])
+-    if (root.resolve() != root or marker_path.resolve() != marker_path
++    persistent = Path(plan["persistent_workspace_root"])
++    preflight_path = Path(plan["preflight_receipt"])
++    if (persistent != Path("/workspace/scratch/288d085a0982")
++            or not bundle.is_relative_to(persistent)
++            or not root.is_relative_to(persistent) or not marker_path.is_relative_to(persistent)
++            or not preflight_path.is_relative_to(persistent)
++            or root.resolve() != root or marker_path.resolve() != marker_path
++            or preflight_path.resolve() != preflight_path
+             or root.exists() or marker_path.exists()
+             or root == bundle or any(root in Path(p).parents for p in paths.values())):
+-        raise ValueError("fresh output and persistent once locations")
+-    preflight = {
+-        "schema":"hepta.zerohead-direction-preflight.v1","passed":True,"request_id":REQUEST,
+-        "source_freeze":freeze_pin,"source_members":len(source_before),
+-        "input_files":7,"input_payload_bytes":sum(x["bytes"] for x in before.values()),
+-        "input_bindings_identity":bindings_pin,"environment":env,
+-        "input_io":input_meter.snapshot(),"wrapper_io":dict(IO),
+-        "actual_train_algebra_runs_started":0,"train_dot_products":0,"model_calls":0}
++        raise ValueError("fresh durable output and once locations")
++    if freeze["execution_environment"] != plan["environment"]:
++        raise ValueError("source freeze pins the actual interpreter profile")
+     if a.mode == "preflight":
+-        print(json.dumps(preflight,sort_keys=True,allow_nan=False))
+-        return 0
++        if a.preflight_sha256 is not None or preflight_path.parent.exists():
++            raise ValueError("fresh independent preflight directory")
++        preflight_path.parent.mkdir(mode=0o700,parents=False,exist_ok=False)
++        parent_fd=os.open(preflight_path.parent.parent,os.O_RDONLY|os.O_DIRECTORY)
++        try:os.fsync(parent_fd)
++        finally:os.close(parent_fd)
++        write(preflight_path.parent/"START.private.json",{
++            "schema":"hepta.zerohead-stdlib-preflight-start.v2","request_id":REQUEST,
++            "source_freeze":freeze_pin,"private_plan_sha256":a.plan_sha256,
++            "scientific_child_dispatched":False,"once_marker_consumed":False})
++        try:
++            env = environment(plan)
++            bound = load_train(paths,bindings,input_meter)
++            before = {name:identity(raw) for name,raw in bound.input_snapshots}
++            numeric = qualify(bindings["parameter_words"],bound)
++            inputs_unchanged = check_unchanged(paths,bindings,bound,input_meter)
++            if not inputs_unchanged:
++                raise ValueError("preflight immutable input snapshots")
++            preflight = {
++                "schema":"hepta.zerohead-direction-preflight.v2","passed":True,"request_id":REQUEST,
++                "source_freeze":freeze_pin,"source_members":len(source_before),
++                "input_files":7,"input_payload_bytes":sum(x["bytes"] for x in before.values()),
++                "inputs":before,"inputs_unchanged":True,
++                "input_bindings_identity":bindings_pin,"environment":env,
++                "private_plan_sha256":a.plan_sha256,"numeric_qualification":numeric,
++                "input_io":input_meter.snapshot(),"wrapper_io":dict(IO),
++                "actual_train_algebra_runs_started":0,"train_dot_products":0,"model_calls":0}
++            pin = write(preflight_path,preflight)
++            print(json.dumps({"passed":True,"request_id":REQUEST,"preflight":pin,
++                              "train_dot_products":0,"model_calls":0},sort_keys=True),flush=True)
++            return 0
++        except BaseException as exc:
++            failure = {
++                "schema":"hepta.zerohead-direction-preflight-failure.v2","passed":False,
++                "request_id":REQUEST,"source_freeze":freeze_pin,"private_plan_sha256":a.plan_sha256,
++                "input_io":input_meter.snapshot(),"scientific_child_dispatched":False,
++                "once_marker_consumed":False,"type":type(exc).__name__,
++                "message":str(exc)[:1024],"traceback":traceback.format_exc()[-16384:]}
++            write(preflight_path.parent/"FAILURE.private.json",failure)
++            print(json.dumps({k:failure[k] for k in ("passed","request_id","type","message")}),flush=True)
++            return 1
++    if a.preflight_sha256 is None:
++        raise ValueError("run requires the externally observed preflight digest")
++    preflight_raw = read(preflight_path,131072)
++    if identity(preflight_raw)["sha256"] != a.preflight_sha256:
++        raise ValueError("exact successful preflight receipt")
++    preflight = strict(preflight_raw)
++    env = environment(plan)
++    before = {name:identity(exact_read(paths[name],pin,input_meter))
++              for name,pin in sorted(bindings["inputs"].items())}
++    if (preflight["schema"]!="hepta.zerohead-direction-preflight.v2"
++            or preflight["passed"] is not True or preflight["request_id"]!=REQUEST
++            or preflight["source_freeze"]!=freeze_pin
++            or preflight["private_plan_sha256"]!=a.plan_sha256
++            or preflight["inputs"]!=before or preflight["inputs_unchanged"] is not True
++            or preflight["input_bindings_identity"]!=bindings_pin
++            or preflight["environment"]!=env
++            or preflight["numeric_qualification"]["passed"] is not True
++            or preflight["numeric_qualification"]["counters"]["word_comparisons_completed"]!=270349):
++        raise ValueError("preflight must bind this exact source, data, and runtime")
+     root.mkdir(mode=0o700, parents=False, exist_ok=False)
+     marker = {
+-        "schema":"hepta.zerohead-direction-once-marker.v1","request_id":REQUEST,
++        "schema":"hepta.zerohead-direction-once-marker.v2","request_id":REQUEST,
+         "created_unix_seconds":time.time(),"source_freeze_sha256":a.source_freeze_sha256,
+         "private_plan_sha256":a.plan_sha256,"automatic_retry_authorized":False,
+         "scientific_child_not_yet_dispatched":True}
++    marker["preflight_sha256"] = a.preflight_sha256
+     write(marker_path,marker); write(root/"RUN_STARTED.private.json",marker)
++    print(json.dumps({"request_id":REQUEST,"phase":"durable_start_before_child",
++                      "source_freeze_sha256":a.source_freeze_sha256}),flush=True)
+     write(root/"PREFLIGHT.private.json",preflight)
+     write(root/"IDENTITY_BEFORE.json",{"source":source_before,"inputs":before,"plan":identity(plan_raw)})
+     supervision = error = result_review = None
+@@ -294,7 +350,7 @@
+         child_pin = write(root/"CHILD_COMMAND.private.json",child_config)
+         command = {
+             "schema":"hepta.local-rss-supervisor-command.v1",
+-            "argv":[plan["python"],"-I","-B",str(bundle/"alpha_child_entry.py"),
++            "argv":[plan["python"],"-I","-S","-B",str(bundle/"alpha_child_entry.py"),
+                     "--config",str(root/"CHILD_COMMAND.private.json"),"--config-sha256",child_pin["sha256"]],
+             "stdout":str(root/"SCIENCE.stdout.txt"),"stderr":str(root/"SCIENCE.stderr.txt"),
+             "deadline_seconds":210,"rss_threshold_bytes":2*1024**3}
+@@ -305,6 +361,9 @@
+         quiescent = supervision["complete_tree_quiescent"] is True
+         if not quiescent:
+             raise RuntimeError("no ECHILD proof; scientific outputs remain unread")
++        for log_name in ("SCIENCE.stdout.txt","SCIENCE.stderr.txt"):
++            with (root/log_name).open("rb") as log_stream:
++                os.fsync(log_stream.fileno())
+         phase = "quiescent_postcheck"
+         _,source_after,freeze_after = verify_source(bundle,a.source_freeze_sha256)
+         after_meter = Meter()
+@@ -344,7 +403,7 @@
+         if supervision is None and phase == "before_scientific_child":
+             quiescent = True
+         receipt = {
+-            "schema":"hepta.zerohead-direction-local-run.v1","request_id":REQUEST,
++            "schema":"hepta.zerohead-direction-local-run.v2","request_id":REQUEST,
+             "phase":phase,"functional_completion":bool(error is None and result_review and result_review["passed"]),
+             "complete_tree_quiescent":quiescent,"supervision":supervision,"result_review":result_review,
+             "error":error,"elapsed_seconds":time.monotonic()-start,
+@@ -360,7 +419,10 @@
+                     "type":type(exc).__name__,"message":str(exc)[:1024],
+                     "originals_retained_in_place":True,"scientific_retry_performed":False})
+                 receipt["collection_failed"] = True
+-    print(json.dumps({k:receipt[k] for k in ("request_id","phase","functional_completion","complete_tree_quiescent")}))
++    print(json.dumps({**{k:receipt[k] for k in ("request_id","phase","functional_completion","complete_tree_quiescent")},
++                      "scientific_exit_code":None if supervision is None else supervision.get("scientific_exit_code"),
++                      "error_type":None if error is None else error["type"],
++                      "error_message":None if error is None else error["message"]}),flush=True)
+     return 0 if receipt["functional_completion"] and not receipt.get("collection_failed") else 1
+ 
+ if __name__ == "__main__":
+--- old27f809/run_zero_direction.py
++++ durable-v2/run_zero_direction.py
+@@ -74,7 +74,8 @@
+                  "source-freeze","source-freeze-sha256","output"):
+         p.add_argument("--"+name,required=True)
+     a = p.parse_args()
+-    if sys.version.split()[0] != "3.12.3":
++    from stdlib_binary64_profile import EXPECTED_PYTHON
++    if sys.version.split()[0] != EXPECTED_PYTHON:
+         raise ValueError("frozen exact Python for this one execution")
+     if "torch" in sys.modules or "numpy" in sys.modules:
+         raise ValueError("stdlib-only mathematical qualification")
+@@ -82,6 +83,10 @@
+     root = Path(a.output)
+     root.mkdir(mode=0o700,parents=False,exist_ok=False)
+     private = root/"private"; private.mkdir(mode=0o700)
++    for directory in (root.parent,root):
++        directory_fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY)
++        try:os.fsync(directory_fd)
++        finally:os.close(directory_fd)
+     began = time.monotonic()
+     work, input_meter, control_io = {}, Meter(), {"files_read":0,"bytes_read":0}
+     events, heartbeat_count, last_reported_row = [], 0, -1
+@@ -97,6 +102,9 @@
+             raise ValueError("per-result byte cap")
+         with (root/name).open("xb") as f:
+             f.write(raw); f.flush(); os.fsync(f.fileno())
++        directory_fd=os.open((root/name).parent,os.O_RDONLY|os.O_DIRECTORY)
++        try:os.fsync(directory_fd)
++        finally:os.close(directory_fd)
+         output_work["documents_written"]+=1; output_work["bytes_written"]+=len(raw)
+         return identity(raw)
+     def event(phase,**detail):
+@@ -107,7 +115,11 @@
+         if len(raw)>16384:
+             raise ValueError("bounded event row")
+         with (root/"EVENTS.jsonl").open("ab") as f:
+-            f.write(raw);f.flush()
++            f.write(raw);f.flush();os.fsync(f.fileno())
++        if not events:
++            directory_fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY)
++            try:os.fsync(directory_fd)
++            finally:os.close(directory_fd)
+         output_work["bytes_written"]+=len(raw);output_work["event_rows"]+=1
+         events.append(row)
+     def heartbeat():
+@@ -128,7 +140,7 @@
+         event("source_and_binding_identity")
+         freeze_raw=read_control(a.source_freeze,a.source_freeze_sha256)
+         freeze=decode_json(freeze_raw)
+-        if (freeze["schema"]!="hepta.zerohead-direction-execution-source.v1"
++        if (freeze["schema"]!="hepta.zerohead-direction-execution-source.v2"
+                 or tuple(freeze["support_order"])!=SUPPORT_ORDER
+                 or freeze["primary_support"]!=SUPPORT_ORDER[0]
+                 or freeze["numeric_scope"]!="stored_binary64_as_exact_reals"
+@@ -222,7 +234,7 @@
+                     write("private/POSTCHECK_ERROR.private.json",error)
+                 event("input_postcheck_failed",error_type=type(exc).__name__)
+         result={
+-            "schema":"hepta.zerohead-direction-actual.v1",
++            "schema":"hepta.zerohead-direction-actual.v2",
+             "functional_completion":error is None and reports is not None and inputs_unchanged,
+             "source_freeze_sha256":a.source_freeze_sha256,
+             "input_bindings_identity":None if bindings_raw is None else identity(bindings_raw),
