@@ -1,0 +1,92 @@
+{
+  "schema": "pft.exact-iteration.retained-trace-consistency.v1",
+  "archive_sha256": "3ed07502de7ded3fb5262bbcb6737dcf497f70bfbb9eda3ccb5ccce9e2c55a1e",
+  "archive_bytes": 45076,
+  "archive_files": 12,
+  "archive_crc": "passed",
+  "member_bytes_and_hashes_matched": 12,
+  "journal_events": 228,
+  "api_attempts": 105,
+  "api_returns": 105,
+  "api_raises": 0,
+  "nested_call_order_verified": true,
+  "counts_by_function": {
+    "gap.recompute_candidate_gap": 15,
+    "gap._gradient_gap": 15,
+    "waterfill.probability_step": 13,
+    "waterfill._solve": 18,
+    "waterfill.to_record": 13,
+    "verifier.verify_step": 13,
+    "verifier.row_check": 18
+  },
+  "cases": [
+    {
+      "name": "A",
+      "updates": 8,
+      "fresh_gap_checks": 9,
+      "last_gap": {
+        "denominator": "874665",
+        "numerator": "599"
+      },
+      "epsilon": {
+        "denominator": "1000",
+        "numerator": "1"
+      },
+      "current_candidate": [
+        [
+          {
+            "denominator": "512",
+            "numerator": "341"
+          },
+          {
+            "denominator": "512",
+            "numerator": "171"
+          }
+        ]
+      ],
+      "equals_reference_optimum": false,
+      "fresh_count_and_candidate_identity_chain_verified": true
+    },
+    {
+      "name": "B",
+      "updates": 5,
+      "fresh_gap_checks": 6,
+      "last_gap": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "epsilon": {
+        "denominator": "100000",
+        "numerator": "1"
+      },
+      "current_candidate": [
+        [
+          {
+            "denominator": "10",
+            "numerator": "9"
+          },
+          {
+            "denominator": "10",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "10",
+            "numerator": "1"
+          },
+          {
+            "denominator": "10",
+            "numerator": "9"
+          }
+        ]
+      ],
+      "equals_reference_optimum": true,
+      "fresh_count_and_candidate_identity_chain_verified": true
+    }
+  ],
+  "source_before_after_equal": true,
+  "scientific_target_imported": false,
+  "scientific_or_fixture_reexecution": false,
+  "native_payment_or_consensus_credit": false
+}

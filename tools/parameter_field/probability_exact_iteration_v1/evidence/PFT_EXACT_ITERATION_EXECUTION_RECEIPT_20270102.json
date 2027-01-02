@@ -1,0 +1,127 @@
+{
+  "schema": "pft.exact-iteration.execution-receipt.v1",
+  "source_commit": "f03c95c35db0113596a7581683eade30a94842df",
+  "launcher_commit": "79485b7826ea60896ac57b2b8c529e0314516fb4",
+  "actual_backend": "HeptaRuntime ROG operator process",
+  "job_id": "1a2d587f681-2493-bfa",
+  "scientific_launches": 1,
+  "status": "gap_passed_both",
+  "initial_launch_state": "launch_unknown",
+  "original_job_reconciled_to": "succeeded",
+  "automatic_retry": false,
+  "source_unchanged": true,
+  "fixtures": [
+    {
+      "name": "A",
+      "updates": 8,
+      "fresh_gap_checks": 9,
+      "last_gap": {
+        "denominator": "874665",
+        "numerator": "599"
+      },
+      "epsilon": {
+        "denominator": "1000",
+        "numerator": "1"
+      },
+      "current_candidate": [
+        [
+          {
+            "denominator": "512",
+            "numerator": "341"
+          },
+          {
+            "denominator": "512",
+            "numerator": "171"
+          }
+        ]
+      ],
+      "equals_reference_optimum": false,
+      "fresh_count_and_candidate_identity_chain_verified": true
+    },
+    {
+      "name": "B",
+      "updates": 5,
+      "fresh_gap_checks": 6,
+      "last_gap": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "epsilon": {
+        "denominator": "100000",
+        "numerator": "1"
+      },
+      "current_candidate": [
+        [
+          {
+            "denominator": "10",
+            "numerator": "9"
+          },
+          {
+            "denominator": "10",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "10",
+            "numerator": "1"
+          },
+          {
+            "denominator": "10",
+            "numerator": "9"
+          }
+        ]
+      ],
+      "equals_reference_optimum": true,
+      "fresh_count_and_candidate_identity_chain_verified": true
+    }
+  ],
+  "api_counts": {
+    "gap.recompute_candidate_gap": 15,
+    "gap._gradient_gap": 15,
+    "waterfill.probability_step": 13,
+    "waterfill._solve": 18,
+    "waterfill.to_record": 13,
+    "verifier.verify_step": 13,
+    "verifier.row_check": 18
+  },
+  "api_attempts": 105,
+  "api_returns": 105,
+  "api_raises": 0,
+  "journal_events": 228,
+  "cost": {
+    "runner_process_wall_seconds": 3.1502298439881997,
+    "controller_wall_seconds": 3.029910655,
+    "child_user_cpu_seconds": 0.10249,
+    "child_system_cpu_seconds": 0.016182,
+    "worker_wall_seconds_before_final_checkpoint": 2.942124802,
+    "worker_cpu_seconds_before_final_checkpoint": 0.075810588,
+    "peak_rss_kib": 23640,
+    "audit_io_wall_seconds": 2.339715038,
+    "audit_serialization_wall_seconds": 0.009940093,
+    "outer_wall_seconds_before_receipt_serialization": 3.261852450988954,
+    "nested_times_overlap": true
+  },
+  "archive": {
+    "bytes": 45076,
+    "filename": "PFT_EXACT_ITERATION_EVIDENCE_V1.zip",
+    "files": 12,
+    "sha256": "3ed07502de7ded3fb5262bbcb6737dcf497f70bfbb9eda3ccb5ccce9e2c55a1e"
+  },
+  "trace": {
+    "members_verified": 12,
+    "current_candidate_count_chain_verified": true,
+    "readback_reran_numeric_fixtures": false
+  },
+  "scope": {
+    "fixed_rational_gates": true,
+    "gaussian_exp_or_encoder_execution": false,
+    "quality_data_reads": 0,
+    "neural_backpropagation": 0,
+    "gradient_optimizer_steps": 0,
+    "analytic_gradient_used_for_gap": true,
+    "native_adoption": false,
+    "additional_consensus_credit": 0,
+    "strict_observed_log_nll_numbers": false
+  }
+}
