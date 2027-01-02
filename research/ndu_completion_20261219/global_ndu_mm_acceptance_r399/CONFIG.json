@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.cell-mm.fixed30.local-config.v2",
+  "run_id": "ndu-r399-cell-mm-fixed30-local-282018-v2",
+  "source_root": "/home/agent/ndu-r399-cell-mm-local30-source-v2",
+  "output_root": "/home/agent/ndu-r399-cell-mm-local30-source-v2/actual",
+  "cpu_id": 0,
+  "python": {
+    "realpath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "version": [
+      3,
+      12,
+      16,
+      "final",
+      0
+    ],
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "source_pins": {
+    "cell_terminal_law.py": {
+      "bytes": 9434,
+      "sha256": "5d98a7aaaee7f39e572328a52e1c88f27834954558301d696260b18b208bca07"
+    },
+    "cell_global_mm_adapter.py": {
+      "bytes": 8069,
+      "sha256": "b49b74c7bea7597700e22313c2b446241250ab61c5b5b3fd6a386ff4a6ddd34c"
+    },
+    "mm_acceptance.py": {
+      "bytes": 16110,
+      "sha256": "58c87f07884e8b49b33de9bbdc63d1f5369751826f6219c4fd5d4aa129d5bc30"
+    },
+    "joint_moment_state.py": {
+      "bytes": 11423,
+      "sha256": "1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db"
+    },
+    "test_cell_global_mm_adapter.py": {
+      "bytes": 12817,
+      "sha256": "400f3bef76c0e628325c16c264757a7e70e44c6972f89642d919c9dfb8895c79"
+    },
+    "retained_qualification.py": {
+      "bytes": 8789,
+      "sha256": "ebf6fb436b627e8bb4c5c7b04a1984d042c0f89d13066b65d67df09df4b2ccba"
+    },
+    "qualification_io.py": {
+      "bytes": 7304,
+      "sha256": "72f6d80342716f7865194560a85d1e355e0c41bfb62a81031cc67e8f496ff57f"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 14893,
+      "sha256": "c13563ecbc4fa7682e886f26223d8a103e4329874e2bb33f2c93af3ff734271f"
+    }
+  },
+  "fixed_menu": {
+    "schema": "hepta.cell-adapter.fixed30.v2",
+    "status": "SOURCE_ONLY_UNRUN",
+    "methods": [
+      {
+        "method": "test_real_fee_in_payoff_reverses_the_same_quality_improvement",
+        "calls": 2,
+        "returns": 2,
+        "refusals": 0
+      },
+      {
+        "method": "test_fee_outcome_coupling_changes_risk_with_identical_means",
+        "calls": 1,
+        "returns": 1,
+        "refusals": 0
+      },
+      {
+        "method": "test_strict_equality_and_explicit_error_keep_baseline",
+        "calls": 3,
+        "returns": 3,
+        "refusals": 0
+      },
+      {
+        "method": "test_identical_random_fee_cannot_be_cancelled_from_net_laws",
+        "calls": 2,
+        "returns": 2,
+        "refusals": 0
+      },
+      {
+        "method": "test_unknown_fields_hold_before_core_and_quality_remains_non_net",
+        "calls": 3,
+        "returns": 3,
+        "refusals": 0
+      },
+      {
+        "method": "test_complete_maximum_finite_menu_preserves_original_work_limit",
+        "calls": 1,
+        "returns": 1,
+        "refusals": 0
+      },
+      {
+        "method": "test_refusals_have_exact_stage_message_and_retained_prefix",
+        "calls": 15,
+        "returns": 0,
+        "refusals": 15
+      },
+      {
+        "method": "test_comparison_freeze_binds_candidate_version_and_execution",
+        "calls": 3,
+        "returns": 3,
+        "refusals": 0
+      }
+    ],
+    "totals": {
+      "comparisons": 30,
+      "returns": 15,
+      "refusals": 15,
+      "core_returns": 13,
+      "core_refusals": 1,
+      "unknown_holds": 2
+    },
+    "order_is_to_be_used_by_future_owner": true,
+    "payoff_modes": [
+      "net_terminal",
+      "quality_only"
+    ],
+    "common_cost_regression_expected": {
+      "net_gain_lower": "5/96",
+      "quality_gain_lower": "-1/16",
+      "actual_executed": false
+    },
+    "safety": {
+      "models": 0,
+      "H": 0,
+      "Rust": 0,
+      "policy_activation": false
+    },
+    "supersedes_unrun_menu": {
+      "packet": "95490042c6aae433def1d3a9547bd6998f41d633",
+      "comparisons": 27
+    }
+  },
+  "authority": {
+    "model_calls": 0,
+    "H_calls": 0,
+    "Rust_calls": 0,
+    "policy_activation": false,
+    "actual_coverage_admitted": false,
+    "cost_ledger_admitted": false,
+    "owner_currentness_admitted": false
+  },
+  "predecessor_source": {
+    "blob": "33f77304eea61297b9fd09b407f75c473ac5ef7d",
+    "bytes": 113494,
+    "sha256": "bd5bfbff09b716d30409a3d3b2e1f4c1483757899bed39b6a77dc9ca74c6a190"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.local.fixed-source.execution-request.v2",
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_AUTHORIZED_TO_RUN",
+  "run_id": "ndu-r399-cell-mm-fixed30-local-282018-v2",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "args": [
+    "-I",
+    "-B",
+    "-S",
+    "/home/agent/ndu-r399-cell-mm-local30-source-v2/RUN_OWNER.py",
+    "launch",
+    "/home/agent/ndu-r399-cell-mm-local30-source-v2/CONFIG.json",
+    "ae515033c9563c4cc178d03b9f65b2059151eabf2adf48d3b94027ea896259c4"
+  ],
+  "cwd": "/home/agent/ndu-r399-cell-mm-local30-source-v2",
+  "config_pin": {
+    "bytes": 4262,
+    "sha256": "ae515033c9563c4cc178d03b9f65b2059151eabf2adf48d3b94027ea896259c4"
+  },
+  "tool_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12' '-I' '-B' '-S' '/home/agent/ndu-r399-cell-mm-local30-source-v2/RUN_OWNER.py' 'launch' '/home/agent/ndu-r399-cell-mm-local30-source-v2/CONFIG.json' 'ae515033c9563c4cc178d03b9f65b2059151eabf2adf48d3b94027ea896259c4'",
+    "workdir": "/home/agent/ndu-r399-cell-mm-local30-source-v2",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "outputs": {
+    "root": "/home/agent/ndu-r399-cell-mm-local30-source-v2/actual",
+    "parent_result": "/home/agent/ndu-r399-cell-mm-local30-source-v2/actual/LAUNCHER_RESULT.json",
+    "worker_result": "/home/agent/ndu-r399-cell-mm-local30-source-v2/actual/WORKER_RESULT.json",
+    "complete_journals": "calls/00..29.OUTCOME.json",
+    "raw_inputs": "calls/00..29.INPUT.json"
+  },
+  "single_attempt": "Root-owned one execution only after source review and real local recovery. Existing output root is refused; source loss or tool timeout is not evidence of non-execution.",
+  "parent_stdin": "NOT_READ",
+  "child_stdin": "DEVNULL"
+}
