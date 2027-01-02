@@ -1,0 +1,248 @@
+--- research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/launch_ci.py
++++ research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1/launch_ci.py
+@@ -32,7 +32,7 @@
+ 
+ package = Path(__file__).resolve().parent
+ evidence = Path(os.environ['GAUSSIAN_MIGRATION_EVIDENCE']).resolve(strict=True)
+-unit = 'hepta-gaussian-migration-featureless48-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
++unit = 'hepta-gaussian-migration-featureless48-reexport-r1-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'single attempt')
+ guard.require(os.environ['GITHUB_RUN_ID'].isdecimal(), 'numeric original GitHub run identity')
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+--- research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/prepare_ci.py
++++ research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1/prepare_ci.py
+@@ -10,7 +10,7 @@
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+ guard.require(plan['status'] == 'frozen_for_root_review_and_single_execution', 'unbound draft is not executable')
+ base = Path(sys.argv[1]).resolve(strict=True)
+-root = Path(os.environ['RUNNER_TEMP']) / ('gaussian-migration-featureless48-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
++root = Path(os.environ['RUNNER_TEMP']) / ('gaussian-migration-featureless48-reexport-r1-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'fresh first attempt only')
+ guard.require(platform.system() == 'Linux' and platform.machine() == 'x86_64', 'Linux x86-64')
+ guard.require(not root.exists(), 'create-only independent CI root')
+--- .github/workflows/gaussian-migration-featureless48-gate-r0.yml
++++ .github/workflows/gaussian-migration-featureless48-reexport-gate-r1.yml
+@@ -1,47 +1,41 @@
+-name: Gaussian migration forty-eight-source fifty-two structural tests R0
++name: Gaussian migration forty-eight-source fifty-two structural tests re-export R1
+ 
+ "on":
+   push:
+-    branches: [main]
++    branches: [research/cell-system-audit-20270102-47e68e3d]
+     paths:
+-      - ".github/workflows/gaussian-migration-featureless48-gate-r0.yml"
+-      - "research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/**"
+-  workflow_dispatch:
+-    inputs:
+-      expected_control_sha:
+-        description: "Exact root-reviewed control commit"
+-        required: true
+-        type: string
++      - ".github/workflows/gaussian-migration-featureless48-reexport-gate-r1.yml"
++      - "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1/**"
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: gaussian-migration-featureless48-${{ github.sha }}
++  group: gaussian-migration-featureless48-reexport-r1-${{ github.sha }}
+   cancel-in-progress: false
+ 
+ jobs:
+   fixed-source:
+-    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[GAUSSIAN-MIGRATION48-R0-ONCE]'))
++    if: github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/research/cell-system-audit-20270102-47e68e3d' && contains(github.event.head_commit.message, '[GAUSSIAN-MIGRATION48-REEXPORT-R1-ONCE]')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 240
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+-      EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-migration-featureless48-github-r0
++      EXPECTED_CONTROL_SHA: ${{ github.sha }}
++      QUALIFICATION_KEY: 47e68e3d-gaussian-migration-featureless48-reexport-github-r1
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/gaussian-migration-featureless48-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++          evidence="$RUNNER_TEMP/gaussian-migration-featureless48-reexport-r1-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+           test "$GITHUB_SHA" = "$EXPECTED_CONTROL_SHA"
+           mkdir -m 700 "$evidence"
+           printf '{"status":"started","workflow_commit":"%s","run_id":"%s","attempt":"%s","remote_h_retry":false}\n' \
+@@ -56,8 +50,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/
+-            /.github/workflows/gaussian-migration-featureless48-gate-r0.yml
++            /research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1/
++            /.github/workflows/gaussian-migration-featureless48-reexport-gate-r1.yml
+ 
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+@@ -72,18 +66,18 @@
+         run: |
+           set -euo pipefail
+           python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+-            --output "$RUNNER_TEMP/gaussian-migration-featureless48-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
++            --output "$RUNNER_TEMP/gaussian-migration-featureless48-reexport-r1-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
+ 
+       - name: Admit exact complete source and cold capacity
+         timeout-minutes: 10
+         run: |
+           set -euo pipefail
+           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+-          cmp "control/.github/workflows/gaussian-migration-featureless48-gate-r0.yml" \
+-            "control/$CAPSULE_REL/gaussian-migration-featureless48-gate-r0.yml"
++          cmp "control/.github/workflows/gaussian-migration-featureless48-reexport-gate-r1.yml" \
++            "control/$CAPSULE_REL/gaussian-migration-featureless48-reexport-gate-r1.yml"
+           python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source"
+-          cp "control/.github/workflows/gaussian-migration-featureless48-gate-r0.yml" \
+-            "$RUNNER_TEMP/gaussian-migration-featureless48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
++          cp "control/.github/workflows/gaussian-migration-featureless48-reexport-gate-r1.yml" \
++            "$RUNNER_TEMP/gaussian-migration-featureless48-reexport-r1-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+ 
+       - name: Install exact Rust release and components
+         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+@@ -161,7 +155,7 @@
+           python3 - <<'PY'
+           import json, os
+           from pathlib import Path
+-          root=Path(os.environ['RUNNER_TEMP'])/('gaussian-migration-featureless48-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
++          root=Path(os.environ['RUNNER_TEMP'])/('gaussian-migration-featureless48-reexport-r1-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+           root.mkdir(mode=0o700, exist_ok=True)
+           (root/'JOB_STATUS.json').write_text(json.dumps({'status_before_upload':os.environ['JOB_STATUS'],
+             'workflow_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+@@ -173,10 +167,10 @@
+         timeout-minutes: 10
+         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+         with:
+-          name: gaussian-migration-featureless48-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: gaussian-migration-featureless48-reexport-r1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+-            ${{ runner.temp }}/gaussian-migration-featureless48-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
+-            ${{ runner.temp }}/gaussian-migration-featureless48-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
++            ${{ runner.temp }}/gaussian-migration-featureless48-reexport-r1-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
++            ${{ runner.temp }}/gaussian-migration-featureless48-reexport-r1-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+           include-hidden-files: true
+           if-no-files-found: error
+           retention-days: 14
+--- research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0/PROTOCOL.json
++++ research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1/PROTOCOL.json
+@@ -241,7 +241,8 @@
+     },
+     "no_candidate_execution": true,
+     "overlay_file_count": 58654,
+-    "overlay_total_blob_bytes": 1525247753,
++    "overlay_identity_source": "new SOURCE_CAPSULE plus retained original complete baseline inventory; runtime admission still mandatory",
++    "overlay_total_blob_bytes": 1525256562,
+     "recursive_partitions": 431,
+     "root_tree": "847949d1b1242a374ba4ef707adc2629b7770a42",
+     "schema": "hepta.gaussian.migration48.complete-fixed-tree-capacity.r0",
+@@ -276,18 +277,39 @@
+   "initial_overlay_count": 48,
+   "new_paths": 22,
+   "original_control": {
+-    "commit": "d3f17b4a03eb79c8ffc941de5a966a2646ec14ac",
+-    "directory": "research/cell_system_review_20261231/gaussian_prior_featureless19_github_r0",
+-    "launch_git_blob": "b319c45a923d4ca68a65ef97e2e105db58148d58",
+-    "prepare_git_blob": "0856d31c04ce90ba828493c25749c74fe467b2c4",
+-    "protocol_git_blob": "c26fa68299a27bb563b53f6fd0e0b767c5bb3e6e",
+-    "protocol_sha256": "18e61b83139020241da91cbfa74da1946866ebfb0957ede4779010ab694c3fda",
++    "artifact_id": 18471100916,
++    "artifact_sha256": "b36f3f10fcec2391dcb787b4bb5274a875de1f7720782d82bd0fd7ad73bd6d8a",
++    "commit": "1123f069fb3cdad4713ba4300fa17ca32bd7518b",
++    "conclusion": "failure",
++    "directory": "research/cell_system_review_20261231/gaussian_migration_featureless48_github_r0",
++    "earlier_control_lineage": {
++      "commit": "d3f17b4a03eb79c8ffc941de5a966a2646ec14ac",
++      "directory": "research/cell_system_review_20261231/gaussian_prior_featureless19_github_r0",
++      "launch_git_blob": "b319c45a923d4ca68a65ef97e2e105db58148d58",
++      "prepare_git_blob": "0856d31c04ce90ba828493c25749c74fe467b2c4",
++      "protocol_git_blob": "c26fa68299a27bb563b53f6fd0e0b767c5bb3e6e",
++      "protocol_sha256": "18e61b83139020241da91cbfa74da1946866ebfb0957ede4779010ab694c3fda",
++      "qualification_transfer": false,
++      "qualifier_git_blob": "25e56a73712410864036f4e6e0a0d2ce2bb8ab31",
++      "source_guard_git_blob": "4607ce0c70876bb5268d85325740a39ec1964cf5",
++      "workflow_git_blob": "aac585fca9fb08331aafbcdba25af411a68f7cda"
++    },
++    "job_id": 165085002842,
++    "protocol": {
++      "bytes": 42927,
++      "git_blob": "c1efbe8e7239fa3691ad386289fe115adb925e66",
++      "sha256": "240547b528026a9df0b5bfe5e7713d7d93ebd2ecbfeffdc3c8f2c6e431e8d74d"
++    },
+     "qualification_transfer": false,
+-    "qualifier_git_blob": "25e56a73712410864036f4e6e0a0d2ce2bb8ab31",
+-    "source_guard_git_blob": "4607ce0c70876bb5268d85325740a39ec1964cf5",
+-    "workflow_git_blob": "aac585fca9fb08331aafbcdba25af411a68f7cda"
++    "run_attempt": 1,
++    "run_id": 53306869735,
++    "source_capsule": {
++      "bytes": 674618,
++      "git_blob": "d644fe2a9c15e8330faba9d7834491743a8976fa",
++      "sha256": "d04d64bb340b2411b9faf3a8e300024f3d69c1f367a7eebd8f68ece2e06ec22b"
++    }
+   },
+-  "qualification_key": "a77714-gaussian-migration-featureless48-github-r0",
++  "qualification_key": "47e68e3d-gaussian-migration-featureless48-reexport-github-r1",
+   "registration": {
+     "no_Bazel_lock_update_trigger": "No Cargo manifest, feature, dependency, lock or HIA registry changes. Existing Rust source glob includes the added modules; fixture inputs remain the original Gaussian four blobs.",
+     "no_Cargo_or_HIA_registration_change": true,
+@@ -601,8 +623,8 @@
+     "total_evidence_max_bytes": 536870912,
+     "wall_trigger_seconds": 7185
+   },
+-  "reviewed_source_plan_git_blob": "97271386b2ce8e078c7e13fccae3da203ab1d5ba",
+-  "schema": "hepta.gaussian.migration-featureless48.github-protocol.r0",
++  "reviewed_source_plan_git_blob": "809e192eeee02cc578382603d6b53287aaeeeae6",
++  "schema": "hepta.gaussian.migration-featureless48.reexport-github-protocol.r1",
+   "scope": {
+     "business_adoption": 0,
+     "context_files_unchanged": 11,
+@@ -625,7 +647,7 @@
+     "target": "lib",
+     "writable_target_activation": 0
+   },
+-  "source_capsule_sha256": "d04d64bb340b2411b9faf3a8e300024f3d69c1f367a7eebd8f68ece2e06ec22b",
++  "source_capsule_sha256": "794e5754679fdcb0a7fbab5eaad29839ff510b258ba4eaa9e063bfa12aca42b2",
+   "source_mutations": {
+     "allowed": [
+       "codex-rs/hepta-neuron/src/cell_fence.rs",
+@@ -678,8 +700,24 @@
+     "sourcefreeze_before_build_and_test": true,
+     "unchanged_context_11_not_mutable": true
+   },
+-  "source_parent_requirement": "Complete fixed dcf checkout; all 26 full parent bytes and 22 absent additions. Candidate content equals the reviewed 48 capsule. Eleven context paths remain immutable through fmt/fix.",
++  "source_parent_requirement": "Complete clean fixed dcf checkout; unchanged 26 original full parent images and 22 absent additions. Overlay uses the actual failed-run fmt_initial 48-source output, with only the reviewed 13-byte test-only re-export attribute added. Eleven production context paths stay immutable through fmt/fix.",
+   "status": "frozen_for_root_review_and_single_execution",
++  "successor_control": {
++    "approval_boundary": "Root reviews the exact staged tree and resulting control commit before the single push. No synthetic GITHUB_* identity.",
++    "attempt": 1,
++    "automatic_retries": 0,
++    "branch": "research/cell-system-audit-20270102-47e68e3d",
++    "capsule_directory": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_github_r1",
++    "event": "push",
++    "one_commit_marker_is_not_a_global_replay_ledger": true,
++    "qualification_executed": false,
++    "qualify_bytes_unchanged": true,
++    "required_commit_marker": "[GAUSSIAN-MIGRATION48-REEXPORT-R1-ONCE]",
++    "resource_prefix": "gaussian-migration-featureless48-reexport-r1",
++    "source_guard_bytes_unchanged": true,
++    "test_selection_resources_owner_and_custody_unchanged": true,
++    "workflow_path": ".github/workflows/gaussian-migration-featureless48-reexport-gate-r1.yml"
++  },
+   "tools": {
+     "dotslash": "0.5.9",
+     "just": "1.58.0",

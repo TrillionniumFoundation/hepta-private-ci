@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.gaussian.migration48.reexport.compute-readiness.r1",
+  "scope": "Read-only configured capability discovery and retained prior cloud eligibility evidence; no host allocation or qualification",
+  "current_configured_hosts": [
+    {
+      "name": "ai395",
+      "platform": "linux",
+      "execution_mode": "operator",
+      "allow_execute": true
+    },
+    {
+      "name": "desktop",
+      "platform": "linux",
+      "execution_mode": "operator",
+      "allow_execute": true
+    },
+    {
+      "name": "mac",
+      "platform": "macos",
+      "execution_mode": "operator",
+      "allow_execute": true
+    },
+    {
+      "name": "main",
+      "platform": "macos",
+      "execution_mode": "operator",
+      "allow_execute": true
+    },
+    {
+      "name": "pocket4",
+      "platform": "linux",
+      "execution_mode": "operator",
+      "allow_execute": true
+    },
+    {
+      "name": "rog",
+      "platform": "linux",
+      "execution_mode": "operator",
+      "allow_execute": true
+    },
+    {
+      "name": "x230",
+      "platform": "linux",
+      "execution_mode": "operator",
+      "allow_execute": true
+    }
+  ],
+  "colab_or_kaggle_alias_available": false,
+  "direct_colab_or_kaggle_tool_available": false,
+  "effective_config": {
+    "schema": "hepta-effective-config-v1",
+    "scope": "loaded_runtime_policy_capabilities",
+    "target_probe_performed": false,
+    "host_count": 7,
+    "semantics": "Configured flags and counts only; target reachability, path availability, specific argument authorization and existing sudo authorization are not verified."
+  },
+  "prior_preferred_compute_record": {
+    "commit": "dee0fb766476a929f2cbbbb68a37d6a6cda545f1",
+    "path": "research/cell_system_review_20261231/rsi_acceptance_anytime_r1/REFERENCE_EXECUTION_SUMMARY.json",
+    "git_blob": "7f3720398c018e7ecf64d91bf4c771de646f1e88",
+    "source": {
+      "date": "2027-01-02",
+      "reference_sources": {
+        "reference.py": "3f58ed668ba405ddbdeae181e37ec6788aca699842ba1eca40f2bcf2b9af9158",
+        "test_anytime.py": "ceaafa9fbec080e3f80e58633c3f4b5a6b93cc4664a7915e5553f7776d9d048b"
+      },
+      "wrapper_sha256": "447196862b4b1fc7e7a81db9b728779f3e7250117b44827bb47bd079d7265ae0",
+      "preferred_compute": {
+        "kaggle": "HTTP 401 readiness",
+        "colab": {
+          "plan_created": true,
+          "final_state": "REJECTED",
+          "error": "COLAB_RUNTIME_NOT_TASK_OWNED",
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0,
+          "scientific_execution": false,
+          "local_reservation_released": true,
+          "external_runtime_released": false
+        }
+      },
+      "actual_reference_execution": {
+        "runtime": "HeptaRuntime",
+        "host_class": "remote Linux x86_64 CPU",
+        "process_exit_code": 0,
+        "output_complete": true,
+        "stderr_bytes": 0,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 536870912,
+        "timeout_seconds": 120,
+        "science_elapsed_seconds": 0.29250932300055865,
+        "result_bytes": 2885,
+        "result_sha256": "e013a8fa15fa45aacb0c89056dd34227213f636ee93d30c3d993c3027c5e2684"
+      },
+      "publication_scope": "Public projection omits private host/account paths and original control receipts. Recreated summary after executor reset; original result and frozen sources unchanged.",
+      "agent_episodes": 0,
+      "production_adoptions": 0
+    },
+    "is_current_provider_probe": false,
+    "limitation": "Prior authenticated rejection remains the only retained cloud admission evidence; configured aliases do not establish current provider health or recovery."
+  },
+  "new_cloud_submissions": 0,
+  "new_qualification_submissions": 0,
+  "chosen_successor": "Separate GitHub ubuntu-24.04 CPU job with complete task-owned checkout and the original source/resource/owner/custody admission.",
+  "no_other_runtime_released_or_modified": true
+}

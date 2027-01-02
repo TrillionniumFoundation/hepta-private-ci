@@ -64,6 +64,8 @@ Control有四个主角色，其他六族各一个；Communication可附于七族
 
 失败也决定研发选择：固定语音rank-8验证失败，四个OOF方向上界均负；增加同域候选不能解除表示/可达编辑面限制。因果belief新面板153/192→156/192，但包含96镜像对；同信息事后Bayes172/192有不同保持约束，必须匹配合同后保留为强基线。全历史点态保护在d≥130378可冻结全部动作，持续学习需要明确的变化预算。
 
+另按固定5a7c2c67完整补读了[NDU与HCSN最新进展](NDU_HCSN_PROGRESS_INCREMENT_ZH.md)的三份来源。已有视频V2实际完成两种模型、两个种子共四次训练；两个HCSN种子均优于复制末帧，并通过输入时序干预和同OS新对象state-only replay，MLP整体误差更低且梯度更新更快。六个测试capture是有限范围，不能把重叠窗口当独立样本。原Copy5也已有四进程、五路native和owner恢复；新可选前缀门的22例仅推进目录归约，单计划成本与新采用仍需实际验证。完整来源与计数见该补充；这些既有成绩不是本轮重新训练或新增native调用。
+
 ## 4. 干细胞、充分状态与分化收益
 
 共同Cell协议至少为：`kernel + parameter bundle + typed state + ports + editable mask + eligibility definition + cost model + owner/lineage`。逻辑Cell无需独占进程、数据库、encoder或完整大模型；共享底座和worker，隔离运行状态、读出、可编辑增量、缓存与信用。
