@@ -1,0 +1,86 @@
+name: Hepta fixed poll23 qualification once
+
+on:
+  push:
+    branches:
+      - research/ndu-reference-policy-282018-r386-v1
+    paths:
+      - 'research/ndu_completion_20261219/global_ndu_mm_acceptance_r399/poll23_ci_v1/RUN_ONCE.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-r399-cell-mm-poll23-github-282018-v1
+  cancel-in-progress: false
+
+jobs:
+  poll23:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      POLL23_SOURCE_BASE: research/ndu_completion_20261219/global_ndu_mm_acceptance_r399/poll23_ci_v1
+    steps:
+      - name: Sparse exact source and newly added marker
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hepta-r399-poll23-once.yml
+            /research/ndu_completion_20261219/global_ndu_mm_acceptance_r399/poll23_ci_v1/
+          lfs: false
+          submodules: false
+
+      - name: Explicit supported CPython 3.12
+        id: python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+
+      - name: Freeze actual interpreter CPU source and request
+        id: prepare
+        env:
+          POLL23_PYTHON: ${{ steps.python.outputs.python-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec "$POLL23_PYTHON" -I -B -S "$POLL23_SOURCE_BASE/CI_BOOTSTRAP.py"
+
+      - name: Execute the one fixed23 and48 menu
+        id: qualification
+        env:
+          POLL23_PYTHON: ${{ steps.python.outputs.python-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec "$POLL23_PYTHON" -I -B -S "$POLL23_SOURCE_BASE/CI_TRANSPORT.py"
+
+      - name: Preserve and join original terminal evidence
+        if: always() && steps.checkout.outcome == 'success' && steps.python.outcome == 'success'
+        env:
+          POLL23_PYTHON: ${{ steps.python.outputs.python-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec "$POLL23_PYTHON" -I -B -S "$POLL23_SOURCE_BASE/CI_FINALIZE.py"
+
+      - name: Retain complete actual or untouched failure prefix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-r399-poll23-ci-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-r399-poll23-github-v1/
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          include-hidden-files: false
+          retention-days: 30
