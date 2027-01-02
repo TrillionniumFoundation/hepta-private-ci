@@ -1166,5 +1166,165 @@ class ReviewedNativeBoundaryTests(unittest.TestCase):
             )
 
 
+class ReviewedGaussianPhaseBoundaryTests(unittest.TestCase):
+    """Reject privilege expansion around the reviewed numerical-only extension."""
+
+    def test_new_profiles_reject_additional_or_weak_native_edges(self):
+        import copy
+
+        original = ReviewedNativeBoundaryTests.source_manifest(self, "hepta-neuron")
+        workspace = ReviewedNativeBoundaryTests.workspace_dependencies(self)
+        for profile in (
+            "hia-native",
+            "gaussian-pairwise-native",
+            "gaussian-pairwise-forecast-native",
+        ):
+            for edge in (
+                "codex-utils-hia-native/fd-sync",
+                "codex-utils-hia-native/sqlite-owned-resource-v7",
+                "codex-utils-hia-native/production-final-use-dispatch-binding",
+                "codex-utils-hia-native?/gaussian-pairwise-frame",
+            ):
+                with self.subTest(profile=profile, edge=edge):
+                    value = copy.deepcopy(original)
+                    value["features"][profile].append(edge)
+                    self.assertTrue(
+                        checker.check_manifest(value, "hepta-neuron", workspace)
+                    )
+
+    def test_new_native_profiles_cannot_be_activated_by_defaults_or_aliases(self):
+        import copy
+
+        original = ReviewedNativeBoundaryTests.source_manifest(self, "hepta-neuron")
+        workspace = ReviewedNativeBoundaryTests.workspace_dependencies(self)
+        for profile in (
+            "hia-native",
+            "gaussian-pairwise-native",
+            "gaussian-pairwise-forecast-native",
+        ):
+            for indirect in (False, True):
+                with self.subTest(profile=profile, indirect=indirect):
+                    value = copy.deepcopy(original)
+                    value["features"]["default"] = (
+                        ["hidden-native"] if indirect else [profile]
+                    )
+                    value["features"]["hidden-native"] = [profile]
+                    errors = checker.check_manifest(value, "hepta-neuron", workspace)
+                    self.assertTrue(
+                        any("default feature closure" in e for e in errors), errors
+                    )
+
+    def test_new_utility_features_cannot_gain_file_or_dispatch_dependencies(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            ReviewedNativeBoundaryTests.populated_source_fixture(self, root)
+            manifest = root / "codex-rs/utils/hia-native/Cargo.toml"
+            original = manifest.read_text(encoding="utf-8")
+            self.assertEqual(checker.check_workspace(root), [])
+            for feature in (
+                "neuron-phase-belief",
+                "gaussian-pairwise-frame",
+                "gaussian-pairwise-forecast",
+            ):
+                for extra in ("fd-sync", "production-final-use-dispatch-binding"):
+                    with self.subTest(feature=feature, extra=extra):
+                        before = f'{feature} = ["hia-native"]'
+                        after = f'{feature} = ["hia-native", "{extra}"]'
+                        self.assertEqual(original.count(before), 1)
+                        manifest.write_text(
+                            original.replace(before, after, 1), encoding="utf-8"
+                        )
+                        errors = checker.check_workspace(root)
+                        self.assertTrue(
+                            any("gained unreviewed dependencies" in e for e in errors),
+                            errors,
+                        )
+            manifest.write_text(original, encoding="utf-8")
+            self.assertEqual(checker.check_workspace(root), [])
+
+    def test_new_calls_remain_confined_to_the_exact_reviewed_source_paths(self):
+        root = Path(__file__).resolve().parents[2]
+        for name in (
+            "gaussian_pairwise_forecast_native.rs",
+            "gaussian_pairwise_forecast_native_tests.rs",
+            "gaussian_pairwise_native.rs",
+            "gaussian_pairwise_native_tests.rs",
+            "phase_belief_native.rs",
+        ):
+            relative = "codex-rs/hepta-neuron/src/" + name
+            source = (root / relative).read_text(encoding="utf-8")
+            with self.subTest(source=relative):
+                self.assertEqual(checker.reviewed_api_errors(relative, source), [])
+                self.assertTrue(
+                    checker.reviewed_api_errors(
+                        "codex-rs/hepta-neuron/src/unreviewed.rs", source
+                    )
+                )
+                self.assertTrue(
+                    checker.reviewed_api_errors(
+                        "codex-rs/hepta-ndu/src/" + name, source
+                    )
+                )
+                for extra in (
+                    "use codex_utils_hia_native as native;",
+                    "extern crate codex_utils_hia_native as native;",
+                    "use codex_utils_hia_native::*;",
+                ):
+                    self.assertTrue(
+                        checker.reviewed_api_errors(relative, source + "\n" + extra)
+                    )
+
+    def test_owned_include_inputs_cannot_be_missing_or_changed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            ReviewedNativeBoundaryTests.populated_source_fixture(self, root)
+            self.assertEqual(checker.check_workspace(root), [])
+            for relative in ("hia/cargo_owned_build.rs", "hia/cargo_owned_object.rs"):
+                path = root / relative
+                original = path.read_bytes()
+                with self.subTest(path=relative, mutation="missing"):
+                    path.unlink()
+                    errors = checker.check_workspace(root)
+                    self.assertTrue(
+                        any(
+                            relative in e and "unreviewed native build input" in e
+                            for e in errors
+                        ),
+                        errors,
+                    )
+                with self.subTest(path=relative, mutation="changed"):
+                    path.write_bytes(original + b"\nfn unreviewed_owned_hook() {}\n")
+                    errors = checker.check_workspace(root)
+                    self.assertTrue(
+                        any(
+                            relative in e and "source identity differs" in e
+                            for e in errors
+                        ),
+                        errors,
+                    )
+                path.write_bytes(original)
+            self.assertEqual(checker.check_workspace(root), [])
+
+    def test_new_numeric_files_cannot_gain_owner_file_or_dispatch_apis(self):
+        for name in (
+            "gaussian_pairwise_forecast_native.rs",
+            "gaussian_pairwise_forecast_native_tests.rs",
+            "gaussian_pairwise_native.rs",
+            "gaussian_pairwise_native_tests.rs",
+            "phase_belief_native.rs",
+        ):
+            relative = "codex-rs/hepta-neuron/src/" + name
+            for source in (
+                "codex_utils_hia_native::fd_sync::sync_all(file);",
+                "codex_utils_hia_native::fd_transfer::write_all(file, payload);",
+                "codex_utils_hia_native::sqlite_owned_resource_v7();",
+                "codex_utils_hia_native::production_final_use_dispatch_binding();",
+                "codex_utils_hia_native::gaussian_pairwise_frame::unreviewed();",
+                "codex_utils_hia_native::neuron_phase_belief::unreviewed();",
+            ):
+                with self.subTest(path=relative, source=source):
+                    self.assertTrue(checker.reviewed_api_errors(relative, source))
+
+
 if __name__ == "__main__":
     unittest.main()

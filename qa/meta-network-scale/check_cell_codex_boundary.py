@@ -51,6 +51,11 @@ ALLOWED_PACKAGES = frozenset(
 # Bellman also exports authoritative APIs. Neither package is generally allowed.
 # These exact dependency/feature edges and per-file API paths preserve the
 # existing source owners while keeping their other capabilities outside this gate.
+# The reviewed main353c extension adds only the explicit Gaussian frame/forecast
+# profiles and the existing Phase numeric step. Their fixed buffer APIs do not
+# grant file, owner, model-dispatch or FinalUse authority. The owned link helper
+# admits only its two named calloc/free objects; its complete include closure is
+# pinned below together with every original main helper.
 REVIEWED_PROFILE = {
     "bellman_features": [
         "codex-hepta-types/hia-native",
@@ -109,6 +114,14 @@ REVIEWED_PROFILE = {
             ]
         },
         "hepta-neuron": {
+            "gaussian-pairwise-native": [
+                "dep:codex-utils-hia-native",
+                "codex-utils-hia-native/gaussian-pairwise-frame",
+            ],
+            "gaussian-pairwise-forecast-native": [
+                "dep:codex-utils-hia-native",
+                "codex-utils-hia-native/gaussian-pairwise-forecast",
+            ],
             "hia-native": [
                 "dep:codex-utils-hia-native",
                 "codex-utils-hia-native/neuron-sparse",
@@ -125,8 +138,9 @@ REVIEWED_PROFILE = {
                 "codex-utils-hia-native/neuron-f32le-q24",
                 "codex-utils-hia-native/neuron-multimodal-affine",
                 "codex-utils-hia-native/binary64-affine",
+                "codex-utils-hia-native/neuron-phase-belief",
                 "codex-utils-hia-native/memory-cell-q12",
-            ]
+            ],
         },
         "hepta-types": {
             "hia-native": [
@@ -272,6 +286,22 @@ REVIEWED_PROFILE = {
         "codex-rs/hepta-neuron/src/f32_q24_input_native.rs": [
             "codex_utils_hia_native::neuron_f32_q24"
         ],
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_forecast_native.rs": [
+            "codex_utils_hia_native::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256",
+            "codex_utils_hia_native::NativeAbiError",
+            "codex_utils_hia_native::gaussian_pairwise_forecast",
+        ],
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_forecast_native_tests.rs": [
+            "codex_utils_hia_native::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256",
+            "codex_utils_hia_native::gaussian_pairwise_forecast",
+        ],
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_native.rs": [
+            "codex_utils_hia_native::NativeAbiError",
+            "codex_utils_hia_native::gaussian_pairwise_frame",
+        ],
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_native_tests.rs": [
+            "codex_utils_hia_native::gaussian_pairwise_frame",
+        ],
         "codex-rs/hepta-neuron/src/hcsn_shadow_readout_native.rs": [
             "codex_utils_hia_native::NativeAbiError",
             "codex_utils_hia_native::binary64_affine",
@@ -300,6 +330,11 @@ REVIEWED_PROFILE = {
         ],
         "codex-rs/hepta-neuron/src/multimodal_stem_native_tests.rs": [
             "codex_utils_hia_native::neuron_multimodal_affine"
+        ],
+        "codex-rs/hepta-neuron/src/phase_belief_native.rs": [
+            "codex_utils_hia_native::NEURON_PHASE_BELIEF_ARCHIVE_SHA256",
+            "codex_utils_hia_native::NativeAbiError",
+            "codex_utils_hia_native::neuron_phase_belief",
         ],
         "codex-rs/hepta-neuron/src/plasticity/real_time_credit_native.rs": [
             "codex_utils_hia_native::neuron_temporal_credit"
@@ -644,7 +679,7 @@ def source_path_redirected(root: Path, path: Path) -> bool:
 
 
 REVIEWED_NATIVE_BUILD_INPUTS = {
-    "codex-rs/utils/hia-native/build.rs": "6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5",
+    "codex-rs/utils/hia-native/build.rs": "5e1391dc87151e25a15611335b5fb75fd8d864f20e6300ebd83f9ba2309e1245",
     "hia/cargo_build.rs": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b",
     "hia/cargo_fd_build.rs": "59598a1985657c4a7463dbd27d424117109923d8332fa5919d03246735257ff5",
     "hia/cargo_fd_elf.rs": "6504e442acb9b0220143e44618b3befbcb7a29b590dc12b769efb45f71348027",
@@ -658,6 +693,8 @@ REVIEWED_NATIVE_BUILD_INPUTS = {
     "hia/cargo_native_producer.rs": "e4ab9faccf203572c01af0ad2b934c8d775d54438959f6d45e42701ead339d9b",
     "hia/cargo_native_source_batches.rs": "3c2e5e33d43ff4316e2d6b73ebd99d5fdd690a5ec8c60f3c4610f70e307fd631",
     "hia/cargo_native_source_transport.rs": "722e685ed6d33697531bed0703742f5cdd03c23275132e5006ba976c47f223fe",
+    "hia/cargo_owned_build.rs": "cdc3a0b3295a45c1fe9547b0123c616dc0e419e35e8d18a84c7bb1c7cbe2f0e6",
+    "hia/cargo_owned_object.rs": "b7a1826b10b4e2f24261093171571534eebf3b0dc94421a0da04ee35e9c61638",
     "hia/cargo_sqlite_durable_session_v6.rs": "4f1599e0c9316a6165c89f5d47d15c11a3cf82de2a2b9d1578ad250899a1bdb2",
     "hia/cargo_sqlite_owned_resource_v7.rs": "612b456c4ae036d3635d102359d9ea65ed383f3aa1c59d62f6503d460827ac01",
 }
