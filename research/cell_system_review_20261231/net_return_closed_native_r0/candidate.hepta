@@ -1,0 +1,206 @@
+hia-asm.v1 hepta.hia.program.v9 act_net_return_retention_closed
+fn f0(entry_src:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_src:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+  v1:usize = buffer.len(entry_src)
+  v2:usize = const() {"value":48}
+  v3:bool = compare.eq(v1,v2)
+  v4:usize = buffer.len(entry_out)
+  v5:usize = const() {"value":112}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = buffer.len(entry_work)
+  v8:usize = const() {"value":0}
+  v9:bool = compare.eq(v7,v8)
+  v10:bool = bool.and(v3,v6)
+  v11:bool = bool.and(v10,v9)
+  branch v11 guard_11(entry_src,entry_out,entry_work) bad()
+block guard_11(guard_11_src:readbuf,guard_11_out:mutbuf,guard_11_work:mutbuf)
+  v12:usize = const() {"value":0}
+  v13:u64 = buffer.load.u64.le(guard_11_src,v12)
+  v14:usize = const() {"value":8}
+  v15:u64 = buffer.load.u64.le(guard_11_src,v14)
+  v16:usize = const() {"value":16}
+  v17:u64 = buffer.load.u64.le(guard_11_src,v16)
+  v18:usize = const() {"value":24}
+  v19:u64 = buffer.load.u64.le(guard_11_src,v18)
+  v20:usize = const() {"value":32}
+  v21:u64 = buffer.load.u64.le(guard_11_src,v20)
+  v22:usize = const() {"value":40}
+  v23:u64 = buffer.load.u64.le(guard_11_src,v22)
+  v24:u64 = const() {"value":0}
+  v25:bool = compare.eq(v21,v24)
+  v26:u64 = const() {"value":1}
+  v27:bool = compare.eq(v21,v26)
+  v28:bool = bool.or(v25,v27)
+  v29:u64 = const() {"value":5}
+  v30:bool = compare.eq(v21,v29)
+  v31:bool = bool.or(v28,v30)
+  v32:u64 = const() {"value":10}
+  v33:bool = compare.eq(v21,v32)
+  v34:bool = bool.or(v31,v33)
+  v35:u64 = const() {"value":50}
+  v36:bool = compare.eq(v21,v35)
+  v37:bool = bool.or(v34,v36)
+  v38:u64 = const() {"value":3544425563451310913}
+  v39:bool = compare.eq(v13,v38)
+  v40:u64 = const() {"value":1}
+  v41:bool = compare.eq(v15,v40)
+  v42:u64 = const() {"value":1024}
+  v43:bool = compare.ge(v17,v42)
+  v44:u64 = const() {"value":130048}
+  v45:bool = compare.le(v17,v44)
+  v46:u64 = const() {"value":1024}
+  v47:bool = compare.ge(v19,v46)
+  v48:u64 = const() {"value":130048}
+  v49:bool = compare.le(v19,v48)
+  v50:u64 = const() {"value":2}
+  v51:bool = compare.ge(v23,v50)
+  v52:u64 = const() {"value":4294967295}
+  v53:bool = compare.le(v23,v52)
+  v54:bool = bool.and(v39,v41)
+  v55:bool = bool.and(v54,v37)
+  v56:bool = bool.and(v55,v43)
+  v57:bool = bool.and(v56,v45)
+  v58:bool = bool.and(v57,v47)
+  v59:bool = bool.and(v58,v49)
+  v60:bool = bool.and(v59,v51)
+  v61:bool = bool.and(v60,v53)
+  branch v61 guard_61(guard_11_src,guard_11_out,guard_11_work,v17,v19,v21,v23) bad()
+block guard_61(guard_61_src:readbuf,guard_61_out:mutbuf,guard_61_work:mutbuf,guard_61_parent:u64,guard_61_candidate:u64,guard_61_fee:u64,guard_61_denominator:u64)
+  v62:u64 = call(guard_61_parent,guard_61_fee,guard_61_denominator) {"function":"lower_bound"}
+  v63:u64 = call(guard_61_parent,guard_61_fee,guard_61_denominator) {"function":"upper_bound"}
+  v64:u64 = const() {"value":1024}
+  v65:bool = compare.ge(v62,v64)
+  v66:bool = compare.le(v62,guard_61_parent)
+  v67:bool = compare.ge(v63,guard_61_parent)
+  v68:u64 = const() {"value":130048}
+  v69:bool = compare.le(v63,v68)
+  v70:bool = bool.and(v65,v66)
+  v71:bool = bool.and(v70,v67)
+  v72:bool = bool.and(v71,v69)
+  branch v72 guard_72(guard_61_src,guard_61_out,guard_61_work,guard_61_parent,guard_61_candidate,guard_61_fee,guard_61_denominator,v62,v63) bad()
+block guard_72(guard_72_src:readbuf,guard_72_out:mutbuf,guard_72_work:mutbuf,guard_72_parent:u64,guard_72_candidate:u64,guard_72_fee:u64,guard_72_denominator:u64,guard_72_lower:u64,guard_72_upper:u64)
+  v73:bool = compare.lt(guard_72_candidate,guard_72_lower)
+  v74:u64 = select(v73,guard_72_lower,guard_72_candidate)
+  v75:bool = compare.gt(v74,guard_72_upper)
+  v76:u64 = select(v75,guard_72_upper,v74)
+  v77:u64 = const() {"value":3544386045507228225}
+  v78:u64 = const() {"value":1}
+  v79:u64 = call(guard_72_parent,guard_72_fee) {"function":"net_positive"}
+  v80:u64 = call(guard_72_parent,guard_72_fee) {"function":"net_negative"}
+  v81:u64 = call(v76,guard_72_fee) {"function":"net_positive"}
+  v82:u64 = call(v76,guard_72_fee) {"function":"net_negative"}
+  v83:u64 = const() {"value":1}
+  v84:u64 = int.sub.checked(guard_72_denominator,v83)
+  v85:usize = const() {"value":0}
+  _ = buffer.store.u64.le(guard_72_out,v85,v77)
+  v87:usize = const() {"value":8}
+  _ = buffer.store.u64.le(guard_72_out,v87,v78)
+  v89:usize = const() {"value":16}
+  _ = buffer.store.u64.le(guard_72_out,v89,guard_72_parent)
+  v91:usize = const() {"value":24}
+  _ = buffer.store.u64.le(guard_72_out,v91,guard_72_candidate)
+  v93:usize = const() {"value":32}
+  _ = buffer.store.u64.le(guard_72_out,v93,guard_72_fee)
+  v95:usize = const() {"value":40}
+  _ = buffer.store.u64.le(guard_72_out,v95,guard_72_denominator)
+  v97:usize = const() {"value":48}
+  _ = buffer.store.u64.le(guard_72_out,v97,v76)
+  v99:usize = const() {"value":56}
+  _ = buffer.store.u64.le(guard_72_out,v99,guard_72_lower)
+  v101:usize = const() {"value":64}
+  _ = buffer.store.u64.le(guard_72_out,v101,guard_72_upper)
+  v103:usize = const() {"value":72}
+  _ = buffer.store.u64.le(guard_72_out,v103,v79)
+  v105:usize = const() {"value":80}
+  _ = buffer.store.u64.le(guard_72_out,v105,v80)
+  v107:usize = const() {"value":88}
+  _ = buffer.store.u64.le(guard_72_out,v107,v81)
+  v109:usize = const() {"value":96}
+  _ = buffer.store.u64.le(guard_72_out,v109,v82)
+  v111:usize = const() {"value":104}
+  _ = buffer.store.u64.le(guard_72_out,v111,v84)
+  v113:u32 = const() {"value":112}
+  ret(v113)
+block bad()
+  v114:u32 = const() {"value":4294967295}
+  ret(v114)
+end
+fn net_positive(entry_action:u64,entry_fee:u64) -> (u64) effects(trap) entry(entry)
+block entry(entry_action:u64,entry_fee:u64)
+  v1:u64 = const() {"value":65536}
+  v2:bool = compare.ge(entry_action,v1)
+  v3:u64 = select(v2,entry_action,v1)
+  v4:u64 = select(v2,v1,entry_action)
+  v5:u64 = int.sub.checked(v3,v4)
+  v6:u64 = const() {"value":10000}
+  v7:u64 = int.mul.checked(v6,entry_action)
+  v8:u64 = int.mul.checked(entry_fee,v5)
+  v9:u64 = int.sub.checked(v7,v8)
+  ret(v9)
+end
+fn net_negative(entry_action:u64,entry_fee:u64) -> (u64) effects(trap) entry(entry)
+block entry(entry_action:u64,entry_fee:u64)
+  v1:u64 = const() {"value":65536}
+  v2:bool = compare.ge(entry_action,v1)
+  v3:u64 = select(v2,entry_action,v1)
+  v4:u64 = select(v2,v1,entry_action)
+  v5:u64 = int.sub.checked(v3,v4)
+  v6:u64 = const() {"value":131072}
+  v7:u64 = int.sub.checked(v6,entry_action)
+  v8:u64 = const() {"value":10000}
+  v9:u64 = int.mul.checked(v8,v7)
+  v10:u64 = int.mul.checked(entry_fee,v5)
+  v11:u64 = int.sub.checked(v9,v10)
+  ret(v11)
+end
+fn lower_bound(entry_parent:u64,entry_fee:u64,entry_denominator:u64) -> (u64) effects(trap) entry(entry)
+block entry(entry_parent:u64,entry_fee:u64,entry_denominator:u64)
+  v1:u64 = call(entry_parent,entry_fee) {"function":"net_positive"}
+  v2:u64 = int.div.checked(v1,entry_denominator)
+  v3:u64 = int.sub.checked(v1,v2)
+  v4:u64 = const() {"value":655360000}
+  v5:bool = compare.le(v3,v4)
+  v6:u64 = const() {"value":65536}
+  v7:u64 = int.mul.checked(entry_fee,v6)
+  v8:u64 = const() {"value":0}
+  v9:u64 = select(v5,v7,v8)
+  v10:u64 = select(v5,v8,v7)
+  v11:u64 = int.add.checked(v3,v9)
+  v12:u64 = int.sub.checked(v11,v10)
+  v13:u64 = const() {"value":10000}
+  v14:u64 = int.add.checked(v13,entry_fee)
+  v15:u64 = int.sub.checked(v13,entry_fee)
+  v16:u64 = select(v5,v14,v15)
+  v17:u64 = const() {"value":1}
+  v18:u64 = int.sub.checked(v16,v17)
+  v19:u64 = int.add.checked(v12,v18)
+  v20:u64 = int.div.checked(v19,v16)
+  v21:u64 = const() {"value":1024}
+  v22:bool = compare.lt(v20,v21)
+  v23:u64 = select(v22,v21,v20)
+  ret(v23)
+end
+fn upper_bound(entry_parent:u64,entry_fee:u64,entry_denominator:u64) -> (u64) effects(trap) entry(entry)
+block entry(entry_parent:u64,entry_fee:u64,entry_denominator:u64)
+  v1:u64 = call(entry_parent,entry_fee) {"function":"net_negative"}
+  v2:u64 = int.div.checked(v1,entry_denominator)
+  v3:u64 = int.sub.checked(v1,v2)
+  v4:u64 = const() {"value":655360000}
+  v5:bool = compare.ge(v3,v4)
+  v6:u64 = const() {"value":20000}
+  v7:u64 = int.sub.checked(v6,entry_fee)
+  v8:u64 = int.add.checked(v6,entry_fee)
+  v9:u64 = select(v5,v7,v8)
+  v10:u64 = const() {"value":65536}
+  v11:u64 = int.mul.checked(v9,v10)
+  v12:u64 = int.sub.checked(v11,v3)
+  v13:u64 = const() {"value":10000}
+  v14:u64 = int.sub.checked(v13,entry_fee)
+  v15:u64 = int.add.checked(v13,entry_fee)
+  v16:u64 = select(v5,v14,v15)
+  v17:u64 = int.div.checked(v12,v16)
+  v18:u64 = const() {"value":130048}
+  v19:bool = compare.gt(v17,v18)
+  v20:u64 = select(v19,v18,v17)
+  ret(v20)
+end
