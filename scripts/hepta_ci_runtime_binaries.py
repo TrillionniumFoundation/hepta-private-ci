@@ -9,7 +9,7 @@ from pathlib import Path
 # These edges are runtime calls, not Cargo dependencies. Keep them explicit:
 # core/tests/{common,suite}, app-server/tests/suite/v2, rmcp-client's remote
 # transport support, tui/tests/suite, agentd's canonical embedded App Server
-# fixture, and infer-worker-host's native test.
+# fixture, its lattice worker CLI, and infer-worker-host's native test.
 REQUIREMENTS = {
     "codex-core": (
         "codex",
@@ -20,11 +20,12 @@ REQUIREMENTS = {
     "codex-app-server": ("codex", "codex-code-mode-host", "test_stdio_server"),
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
-    "codex-hepta-agentd": ("codex",),
+    "codex-hepta-agentd": ("codex", "hepta-infer-worker"),
     "codex-hepta-infer-worker-host": ("codex",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),
+    "hepta-infer-worker": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
     "codex-code-mode-host": ("codex-code-mode-host", "code-mode-host"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),
@@ -200,4 +201,6 @@ def test_environment(artifacts, packages, inherited):
             environment[f"CARGO_BIN_EXE_{key}"] = str(path)
         if name == "codex" and "codex-hepta-infer-worker-host" in packages:
             environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(path)
+        if name == "hepta-infer-worker" and "codex-hepta-agentd" in packages:
+            environment["HEPTA_TEST_LATTICE_WORKER_EXE"] = str(path)
     return environment
