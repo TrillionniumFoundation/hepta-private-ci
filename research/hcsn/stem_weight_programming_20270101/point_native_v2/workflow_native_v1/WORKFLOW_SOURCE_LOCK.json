@@ -1,0 +1,382 @@
+{
+  "schema": "hepta.native-workflow.source-freeze.v1",
+  "phase": "frozen_before_first_workflow_execution",
+  "executions": 0,
+  "manifest_authority": "the complete bytes must equal this actual reviewed Git commit; actual head/clean/tree/blob identities are recorded before and after",
+  "manifest_self_entry": "excluded from repository_files to avoid a self hash; bound by Git object and recorded authority",
+  "owner_source_commit": "549122ec23e20b3440e0282fae69d361e8669b69",
+  "prior_session_evidence_commit": "15a7d6564c66e8fc698cec99e0c4d0e97634024a",
+  "legacy_source_lock_sha256": "aa47fc2d14e3ab1cb65c7a52a10714bdcca96c23c617c85f8742d7a5c2104a00",
+  "root_admission_sha256": "1018174b19b2067314ef2da28cab594584bc31669c33a7004b5d0546cf8f945d",
+  "numpy_version": "2.3.5",
+  "expected_tests": 9,
+  "expected_counts": {
+    "program_transport_calls": 37,
+    "actual_program_ffi_returns": 36,
+    "injected_program_returns": 1,
+    "point_transport_calls": 24,
+    "actual_point_ffi_returns": 23,
+    "injected_point_returns": 1
+  },
+  "prior_session_result_path": "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/hosted_attempt2_53259154927/original/native-session-hosted-attempt1/qualification/RESULT.json",
+  "repository_files": {
+    ".github/workflows/hcsn-workflow-native.yml": {
+      "bytes": 3216,
+      "sha256": "0e8130838432e5c3962026f3b338eef3399d933c23ac359c9bf4ae61a3cd1030"
+    },
+    "research/hcsn/stem_weight_programming_20270101/evidence/HCSN_Weight_Programming_20270101.tar.xz": {
+      "bytes": 107524,
+      "sha256": "1d5ab28192dbdea8555e5a1c81fb50c15c9dffb6fe8fef13b80515684d4d7bac"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/first_run_53255456284/point-native-qualification-53255456284-1.zip": {
+      "bytes": 628124,
+      "sha256": "0a12fcba74981358198566966c60295f77857e49d668c7ecb4bb68ec2679d6ab"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/hosted_attempt2_53259154927/native-session-53259154927-1.zip": {
+      "bytes": 30465,
+      "sha256": "246f379d15863f1126279a63a6d86b93beafec3e5a76da9386c244e489d8a378"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/hosted_attempt2_53259154927/original/native-session-hosted-attempt1/qualification/RESULT.json": {
+      "bytes": 383,
+      "sha256": "078f6f5ebde61550332d6be428bda1a87cef4fc54e9abdd2b7669fe284de7287"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/hosted_attempt2_53259154927/original/native-session-hosted-attempt1/RUN_RESULT.json": {
+      "bytes": 1082,
+      "sha256": "77c32f0b4e3739936e603e66ad4e0fb3fd0e34fcdce95729693909aa60643b2f"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/prepare_hosted.py": {
+      "bytes": 5529,
+      "sha256": "8a807cb605b3b3f7e5bca3136635a0c65121a7a0c79a0e2da459e57d4ecef6cc"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/ROOT_ADMISSION.json": {
+      "bytes": 3942,
+      "sha256": "1018174b19b2067314ef2da28cab594584bc31669c33a7004b5d0546cf8f945d"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/run_session.py": {
+      "bytes": 8460,
+      "sha256": "9250de5e63233de89f79f0c9c555c0a772113264be619a26642cd5de7a4f7199"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/SOURCE_LOCK.json": {
+      "bytes": 4797,
+      "sha256": "aa47fc2d14e3ab1cb65c7a52a10714bdcca96c23c617c85f8742d7a5c2104a00"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/PROTOCOL_ZH.md": {
+      "bytes": 5176,
+      "sha256": "8857e82c0e0aebbe5245d580ff9393d7e773a488107fabab8aaa7d16aa313aae"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/QUALIFICATION_PROTOCOL.json": {
+      "bytes": 5143,
+      "sha256": "92c7a8905b19066eac3f17a6dfb12d884da06e2902c14ec91b7d6b50e9b0c59d"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/QUALIFICATION_ZH.md": {
+      "bytes": 4980,
+      "sha256": "bfc8b3bbcb874542f69acf47508474d7bb9885b8d7c1fb3560b801542b843071"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/qualify_workflow.py": {
+      "bytes": 13664,
+      "sha256": "c14006f79eba6dd50cadf9aa0b8c7255d4720138f90bd29c1ae34f7bd83f8afe"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/run_workflow.py": {
+      "bytes": 12625,
+      "sha256": "9ea8a91aca6685b5662064d0fc74e2dac3dbf24c09d6ddadb15c1faa703760d6"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/SOURCE_FREEZE.json": {
+      "bytes": 1283,
+      "sha256": "f1b625030e8be7a39bd97f6a79893c5971f12b4a4291dc4ec1776d2d259f03ec"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/STATIC_REVIEW.json": {
+      "bytes": 622,
+      "sha256": "c2ef91703cc8b81302811e8b2e96e650ebfaf11dbaf1b2c4a286a93356cd148d"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/workflow_case_support.py": {
+      "bytes": 6443,
+      "sha256": "fc635c6bb7a3331610e6c48273bdb39109b324a70b70d006d1f765fa08d61c72"
+    },
+    "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/WORKFLOW_COMPUTE_BOUND_ZH.md": {
+      "bytes": 7360,
+      "sha256": "4e400c4959c0b136bd458214f03c8b89b6af4547df1d4540adcfe915186713bd"
+    },
+    "research/hcsn/stem_weight_programming_20270101/trace_repair_r2/candidate_attempt1/CANDIDATE.model.json": {
+      "bytes": 1001,
+      "sha256": "5da40d819cb8bbd9f6c68818f4b673bee73263fa3aa98710aef2ae0c0a9daf1c"
+    },
+    "research/hcsn/stem_weight_programming_20270101/trace_repair_r2/candidate_attempt1/PARENT.model.json": {
+      "bytes": 1002,
+      "sha256": "7c6a98def835452c386aa1edec91a5fe6e82d9e9dee20ba5a30abb35e01e471d"
+    },
+    "tools/hcsn/foundation_20261227/__init__.py": {
+      "bytes": 73,
+      "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8"
+    },
+    "tools/hcsn/foundation_20261227/editor.py": {
+      "bytes": 6127,
+      "sha256": "9d8e4e0c3601029d1b7ebdad098ba60ea14daa95dfe55b55a815c64860c3514b"
+    },
+    "tools/hcsn/program_cell_20261231/compiler.py": {
+      "bytes": 4418,
+      "sha256": "e036fc272c68fa2132035682318e7657186ed679fe2778d1a876a820ce08c9ee"
+    },
+    "tools/hcsn/program_cell_20261231/numeric.py": {
+      "bytes": 5191,
+      "sha256": "e3994c2d358685c922520b721c6e8ce4944f5a3501270920898fc8128d87bf52"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_integer.py": {
+      "bytes": 11878,
+      "sha256": "6dd7b318ed520799602ce286494d916d506209282c031fa73947a7e343676c4d"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_point_build.py": {
+      "bytes": 7900,
+      "sha256": "8536d0efe087470a02f72416f39b19e10a18f6d286ede5310abb5efe917d8872"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_point.py": {
+      "bytes": 10088,
+      "sha256": "281a01dd76d65bb7405e0b12f87f74e0f1fc9b2767cb94391d263a08ad0d2aa5"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/objects.py": {
+      "bytes": 4175,
+      "sha256": "44a32ad8ca5be3598c0a99ac83df1df5b8019a085303bb0f6afaa27b33400089"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/policy.py": {
+      "bytes": 12254,
+      "sha256": "f001f73aee087e063902e24d5b499dd90c64b7ebcfc4c983daf7da0bfa794095"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/session.py": {
+      "bytes": 6466,
+      "sha256": "faebaa4c5bc686b86466b977cc7f77f7fdcbb954db2327a4c3684650fc8d0fd5"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/workflow_owner.py": {
+      "bytes": 14513,
+      "sha256": "d98bb03fb24995b6d1749827ce4fc7c463d34ece30c63e2c186a933f31545ee9"
+    }
+  },
+  "legacy_files": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 2748,
+      "sha256": "f39435c9d51c40444ea46713bd57f7c79965d109399cc47097e5ed8e6976dcb2"
+    },
+    "inputs/recovery_child.json": {
+      "bytes": 1001,
+      "sha256": "5da40d819cb8bbd9f6c68818f4b673bee73263fa3aa98710aef2ae0c0a9daf1c"
+    },
+    "inputs/strict_parent.json": {
+      "bytes": 1002,
+      "sha256": "7c6a98def835452c386aa1edec91a5fe6e82d9e9dee20ba5a30abb35e01e471d"
+    },
+    "integer/object_0/build.json": {
+      "bytes": 6676,
+      "sha256": "7493167cfd5a4b476b7628f5651dcfdfe4a39eecca82c87fa6633d1f8244f2c7"
+    },
+    "integer/object_0/program.hepta": {
+      "bytes": 6865,
+      "sha256": "65597fb6e52d37dfbe16bad2fd2a67019903971544c2afe355f86d525d834c0f"
+    },
+    "integer/object_0/program.so": {
+      "bytes": 19240,
+      "sha256": "e70ec6b620ac98eca1483c898592ba3f8c464be75eea0301250f6a6ea750c79d"
+    },
+    "integer/object_0/weights.json": {
+      "bytes": 776,
+      "sha256": "63d53011833bf6a1aeae94078f6a479861e9b768bebe511b2ed3269de64dae0c"
+    },
+    "integer/object_1/build.json": {
+      "bytes": 6676,
+      "sha256": "148eed32b2ac1c723c0b6e5577c656bb10ba1c5dde112632a5546fd3a0e3b222"
+    },
+    "integer/object_1/program.hepta": {
+      "bytes": 6865,
+      "sha256": "9efeaf40bb60b3f445975c051da2beead71dc7cdb60f159781e562418cbd9afe"
+    },
+    "integer/object_1/program.so": {
+      "bytes": 19240,
+      "sha256": "5bd273986ba6fd2ebc24bb3857868d0a0d956f3b527aa908fa78c9fbe436d37e"
+    },
+    "integer/object_1/weights.json": {
+      "bytes": 775,
+      "sha256": "a1beb89dbf2d0acfc0dfa13cc629f6dba55d3ff13b7021dd8bfb2363457118c7"
+    },
+    "qualify_session.py": {
+      "bytes": 11078,
+      "sha256": "1a9c5cc108d1051b260e7da83170735c847f7e08965391bff3b35e97ff2dc749"
+    },
+    "run_session.py": {
+      "bytes": 8460,
+      "sha256": "9250de5e63233de89f79f0c9c555c0a772113264be619a26642cd5de7a4f7199"
+    },
+    "runtime/tools/hcsn/foundation_20261227/__init__.py": {
+      "bytes": 73,
+      "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8"
+    },
+    "runtime/tools/hcsn/foundation_20261227/editor.py": {
+      "bytes": 6127,
+      "sha256": "9d8e4e0c3601029d1b7ebdad098ba60ea14daa95dfe55b55a815c64860c3514b"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/compiler.py": {
+      "bytes": 4418,
+      "sha256": "e036fc272c68fa2132035682318e7657186ed679fe2778d1a876a820ce08c9ee"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/numeric.py": {
+      "bytes": 5191,
+      "sha256": "e3994c2d358685c922520b721c6e8ce4944f5a3501270920898fc8128d87bf52"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/object_tasks/hia_integer.py": {
+      "bytes": 11878,
+      "sha256": "6dd7b318ed520799602ce286494d916d506209282c031fa73947a7e343676c4d"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/object_tasks/hia_point.py": {
+      "bytes": 10088,
+      "sha256": "281a01dd76d65bb7405e0b12f87f74e0f1fc9b2767cb94391d263a08ad0d2aa5"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/object_tasks/hia_point_build.py": {
+      "bytes": 7900,
+      "sha256": "8536d0efe087470a02f72416f39b19e10a18f6d286ede5310abb5efe917d8872"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/object_tasks/objects.py": {
+      "bytes": 4175,
+      "sha256": "44a32ad8ca5be3598c0a99ac83df1df5b8019a085303bb0f6afaa27b33400089"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/object_tasks/policy.py": {
+      "bytes": 12254,
+      "sha256": "f001f73aee087e063902e24d5b499dd90c64b7ebcfc4c983daf7da0bfa794095"
+    },
+    "runtime/tools/hcsn/program_cell_20261231/object_tasks/session.py": {
+      "bytes": 6466,
+      "sha256": "faebaa4c5bc686b86466b977cc7f77f7fdcbb954db2327a4c3684650fc8d0fd5"
+    }
+  },
+  "point_files": {
+    "ADMISSION.json": {
+      "bytes": 2853,
+      "sha256": "70f5eb9a3ce515197ef84915047be4c4192b3f9b38f6a4f723d69e70b79b839c"
+    },
+    "ARTIFACTS.json": {
+      "bytes": 7307,
+      "sha256": "7e52726b849a18884a630348017901fb401520e4ebe817a81ef32ccd94235192"
+    },
+    "BUILD_AFTER.json": {
+      "bytes": 775,
+      "sha256": "6b0b9a28ca0e0cba066d1bceea31fc9202e3b775e56fde8effcd7bd44e991d39"
+    },
+    "BUILD_BEFORE.json": {
+      "bytes": 775,
+      "sha256": "6b0b9a28ca0e0cba066d1bceea31fc9202e3b775e56fde8effcd7bd44e991d39"
+    },
+    "INPUTS_AFTER.json": {
+      "bytes": 2905,
+      "sha256": "a648ac22af491456f8a4d057d66385a78b3b6f9fc83cedb17da09e6a137cf130"
+    },
+    "INPUTS_AFTER_BUILD.json": {
+      "bytes": 2905,
+      "sha256": "a648ac22af491456f8a4d057d66385a78b3b6f9fc83cedb17da09e6a137cf130"
+    },
+    "INPUTS_BEFORE.json": {
+      "bytes": 2905,
+      "sha256": "a648ac22af491456f8a4d057d66385a78b3b6f9fc83cedb17da09e6a137cf130"
+    },
+    "RUN_RESULT.json": {
+      "bytes": 1059,
+      "sha256": "9234d671c012700605031b460858404d08e752574222ad6a4fbfef6f6b1dd8d5"
+    },
+    "build.PROCESS.json": {
+      "bytes": 973,
+      "sha256": "396751b98f0f108ecd9df2815edd735e5b8e433102341e2c60b4e0c9b3e4d90a"
+    },
+    "build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout": {
+      "bytes": 213,
+      "sha256": "337a91901999d0dc232ba6a5dee5fb6ef9f940454d461a7d6a01491303bbd3d8"
+    },
+    "build/ATTEMPT.json": {
+      "bytes": 522,
+      "sha256": "70f6d4d372ed02a1e71aca2840907b865382e0f42679785fb682ebe5d257129c"
+    },
+    "build/COMMANDS.json": {
+      "bytes": 1574,
+      "sha256": "41e6e18ef5ce8637a0803d570298018b2045dea15d854328e9bd4075f47ca617"
+    },
+    "build/binary64_affine.hepta": {
+      "bytes": 35002,
+      "sha256": "c0f554877f0d6acb229963bf36430932620aa115714245c3ecdecc137c8e5460"
+    },
+    "build/binary64_affine.so": {
+      "bytes": 63544,
+      "sha256": "196130bc02985c9e0a95122c3e5ec5c5a010d216ef4e96ef2c477e35bbe78b12"
+    },
+    "build/build.json": {
+      "bytes": 18523,
+      "sha256": "e6f0ef6ea2b6cd4d6773437cf0be73fae1496267f5e70ac33f165f63c6c9ad39"
+    },
+    "build/checked_core.json": {
+      "bytes": 92365,
+      "sha256": "b6d7ff43735adfca8053f4f7f46cb7ff456d10448e97f767c06851fa506582dc"
+    },
+    "qualification.PROCESS.json": {
+      "bytes": 1681,
+      "sha256": "465234845e17d81e66b11c1dc0779d33b9f83b4af7efc5e99ca634f2f21b949b"
+    },
+    "qualification.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification.stdout": {
+      "bytes": 1820,
+      "sha256": "e1c35bd6d9a00610b2c2ed96a95b4865f33a9dd2e121ecb2e0a62d63dd593a76"
+    },
+    "qualification/RESULT.json": {
+      "bytes": 2036,
+      "sha256": "2a763a5f6abdefaa73f120c4d99c81309e2ca4c827137048f845a45b60b0da6f"
+    },
+    "qualification/TRACE.jsonl": {
+      "bytes": 2904886,
+      "sha256": "42e2e00347a5d53ae2a69e058d39c547b9c5a61dea56773cedf6059b03d713b1"
+    }
+  },
+  "runtime_files": {
+    "tools/hcsn/foundation_20261227/__init__.py": {
+      "bytes": 73,
+      "sha256": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8"
+    },
+    "tools/hcsn/foundation_20261227/editor.py": {
+      "bytes": 6127,
+      "sha256": "9d8e4e0c3601029d1b7ebdad098ba60ea14daa95dfe55b55a815c64860c3514b"
+    },
+    "tools/hcsn/program_cell_20261231/compiler.py": {
+      "bytes": 4418,
+      "sha256": "e036fc272c68fa2132035682318e7657186ed679fe2778d1a876a820ce08c9ee"
+    },
+    "tools/hcsn/program_cell_20261231/numeric.py": {
+      "bytes": 5191,
+      "sha256": "e3994c2d358685c922520b721c6e8ce4944f5a3501270920898fc8128d87bf52"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_integer.py": {
+      "bytes": 11878,
+      "sha256": "6dd7b318ed520799602ce286494d916d506209282c031fa73947a7e343676c4d"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_point_build.py": {
+      "bytes": 7900,
+      "sha256": "8536d0efe087470a02f72416f39b19e10a18f6d286ede5310abb5efe917d8872"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/hia_point.py": {
+      "bytes": 10088,
+      "sha256": "281a01dd76d65bb7405e0b12f87f74e0f1fc9b2767cb94391d263a08ad0d2aa5"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/objects.py": {
+      "bytes": 4175,
+      "sha256": "44a32ad8ca5be3598c0a99ac83df1df5b8019a085303bb0f6afaa27b33400089"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/policy.py": {
+      "bytes": 12254,
+      "sha256": "f001f73aee087e063902e24d5b499dd90c64b7ebcfc4c983daf7da0bfa794095"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/session.py": {
+      "bytes": 6466,
+      "sha256": "faebaa4c5bc686b86466b977cc7f77f7fdcbb954db2327a4c3684650fc8d0fd5"
+    },
+    "tools/hcsn/program_cell_20261231/object_tasks/workflow_owner.py": {
+      "bytes": 14513,
+      "sha256": "d98bb03fb24995b6d1749827ce4fc7c463d34ece30c63e2c186a933f31545ee9"
+    }
+  }
+}
