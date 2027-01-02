@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.oof-output-readback-v1-failure.v1",
+  "source_blob": "45e91e413ec77391f3129a9639693b200c3f4069",
+  "source_sha256": "33f0437c5de985772e58c94cdfa9e5d5b11b0255d802f0a878cdcc43c64a4cd8",
+  "source_bytes": 13341,
+  "actual_program_executions": 1,
+  "automatic_retries": 0,
+  "pre_dispatch_aborted_tool_calls": 1,
+  "exit_code": 1,
+  "executor_wall_time_seconds": 0.201778675,
+  "failure_stage": "actual_scope",
+  "exception": "AssertionError: actual_scope",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/288d085a0982/oof-output-independent-readback-v1/readback_oof.py\", line 256, in <module>\n    main()\n  File \"/workspace/scratch/288d085a0982/oof-output-independent-readback-v1/readback_oof.py\", line 122, in main\n    check(\"actual_scope\", all(result[k] == 0 for k in zero) and all(result[k] is False for k in false))\n  File \"/workspace/scratch/288d085a0982/oof-output-independent-readback-v1/readback_oof.py\", line 105, in check\n    raise AssertionError(name)\nAssertionError: actual_scope\n",
+  "diagnosis": {
+    "kind": "reader_metadata_expectation_error",
+    "field": "parameter_word_exact_comparisons",
+    "v1_expected": 0,
+    "actual_reported": 3,
+    "meaning": "fixed beta/a_H/lambda word comparisons; not model calls",
+    "reference": "run_oof_direction.py profile_comparisons loop over BETA, A_H, LAMBDA"
+  },
+  "science_result_invalidated": false,
+  "coefficient_aggregation_entered": false,
+  "unfinished_readback_is_not_success": true,
+  "new_model_calls": 0,
+  "new_inverse_roots": 0,
+  "note": "Execution stopped before the saved-row aggregate loop. The two original science artifacts remain immutable."
+}
