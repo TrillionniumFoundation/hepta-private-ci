@@ -58,6 +58,69 @@ class RealRustfmtTests(unittest.TestCase):
             (call.args[0], call.kwargs["cwd"]) for call in runner.call_args_list
         ]
 
+    def test_external_owner_formats_like_real_cargo_without_touching_neighbors(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        (self.root / "codex-rs/Cargo.toml").write_text(
+            '[workspace]\nmembers=["owner space\'"]\nresolver="2"\n'
+        )
+        config = self.root / "codex-rs/rustfmt.toml"
+        self.write(
+            "Cargo.toml",
+            '[package]\nname="external-module-owner"\nversion="0.1.0"\nedition="2024"\n'
+            '[lib]\npath="lib.rs"\n'
+            "[package.metadata.hepta-format]\n"
+            'external-sources=[{path="../../shared/outer 空白.rs",config="../rustfmt.toml"}]\n',
+        )
+        self.write("lib.rs", '#[path = "../../shared/outer 空白.rs"]\nmod outer;\n')
+        selected = self.root / "shared/outer 空白.rs"
+        selected.parent.mkdir()
+        unformatted = (
+            "pub fn check(text: &[usize]) {\n"
+            "    assert_eq!([text[0], text[1], text[2], text[3], text[4], text[5], text[6]], [1, 2, 3, 4, 5, 6, 7]);\n"
+            "}\n"
+        )
+        neighbor = selected.with_name("unselected.rs")
+        neighbor.write_text("pub fn broken(\n")
+        outputs = []
+        for width in (72, 50):
+            with self.subTest(max_width=width):
+                config.write_text(f'edition="2024"\nmax_width={width}\n')
+                selected.write_text(unformatted)
+                cargo = subprocess.run(
+                    [
+                        "cargo",
+                        "fmt",
+                        "--manifest-path",
+                        str(self.root / "codex-rs/Cargo.toml"),
+                    ],
+                    cwd=self.root / "codex-rs",
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(cargo.returncode, 0, cargo.stdout + cargo.stderr)
+                expected = selected.read_bytes()
+                selected.write_text(unformatted)
+                result = FMT.run_formatter_group(self.group([selected], check=False))
+                self.assertEqual(result.returncode, 0, result.output)
+                self.assertEqual(selected.read_bytes(), expected)
+                checked = subprocess.run(
+                    [
+                        "cargo",
+                        "fmt",
+                        "--manifest-path",
+                        str(self.root / "codex-rs/Cargo.toml"),
+                        "--",
+                        "--check",
+                    ],
+                    cwd=self.root / "codex-rs",
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+                self.assertEqual(neighbor.read_text(), "pub fn broken(\n")
+                outputs.append(expected)
+        self.assertNotEqual(*outputs)
+
     def test_check_batches_quoted_paths_and_leaves_unselected_module_untouched(self):
         first = self.write("lib.rs", "mod unselected;\n\npub fn first() {}\n")
         second = self.write("选中 space'.rs", "pub fn second() {}\n")

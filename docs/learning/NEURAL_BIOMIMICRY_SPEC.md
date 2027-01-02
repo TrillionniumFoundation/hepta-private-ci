@@ -15,8 +15,10 @@ The term “neuron” does not claim biological equivalence. NDU supplies prefer
 ### DecisionCell is the common trainable unit
 
 A Hepta DecisionCell is a logical, stateful decision unit within the existing
-Neuron/Intuition substrate. Laya is its initial trainable backend candidate;
-backend-neutral ports also admit qualified compact/distilled or numerical models.
+Neuron/Intuition substrate. The common lifecycle and typed ports admit the
+existing numerical and temporal kernels, the input-conditioned HCSN stem
+candidate, and qualified learned encoders and heads. Backend selection is scoped
+to a task, state contract and resource envelope and follows matched measurements.
 The stable unit is the decision contract, not the vendor model or Python API.
 A cell is not a biological neuron, top-level module, process, database or complete
 NDU subject. Its purpose is an uncertain semantic decision that can improve from
@@ -154,7 +156,7 @@ in C(K;R^m). Proof: embed such a feedforward network as a finite acyclic subcirc
 and apply the classical nonpolynomial-activation approximation result. If local
 kernels only approximate these operations, use the finite-composition error bound
 below and allocate local tolerances on compact reachable tubes. This is a
-conditional containment argument, not a new theorem about a fixed Laya backend.
+conditional containment argument, not a new theorem about a fixed selected backend.
 
 Trainable biases, input access, independent coefficient freedom and readout are
 substantive premises. A frozen tokenizer/encoder can identify distinct inputs;
@@ -272,9 +274,34 @@ L=L_{task}+\lambda_pL_{prediction}+\lambda_cL_{calibration}
 
 A local three-factor rule is not assumed equivalent to backpropagation. Its cosine agreement, utility effect, stability and retention are measured. Candidates with high agreement but poor causal utility fail. Hyperparameters and replay mixture are immutable manifests and evaluated on future windows.
 
-### Local Laya adaptation and consolidation
+### Backend selection, local adaptation and consolidation
 
-The source-review candidate is NandhaKishorM/laya at
+The shared stem contract comprises input/representation identity, bounded private
+state, typed outputs, parameter identity, update interface and recovery semantics.
+It does not require all families to use one dynamics kernel. Current source
+candidates include the input-conditioned two-state `HCSNStem` in
+[`model.py`](../../tools/hcsn/direct_stem_20261227/upstream/model.py), the sealed
+[`CellKernelV1`](../../codex-rs/hepta-neuron/src/cell_kernel.rs) boundary, and the
+six variants of [`CellMixed`](../../codex-rs/hepta-neuron/src/cell_mixed.rs):
+Sparse, Temporal, TemporalV2, Program, PhaseBelief and PhasePairProgram.
+
+Use the HCSN stem as a candidate for shared continuous state, a local Pair kernel
+where joint uncertainty matters, and explicit persistent fact/program memory
+where a decaying state would discard required information. Semantic encoders,
+value heads and action heads retain their own typed contracts. A kernel's
+existence, numerical agreement or shadow clone does not establish a composed
+production consumer. The existing Cell owner remains responsible for journals,
+cohort versions, exact retry, state compatibility and current admission.
+
+Compare each proposed stem with the existing deterministic/frozen baseline and
+at least one appropriate learned temporal or semantic baseline under the same
+total parameter, inference, update, evaluation and recovery budget. Freeze the
+development/confirmation split before comparison. Measure task utility, protected
+retention, calibration, latency and failure recovery at the organ port. Retain
+different kernels when they solve different observable needs; any split or merge
+must justify its full cost through the existing experiment and artifact owners.
+
+The retained semantic comparison is NandhaKishorM/laya at
 `c7527708f9f5220c669d8aa385077cd28d04708a`. Its `DecisionModel` exposes an encoder,
 typed head, scorer and act head; `Agent.system_one` is a no-gradient inference
 entry. Local training must use the underlying tensor model rather than returned
@@ -296,7 +323,7 @@ at the correlated episode and source-group level.
 Three-factor eligibility updates remain a candidate mechanism for bounded local
 heads. They are not the exact gradient of a full Transformer. Measure alignment
 with a bounded gradient oracle, organ utility and retention before use. Larger
-Laya updates use conventional local tensor training through learning.operator;
+tensor-backend updates use conventional local tensor training through learning.operator;
 learning.plasticity bounds candidate parameter groups and structural proposals.
 NDU's stochastic Z is not a weight gradient. Selection remains outside the trainer.
 
@@ -490,7 +517,7 @@ active concurrency and workload fixed, then vary concurrency separately. These
 are experiment points, not demonstrated capacity or new runtime limits. Record
 p50/p95/p99 end-to-end latency, queue age, rejected work, GPU/RSS peaks, adapter
 miss cost, storage growth and crash-recovery time. Existing sparse-tick latency
-targets do not include an unmeasured full Laya inference/training invocation.
+targets do not include an unmeasured full encoder or training invocation.
 
 ## 8. Failure detection, fallback and rollback
 

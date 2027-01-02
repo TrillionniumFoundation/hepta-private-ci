@@ -18,6 +18,13 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
+try:
+    from scripts.format_rust_owners import ExternalRustOwners
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from format_rust_owners import ExternalRustOwners
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -281,7 +288,11 @@ def changed_paths(base: str | None = None) -> list[str]:
 
 
 def rust_file_command(
-    path: str, *, check: bool, editions: dict[Path, str] | None = None
+    path: str,
+    *,
+    check: bool,
+    editions: dict[Path, str] | None = None,
+    external_owners: ExternalRustOwners | None = None,
 ) -> Command:
     manifest = next(
         (
@@ -291,6 +302,15 @@ def rust_file_command(
         ),
         None,
     )
+    source = (REPO_ROOT / path).resolve()
+    if not source.is_relative_to(REPO_ROOT.resolve()):
+        raise ValueError("Rust formatting source escapes repository")
+    external = None
+    if manifest is None:
+        lookup = external_owners or ExternalRustOwners(REPO_ROOT, tomllib)
+        external = lookup.get(REPO_ROOT / path)
+        if external is not None:
+            manifest = external.manifest
     edition = "2021"
     if manifest is not None and editions is not None and manifest in editions:
         edition = editions[manifest]
@@ -355,9 +375,8 @@ def rust_file_command(
     ]
     if check:
         args.append("--check")
-    source = (REPO_ROOT / path).resolve()
-    if not source.is_relative_to(REPO_ROOT.resolve()):
-        raise ValueError("Rust formatting source escapes repository")
+    if external is not None:
+        args.extend(("--config-path", str(external.config)))
     # rustup selects a pinned toolchain from the process working directory,
     # not the filename passed to rustfmt. Preserve the owning crate's context.
     directory = manifest.parent if manifest is not None else source.parent
@@ -1192,11 +1211,17 @@ def scoped_formatter_groups(
     if rust:
         # Share edition discovery within this batch; the next call rereads edits.
         editions: dict[Path, str] = {}
+        external_owners = ExternalRustOwners(REPO_ROOT, tomllib)
         groups.append(
             FormatterGroup(
                 "Rust",
                 tuple(
-                    rust_file_command(path, check=check, editions=editions)
+                    rust_file_command(
+                        path,
+                        check=check,
+                        editions=editions,
+                        external_owners=external_owners,
+                    )
                     for path in rust
                 ),
             )

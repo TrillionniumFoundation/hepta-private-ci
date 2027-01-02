@@ -9,6 +9,13 @@ publish = false
 path = "src/lib.rs"
 doctest = false
 
+# Cargo rustfmt reaches this module through src/owned_allocator_object_tests.rs.
+# Paths are relative to this manifest; include! build inputs are not registered.
+[package.metadata.hepta-format]
+external-sources = [
+    { path = "../../../hia/cargo_owned_object.rs", config = "../../rustfmt.toml" },
+]
+
 [lints]
 workspace = true
 

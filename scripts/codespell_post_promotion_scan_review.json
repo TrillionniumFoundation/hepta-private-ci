@@ -1,0 +1,2103 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-post-promotion-scan-review",
+  "review_date": "2027-01-02",
+  "review_timezone": "America/New_York",
+  "source_commit": "a00d6ccac64392981b923c060523df9af38d554d",
+  "scanner_version": "2.4.3",
+  "prior_review_sha256": {
+    "scripts/codespell_current_scan_review.json": "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a",
+    "scripts/codespell_current_scan_supplement.json": "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565",
+    "scripts/codespell_integration_scan_review.json": "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed",
+    "scripts/codespell_main_sync_scan_review.json": "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81",
+    "scripts/codespell_main_continuation_review.json": "3a21fe7404b12bba54ef82ef115d61d27c48484d1cf70bbf68e5288dcd5e1626",
+    "scripts/codespell_fixed_source_capsule_review.json": "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
+  },
+  "review_method": "The original CI output contains 224 historical findings and 1255 current findings. The six existing current reviews account for exactly 875 occurrences, with none missing or stale. A pinned scanner replay of the 21 exact later source files reproduces the remaining 380 occurrences at 367 coordinates and the single additional encoding fallback. Each source was read for lexical context and bound to its original bytes. This review certifies only those source identities and diagnostics; it does not execute scientific source, recreate missing evidence, change scanner configuration or certify a new whole repository scan.",
+  "configuration": {
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff"
+  },
+  "entries": [
+    {
+      "path": "research/cell_system_review_20261231/fee_act_native_actions_r1_review/SOURCE_TRANSPORT_R1.json",
+      "blob": "e12bedb52b518cb206f7fcac27faf185f99dcb63",
+      "source_bytes": 1889900,
+      "source_sha256": "c1f2a1404eb8b1aff7a8f321a98add6f8b317b20d3626dea432ac22197c8d8c6",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded source archive. The captured bytes and the declared archive identity were checked; the archive is retained without running its source.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "13f596a5ecb582ac25c9f1e64b9ebb1cd8ab391c78e5a97c4a7d24ce2f737e8e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "19fc14ca978c68047a52246a15d8da4dc14af26e5e97c06acb3491940c00780b",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "1a1ba2ec39ed809432bbf56c8c9fbfff8d37d740e7017c8edf8519ce00ea4365",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "26b76b136b435472631527d0a50a10d303e5ff0af676d9f98ed758d1da53d866",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "343a28d225e4d08ddadf14ff4625da3178e7eceb7fa10d12643e58f66d7f8f6e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "976bc5688a0871d2f3d99b683fa64f357d5213283d80659eb0bc0c8a1b2211be",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "9b3a0ad30f8404287c407d023e4c534c2ed812a7dca7d52e1e3f26ecfa60b314",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c02bce85c9bf6cf4e39b93bb04e4dc733a4dfa2325b0de76d4dda8b8dd0c1bfa",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_act_native_actions_r2_review/COMPLETE_SOURCE_TRANSPORT_R2.json",
+      "blob": "f18e613a4437e166f7c1bef5978d10125f720cc4",
+      "source_bytes": 2033261,
+      "source_sha256": "1dae97520610b49a732abf2c2a511a7e36a4063a2616594dcba0b88132682d17",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded complete source archive. The retained carrier and decoded archive identity were checked without executing the source.",
+      "diagnostics": [
+        {
+          "line": 146,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "13f596a5ecb582ac25c9f1e64b9ebb1cd8ab391c78e5a97c4a7d24ce2f737e8e",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "19fc14ca978c68047a52246a15d8da4dc14af26e5e97c06acb3491940c00780b",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "1a1ba2ec39ed809432bbf56c8c9fbfff8d37d740e7017c8edf8519ce00ea4365",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "26b76b136b435472631527d0a50a10d303e5ff0af676d9f98ed758d1da53d866",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "343a28d225e4d08ddadf14ff4625da3178e7eceb7fa10d12643e58f66d7f8f6e",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "976bc5688a0871d2f3d99b683fa64f357d5213283d80659eb0bc0c8a1b2211be",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "9b3a0ad30f8404287c407d023e4c534c2ed812a7dca7d52e1e3f26ecfa60b314",
+          "count": 1
+        },
+        {
+          "line": 146,
+          "diagnostic_sha256": "c02bce85c9bf6cf4e39b93bb04e4dc733a4dfa2325b0de76d4dda8b8dd0c1bfa",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_aware_act_wide_r1_math_r2/PUBLIC_DELIVERY_TRANSPORT_R2.json",
+      "blob": "97cb6931bad59dc4b5c5da5fb465d08279aa902b",
+      "source_bytes": 1664391,
+      "source_sha256": "9b2e85785c2043bbcb31092af2c54e48d7a0ffe29ac42f1c4d618779e023db68",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded public delivery archive. The carrier and decoded archive identity are retained; no scientific result is inferred from this lexical review.",
+      "diagnostics": [
+        {
+          "line": 38,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "13f596a5ecb582ac25c9f1e64b9ebb1cd8ab391c78e5a97c4a7d24ce2f737e8e",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "19fc14ca978c68047a52246a15d8da4dc14af26e5e97c06acb3491940c00780b",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "1a1ba2ec39ed809432bbf56c8c9fbfff8d37d740e7017c8edf8519ce00ea4365",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "26b76b136b435472631527d0a50a10d303e5ff0af676d9f98ed758d1da53d866",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "343a28d225e4d08ddadf14ff4625da3178e7eceb7fa10d12643e58f66d7f8f6e",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "976bc5688a0871d2f3d99b683fa64f357d5213283d80659eb0bc0c8a1b2211be",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "9b3a0ad30f8404287c407d023e4c534c2ed812a7dca7d52e1e3f26ecfa60b314",
+          "count": 1
+        },
+        {
+          "line": 38,
+          "diagnostic_sha256": "c02bce85c9bf6cf4e39b93bb04e4dc733a4dfa2325b0de76d4dda8b8dd0c1bfa",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/PUBLIC_OUTPUTS_TRANSPORT_R0.json",
+      "blob": "92d8c72464a45538773c6236feace43750df4988",
+      "source_bytes": 1755328,
+      "source_sha256": "ca20bc244ea4e2f284495fa880f467df1d7adf1063769371455be93e44f087cb",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded public output archive. The original carrier and archive identity were checked and remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 9,
+          "diagnostic_sha256": "8037804cdd8d5593000839906de3c2ea45bb8be8757fc70cd4f3b95de17492a0",
+          "count": 1
+        },
+        {
+          "line": 9,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "7baf59183730d2a37f02d223c62f3c608a1f9b1e73b961eb5f7984182021d6d6",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "b7012fbbe8e8be9849241df3a0eaa95b954564e6a6e0f4dc459c85c621950c18",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "d0bf1c888c1d858225f4c8d82ef1818feec6c90b0e5b0ae8e29454208c96ae5f",
+          "count": 1
+        },
+        {
+          "line": 33,
+          "diagnostic_sha256": "f056c53f5eed0754fae4218a7581e3b27233cc0cdb6886ea257df70729e1c664",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "01c5e1bc57efb8f5b3c7f9c241d30e194e19c89d0141380a9b2649e9a4361f83",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "4cba72d94cdf811fb8f971361d8f97ce40d2a6b4374de776c954632055ab6a64",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "652cf8293b19dd569b1d0285483ba965c713a4aab03b237dbe3c7b92e9e2bd8a",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "993179bc8778ac362b8a8d136eda58dbad4460cfb90fc70da16860996d08f68d",
+          "count": 2
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 45,
+          "diagnostic_sha256": "de1af272c6754c48a966bb625a6e09796f3686f9b565b2eb5547335f901fb734",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/SOURCE_PACKET_R0.json",
+      "blob": "12d423c318c83b69f613f5f00b24a50a2101d7a9",
+      "source_bytes": 81331,
+      "source_sha256": "e8506dcdb3f5b0237be7e9d87d0795b801305ed482440563033cd46b1365123d",
+      "review_basis": "program identifier",
+      "review_note": "The three findings name the original saved outer record inside the embedded review source. They match the separately retained review_saved.py source; the record name and source bytes remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 17,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/fee_risk_saved_independent_r0/source/review_saved.py",
+      "blob": "64caa786358018000569619549cae37b0d7f0904",
+      "source_bytes": 33332,
+      "source_sha256": "6c48434825d90cec539e94524d5b0e362cfca87057a004f83c8c152179958939",
+      "review_basis": "program identifier",
+      "review_note": "The three findings at lines 206 and 208 name the original saved outer record, paired with the control record. The executable source and its embedded copy remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 206,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 208,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/SOURCE_PACKET_R1.original.json",
+      "blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+      "source_bytes": 437863,
+      "source_sha256": "1a6131afd70c990d3ccbde84c16b2c078415f9ce6d8ae6736b345c78d33cfa38",
+      "review_basis": "encoded source payload",
+      "review_note": "The finding is in the encoded retained binary payload of the original source packet. The packet and declared binary identity remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 270,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_causal_forecast_r2/actual_native_r0/SCIENTIFIC_CAPTURE_TRANSPORT_R0.json",
+      "blob": "83ae43269a7e09e5062e12959fde70ddafc1e969",
+      "source_bytes": 1004139,
+      "source_sha256": "794fb227d2508ba30e96d1364de05191fcab87da31d2a8ddba7d9bfcb6ed1a00",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded scientific capture archive. The retained byte carrier and archive identity were checked; no new scientific execution was performed.",
+      "diagnostics": [
+        {
+          "line": 12,
+          "diagnostic_sha256": "00e5114a02b7523a86403b988546f485c75040389a8e72caf090234ea3e330e2",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 2
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "2577604b3aacad6be5c93445e2ac1031d73f858a15861f2b8ab132952877a3e0",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "56df5e0f149fdc9656ba47c0dd35b8d9c470f87799f5ef8bab78b0007b15d3f6",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "587f207b3d3096cace4ea6e09bc52f6e0c91fc34bb7bf3938df772e5d1a1d355",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "656c63b8b7d57ea866abd3af148775f3540ee6fec143cff41fb82d938d89c803",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "6a5216e197c75ce9f82fe757f8239ea27d38d07194c9594a59244e6a082f7dd9",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "6beb821c77617577b4ad18a67be7a6d914063122ccf87cb0eb27f5e5488ff520",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "6dee06945fa513fe6fd638854f1604c3605ecf112c971e6571bf003ddbc1acbc",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 2
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "c73fb826b46df9f550c91125d6149a65abcb78ddd5407c8514701cb6e122eb8d",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "cf3ea64088d4d339c723573572137357a32d87e42bddd362f60ce68eebe83699",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "e2d0d34d0e55486d2a0296024b1c72987a83ce6292f7df0d2e97a54a52853506",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "e3abd296ded0c7d75e8c43c34bd9d05c535180afd80bfaa26c2e72c34e37e4d9",
+          "count": 1
+        },
+        {
+          "line": 12,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/retention_native_r0/COMPLETE_RECORDS_TRANSPORT_R0.json",
+      "blob": "f3e108fc33f0e2c6f48246fbf4a1194c69c83685",
+      "source_bytes": 773491,
+      "source_sha256": "74ed9fe2dbd6de294830401d56dbe305ca866383314033234c03af28b9f2399d",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded complete records archive. The carrier and declared archive identity were checked without changing the captured records.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "215c22be3fbf4e3a12b59cf9af80944236a22eb6712e3e87f98d285252c88844",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "2b4de469f007e71e5c233c2e66b29f3e6ae99cfb09957823743f70d30d4d96ea",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "4644f6bdcc4e6f188eccf760a0140db4c2a1c5e90e5e9039d0c0702ca7da3326",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "4c82da94416d0e4acd6d6cd64ab6b9fd3626fc51f1d58edad0e6edfdefa2faba",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "76cb3324b35ecc4bcdb617e41bf3abf1dce46498e159a4c858055f4f63e1538c",
+          "count": 2
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "b7ba3bc5de2e405a56711977613eaa549262d718ad6dfef4463addab3f7d0f03",
+          "count": 2
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/retention_projection_r0/PUBLIC_INPUTS_AND_RECORDS_TRANSPORT_R0.json",
+      "blob": "351c1d82de66fd0702f6fb1d46c5c607b9660cae",
+      "source_bytes": 583891,
+      "source_sha256": "881168daeaade7ec5cb396e2988d64681dcf0f792d58f3ec503947de6b8a1608",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded public input and records archive. The original carrier and decoded identity were checked and remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "06f2bcca4b0a966010e46e9ecc702da3f91fb04a3e61ab23e1a090dc1eab22f2",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "1a1ba211b2871f4e9a72a76844a043810686c4e8809065f2212f33cc82d3b808",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "1a8850869add6a572a6f8ec2e6e4cf87eba86178b623fb8891062bb08fb31604",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "afbc138cf308bd45d3f2d897ece60f9fc83f48d5c2f8a5627949fe3ad37ae7a9",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/SOURCE_CONSTRUCTION_R0.json",
+      "blob": "47c0c44e341dcb54858ef8da4ee79981986d4189",
+      "source_bytes": 198607,
+      "source_sha256": "a131e590e79f8463f6a27bad333e2a12fd13d50fc24517556f7ee97ca64dc701",
+      "review_basis": "program identifier",
+      "review_note": "The finding names the division counter in the embedded source construction. It matches the counter used in the separately retained source generator.",
+      "diagnostics": [
+        {
+          "line": 4803,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/risk_boundary_r0/source/generate_hia.py",
+      "blob": "695507d8a5c79d4cb3b4fb4156c1dec64a0e03c0",
+      "source_bytes": 17715,
+      "source_sha256": "8df5096457d352a03388d2d86c5cdc9734e13a2aaf2ce079d9c876b28a1c9b44",
+      "review_basis": "program identifier",
+      "review_note": "The four findings at lines 137, 139 and 140 name the division counter, alongside the multiplication counter. These are source identifiers; no operation or spelling in the frozen source is changed.",
+      "diagnostics": [
+        {
+          "line": 137,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 139,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 2
+        },
+        {
+          "line": 140,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/cell_system_review_20261231/temporal_secant_hia_q61_r1/proof/check_finite_edit.py",
+      "blob": "d89a3353c6fba4d5eb281cfb5e1aab916a73a1e3",
+      "source_bytes": 5399,
+      "source_sha256": "8b32aa79202f2ff8e7f4edb19be7afb64fbab460df2f06d91bee2d63d8025373",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The five findings at lines 46, 58, 63 and 67 name the bound for the u parameter, alongside the bound for the t parameter. The proof source and its notation are retained.",
+      "diagnostics": [
+        {
+          "line": 46,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 58,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 2
+        },
+        {
+          "line": 63,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 67,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md",
+      "blob": "4d5db0c131ba5705b833ba5d97bd5f088ca49457",
+      "source_bytes": 8222,
+      "source_sha256": "7b15ff82e882b21dbdb4d468de8bd70a74168f26908e1fa06fbe9c8020ba19a5",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The single finding at line 41 is part of the published author address in the cited paper. The cited address is retained exactly.",
+      "diagnostics": [
+        {
+          "line": 41,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
+      "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+      "source_bytes": 7881,
+      "source_sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
+      "review_basis": "frozen execution source comment",
+      "review_note": "The single finding at line 111 is an existing spelling in the captured evidence collector comment. Its exact source bytes are preserved with the execution record; this exception does not cover other prose or future edits.",
+      "diagnostics": [
+        {
+          "line": 111,
+          "diagnostic_sha256": "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/gamma_history_control_v1/actual_rog_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+      "source_bytes": 2299215,
+      "source_sha256": "eb80efe08ac0f818dbd1c23f342abdb43999aac96d15c03139edc15a9090c0ea",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded ZIP carrier. All 27 chunks were joined in order and checked against the declared 1718746 byte archive identity; the captured carrier remains unchanged.",
+      "diagnostics": [
+        {
+          "line": 29,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "0e76cf62883b9692fbdc107124e05720d880b717aed48ec051dff0efbbc3b3cc",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "4a7a500854887c4473ad3a67d33910ec5cfa0a8d7bdcf2e04407d6eee21effcf",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "e24c6599de9f3341e073a19c3d9bece6a56e285cbfce6d9ebfe328d9e0303ea7",
+          "count": 1
+        },
+        {
+          "line": 50,
+          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
+          "count": 1
+        },
+        {
+          "line": 64,
+          "diagnostic_sha256": "a9c66806b45b85bc7881d79d810e44b2ecf0badcd2a5fbee15405fb6b390e2b4",
+          "count": 1
+        },
+        {
+          "line": 64,
+          "diagnostic_sha256": "bc1a2e3a4a7ea6258c5bad9550fe7349cda6e2ac14f04aedb9284fcc2105f2bc",
+          "count": 1
+        },
+        {
+          "line": 71,
+          "diagnostic_sha256": "1136fdee98a565ef83fb25af2379038000e89099007eabcea37c534aa7817237",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "4d174e47ba51ca3eebc67f4c1f445ce066d607b4cfeb17abd6819adc410203cb",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "d13b602f26c2172e174da0ac842bd5c972f3e8e4e70a9c0d5c3dc2b6df4be18d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "570ad7c411bee44ab13fe06b5a68de9ab3915d9a452ceb3a91cbe334e7135e3d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "daaca6894569a03e3f8d1a91d37b2bf80644225ddb3b5c6bacf05c2e1b8d6851",
+          "count": 1
+        },
+        {
+          "line": 92,
+          "diagnostic_sha256": "2c81bdf07150d1f365de96db061a542b6c7b6aebc3580b1c46b480133e284a43",
+          "count": 1
+        },
+        {
+          "line": 99,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 106,
+          "diagnostic_sha256": "fa288876268b34ef2993d063a5c5311a43db4f5a1704752a814b7dea90a49f3f",
+          "count": 1
+        },
+        {
+          "line": 113,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 2
+        },
+        {
+          "line": 113,
+          "diagnostic_sha256": "564eaf3890d466e5a6119292178272408ac9c6449a4b2d00a09374545fe896f8",
+          "count": 1
+        },
+        {
+          "line": 120,
+          "diagnostic_sha256": "43e3d0b4d0f7b3a87f2614a42c70d1df8143c87469c78d1db258aa3e6f963199",
+          "count": 1
+        },
+        {
+          "line": 120,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 127,
+          "diagnostic_sha256": "8f42715c689d7a7281f8a7a6fe182f3eb92db31aceb74440074ed7210580acaa",
+          "count": 1
+        },
+        {
+          "line": 127,
+          "diagnostic_sha256": "b2f4aac7c52cf4704c68d4155259464c3349e3a22aac0195de897d60d4a6419b",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "0153ce12a0f498aaa50d6350451365d60b48142c10f49be6af40562d262d0955",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "527f28268b4700e38154f139d0f7aac3e57a9cf119c091cceee1f1599b360df7",
+          "count": 1
+        },
+        {
+          "line": 148,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 148,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 155,
+          "diagnostic_sha256": "dafce97d8c91410e49c71f6112d51008304d6ae6dbaf593eae5c2c90e71b785d",
+          "count": 1
+        },
+        {
+          "line": 169,
+          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+          "count": 1
+        },
+        {
+          "line": 169,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 190,
+          "diagnostic_sha256": "7d7e8f17f0dddac287ff8257cb34027462995f864093f4f73bda9938c449186b",
+          "count": 1
+        },
+        {
+          "line": 197,
+          "diagnostic_sha256": "17e91a47a8df6bd313be889c8cc5a1610366667b32b521029940ad902494c3a2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_owner_window_python23_actual_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
+      "source_bytes": 1108818,
+      "source_sha256": "b54f1751aee31c142f74ba330450b5b81a0c388742a05e642c8db37d391eabe0",
+      "review_basis": "encoded source payload",
+      "review_note": "The findings are in the encoded ZIP carrier. All 13 chunks were joined in order and checked against the declared 829520 byte archive identity; the captured carrier remains unchanged.",
+      "diagnostics": [
+        {
+          "line": 17,
+          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
+          "count": 1
+        },
+        {
+          "line": 17,
+          "diagnostic_sha256": "e84aaffb0dc7dffd26d5f743440890020d349590836a70df27934e0b20dd4687",
+          "count": 1
+        },
+        {
+          "line": 23,
+          "diagnostic_sha256": "44d154aefc800d57324bd4e715cf3b9dc0c4487fd7bc7b7a8580c894255b44d9",
+          "count": 1
+        },
+        {
+          "line": 23,
+          "diagnostic_sha256": "acf0f864b92496975875596c243ee689f437f2484a2f0955db6c740a5cdcd442",
+          "count": 1
+        },
+        {
+          "line": 29,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "2d4ec9af34fff435991e469086dbc2cbd796512b812a0898b57ce74b8138d325",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "5f42951550dea518753bb8d1a5cdca8acf860501fbc0d0d70ff93b21087c2aa9",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "bc18fbe4155ea0d03f7c6177e8124ddf6a664e4ecbdda78d437d3e6883b199a4",
+          "count": 1
+        },
+        {
+          "line": 53,
+          "diagnostic_sha256": "a7f7c87f4160ccf3845e22de9e0eba95ff96381d66b56f5e149350198f5c703e",
+          "count": 1
+        },
+        {
+          "line": 59,
+          "diagnostic_sha256": "8db92b45d19ddb8825ac25e320f3e2a45b90c8bb0268d3319506ea1fbdcf7ba5",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101/README_ZH.md",
+      "blob": "b5ce3a8126f51c172459f61c6e5e1992e7f15d1a",
+      "source_bytes": 17502,
+      "source_sha256": "f569c3727955d2ef9143438fd30f450012db1cfaa3e17b64d32cfc71ffb9e94c",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The single finding at line 144 is part of the published author address in the cited paper. The cited address is retained exactly.",
+      "diagnostics": [
+        {
+          "line": 144,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part02",
+      "blob": "8138afde21ac5f48606859338f29a93ba14dda98",
+      "source_bytes": 2819537,
+      "source_sha256": "2720365fa0f52b6127b03dba2eda11ca487bc21578ad20247a95632316eb3154",
+      "review_basis": "preserved binary evidence",
+      "review_note": "This file is an original compressed archive part, not prose. Its 2819537 bytes and SHA256 2720365fa0f52b6127b03dba2eda11ca487bc21578ad20247a95632316eb3154 match the corresponding original export index record. The exact 212 findings and one encoding fallback are bound only to this part.",
+      "diagnostics": [
+        {
+          "line": 13,
+          "diagnostic_sha256": "da53d9bae4e7d0b48e80831934d1772b299d58edfa0635ae732bc7dcc3645eac",
+          "count": 1
+        },
+        {
+          "line": 72,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 286,
+          "diagnostic_sha256": "38386f2359fd7ed8518cd0dc630944f872df0caab4b1e7a7a7e7dbc90cb6e25d",
+          "count": 1
+        },
+        {
+          "line": 368,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 444,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 637,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 716,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 746,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 833,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 971,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 997,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 999,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 1007,
+          "diagnostic_sha256": "bc503cb865d9999b98fc8eae15fa6b4dcfc260081198cd7f9210105679f03787",
+          "count": 1
+        },
+        {
+          "line": 1144,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 1352,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 1408,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 1478,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 1536,
+          "diagnostic_sha256": "08f2eaceac822ad092a6230676ee2c8fd3da0474164f22fd596053dcc3a8c4fb",
+          "count": 1
+        },
+        {
+          "line": 1537,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 1812,
+          "diagnostic_sha256": "c2564ae2823142069cd9444714749b96ea29e3ac273999c50187c790d26e1a7f",
+          "count": 1
+        },
+        {
+          "line": 1815,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 1854,
+          "diagnostic_sha256": "2c81bdf07150d1f365de96db061a542b6c7b6aebc3580b1c46b480133e284a43",
+          "count": 1
+        },
+        {
+          "line": 1889,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 1917,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 1920,
+          "diagnostic_sha256": "69a750ca2f61c3e9fb561464246179aa8ebaeb22a88b5ca599c37b97c7c11257",
+          "count": 1
+        },
+        {
+          "line": 2142,
+          "diagnostic_sha256": "a19a744dfe97d71c8be7abbbba9366edd0d6fec7bdbea0c11aefced4251b8149",
+          "count": 1
+        },
+        {
+          "line": 2343,
+          "diagnostic_sha256": "34bc02a55aa3b9f8a1eba2b2ba0a0681c03c839f6399b25c0e298ffc8144d5d1",
+          "count": 1
+        },
+        {
+          "line": 2384,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 2417,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 2551,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 2653,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 2677,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 2832,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 2878,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 2903,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 2942,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 2949,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 2974,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 3037,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 3110,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 3168,
+          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+          "count": 1
+        },
+        {
+          "line": 3186,
+          "diagnostic_sha256": "a5eac6a2433683ec0fac39b17f0248b8156e7bc1355d55ca482ca04c73408df1",
+          "count": 1
+        },
+        {
+          "line": 3296,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 3378,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 3742,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 4096,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 4282,
+          "diagnostic_sha256": "b4ec034bd766464b3f3d7fe61e045cc7adcfcfc666956568b496c0771da7b442",
+          "count": 1
+        },
+        {
+          "line": 4330,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 4456,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 4502,
+          "diagnostic_sha256": "51065b1e706a7ede4e386a1bcb1dcc02b96780110e3efb05080b03998ac64b77",
+          "count": 1
+        },
+        {
+          "line": 4519,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 4640,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 4695,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 4867,
+          "diagnostic_sha256": "3e1ecd441e453a3aaade7b8d5d23a11743877f936c6816d36bbb8509cce0f0ad",
+          "count": 1
+        },
+        {
+          "line": 4885,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 4987,
+          "diagnostic_sha256": "8ea6dae748e6679128cd65872f91c234e0e200921e7c03284b530f1957b4c974",
+          "count": 1
+        },
+        {
+          "line": 5077,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 5143,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 5322,
+          "diagnostic_sha256": "9c68a06790d03ea0490303573592c425eb191b3a460683274f27a8d5efd67ab0",
+          "count": 1
+        },
+        {
+          "line": 5481,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 5566,
+          "diagnostic_sha256": "e413856ce14bf9598bd548d0947981edf5ce61f6983a074ac448d4fdd2749252",
+          "count": 1
+        },
+        {
+          "line": 5602,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 5659,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 5843,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 5871,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 6023,
+          "diagnostic_sha256": "b80fc9a55bf3fe3698b100e53321463b9d2ce515ed0b14f303fbb121a6ac5af8",
+          "count": 1
+        },
+        {
+          "line": 6197,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 6323,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 6456,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 6565,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 6828,
+          "diagnostic_sha256": "65b3345800b0431dc90c41f2a4c5b40a7c0366ab0950243e4975a6f6ee7e1948",
+          "count": 1
+        },
+        {
+          "line": 6878,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 6966,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 7155,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 7182,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 7199,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 7394,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 7428,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 7659,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 7671,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 7671,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 7767,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 7773,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 7834,
+          "diagnostic_sha256": "456cff713d632407e3e4431e7380d307b42f48b08db3d7e1ded38a7657b6c165",
+          "count": 1
+        },
+        {
+          "line": 7843,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 7979,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 8023,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 8025,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 8140,
+          "diagnostic_sha256": "e2fa237155a5222fdc908d49b4d5881947000fd31d41daf5e6faff82b036c101",
+          "count": 1
+        },
+        {
+          "line": 8210,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 8216,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 8263,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 8271,
+          "diagnostic_sha256": "3a008db906affb98779a453bff7b83687b5f319309f67c34f1edc474608a1f5c",
+          "count": 1
+        },
+        {
+          "line": 8384,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 8550,
+          "diagnostic_sha256": "592dc2d0a6a3ffa5b55767665fdc79d629b35669f00bb0d9aa551ae9b582e534",
+          "count": 1
+        },
+        {
+          "line": 8967,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 9084,
+          "diagnostic_sha256": "dcf62e255bebec825a2b5019672388a5272e03c933bbb0fea87a8ef2c639b1f9",
+          "count": 1
+        },
+        {
+          "line": 9101,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 9189,
+          "diagnostic_sha256": "6b39571fd0c0d26352971f3b1a0877c22ca730895e53dc52e0905a187961aa98",
+          "count": 1
+        },
+        {
+          "line": 9616,
+          "diagnostic_sha256": "ac664fd8aff3032a4b28569829bcc403edcdcaf0851cc0c518d3411cbe9ba1a8",
+          "count": 1
+        },
+        {
+          "line": 9622,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 9666,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 9742,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 9776,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 9787,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 9788,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 9811,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 10019,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 10138,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 10203,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 10238,
+          "diagnostic_sha256": "9278cc4afc8be42246fc66de2de9331e28f6bc9b0d5da280119e999efcc6f9f7",
+          "count": 1
+        },
+        {
+          "line": 10617,
+          "diagnostic_sha256": "c15fabf71153484129fb80226b34e4cec9239619093d979252a0e159479bf2fd",
+          "count": 1
+        },
+        {
+          "line": 10714,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 10780,
+          "diagnostic_sha256": "8f9a3ce263b087b54fc20a742bfb9c484e639112f4971ae39be38fe11ce058b9",
+          "count": 1
+        },
+        {
+          "line": 10876,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 10931,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 11137,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 11254,
+          "diagnostic_sha256": "d8989e964008d60d7811ad5791edb7b6d5e9e0209adc5a49016c43102d4dde15",
+          "count": 1
+        },
+        {
+          "line": 11276,
+          "diagnostic_sha256": "c653c4f34ffe831f9b99356f9f18292ef86d7b0494e302af7f5ef443736c466f",
+          "count": 1
+        },
+        {
+          "line": 11283,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 11329,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 11765,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 11827,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 11847,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 11922,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 12049,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 12076,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 12122,
+          "diagnostic_sha256": "5217db49bcf76ecceeb5e5d9218c4dd0da47066ffdb86b298df4f3b925174689",
+          "count": 1
+        },
+        {
+          "line": 12539,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 12706,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 12770,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 12822,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 12994,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 13085,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 13173,
+          "diagnostic_sha256": "278b0227ae3879bdc3cc1fa44c9ecc20e6a30a2ae82d7b8196d3b6c04ffad85a",
+          "count": 1
+        },
+        {
+          "line": 13236,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 13274,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 13326,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 13408,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 13517,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 13554,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 13599,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 13625,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 13655,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 13687,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 13774,
+          "diagnostic_sha256": "25111911184584a53dc6caaffb9ef6ba2015a880f5d1767e557e5d3e93acd39b",
+          "count": 1
+        },
+        {
+          "line": 13991,
+          "diagnostic_sha256": "045c3cf92a1c42bdc14ffbac9b4ac9d11cfe700dd9409edfddda8aa17335aefd",
+          "count": 1
+        },
+        {
+          "line": 14093,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 14216,
+          "diagnostic_sha256": "338549949d3b8e3e568fc5389a5844c125e54f402dc8faa6cf916b4619275061",
+          "count": 1
+        },
+        {
+          "line": 14320,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 14386,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 14638,
+          "diagnostic_sha256": "971acfb97efa293c235910e1be08f897e6bdde46650aca0ec0ec7b2d11d61c5a",
+          "count": 1
+        },
+        {
+          "line": 14702,
+          "diagnostic_sha256": "b4c7c9054dd13637a1e879e9badc0bc10a2a40f6c64083e03a0d22294a33dfa0",
+          "count": 1
+        },
+        {
+          "line": 14770,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 14837,
+          "diagnostic_sha256": "55437507c030bd64e0ff1fc6cbf9ab800797b44d690e4fad66bbf07278db8837",
+          "count": 1
+        },
+        {
+          "line": 14930,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 14935,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 15013,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 15067,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 15135,
+          "diagnostic_sha256": "9203b71fd162a751c7a711731390350413dddfba940fbc27a887109573dcd23a",
+          "count": 1
+        },
+        {
+          "line": 15149,
+          "diagnostic_sha256": "6095816367e61381a4e27c379e10811e3e74406fc8fff59e7751876579d81b89",
+          "count": 1
+        },
+        {
+          "line": 15248,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 15326,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 15358,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 15381,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 15482,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 15504,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 15579,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 15768,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 15866,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 15980,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 16145,
+          "diagnostic_sha256": "31687528ea1b588a6e8a161e46eba9daa2484aeb185203685779bf11fd674b77",
+          "count": 1
+        },
+        {
+          "line": 16191,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 16641,
+          "diagnostic_sha256": "d579c34c933e393bd5239f984ff47c8c624e2211491475c0eaaee4564ad20d01",
+          "count": 1
+        },
+        {
+          "line": 16882,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 16971,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        },
+        {
+          "line": 17099,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 17597,
+          "diagnostic_sha256": "dfc291fec33cc903944e1d07787b70cdf7b624bdefa387a7bc8133321f0a3c54",
+          "count": 1
+        },
+        {
+          "line": 17691,
+          "diagnostic_sha256": "20d41810ad3ef756cbd961c2c95d70c5a1303b0d2fb1643f0e40cd5b20001368",
+          "count": 1
+        },
+        {
+          "line": 17702,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 18318,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 18327,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 18348,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 18385,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 18418,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 18590,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 18712,
+          "diagnostic_sha256": "43d53131170c1a1b4e44f52b192e7cd041795e3f6ad790735a3806e1e9b1a2ad",
+          "count": 1
+        },
+        {
+          "line": 18745,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 18910,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 19074,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 19082,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 19112,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 19123,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 19129,
+          "diagnostic_sha256": "32bf5395a5dfdfed6acb55aaafb7d26602cfe4ee6c9186e8232e33edb926bb65",
+          "count": 1
+        },
+        {
+          "line": 19276,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 19558,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 19626,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 19666,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 19674,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 19697,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 19953,
+          "diagnostic_sha256": "c1efc382b9fff14e416d5df46c61aa04e67e0431a6924c39a2e5925c00ebb9ca",
+          "count": 1
+        },
+        {
+          "line": 20010,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 20065,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        },
+        {
+          "line": 20081,
+          "diagnostic_sha256": "084218d663812b6b0460a178f47b48b294e703624f2abc85373e0c70218fb43e",
+          "count": 1
+        },
+        {
+          "line": 20346,
+          "diagnostic_sha256": "c68c731737f04d61b417af5b698c77c3e3cb97a937c23cdebf3bfb6875f56113",
+          "count": 1
+        },
+        {
+          "line": 20379,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 20380,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 20618,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 20729,
+          "diagnostic_sha256": "5fc969eb19632e8ac57fe58b1eadbfe20f083be1c2dc54d34cf342893738723c",
+          "count": 1
+        },
+        {
+          "line": 20753,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 20799,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 20876,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/evidence.py",
+      "blob": "a54554ce029325312889740d96c7459cbc092e31",
+      "source_bytes": 8886,
+      "source_sha256": "69bfdcb8af8964499c4398f33b67bc4e02af921388504675474b85948412e7f0",
+      "review_basis": "program identifier",
+      "review_note": "The three findings at lines 81, 85 and 134 name the dispatch line ordinal alongside the other trace positions. The identifiers and evidence source remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 81,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/retention_projection_r0/PROOF_ZH.md",
+      "blob": "eebbc6f90c632f50379d92d656d445fc1e80f9db",
+      "source_bytes": 8902,
+      "source_sha256": "be7e69747fd6337e684fb1b77a3eaedda18657aa20bed4162f38ddc70a36e4f7",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The two findings at line 46 denote the upper ordered binary64 word bound in the displayed derivation. The mathematical notation is retained without assessing the proof claim.",
+      "diagnostics": [
+        {
+          "line": 46,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "existing_encoding_warnings": [
+    {
+      "path": "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/ARTIFACTS.part02",
+      "blob": "8138afde21ac5f48606859338f29a93ba14dda98",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
+    }
+  ],
+  "scan_evidence": {
+    "original_ci_job": 164968231807,
+    "original_ci_log_sha256": "cac85d058768d7b3f59549df692082aa827219209f1fa96228452ee046a400c6",
+    "fixed_source_replay_stdout_sha256": "a41c27d7a01b1f3258e731eb668f7c78eee81b6721a661bd3248cdd5598f12d1",
+    "fixed_source_replay_stderr_sha256": "c6fb789dbb807922e369f328294cdf363b2819326dbd4d627c5255db1fc4edde",
+    "fixed_source_replay_receipt_sha256": "ea3a7156df0383207c1703ba6fdf6b60328c28de665ebbc4a6fd883af2c5e91c",
+    "file_count": 21,
+    "diagnostic_coordinate_count": 367,
+    "diagnostic_occurrence_count": 380,
+    "encoding_fallback_count": 1,
+    "scanner_exit": 65,
+    "source_bytes": 16757611,
+    "source_and_configuration_unchanged": true,
+    "new_whole_repository_scan": false,
+    "new_scientific_execution": false
+  },
+  "original_archive_index": {
+    "path": "tools/hcsn/causal_belief_readout_20270101/runs/github_v1/export/INDEX.json",
+    "blob": "82e19e69d0f327c7141512359393b4b7a66294c6"
+  },
+  "application_source_check": {
+    "commit": "a20e7ff4ccb70faf2eda3957fe6942a67b04a87b",
+    "file_count": 21,
+    "all_source_blobs_match": true
+  }
+}

@@ -137,12 +137,16 @@ pub(crate) fn text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {
     assert_eq!(get(b"").0, 0);
     assert_eq!(name_index, names);
     assert_eq!(
-        [text[1], text[2], text[4], text[6], text[7], text[8], text[9]],
+        [
+            text[1], text[2], text[4], text[6], text[7], text[8], text[9]
+        ],
         [1, 6, 64, 0, 0, 16, 0]
     );
     assert!(text[5] > 0);
     assert_eq!(
-        [symbols[1], symbols[2], symbols[5], symbols[6], symbols[7], symbols[8], symbols[9]],
+        [
+            symbols[1], symbols[2], symbols[5], symbols[6], symbols[7], symbols[8], symbols[9]
+        ],
         [2, 0, 120, string_index, 2, 8, 24]
     );
     for row in [strings, name_row] {
@@ -152,7 +156,9 @@ pub(crate) fn text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {
         );
     }
     assert_eq!(
-        [stack[1], stack[2], stack[5], stack[6], stack[7], stack[8], stack[9]],
+        [
+            stack[1], stack[2], stack[5], stack[6], stack[7], stack[8], stack[9]
+        ],
         [1, 0, 0, 0, 0, 1, 0]
     );
     assert_eq!(

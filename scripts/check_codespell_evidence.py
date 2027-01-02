@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-LEDGER_DIGEST = "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
+LEDGER_DIGEST = "1c8f88c501008a7d52c44069b9f6760d42188e77685db6a02ec4d063b19f4399"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
@@ -36,7 +36,7 @@ HISTORICAL_REPLAY = {
             HISTORICAL_REPLAY_PREFIX + "/19fca2fe7e490e1f214404d8c849fb681f1ee210/"
             "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
         ),
-        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "current_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     },
     "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md": {
         "source": (
@@ -79,10 +79,10 @@ HISTORICAL_REPLAY = {
 REVIEWED_CURRENT_HISTORICAL_SOURCES = {
     "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md": {
         "ledger_digest": (
-            "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
+            "1c8f88c501008a7d52c44069b9f6760d42188e77685db6a02ec4d063b19f4399"
         ),
         "prior_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
-        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "current_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     }
 }
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
@@ -118,6 +118,11 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
+CURRENT_POST_PROMOTION_PATH = "scripts/codespell_post_promotion_scan_review.json"
+CURRENT_POST_PROMOTION_DIGEST = (
+    "b4fa02f5e5d589c6be6ffaf0bb6138d69f63ec4c90834a418c2bd8ea5d1445d0"
+)
+CURRENT_POST_PROMOTION_COMMIT = "a00d6ccac64392981b923c060523df9af38d554d"
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -599,6 +604,39 @@ def load_source_capsule_review(data, expected_digest):
     )
 
 
+def load_post_promotion_review(data, expected_digest):
+    """Bind the reviewed later sources without changing earlier review scopes."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("post promotion scan review changed")
+    review = json.loads(data)
+    prior = {
+        CURRENT_REVIEW_PATH: CURRENT_REVIEW_DIGEST,
+        CURRENT_SUPPLEMENT_PATH: CURRENT_SUPPLEMENT_DIGEST,
+        CURRENT_INTEGRATION_PATH: CURRENT_INTEGRATION_DIGEST,
+        CURRENT_MAIN_SYNC_PATH: CURRENT_MAIN_SYNC_DIGEST,
+        CURRENT_MAIN_CONTINUATION_PATH: CURRENT_MAIN_CONTINUATION_DIGEST,
+        CURRENT_SOURCE_CAPSULE_PATH: CURRENT_SOURCE_CAPSULE_DIGEST,
+    }
+    if (
+        review.get("source_commit") != CURRENT_POST_PROMOTION_COMMIT
+        or review.get("prior_review_sha256") != prior
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("post promotion source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-post-promotion-scan-review",
+        (21, 380, 1),
+        CURRENT_REVIEW_BASES
+        | {"program identifier", "frozen execution source comment"},
+    )
+
+
 def combine_main_sync_review(current, main_review):
     """Count an identically bound shared source once; reject other overlap."""
     current_files, current_expected, current_warnings = current
@@ -828,6 +866,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
         )
+        post_promotion_path = root / CURRENT_POST_PROMOTION_PATH
+        post_promotion = load_post_promotion_review(
+            post_promotion_path.read_bytes(), CURRENT_POST_PROMOTION_DIGEST
+        )
+        post_promotion_blob = actual_blob(root, CURRENT_POST_PROMOTION_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), post_promotion
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -915,6 +961,8 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, CURRENT_POST_PROMOTION_PATH) != post_promotion_blob:
+            raise ValueError("post promotion scan review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -931,6 +979,9 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_post_promotion_review(
+            post_promotion_path.read_bytes(), CURRENT_POST_PROMOTION_DIGEST
+        )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -946,6 +997,8 @@ def main():
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
             "and no encoding warnings. "
+            "The separate post promotion review adds exactly 380 diagnostics "
+            "and 1 encoding warning from 21 unchanged source files. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."

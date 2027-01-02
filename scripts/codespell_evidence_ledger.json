@@ -1230,11 +1230,11 @@
     },
     {
       "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
-      "blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+      "blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
       "review_reason": "A hostname in the cited author-hosted publication URL.",
       "diagnostics": [
         {
-          "line": 472,
+          "line": 476,
           "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
           "count": 1
         }
@@ -1758,7 +1758,7 @@
       }
     ]
   },
-  "current_main_changed_source_review": {
+  "retained_main_changed_source_review_20270101": {
     "authority": "Current task authorization to audit the repository and repair its CI blockers.",
     "review_date": "2027-01-01",
     "review_timezone": "America/New_York",
@@ -1828,5 +1828,90 @@
       "diagnostic_occurrences": 220,
       "encoding_warning_files": 16
     }
+  },
+  "current_main_changed_source_review": {
+    "authority": "Current task authorization to audit the repository and repair its CI blockers.",
+    "review_date": "2027-01-02",
+    "review_timezone": "America/New_York",
+    "source_commit": "9f2f2da659b5e430ff4cc7eba5b40f966ff7f154",
+    "confirmed_same_source_ledger_and_checker_at_commit": "a180e11f7aae1f5790260139a742a8349aced123",
+    "previous_ledger_sha256": "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59",
+    "review_method": "Read the complete current document and the original source context, and compared the previous reviewed document with the current bytes. The sole source change is four inserted lines after the title; all previous body bytes remain identical. Fresh Codespell 2.4.3 scans from the workflow hash-pinned wheel used the unchanged historical configuration and ignore file, with the current exact-line exclusion disabled exactly as in the gate. The original, previous reviewed and current complete documents each produced the same single diagnostic and no encoding warnings, at lines 147, 472 and 476 respectively. The complete publication-citation line is byte-identical. The unchanged current configuration separately produced zero diagnostics on the current document. This re-review does not edit source, scanner rules, diagnostic counts or accepted token identities.",
+    "review_scope": "Re-review of one publication-address spelling exception on the new exact document bytes. This does not certify its scientific claims, reported experiments, or the current full-repository scan. Separate individual owner approval of this changed-source review is not asserted.",
+    "source_binding": {
+      "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+      "prior_entry": {
+        "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+        "blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
+        "review_reason": "A hostname in the cited author-hosted publication URL.",
+        "diagnostics": [
+          {
+            "line": 147,
+            "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+            "count": 1
+          }
+        ]
+      },
+      "old_source_sha256": "7f36c1a8003ffa985dd5c154b549e28d6633a09493f9de3183c1898d527abbb3",
+      "old_source_bytes": 12620,
+      "new_source_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
+      "new_source_sha256": "d49a9000e1a8d16d49eaeb45b21440099dbb3cd960a00a20c60d04fb922935b2",
+      "new_source_bytes": 66989,
+      "same_citation_line_sha256_including_newline": "6f086e39a750541b3c8dd124af1434aa95d45297143187e278633234db48903d",
+      "old_line": 147,
+      "new_line": 476,
+      "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+      "diagnostic_count_before_and_after": 1,
+      "encoding_warning_count_before_and_after": 0,
+      "previous_current_source_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+      "previous_current_source_sha256": "34ef62919efaac5e4c4e1ebab819c5ca2305895215b54901ef43f236d8ced5f3",
+      "previous_current_source_bytes": 66420,
+      "previous_current_line": 472
+    },
+    "scanner_version": "2.4.3",
+    "scanner_wheel_sha256": "af2505b335e8573dbd2d384d1c4ef498f4006f4ba2d6fceca01e55b91f52628a",
+    "historical_config_blob": "a5ead6554ef995d6561ec33f8c064f4473b72462",
+    "historical_ignore_blob": "0da447f000de188776a33e770c2d2d77b37f97ee",
+    "fresh_targeted_scans": [
+      {
+        "name": "original_historical",
+        "source_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
+        "source_bytes": 12620,
+        "returncode": 65,
+        "stdout_sha256": "cec55af271613c60b94218bd3cdc4f0955ec5cf841af6d3d8b2d109511342e2c",
+        "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "name": "prior_current_historical",
+        "source_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "source_bytes": 66420,
+        "returncode": 65,
+        "stdout_sha256": "75bc816d540b6dac9525e7072c2f9d6ac26fb6d4462e3f0f8156f3bc72ce8445",
+        "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "name": "current_historical",
+        "source_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
+        "source_bytes": 66989,
+        "returncode": 65,
+        "stdout_sha256": "880489099d4c7a48252d7585b1e4fb778eb0388604c04f2b715253e9d174dc08",
+        "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "name": "current_current",
+        "source_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
+        "source_bytes": 66989,
+        "returncode": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ],
+    "unchanged_ledger_scope": {
+      "diagnostic_files": 77,
+      "diagnostic_occurrences": 220,
+      "encoding_warning_files": 16
+    },
+    "retained_previous_review": "retained_main_changed_source_review_20270101",
+    "native_scan_job_id": "1a2d5493638-2493-718"
   }
 }

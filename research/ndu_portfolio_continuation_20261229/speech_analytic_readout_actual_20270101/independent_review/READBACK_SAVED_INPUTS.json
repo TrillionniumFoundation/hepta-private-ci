@@ -1,0 +1,280 @@
+{
+  "schema": "hepta.saved-speech-causal-audit.v1",
+  "reused_original_reader_identity": {
+    "bytes": 7793,
+    "sha256": "a274e44dcccef64b563309474a4ff26ea60a540add98e9dc1cc152ab02c3b59f"
+  },
+  "reused_original_reader_report_identity": {
+    "bytes": 7616,
+    "sha256": "fb45a57d1e8ee98b4fc80ff2231d848c823917412884b5434ece943d2fb8188e"
+  },
+  "reused_original_reader_report_passed": true,
+  "audit_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "source_result_identity": {
+    "bytes": 96803,
+    "sha256": "4eb63840a948599b3a21c4b7487c323cb40a97ca54d00763c74a62cfc9b5fd58"
+  },
+  "source_input_manifest_identity": {
+    "bytes": 90792,
+    "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+  },
+  "source_selection_identity": {
+    "bytes": 31035,
+    "sha256": "5e1270e4395a43c32a22e755e32a2e1a10b8300963852341c75ddaadb4df477a"
+  },
+  "source_freeze_identity": {
+    "bytes": 9117,
+    "sha256": "9915839bf3ce1bb8ac491863471ef4de5962fa853928d27b72334f088e941474"
+  },
+  "archive_identities": {
+    "inputs": {
+      "name": "EXACT_SPEECH_INPUTS_9915839_20270101_288d085a.private.zip",
+      "bytes": 2301902,
+      "sha256": "762a373294c526932c6b2903d6dc976355658a0dd1fe7436db14a8198a883b92"
+    },
+    "actual": {
+      "name": "NDU_Speech_Readout_9915839_20270101_288d085a_Actual.private.zip",
+      "bytes": 157550,
+      "sha256": "02826df69c1738d25efc62de0de6f0708eb9b319fce068828f6959f64f185797"
+    },
+    "handoff": {
+      "name": "NDU_Speech_Readout_9915839_20270101_288d085a_Handoff.private.zip",
+      "bytes": 301883,
+      "sha256": "e7a5f4938966a1706dc9a9c0d51d75d8b16174780ec2007f90131cc9a9880b44"
+    }
+  },
+  "exact_source_files_verified": 36,
+  "exact_input_files_verified": 14,
+  "manifest_flags": {
+    "heldout_kind": "development_heldout",
+    "pristine_confirmation": false,
+    "validation_test_previously_exposed": true,
+    "labels_fed_to_model": false,
+    "labels_used_for_selection": false,
+    "same_semantic_multimodal_context": false
+  },
+  "splits": {
+    "train": {
+      "exact_integer_energy_mean": 0.004929705529560645,
+      "pcm_int16_min": -29183,
+      "pcm_int16_max": 22334,
+      "nonzero_target_rows": 64,
+      "clipped_int16_limit_samples": 0,
+      "length_min": 1433,
+      "length_max": 4096,
+      "length_at_4096_count": 20,
+      "exact_unit_conversion": true,
+      "correct_zero_padding": true,
+      "raw_energy_matches_all_64_saved_silence_losses": true,
+      "selected_storage_all_zero": true,
+      "selected_lengths_match_input": true,
+      "selected_artifact_identity": {
+        "bytes": 2099741,
+        "sha256": "6b3e49cb070e994b2ec49674d876d09606e8cb677405652571f118b1b712c9e9"
+      },
+      "filename_derived_digit_counts": {
+        "0": 8,
+        "1": 7,
+        "2": 4,
+        "3": 7,
+        "4": 6,
+        "5": 6,
+        "6": 7,
+        "7": 6,
+        "8": 5,
+        "9": 8
+      },
+      "filename_labels_are_metadata_not_auditory_transcription": true,
+      "identifiability_bound_scope": "fixed deterministic waveform-only classifier; no input, lengths, filename, speaker or row-index side channel",
+      "constant_waveform_only_digit_accuracy_upper_bound": 0.125,
+      "constant_waveform_only_balanced_accuracy_upper_bound": 0.1,
+      "speaker_energy_means": {
+        "george": 0.0037568439351802264,
+        "jackson": 0.009645990142582772,
+        "lucas": 0.004016623347686256,
+        "nicolas": 0.002299364692793324
+      },
+      "inferred_original_prediction_second_moment_A": 7.494344403950728e-05,
+      "inferred_original_prediction_target_cross_moment_B": 2.8829931545004385e-05,
+      "inferred_original_uncentered_alignment": 0.04743143876498733,
+      "negative_or_zero_cross_moment_rows": 11,
+      "original_worse_than_silence_rows": 49,
+      "original_mean_relative_energy_loss": 1.012956356384499,
+      "posthoc_scalar_optimum_not_a_candidate": 0.38468917347601966,
+      "inference_scope": "moments reconstructed from already rounded saved original/gain/silence losses",
+      "silence_minus_original_common_ndu": 4.225666971890973e-06
+    },
+    "validation": {
+      "exact_integer_energy_mean": 0.00030650454992974256,
+      "pcm_int16_min": -8489,
+      "pcm_int16_max": 11228,
+      "nonzero_target_rows": 64,
+      "clipped_int16_limit_samples": 0,
+      "length_min": 1565,
+      "length_max": 4096,
+      "length_at_4096_count": 8,
+      "exact_unit_conversion": true,
+      "correct_zero_padding": true,
+      "raw_energy_matches_all_64_saved_silence_losses": true,
+      "selected_storage_all_zero": true,
+      "selected_lengths_match_input": true,
+      "selected_artifact_identity": {
+        "bytes": 2099781,
+        "sha256": "9d459b0811823d84fc6925645370d60d27239baf8651a968cf060c32b23548f2"
+      },
+      "filename_derived_digit_counts": {
+        "0": 4,
+        "1": 7,
+        "2": 8,
+        "3": 8,
+        "4": 3,
+        "5": 4,
+        "6": 8,
+        "7": 6,
+        "8": 7,
+        "9": 9
+      },
+      "filename_labels_are_metadata_not_auditory_transcription": true,
+      "identifiability_bound_scope": "fixed deterministic waveform-only classifier; no input, lengths, filename, speaker or row-index side channel",
+      "constant_waveform_only_digit_accuracy_upper_bound": 0.140625,
+      "constant_waveform_only_balanced_accuracy_upper_bound": 0.1,
+      "speaker_energy_means": {
+        "theo": 0.00030650454992974256
+      },
+      "inferred_original_prediction_second_moment_A": 6.687742584022889e-05,
+      "inferred_original_prediction_target_cross_moment_B": 4.944440115339542e-07,
+      "inferred_original_uncentered_alignment": 0.0034534954182255185,
+      "negative_or_zero_cross_moment_rows": 31,
+      "original_worse_than_silence_rows": 64,
+      "original_mean_relative_energy_loss": 2.9940548980705133,
+      "posthoc_scalar_optimum_not_a_candidate": 0.00739328712673822,
+      "inference_scope": "moments reconstructed from already rounded saved original/gain/silence losses",
+      "silence_minus_original_common_ndu": 1.6117599866860566e-05
+    },
+    "test": {
+      "exact_integer_energy_mean": 0.0001626565077991375,
+      "pcm_int16_min": -4745,
+      "pcm_int16_max": 2679,
+      "nonzero_target_rows": 64,
+      "clipped_int16_limit_samples": 0,
+      "length_min": 1446,
+      "length_max": 4096,
+      "length_at_4096_count": 4,
+      "exact_unit_conversion": true,
+      "correct_zero_padding": true,
+      "raw_energy_matches_all_64_saved_silence_losses": true,
+      "selected_storage_all_zero": true,
+      "selected_lengths_match_input": true,
+      "selected_artifact_identity": {
+        "bytes": 2099733,
+        "sha256": "87eadfc71dd02f43225d1d18fbb4fc0d9ea8d0d95485489ad9417e1857fe714a"
+      },
+      "filename_derived_digit_counts": {
+        "0": 4,
+        "1": 6,
+        "2": 4,
+        "3": 8,
+        "4": 5,
+        "5": 8,
+        "6": 8,
+        "7": 5,
+        "8": 6,
+        "9": 10
+      },
+      "filename_labels_are_metadata_not_auditory_transcription": true,
+      "identifiability_bound_scope": "fixed deterministic waveform-only classifier; no input, lengths, filename, speaker or row-index side channel",
+      "constant_waveform_only_digit_accuracy_upper_bound": 0.15625,
+      "constant_waveform_only_balanced_accuracy_upper_bound": 0.1,
+      "speaker_energy_means": {
+        "yweweler": 0.0001626565077991375
+      },
+      "inferred_original_prediction_second_moment_A": 6.791105590005576e-05,
+      "inferred_original_prediction_target_cross_moment_B": 1.1270815333094623e-07,
+      "inferred_original_uncentered_alignment": 0.0010723816418862625,
+      "negative_or_zero_cross_moment_rows": 37,
+      "original_worse_than_silence_rows": 64,
+      "original_mean_relative_energy_loss": 1.5176639189818333,
+      "posthoc_scalar_optimum_not_a_candidate": 0.0016596436594479998,
+      "inference_scope": "moments reconstructed from already rounded saved original/gain/silence losses",
+      "silence_minus_original_common_ndu": 1.6557507671377536e-05
+    }
+  },
+  "candidates": [
+    {
+      "name": "original",
+      "train_retained": false,
+      "train_mse": 0.004946989110510143,
+      "train_beats_silence_rows": 15,
+      "validation_retained": false,
+      "validation_mse": 0.00037239308774690354,
+      "validation_beats_silence_rows": 0
+    },
+    {
+      "name": "silence",
+      "train_retained": true,
+      "train_mse": 0.004929705529560645,
+      "train_beats_silence_rows": 0,
+      "validation_retained": true,
+      "validation_mse": 0.00030650454992974256,
+      "validation_beats_silence_rows": 0
+    },
+    {
+      "name": "ridge_1e-06",
+      "train_retained": true,
+      "train_mse": 0.00010333086636458238,
+      "train_beats_silence_rows": 64,
+      "validation_retained": false,
+      "validation_mse": 0.02078235283220912,
+      "validation_beats_silence_rows": 0
+    },
+    {
+      "name": "ridge_0.001",
+      "train_retained": true,
+      "train_mse": 0.0011653100392877498,
+      "train_beats_silence_rows": 63,
+      "validation_retained": false,
+      "validation_mse": 0.0018775023986870203,
+      "validation_beats_silence_rows": 0
+    },
+    {
+      "name": "ridge_1.0",
+      "train_retained": true,
+      "train_mse": 0.0035844927894084166,
+      "train_beats_silence_rows": 60,
+      "validation_retained": false,
+      "validation_mse": 0.0004149877044504971,
+      "validation_beats_silence_rows": 0
+    },
+    {
+      "name": "ridge_1000.0",
+      "train_retained": true,
+      "train_mse": 0.004909553382970309,
+      "train_beats_silence_rows": 63,
+      "validation_retained": false,
+      "validation_mse": 0.0003065211010918177,
+      "validation_beats_silence_rows": 20
+    }
+  ],
+  "eligible_candidates": [
+    "silence"
+  ],
+  "saved_scalar_summaries_checked": 24,
+  "maximum_scalar_consistency_error": 1.1102230246251565e-16,
+  "selection_sequence": 436,
+  "first_test_forward_sequence": 437,
+  "actual_model_forwards_added": 0,
+  "gradient_calls_added": 0,
+  "fits_added": 0,
+  "root_solves_added": 0,
+  "objective_or_threshold_changed": false,
+  "original_scientific_sources_modified": false,
+  "perceptual_or_semantic_quality_measured": false,
+  "new_pristine_holdout": false,
+  "actual_silence_failure_preserved": true,
+  "implementation_bug_demonstrated": false,
+  "cost_is_external_work_accounting_not_candidate_specific_utility_deduction": true,
+  "diagnostic_only_no_candidate_adoption": true
+}
