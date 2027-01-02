@@ -1,0 +1,32 @@
+{
+  "schema": "fee-act.actions-R3-preexecution-filename-correction.r1",
+  "old_delivery_git": "f4635b67d74bba80a499384d67c21afb71c3ea20",
+  "old_source_freeze_workflow_dispatches": 0,
+  "old_source_freeze_native_calls": 0,
+  "discovery": "The original collector checks all saved FILES paths for uppercase FAILURE. The newly retained historical document name would have been counted as a current runtime failure.",
+  "change": {
+    "from": "RETAINED_ACTIONS_R2_TERMINAL_FAILURE.json",
+    "to": "RETAINED_ACTIONS_R2_TERMINAL_REJECTION.json",
+    "content": {
+      "bytes": 2323,
+      "sha256": "d21a1f4c5c7e249d2c247024b457061c538dbfb0ba0434f49566c01ec7fb1320"
+    },
+    "content_byte_identical": true
+  },
+  "all_nine_executable_sources_byte_identical_to_previous_freeze": true,
+  "protocol_template_and_actions_plan_byte_identical": true,
+  "collector_and_all_failure_acceptance_predicates_unchanged": true,
+  "only_capsule_path_and_manifest_and_workflow_manifest_digest_changed": true,
+  "original_R2_failure_preserved": true,
+  "old_preexecution_candidate_and_private_checkpoint_retained": true,
+  "static_recheck": {
+    "exit_code": 0,
+    "checks": 2529,
+    "projected_saved_source_paths": 120,
+    "actual_collector_predicate_AST_matched": true,
+    "all_final_source_names_clear_failure_predicate": true,
+    "official_calls": 0,
+    "native_calls": 0,
+    "mechanical_regression_repeated": false
+  }
+}
