@@ -1,0 +1,380 @@
+{
+  "HMX_utilization_claimed": false,
+  "actual_QNN237_header": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN/HTP/QnnHtpProfile.h",
+    "sha256": "33f77196cc27519dc115a02fca4490d997a15d50e4872465d71dbe59125a3ed2",
+    "size": 24480
+  },
+  "archive": {
+    "bytes": 577612,
+    "path": "/workspace/scratch/daf91a501abb/continuation029/device/npu-notes-b1/ORIGINALS.private.tar.xz",
+    "sha256": "96a4d648de734f4a08277ca9b825a0390a4d28a921950a0700847085b671c82a"
+  },
+  "boundary_definitions": {
+    "event_boundary_wall_ns": "nativeBeginEvent entry through slot10 receipt timestamp; excludes final slot10 publication and later Java candidate/commit recording",
+    "execute_return_to_admission_ns": "profile traversal/free, output finite conversion, publication lock and admission clock",
+    "native_entry_to_receipt_clock_ns": "htpa_start at JNI function entry through timestamp before serialize formats JSON; includes GetDoubleArrayRegion, excludes JSON formatting, output arrays, NativeDense object creation and Java validation/journaling",
+    "raw_start_to_execute_return_ns": "input sentinel/conversion, profileCreate, scope checks and synchronous graphExecute; no separate graphExecute entry timestamp",
+    "unattributed_between_native_calls_ns": "JSON/JNI publication, Java checks/receipt persistence, F64 recurrent math, scheduling and other work not individually timed"
+  },
+  "cold_hardware_or_cache_state_known": false,
+  "complete_workflow_method_return_clock_available": false,
+  "dense_aggregates": {
+    "admission_to_raw_finish_ns": {
+      "count": 176,
+      "max": 2396,
+      "mean": 1010.3579545454545,
+      "min": 521,
+      "p50": 781.0,
+      "p95": 1888.0,
+      "sum": 177823
+    },
+    "entry_to_raw_start_ns": {
+      "count": 176,
+      "max": 97968,
+      "mean": 27122.073863636364,
+      "min": 18125,
+      "p50": 22057.5,
+      "p95": 45781.0,
+      "sum": 4773485
+    },
+    "execute_return_to_admission_ns": {
+      "count": 176,
+      "max": 24219,
+      "mean": 11488.767045454546,
+      "min": 8489,
+      "p50": 10469.0,
+      "p95": 16015.25,
+      "sum": 2022023
+    },
+    "native_entry_to_receipt_clock_ns": {
+      "count": 176,
+      "max": 4606146,
+      "mean": 3206624.022727273,
+      "min": 2726770,
+      "p50": 3205677.0,
+      "p95": 3833892.75,
+      "sum": 564365828
+    },
+    "positive3004_us": {
+      "count": 176,
+      "max": 3161,
+      "mean": 2576.028409090909,
+      "min": 2188,
+      "p50": 2633.0,
+      "p95": 2943.0,
+      "sum": 453381
+    },
+    "raw_finish_to_receipt_clock_ns": {
+      "count": 176,
+      "max": 54271,
+      "mean": 20012.102272727272,
+      "min": 14479,
+      "p50": 16250.0,
+      "p95": 34687.0,
+      "sum": 3522130
+    },
+    "raw_start_to_execute_return_ns": {
+      "count": 176,
+      "max": 4517657,
+      "mean": 3146990.721590909,
+      "min": 2680937,
+      "p50": 3155312.5,
+      "p95": 3752890.5,
+      "sum": 553870367
+    }
+  },
+  "dense_count": 176,
+  "event_aggregates": {
+    "dense_native_boundary_sum_ns": {
+      "count": 16,
+      "max": 37580781,
+      "mean": 35272864.25,
+      "min": 33734582,
+      "p50": 35379427.5,
+      "p95": 36636093.75,
+      "sum": 564365828
+    },
+    "event_boundary_wall_ns": {
+      "count": 16,
+      "max": 93130156,
+      "mean": 70869316.5,
+      "min": 55892500,
+      "p50": 70885703.0,
+      "p95": 86643280.75,
+      "sum": 1133909064
+    },
+    "positive3004_sum_us": {
+      "count": 16,
+      "max": 29014,
+      "mean": 28336.3125,
+      "min": 27705,
+      "p50": 28620.5,
+      "p95": 28786.75,
+      "sum": 453381
+    },
+    "unattributed_between_native_calls_ns": {
+      "count": 16,
+      "max": 55544635,
+      "mean": 35592533.0625,
+      "min": 22155418,
+      "p50": 35245442.5,
+      "p95": 51684635.5,
+      "sum": 569480529
+    }
+  },
+  "event_count": 16,
+  "full_JNI_call_wall_available": false,
+  "group6_measured": false,
+  "header_capture": {
+    "bytes": 43775,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/performance-r2/actual-timing-a1/JNI-SDK-READ.original.private.json",
+    "sha256": "175201fa2140aad822215de9ad1483cf8c01ce6f5a0aba43ea987287810e0788"
+  },
+  "header_contract": {
+    "3004": "QNN_HTP_PROFILE_EVENTTYPE_GRAPH_EXECUTE_ACCEL_TIME_MICROSEC",
+    "3012": "accelerator execution excluding applicable wait/resource acquisition; not retained in these receipts",
+    "includes": "accelerator graph execution plus applicable wait/resource acquisition",
+    "not": [
+      "pure arithmetic timer",
+      "Java/JNI end-to-end time",
+      "HMX utilization",
+      "TOPS measurement"
+    ],
+    "unit": "microseconds; collector additionally checks QNN_PROFILE_EVENTUNIT_MICROSEC"
+  },
+  "independent_episode_count": 1,
+  "initial_affine": {
+    "positive3004_us": [
+      3526
+    ],
+    "separate_from176dense": true,
+    "source": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-36.json",
+      "bytes": 2991,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-36.json",
+      "sha256": "a4260475a17a219f121df0e81c54629c2571a405fc6c61fb369f49e176bec73c"
+    }
+  },
+  "missing_component_timers": [
+    "nativeAllocate",
+    "per-SDK initialization phases",
+    "graphExecute entry",
+    "3012/3001/3002 values and full event tree",
+    "JSON/JNI publication",
+    "Java validation/journaling",
+    "individual F64 operations",
+    "whole workflow return"
+  ],
+  "native_source_manifest": {
+    "bytes": 81994,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/NATIVE-SOURCE-MANIFEST.json",
+    "sha256": "381960e6e919350d1215362204335e4f174c4a95fbe0aae24c2b4acc7530b6a3"
+  },
+  "new_benchmarks": 0,
+  "new_phone_operations": 0,
+  "original_start_job": "1a2d0f4c095-5600-567",
+  "outputs": [
+    {
+      "bytes": 2097,
+      "path": "/tmp/hepta-leased316-b1-cost-r1/results-r1/AX_observed_intervals.csv",
+      "sha256": "f55d4b9056a05ea7f91978f3af6574916bde168e27213fbdcb37328351c1c12b"
+    },
+    {
+      "bytes": 34353,
+      "path": "/tmp/hepta-leased316-b1-cost-r1/results-r1/dense_calls.csv",
+      "sha256": "cd978918a82f76b7447b04467818e91fb939a2503e3f2bc01d58a6ef4c9e7003"
+    },
+    {
+      "bytes": 4535,
+      "path": "/tmp/hepta-leased316-b1-cost-r1/results-r1/event_costs.csv",
+      "sha256": "9acc0d997d8f0943310bcba83ff2bf7ba5ae31431ba2fc727d3adfb1fa0652a0"
+    },
+    {
+      "bytes": 1289,
+      "path": "/tmp/hepta-leased316-b1-cost-r1/results-r1/phase_costs.csv",
+      "sha256": "8126b50270636db41a413771229bd861941d3a8513c8f056595d77db8e97699b"
+    },
+    {
+      "bytes": 1037,
+      "path": "/tmp/hepta-leased316-b1-cost-r1/results-r1/slot_stats.csv",
+      "sha256": "6077591de7f3d7ecb2a12cba25cb808dc862a05d205905d35526f05575c169b3"
+    }
+  ],
+  "passed": true,
+  "percentile_method": "linear interpolation at (n-1)*q (type7); descriptive dependent within-episode samples",
+  "phase_durations": [
+    {
+      "boundary": "model_owner_recorded_start_to_ready",
+      "ms": 1853.0,
+      "ns": 1853000000,
+      "resolution": "1ms recorded Android elapsedRealtime",
+      "scope": "includes startup before/after nativeOpen; no cold-cache or cold-device claim"
+    },
+    {
+      "boundary": "first_nativeOpen_entry_to_receipt_clock",
+      "ms": 1417.747656,
+      "ns": 1417747656,
+      "resolution": "ns CLOCK_BOOTTIME",
+      "scope": "runtime/graphs and initial affine; excludes nativeAllocate and post-sample JSON/JNI publication"
+    },
+    {
+      "boundary": "nativeRetire_entry_to_receipt_clock",
+      "ms": 0.012187,
+      "ns": 12187,
+      "resolution": "ns CLOCK_BOOTTIME",
+      "scope": "retirement gate, not resource cleanup"
+    },
+    {
+      "boundary": "retire_receipt_clock_to_close_entry",
+      "ms": 1869.423229,
+      "ns": 1869423229,
+      "resolution": "ns CLOCK_BOOTTIME",
+      "scope": "unattributed interval, not measured QNN cleanup"
+    },
+    {
+      "boundary": "nativeClose_entry_to_positive_cleanup_receipt_clock",
+      "ms": 252.568489,
+      "ns": 252568489,
+      "resolution": "ns CLOCK_BOOTTIME",
+      "scope": "positive same-owner resource release; excludes later JSON/JNI publication"
+    },
+    {
+      "boundary": "workflow_begin_to_final_content_AX_completion",
+      "ms": 22553.0,
+      "ns": 22553000000,
+      "resolution": "1ms recorded Android elapsedRealtime",
+      "scope": "content readback boundary, not full workflow method return"
+    },
+    {
+      "boundary": "workflow_begin_to_last_recorded_model_selection",
+      "ms": 22751.0,
+      "ns": 22751000000,
+      "resolution": "1ms recorded Android elapsedRealtime",
+      "scope": "last model selection boundary, not full workflow method return"
+    },
+    {
+      "boundary": "model_owner_recorded_start_to_cleanup_evidence_end",
+      "ms": 28031.0,
+      "ns": 28031000000,
+      "resolution": "1ms recorded Android elapsedRealtime",
+      "scope": "recorded model-owner span, not Start tap to task terminal"
+    }
+  ],
+  "pure_graphExecute_wall_available": false,
+  "receipt_count": 195,
+  "schema": "hepta.actual027.B1.historical-cost-profile.v1",
+  "scope": "one historical AppUID10481 episode; no new phone run, benchmark, or model edit",
+  "source": {
+    "bytes": 21659,
+    "path": "/tmp/hepta-leased316-b1-cost-r1/profile_b1_cost.py",
+    "sha256": "ee3a28157ee5c078663aee6dfdfff8dae1711baab2e40de5cc53ed116492ea0b"
+  },
+  "source_refs": {
+    "cleanup": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-34.json",
+      "bytes": 6285,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-34.json",
+      "sha256": "22a22ee79149a88d4d7e8fe6905c9ade7b13143a530779cb44db7428aecb8a01"
+    },
+    "close": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-230.json",
+      "bytes": 2436,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-230.json",
+      "sha256": "c97b55417f4ba22c0cd31b84877675e11124bc388917c40ac8dd919642e4c399"
+    },
+    "open": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-36.json",
+      "bytes": 2991,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-36.json",
+      "sha256": "a4260475a17a219f121df0e81c54629c2571a405fc6c61fb369f49e176bec73c"
+    },
+    "ready": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-33.json",
+      "bytes": 5986,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-33.json",
+      "sha256": "71aeded6542563e999e0729f1a9bbd67a6b28152b609b5432c06d8ffb54c11e4"
+    },
+    "retire": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-229.json",
+      "bytes": 2440,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-229.json",
+      "sha256": "4716231a72af7b62674311ecbba5e570476c90e3123f4debf423b55109cf0b45"
+    },
+    "workflow": {
+      "archive_member": "session/entry-1798802067394922274-capture/after-capture-general-06.json",
+      "bytes": 147612,
+      "original_host_path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766027-r1/runtime/controller/sessions/notes027-npu029-b1/entry-1798802067394922274-capture/after-capture-general-06.json",
+      "sha256": "ae6c7e61cdbdea89596f6037dc90a06d13b7da7fcb20d9fff661e15735355012"
+    }
+  },
+  "speedup_claimed": false,
+  "task_id": "62c324d39d904cf7a1ef61246efe32e8",
+  "timing_source_refs": [
+    {
+      "local": {
+        "bytes": 22379,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/source/lsq_qnn_bank.c",
+        "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+      },
+      "original_compiled_source": {
+        "bytes": 22379,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/lsq_qnn_bank.c",
+        "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/lsq_qnn_bank.c",
+        "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+      }
+    },
+    {
+      "local": {
+        "bytes": 21333,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/source/htpa_bridge.c",
+        "sha256": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da"
+      },
+      "original_compiled_source": {
+        "bytes": 21333,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/htpa_bridge.c",
+        "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/htpa_bridge.c",
+        "sha256": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da"
+      }
+    },
+    {
+      "local": {
+        "bytes": 6891,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/source/htpa_jni.c",
+        "sha256": "38824c979e5fc1f6260ab3b58e3d16e63502da102dabaa968a7d80b6594cd7f2"
+      },
+      "original_compiled_source": {
+        "bytes": 6891,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/htpa_jni.c",
+        "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/htpa_jni.c",
+        "sha256": "38824c979e5fc1f6260ab3b58e3d16e63502da102dabaa968a7d80b6594cd7f2"
+      }
+    }
+  ],
+  "workflow_accounting": {
+    "boundary_wall_ns": 22751000000,
+    "dense_native_boundaries_ns": 491687755,
+    "dense_native_fraction": 0.021611698606654652,
+    "fractions_are_accounting_not_speedup_predictions": true,
+    "included_numeric_events": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "numeric_event_boundaries_ns": 967377502,
+    "numeric_event_fraction": 0.04252021897938552,
+    "raw_AX_interval_fraction": 0.588853237220342,
+    "raw_AX_interval_union_ns": 13397000000
+  }
+}

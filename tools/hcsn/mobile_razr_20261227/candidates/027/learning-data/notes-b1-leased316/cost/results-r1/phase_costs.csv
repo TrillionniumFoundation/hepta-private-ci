@@ -1,0 +1,9 @@
+boundary,ns,resolution,scope,ms
+model_owner_recorded_start_to_ready,1853000000,1ms recorded Android elapsedRealtime,includes startup before/after nativeOpen; no cold-cache or cold-device claim,1853.0
+first_nativeOpen_entry_to_receipt_clock,1417747656,ns CLOCK_BOOTTIME,runtime/graphs and initial affine; excludes nativeAllocate and post-sample JSON/JNI publication,1417.747656
+nativeRetire_entry_to_receipt_clock,12187,ns CLOCK_BOOTTIME,"retirement gate, not resource cleanup",0.012187
+retire_receipt_clock_to_close_entry,1869423229,ns CLOCK_BOOTTIME,"unattributed interval, not measured QNN cleanup",1869.423229
+nativeClose_entry_to_positive_cleanup_receipt_clock,252568489,ns CLOCK_BOOTTIME,positive same-owner resource release; excludes later JSON/JNI publication,252.568489
+workflow_begin_to_final_content_AX_completion,22553000000,1ms recorded Android elapsedRealtime,"content readback boundary, not full workflow method return",22553.0
+workflow_begin_to_last_recorded_model_selection,22751000000,1ms recorded Android elapsedRealtime,"last model selection boundary, not full workflow method return",22751.0
+model_owner_recorded_start_to_cleanup_evidence_end,28031000000,1ms recorded Android elapsedRealtime,"recorded model-owner span, not Start tap to task terminal",28031.0
