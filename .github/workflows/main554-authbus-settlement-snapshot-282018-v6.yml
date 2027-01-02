@@ -1,0 +1,91 @@
+name: main554 AuthBus settlement snapshot validation v6
+on:
+  push:
+    branches:
+      - research/ndu-production-binding-282018-r399-v1
+    paths:
+      - research/ndu_completion_20261219/main554_authbus_settlement_snapshot_ci_v6/LAUNCH_282018_v6.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main554-authbus-settlement-snapshot-282018-v6
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/validation/codex-rs/target
+    steps:
+      - name: Start the fixed work clock
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              output.write("VALIDATION_JOB_START_MONOTONIC_NS=" + str(time.monotonic_ns()) + "\n")
+          PY
+
+      - name: Read the staged source and marker
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/main554-authbus-settlement-snapshot-282018-v6.yml
+            /research/ndu_completion_20261219/main554_authbus_settlement_snapshot_ci_v6/
+            /codex-rs/hepta-authbus/src/lib.rs
+            /codex-rs/hepta-authbus/src/host.rs
+            /codex-rs/hepta-authbus/src/quota_store.rs
+            /codex-rs/hepta-authbus/src/settlement_store_tests.rs
+            /codex-rs/hepta-authbus/src/settlement_snapshot.rs
+            /codex-rs/hepta-authbus/src/settlement_snapshot_tests.rs
+
+      - name: Full immutable baseline checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1
+          path: validation
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Original fixed Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+          components: clippy,rustfmt,rust-src
+
+      - name: Original just and nextest versions
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: One original TEST then FIX then FMT
+        timeout-minutes: 42
+        shell: bash
+        run: |
+          python3 "${GITHUB_WORKSPACE}/control/research/ndu_completion_20261219/main554_authbus_settlement_snapshot_ci_v6/RUN_VALIDATION.py" \
+            --control "${GITHUB_WORKSPACE}/control" \
+            --checkout "${GITHUB_WORKSPACE}/validation" \
+            --out "${RUNNER_TEMP}/main554-authbus-settlement-snapshot-v6-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --config "${GITHUB_WORKSPACE}/control/research/ndu_completion_20261219/main554_authbus_settlement_snapshot_ci_v6/CONTROL_CONFIG.json" \
+            --config-sha256 ca3bbfbff13dba24b8127178fe985b43c437866a2d9939467e8e35a1c97bb733 \
+            --source-sha256 f8856a823f0ee560d2480593ebd63ae59a18eb6149e78d08d073577f9971d5d1
+
+      - name: Preserve the original records, including failure prefixes
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: main554-authbus-settlement-snapshot-v6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/main554-authbus-settlement-snapshot-v6-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
