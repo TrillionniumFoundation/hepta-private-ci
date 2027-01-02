@@ -1,0 +1,142 @@
+name: HCSN continuous enclosure V4 fixed-budget qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hcsn-continuous-enclosure-v4.yml'
+      - 'tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc/SOURCE_BINDING.json'
+permissions:
+  contents: read
+concurrency:
+  group: hcsn-continuous-v4-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102
+            tools/hcsn/qualification_io_20270101
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install fixed numerical reader
+        run: python -m pip install numpy==2.3.5
+      - name: Prepare immutable original inputs and frozen sources
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform, sys
+          from pathlib import Path
+          import numpy as np
+          repo = Path(os.environ["GITHUB_WORKSPACE"])
+          source = repo / "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc"
+          base = Path(os.environ["RUNNER_TEMP"]) / "hcsn-continuous-v4"
+          for name in ("inputs", "science", "export"):
+              (base / name).mkdir(parents=True, exist_ok=False)
+          def git(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+          raw = (source / "SOURCE_BINDING.json").read_bytes()
+          assert git(raw) == "b691c3bc80652e237875df76afdc7bd973a71c0a"
+          assert git((repo / "tools/hcsn/qualification_io_20270101/publish_run_blobs.py").read_bytes()) == "2e15ca9724e8ae48ab05818de72debd0641fdef4"
+          binding = json.loads(raw)
+          data = {"SOURCE_BINDING.json": raw}
+          for row in binding["files"]:
+              raw = (source / row["name"]).read_bytes()
+              assert git(raw) == row["git_blob"], row["name"]
+              data[row["name"]] = raw
+          origins = {"FIELDS.npz": repo / "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/inputs/FIELDS.npz",
+                     "INPUT.json": repo / "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/inputs/INPUT.json",
+                     "RECONSTRUCTION.npz": repo / "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v3_194c3b7f/runs/colab_v3/RECONSTRUCTION.npz"}
+          for row in binding["inputs"]:
+              raw = origins[row["name"]].read_bytes()
+              assert len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"]
+              data[row["name"]] = raw
+          for name, raw in data.items():
+              path = base / "inputs" / name
+              path.write_bytes(raw)
+              path.chmod(0o444)
+          (base / "inputs").chmod(0o555)
+          assert np.__version__ == "2.3.5" and sys.version_info[:2] == (3, 12)
+          receipt = {"schema":"hcsn.continuous-v4.ci-environment.v1", "source_commit":os.environ["GITHUB_SHA"],
+                     "python":sys.version, "numpy":np.__version__, "platform":platform.platform(),
+                     "input_count":len(data), "model_calls":0, "full_panel_executed":False}
+          (base / "export" / "CI_ENVIRONMENT.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - name: Execute unchanged auxiliary and continuous panel gates
+        run: |
+          timeout --signal=TERM --kill-after=15s 600s python - <<'PY'
+          import os, resource, runpy, sys
+          from pathlib import Path
+          base = Path(os.environ["RUNNER_TEMP"]) / "hcsn-continuous-v4"
+          os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+          resource.setrlimit(resource.RLIMIT_CPU, (550, 560))
+          resource.setrlimit(resource.RLIMIT_AS, (16 * 1024**3, 16 * 1024**3))
+          resource.setrlimit(resource.RLIMIT_FSIZE, (4 * 1024**2, 4 * 1024**2))
+          resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+          entry = Path(os.environ["GITHUB_WORKSPACE"]) / "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc/github_entry.py"
+          sys.argv = [str(entry), str(base / "inputs"), str(base / "science")]
+          runpy.run_path(str(entry), run_name="__main__")
+          PY
+      - name: Preserve actual outputs and verify input immutability
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          base = Path(os.environ["RUNNER_TEMP"]) / "hcsn-continuous-v4"
+          output = base / "export"
+          output.mkdir(parents=True, exist_ok=True)
+          source = Path(os.environ["GITHUB_WORKSPACE"]) / "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc"
+          binding = json.loads((source / "SOURCE_BINDING.json").read_text())
+          names = ["PANEL_CELL_BLOCK_%03d.json.gz" % i for i in range(17)]
+          names += ["PANEL_INITIAL_CELLS.json.gz"] + binding["outputs"]["ordinary_outputs"] + binding["outputs"]["optional_auxiliary_outputs"]
+          names += ["CI_RUN_RECEIPT.json", "SCIENCE_STDOUT.txt", "SCIENCE_STDERR.txt"]
+          present = []
+          for name in names:
+              path = base / "science" / name
+              if path.is_file():
+                  assert not path.is_symlink() and path.stat().st_size <= 3670016
+                  shutil.copyfile(path, output / name)
+                  present.append(name)
+          checks = []
+          for row in binding["files"] + binding["inputs"]:
+              path = base / "inputs" / row["name"]
+              raw = path.read_bytes() if path.is_file() else b""
+              git = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              passed = path.is_file() and (row.get("git_blob", git) == git) and row.get("bytes", len(raw)) == len(raw) and row.get("sha256", hashlib.sha256(raw).hexdigest()) == hashlib.sha256(raw).hexdigest()
+              checks.append({"name":row["name"],"passed":passed,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"git_blob":git})
+          raw = (base / "inputs" / "SOURCE_BINDING.json").read_bytes() if (base / "inputs" / "SOURCE_BINDING.json").is_file() else b""
+          binding_ok = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "b691c3bc80652e237875df76afdc7bd973a71c0a"
+          report = {"schema":"hcsn.continuous-v4.ci-input-after.v1","files":checks,
+                    "source_binding_unchanged":binding_ok,"all_unchanged":binding_ok and all(row["passed"] for row in checks),
+                    "present_outputs":present,"missing_declared_outputs":sorted(set(names)-set(present))}
+          (output / "CI_INPUT_ATTESTATION.json").write_text(json.dumps(report, indent=2) + "\n")
+          assert report["all_unchanged"]
+          PY
+      - name: Preserve originals as Git blobs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$RUNNER_TEMP/hcsn-continuous-v4/export"
+      - name: Retain complete and partial originals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hcsn-continuous-v4-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hcsn-continuous-v4/export
+          if-no-files-found: error
+          retention-days: 30
