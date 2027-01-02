@@ -1,0 +1,258 @@
+{
+  "affinity": [
+    0
+  ],
+  "binary64_qualification": {
+    "actual_input_arrays": [
+      {
+        "array": "hidden",
+        "completed_words": 4096
+      },
+      {
+        "array": "weight",
+        "completed_words": 262144
+      },
+      {
+        "array": "bias",
+        "completed_words": 4096
+      }
+    ],
+    "affine_dot_terms": 0,
+    "counters": {
+      "binary64_reinterpretations": 270349,
+      "float_as_integer_ratio_calls": 270349,
+      "independent_integer_word_decodes": 270349,
+      "nonfinite_or_bool_rejections": 4,
+      "parameter_comparisons": 3,
+      "word_comparisons_completed": 270349
+    },
+    "direction_decisions": 0,
+    "fits_or_svd": 0,
+    "inverse_root_calls": 0,
+    "model_calls": 0,
+    "numpy_imported": false,
+    "parameter_ratios": {
+      "a_H_hex": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_hex": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "lambda_hex": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      }
+    },
+    "passed": true,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "schema": "hepta.stdlib-binary64-exact-input-interpretation.v1",
+    "scope": "declared sentinels, fixed parameters, and every supplied immutable input word",
+    "sentinels": [
+      {
+        "denominator": "1",
+        "numerator": "0",
+        "word_hex": "0000000000000000"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0",
+        "word_hex": "8000000000000000"
+      },
+      {
+        "denominator": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+        "numerator": "1",
+        "word_hex": "0000000000000001"
+      },
+      {
+        "denominator": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+        "numerator": "-1",
+        "word_hex": "8000000000000001"
+      },
+      {
+        "denominator": "202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+        "numerator": "4503599627370495",
+        "word_hex": "000fffffffffffff"
+      },
+      {
+        "denominator": "44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304",
+        "numerator": "1",
+        "word_hex": "0010000000000000"
+      },
+      {
+        "denominator": "9007199254740992",
+        "numerator": "9007199254740991",
+        "word_hex": "3fefffffffffffff"
+      },
+      {
+        "denominator": "1",
+        "numerator": "1",
+        "word_hex": "3ff0000000000000"
+      },
+      {
+        "denominator": "4503599627370496",
+        "numerator": "4503599627370497",
+        "word_hex": "3ff0000000000001"
+      },
+      {
+        "denominator": "1",
+        "numerator": "179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368",
+        "word_hex": "7fefffffffffffff"
+      }
+    ],
+    "tanh_calls": 0,
+    "torch_imported": false,
+    "zero_sign_checked_by_word_roundtrip": true
+  },
+  "direction_decisions": 0,
+  "direction_module_imported": false,
+  "elapsed_seconds": 2.196990445998381,
+  "fits_or_svd": 0,
+  "input_io": {
+    "binary64_words_validated": 270336,
+    "files_read": 14,
+    "filesystem_bytes_read": 5606338,
+    "length_words_decoded": 64,
+    "metadata_rows_checked": 64,
+    "npy_header_bytes_parsed": 354,
+    "pcm_int16_decoded": 262144,
+    "pcm_padding_values_checked": 42421,
+    "pcm_prefix_sha256_bytes": 524288,
+    "sha256_bytes": 5606338
+  },
+  "input_pins": {
+    "CANDIDATE.bias.npy": {
+      "bytes": 32896,
+      "sha256": "d4ea37d8baf7c19b71b94bd34f6d56d4b1136acec043a1a42c10df998d1be587"
+    },
+    "CANDIDATE.weight.npy": {
+      "bytes": 2097280,
+      "sha256": "c0524a4d990c7cb4914689528b6fc202821267cdb036b96d645efebb202cc7a0"
+    },
+    "HIDDEN.train.META.private.json": {
+      "bytes": 24761,
+      "sha256": "d4e7fe7affc2a94f7c680a244a21ce4d1c459e4420f4a402a0dbe548bf2f1f12"
+    },
+    "HIDDEN.train.npy": {
+      "bytes": 32896,
+      "sha256": "85b3434b5f1eac52bc0abe2ef22242d4b2092d4e11ac12efbb53e34b3ac1b050"
+    },
+    "INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    "speech.train.s16le": {
+      "bytes": 524288,
+      "sha256": "0d7e3eaf61bc3eb2a975490cf622e984f992039349212aad6027a6c2495aa184"
+    },
+    "speech.train.valid.u32le": {
+      "bytes": 256,
+      "sha256": "71fe59d6fb26dd64d574361a26e0270c45ac985d03a1fedcdf36784ba385fd8e"
+    }
+  },
+  "inputs_unchanged": true,
+  "lengths": [
+    3942,
+    1933,
+    3074,
+    3638,
+    2320,
+    3733,
+    4096,
+    4096,
+    3793,
+    4096,
+    4096,
+    3187,
+    3578,
+    2683,
+    2788,
+    2335,
+    3249,
+    3098,
+    3169,
+    3506,
+    2753,
+    4096,
+    4096,
+    4057,
+    3838,
+    4096,
+    4096,
+    3391,
+    3532,
+    4096,
+    3795,
+    4096,
+    3629,
+    4096,
+    3345,
+    4096,
+    3742,
+    4096,
+    4096,
+    4096,
+    4096,
+    4096,
+    3233,
+    4096,
+    4096,
+    4096,
+    3918,
+    3809,
+    3028,
+    3616,
+    2469,
+    2648,
+    3486,
+    3343,
+    1772,
+    3624,
+    2981,
+    2214,
+    2652,
+    3709,
+    2630,
+    1987,
+    3143,
+    1433
+  ],
+  "model_calls": 0,
+  "ndu_inverse_roots": 0,
+  "numpy_imported": false,
+  "once_marker_consumed": false,
+  "original_failed_run_replayed": false,
+  "passed": true,
+  "phase": "complete",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "python_executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "real_uid": 1000,
+  "request_id": "ndu-zerohead-stdlib-parse-288d085a-20270102-v2",
+  "schema": "hepta.zerohead-stdlib-recovery-input-preflight.v1",
+  "scientific_train_ray_dispatched": false,
+  "scope": "seven pinned inputs, metadata/NPY/mask/range and exact word interpretation",
+  "source_identity": {
+    "INPUT_BINDINGS.json": {
+      "bytes": 12106,
+      "sha256": "0566d5a67c4ec88899e7b324cad189172ff63c11339b7677565600e760712cea"
+    },
+    "alpha_input_binding.py": {
+      "bytes": 14024,
+      "sha256": "4c111e1d060cb5e0ccd1efe3cb9a040e50a4c7f68c367d3b2bb22c67fe4c0f0c"
+    },
+    "qualify_restored_inputs_v2.py": {
+      "bytes": 4913,
+      "sha256": "bd1af5d9e507402adc82d655444f4c841de20be1545f8e3e76b8eeda9156c12d"
+    },
+    "stdlib_binary64_profile.py": {
+      "bytes": 4573,
+      "sha256": "b667e05873ea15a4d27446e283a1a3cc7ede0da0c4e48b21e3d780ae825bef61"
+    }
+  },
+  "tanh_calls": 0,
+  "torch_imported": false,
+  "train_affine_dot_terms": 0,
+  "train_ray_module_imported": false,
+  "valid_coordinates": 219723
+}
