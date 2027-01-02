@@ -1,0 +1,319 @@
+{
+  "artifacts": {
+    "PLAN.json": {
+      "bytes": 1970,
+      "sha256": "fd15d304ec55b12757bdbf80e3f966bd008a766e6fd53c1e89444e30c9db688e"
+    },
+    "RUN_STARTED.json": {
+      "bytes": 404,
+      "sha256": "01d516ce3419359ccdb5cb0287c241e5e4dc17292d3f1899f0dfd71635650532"
+    },
+    "factors/merged_augmented_R.npy": {
+      "bytes": 152480,
+      "sha256": "83f50993aaf1165c22b55b7e17ab00787596ca011384cd228aada48cca33a6d2"
+    },
+    "factors/ridge_singular_values.npy": {
+      "bytes": 1152,
+      "sha256": "fe79aa557686e651dd565d7eb352c6bc36942685212c0fd1e71129b675626ffb"
+    },
+    "factors/worker_00.payload.bin": {
+      "bytes": 154455,
+      "sha256": "279394c4cb91453386c41fa395a6c76a75d36c33c33ab7a575977ebfd827615a"
+    },
+    "factors/worker_01.payload.bin": {
+      "bytes": 154524,
+      "sha256": "08f1cae249cfac4f22252c4fa31698b081e9defdf9f2bc9bfeecb8feedc91ac7"
+    },
+    "factors/worker_02.payload.bin": {
+      "bytes": 154725,
+      "sha256": "8371e1428e4e41c282bebc3e62d30151807e35f55b4c915aad6a79e70675b5b9"
+    },
+    "factors/worker_03.payload.bin": {
+      "bytes": 154774,
+      "sha256": "14b11ff7e8427a75496738244b4873001b70acebf4618a28a1fceb4e9dc01eb2"
+    },
+    "merged_field.json": {
+      "bytes": 108228,
+      "sha256": "f71221c88e45800fbe6034a74747d644a119386bc1773b6d9e4437534ad0b412"
+    },
+    "reference/encoder.json": {
+      "bytes": 58779,
+      "sha256": "35e0035565c6a4ab77f7588aa1c0772dc2489e230ed38134a81c45a995de9500"
+    },
+    "reference/protocol.json": {
+      "bytes": 8885,
+      "sha256": "991d2f5535951f6c6eee5bdd48fcf567c57751b0ebeaa25b7968b93b79e217e4"
+    },
+    "reference/selected_field.json": {
+      "bytes": 108232,
+      "sha256": "ec1fef79dca1b986313300847f80707a0ea186d686ae1fee793d5628020d07d0"
+    },
+    "reference/split.json": {
+      "bytes": 9105,
+      "sha256": "afb75c181ea4ea95ff69850b322fa7ab03abecb3901149da787f1374d9225bce"
+    },
+    "run_four_shards.py": {
+      "bytes": 13975,
+      "sha256": "f0d7f56bf88f7b35e0222500eac820c86b23127e4573f39075080a211ae781ee"
+    },
+    "sources/gaussian_decoupling_field.py": {
+      "bytes": 11882,
+      "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+    },
+    "sources/gaussian_distributed_readout.py": {
+      "bytes": 12106,
+      "sha256": "372ceaeab08287a6345c9b6733603398c019880ca2d2951b4a61d59322db1183"
+    },
+    "train_validation_score_differences.npy": {
+      "bytes": 104128,
+      "sha256": "8499eefaa678d33c1cc5aabf6a6fb2e8070d15258180c3e767eb9ba9e85851a1"
+    }
+  },
+  "computation_counts": {
+    "centralized_refits": 0,
+    "distributed_global_fit": 1,
+    "encoder_fits": 0,
+    "hyperparameter_selections": 0
+  },
+  "data_access": {
+    "compressed_source_hashed_in_full": true,
+    "new_accuracy_or_quality_scores": 0,
+    "test_features_decoded": 0,
+    "test_labels_decoded": 0,
+    "test_predictions": 0,
+    "train_labels_decoded": 1000,
+    "validation_labels_decoded": 0,
+    "validation_pixels_decoded": 300
+  },
+  "execution_kind": "new_functional_computation_not_old_run_replay",
+  "finished_utc": "2027-01-02T06:00:44.060195+00:00",
+  "frozen_reference_objective": {
+    "data_half_mse": 0.05706382043953262,
+    "global_regularized_objective": 0.06395758146625398,
+    "regularizer": 0.006893761026721355
+  },
+  "functional_process_cpu_seconds": 0.3936199539999998,
+  "functional_wall_seconds": 0.4597524870041525,
+  "gates": {
+    "operation_counts": true,
+    "readout_relative_frobenius": true,
+    "stationarity_l2": true,
+    "train_and_validation_score_max_abs": true
+  },
+  "global_objective_absolute_difference": 1.3877787807814457e-17,
+  "independently_recomputed_train_stationarity_l2": 3.8840745338852e-16,
+  "limits": {
+    "readout_relative_frobenius_max": 1e-09,
+    "score_max_abs_train_and_validation": 1e-08,
+    "stationarity_l2_max": 1e-10
+  },
+  "merge_call_cost": {
+    "process_cpu_seconds": 0.052568583,
+    "wall_seconds": 0.052812745998380706
+  },
+  "merged_objective": {
+    "data_half_mse": 0.05706382043953261,
+    "global_regularized_objective": 0.063957581466254,
+    "regularizer": 0.006893761026721376
+  },
+  "native_threadpools": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    },
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "operation_counts_actual": {
+    "merge_qr": 3,
+    "ridge_svd": 1,
+    "worker_qr": 4
+  },
+  "operation_timings": [
+    {
+      "kind": "qr",
+      "phase": "worker_0",
+      "process_cpu_seconds": 0.013561938000000051,
+      "shape": [
+        250,
+        138
+      ],
+      "wall_seconds": 0.013561116007622331
+    },
+    {
+      "kind": "qr",
+      "phase": "worker_1",
+      "process_cpu_seconds": 0.005514813000000007,
+      "shape": [
+        250,
+        138
+      ],
+      "wall_seconds": 0.005516951001482084
+    },
+    {
+      "kind": "qr",
+      "phase": "worker_2",
+      "process_cpu_seconds": 0.0022648670000000592,
+      "shape": [
+        250,
+        138
+      ],
+      "wall_seconds": 0.002264466995256953
+    },
+    {
+      "kind": "qr",
+      "phase": "worker_3",
+      "process_cpu_seconds": 0.009112874999999798,
+      "shape": [
+        250,
+        138
+      ],
+      "wall_seconds": 0.009124917996814474
+    },
+    {
+      "kind": "qr",
+      "phase": "merge",
+      "process_cpu_seconds": 0.0035593849999999705,
+      "shape": [
+        276,
+        138
+      ],
+      "wall_seconds": 0.003561258999980055
+    },
+    {
+      "kind": "qr",
+      "phase": "merge",
+      "process_cpu_seconds": 0.005687959000000076,
+      "shape": [
+        276,
+        138
+      ],
+      "wall_seconds": 0.005684427000232972
+    },
+    {
+      "kind": "qr",
+      "phase": "merge",
+      "process_cpu_seconds": 0.003881171000000183,
+      "shape": [
+        276,
+        138
+      ],
+      "wall_seconds": 0.0038768439990235493
+    },
+    {
+      "kind": "svd",
+      "phase": "merge",
+      "process_cpu_seconds": 0.012885515000000014,
+      "shape": [
+        138,
+        128
+      ],
+      "wall_seconds": 0.012880765003501438
+    }
+  ],
+  "payload_bytes": 618478,
+  "plan_sha256": "fd15d304ec55b12757bdbf80e3f966bd008a766e6fd53c1e89444e30c9db688e",
+  "python": "3.12.16",
+  "qr_objective_vs_original_rows_absolute_difference": 2.7755575615628914e-17,
+  "readout_max_abs": 7.542411140093463e-12,
+  "readout_relative_frobenius": 2.922328981798724e-14,
+  "reference_directory": "/tmp/pft_continuation_05110_results/digits_v1",
+  "runner": {
+    "bytes": 13975,
+    "sha256": "f0d7f56bf88f7b35e0222500eac820c86b23127e4573f39075080a211ae781ee"
+  },
+  "scope": "Single-process shard equivalence; no multi-host execution or speedup measurement. QR does not authenticate raw data.",
+  "solver_report": {
+    "basis_count": 128,
+    "coverage_verified": true,
+    "dense_work_units": 18029424,
+    "free_basis_dimension": 128,
+    "gradient_optimizer_steps": 0,
+    "max_augmented_columns": 1024,
+    "max_dense_work_units": 268435456,
+    "max_matrix_elements": 4194304,
+    "merge_qr_count": 3,
+    "model_quality_evaluated": false,
+    "neural_backward_calls": 0,
+    "normalization_mass_abs_residual": 6.821210263296962e-13,
+    "outputs": 10,
+    "parent_sha256": "f558b28133348331d15d32e7114624121523a340e57e66a3c84311bc76e233a2",
+    "parent_weighted_data_half_mse": 0.5,
+    "payload_bytes": 618478,
+    "payload_encoding": "canonical-json-newline-little-endian-binary64-r-v1",
+    "protected_rank": 0,
+    "protected_semantic_max_abs_change": 0.0,
+    "protection_basis_sha256": "f6ffc42581de417343fe473df2e6f2b0ed94794425fe2f35d305cff8e66af6eb",
+    "protection_rank_tolerance": 0.0,
+    "protection_svd_count": 0,
+    "raw_data_authenticity_verified": false,
+    "readout_change_l2": 1174.202795663626,
+    "readout_svd_count": 1,
+    "reduced_stationarity_l2": 5.282397314198666e-16,
+    "reduction_order": "canonical-id-tuples-sequential-left-fold",
+    "regularized_objective": 0.06395758146625397,
+    "ridge": 1e-08,
+    "sample_ids_sha256": "a524816f06226abe35a1ba52aaa762af093ff493603d4d49a1903ce918113e87",
+    "solver": "global-mean-augmented-qr-protected-ridge-svd-v1",
+    "total_weight": 1000.0,
+    "training_rows": 1000,
+    "weighted_data_half_mse": 0.057063820439532585,
+    "work_unit_profile": "rows*cols*min(rows,cols); coordinator and worker QR/SVD proxies, not FLOPs",
+    "worker_count": 4,
+    "worker_dense_work_units": 19044000,
+    "worker_qr_count": 4
+  },
+  "started_utc": "2027-01-02T06:00:43.598702+00:00",
+  "stationarity_gate_value": 5.282397314198666e-16,
+  "status": "passed",
+  "timing_semantics": "Operation timings are nested within worker/merge call timings; do not sum the two levels.",
+  "train_score_max_abs_difference": 1.84297022087776e-14,
+  "validation_score_max_abs_difference": 1.1532441668293814e-14,
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "worker_call_costs": [
+    {
+      "process_cpu_seconds": 0.05973778800000007,
+      "rows": 250,
+      "wall_seconds": 0.05973898399679456,
+      "worker": 0
+    },
+    {
+      "process_cpu_seconds": 0.0699904899999999,
+      "rows": 250,
+      "wall_seconds": 0.07000853899808135,
+      "worker": 1
+    },
+    {
+      "process_cpu_seconds": 0.039315892999999935,
+      "rows": 250,
+      "wall_seconds": 0.05634865500906017,
+      "worker": 2
+    },
+    {
+      "process_cpu_seconds": 0.033074494000000065,
+      "rows": 250,
+      "wall_seconds": 0.03308181499596685,
+      "worker": 3
+    }
+  ]
+}
