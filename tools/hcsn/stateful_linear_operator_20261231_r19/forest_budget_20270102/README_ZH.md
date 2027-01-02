@@ -37,3 +37,11 @@ V1 的边界输入拒绝保留于 `runs/local_v1`。V2 将该输入明确纳入�
 该实现仍是 Python 研究参考。连续有界执行器、多 cell 连续风险包络、部分观测信念状态、跨进程 owner 的真实消耗、HIA 原生部署以及独立任务上的净收益需要各自验证。单节点连续风险 V4 的既有成功不能移植成这个森林实现的连续执行证明。
 
 理论与重构决策见 `research/hcsn_fbsde_review_20261231/forest_budget_20270102/`；总研究入口见 `research/hcsn/README_ZH.md`。云运行状态与仓库审计另存于审计目录，不能将本地执行标成 Colab/Kaggle 结果。
+
+## 独立远端 V5 执行
+
+同一冻结面板在 HeptaRuntime pocket4 单次执行通过 2,110 项；完整原件读回另有 102 项核验通过。远端面板 wall 1.107865843 秒、CPU 1.106519181 秒；这些数值不含环境准备或整体研究成本。本地/远端 Python 补丁分别为 3.12.16/3.12.14，三个数值依赖版本一致。
+
+[独立资格及科学原件](../../../../research/hcsn_fbsde_review_20261231/forest_budget_20270102/remote_readback/PUBLIC_QUALIFICATION_V5_ZH.md)说明原始归档与公开科学子集、源身份、失败保留和读回。固定四节点五对计时的远端中位数为候选 0.001074034 秒、旧枚举 0.008025509 秒，约 7.47 倍；这与本地 5.09 倍分别属于各自环境，均非任务收益结论。
+
+[部分观察准入](../../../../research/hcsn_fbsde_review_20261231/forest_budget_20270102/OBSERVATION_ADMISSION_ZH.md)给出未知环境下的先验、适应性与总体根预算要求；当前已知完整根状态接口没有自动升级成一般 belief 控制器。

@@ -14,7 +14,7 @@
 | 77 维实际数值消费者 | 双字 binary32 已完成原生产者全步回放与旧终点约束；直接全事件替换的保持失败，原件保留 | [原消费者执行与失败](../../tools/hcsn/quadratic_readout_fp32_20270101/RUN_ZH.md) |
 | 终端查询有界投影 | 后继消费者关闭旧面板的事件扰动缺口；预注册新 192 轨迹出现分类回退，**此版本禁止采用**。这些输入现已暴露，修复后不能再称为未见确认集 | [实际结果与新样本失败](../../tools/hcsn/terminal_projected_readout_20270101/RUN_ZH.md) |
 | 多 cell 固定反馈与完整物理核 | 固定 dual 反馈已有本地/Colab 资格；三面板完整核科学运行通过，但原件只回收 11/15、原 runtime 为 NOT_FOUND 且无本任务 release 回执 | [固定反馈](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/README_ZH.md)、[完整核](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/full_state_kernel_20270101/README_ZH.md) |
-| 森林共享整数预算／本地面板 V5 | 极小 dual 中间下溢修复后，32 小案例、16/64/128 Cell 三路径、16 拒绝、3 根拟合及 5 计时对，共 2,110 断言通过。历史 V4 的 1,977 项有限通过保留；旧源码排队 run 不算 V5 资格，新源码独立 runner 待确认 | [森林规范入口](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/README_ZH.md)、[本地 V5 原结果](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/runs/local_v5/SUMMARY.json) |
+| 森林共享整数预算／本地面板 V5 | 极小 dual 中间下溢修复后，32 小案例、16/64/128 Cell 三路径、16 拒绝、3 根拟合及 5 计时对，共 2,110 断言通过。历史 V4 的 1,977 项有限通过保留；旧源码排队 run 不算 V5 资格；独立 pocket4 同面板 2,110 项及 102 项原件读回已通过 | [森林规范入口](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/README_ZH.md)、[本地 V5 原结果](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/runs/local_v5/SUMMARY.json) |
 | 因果 belief 与局部记忆消费者 | 后继固定候选旧 768 为 637→643、新 192 为 153→156，零观察回退；192 是 96 镜像 seed 对。保留事后同信息 Bayes 172/192 及原保持合同边界，未证明一般能力或真实采用 | [独立保存数组审阅](../../tools/hcsn/causal_belief_readout_20270101/runs/github_v1/review/INDEPENDENT_REVIEW_ZH.md) |
 | F2 独立 V2 研究链 | 真实 producer、18 原件绑定、ResearchStore 采用/冷读/重试/回滚及三个冷进程已有限闭合；复用旧 12,000 历史，新增独立样本、训练和 HIA/native 均为 0 | [F2 实际资格](../cell_system_review_20261231/composite_real_v2_binding_r0/F2_REAL_V2_QUALIFICATION_ZH.md)、[Cell 当前状态](../cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md) |
 
@@ -51,3 +51,11 @@
 Phase V5 原包未恢复、旧五库失败、历史云端 UNKNOWN 及未确认 release 统一见 blocker 表和机器台账，不由新资格抵消。旧入口可从 [8403 历史版本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/research/hcsn/README_ZH.md)追溯。
 
 当前森林 V5 源已发布于 [a543b6bc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a543b6bc613d00a302ebdaf8d91d63e56b502595)，2,110 项原结果与独立下溢复核已发布于 [18e2911c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/18e2911c183741c4e47b5ee1a1d3a1f06731defe)。9 份冻结依赖的远端 Git blob 与本地冻结内容全部一致；源码发布与独立运行资格分别登记。
+
+## 新增模块与观察准入补审
+
+[十模块固定语义补审](audit_increment_20270102/HCSN_New_Module_Semantic_Review_20270102_ZH.md)读取 56 份公开文本并核对内容身份。ACT R3 的 8,633 次 native 调用、retention 的 10,009 次 native 调用与 139,873 原件检查已有各自有限资格；下一步是同一真实 forecast→保持→ACT→owner/effect 的因果链和完整费用，不重复执行这些旧面板。
+
+[部分观察准入](../hcsn_fbsde_review_20261231/forest_budget_20270102/OBSERVATION_ADMISSION_ZH.md)区分已有先验/过滤反例与新增的密度鞅系数适应性、共同反馈条件和随机环境总体风险关系；精确混合预测不自动构成可实施最优控制。
+
+[独立远端 V5 资格](../hcsn_fbsde_review_20261231/forest_budget_20270102/remote_readback/PUBLIC_QUALIFICATION_V5_ZH.md)保留科学原件与环境差异；同一面板的复跑不增加独立任务样本。

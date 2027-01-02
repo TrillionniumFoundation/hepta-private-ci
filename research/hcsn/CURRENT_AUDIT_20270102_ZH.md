@@ -13,11 +13,11 @@
 | 子范围 | 当前证据 | 必须保留的边界 |
 | --- | --- | --- |
 | 连续单 Cell 包络 V4 | [原审阅](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/v4_b691c3bc/runs/github_v4/RESULT_REVIEW_ZH.md)：2,584 单元、34 层，风险 [0.2766203919635275,0.3243182328966097]，通过固定 .35 门 | 固定单 Cell、全观测、单事件；同风险 Newton 微小收益未分辨。原 [V2 宽界](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/RUN_ZH.md)继续保留 |
-| 森林整数预算，本地面板 V5 | [规范入口](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/README_ZH.md)与 [原 SUMMARY](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/runs/local_v5/SUMMARY.json)：32 小案例、16/64/128 Cell 三路径、16 拒绝、3 根拟合、5 计时对，2,110 断言通过 | 当前新源码独立 GitHub runner 尚待确认；V4 原 1,977 项有限通过及后续发现的极小 dual 中间下溢均保留；非连续多 Cell 风险、原生/设备或真实任务收益 |
+| 森林整数预算，本地面板 V5 | [规范入口](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/README_ZH.md)与 [原 SUMMARY](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/runs/local_v5/SUMMARY.json)：32 小案例、16/64/128 Cell 三路径、16 拒绝、3 根拟合、5 计时对，2,110 断言通过 | 独立 pocket4 同面板与 102 项完整原件读回已通过；GitHub 新 run 的单次观测仍为排队；V4 原 1,977 项有限通过及后续发现的极小 dual 中间下溢均保留；非连续多 Cell 风险、原生/设备或真实任务收益 |
 | causal belief | [独立审阅](../../tools/hcsn/causal_belief_readout_20270101/runs/github_v1/review/INDEPENDENT_REVIEW_ZH.md)：旧 637→643、新 153→156，零观察回退，4,602 保存数组检查 | 新 192 是 96 镜像 seed 对且已暴露；同信息纯 Bayes 事后 172/192 及 markov 50→48 必须按原目标/保持合同比较 |
 | F2 独立 V2 研究链 | [实际资格](../cell_system_review_20261231/composite_real_v2_binding_r0/F2_REAL_V2_QUALIFICATION_ZH.md)：三 producer 阶段、18 原件绑定、三个冷进程和采用/重试/回滚 | 复用原 12,000 历史、72,000 概率标量差 0；新增独立样本、训练、HIA/native 均为 0，不能覆盖 F1 或生产采用 |
 
-森林 V5 的活动源码 SHA256：`budget_messages.py` 仍为 `8816306fbc60bb81ebe223bc8bfe9f1daa6984af18a9612defff1d8e2756068a`，`forest_budget_feedback.py` 更新为 `8a4b7079a7075e6a89c6da577c862827231e41d4b23bb13781c634f06e2300c9`。本地 V5 SUMMARY 的 SHA256 为 `b186b9c1599ca7f624c4386fb6c2a5f99e5599fe8a0f46fc6207791c62406aa0`。当前最大 scaled 误差仍为 `4.740999259844614e-15`；候选评价 69、旧枚举 41、独立枚举 32、独立路径 transfer 3。原 V4 SUMMARY 的 SHA256 `8dc12b6e87c37eec0e50f9ef9db33f942f0e43304ae973567287b9172d1a499b` 及其 1,977 项通过不变。断言、计时及重放不计为独立任务样本。
+森林 V5 的活动源码 SHA256：`budget_messages.py` 仍为 `8816306fbc60bb81ebe223bc8bfe9f1daa6984af18a9612defff1d8e2756068a`，`forest_budget_feedback.py` 更新为 `8a4b7079a7075e6a89c6da577c862827231e41d4b23bb13781c634f06e2300c9`。本地 V5 SUMMARY 的 SHA256 为 `b186b9c1599ca7f624c4386fb6c2a5f99e5599fe8a0f46fc6207791c62406aa0`。通常容差 `2e-10` 类别中的最大 scaled 误差为 `4.740999259844614e-15`；含边界逼近类别的全部记录最大误差为 `8.425351004498976e-7`，相应边界容差为 `5e-6`；候选评价 69、旧枚举 41、独立枚举 32、独立路径 transfer 3。原 V4 SUMMARY 的 SHA256 `8dc12b6e87c37eec0e50f9ef9db33f942f0e43304ae973567287b9172d1a499b` 及其 1,977 项通过不变。断言、计时及重放不计为独立任务样本。
 
 针对性独立 430 位审阅在 V4 正常 fee=.2 的原面板之外发现极小 dual 导致中间下溢；V5 修复后扩大到上述 32 小案例和 16 拒绝。原实现 `f7727769`、资格 `173981a`、理论 `fd2c02fd`、V4 原结果 `239b202a` 的发布身份保留。旧 GitHub run `53278052494` 绑定 `173981a`，在本次更新接收的观测中已排队超过 10 分钟且没有产物；不能当作 V5 新源码资格。新冻结需独立 run 确认，历史 UNKNOWN 和排队状态均不改写为完成。
 
@@ -41,3 +41,9 @@ entropy_control、coupled_entropy_control、rate_edit 与小图 fixed_budget_fee
 原双字消费者全事件失败、终端投影新 192 的 150→148 失败、B6 五库失败、历史云 UNKNOWN、缺失原件和未确认释放均保留。当前仍不声明所有 blocker、所有证明语义审计或持续 20 小时工作已完成。
 
 当前森林 V5 源已发布于 [a543b6bc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a543b6bc613d00a302ebdaf8d91d63e56b502595)，2,110 项原结果与独立下溢复核已发布于 [18e2911c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/18e2911c183741c4e47b5ee1a1d3a1f06731defe)。9 份冻结依赖的远端 Git blob 与本地冻结内容全部一致；源码发布与独立运行资格分别登记。
+
+## 后补固定文本与执行范围
+
+固定 18e2911c 的[新增十模块补审](audit_increment_20270102/HCSN_New_Module_Semantic_Review_20270102_ZH.md)完成 53 份全文、1 份完整差分、1 份当前总表相关节、1 份历史标题扫描；56 个文本 blob 重算一致、18 个声明 pin 一致。它补齐本批新增模块的明确阅读范围，不把全部 217 模块升级为全依赖/证明验收。ACT R3 与 retention native 的有限通过已经纳入后续衔接，原失败继续按身份保留。
+
+同一 V5 冻结输入在独立 pocket4 完成 2,110 项断言；本地 Python 3.12.16、远端 3.12.14，NumPy 2.3.5 / SciPy 1.17.0 / mpmath 1.3.0 一致。9 项冻结文件及完整 10 文件输入包前后不变；102 项读回核验无失败。详细来源见[公开资格](../hcsn_fbsde_review_20261231/forest_budget_20270102/remote_readback/PUBLIC_QUALIFICATION_V5_ZH.md)。
