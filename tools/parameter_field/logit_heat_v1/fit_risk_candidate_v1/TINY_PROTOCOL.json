@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.fit-risk-tiny.protocol.v1",
+  "declared_before_execution": true,
+  "executions_before_freeze": 0,
+  "seed": 2027010217,
+  "rng": "NumPy PCG64",
+  "real_head_loads": 0,
+  "real_cache_reads": 0,
+  "real_candidate_optimizations": 0,
+  "groups": 14,
+  "planned_synthetic_optimizer_calls": 2,
+  "synthetic_solver_requests": [
+    "Feasible scalar-kernel toy with analytic D=[1.000001,0], objective margin^2/(2*(1-exp(-4)))",
+    "Same fixed toy, separate two-evaluation ledger: expected preserved exhaustion. Not a real-candidate retry."
+  ],
+  "main_fixture": {
+    "vocabulary": 7,
+    "active_columns": [
+      1,
+      4
+    ],
+    "protected": 2,
+    "edits": 2,
+    "hidden": 2,
+    "fit_rows": 16,
+    "articles": 8,
+    "targets": [
+      1,
+      6
+    ],
+    "variance": 0.8
+  },
+  "independent_oracles": [
+    "scalar Gaussian and full Gram solve",
+    "100-digit Decimal dense full-vocabulary NLL/KL/moments",
+    "independent dense finite-difference gradient",
+    "all28 subsets for top2 of8 articles",
+    "all full-vocabulary rivals",
+    "closed-form minimum-norm toy"
+  ],
+  "tolerances": {
+    "value": 5e-12,
+    "baseline_zero": 5e-14,
+    "gram_norm": 1e-10,
+    "finite_difference_step": 0.00000762939453125,
+    "gradient": 5e-7,
+    "analytic_solver_D_and_objective": 0.000002
+  },
+  "negative_cases": [
+    "same cumulative budget",
+    "solver exhaustion",
+    "normalizer mismatch",
+    "duplicate active IDs",
+    "article count mismatch",
+    "NaN",
+    "rival IDs",
+    "target logit mismatch",
+    "invalid budgets",
+    "stale parent",
+    "diagnostic access",
+    "parent stream mismatch",
+    "raw hash mismatch",
+    "article128/256 mismatch",
+    "missing outside mass",
+    "4MiB/file and8MiB/job"
+  ],
+  "scope": "Synthetic behavior only; not Pythia quality, exact arithmetic feasibility, physical speed or optimizer cross-version equivalence.",
+  "failure": "One execution directory. Preserve any failure; later correction needs a new explicit source/version/result."
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.fit-risk-candidate.protocol.v1",
+  "declared_before_execution": true,
+  "real_optimizations_before_source_freeze": 0,
+  "source_files": [
+    "__init__.py",
+    "geometry.py",
+    "risk.py",
+    "audit.py",
+    "solver.py",
+    "cache_io.py",
+    "runner.py",
+    "tiny_oracle.py",
+    "test_tiny.py",
+    "CACHE_SCHEMA.json",
+    "PINNED_IDENTITY.json",
+    "PROTOCOL.json",
+    "TINY_PROTOCOL.json",
+    "README.md"
+  ],
+  "scientific_scope": "One fixed-family fit-selected candidate; no encoder updates, diagnostic-panel access, or hyperparameter search.",
+  "data": {
+    "vocabulary": 50304,
+    "hidden": 128,
+    "protected_points": 32,
+    "edit_points": 8,
+    "active_columns": 16,
+    "fit_rows": 256,
+    "fit_articles": 128,
+    "rows_per_article": 2,
+    "source_article_id_count": 128,
+    "roles": "Old fit becomes training/selection. Already observed diagnostic128 is excluded and is not a new holdout."
+  },
+  "geometry": {
+    "kernel": "exp(-squared_distance/(2*original_variance))",
+    "denominator": 1,
+    "coordinates": "S=K_EE-K_EP K_PP^-1 K_PE=L L^T; D=L U; C_E=L^-T U; C_P=-K_PP^-1K_PE C_E",
+    "objective": "0.5||U||_F^2",
+    "no_reprojection": true,
+    "gram_recompute_tolerance": 1e-12,
+    "gram_symmetry_tolerance": 1e-14,
+    "original_gram_condition_limit": 1000000000000,
+    "protection": "Exact-arithmetic P=0; report actual F64 residual. Saved-byte/F32 remains separate."
+  },
+  "constraints": {
+    "target_margin": 1.000001,
+    "quarter_cvar_limit": -0.000001,
+    "tail_count": 32,
+    "full_vocab_margin": "Each active rival plus maximum inactive rival, excluding target. Active or inactive target supported.",
+    "article_loss": "Mean of two row NLL changes per article.",
+    "epigraph": "z>=0;z>=article_change-tau;tau+sum(z)/32<=-1e-6",
+    "normalization": "Cached direct inactive logsumexp plus active logits; never active-only renormalization."
+  },
+  "initialization": {
+    "attempts": 1,
+    "D": "Original raw RHS final8 rows, unchanged",
+    "U": "solve(L,initial_D)",
+    "tau": "32nd-largest initial fit article change",
+    "slacks": "max(change-tau,0)"
+  },
+  "optimizer": {
+    "method": "SLSQP",
+    "jacobians": "all analytic",
+    "maxiter": 300,
+    "ftol": 1e-10,
+    "maximum_joint_risk_evaluations": 5000,
+    "budget": "One cumulative ledger from request start. Initialization, unique-U risk evaluations and final independent check all charged. Reserve one final evaluation; same-U cache hits perform no second risk evaluation.",
+    "cooperative_wall_seconds": 180,
+    "threads": 1,
+    "retries": 0,
+    "install_dependencies": false,
+    "environment": "Use existing NumPy/SciPy. Prepare binds actual versions and SLSQP Python/extension hashes; execute checks identical selected dependencies. No cross-version equivalence inferred from tiny."
+  },
+  "acceptance": {
+    "required": [
+      "optimizer.success",
+      "independent coefficient/saved-style F64 full-vocabulary target margin>=1",
+      "independent fit top-quarter article CVaR<=0"
+    ],
+    "scope": "Numerical candidate only: no interval optimality, saved-byte/F32 acceptance, unseen-data quality, or original-weight recovery.",
+    "failure": "Preserve nonconvergence, budget exhaustion, last point and counters. Failure is not infeasibility proof; immutable conflicts concern buffered fixed-family constraints."
+  },
+  "cache_admission": {
+    "schema": "CACHE_SCHEMA.json",
+    "identity": "PINNED_IDENTITY.json",
+    "max_file_bytes": 4194304,
+    "max_complete_independent_job_bytes": 8388608,
+    "normalizer_consistency_atol": 5e-10,
+    "trust_boundary": "Identity checks bind bytes and declarations, not a malicious producer's mathematical correctness. Separately frozen extraction and original full-stream comparison establish provenance."
+  },
+  "outputs": [
+    "U.npy",
+    "D.npy",
+    "COEFFICIENTS.npy",
+    "result.json"
+  ],
+  "execution": "Prepare new request with copied source/inputs. Execute request/source/runner.py once using O_CREAT|O_EXCL; non-success exits nonzero. Extraction and optimization have separate cost ledgers."
+}
