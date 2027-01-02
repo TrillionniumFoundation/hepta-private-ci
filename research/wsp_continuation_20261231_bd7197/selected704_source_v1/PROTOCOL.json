@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.selected-f32-consumer.protocol.v1",
+  "execution_id": "wsp-bd719729-selected-f32-original-consumer-once-v1",
+  "source_only": true,
+  "scientific_execution_admitted": false,
+  "root_dispatch_only": true,
+  "question": "Evaluate the already selected immutable F32 field using the literal original NumPy C.score and the previously saved704 designs. No candidate selection or training.",
+  "selected": {
+    "bytes": 384,
+    "sha256": "7bf6f2e60462b968fec60f287e8fa0006353f5cf2fa8647264ea6d676afc588b",
+    "selection_completed_before_this_quality_evaluation": true,
+    "prior_original_result": {
+      "bytes": 237368,
+      "sha256": "559d48f7a7e2fa6b72aecba5dfe6786fa87a60eff5105852db9e1c144c25d559"
+    },
+    "prior_saved_scope": "Full379 exact domain, old48 physical bytes and original parent budget. This consumer does not rerun those checks or the finite candidate search.",
+    "quality_proven": false
+  },
+  "original_score": {
+    "git_blob": "81c9e37872b6c35c30c14aeee74765163efffb63",
+    "bytes": 310,
+    "sha256": "c622d4a235d88cbe28d86366063076ec5183e4ad1d126eccfd74b9c8a48129a0",
+    "original_contract_blob": "28db3748d48f2669de7ad006f31d31dd0965be20",
+    "formula": "values=np.asarray(h,dtype=np.float64) @ field.astype(np.float64).T; return float(values[1]-values[0])",
+    "action": "score>0 => +1; all other finite values including signed zero => -1",
+    "C_summarize_forbidden": true,
+    "probability_calibration": false
+  },
+  "information": {
+    "all_train_rows": 384,
+    "protected_train_rows": 354,
+    "unprotected_train_rows": 30,
+    "all_are_original_TRAIN": true,
+    "exposed_flows": 64,
+    "independent_seed_pairs": 32,
+    "pairs_per_family": 16,
+    "dependent_members_per_pair": 2,
+    "flow_designs": 5,
+    "primary_design": "ORIGINAL_JOINT",
+    "fresh_holdout": 0,
+    "labels_used_only_after_new_durable_prediction_seal": true,
+    "mixed_TRAIN_JSON": "Whole bytes are read and lexically scanned. Only features,row_id,split are semantically projected before seal; label/latent tokens are skipped.",
+    "old_baseline_information": "Only row identities/design hashes are projected before seal; full old JSON including unselected entries is decoded afterward.",
+    "no_new_filter_encoder_or_sampling": true
+  },
+  "comparisons": {
+    "methods": [
+      "hcsn_parent",
+      "hcsn_nonnegative_residual",
+      "hcsn_mixed_sign_control",
+      "hcsn_finite162_selected"
+    ],
+    "predeclared": "selected versus each saved parent/current/mixed baseline, all reported",
+    "primary": "selected versus current on ORIGINAL_JOINT; descriptive TRAIN and two exposed families separately",
+    "all_five_designs_and_negative_outcomes_retained": true,
+    "train_partitions": [
+      "all384",
+      "protected354",
+      "unprotected30",
+      "each original protection role"
+    ],
+    "protection_anchor": "current hcsn_nonnegative_residual",
+    "budget_anchor": "original zero-posterior parent",
+    "old48_bytes_fixed_distinct_from_parent_budget": true,
+    "wrong_protected_sign_is_not_repaired_by_preservation": true,
+    "matched_BP_available": false,
+    "confidence_intervals": false,
+    "bootstrap": false
+  },
+  "counts_success_plan": {
+    "original_C_score_entered": 704,
+    "original_C_score_returned": 704,
+    "original_C_score_raised": 0,
+    "new_TRAIN_scores": 384,
+    "new_exposed_scores": 320,
+    "logical_F64_row_dots": 1408,
+    "baseline_C_score_calls": 0,
+    "selected_saved_baseline_scores_reused": 2112,
+    "saved_baseline_payoffs_checked": 2112,
+    "unique_labels": 448,
+    "new_payoffs": 704,
+    "total_new_and_reused_payoffs": 2816,
+    "baseline_design_hash_equalities": 704,
+    "protected_action_observations": 354,
+    "exposed_family_method_summaries": 40,
+    "exposed_family_paired_comparisons": 30,
+    "pair_delta_entries_across30comparisons": 480,
+    "train_group_summaries": "4G, where G=3 plus original protection role count",
+    "train_group_comparisons": "3G",
+    "train_prediction_rows": 384,
+    "exposed_prediction_rows": 64,
+    "train_evaluation_rows": 384,
+    "exposed_evaluation_rows": 64,
+    "completed_table_checkpoints": 28,
+    "old1920_parity_reexecuted": 0,
+    "candidate_generation": 0,
+    "parameter_mutation": 0,
+    "RNE": 0,
+    "solver": 0,
+    "encoder": 0,
+    "filter": 0,
+    "training": 0,
+    "backward": 0,
+    "algorithmic_RNG": 0,
+    "C_summarize": 0
+  },
+  "persistence": {
+    "format": "Four canonical JSONL tables plus immutable prefix checkpoints every32 rows and at close.28 checkpoints on a complete run.",
+    "write_policy": "Each complete row is written using an unbuffered full os.write loop. The byte extent is reserved before write. Fsync and checkpoint publication establish durable prefixes.",
+    "counter_semantics": "entered/returned/raised score counters; complete rows written; separately fsynced checkpoint rows. Hard failure can leave later uncheckpointed or partial tail. No tail is counted as a durable checkpoint.",
+    "seal": "All384+64 prediction rows fully completed, fsynced, hashed and read back before any evaluation label decoding.",
+    "timings": "Whole phases, CPU and wall; per-table write/fsync/checkpoint publication wall. No speedup is presumed from changed I/O grouping."
+  },
+  "numeric_scope": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "runtime": "Exact original nominal venv, binary/prefix/import route and saved runtime manifest; freshly observed metadata plus before/after observations.",
+    "old_baseline_parity": "No baseline score recomputation or new1920 bitparity.704 design hashes checked; stored score hex/bits/actions/payoffs rechecked. Actual OS/FENV/late backend identity not fully asserted.",
+    "no_sigmoid_Brier_NLL": true,
+    "Pocket_ACT_ESCALATE_evaluated": false,
+    "economic_payoff_NDU_evaluated": false
+  },
+  "resources": {
+    "worker_work_seconds": 240,
+    "worker_total_seconds": 250,
+    "worker_cpu_soft_seconds": 120,
+    "worker_cpu_hard_seconds": 122,
+    "worker_address_space_bytes": 536870912,
+    "owner_success_seconds": 290,
+    "owner_hard_seconds": 295,
+    "owner_cpu_soft_seconds": 20,
+    "owner_cpu_hard_seconds": 22,
+    "owner_address_space_bytes": 268435456,
+    "provider_seconds": 300,
+    "evidence_bytes": 16777216,
+    "file_bytes": 4194304,
+    "row_bytes": 65536,
+    "log_bytes": 1048576,
+    "evidence_file_count": 256
+  },
+  "budget_change": {
+    "new_identity": true,
+    "original_1408_identity_and_budget_unchanged": true,
+    "original_job": "1a2d54ad89f-2493-749",
+    "observed_original": "timed_out/124;90 saved TRAIN rows,180 saved scores,0 EXPOSED; no complete result/worker terminal",
+    "why_new_budget": "One selected payload requires704 calls. The original30s worker/50s provider did not complete1408 calls. New300s provider and240s work envelope are explicit, finite and Root-reviewable; lower I/O call count is a design change, not a demonstrated acceleration.",
+    "no_original_prefix_reused_as_new_predictions": true,
+    "no_automatic_retry": true
+  },
+  "failure": {
+    "ordinary": "Save failure, completed tables/prefixes, available phase/call counts, runtime and source/input post-observations. Owner holds leader WNOWAIT, kills PGID, then reaps.",
+    "hard": "External timeout or kill can leave no internal terminal/result/ZIP. Collect the complete existing namespace, all checkpoints/tails and provider stdout/stderr; never fabricate absent files.",
+    "alarm_limit": "Python alarms trigger interruption at interpreter boundaries; actual full-process hard coverage comes from the separately admitted external HeptaRuntime300s supervisor.",
+    "post_identity": "Runtime AFTER/diff and actual source/input descriptors are persisted before equality gates; the entrypoint is part of frozen source inventory.",
+    "custody": "Separate reviewed byte-only collector uses <=2MiB compressed shards; <=20MiB original task namespace, <=24MiB all custody outputs, <=16 shards. Source/input bytes never modified; all successful and failure prefixes are kept.",
+    "science_failure_not_upgraded_by_custody": true
+  },
+  "implementation_scope": {
+    "inherited_tree": "3737b1357c9101d131dcaaa50ef69ccf69bc8876",
+    "inherited_freeze_sha256": "cc06f1cb282a53c1902dfead5910e68bbc999da1c6567b94f2970f30d330edce",
+    "unchanged_modules": [
+      "original_score.py",
+      "metric_helpers.py",
+      "consumer_io.py",
+      "label_gate.py",
+      "pred_runtime_helpers.py"
+    ],
+    "functional_change": "Two fixed KKT payloads -> one already selected F32 payload;3 comparisons; exact704 call accounting. Data design construction and score math retained."
+  },
+  "adoption": {
+    "quality": false,
+    "production": false,
+    "orders": 0
+  },
+  "actual_scientific_calls": 0
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.train30.signed12.input-requirements.v1",
+  "execution_id": "wsp-bd719729-train30-signed12-absolute-margin-v1",
+  "inputs": {
+    "domain": {
+      "bytes": 771029,
+      "sha256": "3b075bc9b6d7465d97627c7b191fadef89410ae53649c31b41890a38df74c22e"
+    },
+    "truth": {
+      "bytes": 189963,
+      "sha256": "d1a8c70a8602d5ca262b63b427494da912d712a6489dda40513ee9072948de66"
+    },
+    "joint": {
+      "bytes": 73856,
+      "sha256": "d3cd33ec3d5aeb726b67a1b59d3289c70b98925156cb44878460880c31949358"
+    },
+    "cheap": {
+      "bytes": 11965,
+      "sha256": "4c819cb15f4bc10b401b0a10b4b70f39ded5524ab527bac551b9ba8d494c94b1"
+    }
+  },
+  "joint_payload": {
+    "bytes": 73728,
+    "sha256": "e6807c20d377c5b8417056df2a90205b1be6e2219e8d7146f6c83d89b59c3b2d",
+    "shape": [
+      384,
+      24
+    ],
+    "dtype": "<f8",
+    "derived_from_existing_archive": {
+      "bytes": 748086,
+      "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e",
+      "member_basename": "POSTERIOR_JOINT.npy"
+    },
+    "transport_only_extraction_allowed_after_Root_review": true,
+    "no_filter_or_array_regeneration": true
+  },
+  "old_domain_role_map": {
+    "selected_static_truth": 8,
+    "correct_static_old_sign": 90,
+    "dynamic_old_sign": 256
+  },
+  "kept332_correctness_provenance": "Prior fixed TRAIN label audit; this run does not freshly decode protected labels.",
+  "source_paths_must_be_bound_before_staging": true,
+  "do_not_guess_missing_tensor_bytes": true
+}

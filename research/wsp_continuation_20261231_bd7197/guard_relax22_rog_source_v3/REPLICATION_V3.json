@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.guard-relax22.predeclared-persistent-replication.v3",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication",
+  "previous_execution_id": "wsp-bd719729-guard-relax22-train-v2",
+  "previous_outer_exit": 0,
+  "previous_QP_returns": 3,
+  "previous_KKT_returns": 3,
+  "previous_conditional_TRAIN_readouts": 1536,
+  "previous_original_result_available": false,
+  "previous_loss": "Unique raw files and unfinished full-archive in volatile memory filesystem disappeared after environment reset. Original external/worker/owner observations survive in Library.",
+  "surviving_observations_library": "libfile_fde3_f-332795f38f9c8191b16c4d7de380ccfc_8da960a3c0b48191a74898256d846263",
+  "old_source_freeze": {
+    "bytes": 14418,
+    "sha256": "b31f560225271adbefe70cef4c87252c4c329decdeca24b27de0e7777b10c28c"
+  },
+  "old_source_tree": "51e4a08c6898d474d8dae0720bbfd981b59257a5",
+  "changes": [
+    {
+      "path": "INPUT_REQUIREMENTS.json",
+      "before": {
+        "bytes": 1098,
+        "sha256": "0a610cf91ce33af98ee3c068081a80c05754ced38799b4aa909e3ec6a9dba65c"
+      },
+      "after": {
+        "bytes": 1121,
+        "sha256": "a3e04fb316cef6d75b18e6bc49f090304413978d1c33ef8716e5f2ac79072162"
+      }
+    },
+    {
+      "path": "source/control.py",
+      "before": {
+        "bytes": 17506,
+        "sha256": "bc7c262d7d23fcbc5c441ad5e8ecbbd7c15d5b1524bad85fb01f4c3187eb72b8"
+      },
+      "after": {
+        "bytes": 17529,
+        "sha256": "551c5024d263f3ea018d485f5d15b3b957f2cf791ca423c5d1c3656b1687feb4"
+      }
+    },
+    {
+      "path": "templates/LOCAL_COMMANDS.template.json",
+      "before": {
+        "bytes": 3481,
+        "sha256": "1a30ba3e0f8b76821403c2dd47ecbfe13ad203a33e6b5cc847231a3fd15c5960"
+      },
+      "after": {
+        "bytes": 3504,
+        "sha256": "e3a003b317447592cf0927d2b279a225b159fcf753b8eefb926ab622934d4fd2"
+      }
+    },
+    {
+      "path": "templates/ROOT_ADMISSION.template.json",
+      "before": {
+        "bytes": 1341,
+        "sha256": "1efa8c40bcb5d776af7b7f8ea7a524d27c1ee5f2ba5422499f3a05f3e585d877"
+      },
+      "after": {
+        "bytes": 1364,
+        "sha256": "5d035bc7ad52918609980b41991eff7e5886fbd95b9aa9394e03abfd1fc7da58"
+      }
+    },
+    {
+      "path": "templates/ROOT_EXTERNAL_REQUEST.template.json",
+      "before": {
+        "bytes": 888,
+        "sha256": "db02f912a548a998621a95a58bde96e6810c63a6f205d515ccd8a30c7a97b3e4"
+      },
+      "after": {
+        "bytes": 911,
+        "sha256": "011e1bd0f8a1d78f9206b364ae8a22ff7836701b8a893980eadf71b6e819ba12"
+      }
+    }
+  ],
+  "active_python_unchanged": [
+    "source/__init__.py",
+    "source/archive_parts.py",
+    "source/dense_qp.py",
+    "source/entry.py",
+    "source/evaluate.py",
+    "source/exact_f32.py",
+    "source/fixed_realization.py",
+    "source/independent_kkt.py",
+    "source/original/__init__.py",
+    "source/original/bounded_io.py",
+    "source/original/independent_input_check.py",
+    "source/original/independent_kkt_check.py",
+    "source/original/input_adapter.py",
+    "source/original/primary12_algebra.py",
+    "source/original/two_parameter_contract.py",
+    "source/payload_check.py",
+    "source/prepare_local.py",
+    "source/rational.py",
+    "source/run_draft.py",
+    "source/run_owner.py",
+    "source/run_worker.py",
+    "source/runtime_probe.py",
+    "source/science.py",
+    "source/selection.py",
+    "source/shared_problem.py",
+    "source/support.py"
+  ],
+  "scientific_function_changes": 0,
+  "selection_changes": 0,
+  "budget_changes": 0,
+  "source_schema_v2_retained": true,
+  "reason": "New independently declared replication to recover the quality comparison after raw-evidence loss; never replace or relabel the completed v2 run.",
+  "fresh_holdout": false,
+  "new_independent_samples": 0,
+  "original_training_rows": 384,
+  "replication_extra_counts_if_complete": {
+    "QP": 3,
+    "KKT": 3,
+    "conditional_TRAIN_readouts": 1536
+  },
+  "score_selection_uses_v2_result": false,
+  "persistent_output_required": true,
+  "root_free_space_preflight_bytes": 100663296,
+  "root_terminal_and_quality_readback_before_archiving": true,
+  "archive_Library_transfer_required": true,
+  "automatic_retry": false,
+  "scientific_execution_admitted": false
+}

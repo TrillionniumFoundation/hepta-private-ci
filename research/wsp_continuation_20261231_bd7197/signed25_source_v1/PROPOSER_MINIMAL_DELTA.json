@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.train30.signed25.proposer-minimal-delta.v1",
+  "original_blob": "f6e32aed8606b9250dd98eed8f522cf53204006f",
+  "new_source_path": "source/exact_lp25.py",
+  "replacements": [
+    {
+      "before": "\"\"\"Exact bounded LP proposer. c + A x >= 0; maximize final coordinate.",
+      "after": "\"\"\"Exact bounded signed25 LP proposer. c + A x >= 0; maximize delta.",
+      "occurrences": 1
+    },
+    {
+      "before": "cap = 32768 if initial else 1 << 20",
+      "after": "cap = 32768 if initial else 131072",
+      "occurrences": 1
+    },
+    {
+      "before": "1 <= n <= 13 and len(matrix) == n",
+      "after": "1 <= n <= 25 and len(matrix) == n",
+      "occurrences": 1
+    },
+    {
+      "before": "type(anchor) is tuple and 2 <= len(anchor) <= 13",
+      "after": "type(anchor) is tuple and len(anchor) == 25",
+      "occurrences": 1
+    },
+    {
+      "before": "type(rows) is tuple and 1 <= len(rows) <= 409",
+      "after": "type(rows) is tuple and len(rows) == 399",
+      "occurrences": 1
+    }
+  ],
+  "reverse_text_equality_checked": true,
+  "main_iteration_body_changed": false,
+  "mathematical_execution_performed": false,
+  "resource_change": "Dimension becomes exactly25 and rows399; derived rational cap tightened to131072bits. Iterationcap128 unchanged."
+}

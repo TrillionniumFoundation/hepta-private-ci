@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.ndu-global-variational.source-review.v1",
+  "source_only": true,
+  "formula_review_pass": true,
+  "conditions": [
+    "beta>0",
+    "Delta>0",
+    "Every R_pi in L2",
+    "Common objective, reward definition, units and policy class"
+  ],
+  "sup_exchange_is_product_set_identity": true,
+  "uniform_bounded_return_required_for_common_compact_rectangle": true,
+  "no_global_convergence_from_coordinate_ascent": true,
+  "fixed_inner_m_t": true,
+  "Markov_information": "Observed z plus physical belief; joint belief(state,z) if reward hidden; other hidden cost/parameter/budget state retained as needed.",
+  "collapsed_encoder_counterexample": {
+    "X": [
+      -1,
+      1
+    ],
+    "probabilities": [
+      "1/2",
+      "1/2"
+    ],
+    "Y": [
+      -1,
+      1
+    ],
+    "beta": 4,
+    "Delta": 1,
+    "history_policy": "Y=-X",
+    "J_history": "0",
+    "all_collapsed_memoryless_J_upper": "5-4*sqrt(2)<0",
+    "restriction": "No hidden state, randomness or new input preserving X; downstream edits retain the collapsed information and action set.",
+    "financial_or_checkpoint_claim": false
+  },
+  "coordinate_ascent_counterexample": {
+    "laws": [
+      "R=0 deterministically",
+      "R=2 deterministically"
+    ],
+    "beta": 2,
+    "Delta": 1,
+    "fixed_point": [
+      "policy R=0",
+      "m=0",
+      "t=1"
+    ],
+    "value": 0,
+    "global_value": 2
+  },
+  "new_numeric_calls": 0,
+  "models": 0,
+  "HIA": 0,
+  "H": 0,
+  "scientific_execution_admitted": false
+}

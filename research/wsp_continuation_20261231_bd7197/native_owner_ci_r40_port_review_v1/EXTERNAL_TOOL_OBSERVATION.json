@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.native-owner-ci.r40-metadata-tool-observation.v1",
+  "request": {
+    "cmd": "timeout --signal=TERM --kill-after=1s 10s python3 -I -B /dev/shm/bd719729_wsp/native_owner_ci_r40_port_v1/metadata_checks.py",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000
+  },
+  "initial_tool_return": {
+    "chunk_id": "878592",
+    "wall_time_seconds": 0.298198029,
+    "exit_code": 0,
+    "original_token_count": 30,
+    "output": "{\"expected_rejections\": 10, \"gate_cases\": 11, \"gate_returns\": 1, \"native_calls\": 0, \"rustc_calls\": 0, \"status\": \"PASS\"}\n"
+  },
+  "terminal_observed": true,
+  "exit_code": 0,
+  "scope": "Exact source/AST comparison and 11 synthetic dep-info gate cases. No Rust compiler, Cargo, Git subprocess, H, native execution or remote ref mutation.",
+  "timing": "The tool wall interval and checker monotonic/CPU prefixes have different starting points; they are not summed.",
+  "preparation_history": [
+    {
+      "kind": "V8 inspection script",
+      "outcome": "ReferenceError before any external tool call",
+      "detail": "Local variable named text shadowed the output helper; inspection was corrected. No file, compiler or test execution occurred."
+    },
+    {
+      "kind": "combined binding/readback/test orchestration",
+      "outcome": "aborted before dispatch",
+      "detail": "No nested call from that invocation occurred. The subsequently completed binding/readback and sole metadata test are separately recorded."
+    }
+  ]
+}

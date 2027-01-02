@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.ndu-ci-default-route.patch-scope.v1",
+  "workflow_two_hunks": true,
+  "old_block_start_line": 88,
+  "old_block_lines": 31,
+  "new_block_lines": 20,
+  "artifact_removed_line": 280,
+  "guard_file_edited": false,
+  "owned_profile_edited": false,
+  "all_other_workflow_text_unchanged": true,
+  "in_memory_exact_patch_application": [
+    {
+      "path": ".github/workflows/hia-ndu-bridge.yml",
+      "hunks": 2,
+      "exact_applied_bytes": true
+    },
+    {
+      "path": "hia/ndu_bridge_selfhost_custody.py",
+      "hunks": 1,
+      "exact_applied_bytes": true
+    },
+    {
+      "path": "hia/tests/test_ndu_bridge_selfhost_custody.py",
+      "hunks": 1,
+      "exact_applied_bytes": true
+    }
+  ],
+  "workflow_old": {
+    "bytes": 15270,
+    "sha256": "8091822d68435279de14c3280ce7e565afc6a7ab27defe5a28a2903a08e231b0"
+  },
+  "workflow_new": {
+    "bytes": 14573,
+    "sha256": "168fca23866ca8a81a4d4aa4b5a33ccaa8ab7a6a9a5ae3e7f6e3771ea690bc17"
+  },
+  "guard_source_changed": false,
+  "owned_profile_changed": false,
+  "compiler_pin_changed": false,
+  "cargo_features_changed": false,
+  "protocol_test_selection_changed": false,
+  "ci_wall_minutes_before": 20,
+  "ci_wall_minutes_after": 20,
+  "new_selected_route": "native-selfhost (default; no --native-selfhost flag) + GNU ar/objcopy/ld",
+  "fallback_or_retry_added": false
+}

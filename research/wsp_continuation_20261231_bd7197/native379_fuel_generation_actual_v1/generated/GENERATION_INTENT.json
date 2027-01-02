@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.original379.fuel-generation-intent.v1",
+  "revision": 1,
+  "execution_identity": "wsp-bd719729-original379-fuel-generate-v1",
+  "source_freeze": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1/SOURCE_FREEZE.json",
+    "bytes": 10849,
+    "sha256": "464933ddea54a3b156aa9de7a1e8d36ab4bbfb47ac09e789d9501d3391fff77b"
+  },
+  "source_review": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1/INDEPENDENT_OPTIMIZATION_SOURCE_REVIEW.json",
+    "bytes": 2230,
+    "sha256": "f309758978df704d96baad765f5ed68baef5e2a9b1ea5038eb8b6119572a08ed"
+  },
+  "admission": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1/GENERATION_ADMISSION.json",
+    "bytes": 1844,
+    "sha256": "5ebfaa1a9839f0684f2baff9415d50e566320889bd1d3282b58542d73365caca"
+  },
+  "node": {
+    "path": "/usr/bin/node",
+    "bytes": 124827920,
+    "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+    "version": "v22.23.3"
+  },
+  "node_before": {
+    "phase": "before",
+    "bytes": 124827920,
+    "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+    "chunks": 1905,
+    "buffer_bytes": 65536,
+    "fd_name_identity": "66306:17188954:124827920:1790150208000000000:1790465431623814712",
+    "held_same_fd": true
+  },
+  "optimizer": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1/source/optimize_guard379_fuel.js",
+    "bytes": 19223,
+    "sha256": "c1b121bdc074b03185f15119ee0660d898270b068af72c22db950dc9280289c1",
+    "git_blob": "11497e0a3f2925fba360a474879b73147b567132"
+  },
+  "shape_checker": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1/source/check_guard379_fuel_shape.js",
+    "bytes": 12838,
+    "sha256": "1698b36d89260a8b7bde4ed745720df0cbdcfd0159d9616487e98e70ca85092d",
+    "git_blob": "81e7a6033d1f64f8ff59a13f081dd129aa1463b2"
+  },
+  "old_core": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1/upstream/original379.core.json",
+    "bytes": 449248,
+    "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8",
+    "git_blob": "f639256ac57c064268362f8798e5070fe464d56a"
+  },
+  "bound_original_core": {
+    "bytes": 449248,
+    "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+  },
+  "actual_cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2d61ab7e7-2493-1619.service",
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max": "268435456",
+    "nice": 15
+  },
+  "expected_transform_calls": 1,
+  "expected_original_author_calls": 0,
+  "expected_shape_metadata_calls": 1,
+  "SDK_calls": 0,
+  "VM_calls": 0,
+  "native_calls": 0,
+  "automatic_retry": false,
+  "trace_contract": {
+    "stream": "stdout",
+    "maximum_lines": 128,
+    "maximum_bytes": 65536,
+    "clock": "process.hrtime.bigint",
+    "cpu": "process.cpuUsage; since generation_process",
+    "synchronous_stdio": true,
+    "external_durable_custody_required": true
+  },
+  "old_v1_status": "old_generation_history_preserved; original_Core_blocked_by_static_fuel; no_old_evaluate_replay"
+}

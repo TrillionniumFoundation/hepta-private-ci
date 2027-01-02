@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.original379-fuel-optimization.independent-source-review.v1",
+  "review_pass": true,
+  "scope": "optimizer/proof/checker and exact original Core plus fixed329f runtime only",
+  "optimizer_source_sha256": "c1b121bdc074b03185f15119ee0660d898270b068af72c22db950dc9280289c1",
+  "proof_source_sha256": "a17645b3c5789d280d392939a42ed7ca29641b6db19da3e364ca8ee6ae6611f3",
+  "checker_source_sha256": "c0e220c1f65ef5dade417d15dcf8e00151df87ac13c3875fd2a8e102ca5c8d63",
+  "old_core_sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8",
+  "official_runtime_sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+  "author_and_arithmetic_source_eligible": true,
+  "generator_owner_reviewed": false,
+  "transport_reviewed": false,
+  "metadata_execution_admitted": false,
+  "scientific_execution_admitted": false,
+  "new_generated_core_verified": false,
+  "executions": {
+    "optimizer_body": 0,
+    "author_body": 0,
+    "checker_body": 0,
+    "reference": 0,
+    "fixed_cases": 0,
+    "core_parse_or_verify": 0,
+    "compiler": 0,
+    "vm": 0,
+    "native": 0,
+    "models": 0,
+    "H_processes": 0
+  },
+  "verified_claims": {
+    "original_functions_retained_by_source": 17,
+    "replaced_function_bodies": 3,
+    "new_helpers": 4,
+    "expected_new_total_functions": 24,
+    "centered_two_row_exact_merge": true,
+    "parent_old_cost_preserved": true,
+    "parent_current_old_equality_not_required": true,
+    "all_354_protected_rows_preserved": true,
+    "all_48_columns_preserved": true,
+    "redundant_radix": 4294967296,
+    "limbs_u64": 38,
+    "radix_cells_per_bank": 76,
+    "max_bank_contributions": 96,
+    "max_cell_before_normalization": "96 * (2^32 - 1)",
+    "normalization_carry_max": 95,
+    "nonzero_feature_range_check_precedes_zero_weight_skip": true,
+    "signed_zero_numeric_semantics_preserved": true,
+    "success_complete_bytes_equivalent": true,
+    "unsupported_complete_buffer_old_new_equivalence_claimed": false,
+    "cache_interval": [
+      3328,
+      4096
+    ],
+    "saved_records_interval": [
+      4096,
+      231296
+    ],
+    "final_scratch_clear_interval": [
+      128,
+      4096
+    ]
+  },
+  "conditional_fuel_bounds": {
+    "runtime_rule": "one tick per call entry, operation and terminator; no chain opcodes on this graph",
+    "old_field_structure": 17364,
+    "protected_row_using_checker_caps": 21690,
+    "parent_budget_using_checker_caps": 26406,
+    "prepare_cache_using_checker_caps": 4523,
+    "declared_conservative_case_upper_bound": 9218350,
+    "declared_limit": 9250000,
+    "fixed_sdk_limit": 10000000,
+    "requires_generated_core_shape_caps_and_old_object_equality": true,
+    "wall_time_or_all_cases_completion_claimed": false
+  },
+  "remaining_gates": [
+    "freeze and independently review final generation owner and exact transport",
+    "generate once under Root authority",
+    "read complete derived Core and verify 17 original objects, seven new/replaced bodies and five bounded loops",
+    "fresh metadata and Root actual admission",
+    "original 21-case qualification through unmodified official SDK, with 2 compile / 42 VM / 42 native planned counts",
+    "retain original helper overflow cases, unsupported discard and complete returned observations; distinguish output hashes from raw backing-buffer custody"
+  ],
+  "limitations": [
+    "No actual 379-row candidate dataset used",
+    "No production, model quality or complete-NDU assertion",
+    "A structural cap checker is not an independent semantic proof",
+    "Unsupported return status preserves discard contract, not old/new dirty scratch bytes",
+    "No speedup or scientific completion claim"
+  ]
+}

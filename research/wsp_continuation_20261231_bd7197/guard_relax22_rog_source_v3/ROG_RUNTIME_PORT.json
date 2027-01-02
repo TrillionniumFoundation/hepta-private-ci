@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.guard-relax22.explicit-runtime-port.v1",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+  "previous_execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication",
+  "previous_source_tree": "eb112dd8ee1111ba4a95748d5c6096be4cedfd58",
+  "previous_source_freeze": {
+    "bytes": 14864,
+    "sha256": "24d515f62ca6d09b949b43e7bd8382a0435746e6ef922742468c123eacb7ed11"
+  },
+  "previous_local_phase": "metadata_only",
+  "previous_rog_metadata": {
+    "job_id": "1a2d5218d41-2493-33e",
+    "external_exit": 1,
+    "phase": "metadata_only",
+    "failure": "TYPING_ALIAS_PINNED_SOURCE",
+    "failure_file": {
+      "bytes": 1048,
+      "sha256": "d12829c44ce4a2f996f0fc74dc7546d45f866e958fcb97696e79cb9a0bd1dfd0"
+    },
+    "QP": 0,
+    "KKT": 0,
+    "TRAIN_readouts": 0
+  },
+  "intended_host": "rog",
+  "intended_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard-relax22-bd719729-v3-rog-port-r1",
+  "source_changes": [
+    {
+      "path": "source/control.py",
+      "kind": "execution_id_literal_only",
+      "before": {
+        "bytes": 17529,
+        "sha256": "551c5024d263f3ea018d485f5d15b3b957f2cf791ca423c5d1c3656b1687feb4"
+      },
+      "after": {
+        "bytes": 17541,
+        "sha256": "b7b928fbb711fed4a7300af87dca3430621ab565e7113e50b0382b45de9a4c2e"
+      },
+      "replacement_count": 1
+    },
+    {
+      "path": "INPUT_REQUIREMENTS.json",
+      "kind": "execution_id_literal_only",
+      "before": {
+        "bytes": 1121,
+        "sha256": "a3e04fb316cef6d75b18e6bc49f090304413978d1c33ef8716e5f2ac79072162"
+      },
+      "after": {
+        "bytes": 1133,
+        "sha256": "2ed31d1464200c7cc079264df95990701251f187773204efb708e58934931963"
+      },
+      "replacement_count": 1
+    },
+    {
+      "path": "templates/ROOT_ADMISSION.template.json",
+      "kind": "execution_id_literal_only",
+      "before": {
+        "bytes": 1364,
+        "sha256": "5d035bc7ad52918609980b41991eff7e5886fbd95b9aa9394e03abfd1fc7da58"
+      },
+      "after": {
+        "bytes": 1376,
+        "sha256": "5cdbee79310a69930c7cbb2aedd8255023d903ffb0b356c0779adfa59821b908"
+      },
+      "replacement_count": 1
+    },
+    {
+      "path": "templates/ROOT_EXTERNAL_REQUEST.template.json",
+      "kind": "execution_id_literal_only",
+      "before": {
+        "bytes": 911,
+        "sha256": "011e1bd0f8a1d78f9206b364ae8a22ff7836701b8a893980eadf71b6e819ba12"
+      },
+      "after": {
+        "bytes": 923,
+        "sha256": "b1d226073d6c0660e7cf8322937effc9327d90f83c12ff575bab0b11b056a3f2"
+      },
+      "replacement_count": 1
+    },
+    {
+      "path": "templates/LOCAL_COMMANDS.template.json",
+      "kind": "execution_id_literal_only",
+      "before": {
+        "bytes": 3504,
+        "sha256": "e3a003b317447592cf0927d2b279a225b159fcf753b8eefb926ab622934d4fd2"
+      },
+      "after": {
+        "bytes": 3516,
+        "sha256": "fb6f70fbcf186d669c722112c36805950a8efe3706fd39db4a54bb00f65efb26"
+      },
+      "replacement_count": 1
+    },
+    {
+      "path": "source/runtime_probe.py",
+      "kind": "two_pinned_runtime_descriptor_constants_only",
+      "before": {
+        "bytes": 9169,
+        "sha256": "b7e2ccd8b89e600a034fdab7cf31622e997696c42319e565841257fca31c8cc3"
+      },
+      "after": {
+        "bytes": 9169,
+        "sha256": "3d0a90e2afe494ef13e12e2d79e006e80bb34c3b4fdcdb96d116e22bcbaa5bac"
+      }
+    }
+  ],
+  "source_alias_review": {
+    "bytes": 1718,
+    "sha256": "882602f3da206ab68930e0bfeeb2c13eecd26a037a5787f206b933610bad9660"
+  },
+  "all_numerical_sources_selection_constraints_and_resource_budgets_unchanged": true,
+  "frozen_training_population": 384,
+  "arms": [
+    "ORIGINAL379",
+    "WRONG22_RELAX357",
+    "CORRECT22_RELAX357"
+  ],
+  "maximum_new_QP": 3,
+  "maximum_independent_KKT": 3,
+  "conditional_TRAIN_readouts": 1536,
+  "additional_cost_is_replication_of_raw_lost_v2": true,
+  "new_independent_samples": false,
+  "production_adoption": false,
+  "automatic_retry": false,
+  "pre_science_requirements": [
+    "independent delta source review",
+    "new successful ROG metadata and external terminal",
+    "Root actual runtime and external owner binding",
+    "at least 96 MiB persistent free space"
+  ]
+}

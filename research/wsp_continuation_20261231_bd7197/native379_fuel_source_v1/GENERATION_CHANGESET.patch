@@ -1,0 +1,295 @@
+--- history/generate_core_R2.original.mjs.txt
++++ source/generate_core_once.mjs
+@@ -1,5 +1,5 @@
+-/* Generation R2: source-only revision. No SDK/VM/native/fixture call.
+-   One author invocation; old v1 timeout remains failed. Root owns dispatch. */
++/* Fuel optimization generation: source-only revision. No SDK/VM/native/fixture call.
++   One deterministic IR transform; old Core and outcomes retained. Root owns dispatch. */
+ import fs from "node:fs";
+ import path from "node:path";
+ import crypto from "node:crypto";
+@@ -7,11 +7,12 @@
+ import os from "node:os";
+ const started=process.hrtime.bigint(),deadline=started+10000000000n;
+ const startCPU=process.cpuUsage();
+-const ROOT="/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2";
+-const KEY="wsp-bd719729-original379-u2432-generate-v2";
+-const AUTHOR_SHA="74068740177f8d3b0b6e0c491441cc0118316ca3a9d1f007bea21ee3a4537c75";
+-const OLD_SHA="bf363eb7326bf4539264d692232a25ea76f539b378c01e14a0cf4adbf0850b49";
+-const EXPECTED_CORE={bytes:449248,sha256:"671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"};
++const ROOT="/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1";
++const KEY="wsp-bd719729-original379-fuel-generate-v1";
++const AUTHOR_SHA="c1b121bdc074b03185f15119ee0660d898270b068af72c22db950dc9280289c1";
++const SHAPE_SHA="1698b36d89260a8b7bde4ed745720df0cbdcfd0159d9616487e98e70ca85092d";
++const OLD_SHA="671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8";
++const ORIGINAL_CORE={bytes:449248,sha256:"671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"};
+ const NODE={path:"/usr/bin/node",bytes:124827920,
+   sha256:"fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",version:"v22.23.3"};
+ const need=(x,m)=>{if(!x)throw Error(m);};
+@@ -26,10 +27,10 @@
+ function trace(event,phase,detail={}){
+   need(typeof phase==="string"&&phase.length<=64,"TRACE_PHASE_BOUND");
+   const cpu=process.cpuUsage(startCPU);
+-  const line=Buffer.from(JSON.stringify({schema:"hepta.original379.generation-phase.v2",
++  const line=Buffer.from(JSON.stringify({schema:"hepta.original379.fuel-generation-phase.v1",
+     sequence:traceLines,event,phase,elapsed_ns:(process.hrtime.bigint()-started).toString(),
+-    user_cpu_us:cpu.user,system_cpu_us:cpu.system,author_attempts:attempts,
+-    author_returned:completed,...detail})+"\n");
++    user_cpu_us:cpu.user,system_cpu_us:cpu.system,transform_attempts:attempts,
++    transform_returned:completed,...detail})+"\n");
+   need(line.length<=1536&&traceLines<128&&traceBytes+line.length<=65536,"TRACE_OUTPUT_BOUND");
+   traceLines++;traceBytes+=line.length;
+   let off=0;while(off<line.length){const n=fs.writeSync(1,line,off,line.length-off);need(n>0,"TRACE_SHORT_WRITE");off+=n;}
+@@ -101,17 +102,18 @@
+     counters.write_completed++;return{path:p,bytes:b.length,sha256:sha(b)};
+   });
+ }
+-let out=ROOT+"/generated_once",attempts=0,completed=0;
++let out=ROOT+"/generated_once",attempts=0,completed=0,shapeAttempts=0,shapeCompleted=0;
++const observed={transform_entered:0,transform_returned:0,shape_entered:0,shape_returned:0};
+ let config,sourceFreeze,files=[],error=null,outCreated=false,nodeBefore=null,nodeAfter=null;
+ try{
+   trace("begin","generation_process");
+   need(process.argv.length===5,"ARGV_CONFIG_PATH_BYTES_SHA");
+   const configPath=process.argv[2],configBytes=Number(process.argv[3]),configSHA=process.argv[4];
+   config=phase("admission_read",()=>JSON.parse(read({path:configPath,bytes:configBytes,sha256:configSHA}).toString("utf8")));
+-  need(config.schema==="hepta.original379.raw-ieee-u2432.generation-admission.v1"&&config.revision===2&&
++  need(config.schema==="hepta.original379.fuel-generation-admission.v1"&&config.revision===1&&
+        config.execution_identity===KEY&&config.source_root===ROOT&&
+        config.generation_admitted===true&&config.scientific_execution_admitted===false&&
+-       config.expected_author_calls===1&&config.automatic_retry===false,"ROOT_SOURCE_GENERATION_ONLY_ADMISSION");
++       config.expected_transform_calls===1&&config.expected_original_author_calls===0&&config.expected_static_shape_calls===1&&config.automatic_retry===false,"ROOT_SOURCE_GENERATION_ONLY_ADMISSION");
+   need(!process.env.NODE_OPTIONS&&!process.env.NODE_PATH,"NO_NODE_INJECTION_OPTIONS");
+   need(process.platform==="linux"&&process.arch==="x64"&&process.version===config.node.version,"BOUND_NODE_PLATFORM");
+   need(process.execPath===config.node.path&&fs.realpathSync(process.execPath)===config.node.path,"EXACT_NODE_EXECUTABLE");
+@@ -128,14 +130,14 @@
+     return{path:cp,cpu_max:cpu,memory_max:mem,nice:os.getPriority()};
+   });
+   need(config.source_freeze.path===ROOT+"/SOURCE_FREEZE.json","EXACT_SOURCE_FREEZE_PATH");
+-  need(config.source_review?.path===ROOT+"/INDEPENDENT_SOURCE_REVIEW.json","EXACT_SOURCE_REVIEW_PATH");
++  need(config.source_review?.path===ROOT+"/INDEPENDENT_OPTIMIZATION_SOURCE_REVIEW.json","EXACT_SOURCE_REVIEW_PATH");
+   const sourceReview=phase("review_read",()=>JSON.parse(read(config.source_review).toString("utf8")));
+-  need(sourceReview.schema==="hepta.original379.raw-ieee-u2432.independent-source-review.v1"&&
++  need(sourceReview.schema==="hepta.original379.fuel-optimization-source-review.v1"&&
+        sourceReview.review_pass===true&&sourceReview.source_freeze_sha256===config.source_freeze.sha256,
+        "INDEPENDENT_AUTHOR_FIXTURE_OWNER_REVIEW");
+   sourceFreeze=phase("source_freeze_read",()=>JSON.parse(read(config.source_freeze).toString("utf8")));
+-  need(sourceFreeze.schema==="hepta.original379.raw-ieee-u2432.source-freeze.v1"&&sourceFreeze.revision===2&&
+-       sourceFreeze.source_package_id==="wsp-original379-u2432-bd719729-v2"&&
++  need(sourceFreeze.schema==="hepta.original379.fuel-optimization-source-freeze.v1"&&sourceFreeze.revision===1&&
++       sourceFreeze.source_package_id==="wsp-original379-fuel-bd719729-v1"&&
+        sourceFreeze.scientific_execution_admitted===false&&sourceFreeze.files.length<=160,"SOURCE_FREEZE");
+   phase("all_source_hash_before",()=>{
+     const unique=new Set();
+@@ -145,96 +147,96 @@
+       unique.add(row.path);const d={...row,path:ROOT+"/"+row.path};read(d);files.push(d);
+     }
+   });
+-  const authorDesc=files.find(d=>d.path===ROOT+"/source/author_guard379.js");
+-  const oldDesc=files.find(d=>d.path===ROOT+"/upstream/original_ndu.core.json");
+-  need(authorDesc?.bytes===23453&&authorDesc.sha256===AUTHOR_SHA&&oldDesc?.bytes===292299&&oldDesc.sha256===OLD_SHA,"FIXED_AUTHOR_AND_OLD_CORE");
++  const authorDesc=files.find(d=>d.path===ROOT+"/source/optimize_guard379_fuel.js");
++  const oldDesc=files.find(d=>d.path===ROOT+"/upstream/original379.core.json");
++  const shapeDesc=files.find(d=>d.path===ROOT+"/source/check_guard379_fuel_shape.js");
++  need(authorDesc?.bytes===19223&&authorDesc.sha256===AUTHOR_SHA&&oldDesc?.bytes===449248&&oldDesc.sha256===OLD_SHA&&shapeDesc?.bytes===12838&&shapeDesc.sha256===SHAPE_SHA,"FIXED_OPTIMIZER_SHAPE_AND_ORIGINAL_CORE");
+   need(files.some(d=>d.path===fs.realpathSync(process.argv[1])),"THIS_GENERATOR_IN_FREEZE");
+   need(!fs.existsSync(out),"CREATE_ONLY_GENERATION_NAMESPACE");
+   phase("create_output_directory",()=>{fs.mkdirSync(out,{mode:0o700});outCreated=true;});
+-  write(out+"/GENERATION_INTENT.json",wire({schema:"hepta.original379.raw-ieee-u2432.generation-intent.v1",
+-    revision:2,execution_identity:KEY,source_freeze:config.source_freeze,source_review:config.source_review,
++  write(out+"/GENERATION_INTENT.json",wire({schema:"hepta.original379.fuel-generation-intent.v1",
++    revision:1,execution_identity:KEY,source_freeze:config.source_freeze,source_review:config.source_review,
+     admission:{path:configPath,bytes:configBytes,sha256:configSHA},node:config.node,node_before:nodeBefore,
+-    author:authorDesc,old_core:oldDesc,expected_saved_v1_core:EXPECTED_CORE,actual_cgroup:resource,
+-    expected_author_calls:1,SDK_calls:0,VM_calls:0,native_calls:0,automatic_retry:false,
++    optimizer:authorDesc,shape_checker:shapeDesc,old_core:oldDesc,bound_original_core:ORIGINAL_CORE,actual_cgroup:resource,
++    expected_transform_calls:1,expected_original_author_calls:0,expected_shape_metadata_calls:1,SDK_calls:0,VM_calls:0,native_calls:0,automatic_retry:false,
+     trace_contract:{stream:"stdout",maximum_lines:128,maximum_bytes:65536,clock:"process.hrtime.bigint",
+       cpu:"process.cpuUsage; since generation_process",synchronous_stdio:true,external_durable_custody_required:true},
+-    old_v1_status:"timed_out_exit124; no generation result; not upgraded by byte equality"}));
+-  const source=phase("author_and_old_core_read",()=>({
+-    oldText:read(oldDesc).toString("utf8"),authorText:read(authorDesc).toString("utf8")}));
+-  const {oldText,authorText}=source;
++    old_v1_status:"old_generation_history_preserved; original_Core_blocked_by_static_fuel; no_old_evaluate_replay"}));
++  const source=phase("optimizer_shape_old_core_read",()=>({
++    oldText:read(oldDesc).toString("utf8"),authorText:read(authorDesc).toString("utf8"),
++    shapeText:read(shapeDesc).toString("utf8")}));
++  const {oldText,authorText,shapeText}=source;
+   const old=phase("old_core_json_decode",()=>JSON.parse(oldText));
+   function integerMetadataOnly(value){
+     if(typeof value==="number")need(Number.isSafeInteger(value),"LOSSLESS_INTEGER_CORE_JSON");
+     else if(value&&typeof value==="object")for(const v of Object.values(value))integerMetadataOnly(v);
+   }
+-  integerMetadataOnly(old.functions.slice(0,9));
+-  const context=vm.createContext(Object.assign(Object.create(null),{INPUT_CORE_TEXT:oldText}),
++  integerMetadataOnly(old);
++  const context=vm.createContext(Object.assign(Object.create(null),{INPUT_CORE_TEXT:oldText,OBSERVED:observed}),
+     {codeGeneration:{strings:false,wasm:false}});
+-  const script=phase("author_script_construct",()=>new vm.Script(authorText+"\nmakeGuard379Program(JSON.parse(INPUT_CORE_TEXT));",
++  const body=authorText+"\n"+shapeText+"\nOBSERVED.transform_entered=1;"+
++    "\nconst OLD=JSON.parse(INPUT_CORE_TEXT);const GENERATED=optimizeGuard379FuelProgram(OLD);"+
++    "\nOBSERVED.transform_returned=1;OBSERVED.shape_entered=1;"+
++    "\nconst SHAPE=checkGuard379FuelShape(OLD,GENERATED);OBSERVED.shape_returned=1;"+
++    "\n({generated:GENERATED,shape:SHAPE});";
++  const script=phase("optimizer_script_construct",()=>new vm.Script(body,
+     {filename:authorDesc.path,displayErrors:true}));
+-  const generated=phase("author_once",()=>{
+-    due();attempts=1;
+-    const value=script.runInContext(context,{timeout:Math.max(1,Math.min(8000,Number((deadline-process.hrtime.bigint())/1000000n)))});
+-    completed=1;return value;
+-  });
+-  phase("structure_and_helper_check",()=>{
+-  need(generated.schema==="hepta.hia.program.v9"&&generated.module==="protected_original379_u2432_v1"&&
+-       generated.functions.length===20&&!Object.hasOwn(generated,"exports"),"DERIVED_STRUCTURE_ONLY");
+-  const expectedHelpers=JSON.parse(JSON.stringify(old.functions.slice(0,9)));
+-  const renames={set_u64:"set2432",copy512:"copy2432",add512:"add2432",
+-    sub512:"sub2432",cmp512:"cmp2432",mul_u64:"mul2432_u64"};
+-  const edits={set_u64:["entry","v4",8,38],copy512:["loop","v9",8,38],
+-    add512:["loop","v11",8,38],sub512:["loop","v11",8,38],
+-    cmp512:["entry","v4",8,38],mul_u64:["loop","v16",16,76]};
+-  for(const helper of expectedHelpers){
+-    const e=edits[helper.name];
+-    if(e){const block=helper.blocks.find(b=>b.id===e[0]);
+-      const op=block?.ops.find(o=>o.out.length===1&&o.out[0].name===e[1]);
+-      need(op?.op==="const"&&op.out[0].type==="usize"&&op.attrs.value===e[2],
+-        "ORIGINAL_WIDE_HELPER_CONST");op.attrs.value=e[3];}
+-    helper.name=renames[helper.name]||helper.name;
+-    for(const b of helper.blocks)for(const op of b.ops)
+-      if(op.op==="call"&&renames[op.attrs.function])op.attrs.function=renames[op.attrs.function];
+-  }
+-  need(JSON.stringify(generated.functions.slice(0,9))===JSON.stringify(expectedHelpers),
+-       "EXACT_NINE_HELPER_DERIVATION");
+-  for(const i of [0,3,4])need(JSON.stringify(generated.functions[i])===JSON.stringify(old.functions[i]),
+-       "THREE_ORIGINAL_HELPER_OBJECTS_IDENTICAL");
+-  integerMetadataOnly(generated);
++  const pair=phase("transform_and_shape_once",()=>{
++    due();attempts=1;trace("intent","transform_script_once");
++    try{return script.runInContext(context,{timeout:Math.max(1,Math.min(8000,Number((deadline-process.hrtime.bigint())/1000000n)))});}
++    finally{completed=observed.transform_returned;shapeAttempts=observed.shape_entered;shapeCompleted=observed.shape_returned;}
++  });
++  const generated=pair.generated,shape=pair.shape;
++  phase("structure_cost_and_17_objects",()=>{
++    need(observed.transform_entered===1&&completed===1&&shapeAttempts===1&&shapeCompleted===1,"ONE_TRANSFORM_ONE_SHAPE_METADATA");
++    need(generated.schema==="hepta.hia.program.v9"&&generated.module==="protected_original379_u2432_fuel_v2"&&
++      generated.functions.length===24&&!Object.hasOwn(generated,"exports"),"OPTIMIZED_STRUCTURE");
++    need(shape.structure_pass===true&&shape.original_functions_unchanged===17&&
++      shape.replaced_functions===3&&shape.added_functions===4&&shape.checked_loops.length===5&&
++      shape.source_bound_upper===9218350&&shape.cap_composed_whole_entry_upper===8396239&&shape.declared_single_case_fuel_upper===9250000&&
++      shape.official_single_case_fuel===10000000&&shape.SDK_qualification_admitted===false&&
++      shape.semantic_review_still_required===true,"STATIC_COST_SHAPE_ONLY_NOT_SDK");
++    integerMetadataOnly(generated);integerMetadataOnly(shape);
+   });
+   const coreBytes=phase("core_serialize",()=>wire(generated));
+-  need(coreBytes.length===EXPECTED_CORE.bytes&&sha(coreBytes)===EXPECTED_CORE.sha256,"SAVED_V1_CORE_EXACT_BYTES");
++  need(coreBytes.length>0&&coreBytes.length<=1048576&&sha(coreBytes)!==ORIGINAL_CORE.sha256,"NEW_BOUNDED_CORE_NOT_OLD_BYTES");
+   const core=write(out+"/guard379.core.json",coreBytes);
+   phase("core_readback",()=>read(core,1048576));
++  const staticShape=write(out+"/STATIC_FUEL_SHAPE.json",wire(shape));
++  phase("static_shape_readback",()=>read(staticShape,65536));
+   phase("all_source_hash_after",()=>{for(const d of files)read(d);read(config.source_freeze);});
+   nodeAfter=phase("node_full_hash_after",()=>hashNode("after"));
+   due();
+   phase("node_close_held_fd",()=>{fs.closeSync(nodeFD);nodeFD=null;});
+-  write(out+"/GENERATION_RESULT.json",wire({schema:"hepta.original379.raw-ieee-u2432.generation-result.v1",
+-    revision:2,status:"generated_once",execution_identity:KEY,source_freeze_sha256:config.source_freeze.sha256,
++  write(out+"/GENERATION_RESULT.json",wire({schema:"hepta.original379.fuel-generation-result.v1",
++    revision:1,status:"generated_once",execution_identity:KEY,source_freeze_sha256:config.source_freeze.sha256,
+     source_review:config.source_review,admission:{path:configPath,bytes:configBytes,sha256:configSHA},
+     node:config.node,node_before:nodeBefore,node_after:nodeAfter,node_hash_passes:nodeHashPasses,
+-    node_hash_bytes:nodeHashBytes,node_hash_buffer_bytes:65536,author_sha256:AUTHOR_SHA,
+-    old_core_sha256:OLD_SHA,core,exact_saved_v1_core_equal:true,author_attempts:attempts,author_completed:completed,
+-    function_count:20,old_helpers_unchanged_indices:[0,3,4],wide_helpers_six_exact_derivation:true,public_exports_absent:true,
++    node_hash_bytes:nodeHashBytes,node_hash_buffer_bytes:65536,optimizer_sha256:AUTHOR_SHA,shape_checker_sha256:SHAPE_SHA,
++    old_core_sha256:OLD_SHA,core,original_core_preserved:true,new_core_distinct:true,
++    transform_attempts:attempts,transform_entered:observed.transform_entered,transform_completed:completed,
++    shape_metadata_attempts:shapeAttempts,shape_metadata_completed:shapeCompleted,static_shape:staticShape,
++    original_author_calls:0,function_count:24,original_functions_unchanged:17,replaced_functions:3,added_functions:4,
++    public_exports_absent:true,derived_Core_independent_review_required:true,SDK_qualification_admitted:false,
+     SDK_calls:0,VM_calls:0,native_calls:0,fixture_reference_calls:0,
+     target_Core_verifier_calls:0,target_compiler_calls:0,source_postcheck:true,
+     counters_prefix_before_result_write:{...counters},trace_lines_prefix:traceLines,trace_bytes_prefix:traceBytes,
+     elapsed_prefix_before_result_fsync_seconds:Number(process.hrtime.bigint()-started)/1e9,
+     cpu_prefix_before_result_fsync_microseconds:process.cpuUsage(startCPU),
+-    old_v1_status:"timed_out_exit124; not upgraded",actual_external_exit_required:true}));
++    old_v1_status:"retained_original_Core_and_all_generation_history; old_fuel_blocker_not_upgraded",actual_external_exit_required:true}));
+   due();
+   trace("returned","generation_process",{status:"generated_once",core,
+     counters_after_result_write:{...counters},node_hash_passes:nodeHashPasses,node_hash_bytes:nodeHashBytes});
+ }catch(exc){
+   error={type:String(exc?.name||"Error").slice(0,80),message:String(exc?.message||exc).slice(0,256)};
+   if(outCreated&&process.hrtime.bigint()<deadline){
+-    try{write(out+"/GENERATION_FAILURE.json",wire({error,revision:2,execution_identity:KEY,phase:activePhase,
+-      author_attempts:attempts,author_completed:completed,node_hash_passes:nodeHashPasses,node_hash_bytes:nodeHashBytes,
++    try{write(out+"/GENERATION_FAILURE.json",wire({error,revision:1,execution_identity:KEY,phase:activePhase,
++      transform_attempts:attempts,transform_entered:observed.transform_entered,transform_completed:completed,
++      shape_metadata_attempts:shapeAttempts,shape_metadata_completed:shapeCompleted,node_hash_passes:nodeHashPasses,node_hash_bytes:nodeHashBytes,
+       counters_prefix:{...counters},SDK_calls:0,VM_calls:0,native_calls:0,no_retry:true,external_exit_required:true}));}catch{}
+   }
+   const line=Buffer.from(JSON.stringify({status:"generation_failed",...error,phase:activePhase,
+-    author_attempts:attempts,author_returned:completed})+"\n");
++    transform_attempts:attempts,transform_returned:completed})+"\n");
+   try{need(line.length<=2048,"STDERR_BOUND");let off=0;while(off<line.length){
+     const n=fs.writeSync(2,line,off,line.length-off);if(n<=0)break;off+=n;}}catch{}
+   process.exitCode=1;
+--- history/launch_generation_R2.original.py.txt
++++ source/launch_generation_once.py
+@@ -10,8 +10,8 @@
+ 
+ START = time.monotonic_ns()
+ START_USAGE = resource.getrusage(resource.RUSAGE_SELF)
+-ROOT = "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2"
+-KEY = "wsp-bd719729-original379-u2432-generate-v2"
++ROOT = "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-fuel-bd719729-v1"
++KEY = "wsp-bd719729-original379-fuel-generate-v1"
+ PYTHON = "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python"
+ PYTHON_BYTES = 8020928
+ PYTHON_SHA = "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+@@ -19,8 +19,8 @@
+ NODE_BYTES = 124827920
+ NODE_SHA = "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48"
+ GENERATOR = ROOT + "/source/generate_core_once.mjs"
+-GENERATOR_BYTES = 17047
+-GENERATOR_SHA = "390d4c8cb2e0e004eb3e60c5b9a92eea354a2bb0956a29cff3f40d9114bf5d78"
++GENERATOR_BYTES = 18274
++GENERATOR_SHA = "6330abb49a3e738122a211408cbba820cf9ade7c679ba0a40007a81796a32cd1"
+ TRACE_COUNT = 0
+ TRACE_BYTES = 0
+ 
+@@ -38,7 +38,7 @@
+ def trace(event, phase):
+     global TRACE_COUNT, TRACE_BYTES
+     use = resource.getrusage(resource.RUSAGE_SELF)
+-    row = {"schema": "hepta.original379.generation-launch-phase.v2",
++    row = {"schema": "hepta.original379.fuel-generation-launch-phase.v1",
+            "sequence": TRACE_COUNT, "event": event, "phase": phase,
+            "elapsed_ns": time.monotonic_ns() - START,
+            "user_cpu_us": int((use.ru_utime - START_USAGE.ru_utime) * 1000000),
+@@ -105,8 +105,8 @@
+     bound(GENERATOR, GENERATOR_BYTES, GENERATOR_SHA, "generator_full_hash")
+     admission_raw = bound(name, amount, digest, "admission_full_hash", collect=True)
+     admission = json.loads(admission_raw)
+-    require(admission.get("schema") == "hepta.original379.raw-ieee-u2432.generation-admission.v1"
+-            and type(admission.get("revision")) is int and admission["revision"] == 2
++    require(admission.get("schema") == "hepta.original379.fuel-generation-admission.v1"
++            and type(admission.get("revision")) is int and admission["revision"] == 1
+             and admission.get("execution_identity") == KEY and admission.get("source_root") == ROOT
+             and admission.get("generation_admitted") is True
+             and admission.get("scientific_execution_admitted") is False
+@@ -114,7 +114,7 @@
+     require(admission.get("node") == {"path": NODE, "bytes": NODE_BYTES, "sha256": NODE_SHA,
+                                     "version": "v22.23.3"}, "EXACT_NODE_ADMISSION")
+     argv = [NODE, "--max-old-space-size=128", GENERATOR, name, amount_text, digest]
+-    intent = {"schema": "hepta.original379.generation-launch-intent.v2",
++    intent = {"schema": "hepta.original379.fuel-generation-launch-intent.v1",
+               "execution_identity": KEY, "node_argv": argv,
+               "RLIMIT_CPU": [15, 16], "RLIMIT_FSIZE": 2097152,
+               "generation_only": True, "scientific_execution_admitted": False,
+@@ -145,7 +145,7 @@
+     try:
+         main()
+     except BaseException as exc:
+-        data = (json.dumps({"schema": "hepta.original379.generation-launch-failure.v2",
++        data = (json.dumps({"schema": "hepta.original379.fuel-generation-launch-failure.v1",
+                            "type": type(exc).__name__, "message": str(exc)[:256],
+                            "source_generation_completed": False,
+                            "external_terminal_required": True}, sort_keys=True) + "\n").encode()

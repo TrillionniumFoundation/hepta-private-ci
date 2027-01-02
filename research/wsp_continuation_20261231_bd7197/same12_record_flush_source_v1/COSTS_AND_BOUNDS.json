@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.same12.cost-plan.v5",
+  "execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+  "all_counts_are_planned_until_actual_returns": true,
+  "shared": {
+    "archive_adapters": 1,
+    "representation_adapters": 1,
+    "original_domain_builds": 1,
+    "independent_domain_builds": 1,
+    "gram_upper_products": 29952,
+    "independent_full_gram_products": 55296,
+    "linear_products_per_build": 4608,
+    "exact_original_labels_used": 384
+  },
+  "fixtures": {
+    "cases": 9,
+    "leaves": 17,
+    "forward_operators": 42,
+    "backwards": 9,
+    "node_visits": 59,
+    "VJP_edges": 64,
+    "VJP_multiply_add_operations": 128,
+    "semantic_TRAIN_before_pass": 0
+  },
+  "bp": {
+    "constant_F64_views": 5401,
+    "constant_conversion_error_exact_differences": 5401,
+    "parameter_F64_views": 1536,
+    "gradient_F64_decodes": 1536,
+    "forward_operators_per_step": 10803,
+    "leaves_per_step": 12,
+    "node_visits_per_step": 10815,
+    "VJP_edges_per_step": 15818,
+    "forward_operators_total": 1382784,
+    "node_visits_total": 1384320,
+    "VJP_edges_total": 2024704,
+    "VJP_multiply_add_operations_total": 4049408,
+    "diagnostic_Q_times_point_products": 18432,
+    "diagnostic_gradient_error_components": 1536,
+    "diagnostic_errors_used_for_update": false
+  },
+  "solvers": {
+    "QP_attempts_max": 129,
+    "iterations_per_call_max": 64,
+    "total_iterations_max": 8256,
+    "dense_system_dimension_max": 24,
+    "KKT_returns_expected_if_both_complete": 129,
+    "KKT_slack_and_complementarity_rows_per_call": 379,
+    "KKT_stationarity_components_per_call": 12,
+    "dense_LDL_checks_max": 1,
+    "identity_SPD_checks_max": 129
+  },
+  "realization": {
+    "trial_attempts_max": 128,
+    "RNE_attempts_max": 1512,
+    "RNE_F32_decode_attempts_max": 52920,
+    "RNE_binary_comparisons_returned_max": 46872,
+    "target_trial_and_selected_physical_row_checks_max": 50028,
+    "original_and_independent_domain_build_checks_additional": true
+  },
+  "objectives": {
+    "full_exact_readouts_max": 8,
+    "rows_each": 384,
+    "expanded_and_rowwise_equality_checked": true,
+    "identity_reuse_not_new_readout": true
+  },
+  "arithmetic": {
+    "input_bits": 32768,
+    "state_bits": 65536,
+    "work_bits": 131073,
+    "tracked_fraction_binary_op_attempts_cap": 300000000,
+    "all_internal_integer_ops_counted": false
+  },
+  "resources": {
+    "fixture_acceptance_seconds": 5,
+    "setup_acceptance_seconds": 30,
+    "each_arm_acceptance_seconds": 240,
+    "worker_work_seconds": 515,
+    "worker_exit_observation_seconds": 525,
+    "worker_CPU": [
+      480,
+      488
+    ],
+    "worker_AS_bytes": 536870912,
+    "owner_CPU": [
+      20,
+      22
+    ],
+    "owner_AS_bytes": 268435456,
+    "owner_success_including_pack_seconds": 540,
+    "owner_CPython_alarm_seconds": 570,
+    "root_external_success_seconds": 600,
+    "root_external_cleanup_seconds": 1,
+    "one_allowed_CPU_affinity": true,
+    "nice_minimum": 15
+  },
+  "evidence": {
+    "per_science_file_bytes": 3145728,
+    "science_total_bytes": 20971520,
+    "science_files": 480,
+    "journal_records": 20000,
+    "run_total_bytes": 24117248,
+    "run_files": 512,
+    "original_bundle_bytes": 28311552,
+    "parts": 8,
+    "part_bound": 3932160,
+    "summary_bytes": 1048576,
+    "total_artifacts_bytes": 33554432,
+    "stdout_bytes": 1048576,
+    "stderr_bytes": 1048576,
+    "codec_limits": {
+      "persistent_base": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1",
+      "minimum_available_bytes_read_before_owner_and_worker": 67108864,
+      "space_reservation_claimed": false,
+      "codec": "hepta.exact-evidence.string-token.v1",
+      "original_result_and_binary_formats_retained": true,
+      "minimum_token_bytes": 128,
+      "maximum_unique_tokens": 32768,
+      "object_chunk_target_bytes": 262144,
+      "checkpoint_every_completed_projection_steps": 8,
+      "checkpoint_files_max": 18,
+      "each_checkpoint_bytes_max": 65536,
+      "all_physical_bytes_counted_in_original_science_cap": true,
+      "library_uploads": "Root external read-only custody only; actual receipt required",
+      "no_worker_network_or_background_upload": true,
+      "token_flush_policy": "PER_CANONICAL_RECORD_BEFORE_ANY_REFERENCE_AND_ON_DIRTY_ROLLOVER",
+      "fsynced_frontier_required_for_each_reference": true,
+      "complete_physical_reference_readback_preserved": true,
+      "accounting": "COMPLETE_ATTEMPT_CHARGED_BEFORE_OPEN_WRITE; CONSERVATIVE_ON_FAILURE",
+      "performance_files_per_checkpoint_max": 18,
+      "performance_file_bytes_max": 65536,
+      "final_control_performance_bytes_max": 65536,
+      "performance_files_inside_original_limits": true
+    }
+  },
+  "missing_global_guarantees": [
+    "No finite-64-iteration convergence guarantee",
+    "No evidence-cap completion guarantee",
+    "No actual equal wall/compute claim",
+    "No NDU/generalization/trading claim"
+  ],
+  "strict_warm": {
+    "maximum_captures": 127,
+    "maximum_consumptions": 127,
+    "full_row_identity_comparisons": 48133,
+    "identity_entry_comparisons": 18288,
+    "current_zero_rows_max": 1524,
+    "exact_rank_checks_max": 127,
+    "rank_updates_max": 64262,
+    "rank_eliminations_max": 8382
+  },
+  "schur": {
+    "maximum_direction_calls": 8192,
+    "maximum_factor_builds": 8192,
+    "cache_slots": 1,
+    "largest_gram_dimension": 12,
+    "factor_new_binary_ops_max": 8280,
+    "fresh_rhs_solve_direction_and_check_binary_ops_max": 1488,
+    "maximum_new_binary_ops_all_directions": 80019456,
+    "all_ops_share_original_300million_cap": true,
+    "independent_factor_entries_per_build_max": 144,
+    "independent_direction_tangent_rows_per_call_max": 12,
+    "independent_direction_stationarity_per_call": 12,
+    "serialization_and_IO_CPU_included_but_not_fraction_operations": true
+  },
+  "actual_byte_measurement": {
+    "tree": "757968464a48f2c6a070f4668e80aa1b719c1bad",
+    "source": "original R1 saved bytes only",
+    "original_science_bytes": 13496292,
+    "byte_model_encoded_bytes": 5154923,
+    "model_member_order": "lexicographic, not actual streaming order",
+    "lost_warm96_reconstructed": false,
+    "new_schur_events_and_checkpoints_not_in_that_measurement": true,
+    "full128_completion_guarantee": false
+  },
+  "record_flush_observation": {
+    "maximum_phase_scopes_for_fixed_completed_plan": 1296,
+    "phase_count_hard_cap": 4096,
+    "maximum_recent_phase_records": 16,
+    "maximum_nesting": 8,
+    "fixed_phase_buckets": 24,
+    "fixed_IO_buckets": 16,
+    "IO_calls_hard_cap": 2147483648,
+    "scalar_counter_strict_upper": "2^63",
+    "new_performance_science_files_max": 18,
+    "new_performance_science_bytes_max": 1179648,
+    "final_control_performance_file_bytes_max": 65536,
+    "existing_all_evidence_byte_and_file_caps_unchanged": true,
+    "token_fsync_bound_all_success": "dirty_flush_returns <= complete_unique_new_tokens",
+    "total_program_fsync_or_time_improvement_guaranteed": false,
+    "aggregate_CPU_wall_not_sum_of_inclusive_buckets": true
+  },
+  "observation_nonexecution": {
+    "target_calls": 0,
+    "numerical_fixtures": 0,
+    "IO_fixtures": 0,
+    "Root_actual_execution_required": true
+  }
+}

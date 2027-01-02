@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.same12.strict-warm.independent-source-review.v1",
+  "review_pass": true,
+  "source_only": true,
+  "scope": "Finite independent review of warm-state provenance, exact active-set mathematics, integration deltas and cost bounds; not a fresh runtime qualification or experiment.",
+  "source_tree": "b56e012cf44e4cbdabb5907b82e620a4526e62f7",
+  "source_freeze_sha256": "aafb60c2fb29ac1c3ff85a44414a4835d30b2d9b82192892c610b1400bc58366",
+  "parent_source_tree": "fb7f82fef010ce8788957558a5fa5253ee550946",
+  "reviewed_files": [
+    {
+      "path": "STRICT_WARM_PROOF_ZH.md",
+      "blob": "cfef9a201c5b562b24f6fafed8325b127df8eae5",
+      "bytes": 8605,
+      "sha256": "9d5887c48ede19cc17f27d9132c8fbc4c363440554a0eee07dea1d8b3fdbd83f"
+    },
+    {
+      "path": "source/warm_working.py",
+      "blob": "eb0a7efbf199a2079be1875148809de5a4a598b4",
+      "bytes": 8511,
+      "sha256": "66ccfbfb3f069686a5fbd4810bd30260ba76d1b93993a3c61a97fe6fea4e01b6"
+    },
+    {
+      "path": "source/dense_qp.py",
+      "blob": "0b950ddd3259eae33bd320c8ae4d086ffd25ec9e",
+      "bytes": 7566,
+      "sha256": "7b03d7152f18892a79fc91b93cc2fca2d90307c0b26808e70c6d373bca50e204"
+    },
+    {
+      "path": "source/bp_phase.py",
+      "blob": "1cd70a56f0d7f64ac7a1ccde02754711e94a78a7",
+      "bytes": 8814,
+      "sha256": "985a99562e9ace1bbf7ec4d557617cbf8cc902b5133d23ec3ac68ec666e0f586"
+    },
+    {
+      "path": "source/science.py",
+      "blob": "f35ae0903a7b5416d16c20a8eec92af54a7783bb",
+      "bytes": 9058,
+      "sha256": "112d69773c834551aed6ef9d3d959f6a1249d3337e6d46ec8a3ab144b315b370"
+    },
+    {
+      "path": "source/independent_dense_check.py",
+      "blob": "60ba7f81ea5955b410e32c7ade7b8aeb4b2f0ed3",
+      "bytes": 4853,
+      "sha256": "62d82f373981da8f48cc7931bc01d0c71e01270cb661357258da7475a7e38ad1"
+    },
+    {
+      "path": "source/rational.py",
+      "blob": "2ef7c6535946dee6e35264e93bd3c6ee4c429d00",
+      "bytes": 4745,
+      "sha256": "06ecd996c4560f9c21f5e4f4ebbfc291db8f10e84f9ce2084d676605996d5882"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "blob": "d85c2d32d824846ab076fc8a83316f00d636a055",
+      "bytes": 4917,
+      "sha256": "07c4cac9daf5866aa9e7a42296b53b0609eb1f52e3880b1690075152503e8b86"
+    },
+    {
+      "path": "COSTS_AND_BOUNDS.json",
+      "blob": "78892df64793b1a439d09e2028da5c4003565985",
+      "bytes": 4371,
+      "sha256": "5a77238e2aaf6911de9ef1bbe5d0a0ff199f8ec87f2abee7bfef694e5961baa0"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "blob": "180657740a40a36c93185d8e48e48c4a9557c627",
+      "bytes": 8578,
+      "sha256": "aafb60c2fb29ac1c3ff85a44414a4835d30b2d9b82192892c610b1400bc58366"
+    },
+    {
+      "path": "source/control.py",
+      "blob": "be18f09cb525c6652f3507211c838c297d9f2fab",
+      "bytes": 17463,
+      "sha256": "4d6262ca8bb8da701cf41495c0897a10be519840499f2e9c02c16581e7b103a2"
+    },
+    {
+      "path": "SOURCE_DELTA.json",
+      "blob": "79a35e784a47f33d0c318dd84659450dd86810c3",
+      "bytes": 12855,
+      "sha256": "e838dcb3f922b792b8f41dcbb4062b5c296c870bfcbcfb154f88d7897fc7a59e"
+    }
+  ],
+  "independent_text_checks": {
+    "changed_existing_sources": [
+      "source/dense_qp.py",
+      "source/bp_phase.py",
+      "source/science.py",
+      "source/control.py"
+    ],
+    "unchanged_original_source_blob_identities": 23,
+    "dense_iteration_loop_unchanged": true,
+    "BP_graph_gradient_exact_target_and_KKT_order_unchanged": true,
+    "science_only_numeric_routing_change": "BP.run(..., warm_working=True)",
+    "control_only_change": "new execution KEY",
+    "text_diff_not_target_execution": true
+  },
+  "mathematical_findings": [
+    {
+      "id": "W1",
+      "result": "PASS",
+      "detail": "Same 379 c+A*x>=0 rows, exact feasible start, zero-slack W of at most12 linearly independent rows and Q=I make the working KKT block nonsingular. In general SPD Q gives the same invariant; the implemented warm route restricts itself to I."
+    },
+    {
+      "id": "W2",
+      "result": "PASS",
+      "detail": "Any new blocker has A_j p<0 while all old working rows annihilate p, so it is independent of their span, including zero-length blocking steps. Dropping a negative-multiplier row preserves independence. Original deterministic tie/drop rules and cycle/64-step stops remain."
+    },
+    {
+      "id": "W3",
+      "result": "PASS",
+      "detail": "Unchanged full checker verifies all379 primal slacks/complementarity, all12 stationarity equations, nonnegative sparse dual and independently checked SPD. Therefore every accepted point is the unique supplied-QP minimizer, regardless of warm/cold working set or dual representation."
+    },
+    {
+      "id": "W4",
+      "result": "PASS",
+      "detail": "With the same input/runtime and graph order, shared completed projection prefixes give identical rational points, hence identical F64 views/gradient words/targets at the next common completed step. No equivalence of uncompleted prefixes, elapsed time, number of iterations or selected failure fallbacks follows."
+    },
+    {
+      "id": "W5",
+      "result": "PASS",
+      "detail": "Seeds are captured only after the original KKT return and saved BP_PROJECTION return, then projected-update count. Adjacent-step labels, completed capture/consume counters, the same Arithmetic object, QP/KKT ordinals, point equality, full numeric row snapshots, exact I, current tightness and rank are checked again. Exact int checks reject bool indices. No prior dual, target or factorization is reused."
+    },
+    {
+      "id": "W6",
+      "result": "PASS",
+      "detail": "The numeric domain snapshot omits non-coefficient origin metadata intentionally; immutable original input/source bindings still provide provenance. The namedtuple is an internal frozen-code object, not a cryptographic or adversarial-Python authorization boundary."
+    },
+    {
+      "id": "W7",
+      "result": "PASS",
+      "detail": "At most127 warm uses each add <=66 exact divisions, <=506 multiply/subtract updates and <=300 row arithmetic operations: <=1378 tracked binary operations/use, <=175006 total. Snapshot/identity/rank comparisons and Python integer/GCD/allocations are not claimed to be exhaustively counted; all remain under unchanged time/memory/arithmetic/evidence caps. Planned new journal events <=382. No extra solver/KKT calls."
+    },
+    {
+      "id": "W8",
+      "result": "PASS",
+      "detail": "Invalid seed is fatal, not cold fallback or retry. Existing LimitStop yields INCOMPLETE_NOT_COMPARABLE and keeps original-identity fallback out of quality rankings. Complete128, speedup and bound-cap completion remain unproved."
+    }
+  ],
+  "observations_not_reaudited": [
+    "Saved35 cold projection counts and event timing were read as claims in the frozen proof, not independently re-decoded or recomputed in this review."
+  ],
+  "remaining_admission_requirements": [
+    "Root fresh source/input/runtime metadata and exact admission",
+    "Real external owner outcome and complete failure/success custody",
+    "No preclaimed speedup or full128 completion"
+  ],
+  "scientific_execution_admitted": false,
+  "counts": {
+    "AST_or_compile_calls": 0,
+    "target_imports": 0,
+    "Fraction_calls": 0,
+    "solver_calls": 0,
+    "fixtures": 0,
+    "graph_calls": 0,
+    "private_array_reads": 0,
+    "H_calls": 0,
+    "Git_ref_changes": 0
+  }
+}

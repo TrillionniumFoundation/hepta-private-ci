@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.schur-two-field.prior-completion-projection.v1",
+  "projection_not_original_result": true,
+  "producer_execution_id": "wsp-bd719729-same12-matched-execution-v5-batch-commit-r1",
+  "producer_source_freeze_sha256": "022e36a44b095a1e5438fdef3a4f0ab0a960f81fd07208cbfe5e1b14a9545d06",
+  "original_result": {
+    "bytes": 18804,
+    "sha256": "08bad8248f0629a42c337bfc9ee329464e7c06a427ae4ebb9f13e094bb722d74"
+  },
+  "original_result_git": {
+    "path": "science/RESULT.private.json",
+    "blob": "20bc301fb86ef0d5dbfe2ca6d40345e190636f9e",
+    "bytes": 18804,
+    "sha256": "08bad8248f0629a42c337bfc9ee329464e7c06a427ae4ebb9f13e094bb722d74"
+  },
+  "both_optimizer_paths_completed": true,
+  "primary_method_comparison_status": "COMPLETED_COMPARABLE",
+  "original_C_score_calls": 0,
+  "exposed64_semantic_reads": 0,
+  "fields": {
+    "direct": {
+      "method": "hcsn_schur_direct",
+      "producer_arm": "DIRECT",
+      "payload": {
+        "bytes": 384,
+        "sha256": "94b763194d300b531f424dc9cbc9ed28ffe2ae17566aecd256463b1e49901ccf"
+      },
+      "producer_status": "COMPLETED",
+      "full379_physical_checks_recorded": 379,
+      "old48_bit_equal_reported": true,
+      "same_original379_domain_reported": true,
+      "original_parent_budget_4": true,
+      "arm_result": {
+        "path": "science/DIRECT_ARM_RESULT.private.json",
+        "blob": "a3320d03311eee3e2c1e2d938f5a21894a9b8dfa",
+        "bytes": 3591,
+        "sha256": "e6f2ca7282468053c4669eade0af07cac4351c556597587db9a9150b870536ae"
+      },
+      "physical_record_identity_from_worker_manifest": {
+        "bytes": 46767,
+        "sha256": "1be8738d8007fb87e1e1861c14cae60695954fa4fa25525085ef11bf9b22f3a9"
+      }
+    },
+    "bp": {
+      "method": "hcsn_schur_bp128",
+      "producer_arm": "BP",
+      "payload": {
+        "bytes": 384,
+        "sha256": "45f7fc9d9c900193e0d15f38dfe9d84dba60e2c7e555ef10a804ffb55292fea6"
+      },
+      "producer_status": "COMPLETED",
+      "full379_physical_checks_recorded": 379,
+      "old48_bit_equal_reported": true,
+      "same_original379_domain_reported": true,
+      "original_parent_budget_4": true,
+      "arm_result": {
+        "path": "science/BP_ARM_RESULT.private.json",
+        "blob": "ad2cfe315fdf318d7aa686f58bb1eaf19ac8c624",
+        "bytes": 5867,
+        "sha256": "378f2d8de221846cb3d6cf9b6bf4b87bb61740d9f65924efe4edcefefedacee8"
+      },
+      "physical_record_identity_from_worker_manifest": {
+        "bytes": 47138,
+        "sha256": "79c705504a9d52af693e921c9ee3b8d9d6c1a93e107934b96c494777f409f123"
+      }
+    }
+  },
+  "external_completion": {
+    "job_id": "1a2d6070b88-2493-14ee",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "timed_out": false,
+    "source_record": {
+      "path": "ROOT_SCIENCE_STATUS.json",
+      "blob": "95596b8e508690b92b33f57936886248db6b8f8b",
+      "bytes": 732,
+      "sha256": "cce8113b35b4d7e279c6dc8491a3241ac1e8097b351e99fe7a23f27f3f178a24"
+    }
+  },
+  "worker_terminal": {
+    "path": "control/WORKER_TERMINAL.private.json",
+    "blob": "a94e9cfe350945f976003438a278f4df60dd13ae",
+    "bytes": 46896,
+    "sha256": "0a835e5bb5ac2d7e6caa034a93bbf1af4f0669dc2add4183f0b9e1a914dafa71"
+  },
+  "original_namespace": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-batch-commit-bd719729-r1/package/actual_once",
+  "independent_all_379_recompute_performed_by_this_consumer": false,
+  "raw_payloads_read_by_source_preparer": false,
+  "raw_payload_bytes_must_be_verified_by_stage_and_worker": true,
+  "quality_or_NDU_improvement_proved": false,
+  "scientific_execution_admitted": false
+}

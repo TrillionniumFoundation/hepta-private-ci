@@ -1,0 +1,38 @@
+{
+  "staging_execution_admitted": false,
+  "prerequisites": "Root creates an exact source ZIP from SOURCE_FREEZE members plus SOURCE_FREEZE.json with regular0600 entries; total<=256KiB. Private data are separate exact path inputs, not source/base64.",
+  "source_file": "source/stage_package_once.py",
+  "source_sha256": "77aa033e5f1778e03cfd2702d3b1dd826c797c646930e3f9bb0adcb3a37f7b35",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "ROOT_INSERT_EXACT_STAGE_SOURCE",
+      "--stdin-sha256",
+      "ROOT_BIND_EXACT_STDIN_SHA",
+      "--source-freeze-sha256",
+      "7c3691bebaaa9251e1c83357b802949e543a3c096b74968a951eb76e45696798"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "stdin": "ROOT_SOURCE_ZIP_AND_FOUR_EXACT_INPUT_DESCRIPTORS",
+    "idempotency_key": "wsp-bd719729-selected-f32-original-consumer-once-v1-stage",
+    "timeout_seconds": 30,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "stdin_schema": {
+    "schema": "hepta.selected-f32-consumer.materialization.v1",
+    "execution_id": "wsp-bd719729-selected-f32-original-consumer-once-v1",
+    "case": "/home/qian-qi/HeptaRuntimeTasks/wsp-selected-f32-original-consumer-bd719729-v1",
+    "source_zip_base64": "ONLY_PUBLIC_SOURCE_ZIP_BASE64",
+    "source_zip": "ROOT_BIND_SOURCE_ZIP_BYTES_SHA",
+    "inputs": "EXACT_FOUR_DESCRIPTORS"
+  }
+}

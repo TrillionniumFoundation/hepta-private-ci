@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.typing-alias.exact-source-port-root-review.v1",
+  "source_host": "rog",
+  "source_path": "/usr/lib/python3.12/typing.py",
+  "source": {
+    "bytes": 117428,
+    "sha256": "c45d935c17234b1d6ae42d2d5499d3e03b4e2548fae0c4fce15477e23502214d"
+  },
+  "full_file_two_chunk_recovery": true,
+  "full_sha256_matched_prior_independent_numpy_metadata": true,
+  "source_evidence_library": "libfile_fde3_f-5aebe5ec125c81919f4fb5702a4f5ecf_8da960a3c0b48191a74898256d846263",
+  "reviewed_definitions": [
+    "_DeprecatedType",
+    "io",
+    "re",
+    "io.__name__ and sys.modules registration",
+    "re.__name__ and sys.modules registration"
+  ],
+  "source_findings": {
+    "metaclass_base_is_type": true,
+    "metaclass_attribute_override_only_adds_deprecation_warning": true,
+    "io_class_has_no_base_or_file_or_spec": true,
+    "re_class_has_no_base_or_file_or_spec": true,
+    "io_all_exact": [
+      "IO",
+      "TextIO",
+      "BinaryIO"
+    ],
+    "re_all_exact": [
+      "Pattern",
+      "Match"
+    ],
+    "exported_objects_are_owner_globals": true,
+    "renamed_class_names_match_sys_modules_registration": true
+  },
+  "retained_checks": [
+    "owner ModuleType/name/source/spec equality",
+    "exact typing source size and SHA256",
+    "metaclass name/module/qualname/MRO",
+    "registered alias object identity",
+    "class name/qualname/module/MRO/no file/no spec",
+    "exact __all__ and exported-object identities",
+    "all other observed runtime files and dynamic module checks"
+  ],
+  "runtime_alias_check_code_changed": false,
+  "new_runtime_metadata_required": true,
+  "scientific_source_changed": false,
+  "scientific_execution_admitted": false,
+  "independent_delta_review_pending": true
+}

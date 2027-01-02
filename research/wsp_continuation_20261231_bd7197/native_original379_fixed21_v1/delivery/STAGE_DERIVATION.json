@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.original379-fixed21.source-stage-derivation.v1",
+  "base": {
+    "blob": "0c973592650fd93d18774219e40261638ab75cfc",
+    "bytes": 10979,
+    "sha256": "ea39c8412b934c097c9ddf30e0a4082f03aa31cf10430c45dffa541beb1bdef9"
+  },
+  "new": {
+    "bytes": 11107,
+    "sha256": "82dce2d0257b3893bfd91863681851a56f9458335ab45534209a8f5ccd0be6a4"
+  },
+  "replacements": [
+    {
+      "before": "wsp-original379-fuel-bd719729-v1",
+      "after": "wsp-original379-qualification-bd719729-v1"
+    },
+    {
+      "before": "wsp-bd719729-original379-fuel-source-stage-v1",
+      "after": "wsp-bd719729-original379-fixed21-source-stage-v1"
+    },
+    {
+      "before": "hepta.original379.fuel-source-stage",
+      "after": "hepta.original379-fixed21.source-stage"
+    },
+    {
+      "before": "ZIP_BYTES=225319",
+      "after": "ZIP_BYTES=237573"
+    },
+    {
+      "before": "ZIP_SHA=\"6e6dd4e695ee9db78d3efa827d6fd986a3c749a0f1a3eb19faa76a7e971f0dc2\"",
+      "after": "ZIP_SHA=\"85d3670e20c6996a1ecc0e4369f8cc8ff17195a5cf0b019cc0b580ce31389f1e\""
+    },
+    {
+      "before": "FREEZE_SHA=\"464933ddea54a3b156aa9de7a1e8d36ab4bbfb47ac09e789d9501d3391fff77b\"",
+      "after": "FREEZE_SHA=\"ecb75da9bcb91e372aefa3644b914a1b5a03c0a4361ab8db3c43afc181994ce7\""
+    },
+    {
+      "before": "MANIFEST_SHA=\"5280ced0cfe1e084328c61b7d1d8b7e43638eb76718d83fbd1282e31447eadd1\"",
+      "after": "MANIFEST_SHA=\"2ca0c28fea941eb4bef2c9a1c091a0fa39846be994660f0a765fb9df1f2bc8c9\""
+    },
+    {
+      "before": "len(infos)==45 and len(set(names))==45",
+      "after": "len(infos)==50 and len(set(names))==50"
+    },
+    {
+      "before": "EXACT_45_UNIQUE_MEMBERS",
+      "after": "EXACT_50_UNIQUE_MEMBERS"
+    },
+    {
+      "before": "1226414",
+      "after": "1183590"
+    },
+    {
+      "before": "manifest[\"content_count\"]==44 and manifest[\"total_files_with_manifest\"]==45 and len(rows)==44",
+      "after": "manifest[\"content_count\"]==49 and manifest[\"total_files_with_manifest\"]==50 and len(rows)==49"
+    },
+    {
+      "before": "len(expected)==44",
+      "after": "len(expected)==49"
+    },
+    {
+      "before": "freeze[\"schema\"]==\"hepta.original379.fuel-optimization-source-freeze.v1\"",
+      "after": "freeze[\"schema\"]==\"hepta.original379-fixed21.source-freeze.v1\""
+    },
+    {
+      "before": "freeze[\"file_count\"]==43 and len(freeze[\"files\"])==43",
+      "after": "freeze[\"file_count\"]==48 and len(freeze[\"files\"])==48"
+    },
+    {
+      "before": " for n in (\"source/launch_generation_once.py\",\"SOURCE_METADATA_ONLY.py\"):\n  ast.parse(content[n].decode(\"utf-8\"),filename=n);counts[\"AST_parses\"]+=1",
+      "after": " python_sources=sorted(n for n in content if n.startswith(\"source/\") and n.endswith(\".py\"))\n need(len(python_sources)==11,\"EXACT_ELEVEN_SOURCE_AST_FILES\")\n for n in python_sources:\n  ast.parse(content[n].decode(\"utf-8\"),filename=n);counts[\"AST_parses\"]+=1"
+    },
+    {
+      "before": "members=45",
+      "after": "members=50"
+    },
+    {
+      "before": "\"files\":45",
+      "after": "\"files\":50"
+    },
+    {
+      "before": "\"AST_parses\":2",
+      "after": "\"AST_parses\":11"
+    }
+  ],
+  "scope": "Exact text substitution only: identity/hash/count/AST-list; create-only fd traversal, write/readback, cgroup, limits and failure policy unchanged",
+  "stage_provider_seconds": 90,
+  "stage_work_seconds": 85,
+  "stage_CPU": [
+    12,
+    14
+  ],
+  "stage_AS_bytes": 268435456,
+  "science_changed": false
+}

@@ -1,0 +1,97 @@
+--- original_v5/source/control.py
++++ v5_typing_alias_r1/source/control.py
+@@ -9,7 +9,7 @@
+ import sys
+ import time
+ 
+-KEY = "wsp-bd719729-same12-matched-execution-v5"
++KEY = "wsp-bd719729-same12-matched-execution-v5-typing-alias-r1"
+ MIB = 1 << 20
+ INPUT_NAMES = ("ORIGINAL_STAGE_A.zip", "SOURCE_PACKAGE.zip", "RUNTIME_EXPECTED.json",
+                "FINAL_SOURCE_REVIEW.json", "ROOT_ADMISSION.json")
+--- original_v5/source/runtime_probe.py
++++ v5_typing_alias_r1/source/runtime_probe.py
+@@ -15,6 +15,67 @@
+            "pathlib", "resource", "signal", "stat", "struct", "subprocess", "threading",
+            "time", "traceback", "types", "zipfile", "zlib")
+ 
++# CPython 3.12 registers these two class objects in sys.modules, not ModuleType
++# instances. They are source-backed aliases, not arbitrary unfrozen modules.
++TYPING_ALIAS_NAMES = ("typing.io", "typing.re")
++TYPING_ALIAS_SOURCE = {
++    "bytes": 118836,
++    "sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c",
++}
++
++def _typing_source_aliases(C):
++    owner = sys.modules.get("typing")
++    C.need(type(owner) is type(sys), "TYPING_ALIAS_OWNER_MODULE")
++    body = vars(owner)
++    C.need(body.get("__name__") == "typing", "TYPING_ALIAS_OWNER_NAME")
++    source = body.get("__file__")
++    spec_origin = getattr(body.get("__spec__"), "origin", None)
++    C.need(type(source) is str and type(spec_origin) is str,
++           "TYPING_ALIAS_OWNER_FILE_ORIGIN")
++    source = Path(source).resolve(strict=True)
++    C.need(source.is_file() and Path(spec_origin).resolve(strict=True) == source,
++           "TYPING_ALIAS_OWNER_ORIGIN_IDENTITY")
++    descriptor = C.describe(source, maximum=1 << 20)
++    C.need({key: descriptor[key] for key in ("bytes", "sha256")} == TYPING_ALIAS_SOURCE,
++           "TYPING_ALIAS_PINNED_SOURCE")
++    meta = body.get("_DeprecatedType")
++    C.need(type(meta) is type, "TYPING_ALIAS_METACLASS_TYPE")
++    C.need(type.__getattribute__(meta, "__module__") == "typing"
++           and type.__getattribute__(meta, "__name__") == "_DeprecatedType"
++           and type.__getattribute__(meta, "__qualname__") == "_DeprecatedType"
++           and type.__getattribute__(meta, "__mro__") == (meta, type, object),
++           "TYPING_ALIAS_METACLASS_IDENTITY")
++    aliases = {}
++    for short, exports in (("io", ("IO", "TextIO", "BinaryIO")),
++                           ("re", ("Pattern", "Match"))):
++        name = "typing." + short
++        alias = body.get(short)
++        C.need(type(alias) is meta and sys.modules.get(name) is alias,
++               "TYPING_ALIAS_REGISTERED_OBJECT_IDENTITY")
++        # Bypass only the pinned metaclass's warning-producing accessor.
++        # __name__/__qualname__ are type descriptors, not entries in vars(alias).
++        attrs = type.__getattribute__(alias, "__dict__")
++        C.need(type.__getattribute__(alias, "__name__") == name
++               and type.__getattribute__(alias, "__qualname__") == short
++               and type.__getattribute__(alias, "__module__") == "typing"
++               and type.__getattribute__(alias, "__mro__") == (alias, object)
++               and "__file__" not in attrs and "__spec__" not in attrs,
++               "TYPING_ALIAS_CLASS_IDENTITY")
++        C.need(type(attrs.get("__all__")) is list
++               and attrs["__all__"] == list(exports)
++               and all(key in body and attrs.get(key) is body[key] for key in exports),
++               "TYPING_ALIAS_EXPORTED_OBJECT_IDENTITIES")
++        aliases[name] = {
++            "kind": "PINNED_CPYTHON_TYPING_CLASS_ALIAS",
++            "source_module": "typing", "source_path": str(source),
++            "source_identity": dict(TYPING_ALIAS_SOURCE),
++            "registered_name": name, "class_qualname": short,
++            "metaclass": "typing._DeprecatedType",
++            "registered_object_is_owner_attribute": True,
++            "exports": list(exports),
++        }
++    return aliases
++
+ def preload():
+     for name in PRELOAD:
+         importlib.import_module(name)
+@@ -25,8 +86,15 @@
+     forbidden = sorted(name for name in sys.modules if name.split(".")[0] in
+                        {"numpy", "scipy", "torch", "tensorflow", "jax"})
+     files, origins, builtins, unknown = set(), {}, [], []
++    typing_aliases = None
+     for name, module in sorted(tuple(sys.modules.items())):
+         if name in EXCLUDED_TASK_MODULES or name == "same12pkg" or name.startswith("same12pkg."):
++            continue
++        if name in TYPING_ALIAS_NAMES:
++            if typing_aliases is None:
++                typing_aliases = _typing_source_aliases(C)
++            origins[name] = typing_aliases[name]
++            files.add(typing_aliases[name]["source_path"])
+             continue
+         spec = getattr(module, "__spec__", None)
+         origin = getattr(spec, "origin", None)

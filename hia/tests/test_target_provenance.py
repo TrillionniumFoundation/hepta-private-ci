@@ -538,9 +538,20 @@ class TargetProvenanceTests(unittest.TestCase):
         self.assertEqual(len(observed["hia_build_scripts"]), 1)
         entry = next(iter(observed["hia_build_scripts"].values()))
         helper = "hia/cargo_sqlite_owned_resource_v7.rs"
-        self.assertEqual(entry["inputs"][helper], provenance.file_record(self.repo / helper))
+        owned_helpers = ("hia/cargo_owned_build.rs", "hia/cargo_owned_object.rs")
+        for required in (helper, *owned_helpers):
+            self.assertEqual(entry["inputs"][required], provenance.file_record(self.repo / required))
         depinfo = binary.with_suffix(".d")
         original = depinfo.read_text()
+        for required in owned_helpers:
+            spelling = " utils/hia-native/../../../" + required
+            self.assertIn(spelling, original)
+            depinfo.write_text(original.replace(spelling, ""))
+            try:
+                with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+                    provenance.products(self.repo, self.target)
+            finally:
+                depinfo.write_text(original)
         spelling = " utils/hia-native/../../../" + helper
         self.assertIn(spelling, original)
         depinfo.write_text(original.replace(spelling, ""))

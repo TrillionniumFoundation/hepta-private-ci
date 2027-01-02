@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.guard-relax22.controller-provenance.v2",
+  "core_tree": "4ad65ac71e579641fe05e1088ac2c416e89ce474",
+  "core_freeze_sha256": "85d60a228a10836a85bfbd562a0f3cf40449af4ff4e154aa82c2ef73752f9b14",
+  "all18_active_scientific_Python_files_identical_to_core": true,
+  "source_only_no_run": true,
+  "changes": [
+    {
+      "path": "source/control.py",
+      "basis_blob": "ab2b829d4930efa718776632709d8a25d3591978",
+      "edits": [
+        {
+          "before": "wsp-bd719729-same12-matched-execution-v5",
+          "after": "wsp-bd719729-guard-relax22-train-v2",
+          "count": 1
+        },
+        {
+          "before": "hepta.same12.",
+          "after": "hepta.guard-relax22.",
+          "count": 6
+        },
+        {
+          "before": ".v5\"",
+          "after": ".v2\"",
+          "count": 6
+        },
+        {
+          "before": "same12pkg",
+          "after": "guard_relax22pkg",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "path": "source/entry.py",
+      "basis_blob": "383966a7e03fe2c1443da156025e52c25a7e27f9",
+      "edits": [
+        {
+          "before": "hepta.same12.",
+          "after": "hepta.guard-relax22.",
+          "count": 3
+        },
+        {
+          "before": ".v5\"",
+          "after": ".v2\"",
+          "count": 3
+        },
+        {
+          "before": "same12pkg",
+          "after": "guard_relax22pkg",
+          "count": 2
+        },
+        {
+          "before": "same12_control",
+          "after": "guard_relax22_control",
+          "count": 1
+        },
+        {
+          "before": "same12_runtime_probe",
+          "after": "guard_relax22_runtime_probe",
+          "count": 1
+        },
+        {
+          "before": "same12_owner",
+          "after": "guard_relax22_owner",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "source/run_owner.py",
+      "basis_blob": "2f003afdc1a9193f82620fca93d21048142eb954",
+      "edits": [
+        {
+          "before": "hepta.same12.",
+          "after": "hepta.guard-relax22.",
+          "count": 4
+        },
+        {
+          "before": ".v5\"",
+          "after": ".v2\"",
+          "count": 4
+        },
+        {
+          "before": "same12_packager",
+          "after": "guard_relax22_packager",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "source/run_worker.py",
+      "basis_blob": "c57196228067256d09e2aba65ee8e80c6f7f2724",
+      "edits": [
+        {
+          "before": "hepta.same12.",
+          "after": "hepta.guard-relax22.",
+          "count": 2
+        },
+        {
+          "before": ".v5\"",
+          "after": ".v2\"",
+          "count": 2
+        },
+        {
+          "before": "same12pkg",
+          "after": "guard_relax22pkg",
+          "count": 2
+        },
+        {
+          "before": "same12_control",
+          "after": "guard_relax22_control",
+          "count": 1
+        },
+        {
+          "before": "same12_runtime_probe",
+          "after": "guard_relax22_runtime_probe",
+          "count": 1
+        },
+        {
+          "before": "        C.need(result[\"both_fixed_arms_resolved\"] is True, \"TWO_FIXED_ARM_RESOLUTION\")",
+          "after": "        C.need(result[\"all_three_optimizer_paths_completed\"] is True\n               and result[\"comparison_status\"] == \"COMPLETED_TRAIN_ONLY\",\n               \"ALL_THREE_PREDECLARED_ARMS_COMPLETED\")",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "source/runtime_probe.py",
+      "basis_blob": "6753fe379003e4fac87beb5f664cf45a086bddf9",
+      "edits": [
+        {
+          "before": "same12pkg",
+          "after": "guard_relax22pkg",
+          "count": 3
+        },
+        {
+          "before": "same12_control",
+          "after": "guard_relax22_control",
+          "count": 1
+        },
+        {
+          "before": "same12_runtime_probe",
+          "after": "guard_relax22_runtime_probe",
+          "count": 1
+        },
+        {
+          "before": "same12_owner",
+          "after": "guard_relax22_owner",
+          "count": 1
+        },
+        {
+          "before": "same12_packager",
+          "after": "guard_relax22_packager",
+          "count": 1
+        },
+        {
+          "before": "same12_entry",
+          "after": "guard_relax22_entry",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "source/archive_parts.py",
+      "basis_blob": "7e0e66c4233fc62a56a8141241fb5fdcfa9c259b",
+      "edits": [
+        {
+          "before": "hepta.same12.",
+          "after": "hepta.guard-relax22.",
+          "count": 1
+        },
+        {
+          "before": ".v5\"",
+          "after": ".v2\"",
+          "count": 1
+        },
+        {
+          "before": "Same12_PART_",
+          "after": "GuardRelax22_PART_",
+          "count": 1
+        },
+        {
+          "before": "SAME12_SUMMARY",
+          "after": "GUARD_RELAX22_SUMMARY",
+          "count": 1
+        },
+        {
+          "before": "    sources += [(\"private_inputs/\"+name, Path(cfg[\"private_input_root\"])/name) for name in C.INPUT_NAMES]",
+          "after": "    metadata_root=package_root/\"metadata_once\"\n    metadata_inventory=C.tree_inventory(metadata_root,byte_limit=4<<20,file_limit=16)\n    sources += [(\"metadata/\"+name,metadata_root/name) for name in sorted(metadata_inventory[\"members\"])]\n    sources += [(\"private_inputs/\"+name, Path(cfg[\"private_input_root\"])/name) for name in C.INPUT_NAMES]",
+          "count": 1
+        },
+        {
+          "before": "        if expected is not None:\n            C.need(C.digest(raw) == expected, \"RUN_BYTES_STABLE_FOR_PACKAGING\")",
+          "after": "        if name.startswith(\"metadata/\"):\n            expected=metadata_inventory[\"members\"][name[len(\"metadata/\"):]]\n        if expected is not None:\n            C.need(C.digest(raw) == expected, \"RUN_AND_METADATA_BYTES_STABLE_FOR_PACKAGING\")",
+          "count": 1
+        },
+        {
+          "before": "        \"source_package_private_input_contains_full_frozen_source\": True,",
+          "after": "        \"source_package_private_input_contains_full_frozen_source\": True,\n        \"original_metadata_files_included\":metadata_inventory[\"files\"],",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "source/prepare_local.py",
+      "basis_blob": "b41431c9bb532b295f0a4e7cf6d5c21b09c143af",
+      "edits": [
+        {
+          "before": "hepta.same12.",
+          "after": "hepta.guard-relax22.",
+          "count": 2
+        },
+        {
+          "before": ".v5\"",
+          "after": ".v2\"",
+          "count": 2
+        },
+        {
+          "before": "same12_control",
+          "after": "guard_relax22_control",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "typing_alias_branch": {
+    "basis_blob": "6753fe379003e4fac87beb5f664cf45a086bddf9",
+    "typing_source_sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c",
+    "actual_qualification_required": true
+  },
+  "resources_changed": false,
+  "Root_dispatch_only": true,
+  "import_closure_supplement": {
+    "path": "source/original/independent_kkt_check.py",
+    "git_blob": "14487fd09e1bc9b82b2e6d58294a9f52b587a9d5",
+    "sha256": "8e783139578f29797bc6e40f10fe84a0f52e16c3fcb62addd28f94a554967ba1",
+    "bytes": 5771,
+    "original_core_history_unchanged": true,
+    "algorithm_bodies_changed": false
+  }
+}

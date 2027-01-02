@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.original379-fixed21.metadata-request.v1",
+  "root_review_required": true,
+  "metadata_only": true,
+  "scientific_execution_admitted": false,
+  "source_tree": "9f7af159b7a3df8d5d909ca14a5da96e87923fd7",
+  "source_freeze_sha256": "ecb75da9bcb91e372aefa3644b914a1b5a03c0a4361ab8db3c43afc181994ce7",
+  "prerequisites": [
+    "source-stage actual exit0/full/durable/terminal",
+    "independent source review",
+    "create-only exact GENERATION_BINDING.json"
+  ],
+  "generation_binding": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/GENERATION_BINDING.json",
+    "bytes": 1843,
+    "sha256": "9d1e0f8b796602a1832f6316f8c1040f7a0c9430e592765210b3963bbf8bb4b3"
+  },
+  "h_process_start": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-original379-fixed21-metadata-v1",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/source/prepare_metadata.py",
+      "--source-freeze-sha256",
+      "ecb75da9bcb91e372aefa3644b914a1b5a03c0a4361ab8db3c43afc181994ce7",
+      "--generation-binding-sha256",
+      "9d1e0f8b796602a1832f6316f8c1040f7a0c9430e592765210b3963bbf8bb4b3"
+    ],
+    "timeout_seconds": 50,
+    "memory_max_bytes": 1073741824
+  },
+  "automatic_retry": false,
+  "collect_complete_metadata_once_prefix": true
+}

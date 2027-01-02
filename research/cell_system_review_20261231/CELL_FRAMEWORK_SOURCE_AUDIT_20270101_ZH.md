@@ -2,7 +2,7 @@
 
 日期：2027-01-01。固定源码：[`8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1)。
 
-本文件固定原源码判断；后续Circuit修复、Gaussian worker合入和PhasePair复合核见 [CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md) 与 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)。
+本文件固定原源码判断；后续Circuit修复、Gaussian worker合入和PhasePair复合核见 [CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md) 与 [固定审计记录与完整历史原文](CELL_RSI_SOURCE_AUDIT_ZH.md)。
 
 本文件是固定版本的源码审查，不是新的全局开发计划，也不是新实验成绩。下列生产源码相对路径均指该提交；后续分支同名文件发生变化时，应使用 `git show 8403ecd72bcc57559ac3b1a6cea24184d46dd1c1:<仓库路径>` 复核。测试文件作为行为规格和覆盖位置引用，本次未执行Rust测试或科学实验。历史研究分支、旧TECHNICAL中的待办、新工作区补丁均不自动计入这个固定版本。
 

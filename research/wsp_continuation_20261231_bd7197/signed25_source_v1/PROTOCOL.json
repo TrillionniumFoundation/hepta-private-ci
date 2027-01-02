@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.train30.signed12.preregistration.v1",
+  "execution_id": "wsp-bd719729-train30-signed12-absolute-margin-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "scientific_execution_admitted": false,
+  "root_is_sole_dispatcher": true,
+  "purpose": "One new exact max-min IDEAL margin LP in signed12 with true absolute parent cost and the332 retained correct protections. Distinguish the nonnegative cone restriction within the same representation; not a larger48-dimensional head.",
+  "fixed_design": {
+    "effective_parameters": 12,
+    "LP_variables": 25,
+    "variable_order": [
+      "a0..a11",
+      "t0..t11",
+      "delta"
+    ],
+    "rows": 399,
+    "row_ranges": {
+      "absolute_epigraph": [
+        0,
+        23
+      ],
+      "absolute_parent_budget": [
+        24,
+        24
+      ],
+      "retained_original_protections": [
+        25,
+        356
+      ],
+      "finite_absolute_halfword_hull": [
+        357,
+        368
+      ],
+      "original30_truth": [
+        369,
+        398
+      ]
+    },
+    "old_physical_words_fixed": 48,
+    "parent": "original zero-posterior parent",
+    "budget": 4,
+    "retained_role_counts": {
+      "selected_static_truth": 8,
+      "correct_static_old_sign": 90,
+      "dynamic_old_sign": 234
+    },
+    "released_dynamic_wrong_ids": [
+      24220006,
+      24220007,
+      24220046,
+      24220047,
+      24220064,
+      24220065,
+      24220076,
+      24220077,
+      24220090,
+      24220091,
+      24220104,
+      24220105,
+      24220112,
+      24220113,
+      24220120,
+      24220121,
+      24420020,
+      24420021,
+      24420042,
+      24420043,
+      24420104,
+      24420105
+    ],
+    "new_optimization_labels": 0,
+    "exposed_streams_used": 0
+  },
+  "cheap_gate": {
+    "input": {
+      "bytes": 11965,
+      "sha256": "4c819cb15f4bc10b401b0a10b4b70f39ded5524ab527bac551b9ba8d494c94b1"
+    },
+    "root_reported_job": "1a2d6b54079-2493-223b",
+    "root_reported_terminal": "succeeded exit0 complete durable terminal-confirmed",
+    "independent_external_receipt_binding_required": true,
+    "root_reported_saved_upper_sign": "nonnegative",
+    "new_bound_arithmetic": 0,
+    "negative_rule": "Cancel before joint/domain numerical decode and before LP.",
+    "nonnegative_rule": "Does not establish feasibility; only enables Root to admit one new LP."
+  },
+  "inputs": {
+    "domain": {
+      "bytes": 771029,
+      "sha256": "3b075bc9b6d7465d97627c7b191fadef89410ae53649c31b41890a38df74c22e"
+    },
+    "truth": {
+      "bytes": 189963,
+      "sha256": "d1a8c70a8602d5ca262b63b427494da912d712a6489dda40513ee9072948de66"
+    },
+    "joint": {
+      "bytes": 73856,
+      "sha256": "d3cd33ec3d5aeb726b67a1b59d3289c70b98925156cb44878460880c31949358"
+    },
+    "cheap": {
+      "bytes": 11965,
+      "sha256": "4c819cb15f4bc10b401b0a10b4b70f39ded5524ab527bac551b9ba8d494c94b1"
+    }
+  },
+  "input_semantics": {
+    "saved_JSON_full_parses": 3,
+    "scientific_domain_and_truth_JSON_bytes": 960992,
+    "cheap_JSON_bytes": 11965,
+    "NPY_bytes": 73856,
+    "all_four_input_bytes": 1046813,
+    "NPY_shape": [
+      384,
+      24
+    ],
+    "NPY_dtype": "<f8",
+    "joint_F64_words_decoded_if_admitted": 9216,
+    "domain_and_truth_rational_objects_decoded": 5342,
+    "original_guard_coefficient_checks_each_construction": 4248,
+    "truth_joint_alignment_checks_each_construction": 360,
+    "old_feature_bias_margin_or_parent_array_regeneration": false,
+    "upstream_wrong_label_selection_recomputed": false,
+    "shared_strict_byte_decoder_for_both_constructors": true
+  },
+  "calculation": {
+    "new_LP_calls_max": 1,
+    "old_LP_calls": 0,
+    "Phase_I_calls": 0,
+    "iteration_cap": 128,
+    "initial_working_set": [],
+    "anchor": "a0, abs(a0), min(original30 signed margin at a0)-1; independently check original379 and new399.",
+    "linear_system_dimension_max": 25,
+    "working_row_independence": "A_W p=0 and new A_i p<0; exact Gram, no numerical rank tolerance.",
+    "bit_limits": {
+      "input_fraction_component": 32768,
+      "derived_fraction_component": 131072
+    },
+    "cycle_or_limit_result": "INCOMPLETE; never infeasibility.",
+    "independent_final_KKT": {
+      "all_slacks": 399,
+      "all_complementarity_rows": 399,
+      "stationarity_components": 25,
+      "truth_dual_sum": 1,
+      "sparse_dual_support_max": 25,
+      "missing_duals_exact_zero": true,
+      "exact_int_indices_bool_rejected": true
+    },
+    "new_score_model_gradient_RNG_calls": 0,
+    "F32_rounding_or_payloads": 0
+  },
+  "output_contract": {
+    "complete_problem": "PROBLEM.private.json",
+    "raw_proposal": "PROPOSAL.private.json",
+    "independent_result": "CHECK.private.json",
+    "summary": "RESULT.json",
+    "journal": "JOURNAL.*.private.jsonl",
+    "shared_before_after": "SOURCE/RUNTIME/INPUT before,after,diff",
+    "prefix": "Only completed fsync+readback records are durable. Failed writes may leave partial bytes; reserve is not a completed-byte claim.",
+    "manifest": "Child full member manifest excluding itself, then complete task bound including metadata/outer.",
+    "external_terminal": "Root must retain original outer stdout/stderr and authoritative final process state; pre-finalization observations alone do not imply success.",
+    "failure": "No automatic retry, no enlarged budget, no solver replacement. Keep every original incomplete or failed prefix.",
+    "custody": "Archive/Library is a separate byte-only Root step. No claim of an already complete archive."
+  },
+  "interpretation": {
+    "positive": "An independently checked rational positive-margin point in the declared signed absolute domain, not F32/actual score.",
+    "negative": "Only with full KKT: all30 nonnegative IDEAL margins impossible within this domain.",
+    "zero": "Mixed label-specific zero-score convention remains; not automatic all-correct exclusion.",
+    "incomplete": "Primal lower bound only if independently checked; no optimality/infeasibility conclusion.",
+    "actual_backend_qualified": false,
+    "actual_binary64_exclusion": null,
+    "F32_realizability": false,
+    "full_trajectory_NDU": false,
+    "fresh_generalization": false
+  },
+  "provider": "Normal authorized private-data route or Root-reviewed local/ROG owner under the frozen limits. Do not move private inputs into public source, change provider/profile/account, or touch an old unknown job. This source does not allocate resources."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.wsp.r33.history-organization.v1",
+  "purpose": "Keep current source checkout reviewable while retaining complete original frozen experiments in reachable Git history and their original Library packages",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "study_root": "research/wsp_continuation_20261231_bd7197",
+  "historical_commit": "b16cf4f034fb422453d6751b27ba4113c2708f7d",
+  "historical_tree": "12053959c7fb9d0b1d78c66a7ec2ec8679dfb561",
+  "historical_files": 4015,
+  "historical_bytes": 94745713,
+  "historical_blob_identity_unchanged": true,
+  "ref_history_rewrite": false,
+  "full_clone_size_reduction_claimed": false,
+  "current_revision": "R33",
+  "current_checkout": "Current source packages, actual summaries, independent audits, and a sharded complete historical index. Historical R1–R32 packages are restored as complete packages from the pinned ancestor; partial current-tree execution is unsupported.",
+  "prior_proposed_adjacent_pointers_superseded": true,
+  "reason": "Adjacent replacement pointers would leave frozen relative readers incomplete and would retain 19 disallowed generated request paths and 4 overlong historical paths. Archive complete historical packages as a unit instead.",
+  "restore_requirement": "Use the exact original commit/tree and validate its unchanged original freeze/manifest before any execution; this index authorizes no unknown-job replay or source execution.",
+  "ci_policy_changes": 0,
+  "approval_gate_changes": 0,
+  "pending": {
+    "independent_organization_review": true,
+    "source_blob_size_check": true,
+    "full_repository_ci": true
+  }
+}

@@ -1,0 +1,1002 @@
+--- a/source/fixed21_cases.py
++++ b/source/fixed16_cases.py
+@@ -1,213 +1,75 @@
+-"""Exactly the original 21 synthetic qualification cases; no work on import.
+-Only build_once materializes packets or invokes the original integer reference.
+-Six unsupported outputs have no independent full scratch-byte expectation.
++"""Frozen 16-case NDU endpoint workload. Import performs no target work.
++build_once only decodes/hashes already frozen bytes; no Fraction/oracle/author call.
+ """
+ import hashlib
+ import json
+-import struct
+-from reference_original379 import complete_reference
+-
+-FIELD = "guard379_field_u2432_v1"
+-FUNCTIONS = (FIELD,)*18 + ("mul2432_u64","add2432","shl2432")
+-FIELD_IDS = ("budget_equal_four","budget_one_ulp_above_four","deep_grid_positive",
+- "tiny_strict_rejection","both_min_subnormal","signed_zero_raw_custody",
+- "full_finite_weight_and_RMS","maximum_finite_required_margin","negative_original_sign",
+- "original_parent_old_cost_not_rebased","changed_frozen_old48","negative_primary_type",
+- "nonfinite_F32","nonfinite_original_feature","negative_stored_q","zero_RMS","bad_header",
+- "truncated_input")
+-HELPER_IDS = ("wide_mul_overflow","wide_add_overflow","wide_shift_overflow")
+-INPUT_BYTES=148864
+-OUTPUT_BYTES=231296
+-EXPECTED_COUNTS={"fixed_cases":21,"field_cases":18,"helper_overflow_cases":3,
+- "complete_reference_attempts":10,"complete_reference_returns":10,
+- "full_independent_output_oracles":15,"unsupported_discard_cases":6,
+- "format_unchanged_cases":2,"target_compiles":2,"VM_cases":42,"native_cases":42,
+- "VM_batches":2,"native_batches":2,"raw_native_backings":78,
+- "raw_native_backing_bytes":13695760,"VM_child_stdout_files":2,
+- "native_child_stdout_files":2,"child_stderr_files":4,"status_checks":84,
+- "immutable_input_hash_checks":72,"independent_full_output_hash_checks":60,
+- "VM_native_buffer_parity_checks":78,"unsupported_output_discard_observations":24,
+- "new_leases":0,"warmup_calls":0,"repetitions":1}
+-
+-def need(ok, code):
++FIELD="ndu_terminal_gap_q64_v1"
++FUNCTIONS=(FIELD,)*16
++IDS=["beta_zero_gain","beta_zero_loss","zero_gain_equal","zero_gain_risk_down","zero_gain_risk_up","positive_T_nonpositive","positive_radical_equal","positive_radical_loss","positive_radical_gain","negative_T_nonpositive","negative_radical_equal","negative_radical_gain","negative_radical_loss","packet_length","packet_zero_denominator","packet_negative_zero"]
++PLAN_SHA="8db4f55da562d6d6f7c5ab590d64547cdfab0c269f4f4ee7009f972a114aa26d"
++EXPECTED_COUNTS={"fixed_cases":16,"valid_comparisons":13,"format_unchanged_cases":3,
++ "target_compiles":2,"VM_cases":32,"native_cases":32,"VM_batches":2,"native_batches":2,
++ "raw_native_backings":64,"raw_native_backing_bytes":134910,
++ "VM_child_stdout_files":2,"native_child_stdout_files":2,"child_stderr_files":4,
++ "status_checks":64,"immutable_input_hash_checks":64,"independent_full_output_hash_checks":64,
++ "VM_native_buffer_parity_checks":64,"unsupported_output_discard_observations":0,
++ "arithmetic_reference_attempts":0,"new_leases":0,"warmup_calls":0,"repetitions":1}
++def need(ok,code):
+     if not ok: raise ValueError(code)
+-
+ def observed(index,kind,raw):
+     return {"argument":index,"kind":kind,"byte_length":len(raw),
+             "sha256":hashlib.sha256(raw).hexdigest()}
+-
+-def _word(text,width):
+-    need(type(text) is str and len(text)==width//4 and
+-         all(c in "0123456789abcdef" for c in text),"FIXED_LOWERCASE_WORD")
+-    return int(text,16)
+-
+-def _field(spec):
+-    values=[0]*96;part=spec["field"]
+-    if part.get("signed_zero_layout",False):
+-        for r in range(2):
+-            for j in range(24):values[48*r+j]=0x80000000 if j%2 else 0
+-    else:
+-        word=_word(part["primary_half_word"],32)
+-        coordinates=list(range(12)) if part["coordinates"]=="all12" else part["coordinates"]
+-        need(type(coordinates) is list and len(set(coordinates))==len(coordinates) and
+-             all(type(k) is int and 0<=k<12 for k in coordinates),"FIXED_PRIMARY_COORDINATES")
+-        for k in coordinates:
+-            j=24+2*k
+-            values[j]=word^0x80000000;values[j+1]=word
+-            values[48+j]=word;values[49+j]=word^0x80000000
+-        if "old_column0_half_word" in part:
+-            old=_word(part["old_column0_half_word"],32)
+-            values[0]=old^0x80000000;values[48]=old
+-    current=struct.pack("<96I",*values);parent_values=[0]*96
+-    if part.get("signed_zero_layout",False):
+-        for r in range(2):
+-            for j in range(24):parent_values[48*r+j]=values[48*r+j]^0x80000000
+-    return current,current,struct.pack("<96I",*parent_values)
+-
+-def _packet(spec):
+-    candidate,current,parent=_field(spec);raw=bytearray(INPUT_BYTES)
+-    struct.pack_into("<8Q",raw,0,0x31573347,1,48,354,379,1223,INPUT_BYTES,0)
+-    raw[64:448]=candidate;raw[448:832]=current;raw[832:1216]=parent
+-    struct.pack_into("<48Q",raw,1216,*([_word(spec["rms"],64)]*48))
+-    h=[0]*48;hspec=spec["h"]
+-    if "all_f64_word" in hspec:h=[_word(hspec["all_f64_word"],64)]*48
+-    else:
+-        need(type(hspec["column"]) is int and 0<=hspec["column"]<48,"FIXED_FEATURE_COLUMN")
+-        h[hspec["column"]]=_word(hspec["f64_word"],64)
+-    need(type(spec["sign"]) is int and spec["sign"] in (-1,1),"FIXED_ORIGINAL_SIGN")
+-    for i in range(354):
+-        offset=1600+416*i
+-        struct.pack_into("<48Q",raw,offset,*h)
+-        struct.pack_into("<4Q",raw,offset+384,_word(spec["margin"],64),int(spec["sign"]<0),i,0)
+-    return bytes(raw)
+-
+-def _mutation(name,base):
+-    raw=bytearray(base)
+-    if name=="changed_frozen_old48":
+-        struct.pack_into("<I",raw,64,0xbf800000)
+-        struct.pack_into("<I",raw,64+48*4,0x3f800000)
+-    elif name=="negative_primary_type":
+-        for start in (64,448):
+-            for index,value in ((24,0x3f800000),(25,0xbf800000),(72,0xbf800000),(73,0x3f800000)):
+-                struct.pack_into("<I",raw,start+4*index,value)
+-    elif name=="nonfinite_F32":struct.pack_into("<I",raw,64,0x7fc00000)
+-    elif name=="nonfinite_original_feature":struct.pack_into("<Q",raw,1600,0x7ff0000000000000)
+-    elif name=="negative_stored_q":struct.pack_into("<Q",raw,1600+24*8,0xbff0000000000000)
+-    elif name=="zero_RMS":struct.pack_into("<Q",raw,1216,0)
+-    elif name=="bad_header":raw[0]^=1
+-    elif name=="truncated_input":del raw[-8:]
+-    else:raise ValueError("UNPLANNED_MUTATION")
+-    return bytes(raw)
+-
+-def _helper(index):
+-    if index==0:
+-        return ((1<<2432)-1).to_bytes(304,"little"),((1<<2432)-2).to_bytes(304,"little"),[0,2]
+-    if index==1:
+-        return (((1<<2432)-1).to_bytes(304,"little")+(1).to_bytes(304,"little"),
+-                bytes(304)+(1).to_bytes(304,"little"),[0,304])
+-    need(index==2,"THREE_HELPERS")
+-    data=bytearray(4096);data[1344:1648]=(1<<2431).to_bytes(304,"little")
+-    return bytes(data),bytes(data),[1344,1]
+-
+ def build_once(raw_plan,plan_sha,counts,write_bytes,write_json,checkpoint,journal):
+-    need(type(raw_plan) is bytes and hashlib.sha256(raw_plan).hexdigest()==plan_sha,"ORIGINAL_CASE_PLAN_BYTES")
+-    need(type(counts) is dict and not counts,"NO_CASE_REENTRY")
+-    counts.update({"construction_attempts":1,"complete_packets_built":0,"mutated_packets_built":0,
+-      "reference_attempts":0,"reference_returns":0,"manual_complete_checks":0,
+-      "field_cases_materialized":0,"helper_cases_materialized":0,
+-      "independent_full_outputs_saved":0,"reference_checkpoints":0})
++    need(type(raw_plan) is bytes and plan_sha==PLAN_SHA and
++         hashlib.sha256(raw_plan).hexdigest()==PLAN_SHA,"FIXED_PLAN_BYTES")
++    need(type(counts) is dict and not counts,"NO_WORKLOAD_REENTRY")
++    counts.update({"construction_attempts":1,"input_bytes_decoded":0,"output_bytes_decoded":0,
++                   "cases_saved":0,"arithmetic_reference_attempts":0,"author_calls":0})
+     plan=json.loads(raw_plan)
+-    need(plan["schema"]=="hepta.original379.constructive-fixed-case-plan.v1" and
+-         plan["case_count"]==21 and tuple(x["id"] for x in plan["specs"])==FIELD_IDS and
+-         tuple(x["id"] for x in plan["helper_overflow_cases"])==HELPER_IDS,"ORIGINAL_21_CASE_ORDER")
+-    def due():
+-        counts["reference_checkpoints"]+=1
++    need(plan["schema"]=="hepta.ndu-terminal-gap.fixed-native16.v1" and
++         plan["case_count"]==16 and [r["id"] for r in plan["cases"]]==IDS,"FIXED_16_ORDER")
++    cases=[];records=[];backing_bytes=0
++    for index,row in enumerate(plan["cases"]):
+         checkpoint()
+-    cases=[];records=[];base=None;backing_bytes=0
+-    for index,spec in enumerate(plan["specs"]):
+-        checkpoint()
+-        journal({"event":"FIXED_CASE_MATERIALIZATION_INTENT","index":index,"id":spec["id"]})
+-        if index<10:
+-            packet=_packet(spec);counts["complete_packets_built"]+=1
+-            if index==0:base=packet
+-        else:
+-            need(spec["base"]==FIELD_IDS[0] and base is not None,"FIXED_FIRST_PACKET_BASE")
+-            packet=_mutation(spec["id"],base);counts["mutated_packets_built"]+=1
+-        input_desc=write_bytes("case_bytes/%02d.input.bin"%index,packet)
+-        expected_status=spec["expected"]["status"];expected_output=None;ref_summary=None
+-        if index<10:
+-            counts["reference_attempts"]+=1
+-            ref=complete_reference(packet,due)
+-            counts["reference_returns"]+=1
+-            need(ref["core_status"]==0 and ref["completed"] is True and
+-                 ref["math_pass"] is spec["expected"]["all379"] and
+-                 ref["original_parent_budget_pass"] is spec["expected"]["budget_pass"] and
+-                 ref["protected_pass_count"]==spec["expected"]["protected_passes"],
+-                 "HANDWRITTEN_COMPLETE_EXPECTATION")
+-            expected_output=ref["output_bytes"]
+-            ref_summary={k:v for k,v in ref.items() if k!="output_bytes"}
+-            counts["manual_complete_checks"]+=1
+-        elif index>=16:
+-            need(expected_status==1,"FIXED_FORMAT_STATUS")
+-            expected_output=bytes([0xa5])*OUTPUT_BYTES
+-        else:need(expected_status==2 and spec["expected"]["output"]=="discard","FIXED_UNSUPPORTED_DISCARD")
+-        output_desc=None
+-        if expected_output is not None:
+-            output_desc=write_bytes("case_bytes/%02d.independent_expected.bin"%index,expected_output)
+-            counts["independent_full_outputs_saved"]+=1
+-        buffers=[observed(0,"readbuf",packet)]
+-        output_expectation=None if expected_output is None else observed(1,"mutbuf",expected_output)
+-        case={"function":FIELD,"arguments":[{"bytes_hex":packet.hex()},
+-                      {"byte_length":OUTPUT_BYTES,"fill_byte":0xa5}]}
+-        if output_expectation is not None:
+-            case["expected"]={"status":"returned","values":[expected_status],"buffers":buffers+[output_expectation]}
+-        records.append({"index":index,"id":spec["id"],"function":FIELD,"expected_status":expected_status,
+-          "input_descriptor":input_desc,"expected_buffers":buffers+[output_expectation],
+-          "buffer_shape":[{"argument":0,"kind":"readbuf","byte_length":len(packet)},
+-                          {"argument":1,"kind":"mutbuf","byte_length":OUTPUT_BYTES}],
+-          "independent_output":output_desc,"unsupported_output_discard":expected_status==2,
+-          "consume_mathematical_output":expected_status==0,"reference_summary":ref_summary})
+-        cases.append(case);counts["field_cases_materialized"]+=1
+-        backing_bytes+=len(packet)+OUTPUT_BYTES
+-        journal({"event":"FIXED_CASE_MATERIALIZATION_RETURN","index":index,"id":spec["id"],
+-                 "input":input_desc,"independent_output":output_desc,"reference_completed":index<10})
+-    for i,item in enumerate(plan["helper_overflow_cases"]):
+-        checkpoint();index=18+i
+-        journal({"event":"FIXED_CASE_MATERIALIZATION_INTENT","index":index,"id":item["id"]})
+-        initial,final,scalars=_helper(i)
+-        need(item["entry"]==FUNCTIONS[index] and item["buffer_bytes"]==len(initial) and
+-             item["arguments"]==scalars and item["expected"]["status"]==3,"ORIGINAL_HELPER_BOUNDARY")
+-        original=write_bytes("case_bytes/%02d.input.bin"%index,initial)
+-        expected=write_bytes("case_bytes/%02d.independent_expected.bin"%index,final)
+-        counts["independent_full_outputs_saved"]+=1
+-        buf=observed(0,"mutbuf",final)
+-        cases.append({"function":FUNCTIONS[index],"arguments":[{"bytes_hex":initial.hex()}]+scalars,
+-            "expected":{"status":"returned","values":[3],"buffers":[buf]}})
+-        records.append({"index":index,"id":item["id"],"function":FUNCTIONS[index],"expected_status":3,
+-          "input_descriptor":original,"expected_buffers":[buf],
+-          "buffer_shape":[{"argument":0,"kind":"mutbuf","byte_length":len(initial)}],
+-          "independent_output":expected,"unsupported_output_discard":False,
+-          "consume_mathematical_output":False,"reference_summary":None})
+-        counts["helper_cases_materialized"]+=1;backing_bytes+=len(initial)
+-        journal({"event":"FIXED_CASE_MATERIALIZATION_RETURN","index":index,"id":item["id"],
+-                 "input":original,"independent_output":expected,"reference_completed":False})
+-    need(counts["complete_packets_built"]==counts["reference_attempts"]==counts["reference_returns"]==
+-         counts["manual_complete_checks"]==10 and counts["mutated_packets_built"]==8 and
+-         counts["field_cases_materialized"]==18 and counts["helper_cases_materialized"]==3 and
+-         counts["independent_full_outputs_saved"]==15 and counts["reference_checkpoints"]==177500 and
+-         backing_bytes==6847880 and len(cases)==21,"EXACT_CONSTRUCTION_AND_BACKING_COUNTS")
++        journal({"event":"FIXED_CASE_BYTES_INTENT","index":index,"id":row["id"]})
++        need(row["index"]==index and type(row["input_hex"]) is str and
++             type(row["expected_output_hex"]) is str,"FIXED_CASE_FORMAT")
++        inp=bytes.fromhex(row["input_hex"]);out=bytes.fromhex(row["expected_output_hex"])
++        counts["input_bytes_decoded"]+=len(inp);counts["output_bytes_decoded"]+=len(out)
++        need(len(inp)==row["input_bytes"] and len(out)==row["expected_output_bytes"]==4096 and
++             hashlib.sha256(inp).hexdigest()==row["input_sha256"] and
++             hashlib.sha256(out).hexdigest()==row["expected_output_sha256"],"FULL_FIXED_BYTES")
++        need(row["expected_status"]==(0 if index<13 else 1) and
++             len(inp)==(119 if index==13 else 120),"STATUS_AND_INPUT_EXTENT")
++        if index>=13:need(out==bytes([0xa5])*4096,"FORMAT_OUTPUT_UNCHANGED")
++        original=write_bytes("case_bytes/%02d.input.bin"%index,inp)
++        oracle=write_bytes("case_bytes/%02d.independent_expected.bin"%index,out)
++        expected=[observed(0,"readbuf",inp),observed(1,"mutbuf",out)]
++        cases.append({"function":FIELD,"arguments":[{"bytes_hex":inp.hex()},
++                      {"byte_length":4096,"fill_byte":0xa5}],
++                      "expected":{"status":"returned","values":[row["expected_status"]],
++                                  "buffers":expected}})
++        records.append({"index":index,"id":row["id"],"function":FIELD,
++         "expected_status":row["expected_status"],"input_descriptor":original,
++         "expected_buffers":expected,"buffer_shape":[
++          {"argument":0,"kind":"readbuf","byte_length":len(inp)},
++          {"argument":1,"kind":"mutbuf","byte_length":4096}],
++         "independent_output":oracle,"unsupported_output_discard":False,
++         "consume_mathematical_output":index<13,"reference_summary":None})
++        counts["cases_saved"]+=1;backing_bytes+=len(inp)+len(out)
++        journal({"event":"FIXED_CASE_BYTES_RETURN","index":index,"id":row["id"],
++                 "input":original,"independent_output":oracle,"reference_recomputed":False})
++    need(len(cases)==counts["cases_saved"]==16 and backing_bytes==67455 and
++         counts["input_bytes_decoded"]==1919 and counts["output_bytes_decoded"]==65536,
++         "EXACT_FIXED16_BACKING_COUNTS")
+     counts["construction_completed"]=1
+     workload={"schema":"hepta.hia.agent.workload.v2",
+-      "foreign_buffer_exports":[{"function":FIELD,"max_buffer_bytes":231296},
+-          {"function":"mul2432_u64","max_buffer_bytes":304},
+-          {"function":"add2432","max_buffer_bytes":608},
+-          {"function":"shl2432","max_buffer_bytes":4096}],
++      "foreign_buffer_exports":[{"function":FIELD,"max_buffer_bytes":4096}],
+       "cases":cases,"warmup_iterations":0,"repetitions":1}
+-    summary={"schema":"hepta.original379.fixed21-materialization.v1","plan_sha256":plan_sha,
++    summary={"schema":"hepta.ndu-terminal-gap16.materialization.v1","plan_sha256":PLAN_SHA,
+       "counts":dict(counts),"planned_counts":EXPECTED_COUNTS,"case_records":records,
+-      "raw_native_backing_bytes_planned_both_roles":2*backing_bytes,
+-      "full_independent_oracle_cases":15,"unsupported_without_full_oracle":6,
+-      "original_case_plan_unchanged":True,"synthetic_not_actual_original354":True,
++      "raw_native_backing_bytes_planned_both_roles":134910,
++      "endpoint_only":True,"financial_kernel_bound":False,
+       "production_adoption_admitted":False}
+     descriptor=write_json("EXPECTED_CASES.private.json",summary)
+     return workload,records,descriptor
+--- a/source/prepare_metadata.py
++++ b/source/prepare_metadata.py
+@@ -22,7 +22,7 @@
+     out=ROOT/"metadata_once"
+     need(not out.exists(),"FRESH_METADATA_NAMESPACE")
+     out.mkdir(mode=0o700)
+-    create(out/"INTENT.json",wire({"schema":"hepta.original379-fixed21.metadata-intent.v1",
++    create(out/"INTENT.json",wire({"schema":"hepta.ndu-terminal-gap16.metadata-intent.v1",
+       "source_freeze_sha256":args.source_freeze_sha256,
+       "scope":"source byte/runtime identity and Python AST only",
+       "HIA_module_imports":0,"Core_JSON_metadata_parse_planned":2,"HIA_verifier_compiler_VM_native":0,"case_reference_calls":0,"automatic_retry":False}))
+@@ -35,10 +35,10 @@
+                 ast.parse(raw,filename=path)
+                 ast_records.append({"path":path,"bytes":desc["bytes"],"sha256":desc["sha256"]})
+         need(not any(n=="hepta" or n.startswith("hepta.") or n in
+-             ("reference_original379","fixed21_cases","qualification_phase","raw_runner_custody","runner_custody")
++             ("fixed16_cases","qualification_phase","raw_runner_custody","runner_custody")
+              for n in sys.modules),"NO_SDK_OR_CASE_MODULE_IMPORTED")
+         binding.due()
+-        result={"schema":"hepta.original379-fixed21.actual-metadata.v1","metadata_pass":True,
++        result={"schema":"hepta.ndu-terminal-gap16.actual-metadata.v1","metadata_pass":True,
+           "source_freeze_sha256":args.source_freeze_sha256,
+           "environment":binding.environment,"generation_binding":binding.generation_binding,
+           "generated_core":binding.core_descriptor,"compiler_freeze":CF,"resource_supplement":SUPPLEMENT,
+@@ -59,7 +59,7 @@
+         error={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
+         create(out/"FAILURE.json",wire({"error":error,"completed_AST":ast_records,
+           "explicit_bound_IO":getattr(binding,"counts",{}),"retry_performed":False}))
+-    terminal={"schema":"hepta.original379-fixed21.metadata-terminal.v1","exit_code_planned":status,
++    terminal={"schema":"hepta.ndu-terminal-gap16.metadata-terminal.v1","exit_code_planned":status,
+       "error":error,"elapsed_before_terminal_fsync_seconds":(time.monotonic_ns()-START_NS)/1e9,
+       "source_freeze_sha256":args.source_freeze_sha256,"actual_outer_exit_required":True}
+     create(out/"TERMINAL.json",wire(terminal))
+--- a/source/qualification_common.py
++++ b/source/qualification_common.py
+@@ -4,17 +4,14 @@
+ from pathlib import Path
+ 
+ TASKS = Path("/home/qian-qi/HeptaRuntimeTasks")
+-ROOT = TASKS / "wsp-original379-qualification-bd719729-v1"
++ROOT = TASKS / "wsp-ndu-terminal-gap-bd719729-v1"
+ COMPILER = TASKS / "wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f"
+ PYTHON = "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python"
+ COMMIT = "329f2fa161091262ae6f24bff91256a66047e4f5"
+ OLD_CORE_SHA = "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+-AUTHOR_SHA = "c1b121bdc074b03185f15119ee0660d898270b068af72c22db950dc9280289c1"
+-GENERATION_ROOT = TASKS / "wsp-original379-fuel-bd719729-v1"
+-GENERATION_FREEZE = {"path":str(GENERATION_ROOT/"SOURCE_FREEZE.json"),"bytes":10849,
+-    "sha256":"464933ddea54a3b156aa9de7a1e8d36ab4bbfb47ac09e789d9501d3391fff77b"}
+-CASE_COUNT = 21
+-SOURCE_SCHEMA = "hepta.original379-fixed21.source-freeze.v1"
++AUTHOR_SHA = "5e411e64bb58a98ff43f7a82c3cf5e2c9b815705235254a9a07eca8d96ad6849"
++CASE_COUNT = 16
++SOURCE_SCHEMA = "hepta.ndu-terminal-gap16.source-freeze.v1"
+ CF = {"path": str(COMPILER.parent/"COMPILER_SOURCE_FREEZE.json"), "bytes": 382780,
+       "sha256": "f5393ea9b18305606dde82af70cbd2310ddebb7edc012df7ae95c971b11e2aee"}
+ SUPPLEMENT = {"path": str(TASKS/"wsp-pocket768-sdk-route-bd719729-v4/source/COMPILER_RESOURCE_SUPPLEMENT.json"),
+@@ -170,76 +167,44 @@
+         desc=describe(ROOT/"GENERATION_BINDING.json");desc["sha256"]=expected_sha
+         need(desc["bytes"]<=131072,"SMALL_ROOT_GENERATION_BINDING")
+         self.add(desc);binding=json.loads(self.bytes(desc["path"]))
+-        need(binding.get("schema")=="hepta.original379-fixed21.generation-binding.v1" and
++        need(binding.get("schema")=="hepta.ndu-terminal-gap16.generation-binding.v1" and
+              binding["qualification_source_freeze_sha256"]==self.source_freeze["sha256"] and
+-             binding["generation_source_freeze"]==GENERATION_FREEZE and
+-             binding["optimizer_sha256"]==AUTHOR_SHA and binding["original_core_sha256"]==OLD_CORE_SHA,
+-             "SEPARATE_QUALIFICATION_AND_GENERATION_BINDINGS")
+-        self.add(GENERATION_FREEZE)
+-        generation_freeze=json.loads(self.bytes(GENERATION_FREEZE["path"]))
+-        need(generation_freeze["schema"]=="hepta.original379.fuel-optimization-source-freeze.v1" and
+-             len(generation_freeze["files"])==43,"EXACT_43_OPTIMIZATION_SOURCE_MEMBERS")
+-        for row in generation_freeze["files"]:
+-            self.add({"path":str(GENERATION_ROOT/rel(row["path"])),"bytes":row["bytes"],"sha256":row["sha256"]})
+-        for key in ("core","generation_result","generation_external","derived_review","static_shape"):
+-            d=binding[key];need(type(d) is dict and set(d)=={"path","bytes","sha256"},"EXACT_GENERATED_DESCRIPTOR")
++             binding["author_sha256"]==AUTHOR_SHA and binding["original_core_sha256"]==OLD_CORE_SHA,
++             "SEPARATE_SOURCE_AND_STATIC_GENERATION_BINDINGS")
++        for key in ("core","generation_result","derived_review"):
++            d=binding[key];need(type(d) is dict and set(d)=={"path","bytes","sha256"},"GENERATED_DESCRIPTOR")
+             self.add(d)
+-        core=binding["core"]
+-        need(core["path"]==str(GENERATION_ROOT/"generated_once/guard379.core.json") and
+-             core["bytes"]==585692 and
+-             core["sha256"]=="08b38cda3be5ed105db70e87a699a9030a3362ca0f29617d1a56cb711daadafe","NEW_ACTUAL_OPTIMIZED_CORE")
+-        need(binding["generation_result"]["path"]==str(GENERATION_ROOT/"generated_once/GENERATION_RESULT.json") and
+-             binding["static_shape"]["path"]==str(GENERATION_ROOT/"generated_once/STATIC_FUEL_SHAPE.json"),
+-             "EXACT_ONCE_GENERATION_PRODUCT_PATHS")
+-        result=json.loads(self.bytes(binding["generation_result"]["path"]))
+-        external=json.loads(self.bytes(binding["generation_external"]["path"]))
+-        review=json.loads(self.bytes(binding["derived_review"]["path"]))
+-        shape=json.loads(self.bytes(binding["static_shape"]["path"]))
+-        need(result.get("schema")=="hepta.original379.fuel-generation-result.v1" and
+-             result["status"]=="generated_once" and
+-             binding["generation_result"]["bytes"]==3692 and
+-             binding["generation_result"]["sha256"]=="e3802ac42da7e51e3b7dbe01116c5073447dcf76f0edc7af504c9aed4b2666aa" and
+-             binding["static_shape"]["bytes"]==14319 and
+-             binding["static_shape"]["sha256"]=="355fc1045904b883f6dacedf51fe45c7e607c5d88995b1f67451b236b1ac64b9" and
+-             result["transform_attempts"]==result["transform_entered"]==result["transform_completed"]==1 and
+-             result["shape_metadata_attempts"]==result["shape_metadata_completed"]==1 and
+-             result["original_author_calls"]==0 and result["source_postcheck"] is True and
+-             result["core"]==core and result["static_shape"]==binding["static_shape"] and
+-             result["source_freeze_sha256"]==GENERATION_FREEZE["sha256"] and
+-             result["optimizer_sha256"]==AUTHOR_SHA and result["old_core_sha256"]==OLD_CORE_SHA and
+-             result["SDK_calls"]==result["VM_calls"]==result["native_calls"]==0,
+-             "ACTUAL_GENERATION_RESULT_NOT_AUTHOR_REPLAY")
+-        need(external.get("schema")=="hepta.original379.fuel-generation-external.v1" and
+-             external["exit_code"]==0 and external["output_complete"] is True and
+-             external["durable"] is True and external["terminal_confirmed"] is True and
+-             external["generation_result_sha256"]==binding["generation_result"]["sha256"],
+-             "ROOT_BOUND_AUTHORITATIVE_GENERATION_EXIT")
+-        need(review.get("schema")=="hepta.original379.fuel-derived-core-review.v1" and
+-             review["review_pass"] is True and
+-             review["source_freeze_sha256"]==GENERATION_FREEZE["sha256"] and
+-             review["generated_core_sha256"]==core["sha256"] and review["generated_core_bytes"]==core["bytes"] and
+-             review["original_core_sha256"]==OLD_CORE_SHA and review["full_Core_read"] is True and
+-             review["original_17_objects_identical"] is True and review["exact_24_functions"] is True and
+-             review["Core_exports_absent"] is True and review["original21_cases_unchanged"] is True and
+-             review["static_shape_sha256"]==binding["static_shape"]["sha256"] and
+-             review["cap_composed_upper"]==8396239 and review["declared_upper"]==9250000 and
+-             review["official_fuel"]==10000000,"INDEPENDENT_ACTUAL_DERIVED_CORE_REVIEW")
+-        need(shape["structure_pass"] is True and shape["original_functions_unchanged"]==17 and
+-             shape["replaced_functions"]==3 and shape["added_functions"]==4 and
+-             shape["cap_composed_whole_entry_upper"]==8396239 and shape["source_bound_upper"]==9218350 and
+-             shape["declared_single_case_fuel_upper"]==9250000 and
+-             shape["official_single_case_fuel"]==10000000,"ACTUAL_MECHANICAL_COST_REPORT")
++        core=binding["core"];g=binding["generation_result"]
++        need(core=={"path":str(ROOT/"generated/ndu_terminal_gap.core.json"),"bytes":746320,
++                    "sha256":"3a5f32c5c4df196a97c541f4fda52416684fc1801fb5c47cda028800294b6c95"},
++             "EXACT_NEW_STATIC_CORE")
++        need(g=={"path":str(ROOT/"generated/STATIC_BUILD_RESULT.json"),"bytes":1068,
++                 "sha256":"7176b1038b858782780fe0df9bd085e1440146f474585dfcf333858655951884"},"EXACT_V8_SOURCE_BUILD_REPORT")
++        need(binding["derived_review"]["path"]==str(ROOT/"DERIVED_CORE_REVIEW.json"),
++             "ROOT_INDEPENDENT_DERIVED_REVIEW_PATH")
++        result=json.loads(self.bytes(g["path"]));review=json.loads(self.bytes(binding["derived_review"]["path"]))
++        need(result["Core"]=={"bytes":core["bytes"],"sha256":core["sha256"]} and
++             result["counts"]=={"author_definition_evaluations":1,"author_constructor_calls":1,
++                               "HIA_compile":0,"HIA_VM":0,"native":0} and
++             result["Node_driver_executed"] is False and result["financial_kernel_bound"] is False and
++             result["shape"]["functions"]==10 and result["shape"]["original_helpers"]==9 and
++             result["shape"]["entry_blocks"]==27 and result["shape"]["entry_tick_model_upper"]==903906 and
++             result["shape"]["old_helper_objects_identical"] is True and
++             result["shape"]["public_exports_absent"] is True,"ACTUAL_STATIC_BUILD_NOT_HIA_EXECUTION")
++        need(review.get("schema")=="hepta.ndu-terminal-gap16.derived-core-review.v1" and
++             review["review_pass"] is True and review["generated_core_sha256"]==core["sha256"] and
++             review["generated_core_bytes"]==core["bytes"] and review["original_core_sha256"]==OLD_CORE_SHA and
++             review["full_Core_read"] is True and review["original_nine_objects_identical"] is True and
++             review["exact_10_functions"] is True and review["Core_exports_absent"] is True and
++             review["entry_tick_model_upper"]==903906 and review["official_fuel"]==10000000 and
++             review["scientific_execution_admitted"] is False,"INDEPENDENT_DERIVED_CORE_SOURCE_REVIEW")
+         program=json.loads(self.bytes(core["path"]))
+-        old=json.loads(self.bytes(ROOT/"upstream/original379.core.json"))
+-        replaced={"protected_row2432","parent_budget2432","guard379_field_u2432_v1"}
+-        added=("add3_bins2432","add5_bins2432","normalize_bins2432","prepare_coefficients379")
+-        names=tuple(fn["name"] for fn in old["functions"])+added
++        old=json.loads(self.bytes(ROOT/"basis/original379.core.json"))
+         need(len(old["functions"])==20 and program.get("schema")=="hepta.hia.program.v9" and
+-             program.get("module")=="protected_original379_u2432_fuel_v2" and "exports" not in program and
+-             tuple(fn["name"] for fn in program["functions"])==names,"EXACT_24_FUNCTION_STRUCTURE")
+-        unchanged=[left==right for left,right in zip(old["functions"],program["functions"][:20])
+-                   if left["name"] not in replaced]
+-        need(len(unchanged)==17 and all(unchanged),"ORIGINAL_SEVENTEEN_FUNCTION_OBJECTS")
++             program.get("module")=="ndu_terminal_gap_q64_v1" and "exports" not in program and
++             len(program["functions"])==10 and program["functions"][:9]==old["functions"][:9] and
++             program["functions"][9]["name"]=="ndu_terminal_gap_q64_v1" and
++             len(program["functions"][9]["blocks"])==27,"EXACT_NINE_HELPERS_AND_ENTRY_STRUCTURE")
+         self.generation_binding=desc;self.generation=binding;self.core_descriptor=core
+     def due(self, reserve=0):
+         need(time.monotonic_ns()+int(reserve*1e9)<self.deadline_ns,"ABSOLUTE_TASK_DEADLINE")
+@@ -271,10 +236,10 @@
+         initial={"explicit_bound_read_bytes":0,"explicit_bound_reads_completed":0}
+         cd=describe(config_path);cd["sha256"]=config_sha;c=json.loads(read_exact(cd,initial))
+         ad=describe(admission_path);ad["sha256"]=admission_sha;a=json.loads(read_exact(ad,initial))
+-        need(c["schema"]=="hepta.original379-fixed21.run-config.v1" and c["source_root"]==str(ROOT)
++        need(c["schema"]=="hepta.ndu-terminal-gap16.run-config.v1" and c["source_root"]==str(ROOT)
+              and c["run_root"]==str(ROOT)+".qualification_once" and c["phase"]=="qualification",
+              "FIXED_NEW_CONFIG")
+-        need(a["schema"]=="hepta.original379-fixed21.root-admission.v1" and a["phase"]=="qualification" and
++        need(a["schema"]=="hepta.ndu-terminal-gap16.root-admission.v1" and a["phase"]=="qualification" and
+              a["scientific_execution_admitted"] is True and a["production_adoption_admitted"] is False and
+              a["run_config_sha256"]==config_sha and a["source_freeze_sha256"]==c["source_freeze"]["sha256"]
+              and a["actual_metadata_sha256"]==c["actual_metadata"]["sha256"] and
+@@ -288,16 +253,16 @@
+         for d in (cd,ad,c["actual_metadata"],c["actual_metadata_external"],c["source_review"]):self.add(d)
+         meta=json.loads(self.bytes(c["actual_metadata"]["path"]))
+         external_meta=json.loads(self.bytes(c["actual_metadata_external"]["path"]))
+-        need(external_meta.get("schema")=="hepta.original379-fixed21.metadata-external.v1" and
++        need(external_meta.get("schema")=="hepta.ndu-terminal-gap16.metadata-external.v1" and
+              external_meta["exit_code"]==0 and external_meta["output_complete"] is True and
+              external_meta["durable"] is True and external_meta["terminal_confirmed"] is True and
+              external_meta["metadata_result_sha256"]==c["actual_metadata"]["sha256"],
+              "ACTUAL_METADATA_EXTERNAL_TERMINAL_BINDING")
+         review=json.loads(self.bytes(c["source_review"]["path"]))
+-        need(review.get("schema")=="hepta.original379-fixed21.independent-source-review.v1" and
++        need(review.get("schema")=="hepta.ndu-terminal-gap16.independent-source-review.v1" and
+              review.get("review_pass") is True and review.get("source_freeze_sha256")==c["source_freeze"]["sha256"],
+              "INDEPENDENT_SOURCE_REVIEW")
+-        need(meta.get("schema")=="hepta.original379-fixed21.actual-metadata.v1" and meta["metadata_pass"] is True and
++        need(meta.get("schema")=="hepta.ndu-terminal-gap16.actual-metadata.v1" and meta["metadata_pass"] is True and
+              meta["source_freeze_sha256"]==c["source_freeze"]["sha256"] and
+              meta["environment"]==self.environment and meta["compiler_freeze"]==CF and
+              meta["runtime_basis"]==RUNTIME and meta["linker"]==LD and
+@@ -318,7 +283,7 @@
+         need(self.journal is not None and self.journal.tell()+len(raw)<=8*1024**2,"JOURNAL_CAP")
+         self.journal.write(raw);self.journal.flush();os.fsync(self.journal.fileno())
+     def prepare_artifact(self,name,raw):
+-        need(name in ("GUARD379.core.json","GUARD379.WORKLOAD.json"),"TWO_EXACT_PATH_ARTIFACTS")
++        need(name in ("NDU_GAP.core.json","NDU_GAP.WORKLOAD.json"),"TWO_EXACT_PATH_ARTIFACTS")
+         d=create(self.artifact_root/name,raw);self.add(d);return d
+     def make_service(self):
+         self.due(15)
+--- a/source/qualification_phase.py
++++ b/source/qualification_phase.py
+@@ -1,9 +1,9 @@
+-"""One admitted 21-case normal SDK qualification; no target work on import."""
++"""One admitted 16-case normal SDK qualification; no target work on import."""
+ import json
+ from qualification_common import need,wire,sha,create,ROOT,StrictRecordedClient
+-from fixed21_cases import build_once,EXPECTED_COUNTS,check_observation
++from fixed16_cases import build_once,EXPECTED_COUNTS,check_observation
+ 
+-PLAN_SHA="d92fe08cdcab2284fd592caf28376d89138bb12b6f42f2299e30480cd61851a2"
++PLAN_SHA="8db4f55da562d6d6f7c5ab590d64547cdfab0c269f4f4ee7009f972a114aa26d"
+ def capture(session,descriptor):
+     return session.client.result("hia_artifact",session.arguments(context=False,
+       artifact_profile=session.profiles["artifact"],source={"kind":"path","path":descriptor["path"],
+@@ -12,20 +12,20 @@
+ def check_measurements(value,records):
+     need(value["schema"]=="hepta.hia.agent.measurements.v1" and
+          value["planned_workload_complete"] is True and value["outcome"]=="unchanged" and
+-         value["planned_cases"]==21 and len(value["observations"])==21,"COMPLETE_SAME_ARTIFACT_FIXED21")
++         value["planned_cases"]==16 and len(value["observations"])==16,"COMPLETE_SAME_ARTIFACT_FIXED16")
+     rows=[];full=0;input_checks=0;parity=0;status_checks=0;discard=0
+     for role in ("baseline","candidate"):
+         ref=value["reference_runs"][role];normal=value["native_runs"][role]["normal"]
+         need(value["native_runs"][role]["traps"]==[],"NO_EXTRA_TRAP_NATIVE_CALLS")
+         need(ref["status"]=="returned" and ref["termination_confirmed"] is True and
+-             ref["report"]["complete"] is True and ref["report"]["completed_cases"]==21 and
+-             len(ref["report"]["observations"])==21 and ref["report"]["native_code_executed"] is False,
+-             "TWENTY_ONE_ACTUAL_VM_CASES")
++             ref["report"]["complete"] is True and ref["report"]["completed_cases"]==16 and
++             len(ref["report"]["observations"])==16 and ref["report"]["native_code_executed"] is False,
++             "SIXTEEN_ACTUAL_VM_CASES")
+         need(normal["status"]=="returned" and normal["termination_confirmed"] is True and
+-             normal["report"]["complete"] is True and normal["report"]["measured_calls"]==21 and
++             normal["report"]["complete"] is True and normal["report"]["measured_calls"]==16 and
+              normal["report"]["warmup"]==0 and normal["report"]["repetitions"]==1 and
+-             normal["report"]["completed_cases"]==21 and len(normal["report"]["observations"])==21,
+-             "TWENTY_ONE_ACTUAL_NATIVE_CALLS")
++             normal["report"]["completed_cases"]==16 and len(normal["report"]["observations"])==16,
++             "SIXTEEN_ACTUAL_NATIVE_CALLS")
+         for index,record in enumerate(records):
+             vr=ref["report"]["observations"][index];nr=normal["report"]["observations"][index]
+             a=check_observation(vr,record);z=check_observation(nr,record)
+@@ -39,34 +39,34 @@
+             need(combined[role+"_vm"]==vr and combined[role+"_native"]==nr,"MEASUREMENT_INDEX_JOIN")
+             rows.append({"role":role,"case_index":index,"id":record["id"],"VM":a,"native":z,
+                          "VM_native_full_buffer_hash_parity":True})
+-    need(status_checks==84 and full==60 and input_checks==72 and parity==78 and discard==24,
+-         "EXACT_FIXED21_INDEPENDENT_AND_PARITY_COUNTS")
+-    return {"VM_cases_confirmed":42,"native_calls_confirmed":42,"status_checks":status_checks,
++    need(status_checks==64 and full==64 and input_checks==64 and parity==64 and discard==0,
++         "EXACT_FIXED16_INDEPENDENT_AND_PARITY_COUNTS")
++    return {"VM_cases_confirmed":32,"native_calls_confirmed":32,"status_checks":status_checks,
+        "full_independent_output_hash_comparisons":full,"input_hash_comparisons":input_checks,
+        "VM_native_buffer_parity_comparisons":parity,"unsupported_output_observations_discarded":discard,
+-       "ten_complete_fields_two_format_three_helper_oracles":True,"rows":rows}
++       "thirteen_comparisons_three_format_oracles":True,"rows":rows}
+ 
+ def run(b):
+     b.construction_counts={}
+     workload,records,expected_descriptor=build_once(
+-        b.bytes(ROOT/"inputs/CONSTRUCTIVE_CASE_PLAN.json"),PLAN_SHA,b.construction_counts,
++        b.bytes(ROOT/"inputs/FIXED_NATIVE16.json"),PLAN_SHA,b.construction_counts,
+         b.write_bytes,b.write_json,b.due,b.record)
+-    need(len(workload["cases"])==21,"FIXED_TWENTY_ONE_CASES")
++    need(len(workload["cases"])==16,"FIXED_SIXTEEN_CASES")
+     b.planned_cases=json.loads(wire(workload["cases"]))
+     core=b.bytes(b.core_descriptor["path"])
+     need(len(core)==b.core_descriptor["bytes"] and sha(core)==b.core_descriptor["sha256"],"ACTUAL_REVIEWED_CORE")
+-    core_path=b.prepare_artifact("GUARD379.core.json",core)
++    core_path=b.prepare_artifact("NDU_GAP.core.json",core)
+     workload_raw=wire(workload)
+     need(len(workload_raw)<=6*1024**2,"FIXED_WORKLOAD_INSIDE_ORIGINAL_EIGHT_MIB_PROFILE")
+-    workload_path=b.prepare_artifact("GUARD379.WORKLOAD.json",workload_raw)
++    workload_path=b.prepare_artifact("NDU_GAP.WORKLOAD.json",workload_raw)
+     from raw_runner_custody import RawRunnerCustody
+     b.runner_custody=RawRunnerCustody(b,b.planned_cases,records,workload_path)
+     b.make_service()
+     from hia_agent_native_qualification import Session
+-    session=Session(StrictRecordedClient(b),prefix="original379-fixed21-bd719729-v1/one-qualification")
++    session=Session(StrictRecordedClient(b),prefix="ndu-terminal-gap16-bd719729-v1/one-qualification")
+     cost={"schema":"hepta.hia.agent.cost-policy.v1","external_costs":{
+       "model_tokens":None,"model_wall_ns":None,"discovery_wall_ns":None},
+-      "external_costs_complete":False,"expected_invocations":"42"}
++      "external_costs_complete":False,"expected_invocations":"32"}
+     cost_ref=session.artifact(cost)
+     objective={"schema":"hepta.hia.agent.objective.v1","metric":"artifact_bytes",
+        "required_claims":["core_admission","encoding_check"],"allow_unchanged":True,"min_improvement_ratio":0.0}
+@@ -104,19 +104,19 @@
+     checked=check_measurements(measurement_value,records)
+     compared=b.write_json("SAVED_OUTPUT_COMPARISONS.json",checked)
+     elf=session.read(built["native_artifact"])
+-    elf_descriptor=create(b.out/"guard379.actual.so",elf)
++    elf_descriptor=create(b.out/"ndu_gap.actual.so",elf)
+     need(elf_descriptor["sha256"]==built["native_artifact"]["sha256"],"ACTUAL_ELF_BYTE_CUSTODY")
+     tc=b.target_counts
+     need(tc["compile_entries"]==tc["compile_returned_tuples"]==2 and
+          tc["reference_runner_entries"]==tc["reference_runner_terminal_returns"]==2 and
+          tc["native_runner_entries"]==tc["native_runner_terminal_returns"]==2 and
+-         tc["VM_planned_cases_at_entry"]==tc["VM_cases_reported"]==42 and
+-         tc["native_planned_cases_at_entry"]==tc["native_calls_reported"]==42 and
++         tc["VM_planned_cases_at_entry"]==tc["VM_cases_reported"]==32 and
++         tc["native_planned_cases_at_entry"]==tc["native_calls_reported"]==32 and
+          tc["service_constructor_attempts"]==tc["service_constructor_completed"]==1 and
+          not b.unknown and not b.active_frames,"EXACT_ACTUAL_TARGET_COUNTS")
+     need(b.access_audit["unbound_task_refusals"]==b.access_audit["source_fd_refusals"]==
+          b.access_audit["artifact_fd_refusals"]==b.access_audit["frozen_write_refusals"]==0,"STRICT_BOUND_IO")
+-    return {"schema":"hepta.original379-fixed21.qualification-result.v1",
++    return {"schema":"hepta.ndu-terminal-gap16.qualification-result.v1",
+       "status":"completed_fixed_arithmetic_qualification",
+       "expected_cases":expected_descriptor,"construction_counts":dict(b.construction_counts),
+       "planned_counts":EXPECTED_COUNTS,"actual_target_counts":dict(tc),
+@@ -124,7 +124,7 @@
+       "runner_return_custody":runner_custody,"full_VM_return_objects_preserved":True,
+       "full_native_runner_return_objects_preserved":True,"raw_VM_child_stdout_bytes_preserved":True,
+       "raw_native_child_stdout_and_stderr_preserved":True,
+-      "all_78_raw_native_backings_preserved":True,"raw_VM_memory_backing_bytes_claimed":False,
++      "all_64_raw_native_backings_preserved":True,"raw_VM_memory_backing_bytes_claimed":False,
+       "historical_v1_VM_outputs_reconstructed":False,
+       "cost_ledger_artifact":costs,"comparison_artifact":compared,"ELF":elf_descriptor,
+       "source_freeze":b.source_freeze,"generation_binding":b.generation_binding,
+@@ -135,12 +135,12 @@
+       "same_native_artifact_as_both_roles":True,"raw_native_output_bytes_preserved":True,
+       "all_supported_expected_output_bytes_preserved":True,
+       "all_measured_buffer_hashes_preserved":True,
+-      "unsupported_output_bytes_have_no_independent_arithmetic_oracle":True,
+-      "arithmetic_overflow_return_3_exercised":True,
+-      "complete_379_constraints_per_status0_field":379,
++      "all_sixteen_outputs_have_independent_oracles":True,
++      "arithmetic_overflow_return_3_exercised":False,
++      "Markov_moment_cache_computed_or_verified":False,
+       "universal_native_refinement_proved_by_finite_cases":False,
+-      "actual_original354_rows_used":0,"new_optimization_candidates":0,"new_model_calls":0,
++      "actual_financial_kernel_rows_used":0,"new_optimization_candidates":0,"new_model_calls":0,
+       "new_sampling":0,"gradient_calls":0,"adoption_calls":0,"lease_acquisitions":0,
+       "parameter_owner_calls":0,"actual_task_covered":False,
+       "production_adoption_admitted":False,
+-      "meaning":"FINITE_ORIGINAL379_ARITHMETIC_QUALIFICATION_NOT_REAL_FIELD_ACCEPTANCE"}
++      "meaning":"FINITE_EXACT_NDU_ENDPOINT_ARITHMETIC_NOT_FINANCIAL_KERNEL_ACCEPTANCE"}
+--- a/source/raw_runner_custody.py
++++ b/source/raw_runner_custody.py
+@@ -8,7 +8,7 @@
+ from runner_custody import RunnerCustody
+ 
+ STORE_SHA="d51503beefbf043075deb7e626f1810b42d8842a51da21f4f71abddf1a3f0f9e"
+-MAX_ROLE_BYTES=6847880
++MAX_ROLE_BYTES=67455
+ MAX_STDOUT=2*1024**2
+ MAX_STDERR=65536
+ 
+@@ -62,9 +62,9 @@
+                      "RAW_READ_ONLY_INSIDE_ACCEPTED_NATIVE_BATCH")
+                 role=active["role"];index=local.get("index");record=local.get("record")
+                 files=local.get("snapshot_files")
+-                need(type(index) is int and 0<=index<21 and type(record) is dict and
++                need(type(index) is int and 0<=index<16 and type(record) is dict and
+                      set(record)=={"argument","kind","byte_length","path"} and
+-                     type(files) is list and len(files)==21 and
++                     type(files) is list and len(files)==16 and
+                      any(r is record for r in files[index]),"ORIGINAL_PARENT_SNAPSHOT_ROW")
+                 shape={"argument":record["argument"],"kind":record["kind"],
+                        "byte_length":record["byte_length"]}
+@@ -75,7 +75,7 @@
+                 need(local.get("group_absent") is True and proc is not None and
+                      type(proc.returncode) is int,"ORIGINAL_NATIVE_TERMINATION_BEFORE_READ")
+                 size=record["byte_length"];reader=frame.f_locals
+-                need(type(size) is int and 0<size<=231296 and local.get("size")==size and
++                need(type(size) is int and 0<size<=4096 and local.get("size")==size and
+                      reader.get("path")==record["path"] and reader.get("limit")==max(1,size) and
+                      reader.get("dir_fd") is None,"ORIGINAL_EXACT_STABLE_READ_ARGUMENTS")
+                 path=Path(record["path"]);directory=Path(local["directory"])
+@@ -83,7 +83,7 @@
+                      "OWNED_TEMPORARY_BACKING_PATH")
+                 pair=(index,record["argument"])
+                 need(not any((r["case"],r["argument"])==pair for r in self.pending[role]) and
+-                     len(self.pending[role])<39 and c["backing_read_entry_attempts"]<=78,
++                     len(self.pending[role])<32 and c["backing_read_entry_attempts"]<=64,
+                      "ONE_READ_PER_ORIGINAL_BACKING")
+                 state.update(accepted=True,role=role,index=index,shape=shape,path=str(path),
+                              returncode=proc.returncode)
+@@ -125,11 +125,11 @@
+             self.raw_files[role].append(saved)
+         if self.pending[role]:
+             self.b.write_json("RAW_NATIVE_%s_INDEX.private.json"%role.upper(),{
+-              "schema":"hepta.original379.native-backing-custody.v1","role":role,
++              "schema":"hepta.ndu-terminal-gap16.native-backing-custody.v1","role":role,
+               "files":self.raw_files[role],"full_data_origin":"original_stable_read_return_bytes",
+               "additional_native_or_buffer_reads":0,"durable_completed_files":len(self.raw_files[role]),
+               "in_memory_returned_bytes":self.pending_bytes[role],
+-              "six_unsupported_outputs_remain_discard_only":True})
++              "all_sixteen_outputs_have_independent_oracles":True})
+ 
+     def _commit_streams(self,frame,active):
+         values={}
+@@ -169,10 +169,10 @@
+         count=0;byte_count=0
+         for role in ("baseline","candidate"):
+             rows=self.raw_files[role]
+-            need(len(rows)==39 and self.pending_bytes[role]==MAX_ROLE_BYTES,"ALL_39_NATIVE_BACKINGS")
++            need(len(rows)==32 and self.pending_bytes[role]==MAX_ROLE_BYTES,"ALL_32_NATIVE_BACKINGS")
+             saved={(r["case"],r["argument"]):r for r in rows}
+             normal=value["native_runs"][role]["normal"];snapshots=normal.get("buffer_snapshots")
+-            need(type(snapshots) is list and len(snapshots)==21,"OFFICIAL_FULL_BUFFER_SNAPSHOTS")
++            need(type(snapshots) is list and len(snapshots)==16,"OFFICIAL_FULL_BUFFER_SNAPSHOTS")
+             for index,snapshot in enumerate(snapshots):
+                 need(snapshot["case"]==index,"OFFICIAL_SNAPSHOT_ORDER")
+                 observations=normal["report"]["observations"][index]["buffers"]
+@@ -192,11 +192,11 @@
+                      row["artifact"]["sha256"]==result[label+"_sha256"],"FULL_RAW_CHILD_STREAM_IDENTITY")
+         c=self.b.target_counts
+         need(c["raw_runner_return_events_observed"]==c["raw_return_snapshot_attempts"]==
+-             c["raw_return_snapshots_fsynced"]==4 and count==78 and byte_count==13695760 and
++             c["raw_return_snapshots_fsynced"]==4 and count==64 and byte_count==134910 and
+              c["backing_read_entry_attempts"]==c["backing_read_return_events"]==
+              c["backing_reads_accepted"]==c["backing_snapshot_attempts"]==
+-             c["backing_snapshots_fsynced"]==78 and
+-             c["backing_read_bytes_returned"]==c["backing_bytes_fsynced"]==13695760 and
++             c["backing_snapshots_fsynced"]==64 and
++             c["backing_read_bytes_returned"]==c["backing_bytes_fsynced"]==134910 and
+              c["raw_stream_snapshot_attempts"]==c["raw_stream_snapshots_fsynced"]==
+              c["raw_stream_complete_files"]==8 and c["raw_stream_prefix_only_files"]==0,
+              "EXACT_RAW_CUSTODY_COUNTS")
+@@ -206,7 +206,7 @@
+     def summary(self):
+         base=super().summary()
+         base.update({"raw_child_stdout_or_native_output_bytes_claimed":
+-              all(len(self.raw_files[r])==39 for r in ("baseline","candidate")) and
++              all(len(self.raw_files[r])==32 for r in ("baseline","candidate")) and
+               len(self.stream_files)==4 and all(x.get("complete") is True
+                    for stream in self.stream_files.values() for x in stream.values()),
+           "scope":"Original runner returns, child stream bytes and observed native backing bytes; not VM raw memory.",
+--- a/source/run_supervisor.py
++++ b/source/run_supervisor.py
+@@ -55,8 +55,8 @@
+     seconds,cpu=LIMITS[a.phase]
+     success_deadline=START_NS+seconds*1_000_000_000
+     hard_deadline=success_deadline+4_000_000_000
+-    def alarm(*_):raise TimeoutError("original379 owner absolute deadline")
+-    def cpu_alarm(*_):raise TimeoutError("original379 owner CPU bound")
++    def alarm(*_):raise TimeoutError("NDU endpoint owner absolute deadline")
++    def cpu_alarm(*_):raise TimeoutError("NDU endpoint owner CPU bound")
+     signal.signal(signal.SIGALRM,alarm);signal.signal(signal.SIGXCPU,cpu_alarm);signal.signal(signal.SIGTERM,alarm)
+     signal.setitimer(signal.ITIMER_REAL,max(.001,(hard_deadline-now())/1e9))
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+@@ -64,20 +64,20 @@
+     resource.setrlimit(resource.RLIMIT_AS,(268435456,4294967296))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(FILE_CAP,FILE_CAP));os.umask(0o077)
+     config=json.loads(pinned(a.config,a.config_sha256))
+-    need(config.get("schema")=="hepta.original379-fixed21.run-config.v1"
++    need(config.get("schema")=="hepta.ndu-terminal-gap16.run-config.v1"
+          and config["phase"]==a.phase,"BOUND_NEW_PHASE_CONFIG")
+     admission=json.loads(pinned(a.admission,a.admission_sha256))
+-    need(admission.get("schema")=="hepta.original379-fixed21.root-admission.v1"
++    need(admission.get("schema")=="hepta.ndu-terminal-gap16.root-admission.v1"
+          and admission["run_config_sha256"]==a.config_sha256 and admission["phase"]==a.phase
+          and admission["source_freeze_sha256"]==config["source_freeze"]["sha256"],
+          "ROOT_ISSUED_PHASE_IDENTITY")
+     need(admission["scientific_execution_admitted"] is True and admission["production_adoption_admitted"] is False,
+          "ROOT_EXPLICIT_ONCE_SCIENCE_GATE")
+     source_root=canonical(config["source_root"])
+-    need(str(source_root)=="/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1"
++    need(str(source_root)=="/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1"
+          and config["run_root"]==str(source_root)+".qualification_once","FIXED_NDU_NAMESPACES")
+     sf=config["source_freeze"];freeze=json.loads(pinned(sf["path"],sf["sha256"],sf["bytes"]))
+-    need(freeze["schema"]=="hepta.original379-fixed21.source-freeze.v1"
++    need(freeze["schema"]=="hepta.ndu-terminal-gap16.source-freeze.v1"
+          and 1<=len(freeze["files"])<=160,"NEW_SOURCE_CLOSURE")
+     rows=freeze["files"];need(len({r["path"] for r in rows})==len(rows),"UNIQUE_FILES")
+     for row in rows:
+@@ -124,7 +124,7 @@
+                  "--admission",a.admission,"--admission_sha256",a.admission_sha256,
+                  "--deadline_ns",str(success_deadline)]
+         create(outer/"DISPATCH_INTENT.private.json",wire({
+-          "schema":"hepta.original379-fixed21.external-intent.v1","phase":a.phase,
++          "schema":"hepta.ndu-terminal-gap16.external-intent.v1","phase":a.phase,
+           "config_sha256":a.config_sha256,"admission_sha256":a.admission_sha256,
+           "source_freeze":sf,"owner_pid":owner_pid,"owner_pgid":os.getpgrp(),
+           "absolute_success_deadline_ns":str(success_deadline),
+@@ -171,13 +171,13 @@
+              and result["service_store_closed"] is True and
+              result["actual_target_counts"]["compile_entries"]==2 and
+              result["actual_target_counts"]["compile_returned_tuples"]==2 and
+-             result["actual_target_counts"]["native_calls_reported"]==42 and
+-             result["actual_target_counts"]["VM_cases_reported"]==42 and
+-             result["actual_output_comparisons"]["native_calls_confirmed"]==42 and
+-             result["actual_output_comparisons"]["VM_cases_confirmed"]==42 and
+-             result["all_78_raw_native_backings_preserved"] is True and
+-             result["actual_target_counts"]["backing_snapshots_fsynced"]==78 and
+-             result["actual_target_counts"]["backing_bytes_fsynced"]==13695760 and
++             result["actual_target_counts"]["native_calls_reported"]==32 and
++             result["actual_target_counts"]["VM_cases_reported"]==32 and
++             result["actual_output_comparisons"]["native_calls_confirmed"]==32 and
++             result["actual_output_comparisons"]["VM_cases_confirmed"]==32 and
++             result["all_64_raw_native_backings_preserved"] is True and
++             result["actual_target_counts"]["backing_snapshots_fsynced"]==64 and
++             result["actual_target_counts"]["backing_bytes_fsynced"]==134910 and
+              result["actual_target_counts"]["raw_stream_complete_files"]==8 and
+              result["adoption_calls"]==result["lease_acquisitions"]==result["parameter_owner_calls"]==0
+              and result["actual_task_covered"] is False and
+@@ -192,7 +192,7 @@
+                 row=descriptor(p);row["relative_path"]=p.relative_to(run_root).as_posix()
+                 files.append(row);total+=row["bytes"]
+                 need(len(files)<=4096 and total<=TOTAL_EVIDENCE_CAP,"TOTAL_EVIDENCE_CAP")
+-        manifest={"schema":"hepta.original379-fixed21.evidence-manifest.v1",
++        manifest={"schema":"hepta.ndu-terminal-gap16.evidence-manifest.v1",
+           "phase":a.phase,"files":sorted(files,key=lambda r:r["relative_path"]),
+           "file_count":len(files),"bytes":total,"result":result_desc,
+           "terminal_and_manifest_self_excluded":True,
+@@ -209,7 +209,7 @@
+                 try:stream.flush();os.fsync(stream.fileno());stream.close()
+                 except BaseException as exc:error={"prior":error,"log_close_type":type(exc).__name__}
+         success=bool(error is None and code==0 and reaped and deadline_pass and now()<success_deadline)
+-        terminal={"schema":"hepta.original379-fixed21.external-terminal.v1","phase":a.phase,
++        terminal={"schema":"hepta.ndu-terminal-gap16.external-terminal.v1","phase":a.phase,
+           "status":"completed" if success else "failed_or_unknown_not_retried",
+           "worker_exit_code":code,"owner_success_exit_planned":0 if success else 1,
+           "worker_spawn_attempted":spawn_attempted,"worker_popen_completed":popen_completed,
+--- a/source/run_worker.py
++++ b/source/run_worker.py
+@@ -27,12 +27,12 @@
+         b=Boundary.__new__(Boundary)
+         Boundary.__init__(b,a.config,a.config_sha256,a.admission,a.admission_sha256,deadline)
+         b.write_json("EXECUTION_INTENT.private.json",{
+-          "schema":"hepta.original379-fixed21.worker-intent.v1","source_freeze":b.source_freeze,
++          "schema":"hepta.ndu-terminal-gap16.worker-intent.v1","source_freeze":b.source_freeze,
+           "run_config":b.config_descriptor,"root_admission":b.admission_descriptor,
+           "absolute_deadline_ns":str(deadline),"worker_PID":os.getpid(),
+           "affinity":sorted(os.sched_getaffinity(0)),"planned_target_compiles":2,
+-          "planned_VM_cases":42,"planned_native_calls":42,"fixed_target_cases":21,
+-          "planned_complete_reference_calls":10,"planned_raw_native_backings":78,
++          "planned_VM_cases":32,"planned_native_calls":32,"fixed_target_cases":16,
++          "planned_arithmetic_reference_calls":0,"planned_raw_native_backings":64,
+           "new_service_only":True,"prior_store_touched":False,"automatic_retry":False})
+         from qualification_phase import run
+         result=run(b)
+@@ -55,7 +55,7 @@
+         if b is not None and getattr(b,"out",None) is not None:
+             try:
+                 create(b.out/"FAILURE.private.json",wire({
+-                  "schema":"hepta.original379-fixed21.failure.v1","error":error,
++                  "schema":"hepta.ndu-terminal-gap16.failure.v1","error":error,
+                   "construction_counts_lower_bounds":getattr(b,"construction_counts",{}),
+                   "target_counts_lower_bounds":getattr(b,"target_counts",{}),
+                   "unfinished_profile_frames":list(getattr(b,"active_frames",{}).values()),
+@@ -76,7 +76,7 @@
+             try:
+                 need(time.monotonic_ns()<deadline,"WORKER_FINAL_RECEIPT_DEADLINE")
+                 create(out/"WORKER_TERMINAL.private.json",wire({
+-                  "schema":"hepta.original379-fixed21.worker-terminal.v1","exit_code_planned":exit_code,
++                  "schema":"hepta.ndu-terminal-gap16.worker-terminal.v1","exit_code_planned":exit_code,
+                   "service_closed":closed,"source_input_postcheck":post,"error":error,
+                   "target_counts_lower_bounds":getattr(b,"target_counts",{}),
+                   "runner_return_custody":b.runner_custody.summary() if getattr(b,"runner_custody",None) is not None else None,
+--- a/source/runner_custody.py
++++ b/source/runner_custody.py
+@@ -3,13 +3,13 @@
+ from qualification_common import need, wire, sha, COMPILER
+ SERVICE_SHA="14f626182dc44715b00cb706a48e9ece25ab54d93c146916ebbaf6988928c621"
+ ORDER=(("reference","baseline"),("reference","candidate"),("native","baseline"),("native","candidate"))
+-from fixed21_cases import FUNCTIONS
++from fixed16_cases import FUNCTIONS
+ 
+ class RunnerCustody:
+     def __init__(self,b,planned,records,workload_descriptor):
+         self.records=records;self.workload_descriptor=workload_descriptor
+         self.b=b;self.planned=json.loads(wire(planned));self.planned_wire=wire(self.planned)
+-        need(type(self.planned) is list and len(self.planned)==21,"ORIGINAL_21_PLANNED_CASES")
++        need(type(self.planned) is list and len(self.planned)==16,"FROZEN_16_PLANNED_CASES")
+         self.projector=None;self.prepared_wire=None;self.prepared_descriptor=None
+         self.reference_raw={};self.native_raw={};self.return_descriptors={};self.entry_descriptors=[]
+         self.baseline_semantics=None;self.candidate_semantics=None
+@@ -33,7 +33,7 @@
+ 
+     def project(self,row):
+         c=self.b.target_counts;c["projection_attempts"]+=1
+-        need(c["projection_attempts"]<=42 and self.projector is not None,"ONLY_42_OBSERVED_VM_PROJECTIONS")
++        need(c["projection_attempts"]<=32 and self.projector is not None,"ONLY_32_OBSERVED_VM_PROJECTIONS")
+         value=self.projector(row);c["projection_returned"]+=1
+         return json.loads(wire(value))
+ 
+@@ -62,10 +62,10 @@
+                  "case_JSON_pointer":"/cases","observed_arguments_compared_in_full":True,
+                  "lossless_reference_to_already_fsynced_full_cases":True})
+             self.entry_descriptors.append(entry)
+-            need(type(cases) is list and len(cases)==21 and all(type(x) is dict for x in cases) and
++            need(type(cases) is list and len(cases)==16 and all(type(x) is dict for x in cases) and
+                  tuple(x.get("function") for x in cases)==FUNCTIONS and
+                  type(warmup) is int and warmup==0 and type(repetitions) is int and repetitions==1,
+-                 "TWENTY_ONE_FIXED_CALL_SHAPE")
++                 "SIXTEEN_FIXED_CALL_SHAPE")
+             if mode=="reference":
+                 need(wire(cases)==self.planned_wire,"REFERENCE_EXACT_ORIGINAL_PLANNED_CASES")
+                 if active["role"]=="candidate":
+@@ -78,10 +78,10 @@
+                 c["native_prepared_entry_checks"]+=1
+             ck="reference_runner_entries" if mode=="reference" else "native_runner_entries"
+             pk="VM_planned_cases_at_entry" if mode=="reference" else "native_planned_cases_at_entry"
+-            c[ck]+=1;c[pk]+=21;need(c[ck]<=2 and c[pk]<=42,"TWO_FIXED_ACCEPTED_ROLES")
++            c[ck]+=1;c[pk]+=16;need(c[ck]<=2 and c[pk]<=32,"TWO_FIXED_ACCEPTED_ROLES")
+             active["entry_accepted"]=True
+             b.record({"event":"RUNNER_ENTRY_ACCEPTED","ordinal":n,"kind":mode,"role":active["role"],
+-                      "planned_cases":21,"entry_arguments":entry,
++                      "planned_cases":16,"entry_arguments":entry,
+                       "prepared_cases":self.prepared_descriptor if mode=="native" else None,
+                       "physical_calls_not_claimed_by_entry":True})
+         except BaseException as exc:
+@@ -100,10 +100,10 @@
+              "SAVED_REFERENCE_REAL_RETURN")
+         report=snapshot.get("report")
+         need(type(report) is dict and report.get("schema")=="hepta.hia.agent.reference-observation.v1" and
+-             report.get("complete") is True and report.get("planned_cases")==21 and
+-             report.get("completed_cases")==21 and report.get("warmup")==0 and report.get("repetitions")==1 and
++             report.get("complete") is True and report.get("planned_cases")==16 and
++             report.get("completed_cases")==16 and report.get("warmup")==0 and report.get("repetitions")==1 and
+              report.get("native_code_executed") is False and type(report.get("observations")) is list and
+-             len(report["observations"])==21,"SAVED_REFERENCE_COMPLETE_21")
++             len(report["observations"])==16,"SAVED_REFERENCE_COMPLETE_16")
+         for row in report["observations"]:
+             need(type(row) is dict and row.get("status")=="returned" and
+                  type(row.get("ledger")) is dict and "resources" in row["ledger"],
+@@ -128,15 +128,15 @@
+                     declared+=1;c["declared_expected_checks"]+=1
+                 else:undeclared+=1
+                 prepared.append({"function":case["function"],"arguments":case["arguments"],"expected":expected})
+-            need(declared==15 and undeclared==6,"ORIGINAL_15_FULL_ORACLES_6_UNSUPPORTED")
++            need(declared==16 and undeclared==0,"ALL_16_FULL_ORACLES")
+             self.prepared_wire=wire(prepared);self.baseline_semantics=json.loads(wire(semantics))
+             self.prepared_descriptor=b.write_json("PREPARED_FROM_BASELINE_VM.private.json",{
+-                "schema":"hepta.original379-fixed21.saved-prepared-cases.v1",
++                "schema":"hepta.ndu-terminal-gap16.saved-prepared-cases.v1",
+                 "baseline_VM_return":descriptor,"official_service_source_sha256":SERVICE_SHA,
+-                "official_helper":"_value_observation","cases":prepared,"case_count":21,
+-                "original_declared_expected_count":15,"original_without_expected_count":6,
++                "official_helper":"_value_observation","cases":prepared,"case_count":16,
++                "original_declared_expected_count":16,"original_without_expected_count":0,
+                 "function_arguments_order_unchanged":True,
+-                "unsupported_outputs_remain_discard_only":True,
++                "all_outputs_have_independent_oracles":True,
+                 "no_independent_unsupported_full_output_oracle_created":True})
+             c["prepared_baseline_cases_fsynced"]+=1
+         else:
+@@ -145,12 +145,12 @@
+                 need(wire(left)==wire(right),"CANDIDATE_VM_VALUE_TRAP_RESOURCE_MATCH_%d"%i)
+                 c["candidate_reference_semantic_pairs_checked"]+=1
+             self.candidate_semantics=b.write_json("CANDIDATE_VM_SEMANTICS.private.json",{
+-                "schema":"hepta.original379-fixed21.candidate-vm-semantics.v1",
++                "schema":"hepta.ndu-terminal-gap16.candidate-vm-semantics.v1",
+                 "baseline_VM_return":self.return_descriptors["reference:baseline"],
+-                "candidate_VM_return":descriptor,"pairs":21,
++                "candidate_VM_return":descriptor,"pairs":16,
+                 "value_first_trap_resources_exactly_equal":True,
+                 "native_expected_still_comes_only_from_baseline_VM":True,
+-                "unsupported_outputs_remain_discard_only":True})
++                "all_outputs_have_independent_oracles":True})
+ 
+     def returned(self,frame,arg):
+         b=self.b;c=b.target_counts;active=b.active_frames.get(id(frame))
+@@ -178,7 +178,7 @@
+             b.record({"event":"RUNNER_RETURN_SAVED","ordinal":active["entry_ordinal"],"kind":mode,"role":role,
+                       "full_return_object":descriptor,"raw_network_or_child_stdout_bytes_claimed":False})
+             if observed is not None:
+-                need(type(observed) is int and 0<=observed<=21,"ACTUAL_BOUNDED_CALL_REPORT")
++                need(type(observed) is int and 0<=observed<=16,"ACTUAL_BOUNDED_CALL_REPORT")
+                 c["native_calls_reported" if native else "VM_cases_reported"]+=observed
+             if native:
+                 need(role not in self.native_raw,"ONE_RETURN_PER_NATIVE_ROLE")
+@@ -200,21 +200,21 @@
+         expected={"runner_entry_attempts":4,"reference_runner_entry_attempts":2,"native_runner_entry_attempts":2,
+                   "runner_entries_rejected":0,"runner_return_events":4,"reference_runner_return_events":2,
+                   "native_runner_return_events":2,"reference_snapshot_attempts":2,"reference_snapshots_fsynced":2,
+-                  "native_snapshot_attempts":2,"native_snapshots_fsynced":2,"projection_attempts":42,
+-                  "projection_returned":42,"declared_expected_checks":15,"prepared_baseline_cases_fsynced":1,
+-                  "candidate_reference_semantic_pairs_checked":21,"native_prepared_entry_checks":2}
++                  "native_snapshot_attempts":2,"native_snapshots_fsynced":2,"projection_attempts":32,
++                  "projection_returned":32,"declared_expected_checks":16,"prepared_baseline_cases_fsynced":1,
++                  "candidate_reference_semantic_pairs_checked":16,"native_prepared_entry_checks":2}
+         need(all(self.b.target_counts[k]==v for k,v in expected.items()),"EXACT_NEW_CUSTODY_COUNTS")
+         return self.summary()
+ 
+     def summary(self):
+-        return {"schema":"hepta.original379-fixed21.runner-custody-summary.v1",
++        return {"schema":"hepta.ndu-terminal-gap16.runner-custody-summary.v1",
+                 "entry_arguments":list(self.entry_descriptors),"full_return_objects":dict(self.return_descriptors),
+                 "prepared_from_saved_baseline_VM":self.prepared_descriptor,
+                 "candidate_VM_semantics":self.candidate_semantics,
+                 "official_service_source_sha256":SERVICE_SHA,
+                 "policy_reference_requires_original_planned":True,
+                 "policy_native_requires_full_prepared_expected":True,
+-                "policy_unsupported_outputs_discard_only":True,
++                "policy_all_outputs_have_independent_oracles":True,
+                 "raw_child_stdout_or_native_output_bytes_claimed":False,
+                 "raw_custody_is_separately_joined_by_RawRunnerCustody":True,
+                 "scope":"Saved JSON serializations of actual runner Python return objects; no historical VM reconstruction."}
+--- a/source/task_open_guard.py
++++ b/source/task_open_guard.py
+@@ -25,11 +25,11 @@
+         self.artifact_verified={}
+         self.audit_counts["artifact_resolver_python_compile_completed"]+=1
+         self.artifact_files={}
+-        for name in ("GUARD379.core.json","GUARD379.WORKLOAD.json"):
++        for name in ("NDU_GAP.core.json","NDU_GAP.WORKLOAD.json"):
+             target=self.artifact_root/name
+             desc=self.frozen.get(str(target))
+             require(desc is not None and 0<desc["bytes"]<=6*1024**2,"TWO_BOUND_TASK_ARTIFACTS")
+-            if name=="GUARD379.core.json":
++            if name=="NDU_GAP.core.json":
+                 expected=self.boundary.core_descriptor
+                 require(desc["bytes"]==expected["bytes"] and desc["sha256"]==expected["sha256"],
+                         "EXACT_DERIVED_AND_INDEPENDENTLY_REVIEWED_GUARD_CORE")
+@@ -40,7 +40,7 @@
+             self.artifact_files[name]={"path":target,"descriptor":desc,"identity":identity}
+         require(str(self.artifact_root) in self.directories,"ARTIFACT_ANCESTOR_BOUND")
+         self.boundary.open_guard_metadata["artifact_path_extension"]={
+-          "schema":"hepta.original379-fixed21.path-open-guard.v1",
++          "schema":"hepta.ndu-terminal-gap16.path-open-guard.v1",
+           "official_store_source_sha256":d["sha256"],
+           "official_store_source_bytes":d["bytes"],
+           "exact_paths":[str(self.artifact_root/n) for n in self.artifact_files],

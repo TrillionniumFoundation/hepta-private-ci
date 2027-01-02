@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.schur-two-field-consumer.protocol.v1",
+  "execution_id": "wsp-bd719729-schur-two-field-original-consumer-once-v1",
+  "source_only": true,
+  "scientific_execution_admitted": false,
+  "root_dispatch_only": true,
+  "question": "Evaluate both immutable F32 fields from the completed same12 DIRECT and 128-step BP run through the literal original NumPy C.score on the same704 saved designs. No optimizer, realization, candidate selection or training.",
+  "original_score": {
+    "git_blob": "81c9e37872b6c35c30c14aeee74765163efffb63",
+    "bytes": 310,
+    "sha256": "c622d4a235d88cbe28d86366063076ec5183e4ad1d126eccfd74b9c8a48129a0",
+    "original_contract_blob": "28db3748d48f2669de7ad006f31d31dd0965be20",
+    "formula": "values=np.asarray(h,dtype=np.float64) @ field.astype(np.float64).T; return float(values[1]-values[0])",
+    "action": "score>0 => +1; all other finite values including signed zero => -1",
+    "C_summarize_forbidden": true,
+    "probability_calibration": false
+  },
+  "information": {
+    "all_train_rows": 384,
+    "protected_train_rows": 354,
+    "unprotected_train_rows": 30,
+    "all_are_original_TRAIN": true,
+    "exposed_flows": 64,
+    "independent_seed_pairs": 32,
+    "pairs_per_family": 16,
+    "dependent_members_per_pair": 2,
+    "flow_designs": 5,
+    "primary_design": "ORIGINAL_JOINT",
+    "fresh_holdout": 0,
+    "labels_used_only_after_new_durable_prediction_seal": true,
+    "mixed_TRAIN_JSON": "Whole bytes are read and lexically scanned. Only features,row_id,split are semantically projected before seal; label/latent tokens are skipped.",
+    "old_baseline_information": "Only row identities/design hashes are projected before seal; full old JSON including unselected entries is decoded afterward.",
+    "no_new_filter_encoder_or_sampling": true,
+    "exposed_flow_rows_are_not_448_holdout": true,
+    "population_clarification": "448 unique label-bearing rows means384 TRAIN plus64 previously exposed flows. The five flow designs give320 readouts per field but only64 flow labels and32 independent mirror pairs. No fresh holdout."
+  },
+  "comparisons": {
+    "methods": [
+      "hcsn_parent",
+      "hcsn_nonnegative_residual",
+      "hcsn_mixed_sign_control",
+      "hcsn_schur_direct",
+      "hcsn_schur_bp128"
+    ],
+    "predeclared": "DIRECT versus BP, plus each of the two new fields versus each of the three saved baselines; all seven directions reported.",
+    "primary": "DIRECT versus BP on ORIGINAL_JOINT; TRAIN and the two exposed families are separate descriptive populations.",
+    "all_five_designs_and_negative_outcomes_retained": true,
+    "train_partitions": [
+      "all384",
+      "protected354",
+      "unprotected30",
+      "each original protection role"
+    ],
+    "protection_anchor": "current hcsn_nonnegative_residual",
+    "budget_anchor": "original zero-posterior parent",
+    "old48_bytes_fixed_distinct_from_parent_budget": true,
+    "wrong_protected_sign_is_not_repaired_by_preservation": true,
+    "confidence_intervals": false,
+    "bootstrap": false,
+    "matched_same12_BP_available": true,
+    "matched48_BP_available": false
+  },
+  "counts_success_plan": {
+    "original_C_score_entered": 1408,
+    "original_C_score_returned": 1408,
+    "original_C_score_raised": 0,
+    "new_TRAIN_scores": 768,
+    "new_exposed_scores": 640,
+    "logical_F64_row_dots": 2816,
+    "baseline_C_score_calls": 0,
+    "selected_saved_baseline_scores_reused": 2112,
+    "saved_baseline_payoffs_checked": 2112,
+    "unique_labels": 448,
+    "new_payoffs": 1408,
+    "total_new_and_reused_payoffs": 3520,
+    "baseline_design_hash_equalities": 704,
+    "protected_action_observations": 708,
+    "exposed_family_method_summaries": 50,
+    "exposed_family_paired_comparisons": 70,
+    "train_group_summaries": "5G, where G=3 plus original protection role count",
+    "train_group_comparisons": "7G",
+    "train_prediction_rows": 384,
+    "exposed_prediction_rows": 64,
+    "train_evaluation_rows": 384,
+    "exposed_evaluation_rows": 64,
+    "completed_table_checkpoints": 28,
+    "old1920_parity_reexecuted": 0,
+    "candidate_generation": 0,
+    "parameter_mutation": 0,
+    "RNE": 0,
+    "solver": 0,
+    "encoder": 0,
+    "filter": 0,
+    "training": 0,
+    "backward": 0,
+    "algorithmic_RNG": 0,
+    "C_summarize": 0,
+    "pair_delta_entries_across70comparisons": 1120
+  },
+  "persistence": {
+    "format": "Four canonical JSONL tables plus immutable prefix checkpoints every32 rows and at close.28 checkpoints on a complete run.",
+    "write_policy": "Each complete row is written using an unbuffered full os.write loop. The byte extent is reserved before write. Fsync and checkpoint publication establish durable prefixes.",
+    "counter_semantics": "entered/returned/raised score counters; complete rows written; separately fsynced checkpoint rows. Hard failure can leave later uncheckpointed or partial tail. No tail is counted as a durable checkpoint.",
+    "seal": "Both fields on all384+64 prediction rows are completed, fsynced, hashed and read back together before any label values or saved baseline score values are decoded.",
+    "timings": "Whole phases, CPU and wall; per-table write/fsync/checkpoint publication wall. No speedup is presumed from changed I/O grouping."
+  },
+  "numeric_scope": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "runtime": "Exact original nominal venv, binary/prefix/import route and saved runtime manifest; freshly observed metadata plus before/after observations.",
+    "old_baseline_parity": "No baseline score recomputation or new1920 bitparity.704 design hashes checked; stored score hex/bits/actions/payoffs rechecked. Actual OS/FENV/late backend identity not fully asserted.",
+    "no_sigmoid_Brier_NLL": true,
+    "Pocket_ACT_ESCALATE_evaluated": false,
+    "economic_payoff_NDU_evaluated": false
+  },
+  "resources": {
+    "worker_work_seconds": 240,
+    "worker_total_seconds": 250,
+    "worker_cpu_soft_seconds": 120,
+    "worker_cpu_hard_seconds": 122,
+    "worker_address_space_bytes": 536870912,
+    "owner_success_seconds": 290,
+    "owner_hard_seconds": 295,
+    "owner_cpu_soft_seconds": 20,
+    "owner_cpu_hard_seconds": 22,
+    "owner_address_space_bytes": 268435456,
+    "provider_seconds": 300,
+    "evidence_bytes": 16777216,
+    "file_bytes": 4194304,
+    "row_bytes": 65536,
+    "log_bytes": 1048576,
+    "evidence_file_count": 256
+  },
+  "budget_change": {
+    "new_identity": true,
+    "inherited_successful_selected704_source_tree": "7ec5b4bc33bd5f3683e7fbbece4bead28a49b3d5",
+    "original_1408_and_selected704_namespaces_unchanged": true,
+    "scientific_budget_equals_selected704": true,
+    "provider_seconds": 300,
+    "worker_work_seconds": 240,
+    "worker_total_seconds": 250,
+    "reason": "Two new fixed payloads from the fully completed same12 experiment require1408 new calls. No original180-score failure prefix or old selected-field predictions are reused as new predictions.",
+    "byte_only_stage_seconds": 90,
+    "byte_only_stage_internal_alarm_seconds": 85,
+    "stage_reason": "Prior selected704 source stage reached its final fsync and required a separate byte completion. New create-only byte stage has a finite90-second envelope; this does not increase the300-second consumer budget.",
+    "automatic_retry": false
+  },
+  "failure": {
+    "ordinary": "Save failure, completed tables/prefixes, available phase/call counts, runtime and source/input post-observations. Owner holds leader WNOWAIT, kills PGID, then reaps.",
+    "hard": "External timeout or kill can leave no internal terminal/result/ZIP. Collect the complete existing namespace, all checkpoints/tails and provider stdout/stderr; never fabricate absent files.",
+    "alarm_limit": "Python alarms trigger interruption at interpreter boundaries; actual full-process hard coverage comes from the separately admitted external HeptaRuntime300s supervisor.",
+    "post_identity": "Runtime AFTER/diff and actual source/input descriptors are persisted before equality gates; the entrypoint is part of frozen source inventory.",
+    "custody": "Separate reviewed byte-only collector uses <=2MiB compressed shards; <=20MiB original task namespace, <=24MiB all custody outputs, <=16 shards. Source/input bytes never modified; all successful and failure prefixes are kept.",
+    "science_failure_not_upgraded_by_custody": true
+  },
+  "implementation_scope": {
+    "inherited_tree": "7ec5b4bc33bd5f3683e7fbbece4bead28a49b3d5",
+    "inherited_freeze_sha256": "7c3691bebaaa9251e1c83357b802949e543a3c096b74968a951eb76e45696798",
+    "unchanged_modules": [
+      "original_score.py",
+      "metric_helpers.py",
+      "consumer_io.py",
+      "label_gate.py",
+      "pred_runtime_helpers.py"
+    ],
+    "functional_change": "One prior finite162 payload -> two completed same12 DIRECT/BP payloads; exact1408/2112/708 counts and seven contrasts. Both fields sealed before any new evaluation labels. Original score, construction, reader and metric functions unchanged."
+  },
+  "adoption": {
+    "quality": false,
+    "production": false,
+    "orders": 0
+  },
+  "actual_scientific_calls": 0,
+  "fixed_fields": {
+    "direct": {
+      "bytes": 384,
+      "sha256": "94b763194d300b531f424dc9cbc9ed28ffe2ae17566aecd256463b1e49901ccf"
+    },
+    "bp": {
+      "bytes": 384,
+      "sha256": "45f7fc9d9c900193e0d15f38dfe9d84dba60e2c7e555ef10a804ffb55292fea6"
+    },
+    "producer_result": {
+      "bytes": 18804,
+      "sha256": "08bad8248f0629a42c337bfc9ee329464e7c06a427ae4ebb9f13e094bb722d74"
+    },
+    "producer_job": "1a2d6070b88-2493-14ee",
+    "both_optimizer_paths_completed_before_this_quality_task": true,
+    "producer_new_C_score_calls": 0,
+    "producer_exposed64_semantic_reads": 0,
+    "prior_scope": "same12, original379, current old48 fixed, original-parent budget4; successful producer status and physical check counts already saved. This consumer checks fixed raw field identity and does not rerun379 arithmetic.",
+    "quality_proven": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.same12.linear-consumer-gap.mathematical-review.v1",
+  "review_pass": true,
+  "scope": "Pure symbolic implication; no new numerical verification",
+  "assumptions": [
+    "Same exact quadratic J and parameter units",
+    "Nonempty convex D and verified continuous KKT optimum",
+    "Q symmetric positive definite",
+    "Saved accepted F32 set G is a subset of D",
+    "Consumer c and affine offset fixed for that bound"
+  ],
+  "inequality": "abs(c^T(a-a*)) <= sqrt(2*(J(a)-L)*(c^T*Q^-1*c))",
+  "actual_gap_recomputed": false,
+  "new_numerical_calls": 0,
+  "action_equality_unconditional": false,
+  "NDU_improvement_inferred": false,
+  "scientific_execution_admitted": false
+}

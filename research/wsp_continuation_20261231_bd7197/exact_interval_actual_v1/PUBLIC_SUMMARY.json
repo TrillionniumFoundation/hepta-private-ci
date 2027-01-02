@@ -1,0 +1,670 @@
+{
+  "schema": "hepta.exact-interval-consumer.public-actual-summary.v1",
+  "original_result": {
+    "bytes": 88730,
+    "sha256": "1750cf408d4b1147a792eefe2e6596e76e1ee28071a0674308dac72c3743bce4"
+  },
+  "status": "completed",
+  "counts": {
+    "RNG_calls": 0,
+    "absolute_scale_accumulations": 135168,
+    "arithmetic_module_initializations": 1,
+    "baseline_dot_products_recomputed": 0,
+    "cached_identity_only_projection_rows": 448,
+    "cached_payoffs_checked": 2112,
+    "cached_tables_semantically_decoded_after_seal": 4,
+    "candidate_selection_calls": 0,
+    "completed_exposed_designs": 320,
+    "completed_train_designs": 384,
+    "design_F64_words_exactly_decoded": 33792,
+    "design_sha_equalities": 704,
+    "evaluation_started": true,
+    "exact_final_subtractions": 1408,
+    "exact_point_product_returned": 135168,
+    "exact_row_dot_returned": 2816,
+    "exact_row_sum_additions": 132352,
+    "exposed_feature_projection_rows": 64,
+    "exposed_method_summaries": 50,
+    "exposed_pair_comparisons": 70,
+    "field_RNE_calls": 0,
+    "four_mode_nonunderflow_certificates": 1408,
+    "interval_endpoint_evaluations": 2816,
+    "interval_radius_evaluations": 1408,
+    "model_forward_calls": 0,
+    "model_imports": 0,
+    "new_F32_words_exactly_decoded": 192,
+    "new_data_generation_calls": 0,
+    "new_exact_score_entered": 1408,
+    "new_exact_score_returned": 1408,
+    "new_interval_label_assignments": 1408,
+    "old_1920_recomputed": 0,
+    "old_score_observations_selected": 2112,
+    "optimizer_calls": 0,
+    "original_C_score_calls": 0,
+    "prediction_sealed": true,
+    "protected_interval_action_checks": 708,
+    "protection_metadata_decoded_after_seal": 354,
+    "strict_negative_certificates": 704,
+    "strict_positive_certificates": 704,
+    "train_feature_projection_rows": 384,
+    "train_group_contrasts": 42,
+    "train_labels_used": 384,
+    "train_method_group_summaries": 30,
+    "unique_exposed_labels_used": 64,
+    "zip_members_crc_read": 189
+  },
+  "closure": {
+    "input_equal": true,
+    "runtime_equal": true,
+    "source_equal": true
+  },
+  "correct_count_bounds": {
+    "all_train": {
+      "hcsn_kkt_l1": [
+        346,
+        346,
+        0
+      ],
+      "hcsn_kkt_l2": [
+        346,
+        346,
+        0
+      ],
+      "hcsn_mixed_sign_control": [
+        348,
+        348,
+        0
+      ],
+      "hcsn_nonnegative_residual": [
+        346,
+        346,
+        0
+      ],
+      "hcsn_parent": [
+        324,
+        324,
+        0
+      ]
+    },
+    "protected": {
+      "hcsn_kkt_l1": [
+        332,
+        332,
+        0
+      ],
+      "hcsn_kkt_l2": [
+        332,
+        332,
+        0
+      ],
+      "hcsn_mixed_sign_control": [
+        332,
+        332,
+        0
+      ],
+      "hcsn_nonnegative_residual": [
+        332,
+        332,
+        0
+      ],
+      "hcsn_parent": [
+        324,
+        324,
+        0
+      ]
+    },
+    "unprotected": {
+      "hcsn_kkt_l1": [
+        14,
+        14,
+        0
+      ],
+      "hcsn_kkt_l2": [
+        14,
+        14,
+        0
+      ],
+      "hcsn_mixed_sign_control": [
+        16,
+        16,
+        0
+      ],
+      "hcsn_nonnegative_residual": [
+        14,
+        14,
+        0
+      ],
+      "hcsn_parent": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "exposed_correct_count_bounds": {
+    "markov_high_hazard": {
+      "GAUSSIAN_INDEPENDENT": {
+        "hcsn_kkt_l1": [
+          26,
+          26
+        ],
+        "hcsn_kkt_l2": [
+          26,
+          26
+        ],
+        "hcsn_mixed_sign_control": [
+          14,
+          14
+        ],
+        "hcsn_nonnegative_residual": [
+          26,
+          26
+        ],
+        "hcsn_parent": [
+          24,
+          24
+        ]
+      },
+      "GAUSSIAN_JOINT_PUSHFORWARD": {
+        "hcsn_kkt_l1": [
+          26,
+          26
+        ],
+        "hcsn_kkt_l2": [
+          26,
+          26
+        ],
+        "hcsn_mixed_sign_control": [
+          22,
+          22
+        ],
+        "hcsn_nonnegative_residual": [
+          26,
+          26
+        ],
+        "hcsn_parent": [
+          24,
+          24
+        ]
+      },
+      "GAUSSIAN_MARGINAL_ONLY": {
+        "hcsn_kkt_l1": [
+          26,
+          26
+        ],
+        "hcsn_kkt_l2": [
+          26,
+          26
+        ],
+        "hcsn_mixed_sign_control": [
+          16,
+          16
+        ],
+        "hcsn_nonnegative_residual": [
+          26,
+          26
+        ],
+        "hcsn_parent": [
+          24,
+          24
+        ]
+      },
+      "ORIGINAL_INDEPENDENT": {
+        "hcsn_kkt_l1": [
+          26,
+          26
+        ],
+        "hcsn_kkt_l2": [
+          26,
+          26
+        ],
+        "hcsn_mixed_sign_control": [
+          22,
+          22
+        ],
+        "hcsn_nonnegative_residual": [
+          26,
+          26
+        ],
+        "hcsn_parent": [
+          24,
+          24
+        ]
+      },
+      "ORIGINAL_JOINT": {
+        "hcsn_kkt_l1": [
+          22,
+          22
+        ],
+        "hcsn_kkt_l2": [
+          22,
+          22
+        ],
+        "hcsn_mixed_sign_control": [
+          24,
+          24
+        ],
+        "hcsn_nonnegative_residual": [
+          22,
+          22
+        ],
+        "hcsn_parent": [
+          24,
+          24
+        ]
+      }
+    },
+    "markov_iid": {
+      "GAUSSIAN_INDEPENDENT": {
+        "hcsn_kkt_l1": [
+          20,
+          20
+        ],
+        "hcsn_kkt_l2": [
+          20,
+          20
+        ],
+        "hcsn_mixed_sign_control": [
+          20,
+          20
+        ],
+        "hcsn_nonnegative_residual": [
+          20,
+          20
+        ],
+        "hcsn_parent": [
+          20,
+          20
+        ]
+      },
+      "GAUSSIAN_JOINT_PUSHFORWARD": {
+        "hcsn_kkt_l1": [
+          20,
+          20
+        ],
+        "hcsn_kkt_l2": [
+          20,
+          20
+        ],
+        "hcsn_mixed_sign_control": [
+          20,
+          20
+        ],
+        "hcsn_nonnegative_residual": [
+          20,
+          20
+        ],
+        "hcsn_parent": [
+          20,
+          20
+        ]
+      },
+      "GAUSSIAN_MARGINAL_ONLY": {
+        "hcsn_kkt_l1": [
+          22,
+          22
+        ],
+        "hcsn_kkt_l2": [
+          22,
+          22
+        ],
+        "hcsn_mixed_sign_control": [
+          20,
+          20
+        ],
+        "hcsn_nonnegative_residual": [
+          22,
+          22
+        ],
+        "hcsn_parent": [
+          20,
+          20
+        ]
+      },
+      "ORIGINAL_INDEPENDENT": {
+        "hcsn_kkt_l1": [
+          22,
+          22
+        ],
+        "hcsn_kkt_l2": [
+          22,
+          22
+        ],
+        "hcsn_mixed_sign_control": [
+          20,
+          20
+        ],
+        "hcsn_nonnegative_residual": [
+          22,
+          22
+        ],
+        "hcsn_parent": [
+          20,
+          20
+        ]
+      },
+      "ORIGINAL_JOINT": {
+        "hcsn_kkt_l1": [
+          22,
+          22
+        ],
+        "hcsn_kkt_l2": [
+          22,
+          22
+        ],
+        "hcsn_mixed_sign_control": [
+          22,
+          22
+        ],
+        "hcsn_nonnegative_residual": [
+          22,
+          22
+        ],
+        "hcsn_parent": [
+          20,
+          20
+        ]
+      }
+    }
+  },
+  "new_vs_saved_current_and_each_other": {
+    "train": {
+      "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+        "changes_lower": 0,
+        "changes_upper": 0,
+        "confidence_intervals_computed": false,
+        "correct_delta_lower": 0,
+        "correct_delta_upper": 0,
+        "mean_delta_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "mean_delta_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "regressions_lower": 0,
+        "regressions_upper": 0,
+        "repairs_lower": 0,
+        "repairs_upper": 0,
+        "rows": 384,
+        "unknowns_not_imputed": true
+      },
+      "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+        "changes_lower": 0,
+        "changes_upper": 0,
+        "confidence_intervals_computed": false,
+        "correct_delta_lower": 0,
+        "correct_delta_upper": 0,
+        "mean_delta_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "mean_delta_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "regressions_lower": 0,
+        "regressions_upper": 0,
+        "repairs_lower": 0,
+        "repairs_upper": 0,
+        "rows": 384,
+        "unknowns_not_imputed": true
+      },
+      "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+        "changes_lower": 0,
+        "changes_upper": 0,
+        "confidence_intervals_computed": false,
+        "correct_delta_lower": 0,
+        "correct_delta_upper": 0,
+        "mean_delta_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "mean_delta_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "regressions_lower": 0,
+        "regressions_upper": 0,
+        "repairs_lower": 0,
+        "repairs_upper": 0,
+        "rows": 384,
+        "unknowns_not_imputed": true
+      }
+    },
+    "exposed": {
+      "markov_high_hazard": {
+        "GAUSSIAN_INDEPENDENT": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "GAUSSIAN_JOINT_PUSHFORWARD": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "GAUSSIAN_MARGINAL_ONLY": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "ORIGINAL_INDEPENDENT": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "ORIGINAL_JOINT": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        }
+      },
+      "markov_iid": {
+        "GAUSSIAN_INDEPENDENT": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "GAUSSIAN_JOINT_PUSHFORWARD": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "GAUSSIAN_MARGINAL_ONLY": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "ORIGINAL_INDEPENDENT": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        },
+        "ORIGINAL_JOINT": {
+          "hcsn_kkt_l1__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_nonnegative_residual": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          },
+          "hcsn_kkt_l2__vs__hcsn_kkt_l1": {
+            "changes_lower": 0,
+            "changes_upper": 0,
+            "correct_delta_lower": 0,
+            "correct_delta_upper": 0
+          }
+        }
+      }
+    }
+  },
+  "source_freeze_sha256": "c353ad533fad936aa07bc2cf9cdac59099a36e7890d52481ccc71ec232f7d5f3",
+  "source_tree": "e41c9b1426f9ee2d580c80ad36d4c489d19f8212",
+  "source_result_scope": "Producer saved summary projected without dot, interval, score or label recomputation.",
+  "independent_saved_math_audit": "Assigned to a separate reviewer; pending attachment, not claimed here.",
+  "arithmetic_conditions": "Correctly-rounded IEEE binary64 two-row multiply/reduce/subtract graph; all 1408 saved certificates report the four-mode non-underflow sufficient domain.",
+  "original_C_score_calls": 0,
+  "new_exact_score_points": 1408,
+  "original_numpy_job_not_completed_by_this_experiment": true,
+  "new_blind_holdout_rows": 0,
+  "exposed_independent_pairs": 32,
+  "paired_summary_slots": 70,
+  "financial_NDU_or_production_adoption": false,
+  "train_bound_tuple_fields": [
+    "correct_lower",
+    "correct_upper",
+    "unknown"
+  ],
+  "exposed_bound_tuple_fields": [
+    "correct_lower",
+    "correct_upper"
+  ],
+  "train_denominators": {
+    "all_train": 384,
+    "protected": 354,
+    "unprotected": 30
+  },
+  "exposed_per_family_per_arm_denominator": 32
+}

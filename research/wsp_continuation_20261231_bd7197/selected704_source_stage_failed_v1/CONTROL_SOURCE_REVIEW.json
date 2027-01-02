@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.selected-f32-consumer.independent-control-source-review.v1",
+  "execution_id": "wsp-bd719729-selected-f32-original-consumer-once-v1",
+  "review_pass": true,
+  "control_source_review_pass": true,
+  "source_eligible": true,
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "source_tree": "7ec5b4bc33bd5f3683e7fbbece4bead28a49b3d5",
+  "source_freeze_sha256": "7c3691bebaaa9251e1c83357b802949e543a3c096b74968a951eb76e45696798",
+  "manifest_blob": "fdc44c7973f4916b3cc74adb9471412a96d92aa4",
+  "source_closure": {
+    "delivery_members_including_manifest": 31,
+    "all31_original_bytes_sha_readback_verified": true,
+    "active_freeze_members": 16,
+    "python_members": 12,
+    "source_only_transport_members": 17,
+    "private_input_bytes_read_by_reviewer": 0
+  },
+  "scope": {
+    "full_text_read": [
+      "source/once_common.py",
+      "source/run_owner.py",
+      "source/run_worker.py",
+      "source/runtime_probe.py",
+      "source/stage_package_once.py",
+      "source/collect_shards_once.py",
+      "source/pred_runtime_helpers.py",
+      "source/consumer_io.py",
+      "source/label_gate.py",
+      "source/selected_consumer.py",
+      "source/metric_helpers.py",
+      "source/original_score.py",
+      "PROTOCOL.json",
+      "SOURCE_FREEZE.json",
+      "SOURCE_LINEAGE.json",
+      "templates/FINAL_SOURCE_REVIEW.template.json",
+      "templates/EXECUTION_CONFIG.template.json",
+      "requests/STAGING_ROOT_ONLY.template.json",
+      "requests/RUNTIME_METADATA_ROOT_ONLY.template.json",
+      "requests/SCIENCE_ROOT_ONLY.template.json",
+      "requests/BYTE_CUSTODY_ROOT_ONLY.template.json",
+      "requests/NORMAL_RESOURCE_PLAN.json"
+    ],
+    "primary_scope": "owner, child lifecycle, exact bindings, durable row-prefix protocol and after-terminal byte custody; scientific comparison independently reviewed by HIA",
+    "inherited_helpers_byte_unchanged": 5
+  },
+  "lifecycle": {
+    "submissions": 1,
+    "process_new_session": true,
+    "spawn_registration_mask": [
+      "SIGALRM",
+      "SIGXCPU",
+      "SIGTERM"
+    ],
+    "worker_installs_handlers_then_unblocks_same": true,
+    "WNOWAIT_hold_then_SIGKILL_PGID_then_wait_reap": true,
+    "reap_and_registration_masked": true,
+    "child_elapsed_observation_must_be_less_than_250": true,
+    "owner_success_less_than_290": true,
+    "owner_alarm_295_not_OS_hard_termination": true,
+    "provider300_actual_binding_still_required": true,
+    "child_resources": {
+      "CPU_soft_hard": [
+        120,
+        122
+      ],
+      "AS_bytes": 536870912
+    },
+    "owner_resources": {
+      "CPU_soft_hard": [
+        20,
+        22
+      ],
+      "AS_bytes": 268435456
+    },
+    "provider_template": {
+      "wall_seconds": 300,
+      "cpu_quota_percent": 100,
+      "memory_bytes": 805306368,
+      "nice": 15
+    },
+    "actual_resources_observed_by_reviewer": false
+  },
+  "persistence": {
+    "row_bytes_cap": 65536,
+    "table_bytes_cap": 4194304,
+    "total_evidence_cap": 16777216,
+    "final_file_cap": 256,
+    "checkpoint_every_rows": 32,
+    "success_checkpoints": 28,
+    "reserve_before_write": true,
+    "full_unbuffered_os_write_loop": true,
+    "table_fsync_precedes_create_only_checkpoint": true,
+    "checkpoint_file_and_directory_fsync": true,
+    "written_vs_durable_counts_distinct": true,
+    "append_error_poison_stops_reuse": true,
+    "complete_table_full_hash_readback": true,
+    "prediction_seal_hash_readback_before_evaluation": true,
+    "source_runtime_AFTER_and_diff_before_equality_assertions": true,
+    "source_entrypoint_in_after_inventory": true,
+    "final_inventory_includes_owner_manifest_and_terminal": true
+  },
+  "interfaces": {
+    "new_score_entered_returned": 704,
+    "success_raised": 0,
+    "train_prediction_rows": 384,
+    "exposed_prediction_rows": 64,
+    "new_F64_readout_dots": 1408,
+    "baseline_score_reexecutions": 0,
+    "baseline_saved_scores_and_payoffs_checked": 2112,
+    "unique_labels": 448,
+    "new_payoffs": 704,
+    "protected_action_observations": 354,
+    "full379_not_reexecuted": true,
+    "new_candidate_or_RNE_or_solver": 0,
+    "fresh_holdout": 0,
+    "new_baseline_bitparity": 0
+  },
+  "staging": {
+    "case_create_only": true,
+    "exact_pinned_four_input_roles": true,
+    "all_source_zip_crc_and_hash_and_AST_before_case_mkdir": true,
+    "source_only_zip_not_all_delivery_attachments": true,
+    "no_task_imports_or_private_array_decode": true,
+    "new_namespace_preserves_old_timeout124_identity": true,
+    "source_zip_regular_member_type_enforced": true,
+    "staged_files_mode_0600": true,
+    "Root_transport_requires_regular_0600_entries": true,
+    "zip_permission_bits_not_separately_compared_by_stager": true
+  },
+  "runtime": {
+    "exact_nominal_original_Python_3_12_3_and_NumPy_2_3_5": true,
+    "old_runtime_used_as_input_identity_not_new_admission": true,
+    "metadata_qualified_false": true,
+    "current_runtime_observation_and_Root_admission_required": true,
+    "no_claim_complete_OS_FENV_or_late_library_closure": true
+  },
+  "collector": {
+    "after_original_external_terminal_required_by_Root": true,
+    "original_namespace_readonly": true,
+    "task_bytes_cap": 20971520,
+    "fragments_at_most": 262144,
+    "raw_group_at_most": 1572864,
+    "compressed_shard_at_most": 2097152,
+    "shards_at_most": 16,
+    "final_output_bytes_cap": 25165824,
+    "final_file_count_cap": 24,
+    "original_before_after_hashes_and_saved_shard_reassembly": true,
+    "external_status_not_interpreted_or_upgraded": true
+  },
+  "qualifications": [
+    "phase_timings contains closed phases only; final postcheck has no separate closed entry. RESULT elapsed, WORKER_TERMINAL elapsed and owner total cover broader prefixes with their own publication limits.",
+    "A Python alarm interrupts at interpreter boundaries; it is not an independently observed OS hard deadline. The new 300-second provider control must be bound by Root.",
+    "Failure or abrupt IO termination can leave complete uncheckpointed rows, partial tails, or a checkpoint present after its in-memory counters failed to advance. Preserve all raw files and use successfully read checkpoint identities; counters are not proof of every physical write.",
+    "If finalization itself fails, internal manifest/terminal can be absent. The independent collector must preserve the raw namespace after authoritative original process termination; collection success does not upgrade scientific failure.",
+    "Final byte/count gates establish success bounds. This review does not claim every abrupt-failure prefix must already satisfy a successful final inventory.",
+    "Before/after source and runtime hashes are identity observations, not atomic defense against adversarial concurrent filesystem replacement.",
+    "The Root final review must bind actual source/input/runtime descriptors and prior external successes; all supplied execution templates remain false."
+  ],
+  "reviewer_execution": {
+    "source_imports": 0,
+    "Python_AST_or_compile": 0,
+    "NumPy_or_model_calls": 0,
+    "private_array_reads": 0,
+    "H_calls": 0,
+    "SDK_VM_native_calls": 0,
+    "tests_or_science": 0,
+    "remote_ref_changes": 0
+  },
+  "blocking_findings": []
+}

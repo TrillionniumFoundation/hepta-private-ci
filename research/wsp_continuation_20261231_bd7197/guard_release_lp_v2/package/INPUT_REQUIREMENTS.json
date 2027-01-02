@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.train30.mirror-release.input-requirements.v1",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v2",
+  "original_actual_job": "1a2d634bafd-2493-17b1",
+  "inputs": {
+    "domain": {
+      "name": "DOMAIN.private.json",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-train30-decision-cells-bd719729-r2/package/actual_once/DOMAIN.private.json",
+      "bytes": 771029,
+      "sha256": "3b075bc9b6d7465d97627c7b191fadef89410ae53649c31b41890a38df74c22e"
+    },
+    "truth": {
+      "name": "UNPROTECTED_TRUTH_ROWS.private.json",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-train30-decision-cells-bd719729-r2/package/actual_once/UNPROTECTED_TRUTH_ROWS.private.json",
+      "bytes": 189963,
+      "sha256": "d1a8c70a8602d5ca262b63b427494da912d712a6489dda40513ee9072948de66"
+    },
+    "check": {
+      "name": "IDEAL.CHECK.private.json",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-train30-decision-cells-bd719729-r2/package/actual_once/IDEAL.CHECK.private.json",
+      "bytes": 487837,
+      "sha256": "edad7019c68a1220762173e4009a4e1a4f3ebdc1155da218c0c2152a1302d3b0"
+    }
+  },
+  "total_original_bytes": 1448829,
+  "staging": "Read original bytes, SHA-verify, create-only copy to the new case inputs directory, verify original and copied bytes again; no JSON feature or label decode during staging.",
+  "source_namespace": "/home/qian-qi/HeptaRuntimeTasks/wsp-train30-wrong-guard-margin-bd719729-v2",
+  "input_decode_at_science_only": true,
+  "old_model_encoder_filter_score_solver_replays": 0
+}

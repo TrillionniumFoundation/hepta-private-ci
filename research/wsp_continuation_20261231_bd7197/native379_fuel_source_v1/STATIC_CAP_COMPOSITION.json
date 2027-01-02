@@ -1,0 +1,127 @@
+{
+  "scope": "Arithmetic on frozen static caps/call-graph only; no optimizer, shape-checker, Core, fixture, or reference invoked",
+  "rows": [
+    {
+      "function": "add3_bins2432",
+      "block_weights": {
+        "entry": 20,
+        "write": 48,
+        "bad": 3
+      },
+      "loop_bound": null,
+      "total": 69
+    },
+    {
+      "function": "add5_bins2432",
+      "block_weights": {
+        "entry": 26,
+        "write": 66,
+        "bad": 3
+      },
+      "loop_bound": null,
+      "total": 93
+    },
+    {
+      "function": "normalize_bins2432",
+      "block_weights": {
+        "entry": 13,
+        "begin": 4,
+        "loop": 4,
+        "pair": 28,
+        "done": 7,
+        "bad": 3
+      },
+      "loop_bound": 1227,
+      "total": 1245
+    },
+    {
+      "function": "prepare_coefficients379",
+      "block_weights": {
+        "entry": 3,
+        "loop": 4,
+        "column": 68,
+        "save": 22,
+        "done": 3,
+        "failure": 1
+      },
+      "loop_bound": 4519,
+      "total": 4523
+    },
+    {
+      "function": "protected_row2432",
+      "block_weights": {
+        "entry": 1610,
+        "margin": 257,
+        "columns": 4,
+        "column": 11,
+        "validate": 26,
+        "term": 13,
+        "product": 43,
+        "positive": 249,
+        "negative": 79,
+        "next": 4,
+        "finish": 2502,
+        "complete": 516,
+        "unsupported": 3,
+        "failure": 1
+      },
+      "loop_bound": 19822,
+      "total": 21690
+    },
+    {
+      "function": "parent_budget2432",
+      "block_weights": {
+        "entry": 1533,
+        "columns": 4,
+        "column": 203,
+        "accumulate": 219,
+        "next": 4,
+        "finish": 3712,
+        "complete": 516,
+        "unsupported": 3,
+        "failure": 1
+      },
+      "loop_bound": 24872,
+      "total": 26406
+    },
+    {
+      "function": "guard379_field_u2432_v1",
+      "block_weights": {
+        "entry": 9,
+        "header": 41,
+        "initialize": 307153,
+        "structured": 4534,
+        "prepared": 3,
+        "rows": 4,
+        "row_header": 17,
+        "row": 21695,
+        "record": 1011,
+        "next": 19,
+        "budget": 26411,
+        "budget_record": 1008,
+        "complete": 4991,
+        "format": 3,
+        "unsupported": 3,
+        "failure": 1
+      },
+      "loop_bound": 8084498,
+      "total": 8396239
+    }
+  ],
+  "bounds": {
+    "load_word32": 16,
+    "decode32": 41,
+    "decode64": 62,
+    "cmp2432": 502,
+    "sub2432": 811,
+    "field_structure379": 18000,
+    "save_comparison2432": 1000,
+    "add3_bins2432": 69,
+    "add5_bins2432": 93,
+    "normalize_bins2432": 1245,
+    "prepare_coefficients379": 4523,
+    "protected_row2432": 21690,
+    "parent_budget2432": 26406,
+    "guard379_field_u2432_v1": 8396239
+  }
+}

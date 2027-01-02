@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.original-cloud-job.normal-status-source-review.v1",
+  "scope": "SOURCE_ONLY; Root may make one normal status call for the already submitted original job. This is not a read-only operation.",
+  "original_request_id": "wsp-bd719729-primary12-ewma-private-colab-v1",
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-colab-account",
+    "tomas",
+    "--provision-key",
+    "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+    "run",
+    "status",
+    "--job-id",
+    "9d599ea5-e960-48d2-8b46-53256978143f"
+  ],
+  "proposed_outer_wall_seconds": 60,
+  "automatic_retry": false,
+  "source_pins": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "router_base_blob": "ec78af931218877be94cad23dfe62d6d4b09f9c2",
+    "colab_adapter_blob": "1daaf57262d0d6551577737b726188a9bbba6a18",
+    "colab_launcher_blob": "734749457a7e5154df0cf685a5f4f0db98c591f4",
+    "dispatcher_blob": "2d6dff76298f8144f76119b706351a6a00d03cd9"
+  },
+  "prior_actual_observation": {
+    "reported_by": "Root retained authoritative inspect-key output; not a new query by this reviewer",
+    "job_id": "1a2d5e58b2b-2493-12f6",
+    "exit_code": 0,
+    "stdout_bytes": 7071,
+    "stdout_sha256": "13f0d19488a41e0cd5f5b6c788fc6164a9d760e24abd7ae7f3ee8c4cae878d1b",
+    "found": true,
+    "ledger_present": true,
+    "state": "unknown",
+    "cancel_requested_at": 1798853731.9469247,
+    "submit_attempts": 1,
+    "cloud_execution_stopped": false,
+    "cloud_receipt": null,
+    "runner_matches_current": true
+  },
+  "expected_identity": {
+    "profile_hash": "256f100ad98ab36a6d240a494daf6998bbed7f2cc986aa2adf7b294dd73ca61b",
+    "code_sha256": "24a8f0ed747a078256af18a4f1e219578b668a23324fa66d55c869b75c1a48b0",
+    "payload_sha256": "424775d714051251bdfdbdc25b32500df7859143138a6378ce1ca234b4c2a6ef",
+    "private_manifest_sha256": "7f997359f955f3268555734b54f51ff7a8e7bb1d513e6bb4383260e2f7c52f57",
+    "runner_sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
+    "wall_seconds": 60,
+    "submit_attempts": 1
+  },
+  "source_control_flow": [
+    "Router.colab_args constructs --provision-key KEY run VERB. observe_locked uses status --job-id for an already present adapter_job_id.",
+    "Adapter parser dispatches status to Engine.status(job_id, refresh=True); it does not call Engine.run, Ledger.claim, provider.execute, or submit.",
+    "Engine._job requires the existing job profile hash equal the loaded original profile fingerprint. OfficialSDKProvider verifies cached account email and fixed session endpoint/kernel/session IDs; expired proxy credentials may be refreshed and saved for that same endpoint.",
+    "Status opens the normal ledger and phase receipts, may initialize existing schema bookkeeping, then reads original remote_dir/status.json and checks job_id/payload/endpoint/kernel/session plus resource receipt fields.",
+    "If and only if the remote receipt says starting or running and this original job already has cancel_requested_at, _refresh invokes _deliver_cancel. It reads original remote_dir/cancel.request.json; an identical marker is accepted, an unequal marker is rejected, and a missing marker causes one exact immutable control-file PUT. This is delivery of the existing cancellation intent, not new science.",
+    "A terminal receipt requires cloud_execution_stopped=true and cloud_process_group_alive=false; succeeded also requires integer exit0. Artifacts/manifest and private-input/resource attestations are validated and may be cached. Ledger and phase records change.",
+    "Provider.close does not shut down the kernel for this status path. This call does not release the owned runtime; release must be established separately through the normal manager/collect contract."
+  ],
+  "outcome_policy": {
+    "terminal_verified": "Preserve complete raw receipt/artifact identities, then Root may inspect/collect the original request using normal lifecycle. Do not infer release from local lease_until=0.",
+    "running_or_starting": "Preserve cancellation delivery/observation evidence. No submit, no replacement key/account, no automatic rerun.",
+    "unknown_or_provider_error": "Preserve actual error/retained receipt; stopped and release remain unknown. Any later observation is a separate Root decision on the same original identity.",
+    "identity_mismatch": "Stop recovery progression and preserve the mismatch; never rebind profile or account to make it pass."
+  },
+  "private_custody": "Full stdout/stderr and tool receipt are private because job status includes endpoint/session data. Publish only allowlisted aggregate fields and hashes.",
+  "reviewer_execution": {
+    "H_calls": 0,
+    "provider_calls": 0,
+    "science_calls": 0,
+    "git_refs_changed": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "all tracked text at exact commit",
+  "argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "git",
+    "--git-dir=/dev/shm/bd719729_wsp/ci_exact_checkout_r39_recovered_v1/repository.git",
+    "grep",
+    "--no-textconv",
+    "-n",
+    "-I",
+    "-F",
+    "CELL_RSI_AUDIT_AND_ROADMAP_20270101",
+    "a5078eea979cd1de7a67044d495a855c4f8968af",
+    "--"
+  ],
+  "model_calls": 0
+}

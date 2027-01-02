@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import os,sys,hashlib\np,expected=sys.argv[1:3]\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n data=b''\n while True:\n  part=os.read(fd,65536)\n  if not part: break\n  data+=part\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\nfinally: os.close(fd)\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\nsys.argv=[p]+sys.argv[3:]\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\n",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/package/source/run_once.py",
+    "c673fb15b5b5c4719bb1e8ff535972447e3fde11db6d1927e2f6294bd44b0802",
+    "--mode",
+    "science",
+    "--package",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/package",
+    "--input-root",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/private_inputs",
+    "--output",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/science_once",
+    "--freeze-sha",
+    "fad76f1f48a65bf274559c39f46ebf60e40f357b19b290b22a3502510a6c4f98",
+    "--runtime",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/metadata_once/METADATA_RESULT.json",
+    "--runtime-sha",
+    "3154fc2aa47b9531c98ae524f14f78a24af366fb7468b4d9ddcfef40e4cf932d",
+    "--review",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/root_control/INDEPENDENT_SOURCE_REVIEW.json",
+    "--review-sha",
+    "4b05d2af0af03fd08e55ca42ff1108798b6e4188a7ec485f18b44dec64c3aec9",
+    "--admission",
+    "/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/root_control/ROOT_ADMISSION.json",
+    "--admission-sha",
+    "915acee10e84fac4cf962ba768ad1fccfe9ea7909e1342a94e1d1c6a8d6a546a"
+  ],
+  "actual": {
+    "chunk_id": "3a8403",
+    "wall_time_seconds": 0.29253131,
+    "exit_code": 1,
+    "original_token_count": 154,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n  File \"/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/package/source/run_once.py\", line 451, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/package/source/run_once.py\", line 322, in main\n    need(output.name==(\"metadata_once\" if args.mode==\"metadata\" else \"actual_once\"),\n  File \"/dev/shm/bd719729_wsp/finite162_parent_r2_actual_root/package/source/run_once.py\", line 42, in need\n    raise ValueError(message)\nValueError: FIXED_PHASE_OUTPUT_NAME\n"
+  },
+  "source_flow": {
+    "chunk_id": "193b2e",
+    "wall_time_seconds": 0.020196784,
+    "exit_code": 0,
+    "original_token_count": 1584,
+    "output": "def main():\n    p=argparse.ArgumentParser()\n    p.add_argument(\"--mode\",choices=(\"metadata\",\"science\"),required=True)\n    for key in (\"package\",\"input-root\",\"output\",\"freeze-sha\"):p.add_argument(\"--\"+key,required=True)\n    for key in (\"runtime\",\"runtime-sha\",\"review\",\"review-sha\",\"admission\",\"admission-sha\"):\n        p.add_argument(\"--\"+key)\n    args=p.parse_args()\n    started=time.monotonic();cpu_started=time.process_time()\n    resources()\n    package=Path(args.package).resolve(strict=True)\n    input_root=Path(args.input_root).resolve(strict=True)\n    output=Path(args.output)\n    need(output.is_absolute() and not output.exists() and output.parent.is_dir()\n         and not output.is_symlink(),\"NEW_OUTPUT_NAMESPACE\")\n    need(output.name==(\"metadata_once\" if args.mode==\"metadata\" else \"actual_once\"),\n         \"FIXED_PHASE_OUTPUT_NAME\")\n    def checkpoint():\n        need(time.monotonic()-started<WORK_SECONDS,\"WORK_DEADLINE\")\n    freeze,source_before=sources(package,args.freeze_sha)\n    binding=json.loads(read_regular(package/\"INPUT_BINDINGS.json\",SOURCE_CAP))\n    need(binding[\"execution_id\"]==KEY,\"INPUT_BINDING_ID\")\n    # All authorizations are checked before opening an output namespace or importing a target.\n    expected=None\n    if args.mode==\"science\":\n        need(all(getattr(args,k) for k in (\"runtime\",\"runtime_sha\",\"review\",\"review_sha\",\n                                          \"admission\",\"admission_sha\")),\"ROOT_BINDINGS_REQUIRED\")\n        review=file_json(args.review,args.review_sha)\n        admission=file_json(args.admission,args.admission_sha)\n        metadata=file_json(args.runtime,args.runtime_sha)\n        need(review[\"schema\"]==\"hepta.same12.f32-finite-repair.source-review.v1\"\n             and review[\"review_pass\"] is True\n             and review[\"source_freeze_sha256\"]==args.freeze_sha,\"SOURCE_REVIEW\")\n        need(admission[\"schema\"]==\"hepta.same12.f32-finite-repair.root-admission.v1\"\n             and admission[\"execution_id\"]==KEY\n             and admission[\"scientific_execution_admitted\"] is True\n             and admission[\"automatic_retry\"] is False\n             and admission[\"source_freeze_sha256\"]==args.freeze_sha\n             and admission[\"review_sha256\"]==args.review_sha\n             and admission[\"runtime_sha256\"]==args.runtime_sha\n             and admission[\"external_owner\"][\"success_seconds\"]==55\n             and admission[\"external_owner\"][\"cleanup_seconds\"]==1,\n             \"ROOT_SCIENTIFIC_ADMISSION\")\n        need(metadata[\"schema\"]==\"hepta.same12.f32-finite-repair.metadata-result.v1\"\n             and metadata[\"status\"]==\"PASS\" and metadata[\"execution_id\"]==KEY\n             and metadata[\"source_freeze_sha256\"]==args.freeze_sha,\"SUCCESSFUL_METADATA\")\n        expected=metadata[\"runtime\"]\n    writer=Writer(output);meter=None;completed=False;failure=None;exit_code=1;archive=None\n    try:\n        writer.save(\"INTENT.json\",jbytes({\"execution_id\":KEY,\"mode\":args.mode,\n                    \"source_freeze_sha256\":args.freeze_sha,\"source_before\":source_before,\n                    \"candidate_proposals_max\":162,\"new_solver_calls\":0,\"consumer_calls\":0,\n                    \"runtime_expected_sha256\":args.runtime_sha,\"root_review_sha256\":args.review_sha,\n                    \"root_admission_sha256\":args.admission_sha,\n                    \"external_owner_still_requires_actual_terminal\":True}))\n        runtime_before=runtime()\n        writer.save(\"RUNTIME_BEFORE.private.json\",jbytes(runtime_before))\n        if expected is not None:need(runtime_before==expected,\"ACTUAL_RUNTIME_BEFORE_EQUAL\")\n        input_before=raw_inputs(input_root,binding,checkpoint)\n        writer.save(\"INPUTS_BEFORE.private.json\",jbytes(input_before))\n        if args.mode==\"science\":\n            K=load_source(package,freeze,\"source/finite_repair.py\",\"finite162_kernel\")\n            A=load_source(package,freeze,\"source/saved_inputs.py\",\"finite162_saved_inputs\")\n            meter=K.Meter(checkpoint)\n            private_raw,input_read=A.read_verified(str(input_root),checkpoint)\n            writer.save(\"INPUT_CONSUMPTION_BEFORE.private.json\",jbytes(input_read))\n            writer.record(\"PREPARATION_INTENT\",{\"rows\":379,\"dimension\":12})\n            context,saved_J=A.prepare_kernel(K,private_raw,meter)\n            writer.record(\"PREPARATION_RETURN\",{\"counts\":dict(meter.counts)})\n            raw,result=K.repair(context,saved_J,writer.record,checkpoint)\n            writer.save(\"SELECTED.f32le\",raw)\n            result[\"input_consumption\"]=input_read\n            result[\"owner_wall_seconds_before_postchecks\"]=time.monotonic()-started\n            result[\"owner_CPU_seconds_before_postchecks\"]=time.process_time()-cpu_started\n            writer.save(\"FINITE_RESULT.private.json\",jbytes(result))\n            input_after=A.verify_again(str(input_root),private_raw,checkpoint)\n            writer.save(\"INPUT_CONSUMPTION_AFTER.private.json\",jbytes(input_after))\n        input_after_plain=raw_inputs(input_root,binding,checkpoint)\n        writer.save(\"INPUTS_AFTER.private.json\",jbytes(input_after_plain))\n        need(input_after_plain==input_before,\"INPUTS_BEFORE_AFTER_EQUAL\")\n        # Persist both after observations and a comparison before any rejecting gate.\n        runtime_after=runtime()\n        writer.save(\"RUNTIME_AFTER.private.json\",jbytes(runtime_after))\n        writer.save(\"RUNTIME_DIFF.json\",jbytes({\n            \"equal\":runtime_before==runtime_after,\n            \"changed_file_paths\":sorted(k for k in set(runtime_before[\"observed_files\"])|\n                                        set(runtime_after[\"observed_files\"])\n                                 if runtime_before[\"observed_files\"].get(k)!=\n                                    runtime_after[\"observed_files\"].get(k)),\n            \"before_sha256\":hashlib.sha256(jbytes(runtime_before)).hexdigest(),\n            \"after_sha256\":hashlib.sha256(jbytes(runtime_after)).hexdigest()}))\n        _,source_after=sources(package,args.freeze_sha)\n        writer.save(\"SOURCE_AFTER.json\",jbytes(source_after))\n        need(source_before==source_after and runtime_before==runtime_after,\n             \"SOURCE_AND_OBSERVED_RUNTIME_UNCHANGED\")\n        checkpoint()\n        if args.mode==\"metadata\":\n            writer.save(\"METADATA_RESULT.json\",jbytes({\n                \"schema\":\"hepta.same12.f32-finite-repair.metadata-result.v1\",\n"
+  }
+}

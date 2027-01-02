@@ -1,0 +1,183 @@
+--- basis/ORIGINAL_supervised_problem.py.txt
++++ source/shared_problem.py
+@@ -35,6 +35,7 @@
+     a.mark("objective_field_F32_words_decoded", 96)
+     a0 = a.state(domain["a0"])
+     X, bias, truth, ids = [], [], [], []
++    old_scales, pair_masses, identities = [], [], []
+     for i, row in enumerate(saved["train"]):
+         a.due()
+         need(row["split"] == "train" and type(row["row_id"]) is int, "ORIGINAL_TRAIN_ID")
+@@ -51,6 +52,11 @@
+                     for j in range(24))
+         x = tuple(a.sub(saved["q"][i][2*k], saved["q"][i][2*k+1]) for k in range(N))
+         a.state(x); a.check(b)
++        old_scales.append(a.total(a.mul(abs(h[j]),a.add(abs(current_rows[0][j]),abs(current_rows[1][j]))) for j in range(24)))
++        pair_masses.append(tuple(a.add(saved["q"][i][2*k],saved["q"][i][2*k+1]) for k in range(N)))
++        identities.append({k:row[k] for k in ("row_id","split","kind","scenario","scenario_index","seed","pair","mirror")})
++        a.mark("readout_old24_scale_products",24)
++        a.mark("readout_posterior_pair_mass_additions",12)
+         X.append(x); bias.append(b); truth.append(y); ids.append(row["row_id"])
+         a.mark("supervised_train_labels_used")
+         a.mark("supervised_feature_rows_built")
+@@ -122,7 +128,9 @@
+           "domain_sha256": digest(domain), "rows": 379, "train": 384, "protected": 354,
+           "gram_upper_products": 29952, "independent_full_gram_products": 55296,
+           "linear_products_each_build": 4608})
++    save("READOUT_BOUND_FIELDS.private.json",{"old_scales":tuple(old_scales),"pair_masses":tuple(pair_masses),"train_identity":tuple(identities)})
+     return {"domain": domain, "objective": objective, "data": data,
++            "old_scales":tuple(old_scales),"pair_masses":tuple(pair_masses),"train_identity":tuple(identities),
+             "Q": Qmat, "f": linear, "c": constant, "X": X, "b": bias, "y": truth,
+             "d": d, "a0": a0, "lambda": LAMBDA, "eta": eta, "rows": domain["rows"]}
+ 
+--- basis/ORIGINAL_independent_dense_check.py.txt
++++ source/independent_kkt.py
+@@ -16,7 +16,7 @@
+     if identity:
+         a.mark("identity_spd_checks_completed", cap=129)
+         return {"method": "EXACT_144_ENTRY_IDENTITY", "positive": True}
+-    a.mark("dense_LDL_attempted", cap=1)
++    a.mark("dense_LDL_attempted", cap=3)
+     lower = [[Q(int(i == j)) for j in range(N)] for i in range(N)]
+     diagonal = []
+     for j in range(N):
+@@ -38,17 +38,17 @@
+             "positive_pivots": tuple(diagonal), "lower": tuple(map(tuple, lower))}
+ 
+ def verify(matrix, linear, rows, point, sparse_dual, a, emit, label, full_slacks=False):
+-    a.mark("independent_KKT_attempted", cap=129)
++    a.mark("independent_KKT_attempted", cap=3)
+     emit("INDEPENDENT_KKT_INTENT", {"label": label, "rows": len(rows)})
+     a.state(point); a.state(linear)
+-    need(type(rows) is tuple and len(rows) == 379, "ALL379_CHECKED")
++    need(type(rows) is tuple and len(rows) in (357,379), "ALL_FROZEN_RETAINED_ROWS_CHECKED")
+     need(type(sparse_dual) is tuple and len(sparse_dual) <= N, "SPARSE_DUAL_SIZE")
+     dual = [Q() for _ in rows]
+     seen = set()
+     for item in sparse_dual:
+         need(type(item) is tuple and len(item) == 2, "DUAL_PAIR")
+         index, multiplier = item
+-        need(type(index) is int and 0 <= index < 379 and index not in seen,
++        need(type(index) is int and 0 <= index < len(rows) and index not in seen,
+              "DUAL_EXACT_INT_UNIQUE_INDEX")
+         seen.add(index)
+         a.check(multiplier)
+@@ -70,7 +70,7 @@
+             value = a.add(value, a.mul(row["coefficients"][j], point[j]))
+         a.mark("KKT_slacks_checked")
+         need(value >= 0, "PRIMAL_FEASIBLE")
+-        need(a.mul(dual[index], value) == 0, "ALL379_COMPLEMENTARITY")
++        need(a.mul(dual[index], value) == 0, "ALL_RETAINED_COMPLEMENTARITY")
+         a.mark("KKT_complementarity_checked")
+         slacks.append(value)
+     for j in range(N):
+@@ -81,19 +81,21 @@
+             residual = a.sub(residual, a.mul(dual[i], rows[i]["coefficients"][j]))
+         need(residual == 0, "ALL12_EXACT_STATIONARITY")
+         a.mark("KKT_stationarity_checked")
+-    result = {"schema": "hepta.same12.independent-dense-kkt.v5",
++    result = {"schema": "hepta.guard-relax22.independent-dense-kkt.v1",
+               "label": label, "point": point, "sparse_dual": sparse_dual,
+-              "all379_primal_feasible": True, "all379_complementarity": True,
++              "all_retained_primal_feasible": True, "all_retained_complementarity": True,
++              "retained_count":len(rows),
+               "all12_stationarity": True, "SPD": spd,
+               "slacks_sha256": digest(tuple(slacks)),
+               "active_rows": tuple(i for i, value in enumerate(slacks) if value == 0),
+               "unique_minimum_of_supplied_QP": True,
+-              "original_objective_optimum_claimed": label == "DIRECT",
++              "original379_optimum_claimed": label == "ORIGINAL379",
++              "only_supplied_domain_optimum_claimed":True,
+               "consumer_or_quality_checked": False}
+     if full_slacks:
+-        result["all379_slacks"] = tuple(slacks)
++        result["all_retained_slacks"] = tuple(slacks)
+     emit("INDEPENDENT_KKT_RETURN", {"label": label, "point_sha256": digest(point),
+                                    "slacks_sha256": result["slacks_sha256"],
+-                                   "all379_pass": True})
++                                   "all_retained_pass": True})
+     a.mark("independent_KKT_completed")
+     return result
+--- basis/ORIGINAL_payload_check.py.txt
++++ source/payload_check.py
+@@ -1,4 +1,4 @@
+-"""Independent physical F32 parsing and final379-row check; no forward/quality."""
++"""Derived independent physical check of exactly the frozen retained357/379 rows."""
+ from fractions import Fraction as Q
+ import hashlib
+ import io
+@@ -82,13 +82,13 @@
+         value=a.independent_row(row,tuple(effective))
+         a.mark("slack_sign_tests_completed")
+         rows.append({"name":row[0],"slack":A.qwire(value),"nonnegative":value>=0})
+-    S.need(len(rows)==379 and all(x["nonnegative"] for x in rows),"FINAL_FULL379_PASSED")
++    S.need(len(rows) in (357,379) and all(x["nonnegative"] for x in rows),"FINAL_ALL_RETAINED_PASSED")
+     a.mark("independent_payload_completed")
+-    return {"schema":"hepta.primary12-hcsn.f32-path.physical-check.v1",
++    return {"schema":"hepta.guard-relax22.physical-check.v1",
+             "payload_bytes":len(raw),"payload_sha256":S.sha(raw),
+             "physical_changed_word_indices":changed,"physical_changed_words":len(changed),
+             "changed_half_words":sum(x!=y for x,y in zip(selected,state["half_words"])),
+-            "old48_words_bit_equal":True,"all379_rows_pass":True,"rows":rows,
++            "old48_words_bit_equal":True,"all_retained_rows_pass":True,"retained_count":len(rows),"rows":rows,
+             "actual_F64_consumer_checked":False,"quality_or_NDU_improvement_claimed":False}
+ 
+ def npy_bytes(payload):
+--- basis/ORIGINAL_fixed_realization.py.txt
++++ source/fixed_realization.py
+@@ -12,11 +12,11 @@
+     return {"data": data, "state": state, "rows": problem["rows"], "anchor": problem["a0"]}
+ 
+ def round_half(value, a):
+-    a.mark("RNE_calls_attempted", cap=1512)
++    a.mark("RNE_calls_attempted", cap=2268)
+     original = E.nonnegative_f32_value
+     def counted(word):
+         a.due()
+-        a.mark("RNE_F32_decode_attempted", cap=52920)
++        a.mark("RNE_F32_decode_attempted", cap=79380)
+         answer = original(word)
+         a.check(answer)
+         a.mark("RNE_F32_decode_completed")
+@@ -28,19 +28,19 @@
+         E.nonnegative_f32_value = original
+     need(type(result["binary_search_comparisons"]) is int
+          and 0 < result["binary_search_comparisons"] <= 31, "BOUNDED_RNE_SEARCH")
+-    a.mark("RNE_binary_comparisons_returned", result["binary_search_comparisons"], cap=46872)
++    a.mark("RNE_binary_comparisons_returned", result["binary_search_comparisons"], cap=70308)
+     a.mark("RNE_calls_returned")
+     return result
+ 
+ def realize(context, target, a, emit, label):
+-    a.mark("F32_paths_attempted", cap=2)
++    a.mark("F32_paths_attempted", cap=3)
+     a.state(target)
+     need(all(a.row(row, target, "F32_target") >= 0 for row in context["rows"]),
+          "INDEPENDENTLY_QUALIFIED_TARGET_STILL_FEASIBLE")
+     anchor = context["anchor"]
+     for trial in range(64):
+         a.due()
+-        a.mark("F32_trials_attempted", cap=128)
++        a.mark("F32_trials_attempted", cap=192)
+         tau = Q(1, 1 << trial) if trial < 63 else Q()
+         emit("F32_TRIAL_INTENT", {"arm": label, "trial": trial + 1, "tau": tau,
+                                   "explicit_original_byte_fallback": trial == 63})
+@@ -63,15 +63,15 @@
+         emit("F32_TRIAL_RETURN", {"arm": label, "trial": trial + 1, "tau": tau,
+               "selected_half_words": selected, "point": point, "rounding": rounding,
+               "failed_row_indices": failures, "slacks_sha256": digest(slacks),
+-              "all379_pass": not failures})
++              "all_retained_pass": not failures})
+         a.mark("F32_trials_completed")
+         if failures:
+             need(trial < 63, "ORIGINAL_BYTE_FALLBACK_FAILED")
+             continue
+         raw = P.materialize(context["data"]["current"], context["state"]["half_words"], selected)
+-        a.mark("F32_payload_materializations_completed", cap=2)
++        a.mark("F32_payload_materializations_completed", cap=3)
+         physical = P.independent_payload(context["data"], context["state"], selected, raw, a)
+-        physical["schema"] = "hepta.same12.physical-check.v5"
++        physical["schema"] = "hepta.guard-relax22.physical-check.v1"
+         physical["rational_wire_format"] = "signed_hex_numerator_positive_hex_denominator"
+         a.mark("F32_paths_returned")
+         return {"raw": raw, "point": point, "physical": physical,

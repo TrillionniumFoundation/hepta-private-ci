@@ -1,0 +1,312 @@
+{
+  "schema": "hepta.wsp.current-evidence-status.r43",
+  "revision": 43,
+  "user_date": "2027-01-01",
+  "timezone_for_user": "America/New_York",
+  "historical_status": "history/R42_CURRENT_EVIDENCE_STATUS.json",
+  "historical_report": "history/R42_REPORT_ZH.md",
+  "previous_research_commit": "6eecfc41877c1d62e60ba035be23a9bf3c9a39c8",
+  "publication_parent_ci_fix": "8fcb091d7b848314b25fe8b02cdeebe11de59de7",
+  "all_requested_blockers_closed": false,
+  "continuous_twenty_hour_research_completed": false,
+  "production_adoptions": 0,
+  "live_trades": 0,
+  "scope": {
+    "whole_repository_latest_audit_claimed": false,
+    "base_study_main_pin": "5ff9d72a20db53c7d804d389ab172c98e8522f5e",
+    "latest_scoped_repository_read": {
+      "commit": "554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1",
+      "scope": [
+        "marked_event_cost_closure_20270101/README_ZH.md",
+        "implicit_ndu_autograd_v3/README_ZH.md"
+      ],
+      "whole_repository_latest_audit_claimed": false
+    },
+    "Hepta_native_API_pin": "329f2fa161091262ae6f24bff91256a66047e4f5",
+    "new_ACT_or_blind_labels": 0,
+    "financial_NDU_evaluated": false
+  },
+  "same12": {
+    "fixed_objective_comparison_complete": true,
+    "source": "history/R42_CURRENT_EVIDENCE_STATUS.json#same12",
+    "objective": "Fixed TRAIN384 squared residual + lambda1/256 physical penalty; old48 fixed; original379 constraints; parent budget4",
+    "DIRECT": {
+      "exact_QP": 1,
+      "CPU_seconds": 6.041673991,
+      "arm_wall_seconds": 6.128205253,
+      "F32_J": 0.37267369680333695,
+      "sha256": "94b763194d300b531f424dc9cbc9ed28ffe2ae17566aecd256463b1e49901ccf"
+    },
+    "BP": {
+      "steps": 128,
+      "exact_projections": 128,
+      "CPU_seconds": 53.047249334,
+      "arm_wall_seconds": 113.680923019,
+      "F32_J": 0.374142595721873,
+      "sha256": "45f7fc9d9c900193e0d15f38dfe9d84dba60e2c7e555ef10a804ffb55292fea6"
+    },
+    "new_LP_results_do_not_change_prior_fields": true,
+    "actual_compute_costs_matched": false,
+    "optimized_GPU_training_baseline": false,
+    "universal_method_ranking": false
+  },
+  "consumer704": {
+    "rows_per_field": 704,
+    "DIRECT_BP_identical_actions": 704,
+    "TRAIN_current_correct": 346,
+    "TRAIN_DIRECT_correct": 348,
+    "TRAIN_BP_correct": 348,
+    "TRAIN_total": 384,
+    "original_joint_primary_improvement": 0,
+    "SELECTED_aggregate_counts_match": true,
+    "SELECTED_rowwise_threefield_comparison_complete": false,
+    "new_blind_rows": 0,
+    "exposed_independent_pairs_per_family": 16,
+    "financial_payoff_evaluated": false
+  },
+  "near_mirror": {
+    "job": "1a2d66888ab-2493-1c32",
+    "exit_code": 0,
+    "input_prepost_unchanged": true,
+    "new_LPs": 0,
+    "new_models": 0,
+    "original_index109_upper_decimal": "-0.031688634833469466",
+    "original_index108_upper_decimal": "-0.031688634833461991",
+    "only_guards46_and104_removed_109_upper_decimal": "-0.031688634833460525",
+    "only_guards46_and104_removed_108_upper_decimal": "-0.031688634833453051",
+    "original_IDEAL_TRAIN_correct_upper_bound": 360,
+    "TRAIN_total": 384,
+    "actual_binary64_exclusion": null,
+    "original22_fixed_errors_required_for360_bound": true
+  },
+  "guard_release_lp": {
+    "v1": {
+      "job": "1a2d67e1102-2493-1dfb",
+      "exit_code": 1,
+      "failure": "ORIGINAL354_ROLE_SIGN_INDEX_MAP",
+      "new_LP_calls": 0,
+      "original_failure_preserved": true
+    },
+    "v2": {
+      "job": "1a2d6850b64-2493-1e81",
+      "exit_code": 0,
+      "new_LPs": 2,
+      "new_independent_KKT": 2,
+      "saved_original_KKT_recheck": 1,
+      "CPU_seconds": 2.617649,
+      "outer_wall_prefix_seconds": 3.2174181459995452,
+      "PAIR_RELEASE375_optimum_decimal": "-0.02317554797483379990",
+      "WRONG22_RELAX357_optimum_decimal": "-0.02317554797483379990",
+      "same_exact_rational_optimum": true,
+      "variables": 13,
+      "total_rows": [
+        405,
+        387
+      ],
+      "all_slacks_complementarity_stationarity_primal_dual_exact": true,
+      "positive_dual": {
+        "nonnegative_indices": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11
+        ],
+        "correct_guard_ids": [
+          24020014,
+          24220062,
+          24220066,
+          24220079,
+          24220122
+        ],
+        "truth_id": 24020109,
+        "truth_multiplier": "1",
+        "budget_multiplier": "0",
+        "finite_hull_multipliers": "0"
+      },
+      "actual_backend_qualified": false,
+      "actual_correctness_exclusion": null,
+      "irreducible_conflict_search": false,
+      "new_F32_candidates": 0,
+      "full_original_archive_Library_pending": true
+    }
+  },
+  "native_fixed21": {
+    "job": "1a2d6438495-2493-18cf",
+    "exit_code": 0,
+    "VM_calls": 42,
+    "native_calls": 42,
+    "compile_calls": 2,
+    "reference_checkpoints": 177500,
+    "full_native_backings": 78,
+    "backing_bytes": 13695760,
+    "full_child_streams": 8,
+    "prefix_only_streams": 0,
+    "VM_native_buffer_parities": 78,
+    "independent_output_hash_comparisons": 60,
+    "status_checks": 84,
+    "actual_original_354_rows": 0,
+    "parameter_owner_transactions": 0,
+    "full_private_Library_received": true,
+    "source_and_runtime_posthash_pass": true,
+    "universal_equivalence_proof": false
+  },
+  "native_threefield": {
+    "state": "V1_PEER_RELEASE_REPLAY_DEFECT_FOUND_BEFORE_SCIENCE_V2_IN_PROGRESS",
+    "source_stage_exit_code": 0,
+    "v1_metadata_runs": 0,
+    "v1_science_runs": 0,
+    "planned_real_fields": 3,
+    "planned_native_calls": 24,
+    "planned_owner_transactions": 3,
+    "planned_positive_quality_acceptance": 0,
+    "actual_positive_quality_acceptance": 0
+  },
+  "Pocket": {
+    "new_observation_job": "1a2d68f0ef9-2493-1f50",
+    "exit_code": 0,
+    "original_observation_sha256": "d0d1c73f866d08ef65bb69dc234b8f75ebb41efd3cb44b8c54aaa8207cbd1494",
+    "source_and_filtered_journal_known": true,
+    "execution_reason": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+    "execution_reason_count": 59,
+    "gateway_reason": "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT",
+    "gateway_reason_count": 7,
+    "window_minutes": 30,
+    "execution_unit": "activating/auto-restart",
+    "execution_exit_code": 6,
+    "tools_socket_exists": false,
+    "supervisor_socket_exists": false,
+    "execution_events_sockets_exist": true,
+    "live_connect_errno_measured": false,
+    "training_controller_saved_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "training_running": 0,
+    "training_completed": 114,
+    "training_failed": 2,
+    "training_admitted": 0,
+    "current_PSI_blocker_reported": false,
+    "per_job_parent_reset_source_verified": true,
+    "same_job_four_epoch_continuation_preserved": true,
+    "serving_current_adapter_proven": false,
+    "full_backend_error_bound": false,
+    "production_changes": 0
+  },
+  "cloud": {
+    "schema": "hepta.wsp.cloud-reconciliation.r43",
+    "Colab": {
+      "account_alias": "tomas",
+      "original_job": "9d599ea5-e960-48d2-8b46-53256978143f",
+      "submit_attempts": 1,
+      "normal_original_read_job": "1a2d64f8abc-2493-1a02",
+      "normal_original_read_exit_code": 2,
+      "error_code": "fixed_cloud_runtime_no_longer_exists",
+      "error_class": "IntegrityError",
+      "phase_chain_rows_verified": 30,
+      "paired_entries_returns_or_errors": 14,
+      "provider_terminal_receipt": null,
+      "execution_stopped": false,
+      "unknown_replayed_or_retired": false,
+      "binding_SQL_writes": 0
+    },
+    "Kaggle": {
+      "account_alias": "qiqian",
+      "readiness_job": "1a2d65c42ec-2493-1b0c",
+      "exit_code": 4,
+      "ready": false,
+      "authentication_pass": false,
+      "inventory_available": false,
+      "quota_checked": false,
+      "refresh_HTTP_status": 401,
+      "refresh_error": "UNAUTHENTICATED",
+      "refresh_remote_effect_unknown": true,
+      "compute_submissions": 0
+    },
+    "credential_reset": false,
+    "authentication_bypass": false,
+    "large_training_started": false,
+    "bounded_Rog_diagnostics_used_after_cloud_not_ready": true
+  },
+  "CI": {
+    "manifest_identity_fix_commit": "8fcb091d7b848314b25fe8b02cdeebe11de59de7",
+    "local_existing_validator_before_fails_after_passes": true,
+    "changed_source_descriptors": 4,
+    "validator_weakened": false,
+    "latest_saved_runs": [
+      {
+        "id": 53300106440,
+        "name": "blocking-ci",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 53300106286,
+        "name": "v8-canary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53300106334,
+        "name": "Hepta architecture convergence",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53300106343,
+        "name": "HIA native NDU bridge",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53300106445,
+        "name": "HIA native owners",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 53300098166,
+        "name": "CLA Assistant",
+        "status": "completed",
+        "conclusion": "startup_failure"
+      },
+      {
+        "id": 53300097846,
+        "name": "PR #8903",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "whole_CI_green": false
+  },
+  "ongoing": [
+    {
+      "id": "SPARSE_RETAINED_CORRECT_GUARD_PROOF",
+      "state": "EXACT_KKT_SUPPORT_KNOWN_INDEPENDENT_EXPANSION_AND_108_TRANSFER_IN_PROGRESS"
+    },
+    {
+      "id": "REAL_THREEFIELD_NATIVE_OWNER",
+      "state": "REVISION2_RELEASE_NO_REPLAY_FIX_AND_PEER_REVIEW"
+    },
+    {
+      "id": "POCKET_STARTUP_CHAIN",
+      "state": "EXACT_REJECTION_REASON_OBSERVED_SOURCE_LOCALIZATION_CONTINUES"
+    },
+    {
+      "id": "FULL_NEW_TWO_LP_CUSTODY",
+      "state": "REMOTE_COMPLETE_COLLECTOR_PREPARATION"
+    },
+    {
+      "id": "GLOBAL_NDU",
+      "state": "TRUE_JOINT_TRAJECTORY_COST_RESET_STOPPING_BINDING_OPEN"
+    }
+  ],
+  "remaining_blockers": [
+    "Representation or objective change that improves primary original-joint quality under fresh evaluation",
+    "Actual Pocket serving identity, complete backend error qualification and fresh valid labels",
+    "Native DIRECT/BP/SELECTED original379 checks with complete owner rollback after release fix",
+    "Full new two-LP original custody archive transferred to Library",
+    "True payoff including execution fees, first-passage/reset and stopping for global NDU",
+    "Original Colab terminal reconciliation and usable Kaggle authorization",
+    "Complete current CI, without disabling gates or signing CLA on behalf of user"
+  ]
+}

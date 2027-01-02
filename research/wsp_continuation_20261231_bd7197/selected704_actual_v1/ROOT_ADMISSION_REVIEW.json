@@ -1,0 +1,71 @@
+{
+  "baseline_score_reexecutions": 0,
+  "controls": {
+    "config": {
+      "bytes": 1129,
+      "sha256": "f7b52b2d5cef110028ec5605c2f95c1090a08d6a118b703d38f4aaacc6824c0c"
+    },
+    "review": {
+      "bytes": 1370,
+      "sha256": "275efc959f099a32a68df4c4be2f2218f609001edbb73e667ee51066498d6b54"
+    },
+    "runtime": {
+      "bytes": 773516,
+      "sha256": "6035827a2f4670700664826ef53fe679bc57ad11ec47ddd67f956d241843e495"
+    }
+  },
+  "current_metadata_job": "1a2d5c4949f-2493-1081",
+  "current_metadata_sha256": "bbb798e627357874094b8855c543529a077fc4811867a74dbcbb66825ab9856c",
+  "new_holdout": 0,
+  "new_score_calls": 704,
+  "only_selected_field": 384,
+  "prior_actual_baseline_external_and_worker_checked": true,
+  "production_adoption": false,
+  "request": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-selected-f32-original-consumer-bd719729-v1/package/source/run_owner.py",
+      "--config",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-selected-f32-original-consumer-bd719729-v1/package/EXECUTION_CONFIG.json",
+      "--config-sha256",
+      "f7b52b2d5cef110028ec5605c2f95c1090a08d6a118b703d38f4aaacc6824c0c"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-selected-f32-original-consumer-bd719729-v1/package",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "host": "rog",
+    "idempotency_key": "wsp-bd719729-selected-f32-original-consumer-once-v1",
+    "memory_max_bytes": 805306368,
+    "nice": 15,
+    "timeout_seconds": 300
+  },
+  "resources": {
+    "evidence_bytes": 16777216,
+    "evidence_file_count": 256,
+    "file_bytes": 4194304,
+    "log_bytes": 1048576,
+    "owner_address_space_bytes": 268435456,
+    "owner_cpu_hard_seconds": 22,
+    "owner_cpu_soft_seconds": 20,
+    "owner_hard_seconds": 295,
+    "owner_success_seconds": 290,
+    "provider_seconds": 300,
+    "row_bytes": 65536,
+    "worker_address_space_bytes": 536870912,
+    "worker_cpu_hard_seconds": 122,
+    "worker_cpu_soft_seconds": 120,
+    "worker_total_seconds": 250,
+    "worker_work_seconds": 240
+  },
+  "schema": "hepta.wsp.root.selected704.actual-admission.v1",
+  "selected_prior_R3_external_exit0_checked": true,
+  "source_control_full_read": true
+}

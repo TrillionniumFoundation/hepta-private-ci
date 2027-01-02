@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.guard22.complete-byte-custody-public.v1",
+  "custody_pass": true,
+  "review_scope": "Original byte identities, CRC, reconstruction, actual external completion and Library custody only; not a numerical result or quality review.",
+  "original_science": {
+    "job_id": "1a2d5380fe6-2493-56d",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "timed_out": false,
+    "stdout_bytes": 1750,
+    "stderr_bytes": 0,
+    "result_bytes": 53742,
+    "result_sha256": "6673a099fd586c2a8402e1f355e07659ef6d9dbffadf471d680df317bc3e88b4"
+  },
+  "byte_custody": {
+    "execution_id": "wsp-bd719729-guard22-complete-byte-custody-v1",
+    "job_id": "1a2d540f8f1-2493-64e",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "timed_out": false,
+    "original_files": 82,
+    "original_bytes": 19137858,
+    "original_parts": 8,
+    "original_fragments": 135,
+    "all_current_original_file_hashes_equal_before_after": true,
+    "local_reassembly_sha_crc_check_pass": true,
+    "new_science_calls": 0,
+    "elapsed_after_archive_fsync_seconds": 0.6179223420040216
+  },
+  "archive": {
+    "file_name": "Guard22_ROG_Actual_Complete.private.zip",
+    "bytes": 3784363,
+    "sha256": "32ea31a747417460b154a957e3ecc5efc490b4a3b39a370d20009ccbf4380182",
+    "members": 24,
+    "library_file_id": "libfile_fde3_f-6bb8d63e7b088191984fb95fbf203278_8da960a3c0b48191a74898256d846263",
+    "version": 0,
+    "xattr_identity_and_version_verified": true,
+    "contents": "Eight exact original ZIP_STORED parts and original summary; original science authoritative status, exact stdout/stderr; Root dispatch/BYTE_STAGE/preparation; collector source and byte verification report."
+  },
+  "external_custody_receipts": {
+    "file_name": "Guard22_ROG_Custody_External_Receipts_v1.private.zip",
+    "bytes": 17345,
+    "sha256": "8c57874a884447def0afe60014c94cbdf55d30508cccebb49116ee32aab8d542",
+    "library_file_id": "libfile_fde3_f-4876f0a296e08191b5baebc385768cb3_8da960a3c0b48191a74898256d846263",
+    "version": 0,
+    "xattr_identity_and_version_verified": true
+  },
+  "source": {
+    "blob": "1ecf42c24eeaa081b46b677e1d14adeaca297e31",
+    "bytes": 11984,
+    "sha256": "35eb672c508034641cd56d94f3a7bc0fb589e3155c5cf505b0de2949323f5bd8",
+    "source_static_check": {
+      "AST_compile_only": 1,
+      "target_imports": 0,
+      "tool_chunk": "a36e26",
+      "exit_code": 0
+    }
+  },
+  "transfers": {
+    "file_version_pinned": true,
+    "successful_chunks": 58,
+    "read_only_error_records": "First collector status and one archive read returned INVALID_ARGUMENT; only the same original job/file version was read again. No execution replay.",
+    "local_first_batch_failure": "CreateProcess Argument list too long before dispatch; subsequent single-chunk writes succeeded create-only.",
+    "local_byte_check_chunk": "6791b5",
+    "local_byte_check_exit": 0,
+    "library_xattr_check_chunk": "90dd16",
+    "library_xattr_check_exit": 0
+  },
+  "boundaries": {
+    "private_raw_not_in_git": true,
+    "launch_nonce_not_in_public_projection": true,
+    "exact_tool_text_and_caller_serialized_objects_distinguished_from_wire_bytes": true,
+    "no_models_or_scientific_functions_imported": true,
+    "no_checkpoint_or_array_decode": true,
+    "no_solver_score_gradient_rng": true,
+    "no_source_input_service_or_ref_mutation": true,
+    "no_original_files_deleted": true,
+    "H_window_returned_to_root": true
+  }
+}

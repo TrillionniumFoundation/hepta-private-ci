@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.joint-moment-terminal-edit.hand-cases.v1",
+  "created_before_execution": true,
+  "original_Root_12_cases_reexecuted": false,
+  "radical_comparisons": [
+    {
+      "name": "beta_zero_gain",
+      "mean_increment": "2",
+      "variance0": "1",
+      "variance1": "17",
+      "beta": "0",
+      "delta": "1",
+      "relation": 1,
+      "branch": 0
+    },
+    {
+      "name": "beta_zero_loss",
+      "mean_increment": "-2",
+      "variance0": "17",
+      "variance1": "1",
+      "beta": "0",
+      "delta": "1",
+      "relation": -1,
+      "branch": 0
+    },
+    {
+      "name": "zero_gain_equal",
+      "mean_increment": "0",
+      "variance0": "1",
+      "variance1": "1",
+      "beta": "1",
+      "delta": "1",
+      "relation": 0,
+      "branch": 1
+    },
+    {
+      "name": "zero_gain_risk_down",
+      "mean_increment": "0",
+      "variance0": "3",
+      "variance1": "0",
+      "beta": "1",
+      "delta": "1",
+      "relation": 1,
+      "branch": 1
+    },
+    {
+      "name": "zero_gain_risk_up",
+      "mean_increment": "0",
+      "variance0": "0",
+      "variance1": "3",
+      "beta": "1",
+      "delta": "1",
+      "relation": -1,
+      "branch": 1
+    },
+    {
+      "name": "positive_T_nonpositive",
+      "mean_increment": "1",
+      "variance0": "3",
+      "variance1": "3",
+      "beta": "1",
+      "delta": "1",
+      "relation": 1,
+      "branch": 2
+    },
+    {
+      "name": "positive_radical_equal",
+      "mean_increment": "1",
+      "variance0": "0",
+      "variance1": "3",
+      "beta": "1",
+      "delta": "1",
+      "relation": 0,
+      "branch": 3
+    },
+    {
+      "name": "positive_radical_loss",
+      "mean_increment": "1/2",
+      "variance0": "0",
+      "variance1": "3",
+      "beta": "1",
+      "delta": "1",
+      "relation": -1,
+      "branch": 3
+    },
+    {
+      "name": "positive_radical_gain",
+      "mean_increment": "3/2",
+      "variance0": "0",
+      "variance1": "3",
+      "beta": "1",
+      "delta": "1",
+      "relation": 1,
+      "branch": 3
+    },
+    {
+      "name": "negative_T_nonpositive",
+      "mean_increment": "-1",
+      "variance0": "0",
+      "variance1": "0",
+      "beta": "1",
+      "delta": "1",
+      "relation": -1,
+      "branch": 2
+    },
+    {
+      "name": "negative_radical_equal",
+      "mean_increment": "-1",
+      "variance0": "3",
+      "variance1": "0",
+      "beta": "1",
+      "delta": "1",
+      "relation": 0,
+      "branch": 3
+    },
+    {
+      "name": "negative_radical_gain",
+      "mean_increment": "-1/2",
+      "variance0": "3",
+      "variance1": "0",
+      "beta": "1",
+      "delta": "1",
+      "relation": 1,
+      "branch": 3
+    },
+    {
+      "name": "negative_radical_loss",
+      "mean_increment": "-3/2",
+      "variance0": "3",
+      "variance1": "0",
+      "beta": "1",
+      "delta": "1",
+      "relation": -1,
+      "branch": 3
+    }
+  ],
+  "joint_law": {
+    "P": [
+      [
+        "1/3"
+      ]
+    ],
+    "B": [
+      [
+        "1/3",
+        "1/3"
+      ]
+    ],
+    "K": [
+      [
+        "-1/3"
+      ]
+    ],
+    "L": [
+      [
+        "1/6",
+        "-1/6"
+      ]
+    ],
+    "c": [
+      "-1/3"
+    ],
+    "d": [
+      "1/2"
+    ],
+    "fundamental": [
+      [
+        "3/2"
+      ]
+    ],
+    "initial": [
+      "1"
+    ],
+    "hand_cache": {
+      "p": [
+        "1/2",
+        "1/2"
+      ],
+      "reward_mean": "-1/2",
+      "reward_second": "5/4",
+      "reward_absorption_cross": [
+        "0",
+        "-1/2"
+      ]
+    },
+    "terminal_base": [
+      "0",
+      "0"
+    ],
+    "F": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "edits": [
+      {
+        "name": "unchanged",
+        "h": [
+          "0",
+          "0"
+        ],
+        "mean": "-1/2",
+        "variance": "1",
+        "relation": 0,
+        "kind": "TERMINAL_PAYOFF_MODEL"
+      },
+      {
+        "name": "cancel_terminal_correlated_risk",
+        "h": [
+          "-1/2",
+          "0"
+        ],
+        "mean": "-1/2",
+        "variance": "3/4",
+        "relation": 1,
+        "kind": "TERMINAL_PAYOFF_MODEL"
+      },
+      {
+        "name": "accounting_shift_is_not_economic_gain",
+        "h": [
+          "0",
+          "2"
+        ],
+        "mean": "3/2",
+        "variance": "1",
+        "relation": 1,
+        "kind": "ACCOUNTING_REVALUATION"
+      }
+    ]
+  },
+  "version_rejections": [
+    "policy_sha256",
+    "transition_law_sha256",
+    "reward_definition_sha256",
+    "units_profile_sha256"
+  ],
+  "other_rejections": [
+    "incorrect_inverse",
+    "cache_tamper",
+    "packet_length",
+    "packet_zero_denominator",
+    "packet_negative_zero",
+    "outside_Q64_encoding",
+    "negative_variance",
+    "unrealizable_cache_second"
+  ],
+  "expected_cases": 28,
+  "expected_pass_cases": 16,
+  "expected_rejections": 12
+}

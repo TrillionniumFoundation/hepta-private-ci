@@ -1,0 +1,960 @@
+{
+  "cases": [
+    {
+      "expected_rejection": false,
+      "name": "beta_zero_gain",
+      "pass": true,
+      "result": {
+        "exact_relation": 1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "84fdb33c7cf08ea9af98d9c6457d77481176a80ea80f88019f0f573d41a66ed2"
+        },
+        "integer_reference": {
+          "branch": 0,
+          "maximum_reference_bits": 0,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "84fdb33c7cf08ea9af98d9c6457d77481176a80ea80f88019f0f573d41a66ed2"
+          },
+          "relation": 1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "50d1ed88411fd74c30bed4aa83e967db96952c386ce8b077507cc7de60310b06"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "beta_zero_loss",
+      "pass": true,
+      "result": {
+        "exact_relation": -1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "ff615157e4904e55179f577e9c839b2b375782bc07f5471542675e957b97647a"
+        },
+        "integer_reference": {
+          "branch": 0,
+          "maximum_reference_bits": 0,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "ff615157e4904e55179f577e9c839b2b375782bc07f5471542675e957b97647a"
+          },
+          "relation": -1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "4f82e30f0f19f9483bc262ee5124e15b9383bc9c0f65a621eeb734467448541a"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "zero_gain_equal",
+      "pass": true,
+      "result": {
+        "exact_relation": 0,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "346879d31e3df7bdeca2812c432a1d0afeb3bef85f04b9915ed5ebd93e898986"
+        },
+        "integer_reference": {
+          "branch": 1,
+          "maximum_reference_bits": 1,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "346879d31e3df7bdeca2812c432a1d0afeb3bef85f04b9915ed5ebd93e898986"
+          },
+          "relation": 0,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "eefed951b0a73882a1a547e1487f3eb1800cb8cf2e0bea337ca745d287e3f55b"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "zero_gain_risk_down",
+      "pass": true,
+      "result": {
+        "exact_relation": 1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "e7764893458b54327972783162c4fc4f049ca31bcb538f09ba188b7d2177ca05"
+        },
+        "integer_reference": {
+          "branch": 1,
+          "maximum_reference_bits": 2,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "e7764893458b54327972783162c4fc4f049ca31bcb538f09ba188b7d2177ca05"
+          },
+          "relation": 1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "a9f4568dfa17a5842ddd0ff5fa772a7a46d3fc64c4bef68c332496879b0c6508"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "zero_gain_risk_up",
+      "pass": true,
+      "result": {
+        "exact_relation": -1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "9abc389becc5c98cb69c2e2b1a3ac5e0f4d39d1d28c0afc75d1cd062a19b686b"
+        },
+        "integer_reference": {
+          "branch": 1,
+          "maximum_reference_bits": 2,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "9abc389becc5c98cb69c2e2b1a3ac5e0f4d39d1d28c0afc75d1cd062a19b686b"
+          },
+          "relation": -1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "18f2de82201e2959f890aca5c3769d5c273d61a1eed10461a092b04e96128070"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "positive_T_nonpositive",
+      "pass": true,
+      "result": {
+        "exact_relation": 1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "ff72814347e0c2441f822d6d1bedb663cce5009843e10b7eca9478e1ab565e92"
+        },
+        "integer_reference": {
+          "branch": 2,
+          "maximum_reference_bits": 2,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "ff72814347e0c2441f822d6d1bedb663cce5009843e10b7eca9478e1ab565e92"
+          },
+          "relation": 1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "92835d6b22d2667c307a2b069e96db5df317e04c0fe6134a3d09e52ca8846e3c"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "positive_radical_equal",
+      "pass": true,
+      "result": {
+        "exact_relation": 0,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "afd489d14a0db8e43ede8d5aa109f0ae08469b9f9a7958c39d760f58eaefb22e"
+        },
+        "integer_reference": {
+          "branch": 3,
+          "maximum_reference_bits": 4,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "afd489d14a0db8e43ede8d5aa109f0ae08469b9f9a7958c39d760f58eaefb22e"
+          },
+          "relation": 0,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "dcd81cf120af5f3d6bb598f5b695c602691a013e5c44a488283c3cd8bd47dc7b"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "positive_radical_loss",
+      "pass": true,
+      "result": {
+        "exact_relation": -1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "2e57fd0de9ec3a46dd5ff9030d3e88f2dfb90ef452d53a968f9d89c466745411"
+        },
+        "integer_reference": {
+          "branch": 3,
+          "maximum_reference_bits": 8,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "2e57fd0de9ec3a46dd5ff9030d3e88f2dfb90ef452d53a968f9d89c466745411"
+          },
+          "relation": -1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "fb7fdcae91457b7808bb6ce1ac8f8ba10500681c1243a1c6b4d1c1666e8aafe2"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "positive_radical_gain",
+      "pass": true,
+      "result": {
+        "exact_relation": 1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "d5666dd10e321d3e598591c87ea511bb44a4f0811256b31f971863078fa34ed1"
+        },
+        "integer_reference": {
+          "branch": 3,
+          "maximum_reference_bits": 9,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "d5666dd10e321d3e598591c87ea511bb44a4f0811256b31f971863078fa34ed1"
+          },
+          "relation": 1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "26d121108ac9f6c26e9de61b12c078077b5f5e46d074d87c53cdc70f6cf09948"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "negative_T_nonpositive",
+      "pass": true,
+      "result": {
+        "exact_relation": -1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "63e73e0b154a8115e97db593ec41c3b5b225cf8d817ca419a8f6672909d89275"
+        },
+        "integer_reference": {
+          "branch": 2,
+          "maximum_reference_bits": 1,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "63e73e0b154a8115e97db593ec41c3b5b225cf8d817ca419a8f6672909d89275"
+          },
+          "relation": -1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "a322449b6d0e614ca38ef0377b9a1f1c3a8a91f0c8efadce6e2062228b07d1da"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "negative_radical_equal",
+      "pass": true,
+      "result": {
+        "exact_relation": 0,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "afd489d14a0db8e43ede8d5aa109f0ae08469b9f9a7958c39d760f58eaefb22e"
+        },
+        "integer_reference": {
+          "branch": 3,
+          "maximum_reference_bits": 4,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "afd489d14a0db8e43ede8d5aa109f0ae08469b9f9a7958c39d760f58eaefb22e"
+          },
+          "relation": 0,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "095d34a5a6b036dcd05e4687117be7a30df6df8763de1e0d2d877badc343a142"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "negative_radical_gain",
+      "pass": true,
+      "result": {
+        "exact_relation": 1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "d5666dd10e321d3e598591c87ea511bb44a4f0811256b31f971863078fa34ed1"
+        },
+        "integer_reference": {
+          "branch": 3,
+          "maximum_reference_bits": 8,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "d5666dd10e321d3e598591c87ea511bb44a4f0811256b31f971863078fa34ed1"
+          },
+          "relation": 1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "bda10d11d15816912c46e0b539dcc8bd44973931d87bae34ac6178efbec53516"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "negative_radical_loss",
+      "pass": true,
+      "result": {
+        "exact_relation": -1,
+        "expected_output": {
+          "bytes": 4096,
+          "sha256": "2e57fd0de9ec3a46dd5ff9030d3e88f2dfb90ef452d53a968f9d89c466745411"
+        },
+        "integer_reference": {
+          "branch": 3,
+          "maximum_reference_bits": 9,
+          "output_bytes": {
+            "bytes": 4096,
+            "sha256": "2e57fd0de9ec3a46dd5ff9030d3e88f2dfb90ef452d53a968f9d89c466745411"
+          },
+          "relation": -1,
+          "scope": "CONDITIONAL_EXACT_ENDPOINT_NDU_COMPARISON_NOT_NATIVE_EXECUTION",
+          "status": 0
+        },
+        "packet": {
+          "bytes": 120,
+          "sha256": "c807ba10fc7e68bcdaa9b4832a4f0d34735c77d363679c49e6428621fbda7f1b"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "unchanged",
+      "pass": true,
+      "result": {
+        "after": {
+          "mean": {
+            "d": "2",
+            "n": "-1"
+          },
+          "second": {
+            "d": "4",
+            "n": "5"
+          },
+          "variance": {
+            "d": "1",
+            "n": "1"
+          }
+        },
+        "before": {
+          "mean": {
+            "d": "2",
+            "n": "-1"
+          },
+          "second": {
+            "d": "4",
+            "n": "5"
+          },
+          "variance": {
+            "d": "1",
+            "n": "1"
+          }
+        },
+        "economic_improvement_claim": false,
+        "edit_kind": "TERMINAL_PAYOFF_MODEL",
+        "exact_ndu_relation": 0,
+        "fixed_law_digest": "835af32d7b5e95e8d7fe38de1d2b244c871a71dfed388470a017c6e6c3e0e7e1",
+        "mapping": {
+          "base": {
+            "mean": {
+              "d": "2",
+              "n": "-1"
+            },
+            "second": {
+              "d": "4",
+              "n": "5"
+            },
+            "variance": {
+              "d": "1",
+              "n": "1"
+            }
+          },
+          "mean_linear": [
+            {
+              "d": "1",
+              "n": "0"
+            },
+            {
+              "d": "1",
+              "n": "1"
+            }
+          ],
+          "terminal_base": [
+            {
+              "d": "1",
+              "n": "0"
+            },
+            {
+              "d": "1",
+              "n": "0"
+            }
+          ],
+          "terminal_weights": [
+            [
+              {
+                "d": "1",
+                "n": "1"
+              },
+              {
+                "d": "1",
+                "n": "1"
+              }
+            ],
+            [
+              {
+                "d": "1",
+                "n": "-1"
+              },
+              {
+                "d": "1",
+                "n": "1"
+              }
+            ]
+          ],
+          "variance_linear_half": [
+            {
+              "d": "2",
+              "n": "1"
+            },
+            {
+              "d": "1",
+              "n": "0"
+            }
+          ],
+          "variance_quadratic": [
+            [
+              {
+                "d": "1",
+                "n": "1"
+              },
+              {
+                "d": "1",
+                "n": "0"
+              }
+            ],
+            [
+              {
+                "d": "1",
+                "n": "0"
+              },
+              {
+                "d": "1",
+                "n": "0"
+              }
+            ]
+          ]
+        },
+        "mean_increment": {
+          "d": "1",
+          "n": "0"
+        },
+        "scope": "FIXED_LAW_TERMINAL_EDIT_ONLY",
+        "terminal_candidate": [
+          {
+            "d": "1",
+            "n": "0"
+          },
+          {
+            "d": "1",
+            "n": "0"
+          }
+        ],
+        "variance_increment": {
+          "d": "1",
+          "n": "0"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "cancel_terminal_correlated_risk",
+      "pass": true,
+      "result": {
+        "after": {
+          "mean": {
+            "d": "2",
+            "n": "-1"
+          },
+          "second": {
+            "d": "1",
+            "n": "1"
+          },
+          "variance": {
+            "d": "4",
+            "n": "3"
+          }
+        },
+        "before": {
+          "mean": {
+            "d": "2",
+            "n": "-1"
+          },
+          "second": {
+            "d": "4",
+            "n": "5"
+          },
+          "variance": {
+            "d": "1",
+            "n": "1"
+          }
+        },
+        "economic_improvement_claim": false,
+        "edit_kind": "TERMINAL_PAYOFF_MODEL",
+        "exact_ndu_relation": 1,
+        "fixed_law_digest": "835af32d7b5e95e8d7fe38de1d2b244c871a71dfed388470a017c6e6c3e0e7e1",
+        "mapping": {
+          "base": {
+            "mean": {
+              "d": "2",
+              "n": "-1"
+            },
+            "second": {
+              "d": "4",
+              "n": "5"
+            },
+            "variance": {
+              "d": "1",
+              "n": "1"
+            }
+          },
+          "mean_linear": [
+            {
+              "d": "1",
+              "n": "0"
+            },
+            {
+              "d": "1",
+              "n": "1"
+            }
+          ],
+          "terminal_base": [
+            {
+              "d": "1",
+              "n": "0"
+            },
+            {
+              "d": "1",
+              "n": "0"
+            }
+          ],
+          "terminal_weights": [
+            [
+              {
+                "d": "1",
+                "n": "1"
+              },
+              {
+                "d": "1",
+                "n": "1"
+              }
+            ],
+            [
+              {
+                "d": "1",
+                "n": "-1"
+              },
+              {
+                "d": "1",
+                "n": "1"
+              }
+            ]
+          ],
+          "variance_linear_half": [
+            {
+              "d": "2",
+              "n": "1"
+            },
+            {
+              "d": "1",
+              "n": "0"
+            }
+          ],
+          "variance_quadratic": [
+            [
+              {
+                "d": "1",
+                "n": "1"
+              },
+              {
+                "d": "1",
+                "n": "0"
+              }
+            ],
+            [
+              {
+                "d": "1",
+                "n": "0"
+              },
+              {
+                "d": "1",
+                "n": "0"
+              }
+            ]
+          ]
+        },
+        "mean_increment": {
+          "d": "1",
+          "n": "0"
+        },
+        "scope": "FIXED_LAW_TERMINAL_EDIT_ONLY",
+        "terminal_candidate": [
+          {
+            "d": "2",
+            "n": "-1"
+          },
+          {
+            "d": "2",
+            "n": "1"
+          }
+        ],
+        "variance_increment": {
+          "d": "4",
+          "n": "-1"
+        }
+      }
+    },
+    {
+      "expected_rejection": false,
+      "name": "accounting_shift_is_not_economic_gain",
+      "pass": true,
+      "result": {
+        "after": {
+          "mean": {
+            "d": "2",
+            "n": "3"
+          },
+          "second": {
+            "d": "4",
+            "n": "13"
+          },
+          "variance": {
+            "d": "1",
+            "n": "1"
+          }
+        },
+        "before": {
+          "mean": {
+            "d": "2",
+            "n": "-1"
+          },
+          "second": {
+            "d": "4",
+            "n": "5"
+          },
+          "variance": {
+            "d": "1",
+            "n": "1"
+          }
+        },
+        "economic_improvement_claim": false,
+        "edit_kind": "ACCOUNTING_REVALUATION",
+        "exact_ndu_relation": 1,
+        "fixed_law_digest": "835af32d7b5e95e8d7fe38de1d2b244c871a71dfed388470a017c6e6c3e0e7e1",
+        "mapping": {
+          "base": {
+            "mean": {
+              "d": "2",
+              "n": "-1"
+            },
+            "second": {
+              "d": "4",
+              "n": "5"
+            },
+            "variance": {
+              "d": "1",
+              "n": "1"
+            }
+          },
+          "mean_linear": [
+            {
+              "d": "1",
+              "n": "0"
+            },
+            {
+              "d": "1",
+              "n": "1"
+            }
+          ],
+          "terminal_base": [
+            {
+              "d": "1",
+              "n": "0"
+            },
+            {
+              "d": "1",
+              "n": "0"
+            }
+          ],
+          "terminal_weights": [
+            [
+              {
+                "d": "1",
+                "n": "1"
+              },
+              {
+                "d": "1",
+                "n": "1"
+              }
+            ],
+            [
+              {
+                "d": "1",
+                "n": "-1"
+              },
+              {
+                "d": "1",
+                "n": "1"
+              }
+            ]
+          ],
+          "variance_linear_half": [
+            {
+              "d": "2",
+              "n": "1"
+            },
+            {
+              "d": "1",
+              "n": "0"
+            }
+          ],
+          "variance_quadratic": [
+            [
+              {
+                "d": "1",
+                "n": "1"
+              },
+              {
+                "d": "1",
+                "n": "0"
+              }
+            ],
+            [
+              {
+                "d": "1",
+                "n": "0"
+              },
+              {
+                "d": "1",
+                "n": "0"
+              }
+            ]
+          ]
+        },
+        "mean_increment": {
+          "d": "1",
+          "n": "2"
+        },
+        "scope": "FIXED_LAW_TERMINAL_EDIT_ONLY",
+        "terminal_candidate": [
+          {
+            "d": "1",
+            "n": "2"
+          },
+          {
+            "d": "1",
+            "n": "2"
+          }
+        ],
+        "variance_increment": {
+          "d": "1",
+          "n": "0"
+        }
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "incorrect_inverse",
+      "pass": true,
+      "result": {
+        "reason": "INVERSE_RESIDUAL"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "changed_policy_sha256",
+      "pass": true,
+      "result": {
+        "reason": "FIXED_KERNEL_VERSION_CHANGED"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "changed_transition_law_sha256",
+      "pass": true,
+      "result": {
+        "reason": "FIXED_KERNEL_VERSION_CHANGED"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "changed_reward_definition_sha256",
+      "pass": true,
+      "result": {
+        "reason": "FIXED_KERNEL_VERSION_CHANGED"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "changed_units_profile_sha256",
+      "pass": true,
+      "result": {
+        "reason": "FIXED_KERNEL_VERSION_CHANGED"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "cache_tamper",
+      "pass": true,
+      "result": {
+        "reason": "CACHE_CONTENT_CHANGED"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "packet_length",
+      "pass": true,
+      "result": {
+        "reason": "PACKET_LENGTH"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "packet_zero_denominator",
+      "pass": true,
+      "result": {
+        "reason": "POSITIVE_DENOMINATORS"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "packet_negative_zero",
+      "pass": true,
+      "result": {
+        "reason": "GAIN_SIGN"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "outside_Q64_encoding",
+      "pass": true,
+      "result": {
+        "reason": "NATIVE_Q64_SUBDOMAIN"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "negative_variance",
+      "pass": true,
+      "result": {
+        "reason": "NDU_DOMAIN"
+      }
+    },
+    {
+      "expected_rejection": true,
+      "name": "unrealizable_cache_second",
+      "pass": true,
+      "result": {
+        "reason": "JOINT_REWARD_ABSORPTION_REALIZABILITY"
+      }
+    }
+  ],
+  "count_scope": "Top-level entries called by this runner; nested arithmetic helpers are included in their cost, not claimed zero.",
+  "cpu_prefix_seconds": 0.099583035,
+  "executable": "/usr/bin/python3",
+  "explicit_entry_counts": {
+    "compare_ndu_delta": {
+      "attempts": 14,
+      "raises": 1,
+      "returns": 13
+    },
+    "compile_joint_cache": {
+      "attempts": 2,
+      "raises": 1,
+      "returns": 1
+    },
+    "evaluate_terminal_edit": {
+      "attempts": 8,
+      "raises": 5,
+      "returns": 3
+    },
+    "native_polynomial_reference": {
+      "attempts": 16,
+      "raises": 3,
+      "returns": 13
+    },
+    "pack_native_comparison": {
+      "attempts": 14,
+      "raises": 1,
+      "returns": 13
+    },
+    "terminal_moments": {
+      "attempts": 1,
+      "raises": 1,
+      "returns": 0
+    }
+  },
+  "new_C_score_calls": 0,
+  "new_HIA_author_calls": 0,
+  "new_VM_or_native_calls": 0,
+  "new_model_calls": 0,
+  "new_original_evaluate_calls": 0,
+  "optimizer_calls": 0,
+  "original_Root_12_cases_reexecuted": false,
+  "pass": true,
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "schema": "hepta.joint-moment-terminal-edit.new-checks.v1",
+  "source": {
+    "FIXED_NEW_CASES.json": {
+      "bytes": 4802,
+      "sha256": "c03576d2462a4f1322db38ede68c9e2217335c9ba415b10747cbd444ec2e5ef6"
+    },
+    "TEST_PROTOCOL.json": {
+      "bytes": 2546,
+      "sha256": "ba15ca493cb0cec6eb6b0f2a1c30c798cbfaba39f74829070465bdffcdfa936e"
+    },
+    "run_new_checks.py": {
+      "bytes": 9837,
+      "sha256": "a746e417fe65a1ef30501e0016dd155ccee58b23e1e8e0b65bccceeaa9e29e76"
+    },
+    "terminal_edit.py": {
+      "bytes": 15611,
+      "sha256": "395bf9e0c53c2a66ab12ad90da17db9741178c4660e80f73b78cfbf46dacf884"
+    }
+  },
+  "source_after_equal": true,
+  "wall_prefix_seconds": 0.046546130994101986
+}

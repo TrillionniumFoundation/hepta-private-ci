@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.pocket-act-bound.backend-obligations.v1",
+  "actual_domain_admitted": false,
+  "scope": "Future, independently reviewed uniform-error derivation; not completed by this package.",
+  "required": [
+    {
+      "item": "scorer3_and_summary",
+      "need": "Uniform relation of actual finite F32 raw softmax/topk/clamped-log/reduction and K/255 to the real K7 summary box; includes underflow, reduction and cast. Calibrated PRICE is not the ACT input."
+    },
+    {
+      "item": "ACT0",
+      "need": "Actual kernel/dtype/order/fusion/rounding/FTZ identity for fixed 256x772 F32 linear, valid uniformly over the variable confidence box and every fixed pooled row."
+    },
+    {
+      "item": "GELU",
+      "need": "Actual mode and implementation identity; this package bounds exact xPhi(x). A point test is not a uniform machine error bound."
+    },
+    {
+      "item": "ACT2",
+      "need": "Original nested base(h)+B(A h_selected64), with all rounding stages. Merged BA real algebra is not substituted for actual execution."
+    },
+    {
+      "item": "baseline",
+      "need": "Bound between saved captured F32 D and the real same-input D, not assumed zero. Capture and evaluated child/profile/source identities must stay bound."
+    },
+    {
+      "item": "consumer",
+      "need": "Original F64 temperature division/softmax, binary64 5/6 threshold and OOD margin calculation, including D subtraction and 10*T effects."
+    },
+    {
+      "item": "whole_domain",
+      "need": "Errors must cover the full original-parent-admitted A family, not only r5 candidate radius or one identity32eps comparison."
+    },
+    {
+      "item": "optional_tightening",
+      "need": "For tighter scorer3 budget bounds use original full parent gate, fixed other-layer spend, whole-A R_gate and uniform nested-F32 error. No shrinking or expansion of legal domain."
+    }
+  ],
+  "not_implemented": [
+    "actual ACT or PRICE consumer call",
+    "GELU/libm verification",
+    "matmul backend verification",
+    "R_gate extraction",
+    "uniform error synthesis",
+    "consumer changes",
+    "deployment"
+  ],
+  "cannot_be_closed_by": [
+    "caller provided true boolean",
+    "assuming error=0",
+    "one candidate parity",
+    "fixed ACT parameter hash alone",
+    "a positive conditional error room",
+    "five-class PRICE argmax exclusion"
+  ]
+}

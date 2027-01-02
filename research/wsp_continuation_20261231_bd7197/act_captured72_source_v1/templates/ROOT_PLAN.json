@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.pocket-act-bound.root-plan.v1",
+  "execution_requested": false,
+  "phase": "ACT_CAPTURED_CHANGE_BOUND72",
+  "metadata_argv": [
+    "ROOT_BOUND_PYTHON",
+    "-I",
+    "-B",
+    "PACKAGE/source/run_saved_bounds.py",
+    "--config",
+    "ROOT_CONFIG.json",
+    "--output",
+    "NEW_NAMESPACE/metadata_once",
+    "--metadata"
+  ],
+  "run_argv": [
+    "ROOT_BOUND_PYTHON",
+    "-I",
+    "-B",
+    "PACKAGE/source/run_saved_bounds.py",
+    "--config",
+    "ROOT_CONFIG.json",
+    "--output",
+    "NEW_NAMESPACE/actual_once",
+    "--admission",
+    "ROOT_ADMISSION.json"
+  ],
+  "external_owner": "Root separately binds actual runtime and a55s child process deadline plus1s cleanup; no deadline inferred from this script alone.",
+  "H_processes_by_subagent": 0,
+  "cloud_or_account_changes": 0,
+  "authoritative_exit_required": true,
+  "failed_prefix_required": true,
+  "source_and_input_afterchecks_required": true,
+  "stdout_and_stderr_limit_each": 1048576,
+  "any_runtime_mismatch": "FAIL_NO_AUTOMATIC_RETRY"
+}

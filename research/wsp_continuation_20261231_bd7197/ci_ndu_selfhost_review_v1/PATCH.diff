@@ -1,0 +1,537 @@
+diff --git a/.github/workflows/hia-ndu-bridge.yml b/.github/workflows/hia-ndu-bridge.yml
+--- a/.github/workflows/hia-ndu-bridge.yml
++++ b/.github/workflows/hia-ndu-bridge.yml
+@@ -85,37 +85,26 @@
+         run: |
+           sudo apt-get update
+           sudo apt-get install -y build-essential binutils pkg-config
+-      - name: Prepare the pinned native source CLI from cold sources
+-        run: |
+-          python3 -B hia/native_source_preparation.py \
+-            --hepta-root "$GITHUB_WORKSPACE/compiler" \
+-            --output "$RUNNER_TEMP/hia-ndu-preparation"
+-      - name: Build and admit the current HIA native artifacts
+-        run: |
+-          python3 -B hia/build.py \
+-            --hepta-root "$GITHUB_WORKSPACE/compiler" \
+-            --output "$RUNNER_TEMP/hia-ndu-native" \
+-            --native-source-producer "$RUNNER_TEMP/hia-ndu-preparation/selection.json" \
+-            --native-source-layout hia/native_source_layout.selection.json \
+-            --native-archive hia/native_archive.selection.json \
+-            --native-elf-naming hia/native_elf_naming.selection.json \
+-            --native-elf-shared hia/native_elf_shared.selection.json
+-          python3 -B - <<'PY'
+-          import json, os, sys
+-          from pathlib import Path
+-          sys.path.insert(0, str(Path("hia").resolve()))
+-          import native_source_preparation as preparation
+-          temporary = Path(os.environ["RUNNER_TEMP"])
+-          compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
+-          prepared = temporary / "hia-ndu-preparation"
+-          native = temporary / "hia-ndu-native"
+-          report, _ = preparation.capture(
+-              prepared, prepared / "selection.json", compiler, native,
+-              temporary / "hia-ndu-custody")
+-          (temporary / "hia-ndu-native-custody.json").write_text(json.dumps(report, indent=2) + "\n")
+-          with open(os.environ["GITHUB_ENV"], "a") as output:
+-              print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
+-          PY
++      - name: Check the default selfhost custody contract
++        run: |
++          python3 -B -m unittest discover -s hia/tests \
++            -p test_ndu_bridge_selfhost_custody.py
++      - name: Build and admit the declared B3 and GNU native artifacts
++        shell: bash
++        run: |
++          set -euo pipefail
++          # The locked allocator profile admits this default route only.
++          # No selected source CLI, archive, ELF or layout selector is requested.
++          python3 -B hia/build.py \
++            --hepta-root "$GITHUB_WORKSPACE/compiler" \
++            --output "$RUNNER_TEMP/hia-ndu-native" \
++            2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-build.log"
++          python3 -B hia/ndu_bridge_selfhost_custody.py \
++            --hepta-root "$GITHUB_WORKSPACE/compiler" \
++            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
++            --output "$RUNNER_TEMP/hia-ndu-custody" \
++            2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-custody.log"
++          echo "CODEX_HIA_NATIVE_LIB_DIR=$RUNNER_TEMP/hia-ndu-native" >> "$GITHUB_ENV"
+       - name: Bind actual source and compiler identity
+         shell: bash
+         run: |
+@@ -277,7 +266,6 @@
+           path: |
+             ${{ runner.temp }}/hia-ndu-*.json
+             ${{ runner.temp }}/hia-ndu-*.log
+-            ${{ runner.temp }}/hia-ndu-preparation/**
+             ${{ runner.temp }}/hia-ndu-native/**
+             ${{ runner.temp }}/hia-ndu-custody/**
+           if-no-files-found: error
+diff --git a/hia/ndu_bridge_selfhost_custody.py b/hia/ndu_bridge_selfhost_custody.py
+new file mode 100644
+--- /dev/null
++++ b/hia/ndu_bridge_selfhost_custody.py
+@@ -0,0 +1,234 @@
++"""Saved-byte custody for the declared B3/GNU build; no compiler is invoked.
++
++native_source_preparation.capture belongs to the incompatible source-CLI route.
++Original build/Cargo profile admission and real protocol tests remain required.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++
++from qualification_custody import native_inventory, put
++
++ROOT = Path(__file__).resolve().parent
++MODULE = "gaussian_pairwise_frame"
++PROFILE = "libc-calloc-free-v1"
++MODES = {"build_mode": "native-selfhost", "archive_backend": "gnu-ar-crsD",
++         "object_naming": "gnu-objcopy-f0", "shared_linking": "gnu-ld-shared"}
++SOURCES = {"build_driver_sha256": "build.py", "cargo_helper_sha256": "cargo_build.rs",
++           "owned_build_helper_sha256": "owned_allocator_backend.py",
++           "owned_cargo_helper_sha256": "cargo_owned_build.rs",
++           "owned_object_helper_sha256": "cargo_owned_object.rs"}
++LINK_FIELDS = ("module", "target", "mode", "revision", "symbol", "object", "archive",
++               "archive_member", "source_sha256", "toolchain_lock_sha256",
++               "build_driver_sha256", "cargo_helper_sha256", "object_sha256",
++               "text_sha256", "archive_sha256", "compiler_sha256", "build_report_sha256")
++OWNED_FIELDS = ("allocator_profile", "owned_build_helper_sha256",
++                "owned_cargo_helper_sha256", "owned_object_helper_sha256")
++SELECTED_FIELDS = ("native_producer_receipt_sha256", "native_source_layout_receipt_sha256",
++                   "native_source_layout_recipe_sha256", "source_package_framing",
++                   "native_archive_receipt_sha256", "native_elf_naming_receipt_sha256",
++                   "native_elf_shared_receipt_sha256", "link_receipt_backend",
++                   "fd_link_receipt_backend")
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def digest(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def decode(raw):
++    def unique(pairs):
++        result = {}
++        for key, value in pairs:
++            require(key not in result, "duplicate JSON key")
++            result[key] = value
++        return result
++    def reject(text):
++        raise ValueError("nonfinite JSON constant: " + text)
++    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject)
++
++
++def validate(artifacts, source_root, before):
++    """Bind saved route, sources, real compiler generations and linked bytes."""
++    artifacts, source_root = Path(artifacts), Path(source_root)
++    inventory = {Path(row["path"]).relative_to(artifacts).as_posix(): row for row in before}
++
++    def raw(name):
++        require(name in inventory, "missing native artifact: " + name)
++        data = (artifacts / name).read_bytes()
++        row = inventory[name]
++        require(len(data) == row["bytes"] and digest(data) == row["sha256"],
++                "changed native artifact: " + name)
++        return data
++
++    build_raw, lock_raw = raw("build.json"), (source_root / "toolchain.json").read_bytes()
++    build, lock = decode(build_raw), decode(lock_raw)
++    require(build.get("schema") == "codex.hia.native-build.v1" and
++            build.get("status") == "built" and build.get("compiler_fixed_point") is True,
++            "incomplete default native build")
++    require(all(build.get(key) == value for key, value in MODES.items()) and
++            not any(key in build for key in SELECTED_FIELDS),
++            "custody requires exactly the declared native-selfhost/GNU route")
++    require(build["toolchain"] == lock and build["toolchain_lock_sha256"] == digest(lock_raw),
++            "current toolchain bytes differ")
++    require(lock.get("gaussian_pairwise_allocator_profile") == PROFILE and
++            build.get("gaussian_pairwise_allocator_profile") == PROFILE and
++            MODULE in lock["modules"] and
++            lock.get("entry_profiles", {}).get(MODULE) == "borrowed-buffers-u32-v1",
++            "allocator profile is not explicitly admitted")
++    sources = {"toolchain.json": digest(lock_raw)}
++    for field, name in SOURCES.items():
++        sources[name] = digest((source_root / name).read_bytes())
++        require(build.get(field) == sources[name], "build helper source changed: " + name)
++    for name in ("ndu_bridge_selfhost_custody.py", "qualification_custody.py"):
++        sources[name] = digest((source_root / name).read_bytes())
++    compiler_hash = lock["bootstrap_sha256"]
++    require(build.get("compiler_sha256") == compiler_hash, "compiler differs from locked B3")
++    generations = build["bootstrap_generations"]
++    require(type(generations) is list and len(generations) == 3, "three real generations required")
++    previous = digest(raw("bootstrap/B0.so"))
++    for ordinal, row in enumerate(generations, 1):
++        name = "B" + str(ordinal)
++        image = raw("bootstrap/" + name + ".image.bin")
++        receipt = decode(raw("bootstrap/" + name + ".receipt.json"))
++        require(row == receipt and row.get("case") == name and row.get("status") == "returned" and
++                type(row.get("abi_status")) is int and row["abi_status"] == 0 and
++                row.get("source_unchanged") is True and row.get("forbidden_compiler_modules_loaded") == [] and
++                row.get("format") == ("seed-shared" if ordinal == 1 else "flat-x86-64") and
++                row.get("artifact_sha256") == previous and
++                type(row.get("core_u32")) is int and row["core_u32"] == len(image) and
++                row.get("produced_bytes") == len(image) and
++                row.get("produced_sha256") == digest(image) == compiler_hash,
++                "generation receipt or real compiler image differs: " + name)
++        previous = compiler_hash
++    require(set(build["modules"]) == set(lock["modules"]) and
++            len(lock["modules"]) == len(set(lock["modules"])) and
++            set(build["platform_components"]) == set(lock.get("platform_components", [])),
++            "incomplete locked native component inventory")
++    build_hash = digest(build_raw)
++    for name, row in build["modules"].items():
++        source_name = name + ".hepta"
++        source = (source_root / source_name).read_bytes()
++        sources[source_name] = digest(source)
++        require(row.get("source_sha256") == sources[source_name] and
++                row.get("build_status") == "built_not_yet_behaviorally_verified",
++                "component source/status differs: " + name)
++        compilation, obj = row["compilation"], raw(name + ".o")
++        compiler_input = raw(name + ".input.bin")
++        header, tail = source.split(b"\n", 1)
++        words = header.split(b" ")
++        require(len(words) == 3 and words[0] == b"hia-asm.v1" and
++                words[1] in (b"hepta.hia.program.v8", b"hepta.hia.program.v9") and
++                compiler_input == b" ".join([words[0], words[1], b"selfhost_elf"]) + b"\n" + tail,
++                "actual compiler input is not the unchanged source with the official header")
++        require(compilation == decode(raw(name + ".receipt.json")) and
++                compilation.get("status") == "returned" and
++                type(compilation.get("abi_status")) is int and compilation["abi_status"] == 0 and
++                compilation.get("source_unchanged") is True and
++                compilation.get("artifact_sha256") == compiler_hash and
++                compilation.get("forbidden_compiler_modules_loaded") == [] and
++                compilation.get("format") == "flat-x86-64" and
++                type(compilation.get("core_u32")) is int and compilation["core_u32"] == len(obj) and
++                compilation.get("produced_bytes") == len(obj) and
++                compilation.get("produced_sha256") == digest(obj) and
++                compilation.get("input_bytes") == len(compiler_input) and
++                compilation.get("input_sha256") == digest(compiler_input),
++                "component compilation receipt differs: " + name)
++        abi = row["codex_link_abi"]
++        expected_names = {"symbol": "codex_hia_" + name, "object": name + ".namespaced.o",
++                          "archive": "libcodex_hia_" + name + ".a",
++                          "library": "libcodex_hia_" + name + ".so", "archive_member": "hia.o"}
++        require(all(abi.get(key) == value for key, value in expected_names.items()),
++                "unexpected component artifact names: " + name)
++        for field in ("object", "archive", "library"):
++            require(abi[field + "_sha256"] == digest(raw(abi[field])),
++                    "linked component bytes changed: " + name)
++        library = raw(name + ".so")
++        require(row["library_sha256"] == digest(library) and row["library_bytes"] == len(library),
++                "raw shared object changed: " + name)
++        owned = name == MODULE
++        require((row.get("allocator_profile") == PROFILE) if owned else
++                ("allocator_profile" not in row), "allocator module scope changed")
++        values = {"module": name, "target": lock["target"], "mode": build["build_mode"],
++                  "revision": lock["revision"], "archive_member": "hia.o",
++                  "source_sha256": row["source_sha256"], "build_report_sha256": build_hash}
++        values.update({key: abi[key] for key in
++                       ("symbol", "object", "archive", "object_sha256", "text_sha256", "archive_sha256")})
++        values.update({key: build[key] for key in
++                       ("toolchain_lock_sha256", "build_driver_sha256", "cargo_helper_sha256", "compiler_sha256")})
++        fields, version, suffix = LINK_FIELDS, "codex.hia.static-link.v1", ".link"
++        if owned:
++            fields += OWNED_FIELDS
++            values.update({key: PROFILE if key == "allocator_profile" else build[key]
++                           for key in OWNED_FIELDS})
++            version, suffix = "codex.hia.owned-static-link.v1", ".owned.link"
++        expected = (version + "\n" + "".join(key + "=" + str(values[key]) + "\n" for key in fields)).encode("ascii")
++        require(raw(name + suffix) == expected, "canonical static receipt changed: " + name)
++    for name, row in build["platform_components"].items():
++        source_name = name + ".hepta"
++        sources[source_name] = digest((source_root / source_name).read_bytes())
++        require(row["source_sha256"] == sources[source_name], "platform source changed: " + name)
++    return build_raw, lock_raw, sources, {
++        "schema": "codex.hia.ndu-default-selfhost-custody.v1",
++        "status": "captured", "declared_route": MODES,
++        "toolchain_revision": lock["revision"], "compiler_sha256": compiler_hash,
++        "gaussian_pairwise_allocator_profile": PROFILE, "build_report_sha256": build_hash,
++        "source_identities": sources, "native_artifacts": before,
++        "native_artifact_count": len(before),
++        "compiler_generations": ["B1", "B2", "B3"],
++        "module_count": len(build["modules"]),
++        "platform_component_count": len(build["platform_components"]),
++        "selected_source_cli_used": False, "native_source_preparation_qualified": False,
++        "native_algorithms_executed_by_custody": 0,
++        "behavioral_qualification_transferred": False, "whole_native_delivery_qualified": False,
++        "scope": "Saved-byte/route custody only; original build/Cargo admission and real Rust protocol tests remain required.",
++    }
++
++
++def capture(artifacts, hepta, output):
++    artifacts, hepta = Path(artifacts).resolve(strict=True), Path(hepta).resolve(strict=True)
++    output = Path(output).absolute()
++    require(output == output.resolve() and not output.exists() and
++            not output.is_relative_to(artifacts) and not output.is_relative_to(ROOT.parent) and
++            not output.is_relative_to(hepta) and
++            not any(path.is_symlink() for path in (output, *output.parents)),
++            "custody output must be new, independent and nonsymlink")
++    before = native_inventory(artifacts)
++    build_raw, lock_raw, sources, report = validate(artifacts, ROOT, before)
++    # Read-only Git metadata; no compiler, tests, repair or alternative build route.
++    require(subprocess.check_output(["git", "-C", str(hepta), "rev-parse", "HEAD"],
++                                    text=True).strip() == report["toolchain_revision"] and
++            not subprocess.check_output(["git", "-C", str(hepta), "status", "--porcelain",
++                                         "--untracked-files=normal"]).strip(),
++            "compiler checkout identity or cleanliness changed")
++    output.mkdir(mode=0o700)
++    put(output / "build.original.json", build_raw)
++    put(output / "toolchain.original.json", lock_raw)
++    require(native_inventory(artifacts) == before and
++            all(digest((ROOT / name).read_bytes()) == expected for name, expected in sources.items()),
++            "original native/source bytes changed during custody")
++    report["originals_postchecked"] = True
++    report["retention"] = "Upload entire original hia-ndu-native/** plus this custody directory; hashes alone are not copied binaries."
++    put(output / "custody.json", (json.dumps(report, indent=2) + "\n").encode())
++    return report
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--artifacts", type=Path, required=True)
++    parser.add_argument("--hepta-root", type=Path, required=True)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    report = capture(args.artifacts, args.hepta_root, args.output)
++    print(json.dumps({"status": report["status"], "report": str(args.output / "custody.json"),
++                      "whole_native_delivery_qualified": False}))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/hia/tests/test_ndu_bridge_selfhost_custody.py b/hia/tests/test_ndu_bridge_selfhost_custody.py
+new file mode 100644
+--- /dev/null
++++ b/hia/tests/test_ndu_bridge_selfhost_custody.py
+@@ -0,0 +1,224 @@
++"""Metadata-only custody regressions; fixture bytes are never executable code."""
++import copy
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++import ndu_bridge_selfhost_custody as C
++
++
++class CustodyTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(prefix="ndu-custody-metadata-")
++        self.base = Path(self.temporary.name)
++        self.source = self.base / "source" / "hia"
++        self.native = self.base / "native"
++        self.hepta = self.base / "compiler"
++        for root in (self.source, self.native, self.hepta):
++            root.mkdir(parents=True)
++        self.compiler = b"synthetic compiler bytes: never executed"
++        self.seed = b"synthetic B0 bytes: never executed"
++        self.lock = {
++            "target": "x86_64-unknown-linux-gnu", "revision": "1" * 40,
++            "bootstrap_sha256": C.digest(self.compiler),
++            "modules": ["fixture_scalar", C.MODULE], "platform_components": [],
++            "entry_profiles": {C.MODULE: "borrowed-buffers-u32-v1"},
++            "gaussian_pairwise_allocator_profile": C.PROFILE,
++        }
++        self.write(self.source / "toolchain.json", self.wire(self.lock))
++        for name in (*C.SOURCES.values(), "ndu_bridge_selfhost_custody.py", "qualification_custody.py"):
++            self.write(self.source / name, ("bound fixture source " + name).encode())
++        self.write(self.native / "bootstrap/B0.so", self.seed)
++        self.build = {
++            "schema": "codex.hia.native-build.v1", "status": "built",
++            "compiler_fixed_point": True, **C.MODES, "toolchain": self.lock,
++            "toolchain_lock_sha256": C.digest(self.wire(self.lock)),
++            "compiler_sha256": C.digest(self.compiler),
++            "gaussian_pairwise_allocator_profile": C.PROFILE,
++            "bootstrap_generations": [], "modules": {}, "platform_components": {},
++        }
++        for field, name in C.SOURCES.items():
++            self.build[field] = C.digest((self.source / name).read_bytes())
++        previous = C.digest(self.seed)
++        for number in (1, 2, 3):
++            name = "B" + str(number)
++            receipt = {"case": name, "status": "returned", "abi_status": 0,
++                       "core_u32": len(self.compiler), "produced_bytes": len(self.compiler),
++                       "source_unchanged": True, "forbidden_compiler_modules_loaded": [],
++                       "format": "seed-shared" if number == 1 else "flat-x86-64",
++                       "artifact_sha256": previous, "produced_sha256": C.digest(self.compiler)}
++            self.write(self.native / ("bootstrap/" + name + ".image.bin"), self.compiler)
++            self.write(self.native / ("bootstrap/" + name + ".receipt.json"), self.wire(receipt))
++            self.build["bootstrap_generations"].append(receipt)
++            previous = C.digest(self.compiler)
++        for name in self.lock["modules"]:
++            source = ("hia-asm.v1 hepta.hia.program.v9 " + name + "\nfixture only\n").encode()
++            compiled_input = b"hia-asm.v1 hepta.hia.program.v9 selfhost_elf\nfixture only\n"
++            self.write(self.source / (name + ".hepta"), source)
++            obj = ("synthetic object " + name).encode()
++            self.write(self.native / (name + ".o"), obj)
++            self.write(self.native / (name + ".input.bin"), compiled_input)
++            receipt = {"status": "returned", "abi_status": 0, "source_unchanged": True,
++                       "forbidden_compiler_modules_loaded": [], "format": "flat-x86-64",
++                       "artifact_sha256": C.digest(self.compiler), "core_u32": len(obj),
++                       "produced_bytes": len(obj), "produced_sha256": C.digest(obj),
++                       "input_bytes": len(compiled_input), "input_sha256": C.digest(compiled_input)}
++            self.write(self.native / (name + ".receipt.json"), self.wire(receipt))
++            abi = {"symbol": "codex_hia_" + name, "object": name + ".namespaced.o",
++                   "archive": "libcodex_hia_" + name + ".a", "archive_member": "hia.o",
++                   "library": "libcodex_hia_" + name + ".so", "text_sha256": "2" * 64}
++            for field in ("object", "archive", "library"):
++                raw = ("synthetic " + field + " " + name).encode()
++                self.write(self.native / abi[field], raw)
++                abi[field + "_sha256"] = C.digest(raw)
++            lib = ("synthetic raw shared " + name).encode()
++            self.write(self.native / (name + ".so"), lib)
++            row = {"source_sha256": C.digest(source), "compilation": receipt,
++                   "library_sha256": C.digest(lib), "library_bytes": len(lib),
++                   "build_status": "built_not_yet_behaviorally_verified", "codex_link_abi": abi}
++            if name == C.MODULE:
++                row["allocator_profile"] = C.PROFILE
++            self.build["modules"][name] = row
++        self.commit_report_and_links()
++
++    def tearDown(self):
++        self.temporary.cleanup()
++
++    @staticmethod
++    def wire(value):
++        return (json.dumps(value, indent=2) + "\n").encode()
++
++    @staticmethod
++    def write(path, raw):
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_bytes(raw)
++
++    def commit_report_and_links(self):
++        raw = self.wire(self.build)
++        self.write(self.native / "build.json", raw)
++        for name, row in self.build["modules"].items():
++            abi = row["codex_link_abi"]
++            fields = {
++                "module": name, "target": self.lock["target"], "mode": self.build["build_mode"],
++                "revision": self.lock["revision"], "symbol": abi["symbol"],
++                "object": abi["object"], "archive": abi["archive"], "archive_member": "hia.o",
++                "source_sha256": row["source_sha256"], "toolchain_lock_sha256": self.build["toolchain_lock_sha256"],
++                "build_driver_sha256": self.build["build_driver_sha256"], "cargo_helper_sha256": self.build["cargo_helper_sha256"],
++                "object_sha256": abi["object_sha256"], "text_sha256": abi["text_sha256"],
++                "archive_sha256": abi["archive_sha256"], "compiler_sha256": self.build["compiler_sha256"],
++                "build_report_sha256": C.digest(raw),
++            }
++            version, suffix = "codex.hia.static-link.v1", ".link"
++            if name == C.MODULE:
++                version, suffix = "codex.hia.owned-static-link.v1", ".owned.link"
++                fields.update(allocator_profile=C.PROFILE,
++                              owned_build_helper_sha256=self.build["owned_build_helper_sha256"],
++                              owned_cargo_helper_sha256=self.build["owned_cargo_helper_sha256"],
++                              owned_object_helper_sha256=self.build["owned_object_helper_sha256"])
++            self.write(self.native / (name + suffix),
++                       (version + "\n" + "".join(k + "=" + v + "\n" for k, v in fields.items())).encode())
++
++    def validate(self):
++        return C.validate(self.native, self.source, C.native_inventory(self.native))[-1]
++
++    def test_valid_metadata_keeps_qualification_false(self):
++        result = self.validate()
++        self.assertEqual(result["compiler_generations"], ["B1", "B2", "B3"])
++        self.assertEqual(result["module_count"], 2)
++        self.assertFalse(result["whole_native_delivery_qualified"])
++        self.assertFalse(result["behavioral_qualification_transferred"])
++        self.assertFalse(result["selected_source_cli_used"])
++
++    def test_seed_or_selected_source_route_is_rejected_even_with_rehashed_report(self):
++        original = copy.deepcopy(self.build)
++        for change in ({"build_mode": "seed-only"},
++                       {"build_mode": "native-source-selfhost"},
++                       {"native_producer_receipt_sha256": "3" * 64},
++                       {"archive_backend": "native-hia-ar-v1"}):
++            with self.subTest(change=change):
++                self.build = {**copy.deepcopy(original), **change}
++                self.commit_report_and_links()
++                with self.assertRaisesRegex(ValueError, "declared native-selfhost/GNU route"):
++                    self.validate()
++
++    def test_rehashed_different_B2_bytes_do_not_pass_locked_fixed_point(self):
++        self.write(self.native / "bootstrap/B2.image.bin", b"different compiler bytes")
++        with self.assertRaisesRegex(ValueError, "generation receipt"):
++            self.validate()
++
++    def test_missing_B3_is_rejected(self):
++        (self.native / "bootstrap/B3.image.bin").unlink()
++        with self.assertRaisesRegex(ValueError, "missing native artifact"):
++            self.validate()
++
++    def test_changed_owned_receipt_is_rejected(self):
++        p = self.native / (C.MODULE + ".owned.link")
++        p.write_bytes(p.read_bytes().replace(b"mode=native-selfhost", b"mode=seed-only"))
++        with self.assertRaisesRegex(ValueError, "canonical static receipt"):
++            self.validate()
++
++    def test_rehashed_other_compiler_input_cannot_replace_bound_source(self):
++        name = "fixture_scalar"
++        raw = b"hia-asm.v1 hepta.hia.program.v9 selfhost_elf\nchanged body\n"
++        self.write(self.native / (name + ".input.bin"), raw)
++        row = self.build["modules"][name]["compilation"]
++        row.update(input_bytes=len(raw), input_sha256=C.digest(raw))
++        self.write(self.native / (name + ".receipt.json"), self.wire(row))
++        self.commit_report_and_links()
++        with self.assertRaisesRegex(ValueError, "unchanged source"):
++            self.validate()
++
++    def test_omitted_locked_module_is_rejected(self):
++        self.build["modules"].pop("fixture_scalar")
++        self.commit_report_and_links()
++        with self.assertRaisesRegex(ValueError, "component inventory"):
++            self.validate()
++
++    def test_changed_profile_helper_is_rejected(self):
++        self.write(self.source / "owned_allocator_backend.py", b"changed admission helper")
++        with self.assertRaisesRegex(ValueError, "build helper source changed"):
++            self.validate()
++
++    def test_snapshot_detects_after_inventory_artifact_change(self):
++        before = C.native_inventory(self.native)
++        self.write(self.native / "fixture_scalar.o", b"changed after first inventory")
++        with self.assertRaisesRegex(ValueError, "changed native artifact"):
++            C.validate(self.native, self.source, before)
++
++    def test_symlink_inventory_is_rejected_without_reading_target(self):
++        p = self.native / "fixture_scalar.o"
++        p.unlink()
++        p.symlink_to(self.base / "nonexistent-outside")
++        with self.assertRaisesRegex(ValueError, "symlink"):
++            C.native_inventory(self.native)
++
++    def test_capture_is_create_only_and_only_reads_git_metadata(self):
++        destination = self.base / "custody"
++        before = C.native_inventory(self.native)
++        with patch.object(C, "ROOT", self.source), patch.object(
++                C.subprocess, "check_output",
++                side_effect=[self.lock["revision"] + "\n", b""]) as read_git:
++            report = C.capture(self.native, self.hepta, destination)
++        self.assertTrue(report["originals_postchecked"])
++        self.assertEqual(C.native_inventory(self.native), before)
++        self.assertEqual(sorted(p.name for p in destination.iterdir()),
++                         ["build.original.json", "custody.json", "toolchain.original.json"])
++        self.assertEqual([call.args[0] for call in read_git.call_args_list], [
++            ["git", "-C", str(self.hepta), "rev-parse", "HEAD"],
++            ["git", "-C", str(self.hepta), "status", "--porcelain", "--untracked-files=normal"]])
++        with patch.object(C, "ROOT", self.source), patch.object(
++                C.subprocess, "check_output", side_effect=AssertionError("must not spawn")):
++            with self.assertRaisesRegex(ValueError, "must be new"):
++                C.capture(self.native, self.hepta, destination)
++
++    def test_duplicate_json_key_is_not_silently_overwritten(self):
++        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
++            C.decode(b'{"status":"failed","status":"built"}')
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.train30.mirror-release.source-lineage.v1",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v1",
+  "original_source_tree": "cbd33d5010cf452735493b87269c9e2ef979ddb0",
+  "original_source_freeze_sha256": "d22f718ec30b2ea51be7de58f3d380c54f8d78934436b00f0cb52ed3e93c0a86",
+  "original_actual_result_tree": "b59021ef6bfdcf7d30fabadd8f0343c274395f73",
+  "original_actual_job": "1a2d634bafd-2493-17b1",
+  "previous_counterfactual_draft_tree": "3651938d49953bce23150c96726f28e729037d8f",
+  "first_executable_WIP_tree": "a75576253a4f2225c9ba92e1a5b147d01d20757c",
+  "unchanged_original_modules": {
+    "source/exact_lp.py": "f6e32aed8606b9250dd98eed8f522cf53204006f",
+    "source/original_lp_check.py": "67836bf1999d6bd02ac2855729559e30ea42abed"
+  },
+  "control_basis": "Original decision r2 control, including final post-fsync CPU/signal gate, WNOWAIT→killpg→reap and both masked critical sections. New execution/schema/three saved input binding, six loaded target modules and explicitly enlarged wall windows only; CPU/AS/output cap unchanged.",
+  "revision_changes": [
+    "Two IDEAL LPs only; no rerun of original three-model baseline.",
+    "Fixed shared start from the saved IDEAL.CHECK optimum, not draft original LP anchor.",
+    "One explicitly charged recheck of saved original409-row point/dual before new arms.",
+    "New independent retained-row/deletion/original379-slack checker.",
+    "No Stage A archive, new features, raw model arrays or target score consumption."
+  ],
+  "release_set_provenance": {
+    "metadata_source_tree": "3651938d49953bce23150c96726f28e729037d8f",
+    "path": "MIRROR_GUARD_METADATA.private.json",
+    "fixed_wrong_dynamic_rows": 22,
+    "markov_mirror_pairs": 8,
+    "forced_mirror_pairs": 3,
+    "feature_arrays_read_for_this_list": 0,
+    "new_labels": 0
+  },
+  "new_target_calls_before_root_admission": 0,
+  "previous_sources_or_failed_outputs_modified": false
+}

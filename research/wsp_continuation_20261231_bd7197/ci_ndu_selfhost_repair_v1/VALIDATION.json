@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.ndu-ci-default-route.metadata-validation.v1",
+  "scope": "Synthetic saved-byte fixtures, stdlib custody tests, Python AST and YAML parsing only; no build.py/compiler/ELF/Rust protocol/model/SDK/VM/native target invoked.",
+  "actual_tool_results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "b065f6",
+        "wall_time_seconds": 1.224230721,
+        "exit_code": 0,
+        "original_token_count": 496,
+        "output": "test_capture_is_create_only_and_only_reads_git_metadata (test_ndu_bridge_selfhost_custody.CustodyTests.test_capture_is_create_only_and_only_reads_git_metadata) ... ok\ntest_changed_owned_receipt_is_rejected (test_ndu_bridge_selfhost_custody.CustodyTests.test_changed_owned_receipt_is_rejected) ... ok\ntest_changed_profile_helper_is_rejected (test_ndu_bridge_selfhost_custody.CustodyTests.test_changed_profile_helper_is_rejected) ... ok\ntest_duplicate_json_key_is_not_silently_overwritten (test_ndu_bridge_selfhost_custody.CustodyTests.test_duplicate_json_key_is_not_silently_overwritten) ... ok\ntest_missing_B3_is_rejected (test_ndu_bridge_selfhost_custody.CustodyTests.test_missing_B3_is_rejected) ... ok\ntest_omitted_locked_module_is_rejected (test_ndu_bridge_selfhost_custody.CustodyTests.test_omitted_locked_module_is_rejected) ... ok\ntest_rehashed_different_B2_bytes_do_not_pass_locked_fixed_point (test_ndu_bridge_selfhost_custody.CustodyTests.test_rehashed_different_B2_bytes_do_not_pass_locked_fixed_point) ... ok\ntest_rehashed_other_compiler_input_cannot_replace_bound_source (test_ndu_bridge_selfhost_custody.CustodyTests.test_rehashed_other_compiler_input_cannot_replace_bound_source) ... ok\ntest_seed_or_selected_source_route_is_rejected_even_with_rehashed_report (test_ndu_bridge_selfhost_custody.CustodyTests.test_seed_or_selected_source_route_is_rejected_even_with_rehashed_report) ... ok\ntest_snapshot_detects_after_inventory_artifact_change (test_ndu_bridge_selfhost_custody.CustodyTests.test_snapshot_detects_after_inventory_artifact_change) ... ok\ntest_symlink_inventory_is_rejected_without_reading_target (test_ndu_bridge_selfhost_custody.CustodyTests.test_symlink_inventory_is_rejected_without_reading_target) ... ok\ntest_valid_metadata_keeps_qualification_false (test_ndu_bridge_selfhost_custody.CustodyTests.test_valid_metadata_keeps_qualification_false) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.230s\n\nOK\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "5e198b",
+        "wall_time_seconds": 0.90588865,
+        "exit_code": 0,
+        "original_token_count": 79,
+        "output": "{\"python_files_ast\": [\"hia/ndu_bridge_selfhost_custody.py\", \"hia/qualification_custody.py\", \"hia/tests/test_ndu_bridge_selfhost_custody.py\"], \"workflow_yaml_parse\": true, \"unchanged_embedded_python_ast\": 4, \"declared_route_only\": true, \"CI_wall_minutes\": 20, \"scientific_build_calls\": 0, \"yaml_version\": \"6.0.3\"}\n"
+      }
+    }
+  ],
+  "metadata_unit_tests": 12,
+  "metadata_tests_passed": 12,
+  "in_memory_patch_application": [
+    {
+      "path": ".github/workflows/hia-ndu-bridge.yml",
+      "hunks": 2,
+      "exact_applied_bytes": true
+    },
+    {
+      "path": "hia/ndu_bridge_selfhost_custody.py",
+      "hunks": 1,
+      "exact_applied_bytes": true
+    },
+    {
+      "path": "hia/tests/test_ndu_bridge_selfhost_custody.py",
+      "hunks": 1,
+      "exact_applied_bytes": true
+    }
+  ],
+  "bash_syntax_check": {
+    "status": "NOT_EXECUTED",
+    "attempt": "A later bash -n request failed before an executor process was created with HTTP 502 exec-server connection error.",
+    "raw_tool_carrier_retained": false,
+    "transcribed_limitation": true
+  },
+  "temporary_directory_scope": "The temporary /dev/shm test checkout was lost after a later reset. These two original tool results and exact source bytes were already retained in V8/Git; no test rerun is claimed.",
+  "patched_ci_executed": false,
+  "compiler_runs": 0,
+  "vm_runs": 0,
+  "native_runs": 0,
+  "scientific_runs": 0,
+  "git_ref_updates": 0
+}

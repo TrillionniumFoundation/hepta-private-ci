@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.train30.saved-witness-transfer.independent-source-review.v1",
+  "review_pass": true,
+  "scope": "Complete two transfer formulae and complete fixed-source module; no execution-owner admission",
+  "bindings": {
+    "proof": {
+      "blob": "e4a540cc12962b23e4ce02ae1990b23e2ce9a68a",
+      "bytes": 11826,
+      "sha256": "64d8e0289b691dccc47c41794f8c1f4a5de3b6a7132582f4017a77e3458c6e2d"
+    },
+    "source": {
+      "blob": "434d1403cd3f87efbf1b2ef77d29ccfd987abbc0",
+      "bytes": 10961,
+      "sha256": "a983b9ea369c262a2110f3e75ccbbb8f67e01334642318216deb0a0cc99c5205"
+    }
+  },
+  "mathematics": {
+    "inherited_identity": "m109(a)+sum_i nu_i*g_i(a)=U, all nu_i>=0; old independent full KKT is a separately authenticated premise, not recomputed here",
+    "support": "For B>=0 and each w_h>0, sup_{a>=0,w.a<=B}(dc+dv.a)=dc+B*max(0,max_h dv_h/w_h). At B=0 only a=0.",
+    "truth_transfer": "m108=m109+delta: original upper is U+support(delta). Signed labels are multiplied once before subtraction.",
+    "guard_transfer": "Retaining g_j>=0 and bounding g_j-g_i<=rho implies g_i>=-rho. Replacing two old nonnegative conditions by these lower bounds gives m109<=U+nu157*rho46+nu215*rho104; signs and retained-minus-removed coefficients in source are correct.",
+    "joint_scope": "The original budget and all nonnegative coefficients remain, as do every other old positive-support constraint. Removing both mirror partners would invalidate this particular transfer.",
+    "decision_scope": "Strict negative bound proves saved IDEAL exclusion. Nonnegative bound is inconclusive; actual binary64 exclusion stays null. No positive-acceptance or global inference claim.",
+    "two_deleted_distinct_from_four_deleted": "The transfer removes only 24220046 and 24220104 and retains their partners. This is distinct from the proposed new LP dropping both full pairs."
+  },
+  "source_findings": {
+    "read_complete": true,
+    "all_three_fixed_input_SHA_checked": true,
+    "positive_costs_and_nonnegative_budget_checked": true,
+    "unique_truth_and_guard_identities_checked": true,
+    "exact_unit_truth_multiplier_checked": true,
+    "old_slack_zero_and_saved_optimum_checked": true,
+    "no_solver_or_model_import": true,
+    "no_module_level_Fraction_construction": true,
+    "new_arithmetic_explicitly_counted": true,
+    "internal_Fraction_costs_not_exhaustively_counted": true,
+    "deadline_and_bit_caps_fail_closed": true
+  },
+  "limitations": [
+    "Original CHECK/truth/projection raw contents were not newly executed or numerically verified by this review; the exact source input pins and inherited original KKT scope are retained.",
+    "This is not a review of Root's future 4s/CPU4,5/AS128MiB/H12 owner. Runtime, integer decimal conversion policy, final exit and complete failure-prefix custody remain its separate gates.",
+    "No numerical sign for the new upper bounds was calculated; no statement that 108 is excluded has been newly made."
+  ],
+  "activity": {
+    "target_imports": 0,
+    "Fraction_or_reference_calls": 0,
+    "LP_calls": 0,
+    "KKT_calls": 0,
+    "H_calls": 0,
+    "models": 0,
+    "scientific_execution_admitted": false
+  }
+}

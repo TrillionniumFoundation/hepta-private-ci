@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.train30.mirror-release.source-lineage.v1",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v2",
+  "original_source_tree": "cbd33d5010cf452735493b87269c9e2ef979ddb0",
+  "original_source_freeze_sha256": "d22f718ec30b2ea51be7de58f3d380c54f8d78934436b00f0cb52ed3e93c0a86",
+  "original_actual_result_tree": "b59021ef6bfdcf7d30fabadd8f0343c274395f73",
+  "original_actual_job": "1a2d634bafd-2493-17b1",
+  "previous_counterfactual_draft_tree": "3651938d49953bce23150c96726f28e729037d8f",
+  "first_executable_WIP_tree": "a75576253a4f2225c9ba92e1a5b147d01d20757c",
+  "unchanged_original_modules": {
+    "source/exact_lp.py": "f6e32aed8606b9250dd98eed8f522cf53204006f",
+    "source/original_lp_check.py": "67836bf1999d6bd02ac2855729559e30ea42abed"
+  },
+  "control_basis": "Original decision r2 control, including final post-fsync CPU/signal gate, WNOWAIT→killpg→reap and both masked critical sections. New execution/schema/three saved input binding, six loaded target modules and explicitly enlarged wall windows only; CPU/AS/output cap unchanged.",
+  "revision_changes": [
+    "Two IDEAL LPs only; no rerun of original three-model baseline.",
+    "Fixed shared start from the saved IDEAL.CHECK optimum, not draft original LP anchor.",
+    "One explicitly charged recheck of saved original409-row point/dual before new arms.",
+    "New independent retained-row/deletion/original379-slack checker.",
+    "No Stage A archive, new features, raw model arrays or target score consumption."
+  ],
+  "release_set_provenance": {
+    "metadata_source_tree": "3651938d49953bce23150c96726f28e729037d8f",
+    "path": "MIRROR_GUARD_METADATA.private.json",
+    "fixed_wrong_dynamic_rows": 22,
+    "markov_mirror_pairs": 8,
+    "forced_mirror_pairs": 3,
+    "feature_arrays_read_for_this_list": 0,
+    "new_labels": 0
+  },
+  "new_target_calls_before_root_admission": 0,
+  "previous_sources_or_failed_outputs_modified": false,
+  "preserved_v1_source_tree": "ef5042f55c17562993566e8ccd4a8814112f37a1",
+  "preserved_v1_complete_delivery_tree": "71fc6bb55284e4b39c704ad60f82dd5ff4662f13",
+  "v1_actual_failure": {
+    "job_id": "1a2d67e1102-2493-1dfb",
+    "actual_external": {
+      "state": "failed",
+      "exit_code": 1,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 444,
+      "final_CPU_seconds": 0.173903
+    },
+    "phase": "independent_original_domain_input_check",
+    "error_class": "ValueError",
+    "error_code": "ORIGINAL354_ROLE_SIGN_INDEX_MAP",
+    "baseline_KKT_calls": 0,
+    "new_LP_calls": 0,
+    "files": {
+      "actual_once/TERMINAL.json": {
+        "bytes": 1645,
+        "sha256": "dd56b39012b55cbe85a6cdeb77be1a49df1bedc8fe0b93e596f4936c7dba4f9b"
+      },
+      "actual_once/FAILURE.json": {
+        "bytes": 524,
+        "sha256": "58fe960270c790afd986cbfb994cf5b409e3a0c1882ee1bfdfc15c7eef753fbc"
+      },
+      "actual_once/EVIDENCE_MANIFEST.json": {
+        "bytes": 2239,
+        "sha256": "f307206748040e6d9b5271928d3d613d0912541950805a12c1e15f734f083225",
+        "self_excluded_members": 17,
+        "self_excluded_bytes": 48297
+      },
+      "science_outer_once/OBSERVATION.json": {
+        "bytes": 1059,
+        "sha256": "5d2835654835371f7037f5d2607f5f3770aace27b85f55542746a24e6fe7e3e0"
+      },
+      "actual_once/JOURNAL.000.private.jsonl": {
+        "bytes": 421,
+        "sha256": "593af3c10f53919885e4ff857df0968f1a2fd51b4aad310d12f6e74a95fbb79d",
+        "events": [
+          "SAVED_SETUP_INTENT"
+        ],
+        "LP_START_events": 0
+      }
+    },
+    "source_runtime_inputs_after_equal": true,
+    "stage_metadata_external_success": true,
+    "descriptor_source": "Root full original readback and message; these are descriptors, not recreated original failure bytes."
+  },
+  "v2_only_semantic_correction": "Strict three original roles: 8 selected_static_truth +90 correct_static_old_sign +256 dynamic_old_sign; all coefficients and scientific algorithms unchanged."
+}

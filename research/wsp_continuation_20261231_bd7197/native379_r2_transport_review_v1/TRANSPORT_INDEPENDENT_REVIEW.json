@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.original379.generation-r2.delivery-independent-review.v1",
+  "review_pass": true,
+  "source_stage_eligible": true,
+  "actual_stage_execution_admitted": false,
+  "actual_source_generation_admitted": false,
+  "scientific_execution_admitted": false,
+  "reviewer": "hia_resume",
+  "source_tree": "737f0360e7e8015210ec6e7d5e54a9c22af0de2b",
+  "source_freeze_sha256": "62693f9b6806a74d7a4873a3449d768da4bf5f9cb6e94d04160310cd9d73b4c6",
+  "delivery_tree": "edc2591b3b6c9ff6d141b120883f0156a0328602",
+  "delivery_freeze": {
+    "blob": "451765c1972fb184c617817956fa1d7886244efb",
+    "bytes": 2936,
+    "sha256": "e84d02e770cc4e8e682dbf573325752a4d93f2e24f8c54b24316271c452ec868"
+  },
+  "source_review": {
+    "tree": "305cd5f0503d715a0d7a0a4d58f0795c5f3bb4e1",
+    "blob": "b8d8ae1bb4118e57a61db18c7e1a87416976a6f8",
+    "bytes": 10626,
+    "sha256": "82797e8e51cfd518ec7a7da64f9112a21d351e44c49d0c8598acba375f7e937e"
+  },
+  "byte_checks": {
+    "all_55_tree_leaf_blobs_read": true,
+    "source_43_bytes": 579163,
+    "delivery_12_bytes": 194735,
+    "total_bytes": 773898,
+    "delivery_freeze_10_rows_match": true,
+    "embedded_stager_exact": true,
+    "base64_decoded_zlib": {
+      "bytes": 103331,
+      "sha256": "ac38ea9235ee28f2b93076f631f57edef7664461ec3f87160d7ff432bb4c46a7"
+    },
+    "decompression_executed_by_reviewer": false,
+    "uncompressed_source_claim_requires_stager_full_hash": true
+  },
+  "findings": [
+    "Source staging is strictly separate from the 20-second generation. It runs only stdlib hash/decompression/JSON/AST/byte materialization, with a different key and no Node or mathematical target invocation.",
+    "The 103331-byte compressed file is pinned by full SHA. Source code limits decompression to 635543 bytes, accepts one completed zlib frame with no tail, and requires exactly 635542 bytes and SHA48d39687ecead9e299242ccaf03b28792ae362eb6c99f1cf02a2e60b0d7b7d3f. Every member is checked before mkdir, including exact path uniqueness, full bytes/SHA, seven Python ASTs and equality to the 41-item known source freeze plus freeze/manifest.",
+    "The final tree contains the same 43 source blobs already independently reviewed. The request embeds the exact 9627-byte stager. The reviewer independently decoded and hashed compressed bytes, but did not execute decompression or the stager; full raw source materialization verification remains an actual stage gate.",
+    "The new root must be absent; its canonical parent is opened with directory/no-follow flags. Source subdirectories use held directory descriptors; file leaves use O_EXCL|O_NOFOLLOW and mode0600, complete writes, filefsync and immediate readback. A second pass hashes every source, followed by directory/root/parent fsync. No existing v1 path is written.",
+    "The stager reserves full intended bytes before writing and caps source plus receipt writes at1MiB. The frozen source alone is579163B. Source intent/result are the only added root receipts. Partial failure roots and logs are retained; no automatic retry or adoption of an unknown prefix is proposed.",
+    "Resource bounds are CPU10/12, AS256MiB, oneCPU/cgroup256MiB, work checkpoints24s, direct os._exit124 alarm25s and external H30s. These are separate staging resources; original generation20s and all future science limits remain unchanged. Checkpoints cannot interrupt synchronous IO; external terminal is authoritative.",
+    "The false generation-admission template binds the real source freeze but leaves review and actual generation approval to Root. The original generation request and its same-PID launcher are unchanged. The transport is not permission to execute generation, HIA or any scientific target."
+  ],
+  "scope_notes": [
+    "The actual final manifest path is delivery/DELIVERY_MANIFEST.json, blob9b83774e15b3c7ff307a378a4263f72d86fcfa8e; an earlier conversational shorthand delivery/MANIFEST.json is not a different file.",
+    "The stager's internal H_calls=0 means it does not invoke H; an actual Root H source-stage request is still an external process and must be counted separately.",
+    "This review does not claim the source stage or generation has run successfully; actual result, durable streams and terminal status are still required."
+  ],
+  "review_activity": {
+    "Git_reads": true,
+    "byte_hashes": true,
+    "base64_decode": true,
+    "zlib_decompression": 0,
+    "Python_AST": 0,
+    "stage_calls": 0,
+    "H_calls": 0,
+    "Node_author_calls": 0,
+    "SDK_VM_native_calls": 0,
+    "Git_refs": 0
+  },
+  "blocking_findings": []
+}

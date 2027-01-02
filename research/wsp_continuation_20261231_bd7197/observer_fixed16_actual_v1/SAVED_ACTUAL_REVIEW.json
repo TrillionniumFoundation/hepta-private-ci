@@ -1,0 +1,285 @@
+{
+  "audit_checks_before_output": 1158,
+  "case_summaries": [
+    {
+      "case_id": "01_one_chunk_success",
+      "errno": null,
+      "error_class": null,
+      "expected_adapter_outcome": "RETURN",
+      "first_error_phase": null,
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 1,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "02_four_chunk_success",
+      "errno": null,
+      "error_class": null,
+      "expected_adapter_outcome": "RETURN",
+      "first_error_phase": null,
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "03_readback_local_write_enospc",
+      "errno": 28,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "download_to_local",
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "04_readback_transport_eio",
+      "errno": 5,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "contents_request",
+      "http_status": null,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "05_readback_opaque_oserror",
+      "errno": null,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "contents_request",
+      "http_status": null,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "06_readback_http404",
+      "errno": null,
+      "error_class": "FileNotFoundError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "contents_request",
+      "http_status": 404,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "07_readback_http503",
+      "errno": null,
+      "error_class": "IntegrityError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "contents_request",
+      "http_status": 503,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "08_readback_json_decode",
+      "errno": null,
+      "error_class": "JSONDecodeError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "contents_request",
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "09_temp_create_eacces",
+      "errno": 13,
+      "error_class": "PermissionError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "temporary_directory_create",
+      "http_status": null,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "10_local_stat_eio",
+      "errno": 5,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "local_stat",
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "11_local_read_eio",
+      "errno": 5,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "local_read",
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "12_temp_cleanup_eio",
+      "errno": 5,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "temporary_directory_scope",
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "13_same_size_hash_mismatch",
+      "errno": null,
+      "error_class": "IntegrityError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": null,
+      "http_status": 200,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "14_observer_sink_enospc",
+      "errno": 28,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "download_to_local",
+      "http_status": 200,
+      "observation_retained": false,
+      "observer_error": "OS_ENOSPC",
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "15_observer_existing_file",
+      "errno": 28,
+      "error_class": "OSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "download_to_local",
+      "http_status": 200,
+      "observation_retained": false,
+      "observer_error": "OS_OTHER_ERRNO",
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    },
+    {
+      "case_id": "16_hostile_exception_text",
+      "errno": 5,
+      "error_class": "HostileOSError",
+      "expected_adapter_outcome": "RAISE",
+      "first_error_phase": "contents_request",
+      "http_status": null,
+      "observation_retained": true,
+      "observer_error": null,
+      "put_returns_per_variant": 4,
+      "saved_case_checks_passed": true
+    }
+  ],
+  "counts": {
+    "adapter_upload_attempts": 32,
+    "adapter_upload_calls_checked": 32,
+    "cases_completed": 16,
+    "cases_started": 16,
+    "mock_put_returns": 122,
+    "private_observations_retained": 14,
+    "records_completed": 32
+  },
+  "execution_environment": "local Codex executor; not GitHub CI and not HeptaRuntime",
+  "expected_adapter_raises": 28,
+  "external_exit_code": 0,
+  "frozen_source_members": 19,
+  "full_os_closure_claimed": false,
+  "github_ci_executed": false,
+  "identities": {
+    "external_receipt": {
+      "bytes": 344,
+      "sha256": "094096bd696b86838bebb7e94153e9850d0c324562a1a85cf3e19e133e79bfc3"
+    },
+    "records": {
+      "bytes": 28300,
+      "sha256": "9b298424d4cb22950081b1743219f25e5dd096ded3c5485dbe999333d4bd18c2"
+    },
+    "result": {
+      "bytes": 725,
+      "sha256": "70eff49c88126c90b54f621d35797156c4832bd5c8838b4c1a3c2e6f9753a0f7"
+    },
+    "root_admission": {
+      "bytes": 616,
+      "sha256": "afb850d0b4356ef83acf272837361bcc04908faeb952917b2ba8f699070c6544"
+    },
+    "runtime_binding": {
+      "bytes": 10577,
+      "sha256": "13b5d32320e8b140a994d4786aed908ff21060fa73475eb89dc4076c8069603d"
+    },
+    "terminal": {
+      "bytes": 289,
+      "sha256": "1c9ffd97eb26913f4bc02b972c7a156eea4414a7fe5f554a21aabac994409925"
+    }
+  },
+  "installed_release_qualified": false,
+  "limitations": [
+    "Raw mock wire traces were not separately persisted. Equality flags are original fixture assertions, not independently replayed wire evidence.",
+    "Input synthetic payload digests were cross-checked between saved records and observations; payloads were not regenerated.",
+    "The ZIP retains every regular original file, not empty-directory metadata. Forty-nine actual directories is the original runner's saved inventory.",
+    "Expected mock errors are successful fixed-case outcomes. They neither identify the real cloud OSError cause nor authorize release/resume/retry."
+  ],
+  "ordinary_adapter_returns": 4,
+  "original_actual_bytes": 67120,
+  "original_actual_files": 19,
+  "original_archive": {
+    "bytes": 108627,
+    "sha256": "a5cb6a698ae2dad12971a366ade5a09c9950111d24f5f18d66b6383402523813"
+  },
+  "original_cloud_root_cause": "NOT_DETERMINED",
+  "original_job_recovered": false,
+  "original_members_verified": 47,
+  "original_source_tree": "d705ece9dfc60122ebc79755df653634f33d99b4",
+  "python_version_recorded": [
+    3,
+    12,
+    16
+  ],
+  "retained_event_records": 138,
+  "review_pass": true,
+  "root_control_bytes": 12484,
+  "root_control_files": 6,
+  "runtime_descriptor_files": 44,
+  "runtime_descriptor_total_bytes": 23522887,
+  "runtime_hash_before_after": "producer-asserted by frozen original runner; saved audit did not rehash runtime or reconstruct historical state",
+  "saved_audit_cpu_interval_prefix_s": 0.01120337199999999,
+  "saved_audit_wall_prefix_s": 0.013508609001291916,
+  "saved_bytes_read_excluding_crc_internal_pass": 454916,
+  "schema": "hepta.symmetry-readback.saved-actual-audit.v1",
+  "scope": "saved byte identity, fixed record/observation consistency and authoritative external completion",
+  "source_files_verified_against_pre_execution_git_custody": 22,
+  "source_fixture_replays": 0,
+  "source_freeze_sha256": "d75e5ea744bbb13ec26df19456614b2d823e12c7106a2707cc845a0172f6e799",
+  "source_target_imports": 0,
+  "timing": {
+    "different_origins_not_additive": true,
+    "outer_elapsed_wall_s": 3.8489750350126997,
+    "worker_cpu_since_process_start_s": 3.35958,
+    "worker_terminal_write_excluded_from_worker_prefix": true,
+    "worker_wall_since_first_module_monotonic_prefix_s": 3.709925071991165
+  },
+  "zip_members": 48
+}

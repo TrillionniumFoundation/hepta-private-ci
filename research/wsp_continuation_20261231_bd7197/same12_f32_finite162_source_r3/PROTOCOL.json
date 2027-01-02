@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.protocol.v1",
+  "execution_id": "wsp-bd719729-same12-f32-finite162-parent-r3",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "original_inputs_and_labels": "Ten exact saved members from the original cold-R1 archive. No new samples; original 384 TRAIN objective reused. Complete label-bearing JSON carrier parsing disclosed.",
+  "unchanged": {
+    "dimension": 12,
+    "physical_words": 96,
+    "old_physical_words_fixed": 48,
+    "original_constraints": 379,
+    "protected_TRAIN_rows": 354,
+    "unprotected_TRAIN_rows": 30,
+    "parent": "original zero-posterior parent",
+    "parent_weighted_L1_budget": 4,
+    "lambda": "1/256",
+    "objective": "Original exact half-MSE plus lambda times physical weighted posterior change squared",
+    "continuous_target": "Frozen DIRECT_DENSE_KKT point only",
+    "new_solver_or_Gram_build": 0,
+    "exposed64_selection": false
+  },
+  "proposal_budget": {
+    "total": 162,
+    "incumbents": 2,
+    "endpoint_cell_corners": 128,
+    "near_endpoint_rays": 32,
+    "ray_k": [
+      2,
+      33
+    ],
+    "ray_tau": "1-2^-k",
+    "zero_endpoint_coordinates": [
+      1,
+      2,
+      3,
+      4,
+      11
+    ],
+    "deduplicate": "12 positive half-word tuples; retain earliest and all provenance",
+    "adaptation": false
+  },
+  "selection": {
+    "rule": "Check all379; min original exact J then earliest candidate ID.",
+    "incomplete": "No qualified candidate. Preserve durable prefix and failure; do not publish best-so-far.",
+    "baseline_inconsistency": "Fail, retain evidence; never silently drop incumbent/current.",
+    "global_F32_optimality_claimed": false
+  },
+  "resources": {
+    "cpu_threads": 1,
+    "minimum_nice": 15,
+    "AS_bytes": 536870912,
+    "CPU_soft_seconds": 40,
+    "CPU_hard_seconds": 42,
+    "work_seconds": 50,
+    "CPython_alarm_trigger_seconds": 52,
+    "external_success_seconds": 55,
+    "external_cleanup_seconds": 1,
+    "max_member_bytes": 4194304,
+    "max_run_bytes": 16777216,
+    "max_run_files": 64,
+    "max_journal_records": 400,
+    "max_complete_zip_bytes": 4194304,
+    "max_original_input_member_bytes": 1048576,
+    "max_ten_input_bytes": 3145728,
+    "python_binary_read_cap_bytes": 33554432,
+    "max_other_runtime_file_bytes": 67108864,
+    "max_runtime_files": 512,
+    "max_runtime_total_bytes": 268435456
+  },
+  "resource_claim": "Finite CPU/wall/memory stopping bounds; no prediction of completion or speedup. CPython alarm is a callback trigger, not an OS hard deadline. Root must bind a separately reviewed actual external owner and terminal. Startup/finalization included in external wall and CPU charges.",
+  "phases": {
+    "byte_stage": "Root-only optional byte staging; hash original 7043918B archive, decompress exactly ten pinned members, no semantic JSON/NPY/F32.",
+    "metadata": "New output directory, source/input byte identities and observed runtime only; no scientific module imports.",
+    "science": "New actual_once. All Root/admission/review/runtime hashes before imports; one prepare + one fixed repair; no retry."
+  },
+  "cost_scope": {
+    "raw_input_full_reads": "metadata: one; science: four (plain before, adapter before, adapter after, plain after), plus target JSON decoding once for four carriers",
+    "scientific_calls": {
+      "solver": 0,
+      "model": 0,
+      "C_score": 0,
+      "gradient": 0,
+      "RNG": 0,
+      "TRAIN_residual_recompute": 0
+    },
+    "artifact_cost": "Durable per-record fsync, input/source/runtime postchecks, checksum/readback, CRC and complete ZIP are charged to the same process. External Root CPU/wall must include startup and finalization."
+  },
+  "custody": {
+    "prefix": "Every completed journal record is fully written and fsynced. Hard exits may leave the current partial record/file; it is retained and not counted complete.",
+    "success": "Core full enumeration and independent selected check; full inputs and entry source after identity; runtime AFTER persisted before equality gate; source AFTER; complete manifest, whole-tree caps, CRC/full ZIP byte readback; actual external exit0 within55s and cleanup confirmed.",
+    "failure": "Do not rerun identity. Preserve every existing raw actual_once member, partial ZIP, stdout/stderr and actual external terminal. If a provider cannot collect all fixed raw paths when ZIP is absent, it is not yet eligible for this protocol.",
+    "privacy": "Raw points/rows/weights/runtime and original data stay private Library. Public projection only fixed provenance, hashes, counters, aggregate J/status and limitations."
+  },
+  "normal_resource_plan": "Root decides actual placement. The attached local GNU-timeout55+1 template is concrete but not admitted. A future normal Colab/Kaggle route requires the same runtime and 55+1 outer lifecycle, all ten private inputs through the official private input manifest (not embedded source), source<=262144B and valid failure-prefix collection; no automatic account/identity switch. No cloud process or H job has been started for this proposal.",
+  "source_tests": "AST/compile-only permitted. No kernel imports, Fraction/RNE/fixture/candidate execution at source preparation."
+}

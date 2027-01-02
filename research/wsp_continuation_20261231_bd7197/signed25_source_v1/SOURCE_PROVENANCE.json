@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.train30.signed12.source-provenance.v1",
+  "execution_id": "wsp-bd719729-train30-signed12-absolute-margin-v1",
+  "original_counterfactual_v2_tree": "5915512b95050963a905f2964eb6d34841b4fc88",
+  "old_controls": {
+    "owner_common.py": {
+      "blob": "2d05d7e4be7f5ce6969698fc123bad5ef4ae2b4e",
+      "bytes": 12346,
+      "sha256": "1e277390b9fbac806aafbcf202547d355f8b75882c449cc756f312dd804202da"
+    },
+    "root_outer.py": {
+      "blob": "4d174642b8d92fc74725dba576afe4c7bc246760",
+      "bytes": 9392,
+      "sha256": "dc9dbcdf8cf0611420f07b1f1decb819dbfc11a65bab3a468ead63e79539c1c7"
+    },
+    "run_once.py": {
+      "blob": "6278438229212c5e07fbcd91ceb9d580f39cc57e",
+      "bytes": 12835,
+      "sha256": "4147f63866b4733990419a9218f1dc2db08c20ffbc6906f9ece112ca57804c8d"
+    }
+  },
+  "old_exact_proposer_blob": "f6e32aed8606b9250dd98eed8f522cf53204006f",
+  "new_code_scope": [
+    "strict saved-input decoder with exact IEEE64 decode",
+    "signed399-row builder",
+    "independent399-row reconstruction and25-stationarity checker",
+    "one new25-variable LP wiring",
+    "owner/common namespace/input/output wiring"
+  ],
+  "control_changes": {
+    "root_outer": "Schema strings only; lifecycle/CPU/AS/time/signal/finalization gates unchanged.",
+    "owner_common": "New execution ID/schema and four frozen inputs; reduced Fraction wire bit limit131072; journal row/segment bound2MiB, same12MiB prefix/16MiB all-phase cap.",
+    "run_once": "Four inputs, actual cheap-result admission, one new target callable and named large output records; original metadata/resource/cleanup/postcheck/terminal controls retained."
+  },
+  "preexisting_source_failures_not_erased": [
+    "Original counterfactual v1 role-map rejection before LP, corrected in original v2.",
+    "Sparse transport v1 rejected runtime nlink; separate v2 corrected only runtime handling and completed."
+  ],
+  "this_package_has_no_prior_scientific_execution": true,
+  "target_numeric_execution_during_preparation": 0
+}

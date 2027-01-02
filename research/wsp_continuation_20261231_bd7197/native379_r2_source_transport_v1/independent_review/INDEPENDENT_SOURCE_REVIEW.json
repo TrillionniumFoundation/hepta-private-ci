@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.original379.raw-ieee-u2432.independent-source-review.v1",
+  "revision": 2,
+  "reviewer": "hia_resume",
+  "review_pass": true,
+  "source_eligible": true,
+  "generation_only_source_eligible": true,
+  "actual_source_generation_admitted": false,
+  "scientific_execution_admitted": false,
+  "compiler_VM_native_qualified": false,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "737f0360e7e8015210ec6e7d5e54a9c22af0de2b",
+  "source_freeze_sha256": "62693f9b6806a74d7a4873a3449d768da4bf5f9cb6e94d04160310cd9d73b4c6",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE.json",
+    "git_blob": "9d060bc74d5559e5c435448d1726386fdec87a16",
+    "bytes": 11495,
+    "sha256": "62693f9b6806a74d7a4873a3449d768da4bf5f9cb6e94d04160310cd9d73b4c6"
+  },
+  "source_manifest": {
+    "path": "MANIFEST.json",
+    "git_blob": "912eb9cefd5960bae1ed51e61e3407bf4dbb2aa6",
+    "bytes": 9758,
+    "sha256": "2d3e83ea79667253fa4c2f0b3e8dde9a8d8a39c036a0326e347307119ecdd6d6"
+  },
+  "review_scope": "Independent static review of the complete R2 source closure, generator and same-PID launcher, generation templates and resource/history boundaries. It is permission for source preparation only, not an actual execution approval.",
+  "source_closure": {
+    "independently_fetched_files": 43,
+    "files_bytes": 579163,
+    "freeze_bound_files": 41,
+    "freeze_bound_bytes": 557910,
+    "all_tree_blob_paths_and_sizes_match": true,
+    "all_fetched_file_sha256_match": true,
+    "tree_truncated": false,
+    "predecessor_equal_blob_paths": 23,
+    "full_check": "SOURCE_BYTE_READBACK.json",
+    "literal_check": "INHERITANCE_AND_LITERAL_CHECKS.json"
+  },
+  "key_bindings": [
+    {
+      "path": "source/generate_core_once.mjs",
+      "git_blob": "de1d18ecf070d08857025b228a6297e07c1283a0",
+      "bytes": 17047,
+      "sha256": "390d4c8cb2e0e004eb3e60c5b9a92eea354a2bb0956a29cff3f40d9114bf5d78"
+    },
+    {
+      "path": "source/launch_generation_once.py",
+      "git_blob": "b828020d50b5b24dcc16071981c0394bd8bad8e6",
+      "bytes": 7222,
+      "sha256": "b37e23c10268b5be353ad38fc6b496556e2bed6b87cfe8756d0918857c91f953"
+    },
+    {
+      "path": "source/author_guard379.js",
+      "git_blob": "ce5df517ad20b47e12e1d4046c4333dc9e8c9b59",
+      "bytes": 23453,
+      "sha256": "74068740177f8d3b0b6e0c491441cc0118316ca3a9d1f007bea21ee3a4537c75"
+    },
+    {
+      "path": "upstream/original_ndu.core.json",
+      "git_blob": "84a2081b01a2148afb46fb0fbed3aa7e59961653",
+      "bytes": 292299,
+      "sha256": "bf363eb7326bf4539264d692232a25ea76f539b378c01e14a0cf4adbf0850b49"
+    },
+    {
+      "path": "GENERATION_R2_PROTOCOL_ZH.md",
+      "git_blob": "042f8c38a904368e0a593541a51b8575251a79fe",
+      "bytes": 5350,
+      "sha256": "915ddc932135ee6905c5b273fa318729b9dfa1f39b5cae2841375d56f80857ec"
+    },
+    {
+      "path": "GENERATION_R2_DIFF.patch",
+      "git_blob": "2ca978337cf322b4982a27d0bf6399149a084324",
+      "bytes": 21319,
+      "sha256": "8bc39c1d1e9291873bc6661ae9e64f1573e812e64fc72ace9afd20cb4e96a6b2"
+    },
+    {
+      "path": "HISTORY_V1_FAILURE.json",
+      "git_blob": "671f2eb42365b9a29ad671a85172d9d637f11c74",
+      "bytes": 1879,
+      "sha256": "26d966a58a35459a6c653ad734340a5ce5a703570820344900ecad7e42ac57a2"
+    },
+    {
+      "path": "templates/GENERATION_REQUEST.template.json",
+      "git_blob": "6c0be1cbfbc175af0d2d119032500f5a65c968e1",
+      "bytes": 9032,
+      "sha256": "dcb09e0396f2b949e6b9c42622d4b5a10710a7a5912e65ebe8df972cd9dc773f"
+    },
+    {
+      "path": "templates/GENERATION_ADMISSION.template.json",
+      "git_blob": "ba8fcb21fd5eb0d28f6a1c8f30ceacd60ba11dd5",
+      "bytes": 1530,
+      "sha256": "2ff16344d552e50420b4aec0e037e93c729bf18829ac310ab224b124186cecca"
+    }
+  ],
+  "findings": [
+    {
+      "id": "exact_source_inheritance",
+      "status": "PASS",
+      "evidence": "The original author, ABI, 21-case plan, proof, packet and reference sources retain their old Git blobs. The 1,479-byte structure/helper-check body is byte identical after excluding surrounding indentation; its SHA256 is ce1ed314fe113d037d58bc9574264b2ecca27bc2d68a6aca304164ca3311aefe. The nine helper derivations, three unchanged helper objects, 20-function gate and absence of public exports remain checked. No new arithmetic semantics are being qualified here."
+    },
+    {
+      "id": "node_streaming_identity",
+      "status": "PASS",
+      "evidence": "Python checks the complete 124827920-byte Node executable before exec in chunks of at most 65536 bytes. Node opens one O_RDONLY|O_NOFOLLOW descriptor, holds it across generation and all source postchecks, and hashes its entire exact extent twice from explicit offset zero. Each pass checks regular fd and name identity (device, inode, size, mtime and ctime), canonical path, exact SHA and EOF; the second pass must match the first identity. The old two approximately 125 MB whole-file buffers are removed."
+    },
+    {
+      "id": "costs_are_not_hidden",
+      "status": "PASS",
+      "evidence": "There are three complete Node hashes, totaling 374483760 bytes, with two inside Node totaling 249655840 bytes. Python's executable and generator hashes and all before/after source reads remain additional work. Prefix CPU/wall observations use distinct Python and Node origins and may not be summed as though they shared an origin."
+    },
+    {
+      "id": "same_pid_and_limits",
+      "status": "PASS",
+      "evidence": "The embedded request launcher is byte identical to source/launch_generation_once.py. It sets CPU soft/hard 15/16 seconds, FSIZE 2 MiB and CORE 0, then uses os.execve rather than spawning a child. The exact request retains 20 seconds, one CPU, 256 MiB cgroup and nice 15; Node checks its actual cgroup and has a 128 MiB old-heap limit. 256 MiB is not represented as a Python RLIMIT_AS. No new child-cleanup window is introduced."
+    },
+    {
+      "id": "work_deadline_scope",
+      "status": "PASS_WITH_EXPLICIT_LIMIT",
+      "evidence": "The Node 10-second work limit is checked at explicit checkpoints and every streaming hash read; the author vm timeout is at most eight seconds and bounded by remaining time. Synchronous reads, writes and fsync calls cannot be asynchronously interrupted by those checks. Only Root's actually bound external 20-second owner covers blocking and process exit. Source review does not guarantee completion or improvement in runtime."
+    },
+    {
+      "id": "single_author_and_no_targets",
+      "status": "PASS",
+      "evidence": "Exactly one script.runInContext call is present. Author attempts is set before it and completion only after return. The generation path does not invoke the packet binder, reference fixtures, HIA verifier/compiler, SDK, VM, native runner or model. Every later arithmetic, private-input and execution gate remains separate."
+    },
+    {
+      "id": "saved_core_identity",
+      "status": "PASS",
+      "evidence": "Before writing Core, the generator requires exactly 449248 bytes with SHA256 671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8, identical to the saved v1 Core. Byte inheritance does not establish source-generation success, ABI correctness or native arithmetic qualification."
+    },
+    {
+      "id": "output_and_failure_custody",
+      "status": "PASS",
+      "evidence": "The new generated_once namespace must not exist. Core/intent/result files use O_EXCL|O_NOFOLLOW, mode 0600, complete write loops, file and directory fsync, and exact Core readback. The launch intent is separately create-only and fsynced. A failure file is best effort only while time remains; missing FAILURE is not proof of no effects. An external complete, durable, terminal-confirmed exit-zero result and both full streams remain necessary."
+    },
+    {
+      "id": "bounded_observability",
+      "status": "PASS",
+      "evidence": "Python stdout is capped at 24 lines/8192 bytes; Node at 128 lines/65536 bytes, with per-line checks; each stderr failure record is capped at 2048 bytes. Counters distinguish attempts and returns. Operation begin/returned records are written synchronously, and post-result stdout counters are separate from RESULT's pre-write prefix. Logs are not themselves fsynced by stdout writes; durable custody remains an external requirement."
+    },
+    {
+      "id": "history_and_authority",
+      "status": "PASS",
+      "evidence": "New source root and key use v2. History retains original v1 exit124/timed_out, empty streams and missing generation result. The old Core exists, so author attempts in that failed run cannot be asserted zero from absent logs. Large-buffer pressure is a plausible motivation, not a proven historical cause. Templates remain false; Root must bind this exact review and freeze into a fresh generation-only admission."
+    }
+  ],
+  "history": {
+    "old_source_tree": "e6725d427d435f5ee91964e8372a912ed9015052",
+    "old_failed_tree": "b2e22c733e7d518b4ed1a14bc2918e991b131241",
+    "old_job": "1a2d5a1f23b-2493-d93",
+    "old_status": "timed_out_exit124",
+    "old_generation_result_absent": true,
+    "old_failure_not_upgraded": true,
+    "automatic_retry": false
+  },
+  "review_activity": {
+    "Git_blob_and_tree_reads": true,
+    "byte_hash_and_literal_metadata_checks": true,
+    "Python_AST_or_compile": 0,
+    "Node_parse_or_execution": 0,
+    "author_calls": 0,
+    "Core_generation": 0,
+    "reference_calls": 0,
+    "fixture_calls": 0,
+    "private_array_decodes": 0,
+    "H_process_calls": 0,
+    "SDK_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "Git_ref_changes": 0
+  },
+  "actual_remaining_gates": [
+    "Root create-only staging and source/hash validation of the exact source tree.",
+    "Root fresh generation-only admission with the exact review/freeze and original 20-second resource envelope.",
+    "Authoritative external exit/status and complete durable stdout/stderr plus generation artifacts, even on failure.",
+    "Independent complete derived-Core readback, followed by separately authorized SDK/VM/native qualification and later real-field binding."
+  ],
+  "blocking_findings": [],
+  "scope_cautions": [
+    "Inherited SOURCE_SYNTAX_VALIDATION.json describes the historical v1 syntax observations; it is not a new R2 Node parse or execution.",
+    "This review covers the 43-file source tree and its included templates. A separate transport package must retain the exact source and independently pass Root's transport validation.",
+    "No actual input domain, all 379 real rows, current parameter owner, machine output or production acceptance has been established by this static review."
+  ]
+}

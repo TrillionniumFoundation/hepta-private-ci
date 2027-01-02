@@ -1,0 +1,338 @@
+--- basis_controller/control.py.txt
++++ source/control.py
+@@ -9,7 +9,7 @@
+ import sys
+ import time
+ 
+-KEY = "wsp-bd719729-same12-matched-execution-v5"
++KEY = "wsp-bd719729-guard-relax22-train-v2"
+ MIB = 1 << 20
+ INPUT_NAMES = ("ORIGINAL_STAGE_A.zip", "SOURCE_PACKAGE.zip", "RUNTIME_EXPECTED.json",
+                "FINAL_SOURCE_REVIEW.json", "ROOT_ADMISSION.json")
+@@ -149,7 +149,7 @@
+     return digest(raw)
+ 
+ def source_check(package, freeze, verify=True):
+-    need(freeze["schema"] == "hepta.same12.source-freeze.v5"
++    need(freeze["schema"] == "hepta.guard-relax22.source-freeze.v2"
+          and freeze["execution_id"] == KEY, "SOURCE_FREEZE_IDENTITY")
+     files = freeze["files"]
+     need(type(files) is dict and 1 <= len(files) <= 96, "SOURCE_COUNT")
+@@ -165,7 +165,7 @@
+     cfg_raw = read(package/"EXECUTION_CONFIG.json")
+     need(hashlib.sha256(cfg_raw).hexdigest() == config_sha, "CONFIG_PIN")
+     cfg = loads(cfg_raw)
+-    need(cfg["schema"] == "hepta.same12.execution-config.v5" and cfg["execution_id"] == KEY
++    need(cfg["schema"] == "hepta.guard-relax22.execution-config.v2" and cfg["execution_id"] == KEY
+          and cfg["automatic_retry"] is False and same_type_value(cfg["resources"], RESOURCE),
+          "EXACT_EXECUTION_CONFIG")
+     root = safe_path(cfg["private_input_root"])
+@@ -181,18 +181,18 @@
+     admission = loads(inputs["ROOT_ADMISSION.json"])
+     review = loads(inputs["FINAL_SOURCE_REVIEW.json"])
+     runtime = loads(inputs["RUNTIME_EXPECTED.json"])
+-    need(admission["schema"] == "hepta.same12.root-admission.v5"
++    need(admission["schema"] == "hepta.guard-relax22.root-admission.v2"
+          and admission["execution_id"] == KEY and admission["mode"] == "science"
+          and admission["scientific_execution_admitted"] is True
+          and admission["source_freeze_sha256"] == cfg["source_freeze_sha256"]
+          and admission["source_review_sha256"] == hashlib.sha256(inputs["FINAL_SOURCE_REVIEW.json"]).hexdigest()
+          and admission["runtime_expected_sha256"] == hashlib.sha256(inputs["RUNTIME_EXPECTED.json"]).hexdigest()
+          and admission["entry_source_sha256"] == cfg["entry_source_sha256"], "ROOT_ONLY_ADMISSION")
+-    need(review["schema"] == "hepta.same12.final-source-review.v5"
++    need(review["schema"] == "hepta.guard-relax22.final-source-review.v2"
+          and review["review_pass"] is True
+          and review["source_freeze_sha256"] == cfg["source_freeze_sha256"]
+          and review["entry_source_sha256"] == cfg["entry_source_sha256"], "FINAL_REVIEW_BINDING")
+-    need(runtime["schema"] == "hepta.same12.runtime-expected.v5"
++    need(runtime["schema"] == "hepta.guard-relax22.runtime-expected.v2"
+          and runtime["qualified_by_root"] is True, "ROOT_RUNTIME_QUALIFICATION")
+     need(type(cfg["external_owner"]) is dict
+          and cfg["external_owner"]["kind"] == "ROOT_REVIEWED_LOCAL_TIMEOUT"
+@@ -209,7 +209,7 @@
+     need(hashlib.sha256(metadata_raw).hexdigest() == admission["metadata_result_sha256"],
+          "ACTUAL_METADATA_RESULT_PIN")
+     metadata = loads(metadata_raw)
+-    need(metadata["schema"] == "hepta.same12.metadata-result.v5"
++    need(metadata["schema"] == "hepta.guard-relax22.metadata-result.v2"
+          and metadata["execution_id"] == KEY and metadata["metadata_pass"] is True
+          and metadata["source_freeze"] == digest(freeze_raw)
+          and metadata["runtime"]["stable_identity"] == runtime["stable_identity"]
+@@ -255,9 +255,9 @@
+     def __init__(self, package, freeze, observations):
+         self.package, self.freeze, self.observations = Path(package), freeze, observations
+     def locate(self, name):
+-        if name == "same12pkg": return "source/__init__.py", True
+-        if not name.startswith("same12pkg."): return None
+-        tail = name[len("same12pkg."):].replace(".", "/")
++        if name == "guard_relax22pkg": return "source/__init__.py", True
++        if not name.startswith("guard_relax22pkg."): return None
++        tail = name[len("guard_relax22pkg."):].replace(".", "/")
+         direct = "source/"+tail+".py"
+         nested = "source/"+tail+"/__init__.py"
+         if direct in self.freeze["files"]: return direct, False
+--- basis_controller/entry.py.txt
++++ source/entry.py
+@@ -24,7 +24,7 @@
+     finally:
+         os.close(fd)
+     if hashlib.sha256(raw).hexdigest() != expected: raise ValueError("CONTROL_PIN")
+-    module = types.ModuleType("same12_control")
++    module = types.ModuleType("guard_relax22_control")
+     module.__file__ = str(path); sys.modules[module.__name__] = module
+     exec(compile(raw, str(path), "exec"), module.__dict__)
+     return module
+@@ -53,12 +53,12 @@
+     out = package/"metadata_once"
+     C.need(not out.exists(), "METADATA_ONCE_NAMESPACE")
+     out.mkdir(mode=0o700); C.fsync_dir(package)
+-    C.create(out/"INTENT.json", C.json_bytes({"schema":"hepta.same12.metadata-intent.v5",
++    C.create(out/"INTENT.json", C.json_bytes({"schema":"hepta.guard-relax22.metadata-intent.v2",
+         "execution_id":C.KEY, "source_freeze":C.digest(freeze_raw),
+         "target_imports":0, "target_function_calls":0, "automatic_retry":False}))
+     try:
+         source_before = C.source_check(package, freeze)
+-        runtime = module(C, package, freeze, "same12_runtime_probe", "source/runtime_probe.py")
++        runtime = module(C, package, freeze, "guard_relax22_runtime_probe", "source/runtime_probe.py")
+         before = runtime.observations(C, package)
+         C.create(out/"RUNTIME_BEFORE.private.json", C.json_bytes(before))
+         C.need(not before["unfrozen_file_origins"] and not before["unfrozen_dynamic_modules"],
+@@ -70,14 +70,14 @@
+         source_after = C.source_check(package, freeze, verify=False)
+         C.create(out/"SOURCE_AFTER.private.json", C.json_bytes(source_after))
+         C.need(before == after and source_before == source_after
+-               and not any(n == "same12pkg" or n.startswith("same12pkg.") for n in sys.modules),
++               and not any(n == "guard_relax22pkg" or n.startswith("guard_relax22pkg.") for n in sys.modules),
+                "METADATA_STABLE_NO_TASK_IMPORT")
+-        expected = {"schema":"hepta.same12.runtime-expected.v5", "qualified_by_root":False,
++        expected = {"schema":"hepta.guard-relax22.runtime-expected.v2", "qualified_by_root":False,
+                     "stable_identity":before["stable_identity"],
+                     "observed_file_manifest":before["observed_file_manifest"],
+                     "full_runtime_image_identity_claimed":False}
+         C.create(out/"RUNTIME_EXPECTED.template.json", C.json_bytes(expected))
+-        result = {"schema":"hepta.same12.metadata-result.v5", "execution_id":C.KEY,
++        result = {"schema":"hepta.guard-relax22.metadata-result.v2", "execution_id":C.KEY,
+                   "metadata_pass":True, "source_freeze":C.digest(freeze_raw),
+                   "source_files":source_before, "runtime":before,
+                   "runtime_expected_template":C.digest(C.read(out/"RUNTIME_EXPECTED.template.json")),
+@@ -121,7 +121,7 @@
+         C.need(args.config_sha is None, "METADATA_NO_SCIENCE_CONFIG")
+         return metadata(C, package, freeze_raw, freeze)
+     C.need(type(args.config_sha) is str and len(args.config_sha) == 64, "ROOT_BOUND_CONFIG_SHA")
+-    owner = module(C, package, freeze, "same12_owner", "source/run_owner.py")
++    owner = module(C, package, freeze, "guard_relax22_owner", "source/run_owner.py")
+     return owner.run(C, package, args.config_sha)
+ 
+ if __name__ == "__main__":
+--- basis_controller/run_owner.py.txt
++++ source/run_owner.py
+@@ -63,7 +63,7 @@
+ def load_packager(C, package, freeze):
+     path = "source/archive_parts.py"
+     raw = C.read(package/path, freeze["files"][path])
+-    module = types.ModuleType("same12_packager")
++    module = types.ModuleType("guard_relax22_packager")
+     module.__file__ = str(package/path)
+     sys.modules[module.__name__] = module
+     exec(compile(raw, module.__file__, "exec"), module.__dict__)
+@@ -117,7 +117,7 @@
+         env["PYTHONDONTWRITEBYTECODE"] = "1"
+         env["PYTHONHASHSEED"] = "0"
+         C.create(control_out/"OWNER_INTENT.private.json", C.json_bytes({
+-            "schema": "hepta.same12.owner-intent.v5", "execution_id": C.KEY,
++            "schema": "hepta.guard-relax22.owner-intent.v2", "execution_id": C.KEY,
+             "config_sha256": config_sha, "source_freeze_sha256": cfg["source_freeze_sha256"],
+             "resources": C.RESOURCE, "worker_command": command,
+             "one_worker_submission": True, "automatic_retry": False,
+@@ -179,7 +179,7 @@
+     success_candidate = bool(code == 0 and REAPED and not timed_out and log_ok and failure is None
+         and worker_terminal is not None and worker_terminal.get("status") == "SUCCEEDED"
+         and worker_terminal.get("post_identity_pass") is True and post_ok)
+-    summary = {"schema": "hepta.same12.owner-terminal.v5", "execution_id": C.KEY,
++    summary = {"schema": "hepta.guard-relax22.owner-terminal.v2", "execution_id": C.KEY,
+         "worker_exit_code": code, "worker_reaped": REAPED, "first_exit_observation": observation,
+         "worker_timeout": timed_out, "post_reap_logs_within_cap": log_ok, "failure": failure,
+         "scientific_result_candidate_success": success_candidate,
+@@ -193,7 +193,7 @@
+     C.create(control_out/"OWNER_TERMINAL.private.json", C.json_bytes(summary))
+     manifest = C.tree_inventory(out)
+     C.create(out/"EVIDENCE_MANIFEST.private.json", C.json_bytes({
+-        "schema": "hepta.same12.evidence-manifest.v5", **manifest,
++        "schema": "hepta.guard-relax22.evidence-manifest.v2", **manifest,
+         "self_exclusion": "EVIDENCE_MANIFEST.private.json only",
+         "includes_owner_and_worker_terminals": True}))
+     final_tree = C.tree_inventory(out)  # includes manifest size and count
+@@ -202,7 +202,7 @@
+     delivered = packager.package(C, out, package, cfg, cfg["artifact_root"], summary)
+     elapsed = time.monotonic()-STARTED
+     success = success_candidate and elapsed < C.RESOURCE["owner_success_seconds"] and delivered["complete"]
+-    report = {"schema": "hepta.same12.external-owner-observation.v5", "execution_id": C.KEY,
++    report = {"schema": "hepta.guard-relax22.external-owner-observation.v2", "execution_id": C.KEY,
+         "owner_success": success, "intended_exit_code": 0 if success else 1,
+         "elapsed_after_artifact_fsync_seconds": elapsed, "worker_reaped": REAPED,
+         "worker_exit_code": code, "run_tree": {k: final_tree[k] for k in ("bytes","files")},
+--- basis_controller/run_worker.py.txt
++++ source/run_worker.py
+@@ -25,7 +25,7 @@
+     finally:
+         os.close(fd)
+     if hashlib.sha256(raw).hexdigest() != expected: raise ValueError("CONTROL_PIN")
+-    module = types.ModuleType("same12_control")
++    module = types.ModuleType("guard_relax22_control")
+     module.__file__ = str(path); sys.modules[module.__name__] = module
+     exec(compile(raw, str(path), "exec"), module.__dict__)
+     return module
+@@ -104,12 +104,12 @@
+                               262144)
+         C.read(__file__, freeze["files"]["source/run_worker.py"])
+         C.create(control_out/"WORKER_INTENT.private.json", C.json_bytes({
+-            "schema": "hepta.same12.worker-intent.v5", "execution_id": C.KEY,
++            "schema": "hepta.guard-relax22.worker-intent.v2", "execution_id": C.KEY,
+             "configuration_sha256": args.config_sha, "pid": os.getpid(),
+             "source_freeze_sha256": cfg["source_freeze_sha256"],
+             "root_admission": C.digest(inputs["ROOT_ADMISSION.json"]),
+             "worker_start_monotonic": started, "input_bytes_hashed_before_task_import": True}))
+-        R = load_module(C, package, freeze, "same12_runtime_probe", "source/runtime_probe.py")
++        R = load_module(C, package, freeze, "guard_relax22_runtime_probe", "source/runtime_probe.py")
+         runtime_before = R.capture(C, runtime, package, check_identity=False)
+         C.create(control_out/"RUNTIME_BEFORE.private.json", C.json_bytes(runtime_before))
+         C.need(runtime_before["files_equal"] and runtime_before["identity_equal"]
+@@ -119,15 +119,17 @@
+         forbid_extra_work(out)
+         loader = C.TaskLoader(package, freeze, imports)
+         sys.meta_path.insert(0, loader)
+-        a_module = importlib.import_module("same12pkg.rational")
++        a_module = importlib.import_module("guard_relax22pkg.rational")
+         evidence = C.Evidence(science_out, a_module.wire)
+-        science = importlib.import_module("same12pkg.science")
++        science = importlib.import_module("guard_relax22pkg.science")
+         result = science.run(inputs["ORIGINAL_STAGE_A.zip"],
+                              started+C.RESOURCE["worker_work_seconds"],
+                              evidence, counters)
+         C.need(time.monotonic() < started+C.RESOURCE["worker_work_seconds"], "WORKER_WORK_TIME_GATE")
+         evidence.save("RESULT.private.json", result)
+-        C.need(result["both_fixed_arms_resolved"] is True, "TWO_FIXED_ARM_RESOLUTION")
++        C.need(result["all_three_optimizer_paths_completed"] is True
++               and result["comparison_status"] == "COMPLETED_TRAIN_ONLY",
++               "ALL_THREE_PREDECLARED_ARMS_COMPLETED")
+         status = "SUCCEEDED"
+     except Exception as exc:
+         error = {"type": type(exc).__name__, "message": str(exc)[:4096],
+@@ -180,7 +182,7 @@
+                     pass
+         else:
+             status = "FAILED"
+-        terminal = {"schema": "hepta.same12.worker-terminal.v5", "execution_id": C.KEY,
++        terminal = {"schema": "hepta.guard-relax22.worker-terminal.v2", "execution_id": C.KEY,
+             "status": status, "intended_exit_code": 0 if status == "SUCCEEDED" and post_ok else 1,
+             "counts": dict(counters), "task_imports": imports, "post_identity_pass": post_ok,
+             "evidence": evidence_summary, "elapsed_before_terminal_seconds": time.monotonic()-started,
+--- basis_controller/runtime_probe.py.txt
++++ source/runtime_probe.py
+@@ -8,8 +8,8 @@
+ import sys
+ import threading
+ 
+-EXCLUDED_TASK_MODULES = {"__main__", "same12_control", "same12_runtime_probe",
+-                        "same12_owner", "same12_packager", "same12_entry"}
++EXCLUDED_TASK_MODULES = {"__main__", "guard_relax22_control", "guard_relax22_runtime_probe",
++                        "guard_relax22_owner", "guard_relax22_packager", "guard_relax22_entry"}
+ PRELOAD = ("argparse", "ast", "collections", "decimal", "encodings.cp437", "fractions",
+            "gzip", "hashlib", "importlib.abc", "importlib.util", "io", "json", "math",
+            "pathlib", "resource", "signal", "stat", "struct", "subprocess", "threading",
+@@ -88,7 +88,7 @@
+     files, origins, builtins, unknown = set(), {}, [], []
+     typing_aliases = None
+     for name, module in sorted(tuple(sys.modules.items())):
+-        if name in EXCLUDED_TASK_MODULES or name == "same12pkg" or name.startswith("same12pkg."):
++        if name in EXCLUDED_TASK_MODULES or name == "guard_relax22pkg" or name.startswith("guard_relax22pkg."):
+             continue
+         if name in TYPING_ALIAS_NAMES:
+             if typing_aliases is None:
+@@ -160,7 +160,7 @@
+             "runtime_files":len(manifest), "runtime_total_bytes":total,
+             "unfrozen_file_origins":unknown, "unfrozen_dynamic_modules":forbidden,
+             "excluded_task_modules":sorted(EXCLUDED_TASK_MODULES),
+-            "excluded_same12pkg_sources_checked_by_source_freeze":True,
++            "excluded_guard_relax22pkg_sources_checked_by_source_freeze":True,
+             "full_runtime_image_identity_claimed":False}
+ 
+ def capture(C, expected, package, check_identity=False):
+--- basis_controller/archive_parts.py.txt
++++ source/archive_parts.py
+@@ -4,8 +4,8 @@
+ import stat
+ import zipfile
+ 
+-PART_NAMES = tuple("Same12_PART_%02d.private.zip" % i for i in range(8))
+-SUMMARY_NAME = "SAME12_SUMMARY.private.json"
++PART_NAMES = tuple("GuardRelax22_PART_%02d.private.zip" % i for i in range(8))
++SUMMARY_NAME = "GUARD_RELAX22_SUMMARY.private.json"
+ CHUNK = 262144
+ PART_BOUND = 3932160
+ 
+@@ -21,6 +21,9 @@
+     run_root, package_root, artifact_root = map(Path, (run_root, package_root, artifact_root))
+     inventory = C.tree_inventory(run_root)
+     sources = [("run/"+name, run_root/name) for name in sorted(inventory["members"])]
++    metadata_root=package_root/"metadata_once"
++    metadata_inventory=C.tree_inventory(metadata_root,byte_limit=4<<20,file_limit=16)
++    sources += [("metadata/"+name,metadata_root/name) for name in sorted(metadata_inventory["members"])]
+     sources += [("private_inputs/"+name, Path(cfg["private_input_root"])/name) for name in C.INPUT_NAMES]
+     sources += [("control/EXECUTION_CONFIG.json", package_root/"EXECUTION_CONFIG.json"),
+                 ("control/SOURCE_FREEZE.json", package_root/"SOURCE_FREEZE.json"),
+@@ -35,8 +38,10 @@
+         total += len(raw)
+         C.need(total <= C.RESOURCE["bundle_source_bytes"], "BUNDLE_SOURCE_BYTES")
+         expected = inventory["members"].get(name[len("run/"):]) if name.startswith("run/") else None
++        if name.startswith("metadata/"):
++            expected=metadata_inventory["members"][name[len("metadata/"):]]
+         if expected is not None:
+-            C.need(C.digest(raw) == expected, "RUN_BYTES_STABLE_FOR_PACKAGING")
++            C.need(C.digest(raw) == expected, "RUN_AND_METADATA_BYTES_STABLE_FOR_PACKAGING")
+         original[name] = {**C.digest(raw), "chunks": []}
+         for offset in range(0, len(raw), CHUNK):
+             sequence += 1
+@@ -74,11 +79,12 @@
+             C.need(chunk["offset"] == position, "CONTIGUOUS_ORIGINAL_REASSEMBLY")
+             position += chunk["bytes"]
+         C.need(position == descriptor["bytes"], "COMPLETE_ORIGINAL_REASSEMBLY_LENGTH")
+-    summary = {"schema": "hepta.same12.private-delivery.v5", "execution_id": C.KEY,
++    summary = {"schema": "hepta.guard-relax22.private-delivery.v2", "execution_id": C.KEY,
+         "owner_summary": owner_summary, "originals": original, "parts": parts,
+         "original_files": len(original), "original_bytes": total, "fragment_count": len(fragments),
+         "all_original_bytes_packaged": True,
+         "source_package_private_input_contains_full_frozen_source": True,
++        "original_metadata_files_included":metadata_inventory["files"],
+         "numerical_recalculation_performed_by_packager": False,
+         "root_external_exit_remains_authoritative": True,
+         "hard_kill_before_this_summary_may_leave_only_durable_prefix_parts": True}
+--- basis_controller/prepare_local.py.txt
++++ source/prepare_local.py
+@@ -12,7 +12,7 @@
+     raw = Path(path).read_bytes()
+     if len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != sha:
+         raise ValueError("CONTROL_SOURCE_PIN")
+-    module = types.ModuleType("same12_control"); module.__file__ = str(path)
++    module = types.ModuleType("guard_relax22_control"); module.__file__ = str(path)
+     sys.modules[module.__name__] = module
+     exec(compile(raw, str(path), "exec"), module.__dict__)
+     return module
+@@ -59,7 +59,7 @@
+     for name in C.INPUT_NAMES:
+         descriptors[name] = C.create(root/name, raw[name])
+     entry = freeze["files"]["source/entry.py"]
+-    config = {"schema":"hepta.same12.execution-config.v5", "execution_id":C.KEY,
++    config = {"schema":"hepta.guard-relax22.execution-config.v2", "execution_id":C.KEY,
+               "automatic_retry":False, "resources":C.RESOURCE,
+               "private_input_root":str(root), "inputs":descriptors,
+               "source_freeze_sha256":args.freeze_sha, "entry_path":str(package/"source/entry.py"),
+@@ -71,7 +71,7 @@
+     desc = C.create(package/"EXECUTION_CONFIG.json", cfg_raw)
+     C.bind(package, desc["sha256"])
+     C.fsync_dir(package)
+-    print(C.json_bytes({"schema":"hepta.same12.preparation.v5",
++    print(C.json_bytes({"schema":"hepta.guard-relax22.preparation.v2",
+         "execution_id":C.KEY, "config":desc, "inputs":descriptors,
+         "target_imports":0, "target_calls":0, "science_launched":False,
+         "root_execution_required":True}).decode("ascii"),end="",flush=True)

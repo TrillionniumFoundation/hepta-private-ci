@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.train30.decision-cell-preregistration.v2",
+  "execution_id": "wsp-bd719729-train30-original379-decision-cells-v1",
+  "stage": "SOURCE_ONLY_EXECUTABLE_OWNER_PRESENT_NOT_ADMITTED",
+  "scientific_execution_admitted": false,
+  "question": "Can all 30 original unprotected TRAIN rows have positive signed margin under the unchanged original 379-row/12-parameter domain?",
+  "input": {
+    "only_archive": {
+      "bytes": 748086,
+      "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+    },
+    "existing_TRAIN_rows": 384,
+    "protected_rows": 354,
+    "unprotected_rows": 30,
+    "no_exposed_input": true,
+    "new_labels": 0
+  },
+  "frozen_domain": {
+    "dimension": 12,
+    "old_physical_F32_words_fixed": 48,
+    "protection_anchor": "hcsn_nonnegative_residual",
+    "budget_anchor": "original zero-posterior parent",
+    "budget": 4,
+    "nonnegative_rows": 12,
+    "parent_budget_rows": 1,
+    "original_protection_rows": 354,
+    "finite_halfword_hull_rows": 12,
+    "total": 379,
+    "remove_or_relax_protections": false
+  },
+  "fixed_sample_bound": {
+    "protected_correct": 332,
+    "protected_wrong": 22,
+    "total_correct_upper_bound": 362,
+    "current_selected_correct": 348,
+    "additional_possible_repairs_upper_bound": 14,
+    "requires_actual_protected_actions": true,
+    "attainability_proved": false,
+    "NDU_bound": false
+  },
+  "planned_models": [
+    "IDEAL",
+    "SUFFICIENT_FP64_CONDITIONAL",
+    "NECESSARY_FP64_CONDITIONAL"
+  ],
+  "criterion": {
+    "primary": "IDEAL exact optimum, verified strict-positive feasible point or exact dual bound; preserve zero boundary.",
+    "conditional_secondary": "SUFFICIENT is an inner model, NECESSARY an outer model; SUFFICIENT infeasibility does not establish actual unreachability.",
+    "actual_exclusion": "Always null here: backend error and F32 realizability are unqualified.",
+    "zero_action": "+1 iff actual score>0; else -1.",
+    "conflict_support": "Positive dual support with original row name/id/role; not minimal or maximum-subset."
+  },
+  "method": {
+    "proposer": "pure-stdlib exact-rational active-set max-last-coordinate",
+    "invocations_cap": 3,
+    "iterations_each": 128,
+    "total_iterations_cap": 384,
+    "linear_system_dimension_cap": 13,
+    "cycle_policy": "INCOMPLETE",
+    "initial_point": "original feasible a0; delta=min new margins at a0 minus 1",
+    "independent_check": "409 primal slacks, all multipliers missing=0, stationarity, complementarity, exact primal/dual equality",
+    "independent_checks_cap": 3,
+    "restarts": 0,
+    "tolerance": 0,
+    "external_optimizer_calls": 0
+  },
+  "resource_proposal": {
+    "single_CPU": true,
+    "nice": 15,
+    "address_space_bytes": 536870912,
+    "CPU_soft_seconds": 40,
+    "CPU_hard_seconds": 42,
+    "global_work_seconds": 50,
+    "setup_seconds": 5,
+    "each_LP_seconds": 12,
+    "each_checker_seconds": 3,
+    "outer_success_exit_gate_seconds": 60,
+    "outer_cleanup_max_seconds": 2,
+    "per_file_bytes": 4194304,
+    "total_evidence_bytes": 16777216,
+    "rational_input_bits": 32768,
+    "rational_work_bits": 1048576
+  },
+  "execution_gaps": [
+    "Root must bind actual paths, fresh metadata outer success, exact runtime, independent source review and an explicit science admission; templates remain false.",
+    "Actual binary64 backend, F32 realization and NDU remain unqualified."
+  ],
+  "scope": {
+    "physical_candidates": 0,
+    "C_score": 0,
+    "model_encoder_filter": 0,
+    "training": 0,
+    "RNG": 0,
+    "production": 0,
+    "maximum_subset_search": 0,
+    "irreducible_conflict_search": 0,
+    "full_trajectory_NDU": 0
+  },
+  "failure": "Every attempted/returned LP/check count and durable prefix retained; limits and missing checks are UNKNOWN/INCOMPLETE, not infeasible or inferior.",
+  "prior_core_tree": "06343dc99e8e31d71ea81d643cc7a58bb8f3b28c",
+  "owner": {
+    "entry": "root_outer.py",
+    "child": "run_once.py",
+    "common": "owner_common.py",
+    "metadata_target_imports": 0,
+    "create_only_namespaces": [
+      "metadata_once",
+      "actual_once",
+      "metadata_outer_once",
+      "science_outer_once"
+    ],
+    "worker_CPU_soft_hard": [
+      38,
+      40
+    ],
+    "parent_CPU_soft_hard_after_spawn": [
+      1,
+      2
+    ],
+    "parent_pre_spawn_process_CPU_gate": 1,
+    "successful_combined_CPU_seconds_at_most": 40,
+    "worker_AS_bytes": 469762048,
+    "parent_AS_soft_bytes": 67108864,
+    "parent_AS_hard_before_spawn": 536870912,
+    "parent_AS_hard_after_spawn": 67108864,
+    "work_seconds": 50,
+    "worker_alarm_direct_exit_trigger": 52,
+    "outer_exit_observation_gate": 60,
+    "outer_cleanup_attempt_seconds": 2,
+    "required_external_timeout": 64,
+    "WNOWAIT_killpg_reap": true,
+    "all_three_handled_signals_masked_at_both_critical_sections": true,
+    "final_stdio_cap_each": 1048576,
+    "all_phase_evidence_cap": 16777216,
+    "final_observation_included": true,
+    "AFTER_saved_before_comparison": true,
+    "manifest_self_excluded": true,
+    "raw_directory_primary": true,
+    "automatic_archive_or_Library": false
+  },
+  "counting_clarification": "Original lexical counters keep original names. New construction_counts.existing_TRAIN_labels_used=384 records actual use:354 for protected-correct accounting and30 for truth constraints. Mixed latent values are parsed but unused.",
+  "completion_semantics": "Exit0 denotes bounded procedure/byte-check completion; independently checked feasible INCOMPLETE LP returns remain INCOMPLETE. all_three_exact_optima_verified controls exact-optimum claims. Failures imply neither infeasibility nor inferior quality."
+}

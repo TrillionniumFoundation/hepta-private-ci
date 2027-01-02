@@ -1,0 +1,7 @@
+# ROG typing两常量精确移植
+
+旧cloud pin为118836B/be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c。Root在另一个ROG metadata身份实际观察到TYPING_ALIAS_PINNED_SOURCE拒绝、science0，旧失败保留。
+
+Root完整只读ROG CPython3.12.3 typing.py，得到117428B/c45d935c17234b1d6ae42d2d5499d3e03b4e2548fae0c4fce15477e23502214d，并核_DeprecatedType、io/re注册、MRO及exports。原字Root review blob65b39356c64cd1e3fc07b57c90364f2e34f630b2随history保留。本任务runtime_probe只改两个pin值，其他字节、EXCLUDED_TASK_MODULES与所有alias验证不变；不整份替换另研究的module名单。
+
+这不是任意typing许可、完整runtime资格或科学准入。Root正式port/peer审查、新namespace metadata的源/运行库前后观察与真实外部exit0仍另需取得。不修改sys.modules、不清理环境、不绕过检查。

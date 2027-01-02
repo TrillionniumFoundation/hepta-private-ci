@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.original379.source-import-closure.v1",
+  "execution_allowed_here": false,
+  "python_definition_paths": [
+    "source/reference_original379.py",
+    "source/packet_original379.py",
+    "source/extract_original_basis.py",
+    "source/original/__init__.py",
+    "source/original/input_adapter.py",
+    "source/original/bounded_io.py"
+  ],
+  "local_edges": {
+    "packet_original379": [
+      "reference_original379"
+    ],
+    "extract_original_basis": [
+      "original.input_adapter",
+      "original.bounded_io"
+    ],
+    "original.input_adapter": [
+      "original.bounded_io"
+    ]
+  },
+  "target_dependencies_not_imported": [
+    "numpy",
+    "torch",
+    "hia_agent_service",
+    "scientific model"
+  ],
+  "Node_generation_imports": [
+    "node:fs",
+    "node:path",
+    "node:crypto",
+    "node:vm",
+    "node:os"
+  ],
+  "reference_txt_files": "Not imported or executed",
+  "future_runtime_gate": "Bind the real chosen CPython/Node and stdlib/codecs, including actual ZIP encodings, before mathematical work. Module-import initialization arithmetic and all parsing/byte costs count. Record runtime AFTER before comparison."
+}

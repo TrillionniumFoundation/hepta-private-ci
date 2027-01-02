@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.hia-ndu-bridge.default-selfhost-ci-review.v1",
+  "review_pass": true,
+  "source_eligible": true,
+  "patch_tree": "57b9939ad9720096fe6e625e2f3f1248ac8d4bf7",
+  "patch_diff_blob": "4efc9b4119131eeb8f82c7663284a2af831251e9",
+  "patch_diff_sha256": "e8c97fcf7d569f961c99b10e327df88df9aaf0737a7e764aae2d4372d38066a1",
+  "basis_commit": "a5078eea979cd1de7a67044d495a855c4f8968af",
+  "compiler_lock_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "review_scope": "Full three changed files plus unchanged route, compiler receipt, allocator/Cargo admission and native-child limit sources. Static only.",
+  "source_files": [
+    {
+      "path": ".github/workflows/hia-ndu-bridge.yml",
+      "git_blob": "a3e18c54bfeec622782b62eb93cc3b1cf73cc819",
+      "bytes": 14573,
+      "sha256": "168fca23866ca8a81a4d4aa4b5a33ccaa8ab7a6a9a5ae3e7f6e3771ea690bc17"
+    },
+    {
+      "path": "hia/ndu_bridge_selfhost_custody.py",
+      "git_blob": "15f086a4f7d5a03eb02fdbe95918cb628bde0000",
+      "bytes": 13630,
+      "sha256": "a842a5fa390627bc85b1f3a38e5d0054d69b45e4d8e36ee171aa5657b6b396e9"
+    },
+    {
+      "path": "hia/tests/test_ndu_bridge_selfhost_custody.py",
+      "git_blob": "9f181bdecb9f699a1696eb18c13614e8a9b3267f",
+      "bytes": 12260,
+      "sha256": "ce52261ee476b244dc1dd9369bd7ee5bfe1165c8b288646e338ab675c33a33ca"
+    }
+  ],
+  "mechanical_delta": [
+    {
+      "path": ".github/workflows/hia-ndu-bridge.yml",
+      "hunks": 2,
+      "added_lines": 20,
+      "removed_lines": 32,
+      "patch_applies_exactly": true,
+      "reconstructed_equals_fixed_blob": true
+    },
+    {
+      "path": "hia/ndu_bridge_selfhost_custody.py",
+      "hunks": 1,
+      "added_lines": 234,
+      "removed_lines": 0,
+      "patch_applies_exactly": true,
+      "reconstructed_equals_fixed_blob": true
+    },
+    {
+      "path": "hia/tests/test_ndu_bridge_selfhost_custody.py",
+      "hunks": 1,
+      "added_lines": 224,
+      "removed_lines": 0,
+      "patch_applies_exactly": true,
+      "reconstructed_equals_fixed_blob": true
+    }
+  ],
+  "unchanged_workflow_blocks": {
+    "post_build_through_transport_unchanged": true,
+    "cleanliness_unchanged": true,
+    "header_and_tool_setup_unchanged": true,
+    "job_timeout20_both": true,
+    "test_methods": [
+      "test_valid_metadata_keeps_qualification_false",
+      "test_seed_or_selected_source_route_is_rejected_even_with_rehashed_report",
+      "test_rehashed_different_B2_bytes_do_not_pass_locked_fixed_point",
+      "test_missing_B3_is_rejected",
+      "test_changed_owned_receipt_is_rejected",
+      "test_rehashed_other_compiler_input_cannot_replace_bound_source",
+      "test_omitted_locked_module_is_rejected",
+      "test_changed_profile_helper_is_rejected",
+      "test_snapshot_detects_after_inventory_artifact_change",
+      "test_symlink_inventory_is_rejected_without_reading_target",
+      "test_capture_is_create_only_and_only_reads_git_metadata",
+      "test_duplicate_json_key_is_not_silently_overwritten"
+    ]
+  },
+  "conclusions": [
+    {
+      "id": "DECLARED_ROUTE",
+      "pass": true,
+      "detail": "Fixed build.py has no --native-selfhost flag; that route is the default when --seed-only and selected-source/archive/ELF/layout/receipt arguments are absent. The locked gaussian_pairwise_frame allocator profile rejects every selected route before creating output. Removing incompatible explicit selectors restores the declared native-selfhost plus GNU route without weakening admitted_profile or its seed-only refusal."
+    },
+    {
+      "id": "REAL_BOOTSTRAP",
+      "pass": true,
+      "detail": "Unchanged build creates the Python-assisted B0 seed, executes B1/B2/B3 through the pinned disposable native observer, requires identical generation output SHA and exact lock bootstrap SHA, then compiles each component using B3. The new custody checks all three saved images and generation receipt chain including previous artifact hash, status, exact-int ABI/core return, source unchanged, forbidden-module list, and format. This validates retained evidence, not a new execution."
+    },
+    {
+      "id": "GNU_PROFILE",
+      "pass": true,
+      "detail": "Exact mode strings are native-selfhost,gnu-ar-crsD,gnu-objcopy-f0,gnu-ld-shared. Existing build still inspects objects, requires f0 renaming to preserve .text, validates only calloc/free imports for the owned module, checks relocation identity and archive member bytes, links with defs/noexecstack/relro/now, and writes original canonical receipts. No selector/profile/backend/Cargo source is patched."
+    },
+    {
+      "id": "CPU_LIBRARY_OWNER",
+      "pass": true,
+      "detail": "Workflow20-minute limit and tool setup are byte-identical. Pinned native child retains CPU10/10,AS256MiB,stack8MiB,FSIZE16MiB,NOFILE32,core0 and dumpablefalse; parent invoke retains20s timeout and isolated no-site child. GNU subprocess60s bounds remain. Existing Cargo owner requires target/feature/library path, exact profile/source/build hashes, B1/B2/B3 images, checked object/archive/relocations/receipt, then stages checked bytes. These gates remain outside and after the added custody helper."
+    },
+    {
+      "id": "FAILURE_PROPAGATION",
+      "pass": true,
+      "detail": "New build/custody shell uses set-euo-pipefail with tee; library env is published only after both succeed. No continue-on-error, skip gate, seed-only, fallback, or report-based override is introduced."
+    },
+    {
+      "id": "CUSTODY_BOUNDARY",
+      "pass": true,
+      "detail": "Helper inventories originals, rejects native symlinks, checks saved source/build/link/compiler bytes, uses create-only independent output, fsyncs three custody files through unchanged put, and postchecks source/native inventory. Only two git read commands execute. It explicitly reports captured; selected_source_cli_used=false, native_source_preparation_qualified=false, native_algorithms_executed_by_custody=0, behavioral_qualification_transferred=false, whole_native_delivery_qualified=false."
+    },
+    {
+      "id": "BEHAVIORAL_GATES",
+      "pass": true,
+      "detail": "Actual source/HEAD binding, exact native dependency feature closure, real Rust just/nextest protocol tests, release locked Cargo build, executable identity, typed request/response checks, DENY_ALL and safety_certificate=false, source/artifact after-hashes and clean-worktree check are byte-identical. Custody cannot substitute for these steps."
+    },
+    {
+      "id": "RETENTION",
+      "pass": true,
+      "detail": "Always-upload keeps all original hia-ndu-native/** and hia-ndu-custody/** plus complete matching logs/JSON. Only unused selected-source preparation path is removed. Report explains hashes are not copied binaries; complete source compiler inputs, images, objects, archives and logs remain in native tree."
+    },
+    {
+      "id": "FIXED_METADATA_TESTS",
+      "pass": true,
+      "detail": "All12 test methods were read. Synthetic fixture binaries are never executed. Tests exercise valid metadata with qualification false, four incompatible route changes, B2/B3 mismatch, canonical owned receipt, source/input mismatch, omitted module, helper drift, post-inventory mutation, symlink rejection, create-only/git-only capture and duplicate JSON keys. No test was run by this reviewer."
+    }
+  ],
+  "limitations": [
+    "No CI job, unit test, compiler, Cargo build, native protocol or executable was run during this review; this is source eligibility, not CI success.",
+    "Custody trusts the unchanged producer receipts as saved evidence and does not independently prove compiler correctness, ELF execution, malicious-owner authenticity or whole delivery qualification.",
+    "The added helper checks platform source identities but does not claim to re-run every FD/platform behavioral check; original build/Cargo checks remain required.",
+    "The existing B0 Python assembler/direct backend and GNU boundary are explicit. This patch does not qualify the removed selected-source CLI route or assert an entirely self-hosted toolchain.",
+    "Resource limits apply to their existing scopes:10CPU/256MiB per native disposable child and20-minute workflow, not an invented global1CPU cap for all Cargo/host tools.",
+    "Artifact upload success and custody captured do not establish test success; authoritative workflow job/step conclusions and retained logs remain necessary."
+  ],
+  "blockers": [],
+  "execution_this_review": {
+    "unit_tests": 0,
+    "Python_import_or_AST": 0,
+    "compiler": 0,
+    "Cargo": 0,
+    "SDK": 0,
+    "VM": 0,
+    "native": 0,
+    "H_process": 0,
+    "model_or_science": 0,
+    "git_ref_mutations": 0
+  },
+  "actual_CI_pass": false,
+  "actual_compiler_qualification": false,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.train30.fixed-dual.protocol.v2",
+  "execution_id": "wsp-bd719729-signed25-fixed-dual-reconstruction-v2",
+  "scientific_execution_admitted": false,
+  "new_work": "One exact transposed25 system at the already observed fixed basis, then independent399-row weak-dual verification; no LP or primal solve.",
+  "resources": {
+    "cpu_count": 1,
+    "CPU_soft_seconds": 5,
+    "CPU_hard_seconds": 6,
+    "AS_bytes": 268435456,
+    "science_work_seconds": 20,
+    "alarm_exit_trigger_seconds": 25,
+    "external_timeout_seconds": 30,
+    "external_kill_after_seconds": 1,
+    "H_timeout_seconds": 35,
+    "output_bytes_per_phase": 4194304,
+    "output_files_per_phase": 16,
+    "file_bytes": 2097152,
+    "journal_records": 64,
+    "journal_bytes": 2097152
+  },
+  "runtime_hash_scope": {
+    "files": 256,
+    "each_bytes": 33554432,
+    "total_bytes": 100663296,
+    "readonly_system_hardlinks_allowed": true,
+    "private_files_nlink": 1,
+    "complete_runtime_image_claimed": false,
+    "__main__": "Separate exact owner source before/after check"
+  },
+  "input_bytes": 1643322,
+  "phases": {
+    "stage": "Create-only byte copy, hash, source AST/compile only. No target import. Separate90s stage budget.",
+    "metadata": "New metadata_once, no target import/function; full input bytes hashed without JSON interpretation.",
+    "science": "New actual_once. Root admission binds actual metadata/hash/external exit0 and prior saved-lower feasibility. One fixed transpose system; no second attempt."
+  },
+  "counts": {
+    "linear_systems": 1,
+    "primal_systems": 0,
+    "LP": 0,
+    "basis_search": 0,
+    "original_rows_decoded": 399,
+    "dual_entries_checked": 399,
+    "stationarity_components": 25,
+    "budget_coefficients": 25,
+    "score": 0,
+    "model": 0,
+    "new_labels": 0,
+    "candidates": 0
+  },
+  "failure": "No overwrite or replay. Ordinary error retains create-only FAILURE when resources allow. Alarm/XCPU/TERM directly exit, relying on fsynced journal prefix and true external terminal. Partial write is not a complete logical record.",
+  "finalization": "Runtime AFTER and source/input diff are saved before equality gate. Final inventory includes manifest itself. Internal terminal is pre-finalization; true external exit and final stdout gate determine completion.",
+  "custody": "Root collects all original outputs and outer stdout/stderr/terminal. These remain a new execution; lost old CHECK/EXACT/LOWER are not regenerated.",
+  "scope": {
+    "exact_optimum": false,
+    "F32": false,
+    "actual_backend_qualified": false,
+    "actual_binary64_classification": null,
+    "full_trajectory_NDU": false
+  }
+}

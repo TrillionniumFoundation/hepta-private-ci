@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.pocket-act.backend-bridge-source-pins.v1",
+  "official_candidate_sources": [
+    {
+      "key": "python_gelu",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "ed7efdb2b42618f4359244064c60231db8bb7e00",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/modules/activation.py",
+      "bytes": 61631,
+      "sha256": "ecb5e2cef1419d4bf7222fc7b35a3dffc0e5b1bc979031c95c3f1151d94fc961",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "linear",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "a744da3bcad2ec80fa9fdd64119bcf9b8bff7f4f",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/Linear.cpp",
+      "bytes": 35670,
+      "sha256": "7f3ad42ae384cd694e064a242c1d2fbd415e3bdf9596750769ae3491e7f3438b",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "cpu_blas",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "e06afddd05aa798e385cfbc8ce3b1bd6cd661094",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/CPUBlas.cpp",
+      "bytes": 43984,
+      "sha256": "213a54b8021dd51eeeed61aedac29a449669d4925dbf3017d332ef1b13b2c3e8",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "linear_blas",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "616e6ec60e13d631a054cbf3110dfa63cb81d803",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/LinearAlgebra.cpp",
+      "bytes": 139624,
+      "sha256": "b8e760d27adfc4c46a5a70f13d4929dc467c6d14d59fa6bf46f8e70adb50359e",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "activations_dispatch",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "db11422f2d8375814c940cdf7c2ae93eb05578b1",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/Activation.cpp",
+      "bytes": 28770,
+      "sha256": "2baa509e3c4acb011688bb6bb3fe044950538c3cb2baf6e024efd633a95228bb",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "gelu",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "00c9f4eb253489169649cc98d9afc3a12445a607",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/cpu/Activation.cpp",
+      "bytes": 55981,
+      "sha256": "b18a95d190040a39bb2d0ebad868db25927cee517b0db763d30796e3e6c70f01",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "gelu_helpers",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "613c69e225864eb9ef82c5b8a8b76c95e2168eae",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/cpu/Gelu.h",
+      "bytes": 3104,
+      "sha256": "5fbc9b67e5b711f56a961342ee3398502bbf718de0747fc3f92eea011989142a",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "vec256_float",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "a42a51e567a63c674a606f0b54e23a771589773e",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/cpu/vec/vec256/vec256_float.h",
+      "bytes": 27301,
+      "sha256": "43a73d3f706dcb3fced14df063f8ed5671bd033960c42f0949074873615c659e",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "vec512_float",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "7a9e69b76c85156c6e2c7245c480a1413c2f1342",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/cpu/vec/vec512/vec512_float.h",
+      "bytes": 30118,
+      "sha256": "ae677ba7d7b00f50c8ee0f84fd089012aeb23304c509df24ba12cc01fad97b2f",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    },
+    {
+      "key": "softmax",
+      "repository": "pytorch/pytorch",
+      "ref_read": "v2.9.1",
+      "git_blob": "dac0f3bef25ee8ca0a010873a284f3d96b9d387d",
+      "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/cpu/SoftMaxKernel.cpp",
+      "bytes": 45019,
+      "sha256": "02e456b4461fbd5b22ca6aa8a18a368ebffe5a38b28360d971b16a3bc3c7ca84",
+      "scope": "Complete file bytes retrieved; selected relevant functions statically inspected. Not a pin of the actual Pocket executable."
+    }
+  ],
+  "original_frozen_reference_sources": [
+    {
+      "path": "METHOD_ZH.md",
+      "bytes": 8138,
+      "sha256": "fa86a71f6a051fbc3205a04a28ccc412c6cd9446f5068a26059ae7718d76cc60",
+      "git_blob": "70f02ff0bd4064a761ad34a1dffe3a7b4c8efaa2"
+    },
+    {
+      "path": "source_reference/action.py",
+      "bytes": 14484,
+      "sha256": "57107c7d5ba3eb72dd20ca7985a454f7c70b9c57dcfe417454fa49396edd5674",
+      "git_blob": "46095ffd684a5e00c254448740d967c6a16165ee"
+    },
+    {
+      "path": "source_reference/core.py",
+      "bytes": 28899,
+      "sha256": "afc5f1e77d67d4a84e8c6ff0fcce097726f473c88c2e2f0bfe964e5eb6782456",
+      "git_blob": "fde035935e113373533e2a4c320b7d96068d4fe8"
+    },
+    {
+      "path": "source_reference/model.py",
+      "bytes": 11087,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+      "git_blob": "a4a594f87f530191cb11487a26885a8178fc8845"
+    },
+    {
+      "path": "source_reference/resident.py",
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+      "git_blob": "44d2bc3f597d44162b933adf212d2b0f705e0545"
+    },
+    {
+      "path": "source_reference/rules.py",
+      "bytes": 6672,
+      "sha256": "c7b862cc57a6ce7af3c2dde55fd6aebe38ab844c0711afc175fccc8b94c49820",
+      "git_blob": "bdc3e5e94695306d6fce56323057700d0b18696a"
+    },
+    {
+      "path": "source/act_bounds.py",
+      "bytes": 5395,
+      "sha256": "c75ea936f2e48a1f81614a733000a1b0e8fac84f868d7fb3235ba749c6dfe405",
+      "git_blob": "97946237623c4e3e17668dabe80d28e33633f52f"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 6772,
+      "sha256": "363114113b5b361c2aaae89c48806272d929f164bbea501ab76759b63a636b57",
+      "git_blob": "1db77c3b4000e235adb4be8714d52e44e11b4034"
+    }
+  ],
+  "original_tree": "b4ac2f762717c434d06b6d07a299207f1426a714",
+  "source_review_tree": "d25c3c97f46eb6b8712fc0659eb5c35fd91ad3dd",
+  "actual_Pocket_Torch_or_backend_from_this_document": false,
+  "ROG_environment_is_not_Pocket_capture_environment": true
+}

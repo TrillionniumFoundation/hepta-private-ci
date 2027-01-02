@@ -1,0 +1,1251 @@
+--- history/schur_r1/source/control.py
++++ source/control.py
+@@ -9,8 +9,8 @@
+ import sys
+ import time
+ 
+-KEY = "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1"
+-PERSISTENT_BASE = "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1"
++KEY = "wsp-bd719729-same12-matched-execution-v5-record-flush-r1"
++PERSISTENT_BASE = "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1"
+ PERSISTENT_PACKAGE = PERSISTENT_BASE + "/package"
+ PERSISTENT_INPUT_ROOT = PERSISTENT_BASE + "/private_inputs"
+ PERSISTENT_ARTIFACT_ROOT = PERSISTENT_BASE + "/artifacts"
+@@ -134,7 +134,12 @@
+     finally:
+         os.close(fd)
+ 
+-def create(path, raw, maximum=None):
++def observed_io(observer, kind, operation, *args, **kwargs):
++    if observer is None:
++        return operation(*args, **kwargs)
++    return observer.run_io(kind, operation, *args, **kwargs)
++
++def create(path, raw, maximum=None, observer=None):
+     maximum = RESOURCE["file_bytes"] if maximum is None else maximum
+     need(type(raw) is bytes and len(raw) <= maximum, "CREATE_BOUNDED_BYTES")
+     p = safe_path(path)
+@@ -142,14 +147,15 @@
+     try:
+         view = memoryview(raw)
+         while view:
+-            written = os.write(fd, view)
++            written = observed_io(observer, "named_write", os.write, fd, view)
+             need(written > 0, "WRITE_PROGRESS")
+             view = view[written:]
+-        os.fsync(fd)
++        observed_io(observer, "named_fsync", os.fsync, fd)
+     finally:
+         os.close(fd)
+-    fsync_dir(p.parent)
+-    need(read(p, maximum=maximum) == raw, "EXACT_DURABLE_READBACK")
++    observed_io(observer, "named_dir_fsync", fsync_dir, p.parent)
++    need(observed_io(observer, "named_readback", read, p, maximum=maximum) == raw,
++         "EXACT_DURABLE_READBACK")
+     return digest(raw)
+ 
+ def source_check(package, freeze, verify=True):
+@@ -302,25 +308,35 @@
+         exec(compile(raw, module.__file__, "exec"), module.__dict__)
+ 
+ class Evidence:
+-    def __init__(self, root, encoder):
++    def __init__(self, root, encoder, observer=None):
+         self.root, self.encoder = safe_path(root), encoder
++        self.observer = observer
+         need(self.root.is_dir(), "CREATED_EVIDENCE_DIRECTORY")
+         self.bytes = self.files = self.ordinal = self.chunk = self.journal_bytes = 0
+         self.fd = None
+         self.written = {}
+ 
+     def _reserve(self, extra, new_file=False):
++        need(type(extra) is int and extra >= 0 and type(new_file) is bool,
++             "EXACT_NONNEGATIVE_EVIDENCE_RESERVATION")
+         if self.bytes + extra > RESOURCE["science_total_bytes"]:
+             raise EvidenceLimit("SCIENCE_TOTAL_BYTES")
+         if self.files + int(new_file) > RESOURCE["science_files"]:
+             raise EvidenceLimit("SCIENCE_FILE_COUNT")
+ 
++    def _charge(self, extra, new_file=False):
++        # Charge the full attempted write before open/write. No refunds or retries.
++        # On IO failure these are conservative bounds, not a physical inventory.
++        self._reserve(extra, new_file)
++        self.bytes += extra
++        self.files += int(new_file)
++
+     def save_bytes(self, name, raw):
+         relative(name); need("/" not in name, "FLAT_SCIENCE_MEMBER")
+         need(type(raw) is bytes and len(raw) <= RESOURCE["science_file_bytes"], "SCIENCE_MEMBER_SIZE")
+-        self._reserve(len(raw), True)
+-        result = create(self.root/name, raw, RESOURCE["science_file_bytes"])
+-        self.bytes += len(raw); self.files += 1; self.written[name] = result
++        self._charge(len(raw), True)
++        result = create(self.root/name, raw, RESOURCE["science_file_bytes"], self.observer)
++        self.written[name] = result
+         return result
+ 
+     def save(self, name, value):
+@@ -328,10 +344,16 @@
+ 
+     def _close_journal(self):
+         if self.fd is not None:
+-            os.fsync(self.fd); os.close(self.fd); self.fd = None
+-            fsync_dir(self.root)
++            fd, self.fd = self.fd, None
++            try:
++                observed_io(self.observer, "journal_close_fsync", os.fsync, fd)
++            finally:
++                os.close(fd)
++            observed_io(self.observer, "journal_dir_fsync", fsync_dir, self.root)
+             name = "JOURNAL_%03d.private.jsonl" % self.chunk
+-            self.written[name] = digest(read(self.root/name, maximum=RESOURCE["science_file_bytes"]))
++            self.written[name] = digest(observed_io(
++                self.observer, "journal_readback", read,
++                self.root/name, maximum=RESOURCE["science_file_bytes"]))
+ 
+     def emit(self, kind, payload):
+         if self.ordinal >= RESOURCE["journal_records"]:
+@@ -344,20 +366,25 @@
+         self._reserve(len(raw), new_chunk)
+         if new_chunk:
+             self._close_journal()
++        self._charge(len(raw), new_chunk)
++        if new_chunk:
+             self.chunk += 1; self.journal_bytes = 0
+             name = "JOURNAL_%03d.private.jsonl" % self.chunk
+-            self.fd = os.open(self.root/name, os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600)
+-            self.files += 1
++            self.fd = os.open(
++                self.root/name, os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600)
+         view = memoryview(raw)
+         while view:
+-            n = os.write(self.fd, view); need(n > 0, "JOURNAL_WRITE_PROGRESS"); view = view[n:]
+-        os.fsync(self.fd)
+-        self.ordinal += 1; self.journal_bytes += len(raw); self.bytes += len(raw)
++            n = observed_io(self.observer, "journal_write", os.write, self.fd, view)
++            need(n > 0, "JOURNAL_WRITE_PROGRESS"); view = view[n:]
++        observed_io(self.observer, "journal_fsync", os.fsync, self.fd)
++        self.ordinal += 1; self.journal_bytes += len(raw)
+ 
+     def close(self):
+         self._close_journal()
+         return {"files": self.files, "bytes": self.bytes, "journal_records": self.ordinal,
+-                "members": dict(self.written)}
++                "members": dict(self.written),
++                "byte_file_counts": "PRECHARGED_ATTEMPT_BOUNDS; EXACT_ON_ALL_SUCCESS",
++                "physical_tail_authority": "FINAL_BOUNDED_TREE_INVENTORY"}
+ 
+ def tree_inventory(root, byte_limit=None, file_limit=None):
+     byte_limit = RESOURCE["run_total_bytes"] if byte_limit is None else byte_limit
+--- history/schur_r1/source/evidence_codec.py
++++ source/evidence_codec.py
+@@ -13,13 +13,15 @@
+ MAX_CHECKPOINTS = 18
+ 
+ class DurableTokenEvidence:
+-    def __init__(self, control, root, encoder):
+-        self.C, self.encoder = control, encoder
+-        self.base = control.Evidence(root, self._encode_value)
++    def __init__(self, control, root, encoder, observer=None):
++        self.C, self.encoder, self.metrics = control, encoder, observer
++        self.base = control.Evidence(root, self._encode_value, observer)
+         self.index, self.locations = {}, []
+         self.object_fd = None
+         self.object_chunk = self.object_size = 0
+         self.object_name = None
++        self.object_dirty = False
++        self.fsynced_token_frontier = 0
+         self.checkpoint_ordinal = 0
+         self.previous_checkpoint = None
+         self.checkpointed = set()
+@@ -29,26 +31,52 @@
+             "encoded_bytes","object_records_attempted","object_records_returned",
+             "object_raw_bytes","object_file_bytes","object_read_calls",
+             "object_read_bytes","references_attempted","references_verified",
+-            "reconstructed_logical_records","checkpoint_attempts","checkpoint_returns")}
++            "reconstructed_logical_records","checkpoint_attempts","checkpoint_returns",
++            "object_flush_attempts","object_flush_returns","clean_flush_calls_skipped")}
++
++    def _call(self, kind, operation, *args, **kwargs):
++        return self.C.observed_io(self.metrics, kind, operation, *args, **kwargs)
+ 
+     def _encode_value(self, value):
+-        return self._encode(self.encoder(value))
++        raw = self._call("token_serialize", self.encoder, value)
++        return self._call("token_encode_restore", self._encode, raw)
++
++    def _flush_objects(self):
++        if not self.object_dirty:
++            self.counts["clean_flush_calls_skipped"] += 1
++            return
++        self.C.need(self.object_fd is not None, "DIRTY_OBJECT_FD_PRESENT")
++        self.counts["object_flush_attempts"] += 1
++        self._call("token_fsync", os.fsync, self.object_fd)
++        bound = os.fstat(self.object_fd)
++        self.C.need(bound.st_size == self.object_size and stat.S_ISREG(bound.st_mode)
++                    and bound.st_nlink == 1, "TOKEN_FSYNC_SIZE")
++        if self.locations and self.locations[-1][1] == self.object_name:
++            self.C.need((bound.st_dev,bound.st_ino) == self.locations[-1][-2:],
++                        "TOKEN_FLUSH_FILE_IDENTITY")
++        # Advance only after fsync and the same-file identity/size checks return.
++        self.fsynced_token_frontier = len(self.locations)
++        self.object_dirty = False
++        self.counts["object_flush_returns"] += 1
+ 
+     def _close_objects(self):
+         if self.object_fd is not None:
+-            fd, self.object_fd = self.object_fd, None
++            fd = self.object_fd
+             try:
+-                os.fsync(fd)
++                self._flush_objects()
+             finally:
++                self.object_fd = None
+                 os.close(fd)
+-            self.C.fsync_dir(self.base.root)
+-            raw = self.C.read(self.base.root/self.object_name,
+-                              maximum=self.C.RESOURCE["science_file_bytes"])
++            self._call("token_dir_fsync", self.C.fsync_dir, self.base.root)
++            raw = self._call("token_close_readback", self.C.read,
++                            self.base.root/self.object_name,
++                            maximum=self.C.RESOURCE["science_file_bytes"])
+             self.base.written[self.object_name] = self.C.digest(raw)
+ 
+     def _read_object(self, ordinal):
+-        self.C.need(type(ordinal) is int and 0 <= ordinal < len(self.locations),
+-                    "TOKEN_EXISTING_ORDINAL")
++        self.C.need(type(ordinal) is int
++                    and 0 <= ordinal < self.fsynced_token_frontier <= len(self.locations),
++                    "TOKEN_PREVIOUSLY_FSYNCED_ORDINAL")
+         location = self.locations[ordinal]
+         identity, name, offset, size, record_sha, dev, ino = location
+         path = self.base.root/name
+@@ -87,34 +115,35 @@
+         self.C.need(len(self.locations) < D.MAX_TOKENS, "TOKEN_UNIQUE_COUNT_CAP")
+         ordinal = len(self.locations)
+         self.counts["object_records_attempted"] += 1
+-        record = self.C.json_bytes({"id":ordinal,"raw_ascii":token.decode("ascii"),
+-                                   "sha256":digest,"bytes":len(token)})
++        record = self._call("token_serialize", self.C.json_bytes,
++                            {"id":ordinal,"raw_ascii":token.decode("ascii"),
++                             "sha256":digest,"bytes":len(token)})
+         self.C.need(len(record) <= self.C.RESOURCE["science_file_bytes"],
+                     "TOKEN_RECORD_PHYSICAL_CAP")
+         new_chunk = self.object_fd is None or self.object_size+len(record) > CHUNK_TARGET
+         self.base._reserve(len(record), new_chunk)
+         if new_chunk:
+             self._close_objects()
++        self.base._charge(len(record), new_chunk)
++        if new_chunk:
+             self.object_chunk += 1
+             self.object_name = "TOKENS_%03d.private.jsonl" % self.object_chunk
+             self.object_size = 0
+             self.object_fd = os.open(self.base.root/self.object_name,
+                 os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+-            self.base.files += 1
+-            self.C.fsync_dir(self.base.root)
++            self._call("token_dir_fsync", self.C.fsync_dir, self.base.root)
+         offset = self.object_size
+         view = memoryview(record)
++        self.object_dirty = True
+         while view:
+-            count = os.write(self.object_fd, view)
++            count = self._call("token_write", os.write, self.object_fd, view)
+             self.C.need(count > 0, "TOKEN_WRITE_PROGRESS")
+             view = view[count:]
+             self.object_size += count
+-            self.base.bytes += count
+             self.counts["object_file_bytes"] += count
+-        os.fsync(self.object_fd)
+         bound = os.fstat(self.object_fd)
+         self.C.need(bound.st_size == self.object_size and stat.S_ISREG(bound.st_mode)
+-                    and bound.st_nlink == 1, "TOKEN_FSYNC_SIZE")
++                    and bound.st_nlink == 1, "TOKEN_STAGED_RECORD_SIZE")
+         self.locations.append((ordinal,self.object_name,offset,len(record),
+             hashlib.sha256(record).hexdigest(),bound.st_dev,bound.st_ino))
+         self.index[digest] = ordinal
+@@ -128,6 +157,9 @@
+         self.C.need(not self.closed and type(raw) is bytes
+                     and len(raw) <= self.C.RESOURCE["science_file_bytes"],
+                     "TOKEN_LOGICAL_RECORD_CAP")
++        self.C.need(not self.object_dirty
++                    and self.fsynced_token_frontier == len(self.locations),
++                    "NO_UNFLUSHED_PREVIOUS_LOGICAL_CALL")
+         self.counts["logical_encodes_attempted"] += 1
+         value = D.parse(raw)
+         self.C.need(D.canonical(value) == raw, "TOKEN_ORIGINAL_CANONICAL_BYTES")
+@@ -155,6 +187,11 @@
+                 "logical_sha256":hashlib.sha256(raw).hexdigest(),"segments":segments})
+             self.C.need(len(packed) <= self.C.RESOURCE["science_file_bytes"],
+                         "TOKEN_ENVELOPE_PHYSICAL_CAP")
++            # All newly staged objects for this one canonical record are durable
++            # before its first reference read. Rollover closes flushed prior files.
++            self._flush_objects()
++            self.C.need(self.fsynced_token_frontier == len(self.locations),
++                        "COMPLETE_RECORD_TOKEN_FSYNC_BARRIER")
+             next_reference = 0
+             def get_object(ordinal):
+                 nonlocal next_reference
+@@ -162,7 +199,7 @@
+                 self.C.need(next_reference < len(expected)
+                             and ordinal == expected[next_reference][0],
+                             "TOKEN_EXACT_REFERENCE_ORDER")
+-                token = self._read_object(ordinal)
++                token = self._call("token_reference_read", self._read_object, ordinal)
+                 self.C.need(token == expected[next_reference][1],
+                             "TOKEN_REFERENCE_EXACT_SAME_BYTES")
+                 next_reference += 1
+@@ -178,15 +215,16 @@
+         return packed
+ 
+     def save_bytes(self, name, raw):
+-        self.C.need(not self.closed and not name.startswith(("TOKENS_","CHECKPOINT_")),
++        self.C.need(not self.closed and not name.startswith(("TOKENS_","CHECKPOINT_","PERFORMANCE_")),
+                     "TOKEN_RESERVED_MEMBER_PREFIX")
+         return self.base.save_bytes(name,raw)
+ 
+     def save(self, name, value):
+-        self.C.need(not self.closed and not name.startswith(("TOKENS_","CHECKPOINT_")),
++        self.C.need(not self.closed and not name.startswith(("TOKENS_","CHECKPOINT_","PERFORMANCE_")),
+                     "TOKEN_RESERVED_MEMBER_PREFIX")
+-        raw = self.encoder(value)
+-        packed = self._encode(raw,preserve_raw=(name == "RESULT.private.json"))
++        raw = self._call("token_serialize", self.encoder, value)
++        packed = self._call("token_encode_restore", self._encode, raw,
++                            preserve_raw=(name == "RESULT.private.json"))
+         result = self.base.save_bytes(name,packed)
+         match = re.fullmatch(r"BP_PROJECTION_([0-9]{3})\.private\.json",name)
+         if match is not None:
+@@ -207,6 +245,11 @@
+             self._close_objects()
+         finally:
+             self.base._close_journal()
++        if self.metrics is not None:
++            performance_raw = self.C.json_bytes(self.metrics.snapshot())
++            self.C.need(len(performance_raw) <= 65536, "PERFORMANCE_SNAPSHOT_CAP")
++            self.base.save_bytes("PERFORMANCE_%03d.private.json" %
++                                 (self.checkpoint_ordinal+1), performance_raw)
+         members = {name:descriptor for name,descriptor in self.base.written.items()
+                    if name not in self.checkpointed}
+         self.checkpoint_ordinal += 1
+@@ -216,6 +259,8 @@
+              "after_projection_step":step,"previous":self.previous_checkpoint,
+              "immutable_closed_members":members,
+              "logical_objects_created":len(self.locations),
++             "logical_objects_fsynced":self.fsynced_token_frontier,
++             "unflushed_token_references_permitted":False,
+              "journal_records_fsynced":self.base.ordinal,
+              "library_upload_performed_by_worker":False,
+              "not_an_authoritative_success_terminal":True})
+@@ -236,6 +281,11 @@
+             "minimum_token_bytes":D.MIN_TOKEN_BYTES,"maximum_unique_tokens":D.MAX_TOKENS,
+             "object_chunk_target_bytes":CHUNK_TARGET,
+             "unique_tokens":len(self.locations),"counts":dict(self.counts),
++            "token_fsync_policy":"ONE_DIRTY_FLUSH_PER_LOGICAL_RECORD_AND_ROLLOVER",
++            "fsynced_token_frontier":self.fsynced_token_frontier,
++            "object_records_returned_mean_complete_staged_records":True,
++            "every_completed_logical_call_passed_fsync_frontier":True,
++            "performance_snapshots_charged_to_same_science_limits":True,
+             "counts_cover_successful_calls_and_recorded_prefixes":True,
+             "object_read_bytes_scope":"per-reference record reads, excludes close/final inventories",
+             "all_completed_envelopes_reconstructed_before_write":True,
+--- history/schur_r1/source/bp_phase.py
++++ source/bp_phase.py
+@@ -11,6 +11,7 @@
+ from .reverse_graph import Graph, supervised_graph
+ import math
+ import struct
++from .phase_metrics import phase
+ 
+ STEPS = 128
+ DIAGNOSTICS = (1, 8, 32, 128)
+@@ -52,80 +53,87 @@
+         a.mark("BP_error_components_completed", cap=1536)
+     return tuple(errors)
+ 
+-def run(problem, a, emit, save, *, warm_working=False, schur_projection=False):
++def run(problem, a, emit, save, *, warm_working=False, schur_projection=False, metrics=None):
+     need(type(warm_working) is bool and type(schur_projection) is bool,
+          "EXPLICIT_PROJECTION_MODE_BOOLS")
+     need(not schur_projection or warm_working, "SCHUR_FIXED_WITH_STRICT_WARM")
+     if warm_working:
+         W.begin(a, emit)
+     warm_seed = None
+-    all_exact = tuple(v for row in problem["X"] for v in row) + problem["b"] + problem["d"] + problem["y"] + problem["a0"] + (problem["lambda"],)
+-    need(len(all_exact) == 5401, "ALL_FIXED_BP_F64_VIEWS")
+-    values, bits = [], []
+-    max_error = Q()
+-    for exact in all_exact:
+-        value, word, decoded = view(exact, a, "BP_constant_F64_views")
+-        values.append(value); bits.append(word)
+-        error = abs(a.sub(decoded, exact))
+-        max_error = max(max_error, error)
+-    X = tuple(tuple(values[12*i:12*(i+1)]) for i in range(384))
+-    b, d, y, center = tuple(values[4608:4992]), tuple(values[4992:5004]), tuple(values[5004:5388]), tuple(values[5388:5400])
+-    lam = values[5400]
+-    need(lam == 1.0/256.0, "FIXED_LAMBDA_F64")
+-    lambda_half = lam/2.0
+-    a.mark("BP_constant_half_lambda_F64_operations_completed")
+-    save("BP_F64_CONSTANTS.private.json", {"schema": "hepta.same12.bp-constants.v5",
+-         "order": ["X_row_major_4608", "b_384", "d_12", "y_384", "a0_12", "lambda_1"],
+-         "uint64_words_hex": bits, "exact_source": "SHARED_OBJECTIVE.private.json",
+-         "maximum_absolute_constant_view_error": max_error,
+-         "all_conversion_errors_reconstructible_from_saved_words_and_exact_source": True,
+-         "backend": "FROZEN_SCALAR_BINARY64_REVERSE_GRAPH",
+-         "same_Torch_rounding_or_reduction_order_claimed": False,
+-         "task_RNG_calls_requested": 0})
++    with phase(metrics, "bp_constant_views"):
++        all_exact = tuple(v for row in problem["X"] for v in row) + problem["b"] + problem["d"] + problem["y"] + problem["a0"] + (problem["lambda"],)
++        need(len(all_exact) == 5401, "ALL_FIXED_BP_F64_VIEWS")
++        values, bits = [], []
++        max_error = Q()
++        for exact in all_exact:
++            value, word, decoded = view(exact, a, "BP_constant_F64_views")
++            values.append(value); bits.append(word)
++            error = abs(a.sub(decoded, exact))
++            max_error = max(max_error, error)
++        X = tuple(tuple(values[12*i:12*(i+1)]) for i in range(384))
++        b, d, y, center = tuple(values[4608:4992]), tuple(values[4992:5004]), tuple(values[5004:5388]), tuple(values[5388:5400])
++        lam = values[5400]
++        need(lam == 1.0/256.0, "FIXED_LAMBDA_F64")
++        lambda_half = lam/2.0
++        a.mark("BP_constant_half_lambda_F64_operations_completed")
++        save("BP_F64_CONSTANTS.private.json", {"schema": "hepta.same12.bp-constants.v5",
++             "order": ["X_row_major_4608", "b_384", "d_12", "y_384", "a0_12", "lambda_1"],
++             "uint64_words_hex": bits, "exact_source": "SHARED_OBJECTIVE.private.json",
++             "maximum_absolute_constant_view_error": max_error,
++             "all_conversion_errors_reconstructible_from_saved_words_and_exact_source": True,
++             "backend": "FROZEN_SCALAR_BINARY64_REVERSE_GRAPH",
++             "same_Torch_rounding_or_reduction_order_claimed": False,
++             "task_RNG_calls_requested": 0})
+     identity = tuple(tuple(Q(int(i == j)) for j in range(N)) for i in range(N))
+     projection_cache = C.IdentityFactorCache(problem["rows"], a, emit) if schur_projection else None
+     point, diagnostics = problem["a0"], {}
+     for step in range(1, STEPS + 1):
+         a.due()
+         projected_from = point
+-        parameter_values, parameter_bits, parameter_errors = [], [], []
+-        for exact in point:
+-            value, word, decoded = view(exact, a, "BP_parameter_F64_views")
+-            parameter_values.append(value); parameter_bits.append(word)
+-            parameter_errors.append(a.sub(decoded, exact))
++        with phase(metrics, "bp_parameter_views", step):
++            parameter_values, parameter_bits, parameter_errors = [], [], []
++            for exact in point:
++                value, word, decoded = view(exact, a, "BP_parameter_F64_views")
++                parameter_values.append(value); parameter_bits.append(word)
++                parameter_errors.append(a.sub(decoded, exact))
+         emit("BP_STEP_INTENT", {"step": step, "authoritative_point": point,
+              "F64_parameter_uint64_words_hex": parameter_bits,
+              "F64_parameter_view_errors": parameter_errors,
+              "F64_view_feasibility_claimed": False})
+         graph = Graph(a, "BP_GRAPH")
+         try:
+-            parameters = tuple(graph.leaf(value) for value in parameter_values)
+-            a.mark("BP_objective_forwards_attempted", cap=STEPS)
+-            loss = supervised_graph(graph, parameters, X, b, y, d, center, lambda_half)
+-            a.mark("BP_objective_forwards_returned")
+-            loss_word, loss_exact = ieee64(loss.value)
+-            a.mark("BP_backwards_attempted", cap=STEPS)
+-            graph.backward(loss)
+-            a.mark("BP_backwards_returned")
+-            actual = tuple(graph.gradient(parameter) for parameter in parameters)
+-            stats = graph.stats()
+-            need(stats == {"nodes":10815, "leaves":12, "forward_operators":10803,
+-                           "Jacobian_edges":15818, "backward_completed":True,
+-                           "uses_closed_form_supervised_gradient":False},
+-                 "FIXED_FULL_BATCH_GRAPH_SHAPE")
++            with phase(metrics, "bp_graph_forward", step):
++                parameters = tuple(graph.leaf(value) for value in parameter_values)
++                a.mark("BP_objective_forwards_attempted", cap=STEPS)
++                loss = supervised_graph(graph, parameters, X, b, y, d, center, lambda_half)
++                a.mark("BP_objective_forwards_returned")
++                loss_word, loss_exact = ieee64(loss.value)
++            with phase(metrics, "bp_graph_backward", step):
++                a.mark("BP_backwards_attempted", cap=STEPS)
++                graph.backward(loss)
++                a.mark("BP_backwards_returned")
++                actual = tuple(graph.gradient(parameter) for parameter in parameters)
++                stats = graph.stats()
++                need(stats == {"nodes":10815, "leaves":12, "forward_operators":10803,
++                               "Jacobian_edges":15818, "backward_completed":True,
++                               "uses_closed_form_supervised_gradient":False},
++                     "FIXED_FULL_BATCH_GRAPH_SHAPE")
+         finally:
+             graph.close()
+-        gradients, gradient_bits = [], []
+-        for value in actual:
+-            a.mark("BP_gradient_F64_decodes_attempted", cap=1536)
+-            word, exact = ieee64(value)
+-            a.check(exact)
+-            gradients.append(exact); gradient_bits.append(word)
+-            a.mark("BP_gradient_F64_decodes_completed")
+-        gradients = tuple(gradients)
+-        errors = diagnostic_gradient_error(problem, point, gradients, a)
+-        target = a.state(tuple(a.sub(x, a.mul(problem["eta"], g))
+-                               for x, g in zip(point, gradients)))
++        with phase(metrics, "bp_gradient_decode", step):
++            gradients, gradient_bits = [], []
++            for value in actual:
++                a.mark("BP_gradient_F64_decodes_attempted", cap=1536)
++                word, exact = ieee64(value)
++                a.check(exact)
++                gradients.append(exact); gradient_bits.append(word)
++                a.mark("BP_gradient_F64_decodes_completed")
++            gradients = tuple(gradients)
++        with phase(metrics, "bp_error_reference", step):
++            errors = diagnostic_gradient_error(problem, point, gradients, a)
++        with phase(metrics, "bp_projection_target", step):
++            target = a.state(tuple(a.sub(x, a.mul(problem["eta"], g))
++                                   for x, g in zip(point, gradients)))
+         emit("BP_GRADIENT_RETURN", {"step": step, "loss_uint64_word_hex": loss_word,
+              "loss_F64_exact_value": loss_exact, "gradient_uint64_words_hex": gradient_bits,
+              "gradient_F64_exact_values": gradients,
+@@ -133,26 +141,31 @@
+              "error_includes_constants_parameter_view_and_graph_arithmetic": True,
+              "error_reference_not_used_in_update": True,
+              "graph_counts": stats, "projection_target": target})
+-        result = S.solve(identity, tuple(-v for v in target), problem["rows"], point,
+-                         a, emit, "BP_PROJECTION_"+str(step),
+-                         warm_seed=warm_seed if warm_working else None,
+-                         projection_cache=projection_cache)
+-        checked = K.verify(identity, tuple(-v for v in target), problem["rows"], result["point"],
+-                           result["dual"], a, emit, "BP_PROJECTION_"+str(step),
+-                           full_slacks=(step == STEPS))
+-        save("BP_PROJECTION_%03d.private.json" % step, {
+-             "schema":"hepta.same12.bp-projection.v5", "step":step,
+-             "from_authoritative_point":projected_from, "target":target,
+-             "gradient_uint64_words_hex":gradient_bits, "exact_gradient_error":errors,
+-             "check":checked})
++        with phase(metrics, "bp_projection_solve", step):
++            result = S.solve(identity, tuple(-v for v in target), problem["rows"], point,
++                             a, emit, "BP_PROJECTION_"+str(step),
++                             warm_seed=warm_seed if warm_working else None,
++                             projection_cache=projection_cache)
++        with phase(metrics, "bp_kkt", step):
++            checked = K.verify(identity, tuple(-v for v in target), problem["rows"], result["point"],
++                               result["dual"], a, emit, "BP_PROJECTION_"+str(step),
++                               full_slacks=(step == STEPS))
++        with phase(metrics, "bp_projection_save", step):
++            save("BP_PROJECTION_%03d.private.json" % step, {
++                 "schema":"hepta.same12.bp-projection.v5", "step":step,
++                 "from_authoritative_point":projected_from, "target":target,
++                 "gradient_uint64_words_hex":gradient_bits, "exact_gradient_error":errors,
++                 "check":checked})
+         point = result["point"]
+         a.mark("BP_projected_updates_completed", cap=STEPS)
+         if warm_working and step < STEPS:
+-            warm_seed = W.capture(result, checked, problem["rows"], step, a, emit)
++            with phase(metrics, "bp_warm_capture", step):
++                warm_seed = W.capture(result, checked, problem["rows"], step, a, emit)
+         if step in DIAGNOSTICS:
+-            diagnostic = objective_value(problem, point, a, emit, "BP_STEP_"+str(step))
+-            save("BP_DIAGNOSTIC_%03d.private.json" % step, diagnostic)
+-            diagnostics[step] = diagnostic
++            with phase(metrics, "bp_diagnostic", step):
++                diagnostic = objective_value(problem, point, a, emit, "BP_STEP_"+str(step))
++                save("BP_DIAGNOSTIC_%03d.private.json" % step, diagnostic)
++                diagnostics[step] = diagnostic
+         del parameters, loss, graph
+         a.due()
+     need(a.counts.get("BP_backwards_returned") == 128
+--- history/schur_r1/source/science.py
++++ source/science.py
+@@ -11,6 +11,7 @@
+ from . import autodiff_fixtures as AD
+ import hashlib
+ import time
++from .phase_metrics import phase
+ 
+ _STARTED = False
+ FIXTURE_SECONDS = 5.0
+@@ -26,9 +27,11 @@
+     need(not _STARTED and not counts, "FRESH_ONCE_SCIENCE")
+     _STARTED = True
+     a = Arithmetic(deadline, counts)
++    metrics = evidence.metrics
+     start_wall, start_cpu = time.monotonic(), time.process_time()
+     a.arm_deadline = min(deadline, start_wall + FIXTURE_SECONDS)
+-    fixtures = AD.run(a, evidence.emit, evidence.save)
++    with phase(metrics, "fixtures"):
++        fixtures = AD.run(a, evidence.emit, evidence.save)
+     a.due()
+     evidence.save("AD_FIXTURE_SUMMARY.public.json", fixtures)
+     fixture_cost = {"wall_prefix_seconds": time.monotonic()-start_wall,
+@@ -37,9 +40,12 @@
+                     "semantic_TRAIN_decoding_before_fixtures": 0}
+     evidence.save("AD_FIXTURE_COST.public.json", fixture_cost)
+     a.arm_deadline = min(deadline, time.monotonic() + SETUP_SECONDS)
+-    problem = P.construct(archive_raw, a, evidence.emit, evidence.save)
+-    context = F.prepare(problem, a)
+-    anchor_objective = P.objective_value(problem, problem["a0"], a, evidence.emit, "SHARED_ANCHOR")
++    with phase(metrics, "shared_construct"):
++        problem = P.construct(archive_raw, a, evidence.emit, evidence.save)
++    with phase(metrics, "shared_prepare"):
++        context = F.prepare(problem, a)
++    with phase(metrics, "shared_anchor_objective"):
++        anchor_objective = P.objective_value(problem, problem["a0"], a, evidence.emit, "SHARED_ANCHOR")
+     evidence.save("ANCHOR_OBJECTIVE.private.json", anchor_objective)
+     evidence.save_bytes("ORIGINAL_CURRENT.f32le", problem["data"]["current_raw"])
+     evidence.save_bytes("ORIGINAL_PARENT.f32le", problem["data"]["parent_raw"])
+@@ -60,20 +66,25 @@
+         try:
+             a.due()
+             if label == "DIRECT":
+-                result = S.solve(problem["Q"], problem["f"], problem["rows"], problem["a0"],
+-                                 a, evidence.emit, "DIRECT")
+-                checked = K.verify(problem["Q"], problem["f"], problem["rows"], result["point"],
+-                                   result["dual"], a, evidence.emit, "DIRECT", full_slacks=True)
++                with phase(metrics, "direct_solve"):
++                    result = S.solve(problem["Q"], problem["f"], problem["rows"], problem["a0"],
++                                     a, evidence.emit, "DIRECT")
++                with phase(metrics, "direct_kkt"):
++                    checked = K.verify(problem["Q"], problem["f"], problem["rows"], result["point"],
++                                       result["dual"], a, evidence.emit, "DIRECT", full_slacks=True)
+                 evidence.save("DIRECT_DENSE_KKT.private.json", checked)
+                 endpoint = result["point"]
+-                endpoint_objective = P.objective_value(problem, endpoint, a, evidence.emit, "DIRECT_ENDPOINT")
++                with phase(metrics, "direct_endpoint_objective"):
++                    endpoint_objective = P.objective_value(problem, endpoint, a, evidence.emit, "DIRECT_ENDPOINT")
+                 evidence.save("DIRECT_ENDPOINT_OBJECTIVE.private.json", endpoint_objective)
+             else:
+-                result = BP.run(problem, a, evidence.emit, evidence.save,
+-                                warm_working=True, schur_projection=True)
++                with phase(metrics, "bp_run"):
++                    result = BP.run(problem, a, evidence.emit, evidence.save,
++                                    warm_working=True, schur_projection=True, metrics=metrics)
+                 endpoint = result["point"]
+                 endpoint_objective = result["diagnostics"][128]
+-            realization = F.realize(context, endpoint, a, evidence.emit, label)
++            with phase(metrics, "direct_realize" if label == "DIRECT" else "bp_realize"):
++                realization = F.realize(context, endpoint, a, evidence.emit, label)
+             evidence.save(label+"_F32_PHYSICAL.private.json", realization["physical"])
+             evidence.save(label+"_F32_SELECTION.private.json",
+                 {k: v for k, v in realization.items() if k not in ("raw", "physical")})
+@@ -82,8 +93,9 @@
+                 final_objective["label"] = label+"_F32_IDENTITY_REUSED_SHARED_ANCHOR"
+                 final_objective["new_objective_call_performed"] = False
+             else:
+-                final_objective = P.objective_value(problem, realization["point"], a,
+-                                                    evidence.emit, label+"_F32_FINAL")
++                with phase(metrics, "direct_final_objective" if label == "DIRECT" else "bp_final_objective"):
++                    final_objective = P.objective_value(problem, realization["point"], a,
++                                                        evidence.emit, label+"_F32_FINAL")
+                 final_objective["new_objective_call_performed"] = True
+             evidence.save(label+"_F32_OBJECTIVE.private.json", final_objective)
+             a.due()
+--- history/schur_r1/source/run_worker.py
++++ source/run_worker.py
+@@ -94,6 +94,7 @@
+     C.need(control_out.is_dir() and not science_out.exists(), "OWNER_CREATED_FRESH_NAMESPACE")
+     science_out.mkdir(mode=0o700); C.fsync_dir(out)
+     counters, imports, evidence = {}, [], None
++    metrics, performance_descriptor = None, None
+     cfg = inputs = freeze = runtime = runtime_before = source_before = entry_before = R = None
+     status, error, result = "FAILED", None, None
+     post_ok = False
+@@ -122,7 +123,9 @@
+         sys.meta_path.insert(0, loader)
+         a_module = importlib.import_module("same12pkg.rational")
+         codec = importlib.import_module("same12pkg.evidence_codec")
+-        evidence = codec.DurableTokenEvidence(C, science_out, a_module.wire)
++        instrumentation = importlib.import_module("same12pkg.phase_metrics")
++        metrics = instrumentation.PhaseMetrics()
++        evidence = codec.DurableTokenEvidence(C, science_out, a_module.wire, metrics)
+         science = importlib.import_module("same12pkg.science")
+         result = science.run(inputs["ORIGINAL_STAGE_A.zip"],
+                              started+C.RESOURCE["worker_work_seconds"],
+@@ -146,6 +149,15 @@
+                 evidence_summary = evidence.close()
+         except Exception as exc:
+             status = "FAILED"; error = error or {"type": type(exc).__name__, "message": str(exc)[:4096]}
++        if metrics is not None:
++            try:
++                performance_raw = C.json_bytes(metrics.snapshot())
++                C.need(len(performance_raw) <= 65536, "FINAL_PERFORMANCE_SNAPSHOT_CAP")
++                performance_descriptor = C.create(
++                    control_out/"PERFORMANCE_FINAL.private.json", performance_raw, maximum=65536)
++            except Exception as exc:
++                status = "FAILED"
++                error = error or {"type": type(exc).__name__, "message": str(exc)[:4096]}
+         if cfg is not None and runtime is not None and R is not None:
+             try:
+                 after = R.capture(C, runtime, package, check_identity=False)
+@@ -185,7 +197,9 @@
+         terminal = {"schema": "hepta.same12.worker-terminal.v5", "execution_id": C.KEY,
+             "status": status, "intended_exit_code": 0 if status == "SUCCEEDED" and post_ok else 1,
+             "counts": dict(counters), "task_imports": imports, "post_identity_pass": post_ok,
+-            "evidence": evidence_summary, "elapsed_before_terminal_seconds": time.monotonic()-started,
++            "evidence": evidence_summary, "performance_final": performance_descriptor,
++            "performance_snapshot_precedes_its_own_write_and_postcheck": True,
++            "elapsed_before_terminal_seconds": time.monotonic()-started,
+             "cpu_before_terminal_seconds": time.process_time(),
+             "terminal_is_not_authoritative_external_exit": True,
+             "hard_signal_exit_may_omit_this_file": True}
+--- history/schur_r1/EVIDENCE_CODEC_PROOF_ZH.md
++++ EVIDENCE_CODEC_PROOF_ZH.md
+@@ -1,51 +1,7 @@
+-# 原字证据的有界 token 仓与持久保存边界
++# 当前存储证明入口
+ 
+-这是存储格式变更，不是数值简化。source/evidence_codec.py 接入原 control.Evidence，source/evidence_decode.py 独立恢复逻辑原字。原 3 MiB 单文件、20 MiB science 总量、480 文件、20000 journal 记录、23 MiB run、32 MiB artifacts 及所有 CPU/墙钟限均不增加。
++当前单记录 dirty flush、fsynced frontier、逐引用真实读回、写前扣账、性能快照边界均见 RECORD_FLUSH_PROOF_ZH.md。
+ 
+-## 原字语义
++前一 Schur r1 的完整存储论证原字保留于 history/schur_r1/EVIDENCE_CODEC_PROOF_ZH.md；其中逐新 token fsync 与事后计账描述仅适用于旧实现。旧 decoder / object / envelope 语法和逻辑原字还原条件继续原字沿用，当前 flush 与失败计账以新论证和冻结源为准。
+ 
+-原 rational.wire(value) 仍生成相同 canonical ASCII JSON+LF。codec 不导入 Fraction、solver、graph 或模型，不计算任何分数；仅解析/分段已经生成的 JSON bytes。原 RESULT.private.json 与所有 save_bytes 二进制文件不编码，保持旧格式。
+-
+-只把长度≥128 bytes 的完整 JSON string token（包括双引号及转义）放进全局单次对象仓。numerator_hex 和 denominator_hex 原字符串原字保存，不转十进制、不重算有理数、不截断。其他字节是 literal；token 引用是 exact-int ordinal。封套含原逻辑长度、SHA256、完整 segments。每个写入的封套都经独立 decoder 重构，并要求完整 bytes 等于刚才原 encoder 的结果。因此恢复的是完整逻辑对象及事件，不是仅保存六个摘要或浮点近似。
+-
+-引用前对象完整记录先写入、fsync；首次文件创建同时 fsync 目录。每一次引用都从记录所在真实 regular 单链接文件以 O_NOFOLLOW/pread 读取固定段，核 fd/named 身份及稳定属性、完整记录长度/摘要/JSON字段。decode_object 核原 token 是完整 canonical JSON string。随后逐个比较“读回 token bytes == 当前原 token bytes”，最后再核完整 logical reconstruction。哈希只作索引与损坏检测，不能替代逐字相等。碰撞、同 ID 异字、错误顺序、未出现 ID、bool 冒 int、非 canonical、扩张超界都拒绝。
+-
+-原字存储对象无前向引用：对象记录返回且 fsync 后才可能出现在持久 envelope 中。若对象已写但 envelope 在限额/IO处失败，对象作为原始失败前缀保留；不能称该 logical record 已完成。任何 EvidenceLimit 都沿原 worker fatal 路径，不静默降为完成 arm/identity winner。
+-
+-## 大小、内存与文件预算
+-
+-- 每个逻辑记录仍≤3 MiB；每个实际 token record/envelope 也≤3 MiB。
+-- 最小 token128B，3 MiB record 最多24576个 token，segments最多49153。
+-- 固定最多32768个唯一 token；索引只持定位元数据，不缓存全部原 token 大字节。
+-- token 文件目标块262144B；单个更大 token record 可独占文件但仍受3 MiB。创建与每个实际写入字节均计入同一个原 Evidence bytes/files 账。
+-- object header、引用、literal、checkpoint 清单全算输出成本；没有把字典或索引移到“免费”旁目录。
+-- 所有读写/JSON/摘要 CPU 实际包含在原 arm/worker/owner 时钟与进程限额中；不宣称免费。
+-
+-每8个成功保存的投影闭合当前对象文件与 journal，产生 create-only CHECKPOINT_NNN.private.json；最终 close 再做一次。最多18清单、每件≤65536B，并计原 cap。清单链只列本次新闭合不可变成员的 path/bytes/SHA；每一成员之后不再追加。失效/硬退出可能缺最后清单，但此前对象/记录 prefix 仍在原目录，最终外层终态仍决定成功。
+-
+-COSTS_AND_BOUNDS 所有科学规模和资源不变。新格式不承诺所有可能数值路径都能在20 MiB完成；任何有界 exact 系统仍可触位宽/输出/时间停止。
+-
+-## 实测字节依据的严格范围
+-
+-唯一 saved-byte inventory 输入是 Library v0 的 Same12_v5_Typing_Alias_r1_Actual_Complete.private.zip，7,043,918B，SHA256 8590fcf06014c23167b5ef4b9518a96b062040b51c06a860a35679f03b8c683d。
+-工具源 d5d63a5441e540d2f46894de4e52b9b40f1c89b0 先 Git 保全，实际3fadab exit0。0 Fraction/solver/graph/model；全输入前后原字相等。
+-
+-75 science 文件/714逻辑记录（含642 journal），原13,496,292B；按文件名排序的一次字节模型：
+--16167次 long token出现、4003唯一 token；
+--出现原字11,593,842B，唯一 token原字2,435,822B；
+--完整字典记录2,903,189B，envelope/未编码文件2,251,734B；
+--合计5,154,923B，714原逻辑单位逐字恢复通过。
+-
+-这是固定旧R1的字节模型，不是执行当前 Evidence 实现，也不是实测I/O开销。字典ordinal按成员排序分配，未来流式写入顺序可改变引用数字长度；新Schur事件与checkpoint清单另有实际成本。最近 warm96 原包已丢失，不能把旧35投影分析冒充其唯一体积，也不能线性外推128步成功。
+-
+-原第一次 Library downloader 本地参数检查因绝对 destination 被拒绝，未传输；明确改相对 destination 后才成功取得原 v0。这两个工具结果均保留。其后按原字复制 tmpfs，不涉及 science 重放。
+-
+-## 持久根与 Library 的分工
+-
+-新 source/control.py 强制 package/private_inputs/artifacts 均在：
+-/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1
+-该路径属于 ROG 真实持久文件系统；禁止把唯一实际 run 放入 ChatGPT 临时容器或 tmpfs。owner与worker bind各作可用空间≥64MiB的当次只读门；这不是对并行其他任务的空间预留，也不能承诺宿主永不丢失。
+-
+-worker不联网、不创建Library对象。Root在唯一执行期间/结束后只读取已闭合清单及其不可变小成员，通过正常Library接口做检查点，记录每次实际收据；上传成本单列。没有真实收据就不得声称已经Library保存。完整科学目录、control、stdout/stderr及全包仍必须保管，不能只保存公开摘要。任一上传UNKNOWN沿原身份追踪，不自动重放science。
+-
+-本包只给源级实现和后续控制接口；真实 metadata、环境/可用空间、final source review、Root admission与外层终态都仍为独立实际门。
++没有执行新存储fixture或任何数值任务。
+--- history/schur_r1/PROTOCOL.json
++++ PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.same12.preregistered-executable-protocol.v5",
+-  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
++  "execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+   "status": "SOURCE_ONLY_ROOT_METADATA_AND_SCIENCE_NOT_RUN",
+   "same12_prereg_tree": "eef825ae88201ea3d3e90a5ff5cc5b4337b3c595",
+   "predecessor_unexecuted_torch_tree": "637a9dd655f38e7fe051ca03b78a9c8557e347e6",
+@@ -125,7 +125,7 @@
+     "consumer_C_score_calls": 0,
+     "RNG_draws_requested": 0
+   },
+-  "revision": "v5_schur_tokens_r1",
++  "revision": "v5_record_flush_rog_r1",
+   "previous_strict_warm_source_tree": "b56e012cf44e4cbdabb5907b82e620a4526e62f7",
+   "retained_runtime_origin_rule": {
+     "module": "source/runtime_probe.py",
+@@ -145,7 +145,7 @@
+     "root_formal_port_review_git_blob": "65b39356c64cd1e3fc07b57c90364f2e34f630b2"
+   },
+   "storage": {
+-    "persistent_base": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1",
++    "persistent_base": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1",
+     "minimum_available_bytes_read_before_owner_and_worker": 67108864,
+     "space_reservation_claimed": false,
+     "codec": "hepta.exact-evidence.string-token.v1",
+@@ -158,6 +158,44 @@
+     "each_checkpoint_bytes_max": 65536,
+     "all_physical_bytes_counted_in_original_science_cap": true,
+     "library_uploads": "Root external read-only custody only; actual receipt required",
+-    "no_worker_network_or_background_upload": true
+-  }
++    "no_worker_network_or_background_upload": true,
++    "token_flush_policy": "PER_CANONICAL_RECORD_BEFORE_ANY_REFERENCE_AND_ON_DIRTY_ROLLOVER",
++    "fsynced_frontier_required_for_each_reference": true,
++    "complete_physical_reference_readback_preserved": true,
++    "accounting": "COMPLETE_ATTEMPT_CHARGED_BEFORE_OPEN_WRITE; CONSERVATIVE_ON_FAILURE",
++    "performance_files_per_checkpoint_max": 18,
++    "performance_file_bytes_max": 65536,
++    "final_control_performance_bytes_max": 65536,
++    "performance_files_inside_original_limits": true
++  },
++  "previous_schur_source_tree": "cfc30219012f4ad04cb6e524bc454becfbf354ab",
++  "previous_schur_source_freeze_sha256": "abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1",
++  "observation": {
++    "phases": 24,
++    "io_kinds": 16,
++    "complete_path_phase_scopes_max": 1296,
++    "phase_calls_hard_cap": 4096,
++    "io_calls_hard_cap": 2147483648,
++    "recent_phase_scope_limit": 16,
++    "each_accumulated_counter_strict_upper": "2^63",
++    "inclusive_nested": true,
++    "clock_sources": [
++      "monotonic_ns",
++      "process_time_ns",
++      "RUSAGE_SELF"
++    ],
++    "scheduler_metrics": [
++      "voluntary_context_switches",
++      "involuntary_context_switches"
++    ],
++    "block_operation_metrics_are_not_bytes": true,
++    "wait_seconds_directly_measured": false,
++    "before_operation_attempt_counts": true,
++    "observer_may_fail_run": true,
++    "cannot_drive_target_math_or_candidate_selection": true,
++    "hard_exit_may_omit_observation_tail": true
++  },
++  "observation_source_proof": "RECORD_FLUSH_PROOF_ZH.md",
++  "performance_improvement_claimed": false,
++  "root_admission_reuses_previous_actual_runtime": false
+ }
+--- history/schur_r1/COSTS_AND_BOUNDS.json
++++ COSTS_AND_BOUNDS.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.same12.cost-plan.v5",
+-  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
++  "execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+   "all_counts_are_planned_until_actual_returns": true,
+   "shared": {
+     "archive_adapters": 1,
+@@ -109,7 +109,7 @@
+     "stdout_bytes": 1048576,
+     "stderr_bytes": 1048576,
+     "codec_limits": {
+-      "persistent_base": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1",
++      "persistent_base": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1",
+       "minimum_available_bytes_read_before_owner_and_worker": 67108864,
+       "space_reservation_claimed": false,
+       "codec": "hepta.exact-evidence.string-token.v1",
+@@ -122,7 +122,15 @@
+       "each_checkpoint_bytes_max": 65536,
+       "all_physical_bytes_counted_in_original_science_cap": true,
+       "library_uploads": "Root external read-only custody only; actual receipt required",
+-      "no_worker_network_or_background_upload": true
++      "no_worker_network_or_background_upload": true,
++      "token_flush_policy": "PER_CANONICAL_RECORD_BEFORE_ANY_REFERENCE_AND_ON_DIRTY_ROLLOVER",
++      "fsynced_frontier_required_for_each_reference": true,
++      "complete_physical_reference_readback_preserved": true,
++      "accounting": "COMPLETE_ATTEMPT_CHARGED_BEFORE_OPEN_WRITE; CONSERVATIVE_ON_FAILURE",
++      "performance_files_per_checkpoint_max": 18,
++      "performance_file_bytes_max": 65536,
++      "final_control_performance_bytes_max": 65536,
++      "performance_files_inside_original_limits": true
+     }
+   },
+   "missing_global_guarantees": [
+@@ -164,5 +172,28 @@
+     "lost_warm96_reconstructed": false,
+     "new_schur_events_and_checkpoints_not_in_that_measurement": true,
+     "full128_completion_guarantee": false
++  },
++  "record_flush_observation": {
++    "maximum_phase_scopes_for_fixed_completed_plan": 1296,
++    "phase_count_hard_cap": 4096,
++    "maximum_recent_phase_records": 16,
++    "maximum_nesting": 8,
++    "fixed_phase_buckets": 24,
++    "fixed_IO_buckets": 16,
++    "IO_calls_hard_cap": 2147483648,
++    "scalar_counter_strict_upper": "2^63",
++    "new_performance_science_files_max": 18,
++    "new_performance_science_bytes_max": 1179648,
++    "final_control_performance_file_bytes_max": 65536,
++    "existing_all_evidence_byte_and_file_caps_unchanged": true,
++    "token_fsync_bound_all_success": "dirty_flush_returns <= complete_unique_new_tokens",
++    "total_program_fsync_or_time_improvement_guaranteed": false,
++    "aggregate_CPU_wall_not_sum_of_inclusive_buckets": true
++  },
++  "observation_nonexecution": {
++    "target_calls": 0,
++    "numerical_fixtures": 0,
++    "IO_fixtures": 0,
++    "Root_actual_execution_required": true
+   }
+ }
+--- history/schur_r1/README_ZH.md
++++ README_ZH.md
+@@ -1,35 +1,19 @@
+-# Same12 Schur / LDL 与原字 token 存储 r1
++# Same12 单记录 token 刷盘与阶段观测 r1
+ 
+-状态：SOURCE_ONLY。新身份 wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1 尚未执行 QP、反向图、候选或消费者。新的真实 metadata、独立终审、Root admission 和外部终态另行绑定，所有旧身份禁止重放。
++本包仅源码，独立身份 wsp-bd719729-same12-matched-execution-v5-record-flush-r1。原 Schur 数学、DIRECT、128 次 scalar F64 反向图、严格 warm 工作集、所有 379 行 KKT、原 coarse-halving F32 和全部预算不变。新接口不能自行派发，Root 拥有新的真实 metadata、admission 和唯一科学执行。
+ 
+-## 数值范围
++## 已做的最小变更
+ 
+-DIRECT 默认 dense 路径保留。BP 仍是同一384 TRAIN、12参数、379约束、128个scalar-binary64反向图与固定投影梯度步。strict-warm seed来自上一步完整独立KKT和投影持久保存；新单槽缓存只保存当前工作集的精确Gram/LDL。新因素全项独立验算，每次使用核完整原字；当前gradient/rhs/乘子/方向新算。每个方向残差、每个完整投影的379行/12分量独立KKT都保留。
++每条 canonical JSON 记录生成全部新 token 后、第一次物理引用读回之前，统一对 dirty 对象 fd fsync；rollover 先 flush 再关闭。每次引用仍真实完整 pread 并逐字比较，独立 decoder 仍把整条记录精确恢复。结果与二进制格式不变，没有跨科学步骤缓存或跳过独立检查。
+ 
+-等价只覆盖双方共同完成的前缀，不保证64轮、240秒臂限、20MiB或位宽内完成，不预报速度、质量或NDU改善。详见SCHUR_PROOF_ZH.md。
++所有证据写入先扣完整尝试字节与新文件数，partial IO 失败不退款，最终真实目录库存仍权威。每个既有 checkpoint 增加一份累计阶段/IO私有成本快照；最终 control 有同类前缀。新文件仍共用原 20 MiB science 和 23 MiB run 门。
+ 
+-## 原字保存
++source/phase_metrics.py 只观察 wall/CPU、context switches、block operation counts。区间含子调用，不能简单相加；没有直接测 scheduler wait。原 wall/CPU 差距不能单独证明 IO 瓶颈，也不预报该版本速度、128 完成或质量增量。完整证明见 RECORD_FLUSH_PROOF_ZH.md。
+ 
+-canonical JSON+LF原encoder不变。≥128B完整JSON string token保存一次；每次引用从已fsync原件读回，逐字比较并由独立decoder完整还原。RESULT.private.json及二进制字段保留旧格式。字典、头部、引用和checkpoint全计原20MiB，不提高任何预算。
++## 原字与前史
+ 
+-每8个完整保存投影关闭一批文件，写不可变checkpoint。Root外部正常Library收集只读已闭合成员，worker无网络。失败保留全部完整和不完整前缀，不把局部返回当整体成功。
++history/schur_r1 保留所有本次改写原件、原 freeze 和完整 Git readback 表。其余沿用的数学源和控制外层原字未改。完整旧 source tree cfc30219012f4ad04cb6e524bc454becfbf354ab 仍不可变。旧失败、输出丢失和 Schur 60/128 都留在 FAILURE_HISTORY.json，不重放旧key，不补造未取原日志。
+ 
+-## 持久host与运行库
++新的 ROG 根为 /home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1。禁止把唯一实际证据放在临时 ChatGPT 文件系统。SOURCE_PACKAGE.zip 包含所有 freeze 成员加 freeze，明确 regular 0600；Root 正常外层及只读 Library checkpoint 必须先就绪。
+ 
+-唯一新根是 /home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1，含package/private_inputs/artifacts。owner/worker各观察至少64MiB可用空间；这不是预留。禁止把唯一实际结果放在ChatGPT临时容器或tmpfs。
+-
+-ROG CPython3.12.3 typing.py是117428B/c45d935c17234b1d6ae42d2d5499d3e03b4e2548fae0c4fce15477e23502214d。只换两个精确pin常量，原alias检查及本任务EXCLUDED_TASK_MODULES不变。Root原字审查和新namespace完整metadata仍是单独门，不复用旧cloud admission。
+-
+-外部schema值ROOT_REVIEWED_LOCAL_TIMEOUT保持原值，表示冻结ROG主机上的直接timeout owner，不声明ChatGPT本地执行。实际解释器/timeout/H原请求与终态须绑定。
+-
+-## 前史与数据
+-
+-原StageA ZIP、parent/current384B字段、354保护与30非保护TRAIN均固定，无新增样本、heldout、RNG、C.score或生产采纳。64流仍仅已暴露诊断。
+-
+-cold R1在35投影后触原240秒；strict-warm R1返回96 backward/KKT、保存95投影，第96保存触SCIENCE_TOTAL_BYTES，完整输出随后reset丢失。Root保存的原终态/控制/计数与未读质量值明确分开；不补造，不排名。
+-
+-唯一已执行新辅助是旧R1保存字节核算：75science文件/714逻辑单位，13,496,292→5,154,923B逐字恢复。该成员排序模型不含新Schur事件/checkpoint，不能推128步预算通过。
+-
+-## 使用
+-
+-source/entry.py为原唯一入口；prepare_local.py只在真Root admission后create-only装配。ROOT_REQUEST.template.json保持false；SOURCE_FREEZE绑定完整源，SOURCE_PACKAGE.zip只含冻结成员和freeze。实际成功须合取worker/owner完整验收、输入/源/运行库前后身份、原cap、完整包及Root外部exit0。Library保管另需真实收据。
++运行时保持原 ROG typing.py 精确 pin 与全部 alias 检查，新的全源和实际运行库 metadata 不能复用旧 admission。所有模板的科学许可保持 false。当前只完成字节准备、Git 保全与明确的 AST/compile-only 元数据；没有执行新目标或组件fixture。
+--- history/schur_r1/PREPARATION_AND_DISPATCH_ZH.md
++++ PREPARATION_AND_DISPATCH_ZH.md
+@@ -1,6 +1,6 @@
+ # Root唯一装配与派发
+ 
+-1. 审完整源、证明、资源与freeze；SOURCE_PACKAGE.zip仅含冻结成员加freeze，均S_IFREG|0600。只在新ROG根/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package物化，不能覆盖旧namespace。
++1. 审完整源、证明、资源与freeze；SOURCE_PACKAGE.zip仅含冻结成员加freeze，均S_IFREG|0600。只在新ROG根/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/package物化，不能覆盖旧namespace。
+ 2. 使用精确冻结ROG解释器与timeout，在新身份一次metadata。只装载control/runtime_probe，不能导入same12pkg；原typing alias所有检查保留。真实源/运行库前后观察和外部exit0保全后，Root才将RUNTIME_EXPECTED的qualified_by_root设true。
+ 3. 原StageA ZIP、新完整source ZIP、真实runtime、finalreview与Rootadmission为恰好五输入，固定private_inputs。prepare_local.py只create-only装配，不改变profile、权限或旧记录。
+ 4. ROOT_REVIEWED_LOCAL_TIMEOUT枚举保留，表示ROG上的直接timeout。Root须绑定真解释器/timeout、单核、nice≥15、原600秒+1cleanup、stdout/stderr上限和H资源。metadata外层仍30秒。换host不增加worker/owner/臂预算。
+@@ -8,3 +8,9 @@
+ 6. 所有模板仍false。原cold/warm/三臂及其UNKNOWN、丢失身份禁止重放。metadata成功不是science准入，source review不是实际完成。
+ 
+ 数值规模、完整KKT与F32 coarse-halving不变。若任何时间/位宽/输出门失败，保持INCOMPLETE_NOT_COMPARABLE；部分BP不能与DIRECT作最终公平排名。
++
++## 新观测增量
++
++本版 source/phase_metrics.py 必须包含在 SOURCE_FREEZE 与 source ZIP 内，worker 通过原 TaskLoader 读取。旧 source/runtime_probe.py 原字，same12pkg.* 的原有排除规则只是区分任务源与系统运行库；任务源仍全量前后 hash 验收。不得把这一排除当成无绑定新模块权限。
++
++先读 RECORD_FLUSH_PROOF_ZH.md、SOURCE_DELTA.json/patch 和静态 AST 结果，尤其 observer 只是观察、失败可能改变完成前缀、原资源门不扩展。Root 科学许可在真实新 metadata 完整终态后另给，当前全 false。新增私有 PERFORMANCE 文件同属正常完整/失败 artifact 收集，无网络后台或新增进程。
+--- history/schur_r1/ROOT_ADMISSION.template.json
++++ ROOT_ADMISSION.template.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.same12.root-admission.v5",
+-  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
++  "execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+   "mode": "science",
+   "scientific_execution_admitted": false,
+   "source_freeze_sha256": "ROOT_BIND_CURRENT_FREEZE",
+@@ -20,6 +20,7 @@
+     "request_sha256": "ROOT_BIND_ACTUAL_REQUEST"
+   },
+   "no_deployment_or_orders": true,
+-  "storage_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1",
+-  "library_custody_policy": "ROOT_EXTERNAL_IMMUTABLE_CHECKPOINTS"
++  "storage_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1",
++  "library_custody_policy": "ROOT_EXTERNAL_IMMUTABLE_CHECKPOINTS",
++  "record_flush_and_failure_accounting_review_required": true
+ }
+--- history/schur_r1/ROOT_REQUEST.template.json
++++ ROOT_REQUEST.template.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.same12.root-request-template.v5",
+-  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
++  "execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+   "scientific_execution_admitted": false,
+   "requires_before_dispatch": [
+     "Independent full source review",
+@@ -10,7 +10,8 @@
+     "Fresh actual_once and artifacts",
+     "Persistent ROG free-space observation >=64MiB",
+     "Explicit original20MiB lossless-format review",
+-    "Root external Library checkpoint collector ready"
++    "Root external Library checkpoint collector ready",
++    "New record-flush/performance/full-charge source review; all original caps retained"
+   ],
+   "verified_bootstrap": "import os,sys,hashlib\np,expected=sys.argv[1:3]\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n data=b''\n while True:\n  part=os.read(fd,65536)\n  if not part: break\n  data+=part\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\nfinally: os.close(fd)\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\nsys.argv=[p]+sys.argv[3:]\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\n",
+   "metadata_argv": [
+@@ -23,12 +24,12 @@
+     "-B",
+     "-c",
+     "import os,sys,hashlib\np,expected=sys.argv[1:3]\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n data=b''\n while True:\n  part=os.read(fd,65536)\n  if not part: break\n  data+=part\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\nfinally: os.close(fd)\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\nsys.argv=[p]+sys.argv[3:]\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\n",
+-    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/entry.py",
++    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/package/source/entry.py",
+     "ENTRY_SHA",
+     "--mode",
+     "metadata",
+     "--package",
+-    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package",
++    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/package",
+     "--control-sha",
+     "CONTROL_SHA",
+     "--freeze-sha",
+@@ -44,12 +45,12 @@
+     "-B",
+     "-c",
+     "import os,sys,hashlib\np,expected=sys.argv[1:3]\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n data=b''\n while True:\n  part=os.read(fd,65536)\n  if not part: break\n  data+=part\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\nfinally: os.close(fd)\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\nsys.argv=[p]+sys.argv[3:]\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\n",
+-    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/entry.py",
++    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/package/source/entry.py",
+     "ENTRY_SHA",
+     "--mode",
+     "science",
+     "--package",
+-    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package",
++    "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/package",
+     "--control-sha",
+     "CONTROL_SHA",
+     "--freeze-sha",
+@@ -69,7 +70,8 @@
+   },
+   "actual_argv_and_external_tool_return_must_be_preserved": true,
+   "automatic_retry": false,
+-  "fixed_package": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package",
+-  "fixed_private_input_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/private_inputs",
+-  "fixed_artifact_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/artifacts"
++  "fixed_package": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/package",
++  "fixed_private_input_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/private_inputs",
++  "fixed_artifact_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-record-flush-bd719729-r1/artifacts",
++  "record_flush_and_failure_accounting_review_required": true
+ }
+--- history/schur_r1/FINAL_SOURCE_REVIEW.template.json
++++ FINAL_SOURCE_REVIEW.template.json
+@@ -1,10 +1,11 @@
+ {
+   "schema": "hepta.same12.final-source-review.v5",
+-  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
++  "execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+   "review_pass": false,
+   "source_freeze_sha256": "ROOT_BIND_CURRENT_FREEZE",
+   "entry_source_sha256": "ROOT_BIND_ENTRY",
+   "independent_reviews": [],
+   "scientific_execution_performed": 0,
+-  "schur_and_lossless_evidence_source_review_required": true
++  "schur_and_lossless_evidence_source_review_required": true,
++  "record_flush_and_failure_accounting_review_required": true
+ }
+--- history/schur_r1/FAILURE_HISTORY.json
++++ FAILURE_HISTORY.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.same12.schur-token.prior-run-history.v1",
+-  "new_execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
++  "schema": "hepta.same12.record-flush.prior-run-history.v1",
++  "new_execution_id": "wsp-bd719729-same12-matched-execution-v5-record-flush-r1",
+   "old_identities_must_not_be_replayed": true,
+   "cold_r1": {
+     "scope": "original saved byte/read metadata and Root-provided terminal",
+@@ -28,5 +28,33 @@
+     "claim_source": "Root message in this session; no synthesized raw tool object",
+     "failure_cause_was_arm240_deadline": false
+   },
+-  "new_target_execution_performed": 0
++  "new_target_execution_performed": 0,
++  "schur_r1": {
++    "source_tree": "cfc30219012f4ad04cb6e524bc454becfbf354ab",
++    "source_freeze_sha256": "abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1",
++    "evidence_scope": "Root session observations; not reconstructed raw tool response and no new numeric execution",
++    "external_exit": 0,
++    "full_output_durable_reported": true,
++    "status": "INCOMPLETE_NOT_COMPARABLE",
++    "BP_completed_projections": 60,
++    "BP_backward_attempts": 61,
++    "BP_stop": "ARM_ACCEPTANCE_DEADLINE",
++    "BP_wall_seconds_reported_rounded": 240.384,
++    "BP_CPU_seconds_reported": 28.412691,
++    "DIRECT_wall_seconds_reported": 24.854586,
++    "DIRECT_CPU_seconds_reported": 6.888824,
++    "factor_builds": 15,
++    "factor_reuses": 122,
++    "directions": 137,
++    "BP_tracked_rational_operations": 3508486,
++    "run_files": 150,
++    "run_bytes": 8246770,
++    "peer_reported_summary_descriptor": {
++      "bytes": 52682,
++      "sha256": "dcd3930217287a4fe8d4342bb1c6d1366779ca86a772cd034358147f1b119e7c"
++    },
++    "author_independent_actual_summary_read": false,
++    "performance_cause_proved": false,
++    "full128_comparison_available": false
++  }
+ }
+--- /dev/null
++++ source/phase_metrics.py
+@@ -0,0 +1,154 @@
++"""Bounded observational counters, never algorithmic inputs.
++Intervals are inclusive. Scheduler counters are rusage events, not wait time.
++"""
++import resource
++import time
++
++PHASES = (
++    "fixtures", "shared_construct", "shared_prepare", "shared_anchor_objective",
++    "direct_solve", "direct_kkt", "direct_endpoint_objective",
++    "bp_run", "bp_constant_views", "bp_parameter_views",
++    "bp_graph_forward", "bp_graph_backward", "bp_gradient_decode",
++    "bp_error_reference", "bp_projection_target", "bp_projection_solve",
++    "bp_kkt", "bp_projection_save", "bp_warm_capture", "bp_diagnostic",
++    "direct_realize", "bp_realize", "direct_final_objective", "bp_final_objective",
++)
++IO_KINDS = (
++    "token_write", "token_fsync", "token_dir_fsync",
++    "token_close_readback", "token_reference_read", "token_serialize",
++    "token_encode_restore", "named_write", "named_fsync",
++    "named_dir_fsync", "named_readback", "journal_write",
++    "journal_fsync", "journal_close_fsync", "journal_dir_fsync",
++    "journal_readback",
++)
++COUNTER_KEYS = ("voluntary_context_switches", "involuntary_context_switches",
++                "block_input_operations", "block_output_operations")
++MAX_PHASE_CALLS = 4096
++MAX_IO_CALLS = 1 << 31
++MAX_RECENT_PHASES = 16
++MAX_NESTING = 8
++
++def _need(ok, code):
++    if not ok:
++        raise RuntimeError(code)
++
++def _sample():
++    wall = time.monotonic_ns()
++    cpu = time.process_time_ns()
++    used = resource.getrusage(resource.RUSAGE_SELF)
++    counters = (int(used.ru_nvcsw), int(used.ru_nivcsw),
++                int(used.ru_inblock), int(used.ru_oublock))
++    return wall, cpu, counters
++
++def _blank():
++    return {"attempts": 0, "returns": 0, "exceptions": 0,
++            "wall_ns": 0, "cpu_ns": 0, "max_wall_ns": 0, "max_cpu_ns": 0,
++            **{key: 0 for key in COUNTER_KEYS}}
++
++class _Span:
++    def __init__(self, owner, name, step):
++        self.owner, self.name, self.step = owner, name, step
++        self.started = None
++        self.ordinal = None
++
++    def __enter__(self):
++        owner = self.owner
++        if owner is None:
++            return self
++        _need(self.name in PHASES, "FIXED_OBSERVATION_PHASE")
++        _need(self.step is None or type(self.step) is int and 1 <= self.step <= 128,
++              "FIXED_OBSERVATION_STEP")
++        _need(owner.phase_calls < MAX_PHASE_CALLS and len(owner.active) < MAX_NESTING,
++              "BOUNDED_OBSERVATION_PHASE_CALLS")
++        owner.phase_calls += 1
++        self.ordinal = owner.phase_calls
++        owner.phases[self.name]["attempts"] += 1
++        self.started = _sample()
++        owner.active.append((self.ordinal, self.name, self.step))
++        return self
++
++    def __exit__(self, exc_type, exc, tb):
++        if self.owner is None:
++            return False
++        owner = self.owner
++        stopped = _sample()
++        _need(owner.active and owner.active[-1][0] == self.ordinal,
++              "OBSERVATION_STACK_ORDER")
++        owner.active.pop()
++        change = owner._finish(owner.phases[self.name], self.started, stopped,
++                               exc_type is None)
++        owner.recent.append({"phase_ordinal": self.ordinal, "phase": self.name,
++                             "step": self.step, "returned": exc_type is None,
++                             "error_type": None if exc_type is None else exc_type.__name__[:80],
++                             **change})
++        del owner.recent[:-MAX_RECENT_PHASES]
++        return False
++
++def phase(observer, name, step=None):
++    return _Span(observer, name, step)
++
++class PhaseMetrics:
++    def __init__(self):
++        self.started = _sample()
++        self.phases = {name: _blank() for name in PHASES}
++        self.io = {name: _blank() for name in IO_KINDS}
++        self.phase_calls = self.io_calls = 0
++        self.active, self.recent = [], []
++
++    def _finish(self, stats, start, stop, returned):
++        wall, cpu = stop[0]-start[0], stop[1]-start[1]
++        deltas = tuple(b-a for a, b in zip(start[2], stop[2]))
++        _need(wall >= 0 and cpu >= 0 and all(v >= 0 for v in deltas),
++              "MONOTONE_OBSERVATION_COUNTERS")
++        stats["returns" if returned else "exceptions"] += 1
++        stats["wall_ns"] += wall
++        stats["cpu_ns"] += cpu
++        stats["max_wall_ns"] = max(stats["max_wall_ns"], wall)
++        stats["max_cpu_ns"] = max(stats["max_cpu_ns"], cpu)
++        for key, value in zip(COUNTER_KEYS, deltas):
++            stats[key] += value
++        _need(all(type(value) is int and 0 <= value < (1 << 63)
++                  for value in stats.values()), "OBSERVATION_COUNTER_INTEGER_CAP")
++        return {"wall_ns": wall, "cpu_ns": cpu,
++                **dict(zip(COUNTER_KEYS, deltas))}
++
++    def run_io(self, name, operation, *args, **kwargs):
++        _need(name in IO_KINDS and self.io_calls < MAX_IO_CALLS,
++              "FIXED_BOUNDED_IO_OBSERVATION")
++        self.io_calls += 1
++        stats = self.io[name]
++        stats["attempts"] += 1
++        started = _sample()
++        returned = False
++        try:
++            result = operation(*args, **kwargs)
++            returned = True
++            return result
++        finally:
++            self._finish(stats, started, _sample(), returned)
++
++    def snapshot(self):
++        stopped = _sample()
++        return {
++            "schema": "hepta.same12.phase-io-observation.v1",
++            "phase_attempts": self.phase_calls, "io_attempts": self.io_calls,
++            "wall_since_observer_creation_ns": stopped[0]-self.started[0],
++            "cpu_since_observer_creation_ns": stopped[1]-self.started[1],
++            "rusage_since_creation": dict(zip(
++                COUNTER_KEYS, (b-a for a, b in zip(self.started[2], stopped[2])))),
++            "phase_intervals": {key: dict(value) for key, value in self.phases.items()},
++            "io_intervals": {key: dict(value) for key, value in self.io.items()},
++            "active_phase_prefix": list(self.active),
++            "last_completed_or_exception_phase_scopes": list(self.recent),
++            "retained_recent_phase_scopes_limit": MAX_RECENT_PHASES,
++            "all_phase_aggregate_counts_retained": True,
++            "inclusive_nested_intervals_must_not_be_summed": True,
++            "rusage_block_operations_are_not_bytes": True,
++            "scheduler_wait_time_directly_measured": False,
++            "not_separately_instrumented": ["owner", "runtime_binding", "source_input_hashing",
++                              "archive_creation", "provider", "library_upload",
++                              "individual_open_close_calls"],
++            "window_elapsed_includes_unclassified_gaps": True,
++            "hard_exit_may_omit_unsaved_observation_tail": True,
++            "observations_never_select_points_or_change_math": True,
++        }

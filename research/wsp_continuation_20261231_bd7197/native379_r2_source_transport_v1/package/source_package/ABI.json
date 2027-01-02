@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.original379.raw-ieee-u2432.abi-source.v1",
+  "status": {
+    "0": "Complete; math_pass can0 or1",
+    "1": "Shape/header error before any output write",
+    "2": "Unsupported domain/structure; discard whole output",
+    "3": "Overflow; discard whole output"
+  },
+  "core_schema": "hepta.hia.program.v9",
+  "module": "protected_original379_u2432_v1",
+  "entry": "guard379_field_u2432_v1",
+  "parameters": [
+    "readbuf",
+    "mutbuf"
+  ],
+  "returns": [
+    "u32"
+  ],
+  "input_bytes": 148864,
+  "output_bytes": 231296,
+  "limbs64": 38,
+  "bits": 2432,
+  "grid": 1223,
+  "input": [
+    {
+      "offset": 0,
+      "bytes": 64,
+      "kind": "8u64le",
+      "values": [
+        "0x31573347",
+        1,
+        48,
+        354,
+        379,
+        1223,
+        148864,
+        0
+      ]
+    },
+    {
+      "offset": 64,
+      "bytes": 384,
+      "kind": "candidate original96 F32 words"
+    },
+    {
+      "offset": 448,
+      "bytes": 384,
+      "kind": "current original96 F32 words"
+    },
+    {
+      "offset": 832,
+      "bytes": 384,
+      "kind": "original-parent96 F32 words"
+    },
+    {
+      "offset": 1216,
+      "bytes": 384,
+      "kind": "original48 strictly positive F64 RMS words"
+    },
+    {
+      "offset": 1600,
+      "count": 354,
+      "stride": 416,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 384,
+          "kind": "original48 F64 feature words"
+        },
+        {
+          "offset": 384,
+          "bytes": 8,
+          "kind": "original nonnegative F64 margin"
+        },
+        {
+          "offset": 392,
+          "bytes": 8,
+          "kind": "sign bit0=+1,1=-1"
+        },
+        {
+          "offset": 400,
+          "bytes": 8,
+          "kind": "original protected order ordinal0..353"
+        },
+        {
+          "offset": 408,
+          "bytes": 8,
+          "kind": "zero reserved"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "header_bytes": 128,
+    "header_offsets": {
+      "magic": 0,
+      "version": 8,
+      "logical_constraints": 16,
+      "completed": 24,
+      "math_pass": 32,
+      "protected_completed": 40,
+      "protected_pass_count": 48,
+      "budget_pass": 56,
+      "structural_logical_checks": 64,
+      "grid": 72,
+      "completed_logical_checks": 80,
+      "expected_protected_rows": 88,
+      "field_structure_checked": 96,
+      "scratch_pass_zero_on_success": 104,
+      "reserved0": 112,
+      "reserved1": 120
+    },
+    "scratch": {
+      "start": 128,
+      "end_exclusive": 4096,
+      "zero_on_success": true,
+      "wide_registers": 12,
+      "register_bytes": 304,
+      "decoder_records_start": 3776
+    },
+    "comparisons": {
+      "start": 4096,
+      "count": 355,
+      "stride": 640,
+      "protected_ordinals": [
+        0,
+        353
+      ],
+      "budget_ordinal": 354,
+      "fields": {
+        "ordinal": 0,
+        "core_status": 8,
+        "math_pass": 16,
+        "kind": 24,
+        "left_integer_304B": 32,
+        "right_integer_304B": 336
+      }
+    },
+    "magic": "0x314F3347"
+  },
+  "exceptions": "ABI status/trap/unknown also reject; never interpret only low32 return bits",
+  "alias_rule": "Official borrowed-byte distinct immutable input/exclusive mutable output; no caller boolean",
+  "logical_mapping": {
+    "nonnegative": {
+      "domain_rows": [
+        0,
+        11
+      ],
+      "source": "validated nonnegative paired finite F32 pattern"
+    },
+    "original_parent_budget": {
+      "domain_row": 12,
+      "output_ordinal": 354
+    },
+    "protected": {
+      "domain_rows": [
+        13,
+        366
+      ],
+      "output_ordinals": [
+        0,
+        353
+      ]
+    },
+    "finite_halfword_upper": {
+      "domain_rows": [
+        367,
+        378
+      ],
+      "source": "validated finite F32 primary halves"
+    }
+  },
+  "candidate_creation": false,
+  "stable_input_writes": 0,
+  "parameter_owner_calls": 0,
+  "adoption": false,
+  "actual_input_qualified": false,
+  "generated_core": false,
+  "scientific_execution_admitted": false
+}

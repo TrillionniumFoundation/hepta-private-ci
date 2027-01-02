@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.train30.mirror-release.root-sequence.v1",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v2",
+  "root_is_only_dispatcher": true,
+  "dispatch_performed": false,
+  "scientific_execution_admitted": false,
+  "source_tree": "2f8f7c83f4e2a3562fb750b0c0632616b0daeb4e",
+  "source_freeze": {
+    "blob": "2e25b13038786de099ec5c0fbdbfb48bb0b558d9",
+    "bytes": 4963,
+    "sha256": "ca534b5911cea36ed6da06a75c1985743afd9b2e333605a25970ce06c6ddf467"
+  },
+  "source_member_count": 23,
+  "source_total_bytes": 119962,
+  "stage_source": {
+    "bytes": 11980,
+    "sha256": "bc9e5cf19f89bcf68feb3c6e7625b18f67bdf0ba622a61818d34f606a0c62211"
+  },
+  "stage_stdin": {
+    "bytes": 164011,
+    "sha256": "04e96a21df396e26d4330221cf5a1873b7e4ad760d5b5d75a1541236408a1353"
+  },
+  "host": "ROG",
+  "python_path": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+  "python_metadata_admission_required": true,
+  "staging_namespace": "/home/qian-qi/HeptaRuntimeTasks/wsp-train30-wrong-guard-margin-bd719729-v2",
+  "sequence": [
+    "Root source/control review",
+    "one exact create-only byte stage (90s); authoritative external exit and post-fsync stdout required",
+    "one metadata phase (120s), no source target import",
+    "Root binds independent source review + actual metadata + config + external outcome in new ROOT_ADMISSION.json",
+    "one science phase (120s); no automatic retry",
+    "retain every phase original prefix, final inventory, stdout/stderr and authoritative external terminal; archive all original bytes"
+  ],
+  "science_no_admission_without_fresh_metadata": true,
+  "science_success_does_not_imply_all_LPs_completed": true,
+  "reference_original_job_not_replayed": "1a2d634bafd-2493-17b1",
+  "existing_namespace_is_failure_not_replay_or_overwrite": true,
+  "v1_failure_job_preserved": "1a2d67e1102-2493-1dfb"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.same12.final-source-review.v5",
+  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
+  "review_pass": true,
+  "source_freeze_sha256": "abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1",
+  "entry_source_sha256": "065d842a0b76acaa77200366e449f4573b1a01576a25ad5d9719b5c3b07ba9bc",
+  "source_tree": "cfc30219012f4ad04cb6e524bc454becfbf354ab",
+  "source_stage_eligible": true,
+  "metadata_execution_eligible": true,
+  "scientific_execution_admitted": false,
+  "review_scope": [
+    "Complete Schur LDL factor production and independent all-entry verification",
+    "Identity Hessian only; exact immutable 379-row domain and strict adjacent-step warm working-set validation",
+    "Fresh gradient/rhs/dual every direction; all 379 primal and complementary checks plus all 12 stationarity checks remain after every projection",
+    "Lossless canonical JSON string tokens; per-reference original-byte comparison; full reconstruction before write; SHA collision cannot substitute a different token",
+    "20 MiB science evidence and 240 s per-arm budgets unchanged; raw result and binary payload formats unchanged; checkpoint records are not success terminals",
+    "Worker exit, process-group cleanup, runtime/source/input post-identity and original outer terminal remain required"
+  ],
+  "source_only_validation_observed": {
+    "python_ast_compile_count": 33,
+    "target_imports": 0,
+    "tool_chunk": "e9903b"
+  },
+  "review_limitations": [
+    "No new numerical execution performed by this review",
+    "No claim 128 steps will fit before actual execution",
+    "No equivalence to a Torch training kernel or full OS closure",
+    "No quality, NDU, production adoption or new holdout inference"
+  ],
+  "resource_policy": {
+    "actual_ROG_metadata_required": true,
+    "external_timeout_canonical_path": "/usr/lib/cargo/bin/coreutils/timeout",
+    "external_timeout_sha256": "5f38b5ed469e7b3c11ab75230de360651268d983260b5c9cea36f81a5a8ed842",
+    "external_success_seconds": 600,
+    "external_cleanup_seconds": 1,
+    "H_provider_timeout_seconds": 605,
+    "automatic_retry": false
+  }
+}

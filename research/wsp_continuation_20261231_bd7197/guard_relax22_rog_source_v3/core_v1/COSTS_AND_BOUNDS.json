@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.guard-relax22.cost-bound-draft.v1",
+  "counts_are_planned_except_saved_metadata": true,
+  "setup": {
+    "archive_adapters": 1,
+    "representation": "hcsn",
+    "domain_constructions": 1,
+    "independent_construction": 1,
+    "shared_gram_upper_products": 29952,
+    "independent_full_gram_products": 55296,
+    "linear_products_each_build": 4608,
+    "additional_old_scale_products": 9216,
+    "additional_pair_mass_additions": 4608,
+    "identity_rows": 384,
+    "pair_metadata_checks": 192
+  },
+  "optimization": {
+    "QP_max": 3,
+    "iterations_each_max": 64,
+    "total_iterations_max": 192,
+    "linear_system_order_max": 24,
+    "independent_KKT_max": 3,
+    "retained_primal_and_complementarity_rows_sum": 1093,
+    "stationarity_equations": 36,
+    "LDL_max": 3,
+    "BP_or_AD_calls": 0,
+    "external_optimizer": 0
+  },
+  "realization": {
+    "paths_max": 3,
+    "trials_max": 192,
+    "RNE_halfword_calls_max": 2268,
+    "RNE_F32_decoder_calls_max": 79380,
+    "RNE_binary_comparisons_max": 70308,
+    "retained_target_plus_trial_plus_final_physical_rows_max": 72138,
+    "original379_diagnostic_rows_endpoint_and_selected_max": 2274,
+    "objective_readouts_max": 7,
+    "removed_dual_metadata_comparisons": 44
+  },
+  "evaluation": {
+    "objects": 4,
+    "rows_each": 384,
+    "new_exact_score_envelopes": 1536,
+    "primary_12wide_dot_calls": 3072,
+    "primary_products": 36864,
+    "interval_qualifier": "original RNE premises only; no actual NumPy invocation",
+    "C_score": 0
+  },
+  "arithmetic": {
+    "input_bits": 32768,
+    "state_bits": 65536,
+    "work_bits": 131073,
+    "global_tracked_fraction_binary_ops_max": 300000000,
+    "setup_ops_max": 20000000,
+    "each_arm_ops_max": 90000000,
+    "readout_ops_max": 10000000,
+    "all_internal_integer_steps_counted": false
+  },
+  "resources": {
+    "same_v5_total_envelope": true,
+    "setup_wall_CPU": [
+      30,
+      30
+    ],
+    "each_arm_wall_CPU": [
+      150,
+      140
+    ],
+    "readout_wall_CPU": [
+      30,
+      20
+    ],
+    "work_wall_seconds": 515,
+    "worker_CPU": [
+      480,
+      488
+    ],
+    "worker_AS_bytes": 536870912,
+    "owner_CPU": [
+      20,
+      22
+    ],
+    "owner_AS_bytes": 268435456,
+    "owner_success_seconds": 540,
+    "owner_alarm_seconds": 570,
+    "Root_outer_success_seconds": 600,
+    "Root_cleanup_seconds": 1,
+    "affinity_CPUs": 1,
+    "nice_minimum": 15,
+    "actual_owner_implemented_or_qualified": false
+  },
+  "evidence": {
+    "per_science_file_bytes": 3145728,
+    "science_total_bytes": 20971520,
+    "science_files": 480,
+    "journal_records": 20000,
+    "run_total_bytes": 24117248,
+    "run_files": 512,
+    "original_bundle_bytes": 28311552,
+    "part_count": 8,
+    "part_bound": 3932160,
+    "summary_bytes": 1048576,
+    "total_artifact_bytes": 33554432,
+    "stdout_bytes": 1048576,
+    "stderr_bytes": 1048576,
+    "all_success_failure_prefixes_required": true
+  },
+  "no_finite_completion_guarantee": true,
+  "no_equal_actual_time_or_compute_claim": true
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.local-finite-math.external-observation.v1",
+  "original_exec_tool": {
+    "chunk_id": "b5d11f",
+    "wall_time_seconds": 0.279121548,
+    "exit_code": 0,
+    "original_token_count": 152,
+    "output": "{\"pass\": true, \"cases\": 28, \"expected_rejections\": 12, \"explicit_entry_counts\": {\"compile_joint_cache\": {\"attempts\": 2, \"returns\": 1, \"raises\": 1}, \"compare_ndu_delta\": {\"attempts\": 14, \"returns\": 13, \"raises\": 1}, \"pack_native_comparison\": {\"attempts\": 14, \"returns\": 13, \"raises\": 1}, \"native_polynomial_reference\": {\"attempts\": 16, \"returns\": 13, \"raises\": 3}, \"evaluate_terminal_edit\": {\"attempts\": 8, \"returns\": 3, \"raises\": 5}, \"terminal_moments\": {\"attempts\": 1, \"returns\": 0, \"raises\": 1}}, \"result_bytes\": 24130, \"result_sha256\": \"c1bc0d1310a8f1febc085acd9428a1580abbbe40db0302e64db0eef5b51ad300\"}\n"
+  },
+  "exact_command": "python3 - <<'PY'\nimport hashlib,json,os\nfrom pathlib import Path\nroot=Path('/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_r2_dcd87022')\nf=json.loads((root/'TEST_SOURCE_FREEZE.json').read_bytes())\nfor name,d in f['files'].items():\n b=(root/name).read_bytes(); assert len(b)==d['bytes'] and hashlib.sha256(b).hexdigest()==d['sha256'],name\nassert not (root/'actual_once').exists()\nos.execv('/usr/bin/timeout',['/usr/bin/timeout','--signal=KILL','8s','/usr/bin/python3','-B',str(root/'run_new_checks.py')])\nPY",
+  "source_tree": "6815fb92505523574a75149d2c5eba65ad214938",
+  "prior_failed_attempt_blob": "37aa8c575126e3f4265a2f65d6abf93ae54f75ac",
+  "original_Root_checks_rerun": false,
+  "H_processes": 0
+}

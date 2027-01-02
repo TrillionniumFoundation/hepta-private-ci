@@ -107,5 +107,40 @@ class GaussianForecastRegistrationTests(unittest.TestCase):
             owned.admitted_profile(duplicate, seed_only=False)
 
 
+    def test_owned_link_effects_cannot_escape_their_exact_feature(self):
+        build = self.repo / "codex-rs/utils/hia-native/build.rs"
+        original = build.read_text()
+        for module, helper, feature in (
+            ("gaussian_pairwise_frame", "gaussian_owned", "gaussian-pairwise-frame"),
+            ("gaussian_pairwise_forecast", "gaussian_forecast_owned", "gaussian-pairwise-forecast"),
+        ):
+            invocation = f'{helper}::link_owned_native("{module}");'
+            call = f'    #[cfg(feature = "{feature}")]\n    {invocation}\n'
+            for mode in ("unguarded", "ordinary-native", "extra-unguarded"):
+                with self.subTest(module=module, mode=mode):
+                    if mode == "unguarded":
+                        changed = original.replace(call, f"    {invocation}\n")
+                    elif mode == "ordinary-native":
+                        changed = original.replace(
+                            call, f'    #[cfg(feature = "hia-native")]\n    {invocation}\n')
+                    else:
+                        changed = original + f"\n    {invocation}\n"
+                    self.assertNotEqual(changed, original)
+                    build.write_text(changed)
+                    with self.assertRaisesRegex(ValueError, "exact cfg"):
+                        consumers.select_consumers(self.repo, self.rows, self.owners)
+                    build.write_text(original)
+
+    def test_frame_helper_source_closure_is_present_in_every_feature_mode(self):
+        build = self.repo / "codex-rs/utils/hia-native/build.rs"
+        original = build.read_text()
+        declaration = "#[allow(dead_code)]\nmod gaussian_owned {"
+        changed = original.replace(
+            declaration, '#[cfg(feature = "gaussian-pairwise-frame")]\nmod gaussian_owned {')
+        self.assertNotEqual(changed, original)
+        build.write_text(changed)
+        with self.assertRaisesRegex(ValueError, "exact cfg"):
+            consumers.select_consumers(self.repo, self.rows, self.owners)
+
 if __name__ == "__main__":
     unittest.main()

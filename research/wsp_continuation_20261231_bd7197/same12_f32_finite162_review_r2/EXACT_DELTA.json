@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.r2-independent-exact-delta.v1",
+  "source_tree": "73a2a67e429c302bdac245a35ba7c52c2ca61b4b",
+  "checks": {
+    "kernel_old_occurrences": 1,
+    "kernel_new_occurrences": 1,
+    "kernel_only_exact_replacement": true,
+    "source/run_once.py": {
+      "exact_key_only": true
+    },
+    "INPUT_BINDINGS.json": {
+      "exact_key_only": true
+    },
+    "PROTOCOL.json": {
+      "exact_key_only": true
+    },
+    "templates/ROOT_ADMISSION.template.json": {
+      "exact_key_only": true
+    },
+    "root_requests_exact_id_and_binding_only": true,
+    "old_freeze_entries": 17,
+    "unchanged": [
+      "source/saved_inputs.py",
+      "source/stage_saved_members.py",
+      "METHOD_AND_PROOF_ZH.md",
+      "SAVED_GEOMETRY.public.json",
+      "SOURCE_PROVENANCE.json",
+      "DRAFT_SOURCE_HISTORY.json",
+      "README.md",
+      "templates/FINAL_SOURCE_REVIEW.template.json",
+      "source_reference/primary12_algebra.py.txt",
+      "source_reference/supervised_problem.py.txt",
+      "source_reference/fixed_realization.py.txt"
+    ],
+    "changed": [
+      "source/finite_repair.py",
+      "source/run_once.py",
+      "INPUT_BINDINGS.json",
+      "PROTOCOL.json",
+      "templates/ROOT_ADMISSION.template.json",
+      "templates/ROOT_REQUESTS.template.json"
+    ]
+  },
+  "old_kernel_block": "    need(current[\"old48\"] == parent[\"old48\"] == incumbent[\"old48\"]\n         == tuple(domain_wire[\"original_old24_words\"]),\n         \"ORIGINAL_OLD48_WORDS\")",
+  "new_kernel_block": "    # The zero-posterior parent is the budget anchor. Its old block may differ.\n    # The frozen original old_cost retains that difference in the budget row.\n    need(current[\"old48\"] == incumbent[\"old48\"]\n         == tuple(domain_wire[\"original_old24_words\"]),\n         \"ORIGINAL_OLD48_WORDS\")",
+  "source_windows": {
+    "source/finite_repair.py": {
+      "prefix_chars": 9068,
+      "suffix_chars": 13714,
+      "old": "need(current[\"old48\"] == pa",
+      "new": "# The zero-posterior parent is the budget anchor. Its old block may differ.\n    # The frozen original old_cost retains that difference in the budget row.\n    need(cur"
+    },
+    "source/run_once.py": {
+      "prefix_chars": 596,
+      "suffix_chars": 21322,
+      "old": "v1",
+      "new": "parent-r2"
+    },
+    "INPUT_BINDINGS.json": {
+      "prefix_chars": 119,
+      "suffix_chars": 3947,
+      "old": "v1",
+      "new": "parent-r2"
+    },
+    "PROTOCOL.json": {
+      "prefix_chars": 113,
+      "suffix_chars": 5060,
+      "old": "v1",
+      "new": "parent-r2"
+    },
+    "templates/ROOT_ADMISSION.template.json": {
+      "prefix_chars": 119,
+      "suffix_chars": 565,
+      "old": "v1",
+      "new": "parent-r2"
+    },
+    "templates/ROOT_REQUESTS.template.json": {
+      "prefix_chars": 118,
+      "suffix_chars": 2310,
+      "old": "v1\",\n  \"scientific_execution_admitted\": false,\n  \"template_not_executable\": true,\n  \"automatic_retry\": false,\n  \"byte_stage\": {\n    \"argv\": [\n      \"__ACTUAL_GNU_TIMEOUT__\",\n      \"--signal=TERM\",\n      \"--kill-after=1s\",\n      \"20s\",\n      \"__ACTUAL_PYTHON__\",\n      \"-I\",\n      \"-B\",\n      \"__PACKAGE__/source/stage_saved_members.py\",\n      \"--archive\",\n      \"__ORIGINAL_COLD_R1_LIBRARY_ZIP__\",\n      \"--binding\",\n      \"__PACKAGE__/INPUT_BINDINGS.json\",\n      \"--binding-sha\",\n      \"305a7806bf9a7b28f604c7a572b25739708bed9b42f78d038463315737ff7b81",
+      "new": "parent-r2\",\n  \"scientific_execution_admitted\": false,\n  \"template_not_executable\": true,\n  \"automatic_retry\": false,\n  \"byte_stage\": {\n    \"argv\": [\n      \"__ACTUAL_GNU_TIMEOUT__\",\n      \"--signal=TERM\",\n      \"--kill-after=1s\",\n      \"20s\",\n      \"__ACTUAL_PYTHON__\",\n      \"-I\",\n      \"-B\",\n      \"__PACKAGE__/source/stage_saved_members.py\",\n      \"--archive\",\n      \"__ORIGINAL_COLD_R1_LIBRARY_ZIP__\",\n      \"--binding\",\n      \"__PACKAGE__/INPUT_BINDINGS.json\",\n      \"--binding-sha\",\n      \"482ca5ba3908805eb29d62897884e6c9ba5694bd71a39d861494d7f05645a275"
+    }
+  }
+}

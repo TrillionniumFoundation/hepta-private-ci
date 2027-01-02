@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.hia-native-ci.literal-closure-repair.v1",
+  "status": "SOURCE_REPAIR_READY_TARGET_TESTS_PENDING",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "workflow_run": 53267969974,
+  "run_attempt": 1,
+  "workflow_name": "HIA native owners",
+  "workflow_path": ".github/workflows/hia-native.yml",
+  "run_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53267969974",
+  "event": "pull_request",
+  "run_head_commit": "a5078eea979cd1de7a67044d495a855c4f8968af",
+  "actual_checkout_commit": "12ddaf34b56ecc440d607c41fe942b49c799cc14",
+  "actual_failed_ci_preserved": true,
+  "separate_ndu_workflow_run_not_substituted": 53267970054,
+  "evidence": {
+    "run_metadata": "original_logs/RUN.original.json",
+    "jobs_metadata": "original_logs/JOBS.original.json",
+    "decoded_log_files": [
+      {
+        "job_id": 164961713212,
+        "path": "original_logs/164961713212.txt",
+        "bytes": 227115,
+        "sha256": "c268cc1725df762ec6fb75cb0b4f2744ee8c689b3a82f3332674e092a5925bd5"
+      },
+      {
+        "job_id": 164961713487,
+        "path": "original_logs/164961713487.txt",
+        "bytes": 226735,
+        "sha256": "7860ffad6e43c98adfc50dee2bf448a4c0de1cc7f0675311f7c89f11c7c9501d"
+      },
+      {
+        "job_id": 164966811296,
+        "path": "original_logs/164966811296.txt",
+        "bytes": 43619,
+        "sha256": "bb55d9228d8f12d9c42f3e4d64978c46534fc4443a6edd3f28a47b7428d5bbd5"
+      }
+    ],
+    "key_head_and_merge_sources_equal": [
+      "codex-rs/utils/hia-native/build.rs",
+      "hia/target_provenance.py",
+      "hia/tests/test_target_provenance.py"
+    ],
+    "actual_failed_dep_info_file_recovered": false
+  },
+  "observed_failure": {
+    "matrix_jobs": [
+      {
+        "id": 164961713212,
+        "name": "consumer-default"
+      },
+      {
+        "id": 164961713487,
+        "name": "consumer-native"
+      }
+    ],
+    "failing_step": "Test validation orchestration",
+    "failing_test": "test_current_v7_build_script_keeps_its_actual_new_include",
+    "test_result": "25 tests, one error",
+    "error": "ValueError: HIA build-script dependency closure differs from current source",
+    "locations": [
+      {
+        "path": "hia/tests/test_target_provenance.py",
+        "line": 537
+      },
+      {
+        "path": "hia/target_provenance.py",
+        "line": 376
+      },
+      {
+        "path": "hia/target_provenance.py",
+        "line": 304
+      }
+    ],
+    "gate_expression": "wanted <= dependencies",
+    "downstream_steps": [
+      {
+        "name": "Test Linux sandbox library",
+        "outcome": "skipped"
+      },
+      {
+        "name": "Build B1-B3 and validate current owners",
+        "outcome": "skipped"
+      },
+      {
+        "name": "Require Linux sandbox and native owner results",
+        "outcome": "failure"
+      }
+    ],
+    "aggregate": {
+      "job_id": 164966811296,
+      "name": "native",
+      "gate": "Require complete default and native consumer evidence",
+      "outcome": "failure"
+    }
+  },
+  "source_diagnosis": {
+    "status": "DETERMINISTIC_SOURCE_INCOMPATIBILITY_IDENTIFIED",
+    "actual_facts": "Both logs reach the same missing-dependency check after rustc succeeds. The test compiles the current build.rs with no gaussian-pairwise-frame cfg. The head and actually tested merge versions of the three key files were separately read and match.",
+    "derivation": "helper_closures recursively scans every literal include!/path without evaluating cfg. The build script places cargo_owned_build.rs inside a gaussian-pairwise-frame cfg module; that helper includes cargo_owned_object.rs. With this cfg absent, rustc does not expand that module, so these two literal sources cannot enter the expected compiler dep-info through that route. The required closure still contains them. This identifies a source-level mismatch; no missing names were fabricated as a direct read of the failed temporary .d file.",
+    "conditional_helper_paths": [
+      "hia/cargo_owned_build.rs",
+      "hia/cargo_owned_object.rs"
+    ],
+    "not_a_new_native_result": "The pipeline never reached its downstream owner/native validation steps; this failure does not show an arithmetic or owner runtime defect."
+  },
+  "repair": {
+    "files": [
+      {
+        "path": "codex-rs/utils/hia-native/build.rs",
+        "old_bytes": 19829,
+        "old_sha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+        "new_git_blob": "76a89b4a49216235ad94340d08355d990c923c3d",
+        "new_bytes": 19951,
+        "new_sha256": "04518f2f883cf004ba729074253a85dc5c694ebd4e577d25cbe6606b86c3b2bf",
+        "common_prefix_lines": 5,
+        "common_suffix_lines": 464,
+        "old_changed_lines": 1,
+        "new_changed_lines": 3,
+        "patch_exact_reconstruction": true
+      },
+      {
+        "path": "hia/tests/test_target_provenance.py",
+        "old_bytes": 31749,
+        "old_sha256": "504b6f23c56f07bb863c7aff49e91879e5837007f580977b617e0b811e62b6cc",
+        "new_git_blob": "e0ddb163e548963a7a5d18de37fff07fdbe6c6ec",
+        "new_bytes": 32335,
+        "new_sha256": "02f0088f5af37bc2664656032397600fb20ad58eca29f90b0b180d452c9483cd",
+        "common_prefix_lines": 540,
+        "common_suffix_lines": 10,
+        "old_changed_lines": 3,
+        "new_changed_lines": 14,
+        "patch_exact_reconstruction": true
+      }
+    ],
+    "patch": "NATIVE_OWNER_LITERAL_CLOSURE.patch",
+    "runtime_change": "Make the Gaussian helper module unconditional so rustc observes the same fixed literal source closure in all feature modes. The existing feature-gated main call remains unchanged, and the helper contains only declarations until called.",
+    "dead_code_attribute": "#[allow(dead_code)] is limited to this otherwise unused module in feature-off builds; it does not waive an admission, provenance or test condition.",
+    "test_change": "The current-source test requires exact input identities for the original v7 helper and both owned helpers, rejects dep-info with either owned helper removed, restores original dep-info after each check, then retains the original v7 removal/active-lease refusal test.",
+    "unmodified_gates": [
+      "hia/target_provenance.py and its wanted <= dependencies check",
+      "All Clippy extra-dependency and compiler/config provenance checks",
+      "The main() gaussian-pairwise-frame cfg at the link call",
+      "The owned helper's CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME and HIA_NATIVE checks",
+      "Allocator profile, native-selfhost mode, fixed-point, archive, object, ELF, source/hash and native-link receipt checks",
+      "Workflow mandatory orchestration, sandbox and owner steps and aggregate failure checks",
+      "The historical captured Clippy fixture"
+    ]
+  },
+  "verification": {
+    "metadata_ast_tool": {
+      "chunk_id": "9ea09e",
+      "wall_time_seconds": 0.533046108,
+      "exit_code": 0,
+      "original_token_count": 93,
+      "output": "{\"Rust_compiles\": 0, \"bytes\": 32335, \"current_test_present\": true, \"native_owner_executions\": 0, \"operation\": \"AST_ONLY_NO_TEST_EXECUTION\", \"python\": \"3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]\", \"sha256\": \"02f0088f5af37bc2664656032397600fb20ad58eca29f90b0b180d452c9483cd\", \"target_imports\": 0, \"test_calls\": 0, \"test_methods\": 25, \"unique_test_methods\": 25}\n"
+    },
+    "metadata_only": true,
+    "tests_defined_after_patch": 25,
+    "tests_executed": 0,
+    "Rust_compilation_calls": 0,
+    "H_process_calls": 0,
+    "SDK_VM_native_or_model_calls": 0,
+    "Git_ref_updates": 0,
+    "patch_exact_line_reconstruction": true,
+    "unmodified_build_suffix_lines": 464,
+    "old_and_new_test_only_declared_body_changed": true,
+    "feature_gate_call_literal_identical": true,
+    "actual_source_compiles_or_CI_passes_claimed": false
+  },
+  "required_actual_validation": [
+    "Apply only the two exact repository-relative files or the attached patch to a reviewed checkout; preserve the old failed run.",
+    "Run python3 hia/tests/test_target_provenance.py in the repository's declared toolchain. Confirm all 25 tests, including the two missing-helper refusals, pass.",
+    "Run the existing validation orchestration and unchanged default/native consumer matrix through their downstream sandbox and native owner steps. Do not replace missing evidence with the AST-only receipt.",
+    "Use fresh provenance-bound outputs or the unchanged target admission logic after the source change; do not relabel old failed target contents."
+  ],
+  "limitations": [
+    "This is a fix against exact a507 and its actual tested merge. It is not a blanket audit of newer main.",
+    "The expected additional rustc dep-info names are a source derivation pending actual regression execution; the failed transient .d bytes were not recovered.",
+    "No Rust unit test, compilation, owner, VM, native or H task was invoked for this patch. The only local process parsed the test Python source with ast.parse.",
+    "The new module is always compiled, but its admission and link code still runs only under the existing feature-gated call. Compiler-cost effects have not been benchmarked."
+  ]
+}

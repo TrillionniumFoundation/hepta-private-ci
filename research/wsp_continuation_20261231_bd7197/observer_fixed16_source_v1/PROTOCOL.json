@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.symmetry-readback.fixed-regression-protocol.v1",
+  "status": "SOURCE_FROZEN_EXECUTION_NOT_ADMITTED",
+  "task": "bounded future observability patch and 16 fixed synthetic mock comparisons",
+  "science": false,
+  "installed_release_change": false,
+  "cloud_task_creation": false,
+  "original_failure": {
+    "adapter_sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+    "put_returns": 4,
+    "next_phase": "archive_readback_verify",
+    "recorded_exception": {
+      "module": "builtins",
+      "class": "OSError"
+    },
+    "root_cause": "NOT_DETERMINED"
+  },
+  "cases": 16,
+  "adapter_variants": 2,
+  "adapter_upload_attempts_on_complete": 32,
+  "mock_put_returns_on_complete": 122,
+  "private_observations_retained_on_complete": 14,
+  "records_on_complete": 32,
+  "new_http_calls": 0,
+  "real_sdk_imports": 0,
+  "private_science_input_bytes": 0,
+  "source_ast_only": true,
+  "fixture_executions": 0,
+  "limits": {
+    "work_success_wall_s": 8,
+    "direct_exit_wall_s": 9,
+    "root_outer_wall_s": 10,
+    "cpu_soft_hard_s": [
+      5,
+      6
+    ],
+    "address_space_bytes": 268435456,
+    "cpu_affinity_count": 1,
+    "single_process": true,
+    "source_files_max": 24,
+    "source_total_bytes_max": 524288,
+    "runtime_keys_max": 64,
+    "runtime_bytes_max": 134217728,
+    "runtime_single_file_max": 67108864,
+    "record_lines_max": 40,
+    "record_bytes_max": 16384,
+    "private_observer_events_max": 48,
+    "private_observer_bytes_max": 32768,
+    "public_stderr_observation_bytes_max": 4096,
+    "output_regular_files_max": 64,
+    "output_directories_max": 64,
+    "output_total_bytes_max": 1048576
+  },
+  "entry": {
+    "module": "tests/run_once.py",
+    "argv": [
+      "-I",
+      "-B",
+      "tests/run_once.py",
+      "--root",
+      "ABSOLUTE_NEW_FROZEN_PACKAGE",
+      "--source-freeze-sha256",
+      "FROZEN_SOURCE_SHA",
+      "--root-admission",
+      "ROOT_CREATED_ADMISSION_PATH"
+    ],
+    "python_executable": "PENDING_ACTUAL_RUNTIME_BINDING"
+  },
+  "before_execution": [
+    "complete independent source review",
+    "exact runtime binding (regular real interpreter and listed key files; not full OS closure)",
+    "Root-created admission matching this freeze",
+    "external 10 second process timeout",
+    "create-only actual_once does not yet exist"
+  ],
+  "completion": [
+    "external process exit 0",
+    "RESULT completed",
+    "TERMINAL completed",
+    "all 16 cases and 32 mock adapter calls checked",
+    "32 fsynced records",
+    "source/runtime before-after equality",
+    "final output cap and wall gate"
+  ],
+  "failure": {
+    "retry": false,
+    "keep_all_raw_prefix": true,
+    "collect": "entire actual_once recursively plus exact stderr/stdout/external observation; no ZIP dependency",
+    "direct_exit_may_prevent_failure_json": true,
+    "uncompleted_counts": "completed lower bounds only"
+  },
+  "acceptance_scope": "fixed mock component; not cloud/SDK/native or original-job recovery",
+  "authority": {
+    "release": false,
+    "resume": false,
+    "science": false,
+    "install": false,
+    "reference_mutation": false
+  }
+}

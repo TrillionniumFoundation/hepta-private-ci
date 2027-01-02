@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.exact-interval.saved-audit-final-review.v1",
+  "review_pass": true,
+  "actual_saved_only_audit_completed": true,
+  "production_adoption_admitted": false,
+  "bindings": {
+    "source_tree": "ab8cf85a9d7690d079e864e2e410fb4f05591c8a",
+    "source_freeze": {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 837,
+      "sha256": "39a17656d940fdfcdf9e22f07e9aba342be8c8e729c4903678d70fc771baad26"
+    },
+    "request": {
+      "path": "RUN_REQUEST.json",
+      "bytes": 762,
+      "sha256": "e5c592487f1b840545da7ce61bd51fe404de78505109d6c491b6005d74819e45"
+    },
+    "input_bindings": {
+      "bytes": 16384,
+      "sha256": "a707eff6e33fb080da55ca6d0289724a27dd1f180f0bb9eb061ce833e8c53442"
+    },
+    "producer_result": {
+      "bytes": 88730,
+      "sha256": "1750cf408d4b1147a792eefe2e6596e76e1ee28071a0674308dac72c3743bce4"
+    },
+    "actual_result": {
+      "bytes": 8340,
+      "path": "RESULT.public.json",
+      "sha256": "d45feed9a543a79897035d6f01333df2281ccf92ee64a86bd5e1ba14a34ff4c6"
+    },
+    "private_records": {
+      "bytes": 339792,
+      "sha256": "a8a6c18e225bc65e3a006e90a15288fad32ab2d2b4240582b80e31de14bf5521"
+    },
+    "original_custody": {
+      "library_file_id": "libfile_fde3_f-35d40189fc2081919f6e399be7d990d4_8da960a3c0b48191a74898256d846263",
+      "backing_file_id": "file_00000000d03091f58657366ab71521b9",
+      "version": 0,
+      "file_name": "Exact_Interval_Consumer_v1_Complete.private.zip",
+      "bytes": 3905837,
+      "sha256": "b88816d3665a6ac5ffdaa221fdd12d8a8fef5bd751c97954675b791ce660fb83",
+      "originals": 57,
+      "original_bytes": 6157304,
+      "zip_members": 59
+    }
+  },
+  "external": {
+    "exit_code": 0,
+    "chunk_id": "f3daca",
+    "tool_wait_wall_s": 0.900684001,
+    "full_return_retained": true,
+    "no_session_returned": true,
+    "stdout_stderr_separation_not_provided_by_tool": true
+  },
+  "counts": {
+    "RNG_calls": 0,
+    "assertions": 211863,
+    "bytes_read": 12785810,
+    "contrast_summaries": 112,
+    "dot_replays": 0,
+    "field_decode_or_RNE": 0,
+    "max_rational_bits": 205,
+    "method_summaries": 80,
+    "new_design_generation": 0,
+    "new_scores": 0,
+    "optimizer_calls": 0,
+    "original_target_imports": 0,
+    "protection_checks": 708,
+    "rational_values_read": 7040,
+    "row_records": 720,
+    "saved_cached_actions": 2112,
+    "saved_interval_checks": 1408,
+    "zip_members_crc_read": 189
+  },
+  "conclusion": {
+    "two_fields_each_704_actions_equal_current": true,
+    "unknown_actions": 0,
+    "no_action_or_accuracy_gain_vs_current": true,
+    "train_new_and_current_correct": 346,
+    "train_rows": 384,
+    "parent_correct": 324,
+    "mixed_sign_correct": 348,
+    "exposed_pairs": 32,
+    "exposed_trajectories": 64,
+    "designs_per_trajectory": 5,
+    "not_320_independent_new_trajectories": true,
+    "new_blind_holdout": false,
+    "financial_NDU": false
+  },
+  "scope": {
+    "recomputed": [
+      "saved interval radius",
+      "saved endpoints and strict sign",
+      "cached binary64 representation/action",
+      "labels and group statistics from saved rows"
+    ],
+    "producer_evidence_not_replayed": [
+      "exact dot sum S",
+      "absolute product sum A",
+      "common lattice exponent",
+      "backend FMA/reduction behavior"
+    ],
+    "old_protected_action_comparisons": 708,
+    "full_379_constraint_recheck": false,
+    "new_RNE_or_field_decode": 0,
+    "new_dot_or_C_score": 0,
+    "model_gradient_RNG_SDK": 0
+  },
+  "custody": {
+    "original_57_after_equal": true,
+    "audit_source_after_equal": true,
+    "executor_reset_preceded_any_audit_execution": true,
+    "frozen_sources_restored_byte_identically": true,
+    "originals_created": 53,
+    "originals_existing_exact": 4,
+    "restoration_receipt": {
+      "bytes": 18942,
+      "sha256": "346740dd52f6376700299a0540c305c4bbf268132bd677593c98f9e41000be88"
+    },
+    "original_stat_identity_recreated": false,
+    "producer_full_terminal_carrier_retained": false,
+    "producer_terminal_scope": "Exact saved child receipt and explicitly normalized Root observation, not reconstructed original carrier."
+  },
+  "timing": {
+    "audit_cpu_interval_prefix_s": 0.6576139049999999,
+    "audit_wall_prefix_s": 0.7205488940089708,
+    "audit_cpu_since_process_start_s": 0.802411865,
+    "audit_wall_before_terminal_fsync_s": 0.7216536320047453,
+    "different_origins_not_additive": true,
+    "restoration_and_archival_are_separate_metadata_costs": true
+  },
+  "preserved_statuses": {
+    "original_F32_path": "FAILED",
+    "original_numpy_1408_consumer": "UNKNOWN",
+    "new_backend_qualification": false,
+    "production_adoption": false
+  },
+  "limitations": [
+    "This audit does not prove the saved exact S/A/grid fields equal a new independently replayed dot product.",
+    "The strict interval action statement remains conditional on the frozen arithmetic graph; it is not a new NumPy observation.",
+    "Source/runtime/input before-after records and all original file bytes agree; no historical OS memory state or atomic filesystem guarantee is reconstructed.",
+    "Classification action equality and saved accuracy counts do not establish probability calibration, financial payoff or NDU improvement.",
+    "708 saved action comparisons are not a new full 379-row margin or norm evaluation.",
+    "Original full terminal carrier is missing; normalized observation remains explicitly limited.",
+    "Current local audit does not bind an entire OS runtime closure."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.train30.resource-plan.v2",
+  "dispatch_authorized": false,
+  "owner_present": true,
+  "preferred_route": "Normal HeptaRuntime private-input route whose current accepted profile covers the self-imposed envelope; never PUBLIC_ML for these private arrays.",
+  "known_existing_profile_candidate": "private-ml-cpu600-as16g-art96m-v1",
+  "profile_unchanged": true,
+  "normal_plan_and_current_eligibility_required": true,
+  "original_unknown_cloud_job_not_replayed": true,
+  "new_account_not_selected_by_this_source": true,
+  "scientific_envelope": {
+    "single_CPU": true,
+    "nice": 15,
+    "address_space_bytes": 536870912,
+    "CPU_soft_seconds": 40,
+    "CPU_hard_seconds": 42,
+    "global_work_seconds": 50,
+    "setup_seconds": 5,
+    "each_LP_seconds": 12,
+    "each_checker_seconds": 3,
+    "outer_success_exit_gate_seconds": 60,
+    "outer_cleanup_max_seconds": 2,
+    "per_file_bytes": 4194304,
+    "total_evidence_bytes": 16777216,
+    "rational_input_bits": 32768,
+    "rational_work_bits": 1048576
+  },
+  "source_utf8_cap_bytes": 262144,
+  "input_transport": "The original748086B ZIP is a declared private input; the frozen source ZIP is separate. Private arrays are not embedded in public source.",
+  "future_owner_requirements": [
+    "Independent static review of the implemented controls.",
+    "Fresh actual runtime/metadata and Root external exit0 binding.",
+    "Normal private profile acceptance with external timeout64 unchanged, or separately reviewed local equivalent.",
+    "All failures retain prefixes; no replay."
+  ],
+  "local_fallback": "Only separately reviewed Root-owned equivalent envelope after recording normal cloud limitation; not an execution request.",
+  "execution_entry": "root_outer.py",
+  "exact_enforcement": {
+    "entry": "root_outer.py",
+    "child": "run_once.py",
+    "common": "owner_common.py",
+    "metadata_target_imports": 0,
+    "create_only_namespaces": [
+      "metadata_once",
+      "actual_once",
+      "metadata_outer_once",
+      "science_outer_once"
+    ],
+    "worker_CPU_soft_hard": [
+      38,
+      40
+    ],
+    "parent_CPU_soft_hard_after_spawn": [
+      1,
+      2
+    ],
+    "parent_pre_spawn_process_CPU_gate": 1,
+    "successful_combined_CPU_seconds_at_most": 40,
+    "worker_AS_bytes": 469762048,
+    "parent_AS_soft_bytes": 67108864,
+    "parent_AS_hard_before_spawn": 536870912,
+    "parent_AS_hard_after_spawn": 67108864,
+    "work_seconds": 50,
+    "worker_alarm_direct_exit_trigger": 52,
+    "outer_exit_observation_gate": 60,
+    "outer_cleanup_attempt_seconds": 2,
+    "required_external_timeout": 64,
+    "WNOWAIT_killpg_reap": true,
+    "all_three_handled_signals_masked_at_both_critical_sections": true,
+    "final_stdio_cap_each": 1048576,
+    "all_phase_evidence_cap": 16777216,
+    "final_observation_included": true,
+    "AFTER_saved_before_comparison": true,
+    "manifest_self_excluded": true,
+    "raw_directory_primary": true,
+    "automatic_archive_or_Library": false
+  }
+}

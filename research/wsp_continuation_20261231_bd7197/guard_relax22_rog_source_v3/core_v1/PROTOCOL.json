@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.guard-relax22.preregistered-draft.v1",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v1",
+  "status": "SOURCE_ONLY_NO_EXECUTION_OWNER_OR_ADMISSION",
+  "representation": "HCSN",
+  "original_v5_tree": "1e97266f79c916fe98deb12350082d943d7461f2",
+  "original_v5_source_sha256": "ead0324e186b065483a2e45dfcc550885414f4dc7853557ca50e5ae9a59f7e71",
+  "data": {
+    "training_rows": 384,
+    "protected": 354,
+    "original_complement": 30,
+    "mirror_pairs": 192,
+    "selected_mirror_pairs": 11,
+    "wrong_family_counts": {
+      "markov_iid": 8,
+      "forced_iid": 3
+    },
+    "correct_family_counts": {
+      "markov_iid": 8,
+      "forced_iid": 3
+    },
+    "labels_used_for_objective_and_masks": 384,
+    "exposed_or_heldout_rows": 0,
+    "source_decisions_follow_existing_TRAIN_exposure": true
+  },
+  "selection": "FIXED_SELECTION.json; masks and all row identities sealed before QP",
+  "arms": [
+    {
+      "id": "ORIGINAL379",
+      "rows": 379,
+      "removed": 0,
+      "correct_count_necessary_ceiling": 362
+    },
+    {
+      "id": "WRONG22_RELAX357",
+      "rows": 357,
+      "removed": 22,
+      "correct_count_necessary_ceiling": 384
+    },
+    {
+      "id": "CORRECT22_RELAX357",
+      "rows": 357,
+      "removed": 22,
+      "correct_count_necessary_ceiling": 362
+    }
+  ],
+  "common": {
+    "parameters": 12,
+    "loss": "J = half mean squared Z residual + (1/256) * physical posterior weighted squared displacement from current",
+    "old_F32_words_unchanged": 48,
+    "parent_L1_RMS_budget": 4,
+    "nonnegative_constraints": 12,
+    "finite_halfword_hull_constraints": 12,
+    "constant_objective_denominator": 384,
+    "QP_start": "same exact a0; empty working set",
+    "per_arm_QP_calls": 1,
+    "per_QP_iterations_max": 64,
+    "per_arm_independent_KKT": 1,
+    "gradient_or_BP_calls": 0,
+    "extra_QP_conditioning_or_restart": 0
+  },
+  "realization": {
+    "positive_tau": 63,
+    "schedule": "tau=2^-j for j=0..62; trial64 original byte fallback",
+    "paths": 3,
+    "selection": "first arm-domain feasible only",
+    "all_original379_slacks_saved_per_endpoint_and_selected_field": true,
+    "relaxed_field_is_original379_qualified": false
+  },
+  "evaluation": {
+    "objects": [
+      "ANCHOR",
+      "ORIGINAL379",
+      "WRONG22_RELAX357",
+      "CORRECT22_RELAX357"
+    ],
+    "fixed_rows_each": 384,
+    "new_exact_readouts": 1536,
+    "actual_C_score_calls": 0,
+    "interval": "original RNE gamma99 plus TINY conditional envelope; straddling/touching0 UNKNOWN",
+    "all_fields_sealed_before_readout": true,
+    "labels_blind_claim": false,
+    "final_field_quality_selection": false,
+    "raw_pair_identities_saved": true
+  },
+  "failure": {
+    "cap_or_cycle": "INCOMPLETE_IDENTITY_NOT_INFEASIBLE",
+    "partial_optimization_not_ranked": true,
+    "all_original_prefixes_retained": true,
+    "external_exit0_and_whole_custody_required_for_future_success": true
+  },
+  "missing_execution_gates": [
+    "independent source review",
+    "new bounded process owner/supervisor and actual runtime closure",
+    "actual create-only source/input/runtime metadata",
+    "Root single-use admission for this exact new identity",
+    "source/input/runtime AFTER and complete raw failure/return custody"
+  ],
+  "authority": {
+    "source_draft": true,
+    "metadata_identity_extraction_already_executed": true,
+    "target_execution": false,
+    "H_process": false,
+    "SDK_VM_native": false,
+    "Git_ref_change": false,
+    "production": false
+  },
+  "followup_blind_test": {
+    "included": false,
+    "seed_generation": false,
+    "requires_fields_and_rule_locked_first": true,
+    "synthetic_family_generalization_only": true
+  }
+}

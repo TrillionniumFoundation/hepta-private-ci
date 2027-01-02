@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.original379.fuel-static-preparation-scope.v1",
+  "existing_syntax_records": [
+    {
+      "name": "optimize_guard379_fuel.js",
+      "bytes": 19223,
+      "sha256": "c1b121bdc074b03185f15119ee0660d898270b068af72c22db950dc9280289c1",
+      "syntax_only": true,
+      "function_constructor_returned": true,
+      "body_invoked": false
+    },
+    {
+      "name": "check_guard379_fuel_shape.js",
+      "bytes": 10318,
+      "sha256": "c0e220c1f65ef5dade417d15dcf8e00151df87ac13c3875fd2a8e102ca5c8d63",
+      "syntax_only": true,
+      "function_constructor_returned": true,
+      "body_invoked": false
+    }
+  ],
+  "additional_syntax_records": [
+    {
+      "file": "source/check_guard379_fuel_shape.js",
+      "bytes": 12838,
+      "sha256": "1698b36d89260a8b7bde4ed745720df0cbdcfd0159d9616487e98e70ca85092d",
+      "method": "V8 Function constructor syntax only",
+      "body_invoked": false
+    },
+    {
+      "file": "source/generate_core_once.mjs",
+      "bytes": 18274,
+      "sha256": "6330abb49a3e738122a211408cbba820cf9ade7c679ba0a40007a81796a32cd1",
+      "method": "V8 Function constructor after removing exact five ESM import declarations",
+      "removed_imports": [
+        "import fs from \"node:fs\";",
+        "import path from \"node:path\";",
+        "import crypto from \"node:crypto\";",
+        "import vm from \"node:vm\";",
+        "import os from \"node:os\";"
+      ],
+      "body_invoked": false,
+      "Node_ESM_loader_validated": false
+    }
+  ],
+  "local_metadata_tool_chunk": "33c85f",
+  "local_metadata_exit_code": 0,
+  "local_Python_AST_parses": 1,
+  "metadata_cap_arithmetic": "Once on frozen literal block caps/call lists; neither shape-checker body nor optimizer invoked.",
+  "actual_IR_transform_calls": 0,
+  "actual_shape_checker_calls": 0,
+  "actual_original_author_calls": 0,
+  "actual_Core_verifier_compile_VM_native": 0,
+  "scientific_execution_admitted": false,
+  "Node_ESM_loader_check_performed": false,
+  "whole_generation_or_qualification_completion_claimed": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.guard-relax22.root-external-contract.v2",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+  "external_owner": {
+    "kind": "ROOT_REVIEWED_LOCAL_TIMEOUT",
+    "success_seconds": 600,
+    "cleanup_seconds": 1,
+    "timeout_binary": {
+      "path": "__ROOT_VERIFIED_GNU_TIMEOUT_ABSOLUTE_PATH__",
+      "bytes": 0,
+      "sha256": "__ACTUAL_TIMEOUT_SHA256__"
+    }
+  },
+  "scientific_execution_admitted": false,
+  "automatic_retry": false,
+  "template_not_executable": true,
+  "scope": "Pre-execution external timeout/identity contract. Actual invocation with subsequently generated config SHA is frozen and preserved separately; no hash self-reference.",
+  "exact_outer_switches": [
+    "--signal=TERM",
+    "--kill-after=1s",
+    "600s"
+  ],
+  "expected_single_worker_submission": 1,
+  "external_stdout_stderr_and_original_tool_observations_required": true
+}

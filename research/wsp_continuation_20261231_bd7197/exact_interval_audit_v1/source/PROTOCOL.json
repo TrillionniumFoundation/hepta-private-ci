@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.exact-interval.saved-audit-protocol.v1",
+  "execution_id": "wsp-bd719729-hcsn-exact-interval-saved-audit-v1",
+  "authorization": "Root delegated one fixed saved-only audit after the completed original experiment; no producer rerun.",
+  "status": "FROZEN_BEFORE_SINGLE_AUDIT",
+  "input_files": 57,
+  "input_bytes": 6157304,
+  "input_binding_sha256": "a707eff6e33fb080da55ca6d0289724a27dd1f180f0bb9eb061ce833e8c53442",
+  "source_artifact_source": "Original exact-interval source is text evidence only, never imported or executed.",
+  "scope": [
+    "704 saved prediction/evaluation row identities and seal",
+    "1408 saved rational S/A radius/endpoints/strict-sign derivations",
+    "2112 original cached F64 word/hex/action and payoff/label checks",
+    "708 original protected-sign metadata/action comparisons; not 379 halfspaces",
+    "80 method-group summaries and 112 contrasts (42 TRAIN plus 70 paired exposed)",
+    "57 original file byte identities before/after, original manifests/receipt and normalized terminal scope"
+  ],
+  "excluded": [
+    "all 135168 point products and 2816 row dot products",
+    "reconstruction of saved S/A/grid from words",
+    "any F32 field decoding or rounding",
+    "producer function imports, scores, model, forward, fit, solver, optimizer, RNG, H or SDK",
+    "any change to original NumPy UNKNOWN or F32 path FAILED"
+  ],
+  "expected_records": {
+    "row_checks": 704,
+    "train_group_checks": 6,
+    "exposed_group_checks": 10,
+    "total": 720
+  },
+  "arithmetic": {
+    "incoming_fraction_bits": 4096,
+    "computed_fraction_bits": 4096,
+    "decimal_chars": 1235,
+    "record_scope": "Audit rational arithmetic is limited to saved radius/endpoints/sign and summary ratios; no target scores."
+  },
+  "limits": {
+    "work_seconds": 25,
+    "final_success_seconds": 28,
+    "direct_exit_alarm_seconds": 30,
+    "external_timeout_seconds": 35,
+    "external_cleanup_seconds": 1,
+    "cpu_soft_hard_seconds": [
+      20,
+      21
+    ],
+    "address_space_bytes": 536870912,
+    "cpu_affinity_count": 1,
+    "output_files": 16,
+    "output_total_bytes": 8388608,
+    "output_single_file_bytes": 2097152,
+    "record_bytes": 8192,
+    "records_max": 1024
+  },
+  "failure": {
+    "automatic_retry": false,
+    "keep_entire_actual_once": true,
+    "raw_prefix_required": true,
+    "late_result_does_not_override_external_nonzero": true
+  },
+  "custody": {
+    "original_library_file_id": "libfile_fde3_f-35d40189fc2081919f6e399be7d990d4_8da960a3c0b48191a74898256d846263",
+    "original_version": 0,
+    "no_duplicate_original_archive_upload": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.train30.signed12.resource-plan.v1",
+  "execution_id": "wsp-bd719729-train30-signed12-absolute-margin-v1",
+  "scientific_execution_admitted": false,
+  "science": {
+    "CPU_affinity_count": 1,
+    "total_CPU_success_max_seconds": 40,
+    "total_CPU_hard_bound_seconds": 42,
+    "parent_CPU_after_spawn_soft_hard": [
+      1,
+      2
+    ],
+    "child_CPU_soft_hard": [
+      38,
+      40
+    ],
+    "parent_AS_bytes": 67108864,
+    "child_AS_bytes": 469762048,
+    "total_AS_budget_bytes": 536870912,
+    "work_seconds": 100,
+    "worker_alarm_exit_trigger_seconds": 106,
+    "owner_child_exit_observation_gate_seconds": 114,
+    "owner_cleanup_seconds": 2,
+    "Root_external_timeout_seconds": 120,
+    "stdio_each_max_bytes": 1048576,
+    "output_file_max_bytes": 4194304,
+    "all_metadata_and_science_output_max_bytes": 16777216,
+    "all_metadata_and_science_output_file_cap": 128
+  },
+  "subphases": {
+    "setup_decode_build_and_independent_reconstruction_max_seconds": 20,
+    "one_new_LP_max_seconds": 70,
+    "reserve_before_global_deadline_for_final_checker_seconds": 10,
+    "independent_result_check_max_seconds": 10,
+    "shared_deadline": true,
+    "LP_calls_max": 1,
+    "iterations_max": 128,
+    "linear_system_max_dimension": 25
+  },
+  "evidence": {
+    "prefix_reserved_byte_cap": 12582912,
+    "prefix_file_cap": 112,
+    "journal_record_and_segment_max_bytes": 2097152,
+    "journal_event_attempt_cap": 512,
+    "reserve_before_IO": true,
+    "fsync_and_readback_each_complete_journal_record": true,
+    "large_problem_proposal_check_saved_once_as_named_files": true
+  },
+  "arithmetic_limits": {
+    "input_fraction_component_bits": 32768,
+    "derived_fraction_component_bits": 131072,
+    "temporary_unreduced_integer_bits": "Up to roughly twice operand cap plus carry; a bounded temporary is not already a reduced result.",
+    "LP_loop_only_explicit_multiplication_upper_bound": 6796800,
+    "LP_loop_only_explicit_division_upper_bound": 134272,
+    "CPU_completion_guaranteed": false
+  },
+  "disclosure": "Same total120s control envelope as completed counterfactual owner, now one25-variable LP. A bound on loops/bit sizes is not a measured running-time guarantee. All decoding, construction, checks, IO and finalization are charged. Failures remain evidence, not domain infeasibility.",
+  "timeout_binding": "Must bind actual timeout executable and tested CLI behavior. Do not label uutils0.10.0 as GNU. Metadata/source review alone does not authorize science."
+}

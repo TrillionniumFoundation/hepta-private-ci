@@ -1,0 +1,37 @@
+--- r1/root_outer.py
++++ r2/root_outer.py
+@@ -156,6 +156,8 @@
+         "CPU_children_seconds":child_usage.ru_utime+child_usage.ru_stime,
+         "CPU_total_seconds":total_cpu,
+         "outer_external_exit_still_required":True,
++        "observation_boundary":"before observation write, final tree readback and final fsync",
++        "final_stdout_and_external_exit_required":True,
+         "all_exact_LPs_verified":bool(terminal and terminal.get("all_exact_LPs_verified")),
+         "provider_or_actual_backend_claimed":False}
+     raw=C.wire(observation)
+@@ -165,11 +167,23 @@
+     C.put(out/"OBSERVATION.json",raw)
+     C.full_task_output_inventory()
+     C.dirsync(out);C.dirsync(C.ROOT)
++    final_self=resource.getrusage(resource.RUSAGE_SELF)
++    final_child=resource.getrusage(resource.RUSAGE_CHILDREN)
++    final_cpu=final_self.ru_utime+final_self.ru_stime+final_child.ru_utime+final_child.ru_stime
++    final_signal=REQUESTED_SIGNAL
++    success=bool(success and final_signal is None and final_cpu<=40)
+     signal.setitimer(signal.ITIMER_REAL,0)
+     os.write(1,C.wire({"execution_id":C.KEY,"phase":phase,"success":success,
+                      "child_exit_code":None if CHILD is None else CHILD.returncode,
+-                     "child_reaped":REAPED,"observation":C.identity(raw)}))
+-    return 0 if success else 1
++                     "child_reaped":REAPED,"observation":C.identity(raw),
++                     "observation_is_pre_finalization":True,"final_gate_after_fsync":True,
++                     "final_requested_signal":final_signal,"final_CPU_total_seconds":final_cpu,
++                     "actual_external_exit_still_required":True}))
++    # A signal or CPU overrun during stdout also makes the real exit nonzero.
++    exit_self=resource.getrusage(resource.RUSAGE_SELF)
++    exit_child=resource.getrusage(resource.RUSAGE_CHILDREN)
++    exit_cpu=exit_self.ru_utime+exit_self.ru_stime+exit_child.ru_utime+exit_child.ru_stime
++    return 0 if success and REQUESTED_SIGNAL is None and exit_cpu<=40 else 1
+ 
+ if __name__=="__main__":
+     raise SystemExit(main())

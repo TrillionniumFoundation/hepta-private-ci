@@ -171,13 +171,18 @@ def gaussian_owned_route(repo, workspace, consumer, owner, row):
     build = (bridge_root / "build.rs").read_text()
     helper_name = ("gaussian_owned" if row["module"] == "gaussian_pairwise_frame"
                    else "gaussian_forecast_owned")
-    declaration = ('#[cfg(feature = "' + consumer["link_feature"] + '")]\n'
-                   + "mod " + helper_name + " {\n"
+    # The frame helper is compiled in every mode to retain its source closure
+    # in dep-info. Only the owned native link has effects and remains opt-in.
+    declaration_attribute = ('#[allow(dead_code)]\n'
+                             if row["module"] == "gaussian_pairwise_frame"
+                             else '#[cfg(feature = "' + consumer["link_feature"] + '")]\n')
+    declaration = (declaration_attribute + "mod " + helper_name + " {\n"
                    + '    include!("../../../hia/cargo_owned_build.rs");\n'
                    + "}\n")
+    invocation = helper_name + '::link_owned_native("' + row["module"] + '");'
     call = ('    #[cfg(feature = "' + consumer["link_feature"] + '")]\n'
-            + "    " + helper_name + '::link_owned_native("' + row["module"] + '");\n')
-    require(build.count(declaration) == build.count(call) == 1,
+            + "    " + invocation + "\n")
+    require(build.count(declaration) == build.count(call) == build.count(invocation) == 1,
             "Gaussian bridge lacks its exact cfg, owned helper include or call")
     helper = repo / "hia/cargo_owned_build.rs"
     require(helper.is_file() and not helper.is_symlink()

@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.train30.post-release-sparse.inputs.v1",
+  "inputs": [
+    {
+      "path": "COUNTERFACTUAL_RESULT.private.json",
+      "bytes": 24970,
+      "sha256": "1d6fc80f1351ea7306fb45d02ae5b2f63c40e2725f6bcf7099cf2228cdc76a55",
+      "git_blob": "2ba88780bc43ec8d7e2636b5020178366939ea99",
+      "source": "Root successful v2 original RESULT; no regenerated result."
+    },
+    {
+      "path": "SPARSE_DOMAIN_PROJECTION.private.json",
+      "bytes": 30676,
+      "sha256": "163290a7001d9e7592f672d64214de7b582eba644bf6f4bceae58dca3c51f108",
+      "git_blob": "c60ea2547f9f8d3b29031cfda39e167fb5b103e2",
+      "source": "Root original JSON projection; 5 guards, 12 nonnegative rows, old_cost/cost/a0; no arithmetic."
+    },
+    {
+      "path": "UNPROTECTED_TRUTH_ROWS.private.json",
+      "bytes": 189963,
+      "sha256": "d1a8c70a8602d5ca262b63b427494da912d712a6489dda40513ee9072948de66",
+      "git_blob": "86a7b6c82c3859e5cfca70cd488c6c61591625ba",
+      "source": "Original full saved 30 TRAIN truth rows; only fixed indices108/109 enter new arithmetic."
+    }
+  ],
+  "original_domain": {
+    "bytes": 771029,
+    "sha256": "3b075bc9b6d7465d97627c7b191fadef89410ae53649c31b41890a38df74c22e"
+  },
+  "original_source": {
+    "primary12_algebra": "4e4436e3fc6d43cd90cf13d5e58c44da827592e9",
+    "decision_problem": "5b46801de5a6cd31e6b31287c98921af060155af"
+  },
+  "root_actual_v2": {
+    "job_id": "1a2d6850b64-2493-1e81",
+    "exit_code": 0,
+    "new_LP_calls_returned": 2,
+    "independent_new_KKT_checks_returned": 2,
+    "saved_baseline_KKT_checks_returned": 1,
+    "observation_source": "Root supplied authoritative saved result and terminal report; no new H query by this package."
+  },
+  "original_v1_failure": {
+    "job_id": "1a2d67e1102-2493-1dfb",
+    "exit_code": 1,
+    "error": "ORIGINAL354_ROLE_SIGN_INDEX_MAP",
+    "baseline_KKT_calls": 0,
+    "new_LP_calls": 0,
+    "terminal_sha256": "dd56b39012b55cbe85a6cdeb77be1a49df1bedc8fe0b93e596f4936c7dba4f9b",
+    "failure_sha256": "58fe960270c790afd986cbfb994cf5b409e3a0c1882ee1bfdfc15c7eef753fbc"
+  }
+}

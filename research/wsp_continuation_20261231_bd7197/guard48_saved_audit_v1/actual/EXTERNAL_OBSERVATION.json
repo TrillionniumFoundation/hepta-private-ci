@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.guard48-finite.saved-audit-external-observation.v1",
+  "original_exec_tool": {
+    "chunk_id": "e8150a",
+    "wall_time_seconds": 0.275148206,
+    "exit_code": 0,
+    "original_token_count": 44,
+    "output": "{\"cases\": 48, \"new_target_calls\": 0, \"report\": \"INDEPENDENT_SAVED_REVIEW.json\", \"review_pass\": true, \"rows\": 96, \"saved_VM_observations\": 96, \"saved_native_observations\": 96}\n"
+  },
+  "prior_failed_audit_exec_tool": {
+    "chunk_id": "b24c71",
+    "wall_time_seconds": 0.253366643,
+    "exit_code": 1,
+    "original_token_count": 168,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/bd719729a748/guard48_r2_saved_audit_v1/audit_saved_once.py\", line 248, in <module>\n    try:main()\n        ^^^^^^\n  File \"/workspace/scratch/bd719729a748/guard48_r2_saved_audit_v1/audit_saved_once.py\", line 167, in main\n    need(measured[\"outcome\"]==\"unchanged\" and measured[\"metric\"]==\"artifact_bytes\" and measured[\"baseline_value\"]==measured[\"candidate_value\"]==55512,\"UNCHANGED_ARTIFACT_BYTES\")\n  File \"/workspace/scratch/bd719729a748/guard48_r2_saved_audit_v1/audit_saved_once.py\", line 10, in need\n    if not v:raise ValueError(msg)\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: UNCHANGED_ARTIFACT_BYTES\n"
+  },
+  "new_H_processes": 0,
+  "new_target_calls": 0,
+  "execution_kind": "local saved-object audit, not original native qualification"
+}

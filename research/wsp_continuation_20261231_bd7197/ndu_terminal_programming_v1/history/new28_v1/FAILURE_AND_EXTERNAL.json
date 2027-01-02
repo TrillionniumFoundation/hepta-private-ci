@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.joint-terminal-edit.first-attempt-failure.v1",
+  "source_tree": "64c439357845fa6912f8e2e5d9bb55abf9658e8c",
+  "external_tool": {
+    "chunk_id": "05b142",
+    "wall_time_seconds": 0.353278939,
+    "exit_code": 1,
+    "original_token_count": 332,
+    "output": "Traceback (most recent call last):\n  File \"/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_v1_9e63cce7/run_new_checks.py\", line 89, in <module>\n    cache = invoke(\"compile_joint_cache\", kernel, qm(law[\"fundamental\"]),\n                   qv(law[\"initial\"]), identity)\n  File \"/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_v1_9e63cce7/run_new_checks.py\", line 58, in invoke\n    out = getattr(M, name)(*args, **kwargs)\n  File \"/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_v1_9e63cce7/terminal_edit.py\", line 183, in compile_joint_cache\n    validate_cache(cache)\n    ~~~~~~~~~~~~~~^^^^^^^\n  File \"/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_v1_9e63cce7/terminal_edit.py\", line 105, in validate_cache\n    exact_identity(cache[\"semantic_identity\"])\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_v1_9e63cce7/terminal_edit.py\", line 88, in exact_identity\n    need(type(value) is dict and set(value) == set(IDENTITY_KEYS), \"FIXED_LAW_IDENTITY_KEYS\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/bd719729_wsp/ndu_joint_terminal_edit_new28_v1_9e63cce7/terminal_edit.py\", line 21, in need\n    raise ContractError(reason)\nfixed_joint_terminal_edit.ContractError: FIXED_LAW_IDENTITY_KEYS\n"
+  },
+  "original_journal": {
+    "files": {
+      "RECORDS.jsonl": {
+        "raw": "{\"case_plan\": 28, \"event\": \"START\", \"new_local_math\": true, \"original_Root_cases_reexecuted\": false, \"source\": {\"FIXED_NEW_CASES.json\": {\"bytes\": 4802, \"sha256\": \"c03576d2462a4f1322db38ede68c9e2217335c9ba415b10747cbd444ec2e5ef6\"}, \"TEST_PROTOCOL.json\": {\"bytes\": 2246, \"sha256\": \"bc3e10c5c66228cfdd0990e8bd7d24eff1c2e58c025f25343ce458ca2f33e897\"}, \"run_new_checks.py\": {\"bytes\": 9837, \"sha256\": \"a746e417fe65a1ef30501e0016dd155ccee58b23e1e8e0b65bccceeaa9e29e76\"}, \"terminal_edit.py\": {\"bytes\": 15626, \"sha256\": \"82b1ba9319f7ba6c975e50eff6b69bbc255e8f792bbaf458370ff50027db2830\"}}}\n{\"completed_cases\": 0, \"event\": \"FAILURE\", \"explicit_entry_counts\": {\"compile_joint_cache\": {\"attempts\": 1, \"raises\": 1, \"returns\": 0}}, \"message\": \"FIXED_LAW_IDENTITY_KEYS\", \"type\": \"ContractError\"}\n",
+        "bytes": 781,
+        "sha256": "daf66042ed5b0ad3ff76d4b2d89ed0ea8ff72db0ccbea47f3fd8bfb6b86621da"
+      }
+    },
+    "RESULT_exists": false
+  },
+  "scientific_scope": "One partial cache compile; no edit, direct compare, packet comparison, model, HIA or original 12 check was run.",
+  "cause": "The new implementation reused the local name identity for the identity matrix, replacing the semantic-identity dict.",
+  "repair": "Rename only that local matrix variable to eye and its two uses. Preserve all old files and failure. New independent r2 namespace.",
+  "same_identity_retried": false
+}

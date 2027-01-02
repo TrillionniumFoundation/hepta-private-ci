@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.original379.raw-ieee-u2432.source-syntax-validation.v1",
+  "status": "PASS_SOURCE_METADATA_ONLY",
+  "source_ast_python_files": 6,
+  "node_check_files": 2,
+  "local_original_source_files_hashed": 27,
+  "local_original_source_bytes_hashed": 464437,
+  "source_files": [
+    {
+      "ast_parse": true,
+      "bytes": 3531,
+      "path": "source/extract_original_basis.py",
+      "sha256": "51046750c2f4b18a3098d00a11e83a4842c3ab60e95b01dc07d215f39f4b5316"
+    },
+    {
+      "ast_parse": true,
+      "bytes": 0,
+      "path": "source/original/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ast_parse": true,
+      "bytes": 9707,
+      "path": "source/original/bounded_io.py",
+      "sha256": "fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170"
+    },
+    {
+      "ast_parse": true,
+      "bytes": 7196,
+      "path": "source/original/input_adapter.py",
+      "sha256": "93fa487f0b6179d9c5f6cb280942f8c5857b980f494c23e8aca8071742f51259"
+    },
+    {
+      "ast_parse": true,
+      "bytes": 9075,
+      "path": "source/packet_original379.py",
+      "sha256": "df48432d09e4f9cb4894b8dc26a30fac92b2b8c137aeb5b101e5aa2436f0925a"
+    },
+    {
+      "ast_parse": true,
+      "bytes": 6375,
+      "path": "source/reference_original379.py",
+      "sha256": "3be501699ebc5fb73718adf5c4277ad5fcf22521e16c48bb20098ccd040e63d4"
+    }
+  ],
+  "raw_exec_observations": [
+    {
+      "operation": "Python ast.parse; no imports",
+      "chunk_id": "860eea",
+      "wall_time_seconds": 0.070014033,
+      "exit_code": 0,
+      "original_token_count": 295,
+      "output": "{\"interpreter\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\", \"python\": \"3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]\", \"python_source_ast_count\": 6, \"rows\": [{\"ast_parse\": true, \"bytes\": 3531, \"path\": \"source/extract_original_basis.py\", \"sha256\": \"51046750c2f4b18a3098d00a11e83a4842c3ab60e95b01dc07d215f39f4b5316\"}, {\"ast_parse\": true, \"bytes\": 0, \"path\": \"source/original/__init__.py\", \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, {\"ast_parse\": true, \"bytes\": 9707, \"path\": \"source/original/bounded_io.py\", \"sha256\": \"fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170\"}, {\"ast_parse\": true, \"bytes\": 7196, \"path\": \"source/original/input_adapter.py\", \"sha256\": \"93fa487f0b6179d9c5f6cb280942f8c5857b980f494c23e8aca8071742f51259\"}, {\"ast_parse\": true, \"bytes\": 9075, \"path\": \"source/packet_original379.py\", \"sha256\": \"df48432d09e4f9cb4894b8dc26a30fac92b2b8c137aeb5b101e5aa2436f0925a\"}, {\"ast_parse\": true, \"bytes\": 6375, \"path\": \"source/reference_original379.py\", \"sha256\": \"3be501699ebc5fb73718adf5c4277ad5fcf22521e16c48bb20098ccd040e63d4\"}], \"target_function_calls\": 0, \"target_imports\": 0}\n"
+    },
+    {
+      "operation": "node --check author",
+      "chunk_id": "1eae4e",
+      "wall_time_seconds": 0.201296433,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "operation": "node --check generator",
+      "chunk_id": "79bb2e",
+      "wall_time_seconds": 0.108924944,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "target_counts": {
+    "author_calls": 0,
+    "Core_generated": 0,
+    "reference_calls": 0,
+    "packet_binder_calls": 0,
+    "original_data_decodes": 0,
+    "fixture_materializations": 0,
+    "SDK_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0
+  },
+  "generator_delta": {
+    "path": "SOURCE_GENERATOR_DELTA.patch",
+    "bytes": 8140,
+    "sha256": "cb9437290b6b68d9cd1e7784d71be006e2abd29aa16cc8a114764cbd0d189ca0"
+  },
+  "interpretation": "AST and Node --check certify source syntax in the reported local interpreters only. They do not qualify the future actual Node/CPython/runtime, Core semantics, fixture arithmetic, private inputs or SDK."
+}
