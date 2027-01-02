@@ -7,6 +7,9 @@ use pretty_assertions::assert_eq;
 const VALUE: &[u8] = include_bytes!("../fixtures/phase_pair_gate_value_v1.json");
 type Run = CellPopulationRunV1<FileAnchorWitnessStore, CellMixedKernelV1>;
 
+#[path = "cell_population_pair_value_recovery_tests.rs"]
+mod recovery;
+
 fn open_run(fixture: &Fixture) -> Run {
     checked(Run::open_with_kernel(
         fixture.file(JOURNAL), fixture.witness(), table(), /*max_records*/ 64,
