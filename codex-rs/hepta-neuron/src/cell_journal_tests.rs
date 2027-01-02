@@ -12,6 +12,8 @@ use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+#[path = "cell_auxiliary_journal_tests.rs"]
+mod auxiliary;
 #[path = "cell_batch_cost_recovery_tests.rs"]
 mod batch_cost_recovery;
 #[path = "cell_journal_export_tests.rs"]
