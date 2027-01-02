@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.f2.real-v2.public-source-index.v1",
+  "public_status": "Exact generic code from the actually executed private consumer; not a stand-alone frozen public profile.",
+  "tested_private_profile_sha256": "ac63255966930c2967208812147c5ca56b26c35e4c2dd23ccb3f4a3ebe5a21d8",
+  "frozen_source_capsule_sha256": "5e7a8525a8bc19db7d326fcbf676c3238da7cf5e10e0e100a29a901302874b39",
+  "original_writer": {
+    "path": "research_store.py",
+    "bytes": 13789,
+    "sha256": "a8b3a4c78e5a22d4ecde388b117c97d24146a99b98c2461c3704459cca936603",
+    "unchanged_from_published_F1": true
+  },
+  "generic_changed_sources": [
+    {
+      "path": "consumer_delta/artifact_binding_v2.py",
+      "executed_path": "consumer/artifact_binding_v2.py",
+      "bytes": 9798,
+      "sha256": "748218892122afe98d5961ec4f682e8f33fc926062cea4aa577ecfc6aa472f42",
+      "byte_exact_to_executed_source": true
+    },
+    {
+      "path": "consumer_delta/freeze_store.py",
+      "executed_path": "consumer/freeze_store.py",
+      "bytes": 5550,
+      "sha256": "b4a71f9bf064221365f14877b4e1f59b83bafe98b0547d7513e00348a26eb3b8",
+      "byte_exact_to_executed_source": true
+    },
+    {
+      "path": "consumer_delta/qualification.py",
+      "executed_path": "consumer/qualification.py",
+      "bytes": 9276,
+      "sha256": "20fc227e08efaf2fd80dd18e9188e5167e19c7c9bfc9d197bd9fb5b3d7999989",
+      "byte_exact_to_executed_source": true
+    }
+  ],
+  "patch": {
+    "path": "F1_TO_V2_CONSUMER_CODE.patch",
+    "bytes": 14965,
+    "sha256": "06eeef310152553066b8b4877f6830e6f66ec981cea2a01b2ae37ec5b812154e",
+    "applies_to": "independent clone of published F1; never overwrite its old frozen_v1"
+  },
+  "private_only": [
+    "complete scientific producer and original12 scientific source files",
+    "actual seeded QUALITY_PROTOCOL and original panel data",
+    "complete49-file source capsule and all29 consumer assembly files",
+    "actual new frozen profile and bundle/input identities",
+    "outer host/operation identities and original controls",
+    "full original ZIP and terminal metadata"
+  ],
+  "registration_boundary": "qualification.py imports read_bound_run and requires exact V2 final plus18 members; freeze_store.py pins the new helper, final schema and exact profile sources. Original store state/receipt V1 and writer are unchanged. The public delta alone has no frozen profile and is not claimed to be a runnable stand-alone package."
+}

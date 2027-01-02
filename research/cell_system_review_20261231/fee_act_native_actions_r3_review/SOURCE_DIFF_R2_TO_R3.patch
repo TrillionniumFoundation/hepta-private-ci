@@ -1,0 +1,2086 @@
+--- R2/ACTIONS_PLAN_R2.json
++++ R3/ACTIONS_PLAN_R3.json
+@@ -1,12 +1,12 @@
+ {
+-  "schema": "fee-act.actions-execution-plan.r2",
++  "schema": "fee-act.actions-execution-plan.r3",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "workflow_path": ".github/workflows/hepta-fee-act-native-actions-r2.yml",
+-  "capsule_directory": "research/cell_system_review_20261231/fee_act_native_actions_r2",
++  "workflow_path": ".github/workflows/hepta-fee-act-native-actions-r3.yml",
++  "capsule_directory": "research/cell_system_review_20261231/fee_act_native_actions_r3",
+   "trigger": {
+     "event": "push",
+     "branch": "main",
+-    "commit_message_marker": "[ACT-NATIVE-R2-ONCE]",
++    "commit_message_marker": "[ACT-NATIVE-R3-ONCE]",
+     "manual_dispatch": false,
+     "run_attempt": 1,
+     "publication_requires_root_static_review": true,
+@@ -30,12 +30,7 @@
+       "bytes": 951996,
+       "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
+     },
+-    "new_saved_reader_scope": "Actions R1 authority retained; only new Actions R2 schema, path and service identity literals changed. All complete numerical, full-buffer, source/compiler/runtime/ELF and8633 comparisons unchanged.",
+-    "three_sources_identical": [
+-      "native_child.py",
+-      "run_native_once.py",
+-      "probe_environment.py"
+-    ],
++    "new_saved_reader_scope": "Original terminal identity and held original cgroup evidence only, plus eight new R3 operational literals; full numerical validation suffix byte-identical after literal inversion.",
+     "common_environment_delta": {
+       "schema": "fee-act.full-stream-stdlib.r2",
+       "total_bytes": 201326592,
+@@ -60,6 +55,59 @@
+           "bytes": 3792,
+           "sha256": "c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"
+         }
++      },
++      "unchanged_from_original_actions_R2": true
++    },
++    "four_sources_identical": [
++      "native_child.py",
++      "run_native_once.py",
++      "probe_environment.py",
++      "native_common.py"
++    ],
++    "terminal_identity_revision": {
++      "schema": "fee-act.bound-terminal-cgroup.r3",
++      "original_R2_failure_preserved": true,
++      "held_original_directory_descriptor_captured_while_running": true,
++      "capture_requires_original_path_inode_type_and_proc_fd_link": true,
++      "terminal_ControlGroup_may_be_empty_only_after_original_pidfd_exit": true,
++      "required_terminal_identity": [
++        "Id",
++        "Description",
++        "InvocationID",
++        "LoadState=loaded",
++        "RemainAfterExit=yes",
++        "MainPID=0",
++        "ExecMainPID=original MainPID",
++        "ActiveState=active",
++        "SubState=exited",
++        "Result=success",
++        "ExecMainCode=1",
++        "ExecMainStatus=0"
++      ],
++      "held_directory_observation": {
++        "present": "Same held original dev/inode/type and exact kernel fd link; complete bounded regular cgroup.events must contain unique decimal populated=0; event fd and path identities unchanged before/after.",
++        "removed": "Two original-path ENOENT observations plus unchanged original held dev/inode/type and kernel fd-link equal to the captured original path with ' (deleted)' suffix before and after; no guessed st_nlink requirement.",
++        "unknown_or_permission_error_rejects": true,
++        "renamed_reused_symlink_or_changed_original_path_rejects": true,
++        "observation_cap_bytes": 4096
++      },
++      "before_stop_exact_terminal_identity_rechecked": true,
++      "no_foreign_or_ambiguous_unit_stop": true,
++      "independent_reader_rechecks_original_control_records": true,
++      "actual_regression": {
++        "cases": 49,
++        "checks": 1015,
++        "exit_code": 0,
++        "result": {
++          "bytes": 1679,
++          "sha256": "6e7ba94757da6e41d29f8cd95cd36e48c49fbdcd0d06ee3656ac6a7be957677d"
++        },
++        "actual_systemd_commands": 0,
++        "actual_cgroup_kernel_lifecycle_tests": 0,
++        "official_imports": 0,
++        "official_calls": 0,
++        "native_calls": 0,
++        "limitations": "Two original property snapshots; ordinary directories, explicit injected permission errors, synthetic reader namespace fixtures and two mocked stop calls. Not actual cgroup lifecycle qualification."
+       }
+     }
+   },
+@@ -164,7 +212,7 @@
+       "AS_bytes": 536870912
+     },
+     "service": {
+-      "unit": "hepta-fee-act-r2-<original_run_id>-1.service",
++      "unit": "hepta-fee-act-r3-<original_run_id>-1.service",
+       "type": "exec",
+       "RemainAfterExit": true,
+       "MemoryMax": 2147483648,
+@@ -215,7 +263,7 @@
+     "native_byte_caps_not_increased": true
+   },
+   "artifact": {
+-    "name": "fee-act-native-r2-<head_sha>-<original_run_id>-1",
++    "name": "fee-act-native-r3-<head_sha>-<original_run_id>-1",
+     "upload_version": "v4",
+     "upload_sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+     "overwrite": false,
+@@ -244,7 +292,8 @@
+     "original_inner_native_ZIP_SHA_CRC_manifest_all_required": true,
+     "independent_saved_reader_result_and_CLOSED_and_original_terminal_zero": true,
+     "R0_loss_remains_rejected": true,
+-    "no_full_RSI_or_business_gain_claim": true
++    "no_full_RSI_or_business_gain_claim": true,
++    "all_prior_failures_remain_rejected": true
+   },
+   "current_state": {
+     "workflow_pushes": 0,
+@@ -267,5 +316,54 @@
+       "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
+     },
+     "actual_static_archive_size_not_recorded": true
+-  }
++  },
++  "retained_actions_R2": {
++    "source_commit": "9d4a7524815ae7bf734bd77dde6b6b1d0745d0fa",
++    "run_conclusion": "failure",
++    "native_step": "failure",
++    "environment_probe_exit_code": 0,
++    "native_reported_exit_code": 0,
++    "native_reported_calls": 8633,
++    "native_counts": {
++      "abi_alias": 1,
++      "abi_extent": 2,
++      "completed": 8633,
++      "core_refusal": 39,
++      "entered": 8633,
++      "success": 8591,
++      "uncertain": 0,
++      "unexpected": 0
++    },
++    "saved_reader_dispatches": 0,
++    "qualification_accepted": false,
++    "original_artifact": {
++      "bytes": 26980930,
++      "sha256": "85b32ae36a670fb85c826fc6e1392f813be87b06533ba4dab65a98bb6fb93044"
++    },
++    "original_native_archive": {
++      "bytes": 22477234,
++      "sha256": "b7db32cbbb579bea0c5100790d2d9640cf26bf16718bcb2e2d71b17ba86d8066"
++    },
++    "complete_artifact_and_inner_ZIP_CRC_SHA_verified": true,
++    "numerical_saved_buffer_reaudit_not_performed": true,
++    "failure": "Post-native terminal identity incorrectly required the original nonempty ControlGroup property after systemd had cleared it.",
++    "actual_running_and_terminal_Id_Description_InvocationID_match": true,
++    "actual_terminal_ExecMainPID_matches_original_MainPID": true,
++    "actual_terminal": {
++      "MainPID": 0,
++      "LoadState": "loaded",
++      "ActiveState": "active",
++      "SubState": "exited",
++      "RemainAfterExit": "yes",
++      "ExecMainCode": 1,
++      "ExecMainStatus": 0,
++      "Result": "success",
++      "ControlGroup": ""
++    },
++    "original_pidfd_exit_observed": true,
++    "original_stop_command_issued": false,
++    "original_cgroup_directory_fd_or_removal_observation_not_recorded": true,
++    "unchanged_original_failure_preserved": true
++  },
++  "historical_native_calls_before_this_attempt": 17266
+ }
+--- R2/CAPSULE_MANIFEST_R2.json
++++ R3/CAPSULE_MANIFEST_R3.json
+@@ -1 +1,162 @@
+-{"files":{"ACTIONS_PLAN_R2.json":{"bytes":8924,"sha256":"8414465f667941211f021f01c0fe08b7fa0b2f4ba0962a866685956f49ead65a"},"ci/ci_common.py":{"bytes":12121,"sha256":"16fdd7cdc46ab247ba4f90354b81ba76577af2cbd0729c3ca13c9f173fb0e239"},"ci/collect_artifact.py":{"bytes":7600,"sha256":"7f8751682419b1d62d54529560b43cf58997bf95ba57d53172f46fab6458893b"},"ci/launch_actions.py":{"bytes":20560,"sha256":"93da57ad8f81dd4be526fb4d044d7c243d4b5f2bbd62fbd5071625dea4df7780"},"ci/prepare_actions.py":{"bytes":9808,"sha256":"eb1519439c2b3f24b31b7e7c6a8bcb9a052b2033ad1e2f7c5d3a52e036e127a1"},"inputs/ACTUAL_RESULT_SUMMARY_R2.json":{"bytes":6966,"sha256":"537733fd74f5a3a378fc418dc54ae373c7c0b0d5f155e9efa622ae0a8ad619a7"},"inputs/CANONICAL_CORE.json":{"bytes":171076,"sha256":"59e09865013b15fe42b765cde50be47c23dc26b307be45e21040069d86b3cde4"},"inputs/COMPILER_SOURCE_INVENTORY.json":{"bytes":57248,"sha256":"295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"},"inputs/fee_aware_act.hepta":{"bytes":79438,"sha256":"243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"},"inputs/MATHEMATICAL_EXPECTATIONS_R2.zip":{"bytes":951996,"sha256":"06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"},"inputs/MERGE_CLOSURE_TERMINAL_R2.json":{"bytes":273,"sha256":"bf5ca42052d254ec145521f158fbeddd9ed091e1d22d079653bea25671617734"},"inputs/MERGE_REVIEW_RESULT_R2.json":{"bytes":2327,"sha256":"0f84d0a778b66e70c695a260589dfce04ac06ef8e10050879fa9d4ddb8059d78"},"inputs/PUBLIC_PROTOCOL_R2.json":{"bytes":5571,"sha256":"7913fbe18273e65ad7953bb34dc4df906fa8785332ee8fe35ab0442987ed0451"},"inputs/STATIC_CFG_BOUND_R0.json":{"bytes":26189,"sha256":"7a5fc259b41f12419239b3adcf723c55294ae6a4051c3040bda817a9e6d6bfe1"},"inputs/SUFFIX_RESULT_R2.json":{"bytes":1655,"sha256":"e1da0c6fd4ba1b3da948003a9a870a0a4dc36705c6bef03e2a067fe490bb207a"},"PROTOCOL_TEMPLATE_R2.json":{"bytes":11376,"sha256":"af026f60cd99a5e327f531ecd214c6c64417beb61cfe38327a6324b1d9d4680c"},"READER_AUTHORITY_R0_TO_R1.patch":{"bytes":11271,"sha256":"a7977cd18724f3612dc4e7710000251f116ef6346fd8657e60eecf6284503c8d"},"README_REVIEW_R2_ZH.md":{"bytes":10210,"sha256":"5b8670aba384cfccacec6f407e169e70dceed77b233c6414705dad33a6d13508"},"REGRESSION_CLOSED_R1.json":{"bytes":119,"sha256":"16530ece29a1f1d2ba7b3ec9a90d7ddccad7cf45fb8c624e30f7f8b647973b0d"},"REGRESSION_PROTOCOL_R1_PUBLIC.json":{"bytes":2626,"sha256":"6007a4357854b1de071f6397a536ddc1cd4748c5aedc504f93ff1a637ee0ec02"},"REGRESSION_RESULT_R1.json":{"bytes":3792,"sha256":"c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"},"RETAINED_ACTIONS_R1_PROBE_REJECTION.json":{"bytes":2335,"sha256":"33b7c1d84ef6b416c722402770277853bc714b110f89a0aea70a8731b92494df"},"RETAINED_ACTIONS_R1_PROBE_STDERR_SANITIZED.txt":{"bytes":887,"sha256":"bc0b6577c242d90abde933c780628d229bec0888b0073f16ca42aa7d456c84b0"},"RETAINED_NATIVE_R0_CUSTODY_LOSS.json":{"bytes":3211,"sha256":"47da61e70f3a34697f95317018ac2f5fef5cd234157563d2e39147678f17b8a5"},"RETAINED_NATIVE_R0_STDOUT_FINAL.json":{"bytes":861,"sha256":"aae9dd5e70c3f700dc11f5a95ab4c55aa6e8302379610d1e804a7dd56880b2a5"},"RETAINED_REGRESSION_RESULT_R0.json":{"bytes":3258,"sha256":"f1d470d226bfc6cb79a9e8a6ec9e428b3a14c06e6e9a8cbbb530bf3d99aefa6d"},"source/native_child.py":{"bytes":13116,"sha256":"eb416b36cf2e05a3456be371353270c719e54b0bb32628dcda7c85128888a8a1"},"source/native_common.py":{"bytes":18599,"sha256":"0c16f9790cead7ed3c3e0a6d62f43fd715db6c1d570fa85816c60671b962d555"},"source/probe_environment.py":{"bytes":5647,"sha256":"1f5525d81a4932827ccc63d1232921b8fbebee0fc8b3943bcf8f095add7bcac0"},"source/review_saved.py":{"bytes":35477,"sha256":"50b792d5f5b72f1d2bd226fbf47f31326f51a762a4edb6cfd069da7c1b4ce29c"},"source/run_native_once.py":{"bytes":17763,"sha256":"d6d8a70dc2e5188b9ea7b6791dc674225620be431fefd00db26cb023abad97ac"},"STDLIB_COMPLETE_INVENTORY_R1_TO_R2.patch":{"bytes":4624,"sha256":"d4cf8fa094c5d186f57ac3270d21e485f39eb65f137a8aa7d5d939875b709821"}},"repository":"TrillionniumFoundation/hepta-private-ci","schema":"fee-act.actions-source-capsule.r2"}
++{
++  "files": {
++    "ACTIONS_PLAN_R3.json": {
++      "bytes": 13041,
++      "sha256": "307550994af1cb18ffa2b784975a310bccffae95db5bd42f0c9343f6cf658753"
++    },
++    "PROTOCOL_TEMPLATE_R3.json": {
++      "bytes": 15535,
++      "sha256": "c844ebc036ebf5634c686f68e82e5a832aea1a9d125b6680821f9bf122e74d9f"
++    },
++    "READER_AUTHORITY_R0_TO_R1.patch": {
++      "bytes": 11271,
++      "sha256": "a7977cd18724f3612dc4e7710000251f116ef6346fd8657e60eecf6284503c8d"
++    },
++    "README_REVIEW_R3_ZH.md": {
++      "bytes": 9959,
++      "sha256": "9a6dd38fc0932eaae1a683bacac576532b458472625de7f7f349ca5ed726cf85"
++    },
++    "REGRESSION_CLOSED_R1.json": {
++      "bytes": 119,
++      "sha256": "16530ece29a1f1d2ba7b3ec9a90d7ddccad7cf45fb8c624e30f7f8b647973b0d"
++    },
++    "REGRESSION_PROTOCOL_R1_PUBLIC.json": {
++      "bytes": 2626,
++      "sha256": "6007a4357854b1de071f6397a536ddc1cd4748c5aedc504f93ff1a637ee0ec02"
++    },
++    "REGRESSION_RESULT_R1.json": {
++      "bytes": 3792,
++      "sha256": "c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"
++    },
++    "RETAINED_ACTIONS_R1_PROBE_REJECTION.json": {
++      "bytes": 2335,
++      "sha256": "33b7c1d84ef6b416c722402770277853bc714b110f89a0aea70a8731b92494df"
++    },
++    "RETAINED_ACTIONS_R1_PROBE_STDERR_SANITIZED.txt": {
++      "bytes": 887,
++      "sha256": "bc0b6577c242d90abde933c780628d229bec0888b0073f16ca42aa7d456c84b0"
++    },
++    "RETAINED_ACTIONS_R2_NATIVE_FINAL.json": {
++      "bytes": 857,
++      "sha256": "12dee3b36fcc62a5bb7f5066e5250bf62c67867fc521153b2c7d1ef7baae1e83"
++    },
++    "RETAINED_ACTIONS_R2_TERMINAL_REJECTION.json": {
++      "bytes": 2323,
++      "sha256": "d21a1f4c5c7e249d2c247024b457061c538dbfb0ba0434f49566c01ec7fb1320"
++    },
++    "RETAINED_NATIVE_R0_CUSTODY_LOSS.json": {
++      "bytes": 3211,
++      "sha256": "47da61e70f3a34697f95317018ac2f5fef5cd234157563d2e39147678f17b8a5"
++    },
++    "RETAINED_NATIVE_R0_STDOUT_FINAL.json": {
++      "bytes": 861,
++      "sha256": "aae9dd5e70c3f700dc11f5a95ab4c55aa6e8302379610d1e804a7dd56880b2a5"
++    },
++    "RETAINED_REGRESSION_RESULT_R0.json": {
++      "bytes": 3258,
++      "sha256": "f1d470d226bfc6cb79a9e8a6ec9e428b3a14c06e6e9a8cbbb530bf3d99aefa6d"
++    },
++    "STDLIB_COMPLETE_INVENTORY_R1_TO_R2.patch": {
++      "bytes": 4624,
++      "sha256": "d4cf8fa094c5d186f57ac3270d21e485f39eb65f137a8aa7d5d939875b709821"
++    },
++    "TERMINAL_IDENTITY_R2_REPAIR_PREVERSION.patch": {
++      "bytes": 20071,
++      "sha256": "ec4fe5916d43085a0f9afba62667fee970498f524c6b44be9f591199714960e2"
++    },
++    "TERMINAL_REGRESSION_CASES_R0.jsonl": {
++      "bytes": 8157,
++      "sha256": "9a6dac316002c66e8589966382cd9c2d1e685e001cdbbd5dcc17cb4dab543dcb"
++    },
++    "TERMINAL_REGRESSION_CLOSED_R0.json": {
++      "bytes": 151,
++      "sha256": "ac7bf16cb08290233340f0e33b2aea5f4b77922ac52ee5bfc1de9fc396a44eb2"
++    },
++    "TERMINAL_REGRESSION_PROTOCOL_R0_PUBLIC.json": {
++      "bytes": 3775,
++      "sha256": "7eb582593662d83ae3938c39a8e381093b82e4fc34febf84b8d597902c71bc7e"
++    },
++    "TERMINAL_REGRESSION_RESULT_R0.json": {
++      "bytes": 1679,
++      "sha256": "6e7ba94757da6e41d29f8cd95cd36e48c49fbdcd0d06ee3656ac6a7be957677d"
++    },
++    "ci/ci_common.py": {
++      "bytes": 12121,
++      "sha256": "2c427c858af50874a2dd0d1b28b8cb47559396ec8b8809f3e045fcf543e056ae"
++    },
++    "ci/collect_artifact.py": {
++      "bytes": 7600,
++      "sha256": "1c8f33347dc4cf592a90be1b349643b902d8263dcd835197b3c93f23c1bc92ec"
++    },
++    "ci/launch_actions.py": {
++      "bytes": 27774,
++      "sha256": "726abe54a432a7fa7fccf4d82fd1b39416e5206dfddf2dc909c4e604c77c4206"
++    },
++    "ci/prepare_actions.py": {
++      "bytes": 9808,
++      "sha256": "ad46f1088d01797f8cb96411fcc3abf803e5fec7f31f54af79a2a834468361af"
++    },
++    "inputs/ACTUAL_RESULT_SUMMARY_R2.json": {
++      "bytes": 6966,
++      "sha256": "537733fd74f5a3a378fc418dc54ae373c7c0b0d5f155e9efa622ae0a8ad619a7"
++    },
++    "inputs/CANONICAL_CORE.json": {
++      "bytes": 171076,
++      "sha256": "59e09865013b15fe42b765cde50be47c23dc26b307be45e21040069d86b3cde4"
++    },
++    "inputs/COMPILER_SOURCE_INVENTORY.json": {
++      "bytes": 57248,
++      "sha256": "295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"
++    },
++    "inputs/MATHEMATICAL_EXPECTATIONS_R2.zip": {
++      "bytes": 951996,
++      "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
++    },
++    "inputs/MERGE_CLOSURE_TERMINAL_R2.json": {
++      "bytes": 273,
++      "sha256": "bf5ca42052d254ec145521f158fbeddd9ed091e1d22d079653bea25671617734"
++    },
++    "inputs/MERGE_REVIEW_RESULT_R2.json": {
++      "bytes": 2327,
++      "sha256": "0f84d0a778b66e70c695a260589dfce04ac06ef8e10050879fa9d4ddb8059d78"
++    },
++    "inputs/PUBLIC_PROTOCOL_R2.json": {
++      "bytes": 5571,
++      "sha256": "7913fbe18273e65ad7953bb34dc4df906fa8785332ee8fe35ab0442987ed0451"
++    },
++    "inputs/STATIC_CFG_BOUND_R0.json": {
++      "bytes": 26189,
++      "sha256": "7a5fc259b41f12419239b3adcf723c55294ae6a4051c3040bda817a9e6d6bfe1"
++    },
++    "inputs/SUFFIX_RESULT_R2.json": {
++      "bytes": 1655,
++      "sha256": "e1da0c6fd4ba1b3da948003a9a870a0a4dc36705c6bef03e2a067fe490bb207a"
++    },
++    "inputs/fee_aware_act.hepta": {
++      "bytes": 79438,
++      "sha256": "243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"
++    },
++    "source/native_child.py": {
++      "bytes": 13116,
++      "sha256": "eb416b36cf2e05a3456be371353270c719e54b0bb32628dcda7c85128888a8a1"
++    },
++    "source/native_common.py": {
++      "bytes": 18599,
++      "sha256": "0c16f9790cead7ed3c3e0a6d62f43fd715db6c1d570fa85816c60671b962d555"
++    },
++    "source/probe_environment.py": {
++      "bytes": 5647,
++      "sha256": "1f5525d81a4932827ccc63d1232921b8fbebee0fc8b3943bcf8f095add7bcac0"
++    },
++    "source/review_saved.py": {
++      "bytes": 39305,
++      "sha256": "799e4d9ec0cbb0327f3b51966141204bc412112d883db42090206a72dcfa7a5a"
++    },
++    "source/run_native_once.py": {
++      "bytes": 17763,
++      "sha256": "d6d8a70dc2e5188b9ea7b6791dc674225620be431fefd00db26cb023abad97ac"
++    }
++  },
++  "repository": "TrillionniumFoundation/hepta-private-ci",
++  "schema": "fee-act.actions-source-capsule.r3"
++}
+--- R2/PROTOCOL_TEMPLATE_R2.json
++++ R3/PROTOCOL_TEMPLATE_R3.json
+@@ -194,7 +194,7 @@
+       "bytes": 951996,
+       "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
+     },
+-    "native_calls_before_this_attempt": 8633,
++    "native_calls_before_this_attempt": 17266,
+     "previous_native_R0": {
+       "reported_entered": 8633,
+       "reported_completed": 8633,
+@@ -220,6 +220,54 @@
+         "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
+       },
+       "actual_static_archive_size_not_recorded": true
++    },
++    "previous_actions_R2": {
++      "source_commit": "9d4a7524815ae7bf734bd77dde6b6b1d0745d0fa",
++      "run_conclusion": "failure",
++      "native_step": "failure",
++      "environment_probe_exit_code": 0,
++      "native_reported_exit_code": 0,
++      "native_reported_calls": 8633,
++      "native_counts": {
++        "abi_alias": 1,
++        "abi_extent": 2,
++        "completed": 8633,
++        "core_refusal": 39,
++        "entered": 8633,
++        "success": 8591,
++        "uncertain": 0,
++        "unexpected": 0
++      },
++      "saved_reader_dispatches": 0,
++      "qualification_accepted": false,
++      "original_artifact": {
++        "bytes": 26980930,
++        "sha256": "85b32ae36a670fb85c826fc6e1392f813be87b06533ba4dab65a98bb6fb93044"
++      },
++      "original_native_archive": {
++        "bytes": 22477234,
++        "sha256": "b7db32cbbb579bea0c5100790d2d9640cf26bf16718bcb2e2d71b17ba86d8066"
++      },
++      "complete_artifact_and_inner_ZIP_CRC_SHA_verified": true,
++      "numerical_saved_buffer_reaudit_not_performed": true,
++      "failure": "Post-native terminal identity incorrectly required the original nonempty ControlGroup property after systemd had cleared it.",
++      "actual_running_and_terminal_Id_Description_InvocationID_match": true,
++      "actual_terminal_ExecMainPID_matches_original_MainPID": true,
++      "actual_terminal": {
++        "MainPID": 0,
++        "LoadState": "loaded",
++        "ActiveState": "active",
++        "SubState": "exited",
++        "RemainAfterExit": "yes",
++        "ExecMainCode": 1,
++        "ExecMainStatus": 0,
++        "Result": "success",
++        "ControlGroup": ""
++      },
++      "original_pidfd_exit_observed": true,
++      "original_stop_command_issued": false,
++      "original_cgroup_directory_fd_or_removal_observation_not_recorded": true,
++      "unchanged_original_failure_preserved": true
+     }
+   },
+   "acceptance": {
+@@ -255,18 +303,20 @@
+     "archive_not_guaranteed_after_original_wall_or_byte_exhaustion": true
+   },
+   "storage_revision": {
+-    "schema": "fee-act.actions-storage-revision.r2",
+-    "previous_native_R0": "Actual original terminal0; complete native raw archive lost before persistence; saved-reader0; qualification rejected.",
++    "schema": "fee-act.actions-storage-revision.r3",
++    "previous_native_R0": "Actual original terminal0; complete raw lost before persistence; saved-reader0; qualification rejected.",
++    "previous_actions_R1": "Original probe failure, official qualification/native0; retained unchanged.",
++    "previous_actions_R2": "Native8633 returned, original main exit0, controller rejected cleared ControlGroup; saved-reader0; complete raw independently preserved; overall failure retained.",
+     "new_qualification_is_not_recovery": true,
+     "old_local_EXEC_authority_is_not_reused": true,
+     "fresh_environment_before_first_native_entry": true,
+     "environment_does_not_adapt_sample_count_or_budgets": true,
+-    "original_math_and_three_native_controller_sources_unchanged": true,
+-    "modified_common_scope": "stdlib inventory and frozen-catalog full-file streaming audit only; original 192 MiB total and4096 files, exact hashes, no omitted archive files",
+-    "previous_actions_R1": "Original environment probe exit1 at32 MiB per-file guard; native step skipped; original artifact complete; this R2 is a distinct new attempt, not a retry of original run identity."
++    "original_math_and_all_four_native_sources_unchanged": true,
++    "modified_controller_and_reader_scope": "Original systemd terminal/cgroup identity and independent saved-record guards only; exact operational R3 names. All saved numerical validation remains byte-identical after inversion of eight operational literals.",
++    "new_environment_inventory_changes": false
+   },
+   "actions_cgroup_guard": {
+-    "unit": "hepta-fee-act-r2-<original_run_id>-1.service",
++    "unit": "hepta-fee-act-r3-<original_run_id>-1.service",
+     "type": "exec",
+     "RemainAfterExit": true,
+     "MemoryMax": 2147483648,
+@@ -307,5 +357,51 @@
+         "sha256": "c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"
+       }
+     }
++  },
++  "terminal_identity_revision": {
++    "schema": "fee-act.bound-terminal-cgroup.r3",
++    "original_R2_failure_preserved": true,
++    "held_original_directory_descriptor_captured_while_running": true,
++    "capture_requires_original_path_inode_type_and_proc_fd_link": true,
++    "terminal_ControlGroup_may_be_empty_only_after_original_pidfd_exit": true,
++    "required_terminal_identity": [
++      "Id",
++      "Description",
++      "InvocationID",
++      "LoadState=loaded",
++      "RemainAfterExit=yes",
++      "MainPID=0",
++      "ExecMainPID=original MainPID",
++      "ActiveState=active",
++      "SubState=exited",
++      "Result=success",
++      "ExecMainCode=1",
++      "ExecMainStatus=0"
++    ],
++    "held_directory_observation": {
++      "present": "Same held original dev/inode/type and exact kernel fd link; complete bounded regular cgroup.events must contain unique decimal populated=0; event fd and path identities unchanged before/after.",
++      "removed": "Two original-path ENOENT observations plus unchanged original held dev/inode/type and kernel fd-link equal to the captured original path with ' (deleted)' suffix before and after; no guessed st_nlink requirement.",
++      "unknown_or_permission_error_rejects": true,
++      "renamed_reused_symlink_or_changed_original_path_rejects": true,
++      "observation_cap_bytes": 4096
++    },
++    "before_stop_exact_terminal_identity_rechecked": true,
++    "no_foreign_or_ambiguous_unit_stop": true,
++    "independent_reader_rechecks_original_control_records": true,
++    "actual_regression": {
++      "cases": 49,
++      "checks": 1015,
++      "exit_code": 0,
++      "result": {
++        "bytes": 1679,
++        "sha256": "6e7ba94757da6e41d29f8cd95cd36e48c49fbdcd0d06ee3656ac6a7be957677d"
++      },
++      "actual_systemd_commands": 0,
++      "actual_cgroup_kernel_lifecycle_tests": 0,
++      "official_imports": 0,
++      "official_calls": 0,
++      "native_calls": 0,
++      "limitations": "Two original property snapshots; ordinary directories, explicit injected permission errors, synthetic reader namespace fixtures and two mocked stop calls. Not actual cgroup lifecycle qualification."
++    }
+   }
+ }
+--- R2/README_REVIEW_R2_ZH.md
++++ R3/README_REVIEW_R3_ZH.md
+@@ -1,74 +1,60 @@
+-# ACT 原生资格：Actions 环境清单修订 R2（执行前冻结）
++# ACT 原生资格：Actions 终态身份修订 R3（执行前冻结）
+ 
+-## 当前结论与历史边界
++## 当前状态与原失败
+ 
+-本目录准备独立的 GitHub Actions R2 资格身份，当前尚未触发 R2 工作流、环境 probe、官方资格函数或 native。原 8,633 条数学预期与数值源码保留；本轮修复 stdlib 清单生成及冻结清单复核的完整文件读取。新路径、schema 和工作流形成独立操作身份。
++本目录是尚未派发的新 Actions R3 身份。原有限数学面板、Core、四份 native/环境控制源、全部数值读者检查与限额保留。本轮只修原 systemd 服务终态及 cgroup 观察的身份条件，并以新路径、schema、工作流和 commit marker 隔离一次独立资格。R3 的 probe、官方函数、native、保存件数值读者迄今均为 0。
+ 
+-此前本地 native R0 的原工具终态为 exit 0，stdout FINAL 报告了 8,633 次返回和完整 ZIP 的身份；执行器随后重置，唯一完整 raw 副本在进入持久保存前丢失。R0 的独立保存件读者调用为 0，所以 R0 **整体资格不接受**。存活的终态与请求已另行私密保存，公开摘要与原 stdout FINAL 留在本目录。这里不依据期望值重建已丢失的实际返回，也不把 R2 叫作 R0 的恢复。
++原 Actions R2 的环境 probe 通过，native 原进程正常退出 0，完整报告 8,633 次返回：8,591 success、39 Core refusal、2 ABI extent、1 ABI alias、0 uncertain、0 unexpected。随后 controller 在 terminal identity 拒绝：systemd 已把 ControlGroup 属性清空，而原判据仍要求运行期的非空路径。原 terminal 的 Id、Description、InvocationID 与运行期一致，ExecMainPID 仍指向原 MainPID，实际 pidfd 已观察到退出；MainPID=0、active/exited、loaded、RemainAfterExit=yes、ExecMainCode=1、ExecMainStatus=0、Result=success。第二次 pre-stop 身份检查同样拒绝，因此没有发 stop 命令，保存件数值 reader 也没有进入。**R2 的 job/run 整体仍为 failure，资格不接受。**
+ 
+-数学 R0 曾在完整 8,436 行之后超时，额外进入的 bigint/limb 成本与缺失 runtime-after 保留。数学 suffix R1 未执行；实际 suffix R2 只补 197 行，再独立合并得到 8,633 行。这些既有数学来源完全不重算。
++原 R2 外层 artifact 为 26,980,930 字节，SHA256 85b32ae36a670fb85c826fc6e1392f813be87b06533ba4dab65a98bb6fb93044；123 个成员已完整 CRC、SHA 与 namespace 核对。内层原 CLOSED_RAW.zip 为 22,477,234 字节，SHA256 b7db32cbbb579bea0c5100790d2d9640cf26bf16718bcb2e2d71b17ba86d8066，355 个成员、354 个 payload 均完整校验。这些原件及原控制链已经私密持久保管。这里的完整保管不等于数值 reader 通过；也没有补造 R2 当时未记录的 held cgroup fd 或删除观察。
+ 
+-## 原 Actions R1 失败与本轮窄修
++原本地 native R0 曾 terminal 0 并报告 8,633 次返回，但完整 raw 在持久保存前因执行器重置丢失；其 saved-reader=0，资格仍拒绝。原 Actions R1 只在环境 probe 的静态归档逐文件 32 MiB 门失败，native=0。新 R3 之前实际报告的 native 总成本为 17,266 次（R0 与 R2 各 8,633），不能因这两次总资格失败而抹去。
+ 
+-原 R1 的环境 probe 实际进入一次并 exit 1。stdlib_inventory 先通过普通文件检查，再在 config-3.12-x86_64-linux-gnu/libpython3.12.a 的 32 MiB 逐文件门拒绝。原 stderr 没有记录该文件精确长度，此处不猜测大小。官方模块已加载，但 assemble/verify/emit/compile 等资格函数及 native 调用均为 0；native step 被跳过，job/run 为 failure。原 3,021,424 字节 artifact 的 CRC、72 个 payload SHA 及整体 SHA 均已核验，完整原件另存私密 Library。
++数学 R0 的 8,436 完整行及超时、额外进入成本和缺失 runtime-after 保留；数学 suffix R1 未执行，实际 suffix R2 只补 197 行后独立合并成原 8,633 行。本轮不重算数学参考、不重新拟合或生成样本。
+ 
+-本轮保留全部普通 stdlib 文件，包括静态归档。初始清单使用剩余的原 192 MiB 总预算，以至多 1 MiB 块完整 SHA256；冻结清单复核先核全部条目的精确类型、4,096 文件数和原总额，再按各自冻结长度完整读取。两端都要求非 symlink 的普通文件、fd 与路径的 dev/inode/size/mtime/ctime 前后相同以及精确 EOF。旧 read_regular 和其他读取门不变，CPU、墙钟、地址空间、样本和原生 64/66 MiB 输出限额不变。
++## 最小终态修复
+ 
+-最初仅修 inventory 的版本做过 14 项纯文件回归并 exit 0；主审随后发现 audit_environment 保留旧 32 MiB 循环，所以该结果不能认证完整链。保留原版本后，完整修订另做一次 16 项回归，exit 0、CPU 3.045196964 秒、墙钟 2.8970364309934666 秒。合成 33 MiB+7 字节文件覆盖 inventory→规范 JSON 冻结→两文件完整 audit、分别修改任一文件但保持长度、两处总额拒绝、文件数、链接、读取中变更和精确 EOF。仅导入两个控制模块，official import/call、候选算术、native、样本及拟合均为 0。这没有测量原托管 .a，也没有证明新环境必然满足原总额；实际 probe 仍可明确拒绝。
++新 controller 在原服务实际运行、MainPID 与完整 cgroup membership 已核对时，额外持有原 cgroup 目录 fd。打开使用 O_DIRECTORY/O_NOFOLLOW/O_CLOEXEC，核 fd 与路径的 dev/inode/type、前后同一目录，以及内核 /proc/self/fd 读回的原完整路径。该 fd 留到终态观察和原身份 stop 的收尾之后。
+ 
+-## 保持不变的计算
++运行期仍必须有原非空 ControlGroup。终态 ControlGroup 为空，仅在以下条件全部满足后才可能接受：
+ 
+-- 原 Core：79,438 字节，SHA256 243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174。
++1. 原 MainPID 的 pidfd 已真实观察到退出；运行期 capture 完整存在。
++2. Id、Description、InvocationID、原 ExecMainPID 全部保持；loaded、RemainAfterExit=yes、MainPID=0、active/exited、正常退出 0 且 Result=success。
++3. 持有的原目录身份仍匹配，并独立证明原 cgroup 已空或已移除。若目录仍存在，则从原 held fd 相对打开 cgroup.events，核普通文件、非链接、最多 4,096 字节、精确 EOF、无重复字段、populated=0，以及事件 fd/路径和目录前后身份。若路径不存在，则要求两次原路径 ENOENT，原 held dev/inode/type 保持，且内核 fd-link 在前后都精确为原路径加 “ (deleted)”；不依据普通文件系统的 st_nlink 假设解释 kernfs。
++
++权限错误、未知状态、仍有进程、重命名、路径复用、链接、inode 变化、事件读取中变化均拒绝；缺失信息不能被当作 group gone。真实 cgroup 生命周期仍须由新 job 的原观察满足。
++
++原 stop 前再次读取 systemctl，核完整原 terminal 的十三个稳定字段，并再次观察同一持有目录。只有同一服务身份能进入 stop；新 InvocationID、foreign unit 或不明状态均不能被停止。stop 后仍核原 unit 的 inactive/MainPID=0、原允许的加载状态及相同或已清除 InvocationID，并再核原 cgroup 空或已移除。原 pidfd 与 held directory fd 都在收尾之后关闭。没有按复用的 PID、PGID 或未绑定的目录数字发信号。
++
++独立保存件 reader 单独核这些原观察，不 import controller 来取得结论。它核原 capture、每次目录/事件证据、严格顺序的观察标签、pre-stop terminal 一致性和原 stop 回执。原数值验证后缀在八个纯操作字符串逆变换后逐字相同；完整 buffer、原返回、SHA、CRC、source/compiler/runtime、ELF 与 8,633 个 ordinal 检查没有缩减。
++
++## 已完成的机械回归与限度
++
++固定 49 项机械回归 actual exit 0，共 1,015 次检查；CPU 2.80202099 秒、墙钟 2.2485271530022146 秒。源码、原请求、原工具终态、所有 case records、RESULT 和 CLOSED 已完整持久保存。公开 RESULT 为 1,679 字节、SHA256 6e7ba94757da6e41d29f8cd95cd36e48c49fbdcd0d06ee3656ac6a7be957677d。
++
++它实际读取两份原 R2 systemctl property 快照，抽取冻结 controller/reader 的指定函数，重现旧判据拒绝，再覆盖 empty terminal、present-empty、populated、运行期属性缺失、身份变化、路径复用/重命名/链接、事件不完整/重复/非法/超界、读取中变更，以及 reader 的对应拒绝。EPERM 是明确注入的错误；删除/重命名来自普通目录；reader 的内核 namespace 记录是明确的合同 fixture。两次 stop 是 mock 调用，实际 systemd 命令、真实 cgroup 生命周期试验、official import/function、native、候选算术、样本和拟合均为 0。这支持修复逻辑进入新执行，不能代替真实 cgroup 资格。
++
++完整修复 patch 保留其预版本 R2 名称，用于关联实际回归。最终 R3 controller/reader 只有可逆的操作名称差异。公共版本协议是原私密机械协议的限定投影；原机器/路径/完整控制身份仍在私密原件内，不把投影叫作原协议字节。
++
++## 完全保留的原生计算和限额
++
++- Core：79,438 字节，SHA256 243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174。
+ - 原合并数学 ZIP：951,996 字节，SHA256 06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215。
+-- 原 native_child、run_native_once、probe_environment 三份源码逐字保留。native_common 只补完整流式哈希和冻结 stdlib 清单复核；不改 ACT 算法、ABI、数值读者或 native 调用流程。
+-- 原编译器固定 TrillionniumFoundation/Hepta@dc7c2d68440cc030426054e19665b6f20a85290a 的 250 个文件、3,820,564 字节；包含 245 个 Python 文件、四份 ABI JSON 与 pyproject。每份原 Git blob、SHA256、长度都要核对，完整投影另设只读目录。
+-- 唯一计划：assemble 1、verify 5、emit 2、compile 1、build 0、GNU ld 进程 2；原生 8,633 次，预期 success 8,591、Core refusal 39、ABI extent 2、ABI alias 1、uncertain 0。
+-- 原有限面板为 8,525 个保存概率/费用对、3 个真实 forecast 原八字节各配五费得到的 15 项、51 个有限数值边界、39 个 Core 拒绝、3 个 ABI 项。没有新轨迹、拟合、风险校准、VM 或 owner 调用。
+-- 成功的 action word 为 K，真实动作 z=(K−65536)/65536，K∈[1024,130048]。这不是旧 RNE 转换器的动作声明。
++- native_child.py、run_native_once.py、probe_environment.py、native_common.py 相对原 R2 逐字相同。旧三源复用计数指相对本地 R0；这里四源相同指相对 Actions R2。
++- 固定 TrillionniumFoundation/Hepta@dc7c2d68440cc030426054e19665b6f20a85290a 的 250 个 hosted-Python direct backend 文件，共 3,820,564 字节；每份 Git blob、SHA256、长度及完整 namespace 仍逐一核。不是 B3/native-source 固定点资格。
++- 原 stdlib 初始 inventory 与冻结 audit 都保留完整流式读取：192 MiB 总额、4,096 文件、至多 1 MiB 块、非链接普通文件、fd/path stat 前后身份与精确 EOF。此前完整 16 项文件回归仍按原身份保留，本轮不再改环境算法。
++- 唯一计划 assemble 1、verify 5、emit 2、compile 1、build 0、GNU ld 进程 2；native 8,633。原面板仍为 8,525 个保存概率/费用对、3 个真实 forecast 八字节各配五费得到 15 项、51 个数值边界、39 个 Core 拒绝及 3 个 ABI 项。
++- ABI 共同 extent=97；正向 source/output/work=32/96/0，空 loan 有真实 backing，32 字节两侧 redzone，alias 共享同一 104 字节 allocation。成功 word K∈[1024,130048]，动作 z=(K−65536)/65536。
++- 父 CPU 先 60/190 秒，绑定原 child pidfd 后降为 60/65；child CPU 180 秒、AS 512 MiB、墙钟 200 秒；父 AS 1 GiB、墙钟 260 秒；timeout 280 秒与 5 秒 kill-after。原 512 MiB 空闲盘预检、64 MiB raw、66 MiB ZIP、512 原成员及全部逐文件限制不变。
++- 原服务 MemoryMax=2 GiB、MemorySwapMax=0、TasksMax=64、CPUQuota=200%、100ms period、RuntimeMaxSec=280、TimeoutStopSec=5、KillMode=control-group、OOMPolicy=stop。控制层 CPU 45/50 秒、墙钟 410 秒；不证明有特权的主机无法逃逸 cgroup。
++- 原 reader CPU 45/50 秒、墙钟 60 秒、外层 75 秒加 3 秒 cleanup、AS 768 MiB；collector CPU 20/25 秒、墙钟 45 秒、AS 512 MiB、外部保管总额 192 MiB/4,096 文件。collector 总额不是放宽数值门。
+ 
+-## 环境在执行前固定
++## 单次执行与原始工件验收
+ 
+-工作流只从精确 triggering commit 读取本目录及专属 workflow，并从固定 dc7 commit 稀疏读取官方来源。使用固定 Python 3.12.16；其实际 binary、stdlib 全目录、已加载模块、mapped binaries、affinity 和 linker 由原只读 probe 在同一新 job 内观察后冻结。probe 有 10/12 秒 CPU、20 秒墙钟与 512 MiB 地址空间门，没有官方函数或原生调用。
++新专属 main push 路径及 [ACT-NATIVE-R3-ONCE] 标记形成新操作；run_attempt 必须为 1，无 workflow_dispatch、自动重试或失败后重新启动同一身份。任何后继结果发布写其他目录。固定 Python 3.12.16 及实际完整 binary/stdlib/loaded/maps/linker/affinity 在原 job 内 probe 后冻结；生成协议只能填观察身份与路径，不能修改算法、样本、限额或接受条件。
+ 
+-运行时生成的协议只能填入路径、原 Actions run 身份和已观察的环境身份。面板、源码、调用数、算法、容差与数值阶段限额不得按环境或结果改变。source namespace 的所有文件和目录必须一致；环境或容量拒绝即留下原失败，不进行自动重试。
++无论结果如何，collector 优先保留原 CLOSED_RAW.zip 字节；完整原 ZIP 不重包，partial 与迟到 FAILURE 保留。原 stdout/stderr、请求、环境、控制、reader、固定源与 manifest 同入不可变 artifact。固定 upload-artifact v4、overwrite=false、完整元数据也计入 192 MiB/4,096 限额。
+ 
+-原 per-process 限额保留：父进程先为 CPU 60/190 秒，绑定原 child pidfd 后降为 60/65 秒；原 child CPU 180 秒、AS 512 MiB、墙钟 200 秒；父 AS 1 GiB、墙钟 260 秒；原 timeout 280 秒及 5 秒 kill-after。原 512 MiB 空闲盘预检、64 MiB raw、66 MiB ZIP、512 个原 ZIP 成员与全部逐文件限制均不降低或扩大。
++接受要求新原生服务、controller、保存件 reader、collector、上传与原 job/run 全部成功，且外部权威的 source commit、run/attempt、唯一 artifact 对齐。完整外层 archive digest/CRC/manifest、内层原 ZIP SHA/CRC/所有成员，以及原 reader RESULT/CLOSED/真实退出都要读回。FINAL、CLOSED、artifact 链接或自报 passed 不能单独构成资格。
+ 
+-## 原生服务的真实终态
+-
+-新的服务是 Linux systemd 的 type=exec transient service，独占名称绑定 run_id 与 attempt 1。设置 RemainAfterExit=yes，以便在 main 退出后仍保留同一 InvocationID 的真实终态。
+-
+-控制器必须在原服务存在并运行时取得实际 MainPID，打开该原 kernel task 的 pidfd，核 /proc fdinfo 与完整统一 cgroup 路径。它只等待这一 pidfd，然后回读同一 InvocationID 的 ExecMainPID、ExecMainCode、ExecMainStatus、Result。接受条件是正常退出 0，原 cgroup 已无活进程，随后原服务 stop 命令完成并再次确认原 cgroup 空或已在该有身份的 stop 后移除。权限错误、身份变化或观察缺失都不能解释成已停止。
+-
+-服务另加明确的 aggregate guard：memory.max=2 GiB、memory.swap.max=0、pids.max=64、cpu.max=200000/100000，RuntimeMaxSec=280、TimeoutStopSec=5、KillMode=control-group、OOMPolicy=stop。该控制覆盖常规留在原 cgroup 的后代，包括原 native child 的新 session；不证明有特权的主机或恶意进程不能逃逸 cgroup。原源码中只针对 child 的 per-process/pidfd scope 声明保持原样。
+-
+-只有 allowlist 的 Actions context 和必要 native process 环境写入原件，不转储环境变量集合、访问令牌或个人主机资料。sudo 只用于已审的 transient service 创建与原身份 stop，不改变主机安全策略，不清理共享缓存或安装新的数值依赖。
+-
+-## 独立保存件读者
+-
+-沿用 R1 已审的 Actions/systemd authority 读者，仅更新当前操作的 schema、工作流、服务与结果文件名。原 R0 unified-exec 回执保持历史身份。没有制造一个不存在的本地工具退出码。它独立解析实际 stdout、systemctl 原始文本、pidfd/cgroup 观察和原请求，再保留原读者的所有数值部分：
+-
+-- 原数学 ZIP 与 8,633 个唯一连续 ordinal；
+-- 全部 17+17 片 intent/return、每次全部 owned buffer 与 redzone；
+-- 真实 coherent alias、packed extent/alias/Core 拒绝；
+-- 官方 250 文件与原 canonical Core、ELF/loader、两个 linker 原进程；
+-- 源码、完整环境和 compiler 的前后身份；
+-- 原 RESULT/CLOSED/FINAL 之间的完整关联。
+-
+-读者仅做已保存字节检查，CPU 45/50 秒、墙钟 60 秒、外层 75 秒及 3 秒 kill-after，地址空间 768 MiB。它不 import 候选、参考或官方编译器。通过仍明确要求 job 外部的 GitHub 权威和原 artifact 下载复核。
+-
+-## 工件保管与最终验收
+-
+-无论成功或失败，都运行独立 custody collector。它首先复制原 CLOSED_RAW.zip，不重打包这件科学原始 ZIP。若原 ZIP 已完整闭合，不重复复制整个 raw 树；晚写的原 FAILURE 会单独保留。若原 ZIP 不完整，则原 partial ZIP 与已有 raw 普通文件均保留。预备、环境、controller、reader 的原 stdout/stderr/request/terminal 和固定源一起进入不可变 artifact。
+-
+-collector 的 192 MiB 是外部保管包上限，覆盖失败时同时存在的 66 MiB partial ZIP、64 MiB raw 以及控制证据；它不是放宽数值程序的 64/66 MiB 原门。收集步骤有独立 20/25 秒 CPU、45 秒墙钟、512 MiB 地址空间；收集失败本身明确留存且不能被 upload 成功抵销。
+-
+-上传使用固定 upload-artifact v4 commit，overwrite=false、if-no-files-found=error、compression-level=0、retention=14 days。上传成功后仍须外部取得原 GitHub run/job/attempt/source commit 及唯一 artifact 身份，下载完整 artifact，核 provider digest、外层 manifest 的全部字节与 namespace、内层原 ZIP SHA/CRC/全部成员，再核原 saved-reader 的完整输出。工作流全部必须步骤及原 job/run 必须 success。仅 FINAL、CLOSED、上传链接或 job 中自报 passed 都不能独自构成验收。
+-
+-R2 使用 main 上的新专属 push 路径和明确 commit 标记 [ACT-NATIVE-R2-ONCE]；run_attempt 必须为 1，没有 workflow_dispatch。任何后续结果发布写入不同目录，避免无意重复触发同一门。原件出现 UNKNOWN 或失败后，不改参数、不自动重跑。
+-
+-## 资格的限度
+-
+-若全部门最终通过，只能说明固定 hosted Python direct backend、实际新环境与完整有限 native 面板的一次实际资格。它不是 native-source/B3 固定点证明，不是通用任意概率算法正确性证明，不是 owner 接线或自动采用，也没有新增统计收益或完整 RSI 的主张。
+-
+-systemd 的状态/资源语义来自官方 systemd.service、systemd.resource-control、systemctl 文档和 v255 systemctl-show.c；原始 GitHub 工件语义来自固定 actions/upload-artifact v4 README。上述平台能力仍须由该 job 的实际原观察满足，文档不能代替原运行回执。
++这里不宣称通用任意概率正确性、owner 采用、真实业务收益或完整 RSI。R2 的 actual native 正常返回与 controller failure 并列保留；新 R3 若通过，仍只能记为这个固定面板的新一次 hosted-direct native 资格。
+--- R2/ci/ci_common.py
++++ R3/ci/ci_common.py
+@@ -1,4 +1,4 @@
+-"""Bounded custody and control helpers for the one Actions R2 qualification.
++"""Bounded custody and control helpers for the one Actions R3 qualification.
+ 
+ This module never imports Hepta or a numerical candidate. It records only a
+ fixed allowlist of Actions context fields, never the ambient environment.
+@@ -18,8 +18,8 @@
+ MiB = 1 << 20
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ OFFICIAL_REVISION = "dc7c2d68440cc030426054e19665b6f20a85290a"
+-WORKFLOW = ".github/workflows/hepta-fee-act-native-actions-r2.yml"
+-CAPSULE = "research/cell_system_review_20261231/fee_act_native_actions_r2"
++WORKFLOW = ".github/workflows/hepta-fee-act-native-actions-r3.yml"
++CAPSULE = "research/cell_system_review_20261231/fee_act_native_actions_r3"
+ INDEX_PIN = {"bytes": 57248, "sha256":
+              "295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"}
+ 
+@@ -142,14 +142,14 @@
+ 
+ def verify_capsule(capsule, wanted_sha):
+     capsule = Path(capsule)
+-    manifest_raw = read(capsule / "CAPSULE_MANIFEST_R2.json", MiB)
++    manifest_raw = read(capsule / "CAPSULE_MANIFEST_R3.json", MiB)
+     need(pin(manifest_raw)["sha256"] == wanted_sha, "reviewed capsule manifest")
+     manifest = strict(manifest_raw)
+-    need(manifest["schema"] == "fee-act.actions-source-capsule.r2" and
++    need(manifest["schema"] == "fee-act.actions-source-capsule.r3" and
+          manifest["repository"] == REPOSITORY, "capsule identity")
+     rows = manifest["files"]
+     need(type(rows) is dict and len(rows) <= 40, "bounded fixed capsule")
+-    check_namespace(capsule, set(rows) | {"CAPSULE_MANIFEST_R2.json"})
++    check_namespace(capsule, set(rows) | {"CAPSULE_MANIFEST_R3.json"})
+     for name, identity in rows.items():
+         need(pin(read(capsule / relative(name))) == identity, "capsule file: " + name)
+     return manifest_raw, manifest
+@@ -180,7 +180,7 @@
+     root = Path(os.environ["RUNNER_TEMP"])
+     need(root.is_absolute() and root.resolve() == root and
+          stat.S_ISDIR(root.lstat().st_mode), "ordinary runner temporary root")
+-    return root / ("hepta-fee-act-native-actions-r2-" +
++    return root / ("hepta-fee-act-native-actions-r3-" +
+                    value["run_id"] + "-" + value["run_attempt"])
+ 
+ 
+--- R2/ci/collect_artifact.py
++++ R3/ci/collect_artifact.py
+@@ -23,7 +23,7 @@
+ 
+ def bootstrap():
+     capsule = Path(sys.argv[1]).resolve()
+-    raw = (capsule / "CAPSULE_MANIFEST_R2.json").read_bytes()
++    raw = (capsule / "CAPSULE_MANIFEST_R3.json").read_bytes()
+     if len(raw) > 1 << 20 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
+         raise ValueError("reviewed capsule manifest")
+     data = json.loads(raw)
+@@ -111,7 +111,7 @@
+             copy_one(late, "native/late_raw_FAILURE.json")
+     else:
+         copy_tree(work / "native/raw", "native/partial_raw")
+-    for name in ("PREPARATION_FAILURE.json", "CONTROLLER_FAILURE_R2.json"):
++    for name in ("PREPARATION_FAILURE.json", "CONTROLLER_FAILURE_R3.json"):
+         if (work / name).exists():
+             copy_one(work / name, name)
+     for name in ("control", "probe", "saved_reader", "frozen"):
+@@ -119,15 +119,15 @@
+     copy_tree(capsule, "published_capsule")
+     workflow = Path(os.environ["GITHUB_WORKSPACE"]) / C.WORKFLOW
+     copy_one(workflow, "published_workflow.yml", 1 << 20)
+-    passed = (work / "control/IN_JOB_CLOSURE_R2.json").exists()
++    passed = (work / "control/IN_JOB_CLOSURE_R3.json").exists()
+     errors = [name for name in FILES if "FAILURE" in name]
+     if passed:
+-        closure = C.strict(C.read(work / "control/IN_JOB_CLOSURE_R2.json"))
++        closure = C.strict(C.read(work / "control/IN_JOB_CLOSURE_R3.json"))
+         C.need(archive["complete"] and not errors and closure["actions"] == actions and
+                closure["original_archive"] == archive["archive"] and
+                closure["status"] == "passed_in_job", "in-job closure and full original custody")
+     custody = {
+-        "schema": "fee-act.actions-artifact-custody.r2", "actions": actions,
++        "schema": "fee-act.actions-artifact-custody.r3", "actions": actions,
+         "source_manifest": C.pin(manifest_raw), "original_archive": archive,
+         "in_job_closure_observed": passed, "retained_failure_paths": errors,
+         "new_native_calls": 0, "new_reference_calls": 0, "new_samples": 0,
+@@ -137,14 +137,14 @@
+         "CPU_seconds": time.process_time(), "wall_seconds": time.monotonic() - START}
+     custody_raw = C.encode(custody)
+     complete_files = dict(FILES)
+-    complete_files["ARTIFACT_CUSTODY_R2.json"] = C.pin(custody_raw)
+-    outer_manifest = {"schema": "fee-act.actions-artifact-manifest.r2",
++    complete_files["ARTIFACT_CUSTODY_R3.json"] = C.pin(custody_raw)
++    outer_manifest = {"schema": "fee-act.actions-artifact-manifest.r3",
+                       "actions": actions, "files": complete_files}
+     manifest_raw = C.encode(outer_manifest)
+     C.need(TOTAL + len(custody_raw) + len(manifest_raw) <= CAP and
+            len(complete_files) + 1 <= 4096, "complete artifact including final metadata cap")
+-    FILES["ARTIFACT_CUSTODY_R2.json"] = C.write_new(DEST / "ARTIFACT_CUSTODY_R2.json", custody_raw)
+-    C.write_new(DEST / "ARTIFACT_MANIFEST_R2.json", manifest_raw, 4 << 20)
++    FILES["ARTIFACT_CUSTODY_R3.json"] = C.write_new(DEST / "ARTIFACT_CUSTODY_R3.json", custody_raw)
++    C.write_new(DEST / "ARTIFACT_MANIFEST_R3.json", manifest_raw, 4 << 20)
+     for folder in sorted((p for p in DEST.rglob("*") if p.is_dir()), reverse=True):
+         C.fsync_dir(folder)
+     C.fsync_dir(DEST)
+@@ -160,7 +160,7 @@
+     except BaseException as exc:
+         if C is not None and DEST is not None:
+             try:
+-                C.save(DEST / "ARTIFACT_COLLECTION_FAILURE_R2.json",
++                C.save(DEST / "ARTIFACT_COLLECTION_FAILURE_R3.json",
+                        {"type": type(exc).__name__, "message": str(exc),
+                         "traceback": traceback.format_exc(), "copied_files": FILES,
+                         "copied_bytes": TOTAL, "native_calls": 0})
+--- R2/ci/launch_actions.py
++++ R3/ci/launch_actions.py
+@@ -10,6 +10,7 @@
+ from pathlib import Path
+ import re
+ import signal
++import stat
+ import sys
+ import time
+ import traceback
+@@ -19,6 +20,7 @@
+ WORK = None
+ STATE = {}
+ PIDFD = None
++CGFD = None
+ STOP_ATTEMPTED = False
+ PROPERTIES = (
+     "Id", "LoadState", "Description", "ActiveState", "SubState", "InvocationID",
+@@ -31,7 +33,7 @@
+ 
+ def bootstrap():
+     capsule = Path(sys.argv[1]).resolve()
+-    raw = (capsule / "CAPSULE_MANIFEST_R2.json").read_bytes()
++    raw = (capsule / "CAPSULE_MANIFEST_R3.json").read_bytes()
+     if len(raw) > 1 << 20 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
+         raise ValueError("reviewed capsule manifest")
+     manifest = json.loads(raw)
+@@ -86,10 +88,9 @@
+     return sum(int(n) * units[u] for n, u in pieces)
+ 
+ 
+-def identity(value):
++def identity(value, permit_empty=False, label="identity"):
+     C.need(value["Id"] == STATE["unit"] + ".service" and
+-           value["Description"] == STATE["description"] and
+-           value["ControlGroup"] == STATE["cgroup"],
++           value["Description"] == STATE["description"],
+            "only the original named service may be observed or stopped")
+     invocation = value["InvocationID"]
+     C.need(len(invocation) == 32 and
+@@ -97,18 +98,132 @@
+     if STATE.get("invocation") is None:
+         STATE["invocation"] = invocation
+     C.need(invocation == STATE["invocation"], "original retained invocation did not change")
+-
+-
+-def group_events():
+-    path = Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/") / "cgroup.events"
+-    raw = C.read_kernel(path, 4096).decode("ascii")
+-    value = {}
+-    for line in raw.splitlines():
+-        key, item = line.split()
+-        C.need(key not in value, "unique cgroup event")
+-        value[key] = item
+-    C.need(value.get("populated") in ("0", "1"), "actual cgroup population")
+-    return {"raw": raw, "values": value}
++    if value["ControlGroup"]:
++        C.need(value["ControlGroup"] == STATE["cgroup"], "original nonempty cgroup path")
++        return
++    before = STATE.get("unit_before")
++    C.need(permit_empty is True and STATE.get("main_pidfd_exited") is True and
++           type(before) is dict and before["MainPID"].isdecimal() and
++           int(before["MainPID"]) > 0 and before["ControlGroup"] == STATE["cgroup"],
++           "empty cgroup property requires the bound original terminal")
++    C.need(value["LoadState"] == "loaded" and value["RemainAfterExit"] == "yes" and
++           value["MainPID"] == "0" and value["ExecMainPID"] == before["MainPID"] and
++           value["ActiveState"] == "active" and value["SubState"] == "exited" and
++           value["Result"] == "success" and value["ExecMainCode"] == "1" and
++           value["ExecMainStatus"] == "0", "original retained successful terminal fields")
++    observation = group_events(label + ".empty_control_group")
++    C.need(observation["original_group_empty"] is True,
++           "empty property is not evidence of an empty original group")
++
++
++def group_root():
++    return Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/")
++
++
++def directory_info(value):
++    return {"device": value.st_dev, "inode": value.st_ino,
++            "type": stat.S_IFMT(value.st_mode), "links": value.st_nlink}
++
++
++def directory_key(value):
++    return value["device"], value["inode"], value["type"]
++
++
++def capture_original_cgroup():
++    global CGFD
++    C.need(CGFD is None and "cgroup_capture" not in STATE, "one original cgroup descriptor")
++    root = group_root()
++    before = directory_info(root.lstat())
++    C.need(before["type"] == stat.S_IFDIR, "original cgroup is a real directory")
++    CGFD = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
++    held = directory_info(os.fstat(CGFD))
++    after = directory_info(root.lstat())
++    link = os.readlink("/proc/self/fd/" + str(CGFD))
++    C.need(directory_key(before) == directory_key(held) == directory_key(after) and
++           link == str(root), "captured original directory and kernel fd path")
++    STATE["cgroup_capture"] = {"original_path": STATE["cgroup"], "filesystem_path": str(root),
++                               "directory": held, "fd_link": link,
++                               "captured_while_original_running": True}
++
++
++def group_events(label):
++    capture = STATE.get("cgroup_capture")
++    C.need(CGFD is not None and type(capture) is dict, "held original cgroup required")
++    root = group_root()
++    record = {"label": label, "status": "unknown", "original_path": STATE["cgroup"],
++              "filesystem_path": str(root), "captured_directory": dict(capture["directory"])}
++    STATE.setdefault("cgroup_observations", []).append(record)
++    try:
++        before = directory_info(os.fstat(CGFD))
++        link_before = os.readlink("/proc/self/fd/" + str(CGFD))
++        record["descriptor_before"], record["fd_link_before"] = before, link_before
++        C.need(directory_key(before) == directory_key(capture["directory"]) and
++               before["type"] == stat.S_IFDIR, "held original directory identity")
++        try:
++            path_before = directory_info(root.lstat())
++        except FileNotFoundError:
++            path_before = None
++        record["path_before"] = path_before
++        if path_before is None:
++            C.need(link_before == str(root) + " (deleted)",
++                   "absent path must be the removed held original directory, not a rename")
++            after = directory_info(os.fstat(CGFD))
++            link_after = os.readlink("/proc/self/fd/" + str(CGFD))
++            try:
++                path_after = directory_info(root.lstat())
++            except FileNotFoundError:
++                path_after = None
++            record.update(descriptor_after=after, fd_link_after=link_after, path_after=path_after)
++            C.need(path_after is None and
++                   directory_key(after) == directory_key(capture["directory"]) and
++                   link_after == str(root) + " (deleted)",
++                   "original directory removed; no replacement at its name")
++            record.update(mode="removed_held_original", original_group_empty=True)
++        else:
++            C.need(directory_key(path_before) == directory_key(capture["directory"]) and
++                   link_before == str(root), "no original path replacement or rename")
++            event_path_before = os.stat("cgroup.events", dir_fd=CGFD, follow_symlinks=False)
++            C.need(stat.S_ISREG(event_path_before.st_mode), "regular original event path")
++            event_fd = os.open("cgroup.events", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK,
++                               dir_fd=CGFD)
++            with os.fdopen(event_fd, "rb") as stream:
++                event_before = os.fstat(stream.fileno())
++                C.need(stat.S_ISREG(event_before.st_mode), "regular original cgroup.events")
++                raw = stream.read(4097)
++                C.need(len(raw) <= 4096 and stream.read(1) == b"", "bounded complete group events")
++                event_after = os.fstat(stream.fileno())
++            event_key = lambda s: (s.st_dev, s.st_ino, stat.S_IFMT(s.st_mode), s.st_size,
++                                   s.st_mtime_ns, s.st_ctime_ns)
++            event_path_after = os.stat("cgroup.events", dir_fd=CGFD, follow_symlinks=False)
++            record["event_path_before"] = list(event_key(event_path_before))
++            record["event_path_after"] = list(event_key(event_path_after))
++            record["event_file_before"] = list(event_key(event_before))
++            record["event_file_after"] = list(event_key(event_after))
++            record["raw"] = raw.decode("ascii")
++            C.need(event_key(event_path_before) == event_key(event_before) ==
++                   event_key(event_after) == event_key(event_path_after), "unchanged event file and path identity")
++            values = {}
++            for line in record["raw"].splitlines():
++                fields = line.split()
++                C.need(len(fields) == 2 and fields[0] not in values and
++                       fields[1].isascii() and fields[1].isdecimal(), "complete unique group event")
++                values[fields[0]] = fields[1]
++            C.need(values.get("populated") in ("0", "1"), "actual original group population")
++            record["values"] = values
++            after = directory_info(os.fstat(CGFD))
++            path_after = directory_info(root.lstat())
++            link_after = os.readlink("/proc/self/fd/" + str(CGFD))
++            record.update(descriptor_after=after, path_after=path_after, fd_link_after=link_after)
++            C.need(directory_key(after) == directory_key(path_after) ==
++                   directory_key(capture["directory"]) and link_after == str(root),
++                   "original directory still bound after population read")
++            record.update(mode="observed_held_original", original_group_empty=values["populated"] == "0")
++        record["status"] = "observed"
++        return record
++    except BaseException as exc:
++        record["error"] = {"type": type(exc).__name__, "message": str(exc),
++                           "errno": getattr(exc, "errno", None)}
++        raise
+ 
+ 
+ def group_limits():
+@@ -123,8 +238,14 @@
+         return
+     STOP_ATTEMPTED = True
+     latest = show("pre_stop_identity")
+-    identity(latest)
++    identity(latest, permit_empty=STATE.get("main_pidfd_exited") is True, label="pre_stop_identity")
+     STATE["unit_before_stop"] = latest
++    retained = STATE.get("unit_after_main")
++    if retained is not None:
++        for key in ("Id", "Description", "InvocationID", "ExecMainPID", "ExecMainCode",
++                    "ExecMainStatus", "MainPID", "ActiveState", "SubState",
++                    "Result", "RemainAfterExit", "LoadState"):
++            C.need(latest[key] == retained[key], "original terminal remained stable before stop")
+     result, _, _ = command([tool("sudo"), "-n", "--", tool("systemctl"),
+                             "stop", STATE["unit"] + ".service"],
+                            "stop_original_service", seconds=8)
+@@ -139,23 +260,18 @@
+     # If retained, it must still be this original invocation, never another.
+     C.need(after["InvocationID"] in ("", STATE["invocation"]) and
+            after["LoadState"] in ("loaded", "not-found"), "no replacement invocation")
+-    root = Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/")
+-    try:
+-        events = group_events()
+-        STATE["cgroup_after_stop"] = events
+-        C.need(events["values"]["populated"] == "0", "original cgroup empty")
+-    except FileNotFoundError:
+-        C.need(not root.exists(), "only whole original cgroup removal is accepted")
+-        STATE["cgroup_after_stop"] = {"original_path_absent_after_bound_stop": True}
++    events = group_events("after_stop")
++    STATE["cgroup_after_stop"] = events
++    C.need(events["original_group_empty"] is True, "original captured cgroup empty or removed")
+     STATE["cgroup_observed_empty"] = True
+     STATE["systemd_scope_closed"] = True
+ 
+ 
+ def run_native(protocol, protocol_pin, binding):
+-    global PIDFD
++    global PIDFD, CGFD
+     actions = STATE["actions"]
+-    STATE["unit"] = "hepta-fee-act-r2-" + actions["run_id"] + "-1"
+-    STATE["description"] = "Hepta ACT R2 " + actions["run_id"] + " " + protocol_pin["sha256"]
++    STATE["unit"] = "hepta-fee-act-r3-" + actions["run_id"] + "-1"
++    STATE["description"] = "Hepta ACT R3 " + actions["run_id"] + " " + protocol_pin["sha256"]
+     STATE["cgroup"] = "/system.slice/" + STATE["unit"] + ".service"
+     absent = show("unit_before_creation")
+     STATE["unit_before_creation"] = absent
+@@ -166,16 +282,16 @@
+                    binding["environment_python_path"], "-I", "-S", "-B",
+                    str(frozen / "source/run_native_once.py"), str(frozen),
+                    protocol_pin["sha256"]]
+-    execution = {"schema": "fee-act.actions-native-process-request.r2",
++    execution = {"schema": "fee-act.actions-native-process-request.r3",
+                  "operation_key": protocol["operation_key"], "protocol": protocol_pin,
+                  "native_argv": native_argv, "cwd": str(WORK),
+                  "actions": actions, "environment": STATE["environment"],
+                  "automatic_retries": 0}
+     STATE["execution_request"] = execution
+     STATE["execution_request_pin"] = C.save(
+-        WORK / "control/ORIGINAL_NATIVE_REQUEST_R2.private.json", execution)
++        WORK / "control/ORIGINAL_NATIVE_REQUEST_R3.private.json", execution)
+     STATE["execution_request_original_text"] = C.read(
+-        WORK / "control/ORIGINAL_NATIVE_REQUEST_R2.private.json").decode("ascii")
++        WORK / "control/ORIGINAL_NATIVE_REQUEST_R3.private.json").decode("ascii")
+     for name in ("NATIVE_STDOUT.txt", "NATIVE_STDERR.txt"):
+         C.write_new(WORK / "control" / name, b"")
+     properties = {
+@@ -197,7 +313,7 @@
+     service_argv.extend(native_argv)
+     STATE["service_start_argv"] = service_argv
+     STATE["service_properties"] = properties
+-    C.save(WORK / "control/SERVICE_DISPATCH_INTENT_R2.private.json",
++    C.save(WORK / "control/SERVICE_DISPATCH_INTENT_R3.private.json",
+            {"actions": actions, "argv": service_argv, "original_request": execution,
+             "unit_absent_observation": absent, "automatic_retries": 0})
+     STATE["service_start_attempted"] = True
+@@ -230,6 +346,7 @@
+                usec(before["TimeoutStopUSec"]) == 5000000 and
+                usec(before["CPUQuotaPerSecUSec"]) == 2000000 and
+                usec(before["CPUQuotaPeriodUSec"]) == 100000, "observed service limits")
++        capture_original_cgroup()
+         STATE["cgroup_limits"] = group_limits()
+         C.need(STATE["cgroup_limits"] ==
+                {"memory.max": "2147483648", "memory.swap.max": "0",
+@@ -245,7 +362,7 @@
+         after = None
+         for ordinal in range(10):
+             after = show("original_terminal_" + str(ordinal))
+-            identity(after)
++            identity(after, permit_empty=True, label="original_terminal_" + str(ordinal))
+             if after["MainPID"] == "0":
+                 break
+             C.need(time.monotonic() - settle < 2, "systemd terminal publication deadline")
+@@ -257,8 +374,8 @@
+                after["ActiveState"] == "active" and after["SubState"] == "exited" and
+                after["ExecMainCode"] == "1" and after["ExecMainStatus"] == "0" and
+                after["Result"] == "success", "actual retained original service exit zero")
+-        STATE["cgroup_before_stop"] = group_events()
+-        C.need(STATE["cgroup_before_stop"]["values"]["populated"] == "0",
++        STATE["cgroup_before_stop"] = group_events("before_stop")
++        C.need(STATE["cgroup_before_stop"]["original_group_empty"] is True,
+                "no native descendants left after successful main process")
+         STATE["native_service_wall_seconds"] = time.monotonic() - started
+     finally:
+@@ -272,11 +389,14 @@
+             except BaseException as cleanup_error:
+                 STATE["service_cleanup_error"] = {
+                     "type": type(cleanup_error).__name__, "message": str(cleanup_error)}
+-                C.save(WORK / "control/SERVICE_CLEANUP_FAILURE_R2.json",
++                C.save(WORK / "control/SERVICE_CLEANUP_FAILURE_R3.json",
+                        STATE["service_cleanup_error"])
+         if PIDFD is not None:
+             os.close(PIDFD)
+             PIDFD = None
++        if CGFD is not None:
++            os.close(CGFD)
++            CGFD = None
+     C.need(STATE.get("systemd_scope_closed") is True and
+            STATE.get("service_cleanup_error") is None, "complete original native scope closure")
+ 
+@@ -290,10 +410,10 @@
+     WORK = C.work_path(actions)
+     C.need(WORK.is_dir(), "existing original preparation")
+     control = WORK / "control"
+-    C.write_new(control / "NATIVE_DISPATCH_LOCK_R2", b"one original native attempt\n")
+-    binding_raw = C.read(control / "PREEXECUTION_BINDING_R2.private.json")
++    C.write_new(control / "NATIVE_DISPATCH_LOCK_R3", b"one original native attempt\n")
++    binding_raw = C.read(control / "PREEXECUTION_BINDING_R3.private.json")
+     binding = C.strict(binding_raw)
+-    prepared = C.strict(C.read(control / "PREPARATION_CLOSED_R2.json"))
++    prepared = C.strict(C.read(control / "PREPARATION_CLOSED_R3.json"))
+     C.need(prepared["binding"] == C.pin(binding_raw) and binding["actions"] == actions and
+            binding["source_manifest"] == C.pin(manifest_raw) and
+            binding["native_calls_so_far"] == binding["official_function_calls_so_far"] == 0,
+@@ -313,7 +433,7 @@
+            "frozen actual environment bytes")
+     environment = C.strict(env_raw)
+     binding["environment_python_path"] = environment["observation"]["python"]["path"]
+-    STATE.update({"schema": "fee-act.actions-original-native-control.r2", "actions": actions,
++    STATE.update({"schema": "fee-act.actions-original-native-control.r3", "actions": actions,
+                   "tools": binding["control_tools"],
+                   "environment": binding["native_process_environment"],
+                   "protocol": protocol_pin, "invocation": None,
+@@ -330,7 +450,7 @@
+                 text = C.read(path, 1 << 20).decode("utf-8")
+                 STATE["native_" + prefix.lower() + "_text"] = text
+                 STATE["native_" + prefix.lower() + "_pin"] = C.pin(text.encode("utf-8"))
+-        C.save(control / "ORIGINAL_NATIVE_CONTROL_R2.private.json", STATE, 4 << 20)
++        C.save(control / "ORIGINAL_NATIVE_CONTROL_R3.private.json", STATE, 4 << 20)
+     final_path = WORK / "native/FINAL.json"
+     final_raw = C.read(final_path, 4 << 20)
+     final = C.strict(final_raw)
+@@ -343,13 +463,13 @@
+     C.need(C.pin(C.read(archive_path, 66 << 20)) == final["archive"]["archive"],
+            "original complete archive identity before independent reader")
+     request = {
+-        "schema": "fee-act.native-actions-saved-review-request.r2",
+-        "original_control": str(control / "ORIGINAL_NATIVE_CONTROL_R2.private.json"),
+-        "original_control_pin": C.pin(C.read(control / "ORIGINAL_NATIVE_CONTROL_R2.private.json")),
++        "schema": "fee-act.native-actions-saved-review-request.r3",
++        "original_control": str(control / "ORIGINAL_NATIVE_CONTROL_R3.private.json"),
++        "original_control_pin": C.pin(C.read(control / "ORIGINAL_NATIVE_CONTROL_R3.private.json")),
+         "original_final": str(final_path), "original_final_pin": C.pin(final_raw),
+         "original_archive": str(archive_path), "original_archive_pin": final["archive"]["archive"],
+         "output": str(WORK / "saved_reader")}
+-    request_path = control / "SAVED_READER_REQUEST_R2.private.json"
++    request_path = control / "SAVED_READER_REQUEST_R3.private.json"
+     request_pin = C.save(request_path, request)
+     reader_argv = [tool("timeout"), "--signal=TERM", "--kill-after=3s", "75s",
+                    binding["environment_python_path"], "-I", "-S", "-B",
+@@ -359,7 +479,7 @@
+         env=STATE["environment"], cwd=WORK, cap=1 << 20)
+     C.need(result["exit_code"] == 0 and stderr == b"" and
+            not (WORK / "saved_reader/FAILURE.json").exists(), "actual independent reader terminal")
+-    review_raw = C.read(WORK / "saved_reader/SAVED_REVIEW_RESULT_R2.json", 4 << 20)
++    review_raw = C.read(WORK / "saved_reader/SAVED_REVIEW_RESULT_R3.json", 4 << 20)
+     review = C.strict(review_raw)
+     closed = C.strict(C.read(WORK / "saved_reader/CLOSED.json"))
+     C.need(review["status"] == "passed" and closed["result"] == C.pin(review_raw) and
+@@ -370,7 +490,7 @@
+     for name, wanted in protocol["files"].items():
+         C.need(C.pin(C.read(frozen / name)) == wanted, "immutable frozen sources after reader")
+     final_gate = {
+-        "schema": "fee-act.actions-in-job-closure.r2", "status": "passed_in_job",
++        "schema": "fee-act.actions-in-job-closure.r3", "status": "passed_in_job",
+         "actions": actions, "source_manifest": C.pin(manifest_raw), "protocol": protocol_pin,
+         "original_archive": final["archive"]["archive"], "original_final": C.pin(final_raw),
+         "original_control": request["original_control_pin"], "reader_result": C.pin(review_raw),
+@@ -379,7 +499,7 @@
+         "R0_raw_custody_lost_and_not_accepted": True, "automatic_retries": 0,
+         "control_CPU_seconds": time.process_time(),
+         "control_wall_seconds": time.monotonic() - START}
+-    C.save(control / "IN_JOB_CLOSURE_R2.json", final_gate)
++    C.save(control / "IN_JOB_CLOSURE_R3.json", final_gate)
+     C.fsync_dir(control)
+     C.fsync_dir(WORK)
+     C.need(time.monotonic() - START < 410, "control wall after original reader and custody")
+@@ -392,7 +512,7 @@
+     except BaseException as exc:
+         if C is not None and WORK is not None:
+             try:
+-                C.save(WORK / "CONTROLLER_FAILURE_R2.json",
++                C.save(WORK / "CONTROLLER_FAILURE_R3.json",
+                        {"type": type(exc).__name__, "message": str(exc),
+                         "traceback": traceback.format_exc(), "last_control_state": STATE})
+             except BaseException:
+--- R2/ci/prepare_actions.py
++++ R3/ci/prepare_actions.py
+@@ -15,7 +15,7 @@
+ 
+ def bootstrap():
+     capsule = Path(sys.argv[1]).resolve()
+-    raw = (capsule / "CAPSULE_MANIFEST_R2.json").read_bytes()
++    raw = (capsule / "CAPSULE_MANIFEST_R3.json").read_bytes()
+     if len(raw) > 1 << 20 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
+         raise ValueError("reviewed capsule manifest")
+     manifest = json.loads(raw)
+@@ -38,7 +38,7 @@
+     WORK.mkdir(mode=0o700)
+     control = WORK / "control"
+     control.mkdir(mode=0o700)
+-    C.save(control / "ACTIONS_CONTEXT_R2.json", actions)
++    C.save(control / "ACTIONS_CONTEXT_R3.json", actions)
+     C.need(shutil.disk_usage(WORK).free >= 512 << 20, "original 512 MiB free-space gate")
+     C.need(Path(sys.argv[3]).is_absolute(), "fixed official checkout path")
+     upstream = Path(sys.argv[3]).resolve()
+@@ -48,7 +48,7 @@
+         path = Path(shutil.which(name, path=env["PATH"]) or "").resolve()
+         C.need(path.is_file(), "existing ordinary control tool: " + name)
+         tools[name] = {"path": str(path), **C.pin(C.read(path, 64 << 20))}
+-    C.save(control / "CONTROL_TOOLS_R2.json", tools)
++    C.save(control / "CONTROL_TOOLS_R3.json", tools)
+     result, stdout, stderr = C.run_control(
+         [tools["git"]["path"], "-C", str(upstream), "rev-parse", "HEAD"],
+         control / "commands", "official_revision", 5, env=env)
+@@ -65,7 +65,7 @@
+     frozen = WORK / "frozen"
+     frozen.mkdir(mode=0o700)
+     files = dict(manifest["files"])
+-    files["CAPSULE_MANIFEST_R2.json"] = C.pin(manifest_raw)
++    files["CAPSULE_MANIFEST_R3.json"] = C.pin(manifest_raw)
+     for name, wanted in sorted(files.items()):
+         raw = C.read(capsule / C.relative(name))
+         C.need(C.pin(raw) == wanted, "source transfer identity")
+@@ -91,19 +91,19 @@
+         (compiler / name).chmod(0o444)
+     C.write_new(compiler / "SOURCE_COMPLETE_READBACK.json", index_raw)
+     C.check_namespace(compiler, [r["path"] for r in rows] + ["SOURCE_COMPLETE_READBACK.json"])
+-    plan = {"schema": "fee-act.native-environment-plan.r2",
++    plan = {"schema": "fee-act.native-environment-plan.r3",
+             "files": files, "compiler_source_root": str(compiler),
+             "output": str(WORK / "probe"),
+             "candidate_calls": 0, "official_function_calls": 0,
+             "native_calls": 0, "VM_calls": 0}
+-    plan_path = control / "ENVIRONMENT_PROBE_PLAN_R2.private.json"
++    plan_path = control / "ENVIRONMENT_PROBE_PLAN_R3.private.json"
+     plan_pin = C.save(plan_path, plan)
+     python = str(Path(sys.executable).resolve())
+     argv = [tools["timeout"]["path"], "--signal=TERM", "--kill-after=3s", "27s",
+             python, "-I", "-S", "-B", str(frozen / "source/probe_environment.py"),
+             str(frozen), str(plan_path), plan_pin["sha256"]]
+-    C.save(control / "ENVIRONMENT_PROBE_REQUEST_R2.private.json",
+-           {"schema": "fee-act.actions-probe-request.r2", "actions": actions,
++    C.save(control / "ENVIRONMENT_PROBE_REQUEST_R3.private.json",
++           {"schema": "fee-act.actions-probe-request.r3", "actions": actions,
+             "argv": argv, "environment": env, "cwd": str(WORK),
+             "CPU_soft_hard": [10, 12], "wall": 20, "timeout": 27,
+             "kill_after": 3, "official_function_calls": 0, "native_calls": 0,
+@@ -123,12 +123,12 @@
+            "actual zero-call original environment")
+     C.need(C.strict(stdout)["result"] == C.pin(env_raw), "probe stdout exact result binding")
+     C.write_new(frozen / "FROZEN_ENVIRONMENT_R0.private.json", env_raw)
+-    protocol = C.strict(C.read(frozen / "PROTOCOL_TEMPLATE_R2.json"))
++    protocol = C.strict(C.read(frozen / "PROTOCOL_TEMPLATE_R3.json"))
+     C.need(protocol["schema"] == "fee-act.native-protocol.r0" and
+            protocol["scope"]["native_calls"] == 8633 and
+            protocol["scope"]["automatic_retries"] == 0, "immutable numerical contract")
+     protocol.update({
+-        "operation_key": "hepta-fee-act-native-actions-r2-" + actions["run_id"] + "-1",
++        "operation_key": "hepta-fee-act-native-actions-r3-" + actions["run_id"] + "-1",
+         "frozen_root": str(frozen), "attempt_root": str(WORK / "native"),
+         "execution_cwd": str(WORK), "files": files,
+         "environment": C.pin(env_raw), "compiler_source_root": str(compiler),
+@@ -153,7 +153,7 @@
+         path.chmod(0o500 if path.is_dir() else 0o400)
+     frozen.chmod(0o500)
+     binding = {
+-        "schema": "fee-act.actions-preexecution-binding.r2",
++        "schema": "fee-act.actions-preexecution-binding.r3",
+         "actions": actions, "source_manifest": C.pin(manifest_raw),
+         "capsule_path": str(capsule), "protocol": protocol_pin,
+         "frozen_root": str(frozen), "environment": C.pin(env_raw),
+@@ -162,8 +162,8 @@
+         "official_function_calls_so_far": 0, "reused_native_source_files": 3,
+         "retained_R0": "terminal zero; unique raw custody lost; not accepted",
+         "CPU_seconds": time.process_time(), "wall_seconds": time.monotonic() - START}
+-    binding_pin = C.save(control / "PREEXECUTION_BINDING_R2.private.json", binding)
+-    C.save(control / "PREPARATION_CLOSED_R2.json",
++    binding_pin = C.save(control / "PREEXECUTION_BINDING_R3.private.json", binding)
++    C.save(control / "PREPARATION_CLOSED_R3.json",
+            {"binding": binding_pin, "native_calls": 0, "official_function_calls": 0})
+     C.fsync_dir(control)
+     C.fsync_dir(WORK)
+--- R2/source/review_saved.py
++++ R3/source/review_saved.py
+@@ -161,6 +161,54 @@
+     need(ordinal == 8633 and total <= 8633 * 2048, "complete ledger total")
+ 
+ 
++def check_cgroup_observation(row, capture, group_path):
++    filesystem_path = "/sys/fs/cgroup" + group_path
++    def directory(value):
++        need(type(value) is dict and set(value) == {"device", "inode", "type", "links"} and
++             all(type(v) is int and v >= 0 for v in value.values()) and
++             value["inode"] > 0 and value["type"] == 16384,
++             "saved cgroup directory identity")
++        return value["device"], value["inode"], value["type"]
++    original = directory(capture["directory"])
++    need(capture["original_path"] == group_path and
++         capture["filesystem_path"] == capture["fd_link"] == filesystem_path and
++         capture["captured_while_original_running"] is True,
++         "original running cgroup descriptor capture")
++    need(row["status"] == "observed" and row["original_path"] == group_path and
++         row["filesystem_path"] == filesystem_path and
++         row["captured_directory"] == capture["directory"] and
++         row["original_group_empty"] is True and
++         directory(row["descriptor_before"]) == directory(row["descriptor_after"]) == original,
++         "same held original directory before and after")
++    if row["mode"] == "removed_held_original":
++        need(row["path_before"] is None and row["path_after"] is None and
++             row["fd_link_before"] == row["fd_link_after"] == filesystem_path + " (deleted)" and
++             not any(k in row for k in ("raw", "values", "event_file_before", "event_file_after",
++                                        "event_path_before", "event_path_after")),
++             "removed original kernel object, not a renamed or reused path")
++    else:
++        need(row["mode"] == "observed_held_original" and
++             directory(row["path_before"]) == directory(row["path_after"]) == original and
++             row["fd_link_before"] == row["fd_link_after"] == filesystem_path,
++             "unreplaced original cgroup path")
++        event = row["event_file_before"]
++        need(type(event) is list and len(event) == 6 and
++             all(type(x) is int for x in event) and event[1] > 0 and
++             event[2] == 32768 and event[3] >= 0 and
++             event == row["event_file_after"] == row["event_path_before"] == row["event_path_after"],
++             "original regular event-file and path identity")
++        need(type(row["raw"]) is str and row["raw"].isascii() and
++             len(row["raw"].encode()) <= 4096, "complete bounded original event text")
++        values = {}
++        for line in row["raw"].splitlines():
++            fields = line.split()
++            need(len(fields) == 2 and fields[0] not in values and
++                 fields[1].isascii() and fields[1].isdecimal(), "unambiguous saved cgroup events")
++            values[fields[0]] = fields[1]
++        need(values == row["values"] and values.get("populated") == "0",
++             "original population explicitly observed empty")
++
++
+ def main():
+     global OUT
+     resource.setrlimit(resource.RLIMIT_CPU, (45, 50))
+@@ -174,13 +222,13 @@
+     request_raw = bounded(sys.argv[1], 4 << 20)
+     need(hashlib.sha256(request_raw).hexdigest() == sys.argv[2], "reader request pin")
+     request = strict(request_raw)
+-    need(request["schema"] == "fee-act.native-actions-saved-review-request.r2", "reader request scope")
++    need(request["schema"] == "fee-act.native-actions-saved-review-request.r3", "reader request scope")
+     OUT = Path(request["output"])
+     OUT.mkdir(mode=0o700)
+     control_raw = bounded(request["original_control"], 4 << 20)
+     need(pin(control_raw) == request["original_control_pin"], "original execution control bytes")
+     control = strict(control_raw)
+-    need(control["schema"] == "fee-act.actions-original-native-control.r2",
++    need(control["schema"] == "fee-act.actions-original-native-control.r3",
+          "real Actions/systemd authority; no synthesized local tool receipt")
+     context = control["actions"]
+     need(context["repository"] == "TrillionniumFoundation/hepta-private-ci" and
+@@ -190,16 +238,18 @@
+          len(context["sha"]) == 40 and
+          all(c in "0123456789abcdef" for c in context["sha"]),
+          "original Actions run identity and sole attempt")
+-    unit = "hepta-fee-act-r2-" + context["run_id"] + "-1"
++    unit = "hepta-fee-act-r3-" + context["run_id"] + "-1"
+     before, after = control["unit_before"], control["unit_after_main"]
+     invocation = before["InvocationID"]
+     need(len(invocation) == 32 and all(c in "0123456789abcdef" for c in invocation),
+          "actual retained systemd invocation")
++    group_path = "/system.slice/" + unit + ".service"
+     need(before["Id"] == after["Id"] == unit + ".service" and
+-         after["InvocationID"] == invocation and
+-         before["ControlGroup"] == after["ControlGroup"] ==
+-         "/system.slice/" + unit + ".service",
+-         "same original service and cgroup")
++         before["Description"] == after["Description"] == control["description"] and
++         after["InvocationID"] == invocation and before["ControlGroup"] == group_path and
++         after["ControlGroup"] in (group_path, ""), "same original retained service")
++    need(after["LoadState"] == "loaded" and after["RemainAfterExit"] == "yes",
++         "retained original service metadata")
+     need(before["MainPID"].isdecimal() and int(before["MainPID"]) > 0 and
+          after["ExecMainPID"] == before["MainPID"] and after["MainPID"] == "0" and
+          after["ActiveState"] == "active" and after["SubState"] == "exited" and
+@@ -220,7 +270,7 @@
+     need(context["job"] == "native" and context["workflow_sha"] == context["sha"] and
+          context["workflow_ref"] ==
+          "TrillionniumFoundation/hepta-private-ci/.github/workflows/"
+-         "hepta-fee-act-native-actions-r2.yml@refs/heads/main",
++         "hepta-fee-act-native-actions-r3.yml@refs/heads/main",
+          "exact reviewed Actions workflow")
+     need(control.get("native_control_error") is None and
+          control.get("service_cleanup_error") is None and
+@@ -256,21 +306,33 @@
+     need(pid_lines == [before["MainPID"]] and
+          control["native_process_cgroup"].splitlines() == ["0::" + before["ControlGroup"]],
+          "original kernel task and exact cgroup membership")
+-    populated = control["cgroup_before_stop"]
+-    need(dict(line.split() for line in populated["raw"].splitlines()) == populated["values"] and
+-         populated["values"]["populated"] == "0", "successful main left no native descendants")
++    capture = control["cgroup_capture"]
++    group_rows = control["cgroup_observations"]
++    expected_labels = []
++    if after["ControlGroup"] == "":
++        expected_labels.append(control["terminal_observation_label"] + ".empty_control_group")
++    expected_labels.append("before_stop")
++    pre_stop = control["unit_before_stop"]
++    need(pre_stop["ControlGroup"] in (group_path, ""), "only original or cleared terminal cgroup")
++    for key in ("Id", "Description", "InvocationID", "ExecMainPID", "ExecMainCode",
++                "ExecMainStatus", "MainPID", "ActiveState", "SubState",
++                "Result", "RemainAfterExit", "LoadState"):
++        need(pre_stop[key] == after[key], "same retained original terminal before stop")
++    if pre_stop["ControlGroup"] == "":
++        expected_labels.append("pre_stop_identity.empty_control_group")
++    expected_labels.append("after_stop")
++    need([r["label"] for r in group_rows] == expected_labels,
++         "all original cgroup observations in their actual call order")
++    for row in group_rows:
++        check_cgroup_observation(row, capture, group_path)
++    by_label = {r["label"]: r for r in group_rows}
++    need(control["cgroup_before_stop"] == by_label["before_stop"] and
++         control["cgroup_after_stop"] == by_label["after_stop"],
++         "bound original before/after-stop group records")
+     stopped = control["unit_after_stop"]
+     need(stopped["Id"] == before["Id"] and stopped["ActiveState"] == "inactive" and
+          stopped["MainPID"] == "0" and stopped["InvocationID"] in ("", invocation) and
+          stopped["LoadState"] in ("loaded", "not-found"), "same service stopped")
+-    after_group = control["cgroup_after_stop"]
+-    if "raw" in after_group:
+-        need(dict(line.split() for line in after_group["raw"].splitlines()) ==
+-             after_group["values"] and after_group["values"]["populated"] == "0",
+-             "actual final cgroup empty")
+-    else:
+-        need(after_group == {"original_path_absent_after_bound_stop": True},
+-             "original cgroup removal only after bound stop")
+     final_raw = bounded(request["original_final"], 4 << 20)
+     need(pin(final_raw) == request["original_final_pin"], "original FINAL raw bytes")
+     final = strict(final_raw)
+@@ -361,7 +423,7 @@
+                 env["observation"]["python"]["path"], "-I", "-S", "-B",
+                 str(Path(p["frozen_root"]) / "source/run_native_once.py"),
+                 p["frozen_root"], pin(p_raw)["sha256"]]
+-        need(execution["schema"] == "fee-act.actions-native-process-request.r2" and
++        need(execution["schema"] == "fee-act.actions-native-process-request.r3" and
+              execution["operation_key"] == p["operation_key"] and
+              execution["protocol"] == pin(p_raw), "original unique Actions request binding")
+         need(execution["native_argv"] == argv and execution["cwd"] == p["execution_cwd"] and
+@@ -552,7 +614,7 @@
+                          for k in ("intent", "return") for i in range(17)}
+         all_expected.add("ARCHIVE_MANIFEST.json")
+         need(set(names) == all_expected, "complete actual corpus; no unaccounted artifacts")
+-        summary = {"schema": "fee-act.native-actions-independent-saved-review.r2", "status": "passed",
++        summary = {"schema": "fee-act.native-actions-independent-saved-review.r3", "status": "passed",
+                    "checks": CHECKS, "original_native_service_exit_code": 0,
+                    "actions": context, "original_systemd_invocation": invocation,
+                    "prior_native_R0_raw_custody_lost": True,
+@@ -572,8 +634,8 @@
+     summary["reader_wall_seconds"] = time.monotonic() - START
+     summary["reader_CPU_seconds"] = time.process_time()
+     summary["maximum_reader_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+-    result_pin = save(OUT / "SAVED_REVIEW_RESULT_R2.json", summary)
+-    save(OUT / "CLOSED.json", {"schema": "fee-act.native-actions-saved-review-closed.r2",
++    result_pin = save(OUT / "SAVED_REVIEW_RESULT_R3.json", summary)
++    save(OUT / "CLOSED.json", {"schema": "fee-act.native-actions-saved-review-closed.r3",
+                               "result": result_pin, "candidate_calls": 0})
+     fd = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY)
+     try:
+--- /dev/null
++++ R3/RETAINED_ACTIONS_R2_NATIVE_FINAL.json
+@@ -0,0 +1 @@
++{"actual_native_calls":{"abi_alias":1,"abi_extent":2,"completed":8633,"core_refusal":39,"entered":8633,"success":8591,"uncertain":0,"unexpected":0},"archive":{"all_crc_and_hashes":true,"archive":{"bytes":22477234,"sha256":"b7db32cbbb579bea0c5100790d2d9640cf26bf16718bcb2e2d71b17ba86d8066"},"compression":"ZIP_STORED","members":355,"payload_bytes":22367748,"payload_files":354},"child_termination":{"bytes":149,"sha256":"2fde7708b170ac5f522498300279b206c22b797c3565b39f3c69cfff8eb3da67"},"parent_CPU_seconds":13.646390791,"protocol":{"bytes":15841,"sha256":"d7859d308f2b25e9e519b00a0dac028fcadbac862894153602d2a98679b3a2f7"},"requires_original_tool_exit_code_zero":true,"result":{"bytes":2178,"sha256":"5d7a67585d6977af4040874389c3bc6cbbec06ec01df0d830ca9ffee6320a50f"},"schema":"fee-act.native-final.r0","status":"passed","wall_seconds":23.479884542000036}
+--- /dev/null
++++ R3/RETAINED_ACTIONS_R2_TERMINAL_REJECTION.json
+@@ -0,0 +1,66 @@
++{
++  "schema": "fee-act.actions-R2-terminal-failure-public.r0",
++  "source_commit": "9d4a7524815ae7bf734bd77dde6b6b1d0745d0fa",
++  "run_conclusion": "failure",
++  "native_step": "failure",
++  "environment_probe_exit_code": 0,
++  "native_reported_exit_code": 0,
++  "native_reported_calls": 8633,
++  "native_counts": {
++    "abi_alias": 1,
++    "abi_extent": 2,
++    "completed": 8633,
++    "core_refusal": 39,
++    "entered": 8633,
++    "success": 8591,
++    "uncertain": 0,
++    "unexpected": 0
++  },
++  "saved_reader_dispatches": 0,
++  "qualification_accepted": false,
++  "original_artifact": {
++    "bytes": 26980930,
++    "sha256": "85b32ae36a670fb85c826fc6e1392f813be87b06533ba4dab65a98bb6fb93044"
++  },
++  "original_native_archive": {
++    "bytes": 22477234,
++    "sha256": "b7db32cbbb579bea0c5100790d2d9640cf26bf16718bcb2e2d71b17ba86d8066"
++  },
++  "complete_artifact_and_inner_ZIP_CRC_SHA_verified": true,
++  "numerical_saved_buffer_reaudit_not_performed": true,
++  "failure": "Post-native terminal identity incorrectly required the original nonempty ControlGroup property after systemd had cleared it.",
++  "actual_running_and_terminal_Id_Description_InvocationID_match": true,
++  "actual_terminal_ExecMainPID_matches_original_MainPID": true,
++  "actual_terminal": {
++    "MainPID": 0,
++    "LoadState": "loaded",
++    "ActiveState": "active",
++    "SubState": "exited",
++    "RemainAfterExit": "yes",
++    "ExecMainCode": 1,
++    "ExecMainStatus": 0,
++    "Result": "success",
++    "ControlGroup": ""
++  },
++  "original_pidfd_exit_observed": true,
++  "original_stop_command_issued": false,
++  "original_cgroup_directory_fd_or_removal_observation_not_recorded": true,
++  "unchanged_original_failure_preserved": true,
++  "source_scope": "Sanitized facts from original immutable controls and complete artifact. Exact raw host/process/service identifiers remain private.",
++  "original_snapshot_pins": {
++    "running": {
++      "bytes": 639,
++      "sha256": "dcfd2880a6ba17b97258f7d0bf8e3e159ecc8d9aa791238ddf3b9631fce438d7"
++    },
++    "terminal": {
++      "bytes": 594,
++      "sha256": "cfc5a94232f49036111d5b196351753404c24e57034772b96ae0b89b9fc44bc2"
++    }
++  },
++  "original_FINAL": {
++    "bytes": 857,
++    "sha256": "12dee3b36fcc62a5bb7f5066e5250bf62c67867fc521153b2c7d1ef7baae1e83"
++  },
++  "no_retrospective_cgroup_evidence": true,
++  "new_R3_native_dispatches": 0
++}
+--- /dev/null
++++ R3/TERMINAL_IDENTITY_R2_REPAIR_PREVERSION.patch
+@@ -0,0 +1,376 @@
++--- R2/ci/launch_actions.py
+++++ REPAIR/ci/launch_actions.py
++@@ -10,6 +10,7 @@
++ from pathlib import Path
++ import re
++ import signal
+++import stat
++ import sys
++ import time
++ import traceback
++@@ -19,6 +20,7 @@
++ WORK = None
++ STATE = {}
++ PIDFD = None
+++CGFD = None
++ STOP_ATTEMPTED = False
++ PROPERTIES = (
++     "Id", "LoadState", "Description", "ActiveState", "SubState", "InvocationID",
++@@ -86,10 +88,9 @@
++     return sum(int(n) * units[u] for n, u in pieces)
++ 
++ 
++-def identity(value):
+++def identity(value, permit_empty=False, label="identity"):
++     C.need(value["Id"] == STATE["unit"] + ".service" and
++-           value["Description"] == STATE["description"] and
++-           value["ControlGroup"] == STATE["cgroup"],
+++           value["Description"] == STATE["description"],
++            "only the original named service may be observed or stopped")
++     invocation = value["InvocationID"]
++     C.need(len(invocation) == 32 and
++@@ -97,18 +98,132 @@
++     if STATE.get("invocation") is None:
++         STATE["invocation"] = invocation
++     C.need(invocation == STATE["invocation"], "original retained invocation did not change")
++-
++-
++-def group_events():
++-    path = Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/") / "cgroup.events"
++-    raw = C.read_kernel(path, 4096).decode("ascii")
++-    value = {}
++-    for line in raw.splitlines():
++-        key, item = line.split()
++-        C.need(key not in value, "unique cgroup event")
++-        value[key] = item
++-    C.need(value.get("populated") in ("0", "1"), "actual cgroup population")
++-    return {"raw": raw, "values": value}
+++    if value["ControlGroup"]:
+++        C.need(value["ControlGroup"] == STATE["cgroup"], "original nonempty cgroup path")
+++        return
+++    before = STATE.get("unit_before")
+++    C.need(permit_empty is True and STATE.get("main_pidfd_exited") is True and
+++           type(before) is dict and before["MainPID"].isdecimal() and
+++           int(before["MainPID"]) > 0 and before["ControlGroup"] == STATE["cgroup"],
+++           "empty cgroup property requires the bound original terminal")
+++    C.need(value["LoadState"] == "loaded" and value["RemainAfterExit"] == "yes" and
+++           value["MainPID"] == "0" and value["ExecMainPID"] == before["MainPID"] and
+++           value["ActiveState"] == "active" and value["SubState"] == "exited" and
+++           value["Result"] == "success" and value["ExecMainCode"] == "1" and
+++           value["ExecMainStatus"] == "0", "original retained successful terminal fields")
+++    observation = group_events(label + ".empty_control_group")
+++    C.need(observation["original_group_empty"] is True,
+++           "empty property is not evidence of an empty original group")
+++
+++
+++def group_root():
+++    return Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/")
+++
+++
+++def directory_info(value):
+++    return {"device": value.st_dev, "inode": value.st_ino,
+++            "type": stat.S_IFMT(value.st_mode), "links": value.st_nlink}
+++
+++
+++def directory_key(value):
+++    return value["device"], value["inode"], value["type"]
+++
+++
+++def capture_original_cgroup():
+++    global CGFD
+++    C.need(CGFD is None and "cgroup_capture" not in STATE, "one original cgroup descriptor")
+++    root = group_root()
+++    before = directory_info(root.lstat())
+++    C.need(before["type"] == stat.S_IFDIR, "original cgroup is a real directory")
+++    CGFD = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+++    held = directory_info(os.fstat(CGFD))
+++    after = directory_info(root.lstat())
+++    link = os.readlink("/proc/self/fd/" + str(CGFD))
+++    C.need(directory_key(before) == directory_key(held) == directory_key(after) and
+++           link == str(root), "captured original directory and kernel fd path")
+++    STATE["cgroup_capture"] = {"original_path": STATE["cgroup"], "filesystem_path": str(root),
+++                               "directory": held, "fd_link": link,
+++                               "captured_while_original_running": True}
+++
+++
+++def group_events(label):
+++    capture = STATE.get("cgroup_capture")
+++    C.need(CGFD is not None and type(capture) is dict, "held original cgroup required")
+++    root = group_root()
+++    record = {"label": label, "status": "unknown", "original_path": STATE["cgroup"],
+++              "filesystem_path": str(root), "captured_directory": dict(capture["directory"])}
+++    STATE.setdefault("cgroup_observations", []).append(record)
+++    try:
+++        before = directory_info(os.fstat(CGFD))
+++        link_before = os.readlink("/proc/self/fd/" + str(CGFD))
+++        record["descriptor_before"], record["fd_link_before"] = before, link_before
+++        C.need(directory_key(before) == directory_key(capture["directory"]) and
+++               before["type"] == stat.S_IFDIR, "held original directory identity")
+++        try:
+++            path_before = directory_info(root.lstat())
+++        except FileNotFoundError:
+++            path_before = None
+++        record["path_before"] = path_before
+++        if path_before is None:
+++            C.need(link_before == str(root) + " (deleted)",
+++                   "absent path must be the removed held original directory, not a rename")
+++            after = directory_info(os.fstat(CGFD))
+++            link_after = os.readlink("/proc/self/fd/" + str(CGFD))
+++            try:
+++                path_after = directory_info(root.lstat())
+++            except FileNotFoundError:
+++                path_after = None
+++            record.update(descriptor_after=after, fd_link_after=link_after, path_after=path_after)
+++            C.need(path_after is None and
+++                   directory_key(after) == directory_key(capture["directory"]) and
+++                   link_after == str(root) + " (deleted)",
+++                   "original directory removed; no replacement at its name")
+++            record.update(mode="removed_held_original", original_group_empty=True)
+++        else:
+++            C.need(directory_key(path_before) == directory_key(capture["directory"]) and
+++                   link_before == str(root), "no original path replacement or rename")
+++            event_path_before = os.stat("cgroup.events", dir_fd=CGFD, follow_symlinks=False)
+++            C.need(stat.S_ISREG(event_path_before.st_mode), "regular original event path")
+++            event_fd = os.open("cgroup.events", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK,
+++                               dir_fd=CGFD)
+++            with os.fdopen(event_fd, "rb") as stream:
+++                event_before = os.fstat(stream.fileno())
+++                C.need(stat.S_ISREG(event_before.st_mode), "regular original cgroup.events")
+++                raw = stream.read(4097)
+++                C.need(len(raw) <= 4096 and stream.read(1) == b"", "bounded complete group events")
+++                event_after = os.fstat(stream.fileno())
+++            event_key = lambda s: (s.st_dev, s.st_ino, stat.S_IFMT(s.st_mode), s.st_size,
+++                                   s.st_mtime_ns, s.st_ctime_ns)
+++            event_path_after = os.stat("cgroup.events", dir_fd=CGFD, follow_symlinks=False)
+++            record["event_path_before"] = list(event_key(event_path_before))
+++            record["event_path_after"] = list(event_key(event_path_after))
+++            record["event_file_before"] = list(event_key(event_before))
+++            record["event_file_after"] = list(event_key(event_after))
+++            record["raw"] = raw.decode("ascii")
+++            C.need(event_key(event_path_before) == event_key(event_before) ==
+++                   event_key(event_after) == event_key(event_path_after), "unchanged event file and path identity")
+++            values = {}
+++            for line in record["raw"].splitlines():
+++                fields = line.split()
+++                C.need(len(fields) == 2 and fields[0] not in values and
+++                       fields[1].isascii() and fields[1].isdecimal(), "complete unique group event")
+++                values[fields[0]] = fields[1]
+++            C.need(values.get("populated") in ("0", "1"), "actual original group population")
+++            record["values"] = values
+++            after = directory_info(os.fstat(CGFD))
+++            path_after = directory_info(root.lstat())
+++            link_after = os.readlink("/proc/self/fd/" + str(CGFD))
+++            record.update(descriptor_after=after, path_after=path_after, fd_link_after=link_after)
+++            C.need(directory_key(after) == directory_key(path_after) ==
+++                   directory_key(capture["directory"]) and link_after == str(root),
+++                   "original directory still bound after population read")
+++            record.update(mode="observed_held_original", original_group_empty=values["populated"] == "0")
+++        record["status"] = "observed"
+++        return record
+++    except BaseException as exc:
+++        record["error"] = {"type": type(exc).__name__, "message": str(exc),
+++                           "errno": getattr(exc, "errno", None)}
+++        raise
++ 
++ 
++ def group_limits():
++@@ -123,8 +238,14 @@
++         return
++     STOP_ATTEMPTED = True
++     latest = show("pre_stop_identity")
++-    identity(latest)
+++    identity(latest, permit_empty=STATE.get("main_pidfd_exited") is True, label="pre_stop_identity")
++     STATE["unit_before_stop"] = latest
+++    retained = STATE.get("unit_after_main")
+++    if retained is not None:
+++        for key in ("Id", "Description", "InvocationID", "ExecMainPID", "ExecMainCode",
+++                    "ExecMainStatus", "MainPID", "ActiveState", "SubState",
+++                    "Result", "RemainAfterExit", "LoadState"):
+++            C.need(latest[key] == retained[key], "original terminal remained stable before stop")
++     result, _, _ = command([tool("sudo"), "-n", "--", tool("systemctl"),
++                             "stop", STATE["unit"] + ".service"],
++                            "stop_original_service", seconds=8)
++@@ -139,20 +260,15 @@
++     # If retained, it must still be this original invocation, never another.
++     C.need(after["InvocationID"] in ("", STATE["invocation"]) and
++            after["LoadState"] in ("loaded", "not-found"), "no replacement invocation")
++-    root = Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/")
++-    try:
++-        events = group_events()
++-        STATE["cgroup_after_stop"] = events
++-        C.need(events["values"]["populated"] == "0", "original cgroup empty")
++-    except FileNotFoundError:
++-        C.need(not root.exists(), "only whole original cgroup removal is accepted")
++-        STATE["cgroup_after_stop"] = {"original_path_absent_after_bound_stop": True}
+++    events = group_events("after_stop")
+++    STATE["cgroup_after_stop"] = events
+++    C.need(events["original_group_empty"] is True, "original captured cgroup empty or removed")
++     STATE["cgroup_observed_empty"] = True
++     STATE["systemd_scope_closed"] = True
++ 
++ 
++ def run_native(protocol, protocol_pin, binding):
++-    global PIDFD
+++    global PIDFD, CGFD
++     actions = STATE["actions"]
++     STATE["unit"] = "hepta-fee-act-r2-" + actions["run_id"] + "-1"
++     STATE["description"] = "Hepta ACT R2 " + actions["run_id"] + " " + protocol_pin["sha256"]
++@@ -230,6 +346,7 @@
++                usec(before["TimeoutStopUSec"]) == 5000000 and
++                usec(before["CPUQuotaPerSecUSec"]) == 2000000 and
++                usec(before["CPUQuotaPeriodUSec"]) == 100000, "observed service limits")
+++        capture_original_cgroup()
++         STATE["cgroup_limits"] = group_limits()
++         C.need(STATE["cgroup_limits"] ==
++                {"memory.max": "2147483648", "memory.swap.max": "0",
++@@ -245,7 +362,7 @@
++         after = None
++         for ordinal in range(10):
++             after = show("original_terminal_" + str(ordinal))
++-            identity(after)
+++            identity(after, permit_empty=True, label="original_terminal_" + str(ordinal))
++             if after["MainPID"] == "0":
++                 break
++             C.need(time.monotonic() - settle < 2, "systemd terminal publication deadline")
++@@ -257,8 +374,8 @@
++                after["ActiveState"] == "active" and after["SubState"] == "exited" and
++                after["ExecMainCode"] == "1" and after["ExecMainStatus"] == "0" and
++                after["Result"] == "success", "actual retained original service exit zero")
++-        STATE["cgroup_before_stop"] = group_events()
++-        C.need(STATE["cgroup_before_stop"]["values"]["populated"] == "0",
+++        STATE["cgroup_before_stop"] = group_events("before_stop")
+++        C.need(STATE["cgroup_before_stop"]["original_group_empty"] is True,
++                "no native descendants left after successful main process")
++         STATE["native_service_wall_seconds"] = time.monotonic() - started
++     finally:
++@@ -277,6 +394,9 @@
++         if PIDFD is not None:
++             os.close(PIDFD)
++             PIDFD = None
+++        if CGFD is not None:
+++            os.close(CGFD)
+++            CGFD = None
++     C.need(STATE.get("systemd_scope_closed") is True and
++            STATE.get("service_cleanup_error") is None, "complete original native scope closure")
++ 
++
++--- R2/source/review_saved.py
+++++ REPAIR/source/review_saved.py
++@@ -159,6 +159,54 @@
++             total += len(line)
++             yield value
++     need(ordinal == 8633 and total <= 8633 * 2048, "complete ledger total")
+++
+++
+++def check_cgroup_observation(row, capture, group_path):
+++    filesystem_path = "/sys/fs/cgroup" + group_path
+++    def directory(value):
+++        need(type(value) is dict and set(value) == {"device", "inode", "type", "links"} and
+++             all(type(v) is int and v >= 0 for v in value.values()) and
+++             value["inode"] > 0 and value["type"] == 16384,
+++             "saved cgroup directory identity")
+++        return value["device"], value["inode"], value["type"]
+++    original = directory(capture["directory"])
+++    need(capture["original_path"] == group_path and
+++         capture["filesystem_path"] == capture["fd_link"] == filesystem_path and
+++         capture["captured_while_original_running"] is True,
+++         "original running cgroup descriptor capture")
+++    need(row["status"] == "observed" and row["original_path"] == group_path and
+++         row["filesystem_path"] == filesystem_path and
+++         row["captured_directory"] == capture["directory"] and
+++         row["original_group_empty"] is True and
+++         directory(row["descriptor_before"]) == directory(row["descriptor_after"]) == original,
+++         "same held original directory before and after")
+++    if row["mode"] == "removed_held_original":
+++        need(row["path_before"] is None and row["path_after"] is None and
+++             row["fd_link_before"] == row["fd_link_after"] == filesystem_path + " (deleted)" and
+++             not any(k in row for k in ("raw", "values", "event_file_before", "event_file_after",
+++                                        "event_path_before", "event_path_after")),
+++             "removed original kernel object, not a renamed or reused path")
+++    else:
+++        need(row["mode"] == "observed_held_original" and
+++             directory(row["path_before"]) == directory(row["path_after"]) == original and
+++             row["fd_link_before"] == row["fd_link_after"] == filesystem_path,
+++             "unreplaced original cgroup path")
+++        event = row["event_file_before"]
+++        need(type(event) is list and len(event) == 6 and
+++             all(type(x) is int for x in event) and event[1] > 0 and
+++             event[2] == 32768 and event[3] >= 0 and
+++             event == row["event_file_after"] == row["event_path_before"] == row["event_path_after"],
+++             "original regular event-file and path identity")
+++        need(type(row["raw"]) is str and row["raw"].isascii() and
+++             len(row["raw"].encode()) <= 4096, "complete bounded original event text")
+++        values = {}
+++        for line in row["raw"].splitlines():
+++            fields = line.split()
+++            need(len(fields) == 2 and fields[0] not in values and
+++                 fields[1].isascii() and fields[1].isdecimal(), "unambiguous saved cgroup events")
+++            values[fields[0]] = fields[1]
+++        need(values == row["values"] and values.get("populated") == "0",
+++             "original population explicitly observed empty")
++ 
++ 
++ def main():
++@@ -195,11 +243,13 @@
++     invocation = before["InvocationID"]
++     need(len(invocation) == 32 and all(c in "0123456789abcdef" for c in invocation),
++          "actual retained systemd invocation")
+++    group_path = "/system.slice/" + unit + ".service"
++     need(before["Id"] == after["Id"] == unit + ".service" and
++-         after["InvocationID"] == invocation and
++-         before["ControlGroup"] == after["ControlGroup"] ==
++-         "/system.slice/" + unit + ".service",
++-         "same original service and cgroup")
+++         before["Description"] == after["Description"] == control["description"] and
+++         after["InvocationID"] == invocation and before["ControlGroup"] == group_path and
+++         after["ControlGroup"] in (group_path, ""), "same original retained service")
+++    need(after["LoadState"] == "loaded" and after["RemainAfterExit"] == "yes",
+++         "retained original service metadata")
++     need(before["MainPID"].isdecimal() and int(before["MainPID"]) > 0 and
++          after["ExecMainPID"] == before["MainPID"] and after["MainPID"] == "0" and
++          after["ActiveState"] == "active" and after["SubState"] == "exited" and
++@@ -256,21 +306,33 @@
++     need(pid_lines == [before["MainPID"]] and
++          control["native_process_cgroup"].splitlines() == ["0::" + before["ControlGroup"]],
++          "original kernel task and exact cgroup membership")
++-    populated = control["cgroup_before_stop"]
++-    need(dict(line.split() for line in populated["raw"].splitlines()) == populated["values"] and
++-         populated["values"]["populated"] == "0", "successful main left no native descendants")
+++    capture = control["cgroup_capture"]
+++    group_rows = control["cgroup_observations"]
+++    expected_labels = []
+++    if after["ControlGroup"] == "":
+++        expected_labels.append(control["terminal_observation_label"] + ".empty_control_group")
+++    expected_labels.append("before_stop")
+++    pre_stop = control["unit_before_stop"]
+++    need(pre_stop["ControlGroup"] in (group_path, ""), "only original or cleared terminal cgroup")
+++    for key in ("Id", "Description", "InvocationID", "ExecMainPID", "ExecMainCode",
+++                "ExecMainStatus", "MainPID", "ActiveState", "SubState",
+++                "Result", "RemainAfterExit", "LoadState"):
+++        need(pre_stop[key] == after[key], "same retained original terminal before stop")
+++    if pre_stop["ControlGroup"] == "":
+++        expected_labels.append("pre_stop_identity.empty_control_group")
+++    expected_labels.append("after_stop")
+++    need([r["label"] for r in group_rows] == expected_labels,
+++         "all original cgroup observations in their actual call order")
+++    for row in group_rows:
+++        check_cgroup_observation(row, capture, group_path)
+++    by_label = {r["label"]: r for r in group_rows}
+++    need(control["cgroup_before_stop"] == by_label["before_stop"] and
+++         control["cgroup_after_stop"] == by_label["after_stop"],
+++         "bound original before/after-stop group records")
++     stopped = control["unit_after_stop"]
++     need(stopped["Id"] == before["Id"] and stopped["ActiveState"] == "inactive" and
++          stopped["MainPID"] == "0" and stopped["InvocationID"] in ("", invocation) and
++          stopped["LoadState"] in ("loaded", "not-found"), "same service stopped")
++-    after_group = control["cgroup_after_stop"]
++-    if "raw" in after_group:
++-        need(dict(line.split() for line in after_group["raw"].splitlines()) ==
++-             after_group["values"] and after_group["values"]["populated"] == "0",
++-             "actual final cgroup empty")
++-    else:
++-        need(after_group == {"original_path_absent_after_bound_stop": True},
++-             "original cgroup removal only after bound stop")
++     final_raw = bounded(request["original_final"], 4 << 20)
++     need(pin(final_raw) == request["original_final_pin"], "original FINAL raw bytes")
++     final = strict(final_raw)
+--- /dev/null
++++ R3/TERMINAL_REGRESSION_CASES_R0.jsonl
+@@ -0,0 +1,49 @@
++{"detail":{"errno":null,"message":"only the original named service may be observed or stopped","type":"ValueError"},"name":"original_R2_rejects_actual_terminal","ordinal":0,"passed":true}
++{"detail":{"running_original_accepted":true},"name":"running_original_nonempty","ordinal":1,"passed":true}
++{"detail":{"mode":"removed_held_original","reader_accepted":true},"name":"terminal_removed_held_directory","ordinal":2,"passed":true}
++{"detail":{"mode":"observed_held_original","reader_accepted":true},"name":"terminal_present_empty_original","ordinal":3,"passed":true}
++{"detail":{"errno":null,"message":"empty property is not evidence of an empty original group","type":"ValueError"},"name":"terminal_still_populated_rejected","ordinal":4,"passed":true}
++{"detail":{"errno":null,"message":"empty cgroup property requires the bound original terminal","type":"ValueError"},"name":"running_empty_property_rejected","ordinal":5,"passed":true}
++{"detail":{"errno":null,"message":"original nonempty cgroup path","type":"ValueError"},"name":"running_foreign_path_rejected","ordinal":6,"passed":true}
++{"detail":{"errno":null,"message":"original nonempty cgroup path","type":"ValueError"},"name":"terminal_foreign_path_rejected","ordinal":7,"passed":true}
++{"detail":{"errno":null,"message":"original retained invocation did not change","type":"ValueError"},"name":"new_invocation_rejected","ordinal":8,"passed":true}
++{"detail":{"errno":null,"message":"actual invocation identity","type":"ValueError"},"name":"missing_invocation_rejected","ordinal":9,"passed":true}
++{"detail":{"errno":null,"message":"only the original named service may be observed or stopped","type":"ValueError"},"name":"foreign_unit_rejected","ordinal":10,"passed":true}
++{"detail":{"errno":null,"message":"only the original named service may be observed or stopped","type":"ValueError"},"name":"foreign_description_rejected","ordinal":11,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"changed_exec_pid_rejected","ordinal":12,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_main_pid_nonzero_rejected","ordinal":13,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_inactive_rejected","ordinal":14,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_wrong_substate_rejected","ordinal":15,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_wrong_exit_class_rejected","ordinal":16,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_nonzero_status_rejected","ordinal":17,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_failed_result_rejected","ordinal":18,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_not_loaded_rejected","ordinal":19,"passed":true}
++{"detail":{"errno":null,"message":"original retained successful terminal fields","type":"ValueError"},"name":"terminal_not_retained_rejected","ordinal":20,"passed":true}
++{"detail":{"errno":null,"message":"empty cgroup property requires the bound original terminal","type":"ValueError"},"name":"pidfd_not_exited_rejected","ordinal":21,"passed":true}
++{"detail":{"errno":null,"message":"held original cgroup required","type":"ValueError"},"name":"original_capture_missing_rejected","ordinal":22,"passed":true}
++{"detail":{"errno":null,"message":"held original directory identity","type":"ValueError"},"name":"held_fd_replaced_rejected","ordinal":23,"passed":true}
++{"detail":{"errno":null,"message":"no original path replacement or rename","type":"ValueError"},"name":"directory_path_reused_rejected","ordinal":24,"passed":true}
++{"detail":{"errno":null,"message":"absent path must be the removed held original directory, not a rename","type":"ValueError"},"name":"directory_renamed_rejected","ordinal":25,"passed":true}
++{"detail":{"errno":null,"message":"no original path replacement or rename","type":"ValueError"},"name":"directory_symlink_rejected","ordinal":26,"passed":true}
++{"detail":{"errno":null,"message":"regular original event path","type":"ValueError"},"name":"event_symlink_rejected","ordinal":27,"passed":true}
++{"detail":{"errno":null,"message":"regular original event path","type":"ValueError"},"name":"event_fifo_rejected_without_block","ordinal":28,"passed":true}
++{"detail":{"errno":2,"message":"[Errno 2] No such file or directory: 'cgroup.events'","type":"FileNotFoundError"},"name":"missing_event_rejected","ordinal":29,"passed":true}
++{"detail":{"errno":null,"message":"complete unique group event","type":"ValueError"},"name":"duplicate_population_rejected","ordinal":30,"passed":true}
++{"detail":{"errno":null,"message":"actual original group population","type":"ValueError"},"name":"invalid_population_rejected","ordinal":31,"passed":true}
++{"detail":{"errno":null,"message":"bounded complete group events","type":"ValueError"},"name":"event_over4096_rejected","ordinal":32,"passed":true}
++{"detail":{"errno":1,"message":"[Errno 1] injected cgroup.events permission denial","type":"PermissionError"},"name":"injected_event_EPERM_rejected","ordinal":33,"passed":true}
++{"detail":{"errno":1,"message":"[Errno 1] injected original path permission denial","type":"PermissionError"},"name":"injected_path_EPERM_rejected","ordinal":34,"passed":true}
++{"detail":{"errno":null,"message":"unchanged event file and path identity","type":"ValueError"},"name":"event_path_replaced_during_read_rejected","ordinal":35,"passed":true}
++{"detail":{"errno":null,"message":"bounded complete group events","type":"ValueError"},"name":"event_changed_during_read_rejected","ordinal":36,"passed":true}
++{"detail":{"errno":null,"message":"original directory still bound after population read","type":"ValueError"},"name":"directory_replaced_during_read_rejected","ordinal":37,"passed":true}
++{"detail":{"errno":null,"message":"same held original directory before and after","type":"ValueError"},"name":"reader_unknown_rejected","ordinal":38,"passed":true}
++{"detail":{"errno":null,"message":"same held original directory before and after","type":"ValueError"},"name":"reader_changed_capture_inode_rejected","ordinal":39,"passed":true}
++{"detail":{"errno":null,"message":"removed original kernel object, not a renamed or reused path","type":"ValueError"},"name":"reader_missing_deleted_link_rejected","ordinal":40,"passed":true}
++{"detail":{"errno":null,"message":"removed original kernel object, not a renamed or reused path","type":"ValueError"},"name":"reader_removed_with_present_path_rejected","ordinal":41,"passed":true}
++{"detail":{"errno":null,"message":"original population explicitly observed empty","type":"ValueError"},"name":"reader_populated_record_rejected","ordinal":42,"passed":true}
++{"detail":{"errno":null,"message":"unambiguous saved cgroup events","type":"ValueError"},"name":"reader_duplicate_event_rejected","ordinal":43,"passed":true}
++{"detail":{"errno":null,"message":"original regular event-file and path identity","type":"ValueError"},"name":"reader_event_identity_mismatch_rejected","ordinal":44,"passed":true}
++{"detail":{"errno":null,"message":"original retained invocation did not change","type":"ValueError"},"name":"foreign_invocation_never_mock_stopped","ordinal":45,"passed":true}
++{"detail":{"errno":null,"message":"original terminal remained stable before stop","type":"ValueError"},"name":"changed_terminal_never_mock_stopped","ordinal":46,"passed":true}
++{"detail":{"actual_systemd_commands":0,"mock_commands":1,"mode":"removed_held_original"},"name":"bound_empty_property_mock_stop","ordinal":47,"passed":true}
++{"detail":{"actual_systemd_commands":0,"mock_commands":1,"mode":"removed_held_original"},"name":"bound_nonempty_property_mock_stop","ordinal":48,"passed":true}
+--- /dev/null
++++ R3/TERMINAL_REGRESSION_CLOSED_R0.json
+@@ -0,0 +1 @@
++{"result":{"bytes":1679,"sha256":"6e7ba94757da6e41d29f8cd95cd36e48c49fbdcd0d06ee3656ac6a7be957677d"},"schema":"fee-act.terminal-regression-closed.r0"}
+--- /dev/null
++++ R3/TERMINAL_REGRESSION_PROTOCOL_R0_PUBLIC.json
+@@ -0,0 +1,102 @@
++{
++  "schema": "fee-act.terminal-regression-public-protocol.r0",
++  "private_original_protocol": {
++    "bytes": 3470,
++    "sha256": "5150c6bd26b741af8b67099deb08692504b35f53dfb5182f1184d30e267c952e"
++  },
++  "scope": "Only AST-extracted frozen controller functions, original R2 properties, ordinary-directory fd lifecycle, explicit injected permission failures and synthetic saved-record namespace checks. Zero actual systemd commands, official imports/calls, native, science, samples, fits. Original R2 remains failed.",
++  "expected_cases": [
++    "original_R2_rejects_actual_terminal",
++    "running_original_nonempty",
++    "terminal_removed_held_directory",
++    "terminal_present_empty_original",
++    "terminal_still_populated_rejected",
++    "running_empty_property_rejected",
++    "running_foreign_path_rejected",
++    "terminal_foreign_path_rejected",
++    "new_invocation_rejected",
++    "missing_invocation_rejected",
++    "foreign_unit_rejected",
++    "foreign_description_rejected",
++    "changed_exec_pid_rejected",
++    "terminal_main_pid_nonzero_rejected",
++    "terminal_inactive_rejected",
++    "terminal_wrong_substate_rejected",
++    "terminal_wrong_exit_class_rejected",
++    "terminal_nonzero_status_rejected",
++    "terminal_failed_result_rejected",
++    "terminal_not_loaded_rejected",
++    "terminal_not_retained_rejected",
++    "pidfd_not_exited_rejected",
++    "original_capture_missing_rejected",
++    "held_fd_replaced_rejected",
++    "directory_path_reused_rejected",
++    "directory_renamed_rejected",
++    "directory_symlink_rejected",
++    "event_symlink_rejected",
++    "event_fifo_rejected_without_block",
++    "missing_event_rejected",
++    "duplicate_population_rejected",
++    "invalid_population_rejected",
++    "event_over4096_rejected",
++    "injected_event_EPERM_rejected",
++    "injected_path_EPERM_rejected",
++    "event_path_replaced_during_read_rejected",
++    "event_changed_during_read_rejected",
++    "directory_replaced_during_read_rejected",
++    "reader_unknown_rejected",
++    "reader_changed_capture_inode_rejected",
++    "reader_missing_deleted_link_rejected",
++    "reader_removed_with_present_path_rejected",
++    "reader_populated_record_rejected",
++    "reader_duplicate_event_rejected",
++    "reader_event_identity_mismatch_rejected",
++    "foreign_invocation_never_mock_stopped",
++    "changed_terminal_never_mock_stopped",
++    "bound_empty_property_mock_stop",
++    "bound_nonempty_property_mock_stop"
++  ],
++  "files": {
++    "ACTUAL_R2_RUNNING.stdout": {
++      "bytes": 639,
++      "sha256": "dcfd2880a6ba17b97258f7d0bf8e3e159ecc8d9aa791238ddf3b9631fce438d7"
++    },
++    "ACTUAL_R2_TERMINAL.stdout": {
++      "bytes": 594,
++      "sha256": "cfc5a94232f49036111d5b196351753404c24e57034772b96ae0b89b9fc44bc2"
++    },
++    "ORIGINAL_LAUNCH_R2.py": {
++      "bytes": 20560,
++      "sha256": "93da57ad8f81dd4be526fb4d044d7c243d4b5f2bbd62fbd5071625dea4df7780"
++    },
++    "ORIGINAL_READER_R2.py": {
++      "bytes": 35477,
++      "sha256": "50b792d5f5b72f1d2bd226fbf47f31326f51a762a4edb6cfd069da7c1b4ce29c"
++    },
++    "launch_repaired.py": {
++      "bytes": 27774,
++      "sha256": "8ae79c9bfb43b61336fc121711547dd3e0e357eba89ed63e887333da8fc71338"
++    },
++    "reader_repaired.py": {
++      "bytes": 39305,
++      "sha256": "fa057a7a5b697673a7bccd4d2316f38bbd7f972a555d7dec509cbeab91bae159"
++    },
++    "regress_terminal_identity.py": {
++      "bytes": 20586,
++      "sha256": "5231a47195d93bcf43fb9e12a6338b92d68e207a0137436be54ed0c92bcf9999"
++    }
++  },
++  "resources": {
++    "AS": 268435456,
++    "CPU_hard": 12,
++    "CPU_soft": 10,
++    "FSIZE": 8388608,
++    "alarm_wall": 30,
++    "kill_after": 3,
++    "outer_wall": 45
++  },
++  "retry": 0,
++  "original_execution_exit_code": 0,
++  "original_start_and_terminal_preserved_privately": true,
++  "private_environment_and_paths_not_reproduced": true
++}
+--- /dev/null
++++ R3/TERMINAL_REGRESSION_RESULT_R0.json
+@@ -0,0 +1 @@
++{"CPU_seconds":2.80202099,"R2_workflow_failure_unchanged":true,"actual_cgroup_kernel_lifecycle_tests":0,"actual_systemd_commands":0,"case_records":{"bytes":8157,"sha256":"9a6dac316002c66e8589966382cd9c2d1e685e001cdbbd5dcc17cb4dab543dcb"},"cases":49,"checks":1015,"fits":0,"input_pins":{"ACTUAL_R2_RUNNING.stdout":{"bytes":639,"sha256":"dcfd2880a6ba17b97258f7d0bf8e3e159ecc8d9aa791238ddf3b9631fce438d7"},"ACTUAL_R2_TERMINAL.stdout":{"bytes":594,"sha256":"cfc5a94232f49036111d5b196351753404c24e57034772b96ae0b89b9fc44bc2"},"ORIGINAL_LAUNCH_R2.py":{"bytes":20560,"sha256":"93da57ad8f81dd4be526fb4d044d7c243d4b5f2bbd62fbd5071625dea4df7780"},"ORIGINAL_READER_R2.py":{"bytes":35477,"sha256":"50b792d5f5b72f1d2bd226fbf47f31326f51a762a4edb6cfd069da7c1b4ce29c"},"launch_repaired.py":{"bytes":27774,"sha256":"8ae79c9bfb43b61336fc121711547dd3e0e357eba89ed63e887333da8fc71338"},"reader_repaired.py":{"bytes":39305,"sha256":"fa057a7a5b697673a7bccd4d2316f38bbd7f972a555d7dec509cbeab91bae159"},"regress_terminal_identity.py":{"bytes":20586,"sha256":"5231a47195d93bcf43fb9e12a6338b92d68e207a0137436be54ed0c92bcf9999"}},"mock_stop_commands":2,"native_calls":0,"numerical_reader_suffix_byte_identical":true,"official_function_calls":0,"official_imports":0,"ordinary_directory_lifecycle_cases":true,"original_R2_actual_control_snapshots":2,"passed_cases":49,"permission_errors_are_explicit_injected_cases":true,"protocol":{"bytes":3470,"sha256":"5150c6bd26b741af8b67099deb08692504b35f53dfb5182f1184d30e267c952e"},"reader_namespace_cases_are_synthetic_control_fixtures":true,"samples":0,"schema":"fee-act.actions-terminal-identity-regression.r0","status":"passed","wall_seconds":2.2485271530022146}
+--- R2/workflow.yml
++++ R3/workflow.yml
+@@ -1,27 +1,27 @@
+-name: ACT native fixed panel R2
++name: ACT native fixed panel R3
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/hepta-fee-act-native-actions-r2.yml"
+-      - "research/cell_system_review_20261231/fee_act_native_actions_r2/**"
++      - ".github/workflows/hepta-fee-act-native-actions-r3.yml"
++      - "research/cell_system_review_20261231/fee_act_native_actions_r3/**"
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: hepta-fee-act-native-actions-r2
++  group: hepta-fee-act-native-actions-r3
+   cancel-in-progress: false
+ 
+ jobs:
+   native:
+-    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-NATIVE-R2-ONCE]')
++    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-NATIVE-R3-ONCE]')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+     env:
+-      CAPSULE_REL: research/cell_system_review_20261231/fee_act_native_actions_r2
+-      CAPSULE_SHA256: "ba766c03dcec2cb132313da3a4b42a14c8f67d5f60096a1121024cc553c82abc"
++      CAPSULE_REL: research/cell_system_review_20261231/fee_act_native_actions_r3
++      CAPSULE_SHA256: "3adca1af6b20cd8408bd15a8ff1c0562e5f2aa92fadce77ff05e4d53ebbdb48f"
+       PYTHONDONTWRITEBYTECODE: "1"
+     steps:
+       - name: Record original Actions identity
+@@ -29,7 +29,7 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/hepta-fee-act-native-actions-r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
++          evidence="$RUNNER_TEMP/hepta-fee-act-native-actions-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
+           mkdir -m 700 "$evidence"
+           printf '{"repository":"%s","sha":"%s","run_id":"%s","run_attempt":"%s","event_name":"%s","native_calls":0}\n' \
+             "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_EVENT_NAME" > "$evidence/START.json"
+@@ -44,8 +44,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/fee_act_native_actions_r2/
+-            /.github/workflows/hepta-fee-act-native-actions-r2.yml
++            /research/cell_system_review_20261231/fee_act_native_actions_r3/
++            /.github/workflows/hepta-fee-act-native-actions-r3.yml
+ 
+       - name: Checkout only fixed official compiler inputs
+         id: official
+@@ -116,7 +116,7 @@
+           python3 -I -S -B - <<'PY'
+           import json, os
+           from pathlib import Path
+-          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-fee-act-native-actions-r2-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
++          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-fee-act-native-actions-r3-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
+           path.mkdir(mode=0o700, exist_ok=True)
+           with (path / "STATUS_BEFORE_UPLOAD.json").open("x") as stream:
+               json.dump({"status_before_upload": os.environ["OBSERVED_JOB_STATUS"],
+@@ -134,10 +134,10 @@
+         timeout-minutes: 3
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: fee-act-native-r2-${{ github.sha }}-${{ github.run_id }}-1
++          name: fee-act-native-r3-${{ github.sha }}-${{ github.run_id }}-1
+           path: |
+-            ${{ runner.temp }}/hepta-fee-act-native-actions-r2-${{ github.run_id }}-1-bootstrap/
+-            ${{ runner.temp }}/hepta-fee-act-native-actions-r2-${{ github.run_id }}-1-artifact/
++            ${{ runner.temp }}/hepta-fee-act-native-actions-r3-${{ github.run_id }}-1-bootstrap/
++            ${{ runner.temp }}/hepta-fee-act-native-actions-r3-${{ github.run_id }}-1-artifact/
+           overwrite: false
+           compression-level: 0
+           include-hidden-files: false

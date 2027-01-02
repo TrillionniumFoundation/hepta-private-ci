@@ -52,7 +52,7 @@ Merton 的可用类比是“状态、条件随机转移、资源配置、跨期�
 
 [九根实际资格](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ff7a0dc462821bdfc168728f29168cc189846fab)在原经验支持、价格及目录下利用严格支配，保留所选八槽再加 setup 一根。四例 generation 值与旧结果完全相同，完整预算净 NDU 增益约 1.99784e-6，来自已计费求根工作减少。120 项是离线预算有理检查；实际为 38 根及另 36 次诊断 H，没有新神经调用。该离线 response 仍无 owner commit 权。singleton cell 的训练请求自排除后支持为空，明确拒绝，不能写成 21 个训练条件全部通过。
 
-[R5 冻结](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/637c3b70f703058baa67514f387014019e4c2fab)把新响应、有界配对 witness、paid receipt 和输出后的 slot1 崩溃恢复接入候选，但**尚未执行**。witness 保留的是初次完整合法 bank 校验的来源链，不是子集对全库的独立认证。
+[R5 原冻结](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/637c3b70f703058baa67514f387014019e4c2fab)的科学任务现已实际完成：17/17原输入恢复，原请求和预算下完成27逆根、30神经调用及输出后的slot1崩溃恢复，训练更新为零。[后续执行与跨仓原件](R5_EXECUTION_CROSS_REPOSITORY_UPDATE_20270102_E789_ZH.md)保留全部身份、成本和功能范围。witness仍保留初次完整合法bank校验的来源链；本次完成没有把它升级为子集对全库的独立认证。
 
 ## 5. 全局组合最优与模型能力训练是两件相连的事
 
@@ -103,7 +103,7 @@ HIA 有用的角色是把动作、资源、观察、提交、恢复和执行回�
 
 随机挑选一个完整输出与同时交付多个输出具有不同的条件律。前者的混合方差含动作间均值方差；后者若支持固定任务评分下的线性贡献 Y=wᵀR，则风险为 wᵀΣw。在条件联合律固定、费用确实可线性计量、可行集合凸的子问题中，组合目标是凹函数，可以使用 KKT 条件及严格全局值差上界。两个完整生成器同时运行的费用不能因输出贡献各乘 1/2 而减半。固定策略的 JVP 也不能直接称为最优策略的导数。新增[最优分支证明与 8 个实际精确例](optimal_policy_derivatives_20270101/OPTIMAL_RECURSIVE_DIRECTIONAL_DERIVATIVES_ZH.md)给出有限完整策略 max 的方向导数、非单调域的集合值替代和根上剪枝条件。根动作唯一仍可能因 child tie 不可微；F64 同点也可能掩盖真实严格 gap。只有精确 active 集才可取方向导数 max；仅知道可能 active 集时应返回保守 hull。8 例未运行生产策略优化器，0 NDU 数值逆解、0 模型调用。新证明和 12 个精确有限算术检查分别记录于 [联合输出组合补充](joint_output_portfolio_20270101/JOINT_OUTPUT_PORTFOLIO_ZH.md)；0 新 NDU 根、0 模型调用。真实跨模态配对律、可交付配比及非线性语义评分仍要由实际任务给定。
 
-解析语音读出的 14 份原始输入已全部恢复，共 3,248,049 字节，逐件通过原 SHA256、长度与 CRC 校验；没有替换权重，没有解码 Tensor 或训练。恢复利用已保存 Git checkpoint 的 42 个原始页及有界 ZIP 输入区域，未重建整个历史结果归档。R5 在两个相同图像资产之外，已恢复三个原始清单和历史回执中的 train bank，共 6/17 件、325,647 字节；另 11 件、533,912 字节尚未定位。全部已恢复文件与 R5 原 pin 精确相同；R5 仍未执行。[原输入恢复账](content_conditional_control_20270101/implementation_r5/exact_input_recovery_20270101/EXACT_INPUT_RECOVERY_V1_ZH.md) 保留所查范围与缺件。
+解析语音读出的 14 份原始输入已全部恢复，共 3,248,049 字节，逐件通过原 SHA256、长度与 CRC 校验；没有替换权重，没有解码 Tensor 或训练。恢复利用已保存 Git checkpoint 的 42 个原始页及有界 ZIP 输入区域，未重建整个历史结果归档。[早期原输入恢复账](content_conditional_control_20270101/implementation_r5/exact_input_recovery_20270101/EXACT_INPUT_RECOVERY_V1_ZH.md)保留当时R5已恢复6/17件、尚缺11件的历史截点。后续已找回其余533,912字节，17/17件全部匹配原pin，原科学执行已经完成；实际结果与完整原件见[R5跨仓更新](R5_EXECUTION_CROSS_REPOSITORY_UPDATE_20270102_E789_ZH.md)。
 
 语音解析读出已完成唯一一次真实执行，科学源仍为 `9915839…`，实际本地包装冻结为 `2c5a7769…`。Python 3.12.3、Torch 2.9.1+cpu、NumPy 2.3.5；36 源、14 输入和包装在执行前后保持相同。监督阶段实际约 19.028 秒，72 个 B8 模型前向批次、512 个缓存 head 行、180 个 65 维线性解、0 BP，518 条事件；326 次采样的最高合计 RSS 为 368,762,880 字节，完整进程树已回收。它是观测 RSS，不是 cgroup 硬限或连续峰值。
 
@@ -134,7 +134,7 @@ rank8 的 hidden/来源/参数已保留，固定 image 逐行 loss 尚缺本次�
 | --- | --- | --- |
 | 审计 | 树级盘点；166 源当前调用链 | 全分支/历史逐行覆盖；实际全局接线 |
 | NDU 数学 | 有限递推、域/费用/时钟、支配与误差 | 真实同 context 条件律与动态反馈校准 |
-| 控制执行 | R4 实际 owner/生成/无输出前恢复 | R5 输出后恢复的实际资格 |
+| 控制执行 | R4与R5实际owner/生成及输出前后恢复均有原件 | 同一新任务的质量、条件law与生产采用 |
 | 选择效率 | 九根实际等值和净费用收益 | 新非链式目录真实收益；生产采用 |
 | 模型训练与微分 | 平台区；v2 旧反例修复；固定策略整链区间传播；最优分支 8 例；有限完整策略实现 5 例；根上下文 4 例 | 真实模型轨迹的端到端训练、无限/大规模策略与全模态独立质量证据 |
 | 本轮解析语音读出 | 14 份输入恢复；原 ridge 和 rank8 各唯一实际执行；2218 项 rank8 独审 | 直接真实 NDU 编辑的数据绑定；优于 silence 的内容能力；新的独立质量证据 |

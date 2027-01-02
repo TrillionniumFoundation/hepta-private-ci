@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.f2.real-v2-qualification.public-projection.v1",
+  "status": "ACTUAL_QUALIFIED_RESEARCH_VERTICAL_PASS",
+  "source": {
+    "frozen_files": 49,
+    "producer_files": 18,
+    "consumer_files": 29,
+    "initial_run_inputs": 2,
+    "unchanged_scientific_sources": 12,
+    "source_capsule_bytes": 312006,
+    "source_capsule_sha256": "5e7a8525a8bc19db7d326fcbf676c3238da7cf5e10e0e100a29a901302874b39",
+    "consumer_profile_sha256": "ac63255966930c2967208812147c5ca56b26c35e4c2dd23ccb3f4a3ebe5a21d8",
+    "legacy_F1_profile_sha256": "29979a1f0d4d8ec2541268bb3d4c567b816b67da38e2f5cdd52f9554e20e8eb9",
+    "legacy_profiles_modified": false
+  },
+  "actual_execution": {
+    "original_outer_exit_code": 0,
+    "stdout_bytes": 266,
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "direct_commands": 11,
+    "all_original_child_groups_closed": true,
+    "all_expected_return_codes_matched": true,
+    "commands": [
+      {
+        "label": "producer_v2",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 36.51601351700083
+      },
+      {
+        "label": "create",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.23465187499823514
+      },
+      {
+        "label": "parent_cold",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.2320174989872612
+      },
+      {
+        "label": "reject_v1",
+        "returncode": 2,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.236945493001258
+      },
+      {
+        "label": "reject_changed_log",
+        "returncode": 2,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.23483876801037695
+      },
+      {
+        "label": "adopt",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.23274534298980143
+      },
+      {
+        "label": "safe_cold",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.23450899998715613
+      },
+      {
+        "label": "adopt_retry",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.23742010499699973
+      },
+      {
+        "label": "rollback",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.2330070739990333
+      },
+      {
+        "label": "restored_cold",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.2328569490055088
+      },
+      {
+        "label": "late_adopt_retry",
+        "returncode": 0,
+        "complete_original_group_closed": true,
+        "elapsed_seconds": 0.2320016200101236
+      }
+    ],
+    "scientific_driver_executions": 1,
+    "scientific_stages": 3,
+    "producer_elapsed_seconds": 36.51601351700083,
+    "result_prepublication_seconds": 39.55282965798688,
+    "post_archive_seconds": 39.672922521000146
+  },
+  "reused_panel": {
+    "episodes": 12000,
+    "new_independent_statistical_samples": 0,
+    "new_training_calls": 0,
+    "new_native_HIA_calls": 0,
+    "exact_input_and_label_plaintext": true,
+    "compressed_inputs_labels_predictions_equal": true,
+    "prediction_rows": 12000,
+    "scalar_comparisons": 72000,
+    "maximum_scalar_difference": 0,
+    "original_tolerance": 2e-11,
+    "exact_actual_binary64_label_ratio_checks": 24000,
+    "actual_science_counts": {
+      "actual_model_forecast": 24000,
+      "actual_model_initial": 24000,
+      "actual_model_observe": 576952,
+      "episodes": 12000,
+      "gate_forecast": 12000,
+      "gate_initial": 12000,
+      "gate_observe": 288476,
+      "oracle_forecast": 24000,
+      "oracle_initial": 24000,
+      "oracle_observe": 576952,
+      "safety_calls": 12000
+    }
+  },
+  "complete_binding": {
+    "artifact_set_sha256": "cb305dc489c4d781f0841685c0651815a724c74df55d7dab2040b6265ac24a26",
+    "files": 18,
+    "final_sha256": "27c1d4e6456d3f12900961088341a9179235fd0e053b449ae1ee2d5db4b60869",
+    "total_bytes": 1415786
+  },
+  "actual_original_owner": {
+    "mode": "qualified_research",
+    "adopt_revision": 1,
+    "rollback_revision": 2,
+    "final_revision": 2,
+    "history_records": 2,
+    "active_bundle_is_original_parent": true,
+    "retained_exact_retries": 2,
+    "both_retries_same_original_record": true,
+    "late_retry_record_is_historical_revision": 1,
+    "late_retry_reactivated_bundle": false,
+    "rejected_V1_before_forward": true,
+    "rejected_changed_original_log_before_forward": true,
+    "rejected_attempts_preserve_state_bytes": true,
+    "source_writer_reimplemented": false,
+    "production_adoption": false,
+    "checkpoint_import_allowed": false
+  },
+  "cold_consumers": {
+    "actual_model_forecast": 48,
+    "actual_model_initial": 48,
+    "actual_model_observe": 1136,
+    "changed_safe_probabilities": 12,
+    "cold_processes": 3,
+    "complete_histories_per_process": 12,
+    "new_independent_statistical_samples": 0,
+    "restored_parent_outputs_exact": true,
+    "safety_calls": 12,
+    "total_delivered_episodes": 36
+  },
+  "observed_resource_limits": {
+    "platform": "Linux",
+    "cpu_quota_cores_maximum": 1,
+    "memory_maximum_bytes": 2147483648,
+    "tasks_maximum": 64,
+    "outer_timeout_seconds": 720,
+    "parent_trigger_seconds": 705,
+    "science_window_seconds": 540,
+    "consumer_shared_window_seconds": 60,
+    "minimum_free_filesystem_bytes": 1073741824,
+    "python_version": "3.14.4",
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0",
+    "numeric_runtime_files_verified_before_after": 2900,
+    "source_inputs_unchanged": true,
+    "limits_are_not_measured_peak_usage": true
+  },
+  "closed_custody": {
+    "original_failure_marker_absent": true,
+    "outer_failure_marker_absent": true,
+    "original_service_final_state": "not-found/inactive/dead",
+    "original_cgroup_absent": true,
+    "original_archive_bytes": 4734962,
+    "original_archive_sha256": "89ca189a3e7bd3e605937851798e8fc9137b6bd2d2303d25428fda4723e14359",
+    "original_archive_members": 192,
+    "closed_manifest_files": 191,
+    "all_CRC_and_CLOSED_content_hashes_verified": true,
+    "original_zip_saved_in_private_Library": true,
+    "control_and_custody_archive_bytes": 717186,
+    "control_and_custody_archive_sha256": "3412c768ce6754e236d7e47e05295ba311f00762314417b708c4a6b7e53462c2",
+    "control_and_custody_archive_members": 78,
+    "control_and_custody_saved_in_private_Library": true,
+    "read_only_terminal_custody_outer_exit_code": 0,
+    "read_only_terminal_custody_new_science_calls": 0
+  },
+  "limitations": [
+    "The12000 histories and seeds were already used; this is an actual new V2 execution with zero new independent statistical samples.",
+    "Twelve cold-history probabilities changed after adoption. That demonstrates delivered behavior, not new unseen predictive gain.",
+    "Only the local qualified_research ResearchStore is exercised; no production model, native CellJournal, HIA, global NDU or continuous RSI adoption is claimed.",
+    "Complete content binding is not remote provider authentication, current permission or protection against arbitrary filesystem rollback.",
+    "The original historical failures and all non-scientific read/transfer errors remain retained privately. They are not overwritten by this result."
+  ],
+  "privacy": "Full scientific source, seeded data, raw operations, host/account paths and original control records stay private. This is a selected content-derived result projection."
+}

@@ -1,0 +1,376 @@
+--- R2/ci/launch_actions.py
++++ REPAIR/ci/launch_actions.py
+@@ -10,6 +10,7 @@
+ from pathlib import Path
+ import re
+ import signal
++import stat
+ import sys
+ import time
+ import traceback
+@@ -19,6 +20,7 @@
+ WORK = None
+ STATE = {}
+ PIDFD = None
++CGFD = None
+ STOP_ATTEMPTED = False
+ PROPERTIES = (
+     "Id", "LoadState", "Description", "ActiveState", "SubState", "InvocationID",
+@@ -86,10 +88,9 @@
+     return sum(int(n) * units[u] for n, u in pieces)
+ 
+ 
+-def identity(value):
++def identity(value, permit_empty=False, label="identity"):
+     C.need(value["Id"] == STATE["unit"] + ".service" and
+-           value["Description"] == STATE["description"] and
+-           value["ControlGroup"] == STATE["cgroup"],
++           value["Description"] == STATE["description"],
+            "only the original named service may be observed or stopped")
+     invocation = value["InvocationID"]
+     C.need(len(invocation) == 32 and
+@@ -97,18 +98,132 @@
+     if STATE.get("invocation") is None:
+         STATE["invocation"] = invocation
+     C.need(invocation == STATE["invocation"], "original retained invocation did not change")
+-
+-
+-def group_events():
+-    path = Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/") / "cgroup.events"
+-    raw = C.read_kernel(path, 4096).decode("ascii")
+-    value = {}
+-    for line in raw.splitlines():
+-        key, item = line.split()
+-        C.need(key not in value, "unique cgroup event")
+-        value[key] = item
+-    C.need(value.get("populated") in ("0", "1"), "actual cgroup population")
+-    return {"raw": raw, "values": value}
++    if value["ControlGroup"]:
++        C.need(value["ControlGroup"] == STATE["cgroup"], "original nonempty cgroup path")
++        return
++    before = STATE.get("unit_before")
++    C.need(permit_empty is True and STATE.get("main_pidfd_exited") is True and
++           type(before) is dict and before["MainPID"].isdecimal() and
++           int(before["MainPID"]) > 0 and before["ControlGroup"] == STATE["cgroup"],
++           "empty cgroup property requires the bound original terminal")
++    C.need(value["LoadState"] == "loaded" and value["RemainAfterExit"] == "yes" and
++           value["MainPID"] == "0" and value["ExecMainPID"] == before["MainPID"] and
++           value["ActiveState"] == "active" and value["SubState"] == "exited" and
++           value["Result"] == "success" and value["ExecMainCode"] == "1" and
++           value["ExecMainStatus"] == "0", "original retained successful terminal fields")
++    observation = group_events(label + ".empty_control_group")
++    C.need(observation["original_group_empty"] is True,
++           "empty property is not evidence of an empty original group")
++
++
++def group_root():
++    return Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/")
++
++
++def directory_info(value):
++    return {"device": value.st_dev, "inode": value.st_ino,
++            "type": stat.S_IFMT(value.st_mode), "links": value.st_nlink}
++
++
++def directory_key(value):
++    return value["device"], value["inode"], value["type"]
++
++
++def capture_original_cgroup():
++    global CGFD
++    C.need(CGFD is None and "cgroup_capture" not in STATE, "one original cgroup descriptor")
++    root = group_root()
++    before = directory_info(root.lstat())
++    C.need(before["type"] == stat.S_IFDIR, "original cgroup is a real directory")
++    CGFD = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
++    held = directory_info(os.fstat(CGFD))
++    after = directory_info(root.lstat())
++    link = os.readlink("/proc/self/fd/" + str(CGFD))
++    C.need(directory_key(before) == directory_key(held) == directory_key(after) and
++           link == str(root), "captured original directory and kernel fd path")
++    STATE["cgroup_capture"] = {"original_path": STATE["cgroup"], "filesystem_path": str(root),
++                               "directory": held, "fd_link": link,
++                               "captured_while_original_running": True}
++
++
++def group_events(label):
++    capture = STATE.get("cgroup_capture")
++    C.need(CGFD is not None and type(capture) is dict, "held original cgroup required")
++    root = group_root()
++    record = {"label": label, "status": "unknown", "original_path": STATE["cgroup"],
++              "filesystem_path": str(root), "captured_directory": dict(capture["directory"])}
++    STATE.setdefault("cgroup_observations", []).append(record)
++    try:
++        before = directory_info(os.fstat(CGFD))
++        link_before = os.readlink("/proc/self/fd/" + str(CGFD))
++        record["descriptor_before"], record["fd_link_before"] = before, link_before
++        C.need(directory_key(before) == directory_key(capture["directory"]) and
++               before["type"] == stat.S_IFDIR, "held original directory identity")
++        try:
++            path_before = directory_info(root.lstat())
++        except FileNotFoundError:
++            path_before = None
++        record["path_before"] = path_before
++        if path_before is None:
++            C.need(link_before == str(root) + " (deleted)",
++                   "absent path must be the removed held original directory, not a rename")
++            after = directory_info(os.fstat(CGFD))
++            link_after = os.readlink("/proc/self/fd/" + str(CGFD))
++            try:
++                path_after = directory_info(root.lstat())
++            except FileNotFoundError:
++                path_after = None
++            record.update(descriptor_after=after, fd_link_after=link_after, path_after=path_after)
++            C.need(path_after is None and
++                   directory_key(after) == directory_key(capture["directory"]) and
++                   link_after == str(root) + " (deleted)",
++                   "original directory removed; no replacement at its name")
++            record.update(mode="removed_held_original", original_group_empty=True)
++        else:
++            C.need(directory_key(path_before) == directory_key(capture["directory"]) and
++                   link_before == str(root), "no original path replacement or rename")
++            event_path_before = os.stat("cgroup.events", dir_fd=CGFD, follow_symlinks=False)
++            C.need(stat.S_ISREG(event_path_before.st_mode), "regular original event path")
++            event_fd = os.open("cgroup.events", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK,
++                               dir_fd=CGFD)
++            with os.fdopen(event_fd, "rb") as stream:
++                event_before = os.fstat(stream.fileno())
++                C.need(stat.S_ISREG(event_before.st_mode), "regular original cgroup.events")
++                raw = stream.read(4097)
++                C.need(len(raw) <= 4096 and stream.read(1) == b"", "bounded complete group events")
++                event_after = os.fstat(stream.fileno())
++            event_key = lambda s: (s.st_dev, s.st_ino, stat.S_IFMT(s.st_mode), s.st_size,
++                                   s.st_mtime_ns, s.st_ctime_ns)
++            event_path_after = os.stat("cgroup.events", dir_fd=CGFD, follow_symlinks=False)
++            record["event_path_before"] = list(event_key(event_path_before))
++            record["event_path_after"] = list(event_key(event_path_after))
++            record["event_file_before"] = list(event_key(event_before))
++            record["event_file_after"] = list(event_key(event_after))
++            record["raw"] = raw.decode("ascii")
++            C.need(event_key(event_path_before) == event_key(event_before) ==
++                   event_key(event_after) == event_key(event_path_after), "unchanged event file and path identity")
++            values = {}
++            for line in record["raw"].splitlines():
++                fields = line.split()
++                C.need(len(fields) == 2 and fields[0] not in values and
++                       fields[1].isascii() and fields[1].isdecimal(), "complete unique group event")
++                values[fields[0]] = fields[1]
++            C.need(values.get("populated") in ("0", "1"), "actual original group population")
++            record["values"] = values
++            after = directory_info(os.fstat(CGFD))
++            path_after = directory_info(root.lstat())
++            link_after = os.readlink("/proc/self/fd/" + str(CGFD))
++            record.update(descriptor_after=after, path_after=path_after, fd_link_after=link_after)
++            C.need(directory_key(after) == directory_key(path_after) ==
++                   directory_key(capture["directory"]) and link_after == str(root),
++                   "original directory still bound after population read")
++            record.update(mode="observed_held_original", original_group_empty=values["populated"] == "0")
++        record["status"] = "observed"
++        return record
++    except BaseException as exc:
++        record["error"] = {"type": type(exc).__name__, "message": str(exc),
++                           "errno": getattr(exc, "errno", None)}
++        raise
+ 
+ 
+ def group_limits():
+@@ -123,8 +238,14 @@
+         return
+     STOP_ATTEMPTED = True
+     latest = show("pre_stop_identity")
+-    identity(latest)
++    identity(latest, permit_empty=STATE.get("main_pidfd_exited") is True, label="pre_stop_identity")
+     STATE["unit_before_stop"] = latest
++    retained = STATE.get("unit_after_main")
++    if retained is not None:
++        for key in ("Id", "Description", "InvocationID", "ExecMainPID", "ExecMainCode",
++                    "ExecMainStatus", "MainPID", "ActiveState", "SubState",
++                    "Result", "RemainAfterExit", "LoadState"):
++            C.need(latest[key] == retained[key], "original terminal remained stable before stop")
+     result, _, _ = command([tool("sudo"), "-n", "--", tool("systemctl"),
+                             "stop", STATE["unit"] + ".service"],
+                            "stop_original_service", seconds=8)
+@@ -139,20 +260,15 @@
+     # If retained, it must still be this original invocation, never another.
+     C.need(after["InvocationID"] in ("", STATE["invocation"]) and
+            after["LoadState"] in ("loaded", "not-found"), "no replacement invocation")
+-    root = Path("/sys/fs/cgroup") / STATE["cgroup"].lstrip("/")
+-    try:
+-        events = group_events()
+-        STATE["cgroup_after_stop"] = events
+-        C.need(events["values"]["populated"] == "0", "original cgroup empty")
+-    except FileNotFoundError:
+-        C.need(not root.exists(), "only whole original cgroup removal is accepted")
+-        STATE["cgroup_after_stop"] = {"original_path_absent_after_bound_stop": True}
++    events = group_events("after_stop")
++    STATE["cgroup_after_stop"] = events
++    C.need(events["original_group_empty"] is True, "original captured cgroup empty or removed")
+     STATE["cgroup_observed_empty"] = True
+     STATE["systemd_scope_closed"] = True
+ 
+ 
+ def run_native(protocol, protocol_pin, binding):
+-    global PIDFD
++    global PIDFD, CGFD
+     actions = STATE["actions"]
+     STATE["unit"] = "hepta-fee-act-r2-" + actions["run_id"] + "-1"
+     STATE["description"] = "Hepta ACT R2 " + actions["run_id"] + " " + protocol_pin["sha256"]
+@@ -230,6 +346,7 @@
+                usec(before["TimeoutStopUSec"]) == 5000000 and
+                usec(before["CPUQuotaPerSecUSec"]) == 2000000 and
+                usec(before["CPUQuotaPeriodUSec"]) == 100000, "observed service limits")
++        capture_original_cgroup()
+         STATE["cgroup_limits"] = group_limits()
+         C.need(STATE["cgroup_limits"] ==
+                {"memory.max": "2147483648", "memory.swap.max": "0",
+@@ -245,7 +362,7 @@
+         after = None
+         for ordinal in range(10):
+             after = show("original_terminal_" + str(ordinal))
+-            identity(after)
++            identity(after, permit_empty=True, label="original_terminal_" + str(ordinal))
+             if after["MainPID"] == "0":
+                 break
+             C.need(time.monotonic() - settle < 2, "systemd terminal publication deadline")
+@@ -257,8 +374,8 @@
+                after["ActiveState"] == "active" and after["SubState"] == "exited" and
+                after["ExecMainCode"] == "1" and after["ExecMainStatus"] == "0" and
+                after["Result"] == "success", "actual retained original service exit zero")
+-        STATE["cgroup_before_stop"] = group_events()
+-        C.need(STATE["cgroup_before_stop"]["values"]["populated"] == "0",
++        STATE["cgroup_before_stop"] = group_events("before_stop")
++        C.need(STATE["cgroup_before_stop"]["original_group_empty"] is True,
+                "no native descendants left after successful main process")
+         STATE["native_service_wall_seconds"] = time.monotonic() - started
+     finally:
+@@ -277,6 +394,9 @@
+         if PIDFD is not None:
+             os.close(PIDFD)
+             PIDFD = None
++        if CGFD is not None:
++            os.close(CGFD)
++            CGFD = None
+     C.need(STATE.get("systemd_scope_closed") is True and
+            STATE.get("service_cleanup_error") is None, "complete original native scope closure")
+ 
+
+--- R2/source/review_saved.py
++++ REPAIR/source/review_saved.py
+@@ -159,6 +159,54 @@
+             total += len(line)
+             yield value
+     need(ordinal == 8633 and total <= 8633 * 2048, "complete ledger total")
++
++
++def check_cgroup_observation(row, capture, group_path):
++    filesystem_path = "/sys/fs/cgroup" + group_path
++    def directory(value):
++        need(type(value) is dict and set(value) == {"device", "inode", "type", "links"} and
++             all(type(v) is int and v >= 0 for v in value.values()) and
++             value["inode"] > 0 and value["type"] == 16384,
++             "saved cgroup directory identity")
++        return value["device"], value["inode"], value["type"]
++    original = directory(capture["directory"])
++    need(capture["original_path"] == group_path and
++         capture["filesystem_path"] == capture["fd_link"] == filesystem_path and
++         capture["captured_while_original_running"] is True,
++         "original running cgroup descriptor capture")
++    need(row["status"] == "observed" and row["original_path"] == group_path and
++         row["filesystem_path"] == filesystem_path and
++         row["captured_directory"] == capture["directory"] and
++         row["original_group_empty"] is True and
++         directory(row["descriptor_before"]) == directory(row["descriptor_after"]) == original,
++         "same held original directory before and after")
++    if row["mode"] == "removed_held_original":
++        need(row["path_before"] is None and row["path_after"] is None and
++             row["fd_link_before"] == row["fd_link_after"] == filesystem_path + " (deleted)" and
++             not any(k in row for k in ("raw", "values", "event_file_before", "event_file_after",
++                                        "event_path_before", "event_path_after")),
++             "removed original kernel object, not a renamed or reused path")
++    else:
++        need(row["mode"] == "observed_held_original" and
++             directory(row["path_before"]) == directory(row["path_after"]) == original and
++             row["fd_link_before"] == row["fd_link_after"] == filesystem_path,
++             "unreplaced original cgroup path")
++        event = row["event_file_before"]
++        need(type(event) is list and len(event) == 6 and
++             all(type(x) is int for x in event) and event[1] > 0 and
++             event[2] == 32768 and event[3] >= 0 and
++             event == row["event_file_after"] == row["event_path_before"] == row["event_path_after"],
++             "original regular event-file and path identity")
++        need(type(row["raw"]) is str and row["raw"].isascii() and
++             len(row["raw"].encode()) <= 4096, "complete bounded original event text")
++        values = {}
++        for line in row["raw"].splitlines():
++            fields = line.split()
++            need(len(fields) == 2 and fields[0] not in values and
++                 fields[1].isascii() and fields[1].isdecimal(), "unambiguous saved cgroup events")
++            values[fields[0]] = fields[1]
++        need(values == row["values"] and values.get("populated") == "0",
++             "original population explicitly observed empty")
+ 
+ 
+ def main():
+@@ -195,11 +243,13 @@
+     invocation = before["InvocationID"]
+     need(len(invocation) == 32 and all(c in "0123456789abcdef" for c in invocation),
+          "actual retained systemd invocation")
++    group_path = "/system.slice/" + unit + ".service"
+     need(before["Id"] == after["Id"] == unit + ".service" and
+-         after["InvocationID"] == invocation and
+-         before["ControlGroup"] == after["ControlGroup"] ==
+-         "/system.slice/" + unit + ".service",
+-         "same original service and cgroup")
++         before["Description"] == after["Description"] == control["description"] and
++         after["InvocationID"] == invocation and before["ControlGroup"] == group_path and
++         after["ControlGroup"] in (group_path, ""), "same original retained service")
++    need(after["LoadState"] == "loaded" and after["RemainAfterExit"] == "yes",
++         "retained original service metadata")
+     need(before["MainPID"].isdecimal() and int(before["MainPID"]) > 0 and
+          after["ExecMainPID"] == before["MainPID"] and after["MainPID"] == "0" and
+          after["ActiveState"] == "active" and after["SubState"] == "exited" and
+@@ -256,21 +306,33 @@
+     need(pid_lines == [before["MainPID"]] and
+          control["native_process_cgroup"].splitlines() == ["0::" + before["ControlGroup"]],
+          "original kernel task and exact cgroup membership")
+-    populated = control["cgroup_before_stop"]
+-    need(dict(line.split() for line in populated["raw"].splitlines()) == populated["values"] and
+-         populated["values"]["populated"] == "0", "successful main left no native descendants")
++    capture = control["cgroup_capture"]
++    group_rows = control["cgroup_observations"]
++    expected_labels = []
++    if after["ControlGroup"] == "":
++        expected_labels.append(control["terminal_observation_label"] + ".empty_control_group")
++    expected_labels.append("before_stop")
++    pre_stop = control["unit_before_stop"]
++    need(pre_stop["ControlGroup"] in (group_path, ""), "only original or cleared terminal cgroup")
++    for key in ("Id", "Description", "InvocationID", "ExecMainPID", "ExecMainCode",
++                "ExecMainStatus", "MainPID", "ActiveState", "SubState",
++                "Result", "RemainAfterExit", "LoadState"):
++        need(pre_stop[key] == after[key], "same retained original terminal before stop")
++    if pre_stop["ControlGroup"] == "":
++        expected_labels.append("pre_stop_identity.empty_control_group")
++    expected_labels.append("after_stop")
++    need([r["label"] for r in group_rows] == expected_labels,
++         "all original cgroup observations in their actual call order")
++    for row in group_rows:
++        check_cgroup_observation(row, capture, group_path)
++    by_label = {r["label"]: r for r in group_rows}
++    need(control["cgroup_before_stop"] == by_label["before_stop"] and
++         control["cgroup_after_stop"] == by_label["after_stop"],
++         "bound original before/after-stop group records")
+     stopped = control["unit_after_stop"]
+     need(stopped["Id"] == before["Id"] and stopped["ActiveState"] == "inactive" and
+          stopped["MainPID"] == "0" and stopped["InvocationID"] in ("", invocation) and
+          stopped["LoadState"] in ("loaded", "not-found"), "same service stopped")
+-    after_group = control["cgroup_after_stop"]
+-    if "raw" in after_group:
+-        need(dict(line.split() for line in after_group["raw"].splitlines()) ==
+-             after_group["values"] and after_group["values"]["populated"] == "0",
+-             "actual final cgroup empty")
+-    else:
+-        need(after_group == {"original_path_absent_after_bound_stop": True},
+-             "original cgroup removal only after bound stop")
+     final_raw = bounded(request["original_final"], 4 << 20)
+     need(pin(final_raw) == request["original_final_pin"], "original FINAL raw bytes")
+     final = strict(final_raw)
