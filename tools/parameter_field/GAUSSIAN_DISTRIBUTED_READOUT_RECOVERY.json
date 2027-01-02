@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.gaussian-distributed-readout-recovery.v1",
+  "recovery_reason": "Temporary executor storage became unavailable before these two sources were published. Sources were restored from preserved conversation tool calls and match both previously recorded SHA256 values.",
+  "historical_test_record": "Three passing unit tests were recorded in the earlier conversation. The old temporary JSON test receipt was lost and is not reconstructed here.",
+  "new_verification": {
+    "phase": "recovery_validation",
+    "finished_utc": "2027-01-02T05:45:59.565579+00:00",
+    "tests_run": 3,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "wall_seconds": 0.3892924780084286,
+    "output": "test_common_protection_matches_direct_and_zero_free_dimension (test_gaussian_distributed_readout.DistributedReadoutTests.test_common_protection_matches_direct_and_zero_free_dimension) ... ok\ntest_duplicate_omitted_mixed_parent_rejected_and_model_average_fails (test_gaussian_distributed_readout.DistributedReadoutTests.test_duplicate_omitted_mixed_parent_rejected_and_model_average_fails) ... ok\ntest_uneven_weighted_shards_match_direct_objective (test_gaussian_distributed_readout.DistributedReadoutTests.test_uneven_weighted_shards_match_direct_objective) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.022s\n\nOK\n",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "sources": {
+    "gaussian_distributed_readout.py": {
+      "sha256": "372ceaeab08287a6345c9b6733603398c019880ca2d2951b4a61d59322db1183",
+      "expected_sha256": "372ceaeab08287a6345c9b6733603398c019880ca2d2951b4a61d59322db1183",
+      "lines": 255
+    },
+    "test_gaussian_distributed_readout.py": {
+      "sha256": "845e81d7fc3f7c8e11447e55b0dcc2fb004eae6855631eb43b7bff53711756f2",
+      "expected_sha256": "845e81d7fc3f7c8e11447e55b0dcc2fb004eae6855631eb43b7bff53711756f2",
+      "lines": 109
+    }
+  },
+  "base_source": {
+    "path": "tools/parameter_field/gaussian_decoupling_field.py",
+    "sha256_before": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+    "sha256_after": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+    "unchanged": true
+  },
+  "branch_parent_expected": "230edfb1d57710c279d0c2196425d57ca0e1ecbf",
+  "scope": "Synthetic numerical tests including direct ridge fits; no digits held-out evaluation, model benchmark, new hyperparameter selection or raw-data authenticity proof.",
+  "real_dataset_training_runs": 0,
+  "hyperparameter_selections": 0
+}
