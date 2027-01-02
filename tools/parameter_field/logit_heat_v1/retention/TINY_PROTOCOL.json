@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.retention-predeclared-diagnostic.v1",
+  "scope": "tiny correctness diagnostics only, no model fitting or access to Pythia candidate",
+  "geometry": "three fixed one-dimensional centers [-1,0,1], w=0.7, two stored output columns and full V=50304",
+  "evaluation_points": "61 equally spaced points [-3,3]",
+  "checks": [
+    "Gaussian scalar value",
+    "inactive zero columns in oscillation",
+    "saved residual geometric bound for fixed coefficients",
+    "empty coefficient field",
+    "two-sided KL bound and wrong-constant negative control"
+  ],
+  "source_blob": "656d33c996e6bc747d6c9dc2c1056d52480931ce",
+  "reruns": 0
+}

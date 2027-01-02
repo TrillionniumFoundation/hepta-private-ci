@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.retention-tiny-diagnostic.v1",
+  "checks": {
+    "scalar_gaussian": true,
+    "inactive_columns": true,
+    "saved_residual_bound": true,
+    "empty_field": true,
+    "both_kl_directions": true,
+    "wrong_constant_detected": true
+  },
+  "all_passed": true,
+  "kl": [
+    {
+      "t": 0.001,
+      "forward": 4.99999916747651e-07,
+      "reverse": 4.999997499192943e-07,
+      "bound": 5e-07,
+      "wrong_maxabs_squared_over_8": 1.25e-07
+    },
+    {
+      "t": 0.1,
+      "forward": 0.004991688821646523,
+      "reverse": 0.004975110640849059,
+      "bound": 0.005000000000000001,
+      "wrong_maxabs_squared_over_8": 0.0012500000000000002
+    },
+    {
+      "t": 2.0,
+      "forward": 1.3250027473578647,
+      "reverse": 0.6030524127937692,
+      "bound": 2.0,
+      "wrong_maxabs_squared_over_8": 0.5
+    }
+  ],
+  "rho": 0.6256094913276503,
+  "fits": 0,
+  "source_sha256": "50b1ba037783c1861dad02721d982a55a367440305212d8c189ee19d8a6f6fa7",
+  "wall_seconds": 0.003615264009567909
+}

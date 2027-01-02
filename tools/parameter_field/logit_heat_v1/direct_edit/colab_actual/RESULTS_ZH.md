@@ -27,7 +27,7 @@ F64 的20个目标全部正确，最小 margin 为 0.9999999999999988，目标 l
 
 ## 实际执行与恢复记录
 
-科学实际执行两次。首次子进程成功，但包装器写到collector未采集目录；第二次只修正传输输出路径，科学源、冻结协议与输入均保持。两个候选和observations的SHA256与首轮stdout精确相同；result JSON因时间字段改变而有新hash。全部执行与失败记录保留在complete_evidence.tar.gz及DOWNLOAD_VERIFICATION.json。
+科学实际执行两次。首次子进程成功，但包装器写到collector未采集目录；第二次只修正传输输出路径，科学源、冻结协议与输入均保持。两个候选和observations的SHA256与首轮stdout精确相同；首轮result JSON原件未收回，无法逐字段比较两轮报告；可严格确认的是上述三份payload的哈希相同。全部执行与失败记录保留在complete_evidence.tar.gz及DOWNLOAD_VERIFICATION.json。
 
 ## 根任务的独立读回
 

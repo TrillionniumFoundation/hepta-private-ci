@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.pft.runtime-cost-attribution.v1",
+  "created_utc": "2027-01-02T15:45:41.234009+00:00",
+  "hia": {
+    "host": "rog",
+    "native_measured_path": "899 calls per repetition, 2x128x10 each, ctypes plus checked native shape/value guards; 1798 padded rows total",
+    "numpy_measured_path": "one 1798x128 @128x10 dense matmul; same padded numeric operands, different batching and validation boundary",
+    "python_measured_path": "one Python loop over all rows/classes and k=0..127; includes tolist conversion, excludes already completed shared input admission",
+    "effective_features": 8,
+    "padded_features": 128,
+    "padding_multiplier_of_arithmetic_slots": 16,
+    "native_timings_seconds": [
+      0.04392339600599371,
+      0.04408408599556424,
+      0.044093976001022384
+    ],
+    "native_median_seconds": 0.04408408599556424,
+    "python_once_seconds": 0.04217609198531136,
+    "numpy_once_seconds": 0.0006045489863026887,
+    "observed_path_ratio_native_over_numpy": 72.92061850136325,
+    "observed_path_ratio_native_over_python": 1.0452387577994986,
+    "ratios_are_universal_kernel_speedups": false,
+    "timing_scope_matches_across_paths": false,
+    "native_inner_only_measured": false,
+    "ffi_only_measured": false,
+    "checked_guard_only_measured": false,
+    "driver_wall_seconds": 0.6780134750006255,
+    "parse_verify_emit_seconds": 0.1295137139968574,
+    "build_link_seconds": 0.09444310600520112,
+    "preload_rebuild_verification_seconds": 0.16207267000572756,
+    "driver_excludes": [
+      "repository acquisition",
+      "RPC source transfer and polling",
+      "archive packaging",
+      "byte download and local hash verification"
+    ],
+    "calls": 2700,
+    "arithmetic_trials": 3,
+    "valid_control_calls": 1,
+    "rejection_control_calls": 2,
+    "positive_output_bytes": 143840,
+    "output_sha256": "4c1d4e9609ea9f62d9ff90ed583bc976d0e159a5bcff5e017da6b0e7ec3bebe6",
+    "negative_case_returns": {
+      "valid_return": 0,
+      "bad_shape_return": 1,
+      "bad_domain_return": 2,
+      "rejected_output_unchanged": true
+    },
+    "input_gate_loss": 0.0,
+    "coefficient_float32_storage_max_abs_difference": 4.027547344520599e-07,
+    "observed_process_threads_before_after": [
+      1,
+      1
+    ],
+    "direct_blas_thread_introspection_during_run": false,
+    "continuous_thread_trace_during_run": false,
+    "prior_failed_driver_native_calls": 0,
+    "no_new_benchmark_after_parent_review": true,
+    "postrun_cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "postrun_cpu_count": 32,
+    "loaded_blas_library_identity": {
+      "scope": "post-run loaded-library identity inspection only; no benchmark",
+      "numpy": "2.3.5",
+      "paths": [
+        {
+          "path": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+          "sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3",
+          "sha256": "40d68bbff9a19e5d455285a27de7d611dfb34a92022d31443474b51e52dd3025"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3",
+          "sha256": "77c93ee1be164772c90e344fda6cd756dac846cfa0267a6196cfdeb00be2caab"
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so",
+          "sha256": "be2e7d119279836105e0361be92c78dbcd8a6e7357e74339bdbb32a5195ee35e"
+        }
+      ],
+      "process_threads": 1
+    },
+    "artifact_readback_utc": "2027-01-02T15:38:51.454686+00:00",
+    "v2_client_dispatch_utc": "2027-01-02T15:31:53.816Z",
+    "v2_client_dispatch_to_archive_readback_wall_seconds": 417.638686,
+    "archive_readback_scope": "Client v2 tool dispatch through retained archive readback; includes polling, concurrent work, archive packaging, environment reconnect and download; not provider-only or kernel timing.",
+    "retained_package_bytes": 535343,
+    "retained_package_sha256": "5abc1e7ae0ccc739793205e2af1286e1196bc67ebbe4f07e3c84f056cb25beb5"
+  },
+  "direct_edit": {
+    "scientific_executions": 2,
+    "first_science_child_seconds": 0.6677485840000372,
+    "recovery_science_child_seconds": 0.6682705580005859,
+    "two_child_seconds_total": 1.336019142000623,
+    "recovery_scientific_driver_seconds": 0.453249887000311,
+    "first_wrapper_seconds": 0.7724536489999991,
+    "recovery_wrapper_seconds": 0.773244450000675,
+    "recovery_planned_utc": "2027-01-02T15:30:45.792707+00:00",
+    "recovery_collected_and_released_utc": "2027-01-02T15:35:45.707445+00:00",
+    "recovery_plan_to_collect_wall_seconds": 299.914738,
+    "verified_client_archive_readback_utc": "2027-01-02T15:41:33.745275+00:00",
+    "recovery_plan_to_client_readback_wall_seconds": 647.952568,
+    "first_transport_freeze_utc": "2027-01-02T15:13:32.343720+00:00",
+    "first_transport_freeze_to_readback_wall_seconds": 1681.401555,
+    "wall_scope_caveat": "Includes source-cap/manifest admission correction, first collection-root bug, explicit recovery, orchestrator gaps, concurrent work, environment reconnect and artifact download. Not a provider-only latency estimate.",
+    "candidate_float64_hash_equal_first": true,
+    "candidate_float32_hash_equal_first": true,
+    "observations_hash_equal_first": true,
+    "complete_retained_package_bytes": 617220,
+    "complete_retained_package_sha256": "87901a0cd689d3deb7fb044517c9cb0b19c3834102b2321856e61339b0ab80e2",
+    "frozen_scientific_input_bundle_bytes_each": 277955,
+    "payload_bytes_are_transport_wire_bytes": false,
+    "actual_total_network_wire_bytes_measured": false,
+    "both_runtime_releases_retained": true
+  }
+}
