@@ -99,7 +99,7 @@ hepta_cognitive_write = false
         #[cfg(not(target_os = "linux"))]
         let sandbox = None;
         let arg0_paths = Arg0DispatchPaths {
-            codex_self_exe: Some(std::env::current_exe()?),
+            codex_self_exe: Some(codex_utils_cargo_bin::cargo_bin("codex")?),
             codex_linux_sandbox_exe: sandbox,
             ..Arg0DispatchPaths::default()
         };
@@ -166,6 +166,9 @@ hepta_cognitive_write = false
                     Some(InProcessServerEvent::ServerNotification(notification)) => {
                         if let ServerNotification::TurnCompleted(completed) = *notification {
                             assert_eq!(completed.thread_id, thread.to_string());
+                            if let Some(error) = &completed.turn.error {
+                                eprintln!("actual canonical turn failed: {error:?}");
+                            }
                             return Ok(completed.turn.id);
                         }
                     }

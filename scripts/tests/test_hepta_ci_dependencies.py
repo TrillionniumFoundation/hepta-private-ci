@@ -674,7 +674,13 @@ class RuntimeBinaryTests(unittest.TestCase):
         ]
         consumers = [
             (name, "codex-" + name, [])
-            for name in ("core", "app-server", "tui", "hepta-infer-worker-host")
+            for name in (
+                "core",
+                "app-server",
+                "tui",
+                "hepta-agentd",
+                "hepta-infer-worker-host",
+            )
         ]
         self.folders = {name: folder for folder, name, _ in owners + consumers}
         self.fixture.write(
@@ -844,6 +850,64 @@ class RuntimeBinaryTests(unittest.TestCase):
                     )
         self.assertEqual(len(set(digests)), 1)
         self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_only_builds_codex_and_binds_its_verified_artifact(self):
+        self.select("codex-hepta-agentd")
+        status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+        self.assertFalse(result["full_workspace"])
+        expected_build = [
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex",
+            "--message-format=json-render-diagnostics",
+        ]
+        self.assertEqual(
+            self.calls,
+            [
+                ["cargo", "metadata", "--no-deps", "--format-version=1", "--locked"],
+                expected_build,
+                ["just", "test", "--locked", "-p", "codex-hepta-agentd"],
+            ],
+        )
+        self.assertEqual(result["test_binary_builds"], [expected_build])
+        self.assertEqual(len(result["runtime_binary_artifacts"]), 1)
+        artifact = result["runtime_binary_artifacts"][0]
+        self.assertEqual(
+            (artifact["package"], artifact["target"]), ("codex-cli", "codex")
+        )
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_codex"], artifact["path"]
+        )
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_build_failure_prevents_the_selected_tests(self):
+        self.select("codex-hepta-agentd")
+        self.build_code = 79
+        status, result = self.dispatch()
+        self.assertEqual(status, 79)
+        self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+        self.assertEqual(
+            [command[:2] for command in self.calls],
+            [["cargo", "metadata"], ["cargo", "build"]],
+        )
+        self.assertNotIn("runtime_binary_artifacts", result)
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_empty_shards_do_not_prepare_or_execute_the_suite(self):
+        self.select("codex-hepta-agentd")
+        for shard in range(1, 4):
+            with self.subTest(shard=shard):
+                status, result = self.dispatch(shard=shard)
+                self.assertEqual((status, self.calls), (0, []))
+                self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+                self.assertEqual(result["execution_shard"]["packages"], [])
+                self.assertNotIn("test_binary_builds", result)
 
     def test_shared_consumers_build_each_target_once_without_owner_tests(self):
         plan = self.runtime.binary_plan(

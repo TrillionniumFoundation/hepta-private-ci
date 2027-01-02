@@ -8,7 +8,8 @@ from pathlib import Path
 
 # These edges are runtime calls, not Cargo dependencies. Keep them explicit:
 # core/tests/{common,suite}, app-server/tests/suite/v2, rmcp-client's remote
-# transport support, tui/tests/suite, and infer-worker-host's native test.
+# transport support, tui/tests/suite, agentd's canonical embedded App Server
+# fixture, and infer-worker-host's native test.
 REQUIREMENTS = {
     "codex-core": (
         "codex",
@@ -19,6 +20,7 @@ REQUIREMENTS = {
     "codex-app-server": ("codex", "codex-code-mode-host", "test_stdio_server"),
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
+    "codex-hepta-agentd": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
 }
 OWNERS = {
