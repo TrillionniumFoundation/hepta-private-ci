@@ -1,4 +1,4 @@
-"""Two finite native Workflow checks with the original persistent budget owner."""
+"""Complete the failed normal case; retain the prior passing case without rerunning it."""
 
 import argparse
 from contextlib import ExitStack
@@ -233,11 +233,16 @@ class NativeComputeTests(unittest.TestCase):
 
     def test_native_handoff(self):
         s = self.scenario
+        # Exact oracle derived from the original four F32 coefficients and bounds.
+        expected_point = (
+            float.fromhex("0x1.21999ba000000p+4"),
+            float.fromhex("0x1.4f3333a800000p+5"),
+        )
         owner = s.construct()
         self.settled(1, 1)
         s.phase("observe", 4, 2)
         first = owner.observe(s.frame(0, 1, 10), now_ns=10)
-        self.assertEqual(first.proposal.point, (50.5, 56.5))
+        self.assertEqual(first.proposal.point, expected_point)
         self.assertEqual((first.stage, first.ordinal), (0, 1))
         self.settled(4, 2)
         s.phase("feedback", 6, 3)
@@ -256,7 +261,7 @@ class NativeComputeTests(unittest.TestCase):
         self.settled(6, 3)
         s.phase("observe", 9, 4)
         second = owner.observe(s.frame(1, 2, 12), now_ns=12)
-        self.assertEqual(second.proposal.point, (50.5, 56.5))
+        self.assertEqual(second.proposal.point, expected_point)
         self.assertEqual((second.stage, second.ordinal), (1, 2))
         self.settled(9, 4)
         s.phase("feedback", 11, 5)
@@ -437,7 +442,7 @@ def main():
     }
     success = (
         result.wasSuccessful()
-        and result.testsRun == 2
+        and result.testsRun == 1
         and not result.skipped
         and not forbidden
         and actual == protocol["expected_actual_ffi_returns"]

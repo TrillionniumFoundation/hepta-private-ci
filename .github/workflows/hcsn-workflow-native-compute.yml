@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   first-native-compute:
-    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == 'f4b0be763390e7db7b066b75e85a13afbf5b29df' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == '703718b8808df99c9e36f888d806ea12d1e6aa20' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -41,7 +41,7 @@ jobs:
             "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/prepare_hosted.py" \
             --repo "$GITHUB_WORKSPACE/source" --expected-head "$SOURCE_SHA" \
             --output "$RUNNER_TEMP/native-compute-inputs"
-      - name: Execute only the two frozen native and compute cases once
+      - name: Recheck only the failed normal case once
         run: |
           "$RUNNER_TEMP/native-compute-python/bin/python" -B \
             "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/native_compute_v1/run.py" \
