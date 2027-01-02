@@ -1,6 +1,5 @@
 use super::*;
 use crate::LocalLeaseState;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use std::cell::Cell;
 use tempfile::TempDir;
@@ -26,8 +25,7 @@ impl ProductionAuthorityVerifier for Deny {
 
 async fn store(temp: &TempDir) -> CognitiveStore {
     let root = temp.path().join("fleet");
-    std::fs::create_dir_all(&root).unwrap();
-    let fleet = HeptaFleetRoot::parse(root.canonicalize().unwrap()).unwrap();
+    let fleet = crate::cognitive_test_support::fleet_root(&root);
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cde").unwrap();
     CognitiveStore::open(&fleet.layout().agent(&owner))
         .await

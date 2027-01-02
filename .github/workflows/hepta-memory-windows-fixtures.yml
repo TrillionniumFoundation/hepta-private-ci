@@ -1,0 +1,113 @@
+name: Hepta memory Windows fixtures
+
+on:
+  push:
+    branches: [fix/hepta-memory-windows-fixtures-a705-20270102]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-memory-windows-fixtures-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows-memory:
+    name: Exact-source Windows MSVC memory tests
+    runs-on: windows-latest
+    timeout-minutes: 90
+    environment:
+      name: bazel
+      deployment: false
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
+    steps:
+      - name: Checkout immutable source
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Bind source and workflow identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --
+          mkdir -p "$RUNNER_TEMP/bazel-execution-logs"
+          git --no-replace-objects rev-parse HEAD 'HEAD^{tree}' > "$RUNNER_TEMP/bazel-execution-logs/source-identity.txt"
+          printf 'workflow_sha=%s\nrun_id=%s\nrun_attempt=%s\n' "$GITHUB_WORKFLOW_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$RUNNER_TEMP/bazel-execution-logs/source-identity.txt"
+
+      - name: Prepare the existing Windows Bazel toolchain
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-pc-windows-msvc
+          cache-scope: bazel-test
+
+      - name: Execute the complete memory unit target on Windows
+        id: memory_tests
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            --windows-msvc-host-platform \
+            --remote-download-toplevel \
+            -- \
+            test \
+            --platforms=//:windows_x86_64_msvc \
+            --cache_test_results=no \
+            --build_event_json_file="$RUNNER_TEMP/hepta-memory-build-events.raw.json" \
+            --nobuild_event_json_file_path_conversion \
+            --flaky_test_attempts=1 \
+            --test_verbose_timeout_warnings \
+            --build_metadata=COMMIT_SHA="$EXPECTED_SHA" \
+            -- \
+            //codex-rs/hepta-memory:hepta-memory-unit-tests
+
+      - name: Publish credential-redacted build events
+        if: always() && steps.memory_tests.outcome != 'skipped'
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: pwsh
+        run: >-
+          python .github/scripts/sanitize_bazel_build_events.py
+          --input "$env:RUNNER_TEMP/hepta-memory-build-events.raw.json"
+          --output "$env:RUNNER_TEMP/bazel-execution-logs/build-events.json"
+          --manifest "$env:RUNNER_TEMP/bazel-execution-logs/build-events-redaction.json"
+
+      - name: Preserve original test logs and XML
+        if: always() && steps.memory_tests.outcome != 'skipped'
+        shell: pwsh
+        run: >-
+          python .github/scripts/capture_bazel_test_evidence.py
+          --build-outcome '${{ steps.memory_tests.outcome }}'
+          --prior-status '${{ job.status }}'
+
+      - name: Confirm source identity remained unchanged
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --
+
+      - name: Upload collected diagnostics
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-memory-windows-${{ github.sha }}
+          path: ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: error
+          retention-days: 14

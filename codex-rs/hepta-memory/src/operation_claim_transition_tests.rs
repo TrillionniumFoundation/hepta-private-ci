@@ -7,7 +7,6 @@ use crate::CognitiveStore;
 use crate::LocalLeaseOutboxError;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
@@ -179,9 +178,7 @@ async fn invoke_current(store: &CognitiveStore, case: &Case) -> Observation {
 
 async fn store(temp: &TempDir, name: &str) -> CognitiveStore {
     let root = temp.path().join(name);
-    std::fs::create_dir_all(&root).expect("fixture root");
-    let fleet =
-        HeptaFleetRoot::parse(root.canonicalize().expect("canonical fixture")).expect("fleet");
+    let fleet = crate::cognitive_test_support::fleet_root(&root);
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner");
     CognitiveStore::open(&fleet.layout().agent(&owner))
         .await

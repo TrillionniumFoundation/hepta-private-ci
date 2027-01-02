@@ -2642,8 +2642,7 @@ mod tests {
 
     async fn store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
-        std::fs::create_dir_all(&fleet_root).unwrap();
-        let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap()).unwrap();
+        let fleet = crate::cognitive_test_support::fleet_root(&fleet_root);
         CognitiveStore::open(&fleet.layout().agent(&agent_id(OWNER)))
             .await
             .unwrap()
@@ -3529,7 +3528,6 @@ mod tests {
 #[cfg(test)]
 mod takeover_regression_tests {
     use super::*;
-    use codex_hepta_paths::HeptaFleetRoot;
     use tempfile::TempDir;
 
     fn test_agent() -> AgentId {
@@ -3550,9 +3548,7 @@ mod takeover_regression_tests {
 
     async fn test_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet-takeover");
-        std::fs::create_dir_all(&fleet_root).expect("fleet root");
-        let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet"))
-            .expect("fleet");
+        let fleet = crate::cognitive_test_support::fleet_root(&fleet_root);
         CognitiveStore::open(&fleet.layout().agent(&test_agent()))
             .await
             .expect("store")

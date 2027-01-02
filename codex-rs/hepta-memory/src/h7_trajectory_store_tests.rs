@@ -1,4 +1,3 @@
-use std::fs;
 use std::time::Duration;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -65,9 +64,7 @@ async fn prepared() -> (
 ) {
     let temp = TempDir::new().expect("temp");
     let root = temp.path().join("fleet");
-    fs::create_dir_all(&root).expect("fleet root");
-    let root = root.canonicalize().expect("canonical fleet root");
-    let fleet = HeptaFleetRoot::parse(root).expect("fleet");
+    let fleet = crate::cognitive_test_support::fleet_root(&root);
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000971").expect("owner");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
@@ -109,9 +106,7 @@ async fn prepared_with_ttl(
 ) {
     let temp = TempDir::new().expect("temp");
     let root = temp.path().join("fleet");
-    fs::create_dir_all(&root).expect("fleet root");
-    let root = root.canonicalize().expect("canonical fleet root");
-    let fleet = HeptaFleetRoot::parse(root).expect("fleet");
+    let fleet = crate::cognitive_test_support::fleet_root(&root);
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000972").expect("owner");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await

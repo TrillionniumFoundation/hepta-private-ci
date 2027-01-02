@@ -3,7 +3,6 @@ use std::sync::Arc;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
@@ -36,9 +35,7 @@ impl ProductionAuthorityVerifier for FixtureVerifier {
 
 async fn store_at(root: &Path, owner_number: u8) -> CognitiveStore {
     let fleet_root = root.join("fleet");
-    std::fs::create_dir_all(&fleet_root).expect("fleet directory");
-    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet"))
-        .expect("fleet root");
+    let fleet = crate::cognitive_test_support::fleet_root(&fleet_root);
     let owner = AgentId::parse(format!(
         "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c{owner_number:02x}"
     ))

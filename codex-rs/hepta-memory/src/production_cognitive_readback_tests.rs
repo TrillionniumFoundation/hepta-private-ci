@@ -6,7 +6,6 @@ use crate::CognitiveScope;
 use crate::LedgerSourceKind;
 use crate::MemoryLifecycleState;
 use crate::MemoryVerification;
-use codex_hepta_paths::HeptaFleetRoot;
 use std::assert_eq;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
@@ -51,8 +50,7 @@ async fn open(
     generation: u64,
 ) -> Arc<ProductionDurableWriter> {
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir_all(&fleet_path).unwrap();
-    let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize().unwrap()).unwrap();
+    let fleet = crate::cognitive_test_support::fleet_root(&fleet_path);
     let store = CognitiveStore::open(&fleet.layout().agent(&owner()))
         .await
         .unwrap();

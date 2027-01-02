@@ -1,5 +1,4 @@
 use super::*;
-use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use std::cell::Cell;
 use tempfile::TempDir;
@@ -32,8 +31,7 @@ async fn fixture(
 ) -> (TempDir, ProductionDurableWriter, ProductionQueuedReceipt) {
     let temp = TempDir::new().unwrap();
     let root = temp.path().join("fleet");
-    std::fs::create_dir_all(&root).unwrap();
-    let fleet = HeptaFleetRoot::parse(root.canonicalize().unwrap()).unwrap();
+    let fleet = crate::cognitive_test_support::fleet_root(&root);
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cde").unwrap();
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
