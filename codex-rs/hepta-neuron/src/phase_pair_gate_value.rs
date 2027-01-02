@@ -188,3 +188,7 @@ impl PhasePairGateValueHeadV1 {
         Ok(value)
     }
 }
+
+#[cfg(test)]
+#[path = "phase_pair_gate_value_tests.rs"]
+mod tests;
