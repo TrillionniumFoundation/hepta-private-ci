@@ -1,6 +1,9 @@
-name: Hepta Neuron Cell and NDU identity (manual, read-only)
+name: Hepta Neuron Cell and NDU identity (focused, read-only)
 
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/hepta-neuron-cell-ndu-focused.yml]
   workflow_dispatch:
     inputs:
       source_sha:
@@ -24,10 +27,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_SHA: ${{ inputs.source_sha }}
-  BASE_SHA: ${{ inputs.base_sha }}
-  TESTED_SHA: ${{ inputs.source_sha }}
-  EXPECTED_WORKFLOW_SHA: ${{ inputs.workflow_sha }}
+  SOURCE_SHA: ${{ github.event_name == 'push' && 'ac39908cc18c1528bc5f0b4978985f01f1593f58' || inputs.source_sha }}
+  BASE_SHA: ${{ github.event_name == 'push' && '48bfa1eef76b2f5717d80290bd9580c688ab91e8' || inputs.base_sha }}
+  TESTED_SHA: ${{ github.event_name == 'push' && 'ac39908cc18c1528bc5f0b4978985f01f1593f58' || inputs.source_sha }}
+  EXPECTED_WORKFLOW_SHA: ${{ github.event_name == 'push' && github.sha || inputs.workflow_sha }}
   WORKFLOW_SHA: ${{ github.workflow_sha }}
   HEPTA_CI_LANE: source-head
   CARGO_NET_GIT_FETCH_WITH_CLI: "true"
@@ -47,7 +50,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Bind the manual request and reviewed workflow before checkout
+      - name: Bind the exact request and reviewed workflow before checkout
         id: request
         run: |
           set -euo pipefail
@@ -73,13 +76,21 @@ jobs:
           if values["EXPECTED_WORKFLOW_SHA"] != values["WORKFLOW_SHA"]:
               errors.append("workflow definition differs from the reviewed SHA")
           if values["WORKFLOW_SHA"] != values["GITHUB_SHA"]:
-              errors.append("manual dispatch ref and workflow definition differ")
-          if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
-              errors.append("manual dispatch is required")
+              errors.append("event ref and workflow definition differ")
+          event = os.environ.get("GITHUB_EVENT_NAME")
+          if event == "push":
+              if os.environ.get("GITHUB_REF") != "refs/heads/main":
+                  errors.append("push execution requires the main branch")
+              if values["SOURCE_SHA"] != "ac39908cc18c1528bc5f0b4978985f01f1593f58" or values["BASE_SHA"] != "48bfa1eef76b2f5717d80290bd9580c688ab91e8":
+                  errors.append("push execution differs from the reviewed source and base")
+          elif event != "workflow_dispatch":
+              errors.append("only manual dispatch or the narrowly filtered workflow push is supported")
           if os.environ.get("GITHUB_REPOSITORY") != "TrillionniumFoundation/hepta-private-ci":
               errors.append("repository identity differs")
           record = {
-              "schema": "hepta.neuron-cell-ndu-focused.request.v1",
+              "schema": "hepta.neuron-cell-ndu-focused.request.v2",
+              "event": event,
+              "ref": os.environ.get("GITHUB_REF"),
               "status": "rejected" if errors else "bound",
               "identities": {key: value[:64] for key, value in values.items()},
               "repository": os.environ.get("GITHUB_REPOSITORY"),
