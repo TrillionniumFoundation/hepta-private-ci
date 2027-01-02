@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.gaussian-source-fence.qualification.v1",
+  "base": "0b10cf70589530865d672874602627adaac27800",
+  "actual_command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib"
+  ],
+  "actual_nextest_run_id": "fbed177b-3be8-4da8-8e94-c9df37748a9e",
+  "passed": 573,
+  "skipped": 1,
+  "summary_seconds": 23.805,
+  "total_execution_seconds": 104.25235356099438,
+  "source_before_equals_after": true,
+  "native_receipt_sha256": "09180064e41e12a7dccd1b3032a0ef3165b53aa458b2521b54be2d7719924423",
+  "test_stderr_sha256": "d3aea1a53789fe24c455fd1a7591ab13a1b5c0fcdfe7beb79cb90d969984b8e7",
+  "new_boundary_tests": 7,
+  "new_worker_inferences": 0,
+  "new_training_steps": 0,
+  "production_adoptions": 0,
+  "features": "default library features only",
+  "fix_and_format": [
+    {
+      "label": "stage",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "codex-rs/hepta-neuron/src/cell_fence.rs",
+        "codex-rs/hepta-neuron/src/cell_gaussian_fence.rs",
+        "codex-rs/hepta-neuron/src/cell_gaussian_fence_transition_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_gaussian_parent_fence_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_gaussian_export.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs",
+        "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+        "codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-gaussian-fence-20270102/repo",
+      "returncode": 0,
+      "elapsed_seconds": 18.011159879999468
+    },
+    {
+      "label": "fix",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-gaussian-fence-20270102/repo/codex-rs",
+      "returncode": 0,
+      "elapsed_seconds": 78.54408843201236
+    },
+    {
+      "label": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-gaussian-fence-20270102/repo/codex-rs",
+      "returncode": 0,
+      "elapsed_seconds": 0.5273784289893229
+    },
+    {
+      "label": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-gaussian-fence-20270102/repo",
+      "returncode": 0,
+      "elapsed_seconds": 0.012429636000888422
+    }
+  ],
+  "fix_changed": [],
+  "tests_after_fix_or_format": false,
+  "qualification_limit": "Actual Rust owner/journal and existing library regressions on frozen candidate. New tests use original captured numerical frames; no native Gaussian worker or deployment qualification. Final formatted bytes are separately reviewed."
+}
