@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.pythia-fixed-cell-autoregressive.protocol.v1",
+  "declared_utc": "2027-01-02T16:17:18.028591+00:00",
+  "status": "frozen before full-model forward/generation for this cell",
+  "model": {
+    "attention": "eager",
+    "backbone_backward_calls": 0,
+    "base_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "device": "cpu",
+    "dtype": "float32",
+    "files": {
+      "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "maximum_file_bytes": 83886080,
+    "name": "EleutherAI/pythia-14m",
+    "parent_f32_head_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac"
+  },
+  "adapter": {
+    "file": "../reference/experiment/data_model_r17.py",
+    "sha256": "fa9d29d23d50963260dbd163030c19628e62bf7085c455bc6a7d1c73c7af42e4",
+    "method": "FrozenNativeModel._native_call, same-call head input capture, unchanged complete model"
+  },
+  "candidate": {
+    "source_protocol_sha256": "47a03ce2547473d98777fed25fa28b9a4105e3e9eaf83081c795647d6f0e874f",
+    "source_manifest_sha256": "bdf6e5b6f8ffc01ff256b0690f38be54372c68ab902e9411b5ea4c4a079ff937",
+    "selection": "exactly saved_f32 from one completed head candidate; no reconstruction/fit/quality selection",
+    "binding": "source result.saved_binding and saved_f32_storage.manifest_sha256; exact artifact bound in BOUND_INPUTS before first forward",
+    "application": "native Torch F32 last logits plus frozen NumPy F32 Gaussian residual; all 50304 classes"
+  },
+  "data": {
+    "file": "../input/FIT_OBSERVATIONS.npz",
+    "sha256": "6736c076f4118d962f46e909a4f07de3e4d257af6c2dbbec095d7cb662c0b7d7",
+    "prompt_tokens": 64,
+    "solution": [
+      380,
+      4498,
+      369,
+      4439,
+      347,
+      253,
+      10720,
+      285
+    ],
+    "retokenize_prompt": false,
+    "decode": "pinned Tokenizer.from_file, decode(skip_special_tokens=False); equality is on IDs"
+  },
+  "phases": [
+    {
+      "name": "teacher_forced",
+      "calls": 8,
+      "prefix": "prompt+requested_solution[:step]",
+      "residual": true
+    },
+    {
+      "name": "parent_greedy",
+      "calls": 8,
+      "prefix": "prompt+own actually selected prior tokens",
+      "residual": false
+    },
+    {
+      "name": "candidate_greedy",
+      "calls": 8,
+      "prefix": "prompt+own actually selected candidate prior tokens; never substitute solution",
+      "residual": true
+    }
+  ],
+  "runtime": {
+    "device": "cpu",
+    "dtype": "float32",
+    "attention": "eager",
+    "eval": true,
+    "gradients": false,
+    "torch_intra_threads": 2,
+    "torch_interop_threads": 1,
+    "float32_matmul_precision": "highest",
+    "attention_mask": "all ones",
+    "use_cache": false,
+    "selection": "np.argmax over all vocabulary; first index ties",
+    "sampling": false,
+    "eos_early_stop": false,
+    "fixed_steps": 8,
+    "max_wall_seconds": 450,
+    "full_model_calls": 24,
+    "backbone_calls": 24,
+    "head_module_calls": 24,
+    "head_module_rows": 1620,
+    "backbone_input_tokens": 1620,
+    "head_parameter_copies": 0,
+    "backward_calls": 0,
+    "network_in_runner": false,
+    "package_install_in_runner": false
+  },
+  "checks": {
+    "model_files": "original six pins before loading",
+    "state": "full state and backbone before/after byte hashes; do not install/restore head because no parameter writes permitted",
+    "hidden": "all 8 teacher prefixes compare old capture by exact bytes and max-abs/L2; 1e-5 diagnostic only, no censoring generation on finite mismatch",
+    "candidate_greedy": "all8 IDs and longest matching prefix; always continue from actual own tokens for8 steps, including after divergence",
+    "anchor_comparison_after_divergence": "only if actual prefix still equals fixed target prefix"
+  },
+  "evidence": "every forward actual prefix, hidden/native and appended full logits, token choice, margins/NLL, raw hashes, decoder, counters, cost, source/model/candidate identities and all failures",
+  "scope": "one requested exact sequence; no claim of general language quality, training, FBSDE numerical proof, historical weight identification or HIA execution",
+  "current_access": "desktop recovery only head; known exact HF snapshot absent; original R17 ran in a released Colab runtime, not an established live desktop model environment"
+}

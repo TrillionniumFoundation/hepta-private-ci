@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.pythia-ar.compact-source.v1",
+  "head_result_sha256": "efc7283fabdb0ab121cf1328c1a4c0c0f7a1f6a7ec790244d3f165b88406cd82",
+  "saved_f32_manifest_sha256": "6d5a7f1a2424390b0b002c9902c82815d6d3c0132706facb09d0f1561cb733e8",
+  "saved_binding": {
+    "denominator": "constant_one",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "parent_f32_raw_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "protocol": "47a03ce2547473d98777fed25fa28b9a4105e3e9eaf83081c795647d6f0e874f",
+    "source_manifest": "bdf6e5b6f8ffc01ff256b0690f38be54372c68ab902e9411b5ea4c4a079ff937"
+  },
+  "compact": {
+    "file": "input/COMPACT_OBSERVATIONS.npz",
+    "sha256": "b26caa1b051bcb2208ed63cf068a046a5a0efbea9c33500e632a5b8ea5090736",
+    "bytes": 4591,
+    "arrays": {
+      "prompt": {
+        "shape": [
+          64
+        ],
+        "dtype": "<i8",
+        "raw_sha256": "14ae3d16d63ea3ccc9b79230c2978efc0a2971c121afdc539aea7e900a40e627"
+      },
+      "solution": {
+        "shape": [
+          8
+        ],
+        "dtype": "<i8",
+        "raw_sha256": "7b0f23f755f6d84774e69c3018282a3fb19a3a540d6f714698d86199b5b5c0bc"
+      },
+      "target_hidden": {
+        "shape": [
+          8,
+          128
+        ],
+        "dtype": "<f4",
+        "raw_sha256": "2f3c72db4aee9d285b99756b1eb15445579c17a51ff98bb269d5a38af677a44e"
+      }
+    }
+  },
+  "source_inputs": {
+    "FIT_OBSERVATIONS.npz": "6736c076f4118d962f46e909a4f07de3e4d257af6c2dbbec095d7cb662c0b7d7",
+    "NULLSPACE.npz": "955a68cb1daf01d943cd6a62e0d59b7a86a2e4f1188d23fc2bf2bda6301547bb"
+  },
+  "transformation": "prompt/solution copied exactly; target_hidden F64 values exactly representable in F32 and cast, no selection/model evaluation",
+  "excluded": "unused nullspace basis, old fit/diagnostic panels, credentials"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.pythia-ar.public-runtime-plan.v1",
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "source_limit_bytes": 262144,
+  "source_visibility": "authenticated_account_runtime",
+  "network": "provider_default",
+  "private_inputs": false,
+  "source_constants": "this task generated fixed F32 candidate; hidden/tokens derived from pinned public Pythia and public WikiText; declared in COMPACT_PROVENANCE.json",
+  "model_base_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "model_files": [
+    {
+      "file": "config.json",
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 111,
+      "sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090"
+    },
+    {
+      "file": "model.safetensors",
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "bytes": 441,
+      "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    }
+  ],
+  "resources": {
+    "wall_seconds": 600,
+    "science_wall_seconds": 450,
+    "work_bytes": 1073741824,
+    "artifact_bytes": 33554432,
+    "model_download_timeout_seconds": 120,
+    "model_download_retries": 0,
+    "science_attempts": 1,
+    "full_model_calls": 24,
+    "backbone_parameter_writes": 0,
+    "package_installs": 0
+  },
+  "artifacts": [
+    "AR_COMPLETE_EVIDENCE.tar.gz",
+    "AR_EXECUTION.json",
+    "AR_STDOUT.log",
+    "AR_STDERR.log"
+  ],
+  "execution": "new source-only request, no private-input manifest; model downloads only before local offline FrozenNativeModel; existing pinned package versions required before model load",
+  "model_total_bytes": 30264046
+}
