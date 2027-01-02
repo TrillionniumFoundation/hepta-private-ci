@@ -497,7 +497,7 @@ forbidden = ["ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_
 
 [[protected_file]]
 path = "codex-rs/hepta-learning-artifacts/src/owner_service.rs"
-required = ["LearningArtifactOwnerHost::open", "LearningArtifactOwnerHost::open_with_required_current_head", "recover_current_registry", "current_registry_view", "recovery_required_operations"]
+required = ["LearningArtifactOwnerHost::open", "LearningArtifactOwnerHost::open_with_withdrawal_registry", "LearningArtifactOwnerHost::open_with_complete_provenance_and_withdrawal_registry", "config.required_current_head.clone()", "config.required_current_head.is_some()", "recover_current_registry", "current_registry_view", "recovery_required_operations"]
 forbidden = ["permit_all", "AllowVerifier", "AuthorityPosture::ALLOW_ALL"]
 
 [[protected_file]]
@@ -507,7 +507,7 @@ forbidden = ["permit_all", "AllowVerifier"]
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
-required = ["VerifiedCurrentRegistryViewV1", "CurrentCognitiveRegistry", ".with_current_at(current", ".with_current_at(current_after", ".revalidate_at(completed_at / 1_000_000)", "self.admission.validate_at(completed_at)?", "self.validate_source_window(completed_at / 1_000_000)?"]
+required = ["VerifiedCurrentRegistryViewV1", "CurrentCognitiveRegistry", ".with_current_at(current", ".with_current_at(\n                current_after,", ".revalidate_at(completed_at / 1_000_000)", "self.admission.validate_at(completed_at)?", "self.validate_source_window(completed_at / 1_000_000)?"]
 forbidden = ["Result<(File, RegistrySnapshotReceipt)", "candidate.with_current(file, receipt"]
 
 [[protected_file]]
