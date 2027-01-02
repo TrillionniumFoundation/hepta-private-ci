@@ -1,0 +1,183 @@
+{
+  "checks": [
+    {
+      "absolute_error": 0.0,
+      "name": "central/objective",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 1.8397036510061412e-19,
+      "name": "central/gradient",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 4.440892098500626e-16,
+      "name": "central/train/probabilities",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "central/train/correct",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 2.220446049250313e-16,
+      "name": "central/train/nll",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 4.440892098500626e-16,
+      "name": "central/test/probabilities",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "central/test/correct",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "central/test/nll",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "logical_shards/objective",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 1.2818921148362447e-19,
+      "name": "logical_shards/gradient",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 4.440892098500626e-16,
+      "name": "logical_shards/train/probabilities",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "logical_shards/train/correct",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "logical_shards/train/nll",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 3.3306690738754696e-16,
+      "name": "logical_shards/test/probabilities",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "logical_shards/test/correct",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 1.1102230246251565e-16,
+      "name": "logical_shards/test/nll",
+      "passed": true,
+      "tolerance": 1e-11
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "wire/input_bytes",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "wire/request_bytes",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "wire/reply_bytes",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "wire/raw_numeric_reply_bytes",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "wire/queries",
+      "passed": true,
+      "tolerance": 0
+    },
+    {
+      "absolute_error": 0.0,
+      "name": "wire/shard_evaluations",
+      "passed": true,
+      "tolerance": 0
+    }
+  ],
+  "new_fits": 0,
+  "passed": true,
+  "paths": {
+    "central": {
+      "gradient_frobenius": 3.390250926439005e-12,
+      "objective": 1.2544325371940943,
+      "saved_B_sha256": "e27b4f3728bcf8692ba3a16b215616a983def5a4d35299a33b0873d8f491aa59",
+      "test": {
+        "correct": 347,
+        "mean_nll": 0.9779673104821799,
+        "rows": 450
+      },
+      "train": {
+        "correct": 1037,
+        "mean_nll": 0.9592886704331252,
+        "rows": 1347
+      }
+    },
+    "logical_shards": {
+      "gradient_frobenius": 3.3902505699243838e-12,
+      "objective": 1.2544325371940943,
+      "saved_B_sha256": "1e8eede5e3592e49fb8bf38103b2e2bcc3d792b7cebb8b3fb0166384d12e31a3",
+      "test": {
+        "correct": 347,
+        "mean_nll": 0.9779673104821799,
+        "rows": 450
+      },
+      "train": {
+        "correct": 1037,
+        "mean_nll": 0.9592886704331252,
+        "rows": 1347
+      }
+    }
+  },
+  "result_sha256": "363d69ac476b0f7e77a0987e20a9036879fb9916e6cee5965334d895948cc056",
+  "scalar_arithmetic": "Python math.fsum/exp/log, no optimizer/core imports",
+  "schema": "hepta.logit-scalar-saved-and-wire-readback.v1",
+  "wire": {
+    "input_bytes": 120968,
+    "queries": 14,
+    "raw_numeric_reply_bytes": 728768,
+    "reply_bytes": 822032,
+    "request_bytes": 112520,
+    "shard_evaluations": 28,
+    "total_serialized_bytes": 1055520
+  },
+  "wire_scope": "actual persisted in-process serialization; physical network bytes not measured"
+}

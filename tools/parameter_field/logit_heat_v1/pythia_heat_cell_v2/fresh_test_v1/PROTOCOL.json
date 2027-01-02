@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.pythia-fresh-test.protocol.v1",
+  "declared_utc": "2027-01-02T16:37:55.585788+00:00",
+  "stage": "frozen before test corpus acquisition, roster creation, model loading or quality evaluation in this task",
+  "candidate": {
+    "saved_f32_manifest_sha256": "6d5a7f1a2424390b0b002c9902c82815d6d3c0132706facb09d0f1561cb733e8",
+    "head_result_sha256": "efc7283fabdb0ab121cf1328c1a4c0c0f7a1f6a7ec790244d3f165b88406cd82",
+    "selection": "fixed original first saved F32 cell, no width/margin/coefficient changes or new candidate"
+  },
+  "dataset": {
+    "name": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "split": "test",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "max_bytes": 8388608,
+    "parquet_text_column": "text",
+    "parser": "unchanged data_model_r17.articles; concatenate original top-level article row groups",
+    "tokenizer_json_sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+  },
+  "selection": {
+    "order": "original source article order, first 32 eligible distinct articles",
+    "eligible": "at least129 pinned-tokenizer tokens and no exact old article/prefix64/prefix128/tokens129 hash overlap; no duplicate selected article/prefix64",
+    "articles": 32,
+    "positions": [
+      63,
+      127
+    ],
+    "rows": 64,
+    "prefixes": "first128 token input; labels at64 and128",
+    "exclusions_sha256": "73da5938f3edad64577ff67ff1c89a8eb406a2ee856b50f5dfc1c1f21c529d08",
+    "on_insufficient": "fail with trace, do not adjust count or redraw",
+    "before_model": "persist roster/tokens129/selection hashes as immutable files before first model call",
+    "selection_uses_quality": false
+  },
+  "model": {
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "safetensors_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "forward": "unchanged original FrozenNativeModel.observe_articles, 4articles by128 tokens per batch, same-call hidden capture, parent weights immutable",
+    "device": "cpu",
+    "dtype": "float32",
+    "eager": true,
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "backbone_calls": 8,
+    "head_calls": 8,
+    "head_rows": 64,
+    "full_model_calls": 0,
+    "backbone_input_tokens": 4096,
+    "head_parameter_writes": 0,
+    "backward_calls": 0
+  },
+  "scoring": {
+    "vocabulary": 50304,
+    "parent": "actual native F32 head logits",
+    "candidate": "same native parent logits plus fixed savedF32 Gaussian residual in F32",
+    "probability_arithmetic": "F64 stable log-softmax of actual endpoints",
+    "metrics": [
+      "parent/candidate NLL and correct counts",
+      "paired row deltaNLL",
+      "parent to candidate KL",
+      "two-row-per-article mean deltaNLL",
+      "empirical worst-quarter article CVaR",
+      "argmax changes",
+      "exact endpoint deltaNLL=KL+direction diagnostic",
+      "actual endpoint magnitude and F32 computation cost"
+    ],
+    "gates": {
+      "mean_nll_change_at_most": 0,
+      "worst_quarter_article_cvar_at_most": 0,
+      "mean_kl_at_most": 0.01
+    },
+    "no_selection_after_scoring": true
+  },
+  "scope": "first current-edit evaluation on separate named test split, after fixed candidate; not proof corpus absent from parent pretraining or all past projects; first32 eligible is deterministic convenience panel, not whole-test perplexity or independent population inference",
+  "nonfresh_excluded": "old256 fit/old128 diagnostic and32protection/8edit anchor material; old quality failures remain part of report",
+  "execution_order": "after AR fixed24 attempt evidence is collected; fresh protocol not contingent on candidate quality and never tune after seeing this panel",
+  "scientific_runs": 0
+}
