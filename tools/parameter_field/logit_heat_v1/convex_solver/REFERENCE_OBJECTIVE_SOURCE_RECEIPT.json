@@ -1,0 +1,19 @@
+{
+  "package_version": "1.8.0",
+  "files": [
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py",
+      "sha256": "683755f12d707f3109e7207c60b27aec76e9a98433bb1b02617f972ccc03edb8"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sklearn/linear_model/_linear_loss.py",
+      "sha256": "004eb17c7eb14f80f3455b033ec4c4b04c4ff19e9a765986da953d246fa3154a"
+    }
+  ],
+  "read_findings": {
+    "_logistic.py": "l2_reg_strength = 1.0 / (C * sw_sum) for lbfgs",
+    "_linear_loss.py": "mean/sample-weight-normalized loss + l2_reg_strength * squared coefficient norm / 2"
+  },
+  "source_inspection_only": true,
+  "fits": 0
+}
