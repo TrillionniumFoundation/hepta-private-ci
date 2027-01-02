@@ -1,0 +1,85 @@
+{
+  "create_job": "1a2d488ee46-5600-3f29",
+  "initial_capture_job": "1a2d48abea2-5600-3f38",
+  "recovery_job": "1a2d48dc41c-5600-3f61",
+  "recovery_result": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/operator-recover-pilot-r1/RESULT.json",
+    "bytes": 6706,
+    "sha256": "7a51a45f91dcc2bbeb30295e4b2f6f0b96674de617925610dfd9e365fed5b108"
+  },
+  "source": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/cleanup_control032.py",
+    "bytes": 25935,
+    "sha256": "7de4d583bd94d2bd70aa466d2eee1998e0e0eb32aa1992713ca4780f75f7d211"
+  },
+  "control": {
+    "session": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/control",
+    "display_id": 1060,
+    "task_id": 1346,
+    "helper_pid": 23086,
+    "generation": "8cc246a6-84a0-45ae-880b-a9be2cad911c",
+    "host_started_monotonic": 70088.462197876,
+    "original_host_deadline": 70988.462197876,
+    "release_dispatched": false,
+    "resource_absence_not_yet_verified": true
+  },
+  "retained_attempt": {
+    "schema": "hepta.explicit-readonly-cleanup-client.v2",
+    "request_id": "041ddf5a-08f1-464a-84c1-980dfa2ab60a",
+    "generation": "a267aa8b-6379-4a5f-a24a-a63fdb6e71cd",
+    "journal_sha256": "04c6347fbd4125260fb81a18b3aca5f615bf63263025608d8734ab44f7c9644b",
+    "root_peer_authenticated": true,
+    "peer_pid": 16344,
+    "request_bytes_attempted": true,
+    "request_replayed": false,
+    "response": {
+      "schema": "hepta.retained-profile-cleanup-attempt.v1",
+      "request": {
+        "request_id": "041ddf5a-08f1-464a-84c1-980dfa2ab60a",
+        "generation": "a267aa8b-6379-4a5f-a24a-a63fdb6e71cd",
+        "task_id": "d67be830b9f74c21b53f85d96575b074",
+        "display_scope_sha256": "b8ecb698a09541e005c6d973987b013701c93838c61471bb3e0c7e3f20545d65",
+        "profile_target_sha256": "7e4186c71abbee9c0dbdb373c4a4196148cebecd1aa66eb423d476078b8337cd",
+        "started_elapsed_ms": 957311339,
+        "deadline_elapsed_ms": 957321339
+      },
+      "claimed": true,
+      "entered": true,
+      "finished": true,
+      "finished_elapsed_ms": 957311370,
+      "current_absence_verified": false,
+      "failure": "PHYSICAL_HISTORY_CANDIDATE_IDENTITY",
+      "interval": null,
+      "business_admission_restored": false,
+      "business_deadline_extended": false,
+      "old_failure_rewritten": false,
+      "request_replayed": false
+    },
+    "failure": null,
+    "independent_current_absence_still_required": true
+  },
+  "absence_checker": {
+    "schema": "hepta.explicit-readonly-current-absence.v2",
+    "request_id": "3733bca3-4931-434d-9652-c2f5655955a8",
+    "cleanup_known": false,
+    "error": "RECOVERY_BROKER_OR_CREATOR_STILL_VISIBLE"
+  },
+  "client_result": {
+    "schema": "hepta.explicit-readonly-checker-client.v2",
+    "request_id": "3733bca3-4931-434d-9652-c2f5655955a8",
+    "journal_sha256": "04c6347fbd4125260fb81a18b3aca5f615bf63263025608d8734ab44f7c9644b",
+    "exit_observed": true,
+    "exit_code": 70,
+    "stdout_eof": true,
+    "stdout_overflow": false,
+    "stdout_read_failed": false,
+    "stdout_sha256": "bf98b30b8f85fa5110941578836b4da0bde13370670115357493fec700fe7a80",
+    "current_absence_verified": false,
+    "journal_retired": false,
+    "error": "只读后台状态检查未完成"
+  },
+  "all_phone_inputs_on_display": 1060,
+  "physical_inputs": 0,
+  "target_app_inputs": 0,
+  "no_replay": true
+}

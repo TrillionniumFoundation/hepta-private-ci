@@ -1,0 +1,13 @@
+# Calculator032 原任务实际恢复结果
+
+最终 r3 源已由 root 和独立审阅者阅读。18项HOST检查、33次预期拒绝通过，四坐标及原control文件接线保留；所有手机操作均由root执行。
+
+实际 create job 1a2d488ee46-5600-3f29 成功，新恢复控制显示1060、task1346、generation8cc246a6-84a0-45ae-880b-a9be2cad911c。initial capture job1a2d48abea2-5600-3f38成功。root pilot job1a2d48dc41c-5600-3f61执行一次fresh capture→原恢复按钮→结果capture；未滚动，无物理屏或目标App输入。
+
+普通恢复明确失败。原root broker PID16344认证通过，retained请求claimed/entered/finished均true，在约31ms返回PHYSICAL_HISTORY_CANDIDATE_IDENTITY。随后原absence checker exit70，RECOVERY_BROKER_OR_CREATOR_STILL_VISIBLE；absence-proof和before-retire缺席，journal未退休。外层pilot exit0只代表该观察流程完成，不能解读为cleanup成功。
+
+原task d67be830b9f74c21b53f85d96575b074、once24409aac7e32bf053600e2f3b9d66246fbda6eaaee865c3ec1ef3c25273955fb与90秒租约未改变。不得重派普通恢复，亦不得重启目标或把原状态改为空闲。当前原broker/1059资源仍待严格定向回收；新恢复helper未派发release，其原900秒租约没有延长，缺席必须重新观察。
+
+实际失败表明：原OwnedPair parser在HOST夹具上通过，不覆盖retained cleanup的全部前置调用链。正在用实际032 JAR核对这条前置链，并确认虚拟显示的销毁模式，避免任何将目标任务迁到物理屏的回收操作。当前不能安装后继APK、执行NPU数值或启动下一个App。
+
+这里发布源码、资格摘要和三份实际原恢复文件；全量census、AX及原始会话保留在原HOST目录，独立不可变归档正在整理。没有将HOST夹具或界面点击成功计作手机业务成功。

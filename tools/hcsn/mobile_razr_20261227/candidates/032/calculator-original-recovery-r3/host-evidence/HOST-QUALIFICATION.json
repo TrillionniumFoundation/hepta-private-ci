@@ -1,0 +1,136 @@
+{
+  "adaptation_diff": {
+    "bytes": 5031,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/ADAPTATION-DIFF.diff",
+    "sha256": "b5e05594fee8e305cef6a1a65e9789d41f44653a688749a5a7f300245cd1a5ff"
+  },
+  "check_count": 18,
+  "checks": [
+    "frozen admission transport release functions unchanged",
+    "Phone command wire lock installed implementations unchanged",
+    "original source hash stays fixed",
+    "new UI domain has no Open no model and its own clock",
+    "original context exact before recover",
+    "recovery bookkeeping never changes original intent scope lease outer identity",
+    "original state bytes never changed",
+    "actual pending original journal is not relabeled idle",
+    "actual complete ps has exactly original retained three",
+    "only exact ordinary recovery control accepted",
+    "new wrapper supplies original create raw-control filename with identical bytes",
+    "original observation control file reference is preserved",
+    "all four reviewed coordinates survive CLI",
+    "actual original four-integer guard reproduces missing-coordinate failure",
+    "actual scroll prepares only exact owned display swipe",
+    "actual scroll retains original final 1.5 second input gate",
+    "actual scroll consumes exactly one reviewed inspection before wire",
+    "new session remains absent throughout HOST qualification"
+  ],
+  "coordinate_fixture_stops_before_transport": true,
+  "coordinate_fixture_uses_mocked_owner_reads": true,
+  "device_mutations": 0,
+  "expected_refusal_count": 33,
+  "expected_refusals": [
+    "new UI rejects explicit_readonly_attempt",
+    "new UI rejects start_attempted",
+    "new UI rejects cleanup_original_task",
+    "new UI rejects cleanup_original_generation",
+    "new UI rejects wireless_endpoint",
+    "new UI rejects phone_boot",
+    "new UI rejects hardware_serial",
+    "new UI rejects readonly_controls",
+    "foreign marker",
+    "different task",
+    "different once",
+    "running other controller",
+    "already cleaned",
+    "foreign worker pid",
+    "foreign uid",
+    "foreign ppid",
+    "changed full command",
+    "unknown internal worker remains blocked",
+    "UI forbids Start",
+    "UI forbids 停止",
+    "UI forbids 后台打开一次",
+    "UI forbids 选择应用",
+    "UI forbids 清理上一次通用任务",
+    "Start flag forbidden",
+    "recovery once already armed",
+    "new Open prepare unavailable",
+    "new Open recheck unavailable",
+    "new Open arm unavailable",
+    "new Open mark_dispatch unavailable",
+    "new Open mark_ack unavailable",
+    "original scroll rejects physical display",
+    "original scroll rejects outside viewport",
+    "original scroll rejects direction mismatch"
+  ],
+  "original_state": {
+    "bytes": 34263,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/sessions/readonly032-calculator-r1/STATE.json",
+    "sha256": "ec3440f26973b95af93bebc7b364c4e3e34518b511ff3805f87047bad264d1d5"
+  },
+  "passed": true,
+  "phone_calls": 0,
+  "phone_qualification": false,
+  "preservation": {
+    "base_source": {
+      "bytes": 438214,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/runtime-base-r1/controller/ordinary_task_driver032_functional.py",
+      "sha256": "7b3c3492db0511e944f1040745c71e294a091797abb6877905fdd485ee5b7f51"
+    },
+    "create_delta": [
+      [
+        "def create(phone, state, out, session, dex):",
+        "def create_cleanup_control(phone, state, out, session, dex):"
+      ],
+      [
+        "    require_idle(before_app)",
+        "    cleanup_original_pending(before_app, state)"
+      ],
+      [
+        "    _, processes = phone.command(['ps', '-A', '-o', 'PID,ARGS'], 'before-helper-processes')\n    need(not any(name in processes.decode() for name in BUSY), 'model/broker/display helper currently active')\n    precreate_busy_domain_census(phone, state, out, before)",
+        "    cleanup_original_busy_census(phone, state, out, before)"
+      ],
+      [
+        "state['idle_subject_at_create']",
+        "state['other_control_record_at_create']"
+      ],
+      [
+        "    require_idle(app)",
+        "    cleanup_original_pending(app, state)"
+      ],
+      [
+        "    state['status'] = 'AWAITING_ORDINARY_UI_CONFIG_OR_START'",
+        "    state['status'] = 'ORIGINAL_RECOVERY_UI_READY'"
+      ]
+    ],
+    "only_classifier_admission_delta": "fresh complete census may retain only exact old Calculator owner chain",
+    "original_classifiers_retained": true,
+    "scroll_idle_predicates": 3
+  },
+  "recovery_dispatched": false,
+  "schema": "hepta.calculator032.original-owner-cleanup-control.v1.host-qualification",
+  "source": {
+    "bytes": 25935,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-cleanup-d67-r1/source-r3/cleanup_control032.py",
+    "sha256": "7de4d583bd94d2bd70aa466d2eee1998e0e0eb32aa1992713ca4780f75f7d211"
+  },
+  "source_functions": {
+    "complete_process_census": {
+      "bytes": 14301,
+      "sha256": "ebccd1d2aa538a438e2fa9fcb7b6851ebfc9fabe84b08250d31a73fc5eaf386f"
+    },
+    "create": {
+      "bytes": 5690,
+      "sha256": "78a2ccd99d47a7e79b7cafba3588f5ba65892ffab3d3f8923882473e6084ff9e"
+    },
+    "require_main_workers": {
+      "bytes": 380,
+      "sha256": "16b7529c6df4b8b775b18e26c0c83025ae870d59a98f09a43736788487375b31"
+    },
+    "scroll_main": {
+      "bytes": 4738,
+      "sha256": "13945cccf4d84916c4cfb97d0abcaaf3d133fa26a293a28ed6a85181aa43f3b4"
+    }
+  }
+}
