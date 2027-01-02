@@ -1,0 +1,1210 @@
+{
+  "cases": [
+    {
+      "name": "same_marginal_absorption_and_mean_cost_different_joint_NDU",
+      "pass": true,
+      "result": {
+        "NDU_A_bounds": [
+          {
+            "denominator": "1000000000000000000000000",
+            "numerator": "-802775637731994646559611"
+          },
+          {
+            "denominator": "100000000000000000000000",
+            "numerator": "-80277563773199464655961"
+          }
+        ],
+        "NDU_B_bounds": [
+          {
+            "denominator": "1000000000000000000000000",
+            "numerator": "-118033988749894848204587"
+          },
+          {
+            "denominator": "500000000000000000000000",
+            "numerator": "-59016994374947424102293"
+          }
+        ],
+        "environment_A": {
+          "first_and_second_moment_residuals_zero": true,
+          "fundamental": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "kernel": {
+            "B": [
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "K": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "L": [
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "-3"
+                }
+              ]
+            ],
+            "P": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "c": [
+              {
+                "denominator": "1",
+                "numerator": "-1"
+              }
+            ],
+            "d": [
+              {
+                "denominator": "4",
+                "numerator": "5"
+              }
+            ]
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "second": {
+            "denominator": "4",
+            "numerator": "9"
+          },
+          "state_means": [
+            {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          ],
+          "state_seconds": [
+            {
+              "denominator": "4",
+              "numerator": "9"
+            }
+          ],
+          "variance": {
+            "denominator": "4",
+            "numerator": "9"
+          }
+        },
+        "environment_B": {
+          "first_and_second_moment_residuals_zero": true,
+          "fundamental": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "kernel": {
+            "B": [
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "K": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "L": [
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "-3"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                }
+              ]
+            ],
+            "P": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "c": [
+              {
+                "denominator": "1",
+                "numerator": "-1"
+              }
+            ],
+            "d": [
+              {
+                "denominator": "4",
+                "numerator": "5"
+              }
+            ]
+          },
+          "mean": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "second": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "state_means": [
+            {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          ],
+          "state_seconds": [
+            {
+              "denominator": "4",
+              "numerator": "1"
+            }
+          ],
+          "variance": {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        },
+        "interpretation": "two different environment laws, not an achieved weight-edit gain"
+      }
+    },
+    {
+      "name": "cyclic_reset_against_independent_geometric_formula",
+      "pass": true,
+      "result": {
+        "first_and_second_moment_residuals_zero": true,
+        "fundamental": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "2"
+            }
+          ]
+        ],
+        "kernel": {
+          "B": [
+            [
+              {
+                "denominator": "4",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "K": [
+            [
+              {
+                "denominator": "8",
+                "numerator": "-1"
+              }
+            ]
+          ],
+          "L": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ]
+          ],
+          "P": [
+            [
+              {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "c": [
+            {
+              "denominator": "8",
+              "numerator": "-1"
+            }
+          ],
+          "d": [
+            {
+              "denominator": "32",
+              "numerator": "1"
+            }
+          ]
+        },
+        "mean": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "27"
+        },
+        "state_means": [
+          {
+            "denominator": "4",
+            "numerator": "3"
+          }
+        ],
+        "state_seconds": [
+          {
+            "denominator": "16",
+            "numerator": "27"
+          }
+        ],
+        "variance": {
+          "denominator": "8",
+          "numerator": "9"
+        }
+      }
+    },
+    {
+      "name": "DAG_all_complete_paths",
+      "pass": true,
+      "result": {
+        "enumerated_terminal_paths": 4,
+        "moments": {
+          "first_and_second_moment_residuals_zero": true,
+          "fundamental": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "kernel": {
+            "B": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "3"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "K": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "8",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "16",
+                  "numerator": "-1"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "L": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "16",
+                  "numerator": "-3"
+                },
+                {
+                  "denominator": "16",
+                  "numerator": "-1"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                }
+              ]
+            ],
+            "P": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "c": [
+              {
+                "denominator": "16",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "-1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "-1"
+              }
+            ],
+            "d": [
+              {
+                "denominator": "128",
+                "numerator": "5"
+              },
+              {
+                "denominator": "16",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "1"
+              }
+            ]
+          },
+          "mean": {
+            "denominator": "16",
+            "numerator": "9"
+          },
+          "second": {
+            "denominator": "128",
+            "numerator": "353"
+          },
+          "state_means": [
+            {
+              "denominator": "16",
+              "numerator": "9"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          ],
+          "state_seconds": [
+            {
+              "denominator": "128",
+              "numerator": "353"
+            },
+            {
+              "denominator": "16",
+              "numerator": "43"
+            },
+            {
+              "denominator": "4",
+              "numerator": "9"
+            }
+          ],
+          "variance": {
+            "denominator": "256",
+            "numerator": "625"
+          }
+        }
+      }
+    },
+    {
+      "name": "mixed_initial_state_includes_between_state_variance",
+      "pass": true,
+      "result": {
+        "enumerated_terminal_paths": 4,
+        "moments": {
+          "first_and_second_moment_residuals_zero": true,
+          "fundamental": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "kernel": {
+            "B": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "3"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "K": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "8",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "16",
+                  "numerator": "-1"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "L": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "16",
+                  "numerator": "-3"
+                },
+                {
+                  "denominator": "16",
+                  "numerator": "-1"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                }
+              ]
+            ],
+            "P": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "c": [
+              {
+                "denominator": "16",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "-1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "-1"
+              }
+            ],
+            "d": [
+              {
+                "denominator": "128",
+                "numerator": "5"
+              },
+              {
+                "denominator": "16",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "1"
+              }
+            ]
+          },
+          "mean": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "second": {
+            "denominator": "32",
+            "numerator": "79"
+          },
+          "state_means": [
+            {
+              "denominator": "16",
+              "numerator": "9"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          ],
+          "state_seconds": [
+            {
+              "denominator": "128",
+              "numerator": "353"
+            },
+            {
+              "denominator": "16",
+              "numerator": "43"
+            },
+            {
+              "denominator": "4",
+              "numerator": "9"
+            }
+          ],
+          "variance": {
+            "denominator": "32",
+            "numerator": "71"
+          }
+        }
+      }
+    },
+    {
+      "name": "terminal_revaluation_same_transition_kernel",
+      "pass": true,
+      "result": {
+        "moments": {
+          "first_and_second_moment_residuals_zero": true,
+          "fundamental": [
+            [
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              }
+            ],
+            [
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "0"
+              },
+              {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            ]
+          ],
+          "kernel": {
+            "B": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "3"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ]
+            ],
+            "K": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "8",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "16",
+                  "numerator": "-1"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "L": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "16",
+                  "numerator": "-3"
+                },
+                {
+                  "denominator": "16",
+                  "numerator": "-1"
+                }
+              ],
+              [
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                },
+                {
+                  "denominator": "4",
+                  "numerator": "-1"
+                }
+              ]
+            ],
+            "P": [
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ],
+              [
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                {
+                  "denominator": "1",
+                  "numerator": "0"
+                }
+              ]
+            ],
+            "c": [
+              {
+                "denominator": "16",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "-1"
+              },
+              {
+                "denominator": "2",
+                "numerator": "-1"
+              }
+            ],
+            "d": [
+              {
+                "denominator": "128",
+                "numerator": "5"
+              },
+              {
+                "denominator": "16",
+                "numerator": "1"
+              },
+              {
+                "denominator": "4",
+                "numerator": "1"
+              }
+            ]
+          },
+          "mean": {
+            "denominator": "4",
+            "numerator": "3"
+          },
+          "second": {
+            "denominator": "128",
+            "numerator": "137"
+          },
+          "state_means": [
+            {
+              "denominator": "4",
+              "numerator": "3"
+            },
+            {
+              "denominator": "24",
+              "numerator": "23"
+            },
+            {
+              "denominator": "12",
+              "numerator": "5"
+            }
+          ],
+          "state_seconds": [
+            {
+              "denominator": "128",
+              "numerator": "137"
+            },
+            {
+              "denominator": "144",
+              "numerator": "169"
+            },
+            {
+              "denominator": "72",
+              "numerator": "37"
+            }
+          ],
+          "variance": {
+            "denominator": "128",
+            "numerator": "65"
+          }
+        },
+        "path_count": 4
+      }
+    },
+    {
+      "name": "nonabsorbing_reset_rejected",
+      "pass": true,
+      "result": {
+        "reason": "SINGULAR_NOT_PROPER"
+      }
+    },
+    {
+      "name": "inexact_float_probability_rejected",
+      "pass": true,
+      "result": {
+        "reason": "EXACT_FRACTION_REQUIRED"
+      }
+    },
+    {
+      "name": "unnormalized_probability_rejected",
+      "pass": true,
+      "result": {
+        "reason": "EXACT_ROW_PROBABILITY"
+      }
+    },
+    {
+      "name": "boolean_state_index_rejected",
+      "pass": true,
+      "result": {
+        "reason": "EVENT_TARGET"
+      }
+    },
+    {
+      "name": "negative_probability_rejected",
+      "pass": true,
+      "result": {
+        "reason": "POSITIVE_EVENT_PROBABILITY"
+      }
+    },
+    {
+      "name": "state_size_bound_rejected",
+      "pass": true,
+      "result": {
+        "reason": "STATE_BOUND"
+      }
+    },
+    {
+      "name": "outward_NDU_intervals_and_zero_risk_limit",
+      "pass": true,
+      "result": {
+        "sqrt_cases": 6
+      }
+    }
+  ],
+  "counts": {
+    "HIA_calls": 0,
+    "RNG_calls": 0,
+    "enumerated_terminal_paths": 12,
+    "evaluate_attempts": 12,
+    "evaluate_returns": 6,
+    "expected_rejections": 6,
+    "gradient_calls": 0,
+    "model_calls": 0,
+    "new_checkpoint_or_financial_labels": 0
+  },
+  "pass": true,
+  "production_adoptions": 0,
+  "real_trading_quality_evaluated": false,
+  "schema": "hepta.joint-markov-moment.actual-checks.v1",
+  "scope": "bounded independent fixed-policy mathematics checks",
+  "source": {
+    "METHOD_ZH.md": {
+      "bytes": 6732,
+      "sha256": "83fe0956aa0e5fa992d99a99028e48913a22e70b61ac11954733e175416cfc14"
+    },
+    "joint_moments.py": {
+      "bytes": 7338,
+      "sha256": "2a73aa783355ece2ad13dd8658384b4fbfd8a1a6a1a90c200747e2c265499a3c"
+    },
+    "run_checks.py": {
+      "bytes": 7385,
+      "sha256": "45d749f303265aba1bfcfa50e312991aa5557afeaf73087f1e2f8549407fe03b"
+    }
+  },
+  "wall_prefix_seconds": 0.014137589998426847
+}

@@ -1,0 +1,132 @@
+--- v1/source/qualification_common.py
++++ v2/source/qualification_common.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ 
+ TASKS = Path("/home/qian-qi/HeptaRuntimeTasks")
+-ROOT = TASKS / "wsp-original379-real3-owner-bd719729-v1"
++ROOT = TASKS / "wsp-original379-real3-owner-bd719729-v2"
+ COMPILER = TASKS / "wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f"
+ PYTHON = "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python"
+ COMMIT = "329f2fa161091262ae6f24bff91256a66047e4f5"
+@@ -291,7 +291,7 @@
+         self.runner_custody=None
+         self.parameter_service=None;self.parameter_service_closed=False;self.parameter_clone=None
+         self.parameter_before=None;self.parameter_leases={};self.guard_lease=None
+-        self.guard_slot="original379-real3-bd719729-v1/private-guard"
++        self.guard_slot="original379-real3-bd719729-v2/private-guard"
+         self.owners=[];self.owner_states=[];self.acquired=[];self.release_blocked=False
+         self.lease_custody=None
+         self.parameter_counts={"constructor_attempts":0,"constructor_completed":0}
+--- v1/source/qualification_phase.py
++++ v2/source/qualification_phase.py
+@@ -62,7 +62,7 @@
+     clone_saved_store(b)
+     b.make_service()
+     from hia_agent_native_qualification import Session
+-    session=Session(StrictRecordedClient(b),prefix="original379-real3-bd719729-v1/fresh-context")
++    session=Session(StrictRecordedClient(b),prefix="original379-real3-bd719729-v2/fresh-context")
+     cost={"schema":"hepta.hia.agent.cost-policy.v1","external_costs":{
+       "model_tokens":None,"model_wall_ns":None,"discovery_wall_ns":None},
+       "external_costs_complete":False,"expected_invocations":"9"}
+--- v1/source/real_owner_controller.py
++++ v2/source/real_owner_controller.py
+@@ -22,7 +22,9 @@
+     try:
+         b.lease_counts["acquire_attempts"]+=1
+         lease=service.acquire_slot(slot)
+-        b.acquired.append({"service":service,"label":label,"lease":lease,"released":False})
++        b.acquired.append({"service":service,"label":label,"lease":lease,"released":False,
++                           "release_attempted":False,"release_api_entered":False,
++                           "release_unknown":False,"release_state":"NOT_ATTEMPTED"})
+         b.lease_counts["acquire_completed"]+=1
+         if label=="guard":b.guard_lease=lease
+         else:b.parameter_leases[label]=lease
+@@ -73,27 +75,53 @@
+ 
+ def release_if_safe(b):
+     need(sys.getprofile() is None,"RELEASE_WITHOUT_TARGET_PROFILE")
+-    known=(not b.unknown and not b.active_frames and
++    known=(not b.release_blocked and not b.unknown and not b.active_frames and
++           not any(r.get("release_attempted",False) and not r["released"] for r in b.acquired) and
+            (b.lease_custody is None or b.lease_custody.quiescent()) and
+            all(x["state"] in ("READY","RESTORED") for x in b.owner_states))
+     if not known:
+         b.release_blocked=True
+-        b.write_json("RECOVERY_REQUIRED.private.json",{
+-          "schema":"hepta.original379-real3.recovery-required.v1",
+-          "owners":b.owner_states,"leases":[{k:v for k,v in r.items() if k!="service"} for r in b.acquired],
+-          "native_custody":b.lease_custody.summary() if b.lease_custody else None,
+-          "automatic_retry":False,"release_not_claimed":True,
+-          "unknown_effects_not_repaired_by_host_byte_copy":True})
++        if not getattr(b,"recovery_record_attempted",False):
++            b.recovery_record_attempted=True
++            b.write_json("RECOVERY_REQUIRED.private.json",{
++              "schema":"hepta.original379-real3.recovery-required.v1",
++              "release_state":"UNKNOWN_OR_BLOCKED",
++              "owners":b.owner_states,
++              "leases":[{k:v for k,v in r.items() if k!="service"} for r in b.acquired],
++              "native_custody":b.lease_custody.summary() if b.lease_custody else None,
++              "automatic_retry":False,"release_not_claimed":True,
++              "release_attempts_never_replayed":True,
++              "unknown_effects_not_repaired_by_host_byte_copy":True})
++            b.recovery_record_written=True
+         return False
+     for item in reversed(b.acquired):
+         if item["released"]:continue
+-        b.due(2);b.lease_counts["release_attempts"]+=1
+-        b.record({"event":"LEASE_RELEASE_INTENT","label":item["label"],"lease":item["lease"]})
++        if item.get("release_attempted",False):
++            item["release_unknown"]=True;b.release_blocked=True
++            return False
++        b.due(2)
+         previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)
+         try:
+-            result=item["service"].release_slot(item["lease"])
+-            item["released"]=result.get("released") is True
+-            b.lease_counts["release_completed"]+=int(item["released"])
++            # Register before the durable intent and API entry. Even a failed
++            # intent write is not retried by the worker's second finally.
++            item["release_attempted"]=True
++            item["release_state"]="ATTEMPT_REGISTERED"
++            try:
++                b.record({"event":"LEASE_RELEASE_INTENT","label":item["label"],
++                          "lease":item["lease"],"attempt_registered":True,
++                          "automatic_retry":False})
++                item["release_api_entered"]=True
++                b.lease_counts["release_attempts"]+=1
++                result=item["service"].release_slot(item["lease"])
++                item["released"]=(type(result) is dict and result.get("released") is True)
++                item["release_unknown"]=not item["released"]
++                item["release_state"]="RELEASED" if item["released"] else "UNKNOWN"
++                b.release_blocked=b.release_blocked or item["release_unknown"]
++                b.lease_counts["release_completed"]+=int(item["released"])
++            except BaseException:
++                item["release_unknown"]=True;item["release_state"]="UNKNOWN"
++                b.release_blocked=True
++                raise
+         finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)
+         b.record({"event":"LEASE_RELEASE_RETURN","label":item["label"],"result":result})
+         need(item["released"],"ACTUAL_LEASE_RELEASE")
+@@ -119,8 +147,8 @@
+     state.update(state="READY",original_head=head,original_active_sha256=sha(plan.current))
+     b.write_json(prefix+"/INITIAL_HEAD.private.json",head)
+     policy=backend.put(issuer.policy_bytes(),"real3-engineering-rejection",{"plan":plan.binding})
+-    stage_key="original379-real3-bd719729-v1/"+name+"/stage"
+-    decision_key="original379-real3-bd719729-v1/"+name+"/always-restore"
++    stage_key="original379-real3-bd719729-v2/"+name+"/stage"
++    decision_key="original379-real3-bd719729-v2/"+name+"/always-restore"
+     need(not owner.db.execute("SELECT 1 FROM operations WHERE request_key IN (?,?)",
+                               (stage_key,decision_key)).fetchall(),"FRESH_KEYS_NO_REPLAY")
+     staged=None;decision=None;post=None;guard=None;failure=None;restoration_error=None
+--- v1/source/run_supervisor.py
++++ v2/source/run_supervisor.py
+@@ -74,7 +74,7 @@
+     need(admission["scientific_execution_admitted"] is True and admission["production_adoption_admitted"] is False,
+          "ROOT_EXPLICIT_ONCE_SCIENCE_GATE")
+     source_root=canonical(config["source_root"])
+-    need(str(source_root)=="/home/qian-qi/HeptaRuntimeTasks/wsp-original379-real3-owner-bd719729-v1"
++    need(str(source_root)=="/home/qian-qi/HeptaRuntimeTasks/wsp-original379-real3-owner-bd719729-v2"
+          and config["run_root"]==str(source_root)+".qualification_once","FIXED_NDU_NAMESPACES")
+     sf=config["source_freeze"];freeze=json.loads(pinned(sf["path"],sf["sha256"],sf["bytes"]))
+     need(freeze["schema"]=="hepta.original379-real3.source-freeze.v1"

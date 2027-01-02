@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.original379-real3.release-revision.v2",
+  "revision": 2,
+  "source_only": true,
+  "scientific_execution_admitted": false,
+  "prior_source_tree": "0c04840b2f279316d9ed408872be2bccf56847d9",
+  "prior_complete_delivery_tree": "ed828d6d4a7633cab9d29eb09327b17e2f761b17",
+  "prior_source_freeze_sha256": "c0e35fe28813df3b49c0b10b22494dd698e8daa93d2f903824228cc8a2d2edb7",
+  "prior_library_id": "libfile_fde3_f-dc7c2c7ccf808191b84382cb7a4d83f2_8da960a3c0b48191a74898256d846263",
+  "prior_root_report": {
+    "source_stage_job": "1a2d68e46ed-2493-1f3c",
+    "exit_code": 0,
+    "receipt_bytes": 1148,
+    "receipt_sha256": "ef60288bab0f13fdcd67834a28d150a0eaf40f06a0e1cc00df8416364b0e68d4",
+    "metadata_calls": 0,
+    "input_stage_calls": 0,
+    "scientific_calls": 0,
+    "provenance": "Parent message; not a new remote read by this author"
+  },
+  "corrected_issue": "release_if_safe was called from two finally scopes; a failed or malformed first release must not cause a repeat.",
+  "release_registration_before_API": true,
+  "durable_intent_before_API": true,
+  "exceptions_or_malformed_returns": "UNKNOWN / RECOVERY_REQUIRED; no repeat release",
+  "new_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-real3-owner-bd719729-v2",
+  "identity_replacements": [
+    [
+      "wsp-original379-real3-owner-bd719729-v1",
+      "wsp-original379-real3-owner-bd719729-v2"
+    ],
+    [
+      "original379-real3-bd719729-v1/",
+      "original379-real3-bd719729-v2/"
+    ],
+    [
+      "wsp-bd719729-original379-real3-metadata-v1",
+      "wsp-bd719729-original379-real3-metadata-v2"
+    ],
+    [
+      "wsp-bd719729-original379-real3-qualification-v1",
+      "wsp-bd719729-original379-real3-qualification-v2"
+    ]
+  ],
+  "science_changes": [],
+  "input_byte_changes": [],
+  "budget_changes": [],
+  "only_semantic_Python_change": "source/real_owner_controller.py: acquire record and release_if_safe",
+  "all_other_Python_change_rule": "Only exact declared namespace replacements; 23 Python files byte-identical; 3 other Python files identity-only.",
+  "root_only_dispatch": true
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.train30.saved-counterfactual-result-structure.v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "2ba88780bc43ec8d7e2636b5020178366939ea99",
+    "bytes": 24970,
+    "sha256": "1d6fc80f1351ea7306fb45d02ae5b2f63c40e2725f6bcf7099cf2228cdc76a55"
+  },
+  "observation_scope": "JSON structure and exact string equality only; no Fraction/LP/model/score execution",
+  "upper_identical_as_saved": true,
+  "upper_and_lower_same_as_saved": [
+    true,
+    true
+  ],
+  "support_identical_after_variant_index_removed": true,
+  "statuses": [
+    "EXACT_LP_OPTIMUM_VERIFIED",
+    "EXACT_LP_OPTIMUM_VERIFIED"
+  ],
+  "negative_original_indices": [
+    [
+      157,
+      158,
+      215,
+      216
+    ],
+    [
+      157,
+      158,
+      215,
+      216
+    ]
+  ],
+  "sparse_support": [
+    {
+      "name": "a_nonnegative_1",
+      "origin": {
+        "coordinate": 1,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 1,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "a_nonnegative_2",
+      "origin": {
+        "coordinate": 2,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 2,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "a_nonnegative_3",
+      "origin": {
+        "coordinate": 3,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 3,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "a_nonnegative_6",
+      "origin": {
+        "coordinate": 6,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 6,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "a_nonnegative_7",
+      "origin": {
+        "coordinate": 7,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 7,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "a_nonnegative_8",
+      "origin": {
+        "coordinate": 8,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 8,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "a_nonnegative_11",
+      "origin": {
+        "coordinate": 11,
+        "kind": "NONNEGATIVE_PRIMARY_TYPE"
+      },
+      "original_index": 11,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "protected_24020014",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": 14,
+        "role": "selected_static_truth",
+        "row_id": 24020014,
+        "sign": 1
+      },
+      "original_index": 27,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "protected_24220062",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": 190,
+        "role": "dynamic_old_sign",
+        "row_id": 24220062,
+        "sign": -1
+      },
+      "original_index": 173,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "protected_24220066",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": 194,
+        "role": "dynamic_old_sign",
+        "row_id": 24220066,
+        "sign": -1
+      },
+      "original_index": 177,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "protected_24220079",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": 207,
+        "role": "dynamic_old_sign",
+        "row_id": 24220079,
+        "sign": 1
+      },
+      "original_index": 190,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "protected_24220122",
+      "origin": {
+        "kind": "ORIGINAL_PROTECTED_TRAIN_ROW",
+        "original_index": 250,
+        "role": "dynamic_old_sign",
+        "row_id": 24220122,
+        "sign": -1
+      },
+      "original_index": 233,
+      "multiplier_is_one": false
+    },
+    {
+      "name": "truth_24020109",
+      "origin": {
+        "kind": "UNPROTECTED_TRAIN_TRUTH",
+        "label": -1,
+        "model": "IDEAL",
+        "original_index": 109,
+        "row_id": 24020109
+      },
+      "original_index": 400,
+      "multiplier_is_one": true
+    }
+  ],
+  "actual_backend_qualified": false,
+  "counts": {
+    "independent_original_domain_attempts": 1,
+    "independent_original_domain_returned": 1,
+    "new_LP_call_attempts": 2,
+    "new_LP_returned": 2,
+    "new_variant_check_attempts": 2,
+    "new_variant_check_returned": 2,
+    "saved_baseline_KKT_check_attempts": 1,
+    "saved_baseline_KKT_check_returned": 1,
+    "saved_setup_attempts": 1,
+    "saved_setup_returned": 1
+  },
+  "source_readback_verified": true,
+  "target_math_calls": 0
+}

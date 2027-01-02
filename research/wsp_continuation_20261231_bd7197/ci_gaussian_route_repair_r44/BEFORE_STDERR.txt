@@ -1,0 +1,36 @@
+E.F.
+======================================================================
+ERROR: test_both_closed_routes_retain_their_independent_native_features (__main__.GaussianForecastRegistrationTests.test_both_closed_routes_retain_their_independent_native_features)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/bd719729_wsp/ci_gaussian_route_r44/checkout/hia/tests/test_gaussian_forecast_registration.py", line 46, in test_both_closed_routes_retain_their_independent_native_features
+    result = consumers.select_consumers(self.repo, self.rows, self.owners)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/bd719729_wsp/ci_gaussian_route_r44/checkout/hia/consumer_manifest.py", line 322, in select_consumers
+    native_route(repo, workspace, consumer, by_site[site], row)
+  File "/dev/shm/bd719729_wsp/ci_gaussian_route_r44/checkout/hia/consumer_manifest.py", line 219, in native_route
+    return gaussian_owned_route(repo, workspace, consumer, owner, row)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/bd719729_wsp/ci_gaussian_route_r44/checkout/hia/consumer_manifest.py", line 180, in gaussian_owned_route
+    require(build.count(declaration) == build.count(call) == 1,
+  File "/dev/shm/bd719729_wsp/ci_gaussian_route_r44/checkout/hia/consumer_manifest.py", line 9, in require
+    raise ValueError(message)
+ValueError: Gaussian bridge lacks its exact cfg, owned helper include or call
+
+======================================================================
+FAIL: test_crossed_feature_and_missing_exact_helper_are_rejected (__main__.GaussianForecastRegistrationTests.test_crossed_feature_and_missing_exact_helper_are_rejected)
+----------------------------------------------------------------------
+ValueError: Gaussian bridge lacks its exact cfg, owned helper include or call
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/bd719729_wsp/ci_gaussian_route_r44/checkout/hia/tests/test_gaussian_forecast_registration.py", line 72, in test_crossed_feature_and_missing_exact_helper_are_rejected
+    with self.assertRaisesRegex(ValueError, "exact independent opt-in"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "exact independent opt-in" does not match "Gaussian bridge lacks its exact cfg, owned helper include or call"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.053s
+
+FAILED (failures=1, errors=1)

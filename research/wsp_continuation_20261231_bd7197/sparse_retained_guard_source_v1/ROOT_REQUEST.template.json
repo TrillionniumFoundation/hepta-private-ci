@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.train30.post-release-sparse.root-request.v1",
+  "execution_id": "wsp-bd719729-train30-post-release-sparse-identity-v1",
+  "execution_admitted": false,
+  "source_package_directory": "/dev/shm/bd719729_wsp/train30_post_release_sparse_identity_v1/package",
+  "input_directory": "/dev/shm/bd719729_wsp/train30_post_release_sparse_identity_v1/inputs",
+  "external_owner": {
+    "argv_prefix": [
+      "<ROOT_BOUND_TIMEOUT>",
+      "--signal=TERM",
+      "--kill-after=1s",
+      "30s",
+      "<ROOT_BOUND_PYTHON>",
+      "-I",
+      "-B"
+    ],
+    "success_gate": "Observed real child exit0 before30s; timeout/TERM cleanup<=1s; save actual stdout/stderr/exit independently."
+  },
+  "metadata_argv_suffix": [
+    "run_once.py",
+    "--mode",
+    "metadata",
+    "--input-root",
+    "<INPUT_DIRECTORY>",
+    "--output-root",
+    "<FRESH_METADATA_ONCE>"
+  ],
+  "run_argv_suffix": [
+    "run_once.py",
+    "--mode",
+    "run",
+    "--input-root",
+    "<INPUT_DIRECTORY>",
+    "--output-root",
+    "<FRESH_ACTUAL_ONCE>",
+    "--admission",
+    "<ROOT_ADMISSION>",
+    "--metadata-result",
+    "<FRESH_METADATA_ONCE>/METADATA.json"
+  ],
+  "private_custody": "Complete saved inputs/source, actual output directory including any partial records, external stdout/stderr/status, metadata and admission; no overwrite and no retry."
+}

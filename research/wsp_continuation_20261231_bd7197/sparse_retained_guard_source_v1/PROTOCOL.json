@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.train30.post-release-sparse.protocol.v1",
+  "execution_id": "wsp-bd719729-train30-post-release-sparse-identity-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "purpose": "One independent saved common dual identity; original-budget near-mirror transfer and signed12 necessary negative-cost bound.",
+  "tasks": {
+    "same_saved_arms_compared": 2,
+    "common_weighted_identity": 1,
+    "linear_coordinates": 12,
+    "constant_identity": 1,
+    "nonnegative_rows_checked": 12,
+    "guard_rows": 5,
+    "saved_truth_rows_used": 2,
+    "rational_objects_decoded_on_success": 273,
+    "new_LP_calls": 0,
+    "primal_KKT_rechecks": 0,
+    "model_score_gradient_RNG_candidate_calls": 0
+  },
+  "parse_scope": {
+    "complete_input_JSON_files": 3,
+    "complete_input_bytes": 245609,
+    "truth_JSON_contains": 30,
+    "truth_rows_used_in_arithmetic": [
+      108,
+      109
+    ],
+    "new_labels": 0,
+    "unselected_fields": "Parsed as existing saved JSON but not converted to Fraction or used to choose the target."
+  },
+  "arithmetic_limits": {
+    "input_rational_bits": 2048,
+    "decimal_digit_gate": 650,
+    "derived_rational_bits": 65536,
+    "output_rational_bits": 12000,
+    "comment": "Conservative derived bound includes five weighted row terms. Root performs only a fresh approved run; a limit rejection remains a failure, with no automatic increase."
+  },
+  "resources": {
+    "single_CPU": true,
+    "total_process_CPU_soft_seconds": 5,
+    "total_process_CPU_hard_seconds": 6,
+    "address_space_MiB": 256,
+    "work_success_seconds": 20,
+    "CPython_alarm_exit_trigger_seconds": 25,
+    "external_successful_exit_seconds": 30,
+    "external_TERM_then_KILL_cleanup_seconds": 1,
+    "subprocesses_created_by_entry": 0,
+    "per_phase_output_bytes": 2097152,
+    "per_phase_output_files": 16,
+    "journal_event_cap": 16,
+    "private_input_file_cap": 262144,
+    "listed_runtime_individual_file_cap": 33554432,
+    "listed_runtime_total_bytes_cap": 67108864
+  },
+  "outer_gate": "Root binds the actual Python and outer timeout/observer. The 25-second alarm is a CPython exit trigger; it does not replace the external 30-second observed-exit gate and 1-second cleanup. Metadata and arithmetic have separate create-only output roots.",
+  "source_gate": "Every SOURCE_FREEZE member including run_once.py is hashed before and after. Actual AFTER and POSTCHECK are persisted before identity comparisons. Listed runtime files are observed, not claimed to be a full image closure.",
+  "admission": "Metadata does not import target source or parse private scientific JSON. Run requires Root's fresh exact freeze/metadata-byte admission. False template grants no execution.",
+  "evidence": "Each complete record is os.write-looped and fsynced. Bytes are reserved before writing; a write/fsync error poisons the prefix and cannot be retried. RESULT/TERMINAL precede final inventory, fsync, wall/CPU and post-stdout gate; authoritative actual outer exit remains required. A terminal is explicitly pre-finalization. Preserve all output files, incomplete final line, full external stdio/status; no automatic retry or manufactured old records.",
+  "output_semantics": {
+    "identity_pass": "Independent upper-bound identity only; original primal KKT is not repeated.",
+    "truth108": "Only a negative newly evaluated budget-transfer bound extends exclusion.",
+    "signed12": "Exact bound is conditional on original absolute parent budget and signed absolute-error guards. Nonnegative bound means unknown, never feasible.",
+    "support": "Sufficient, not IIS or individually necessary.",
+    "actual_backend_qualified": false,
+    "F32_realizability_evaluated": false,
+    "full_trajectory_NDU_evaluated": false
+  }
+}

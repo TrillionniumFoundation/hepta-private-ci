@@ -1,0 +1,534 @@
+{
+  "Python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "Python_AST_count": 27,
+  "SDK_VM_native_model_calls": 0,
+  "external_imports_require_original_492_file_SDK_and_tools": [
+    "hepta",
+    "hia_agent_native_qualification"
+  ],
+  "files": [
+    {
+      "ast_parsed": true,
+      "bytes": 28924,
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "owner_metadata_v2",
+        "paged_owner",
+        "typing"
+      ],
+      "path": "source/native_owner_integration.py",
+      "sha256": "032acec5bc22e55d044ff2dae9ad8100a76a56858533cfc92178723c8156c080"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 14606,
+      "imports": [
+        "f32_page",
+        "hashlib",
+        "json",
+        "math",
+        "owner_metadata_v2",
+        "struct"
+      ],
+      "path": "source/paged_owner.py",
+      "sha256": "a1b9365e8e17bc9af6145a043555275b0fc7d843986015c567f78dee691a4c88"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 14832,
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3",
+        "struct",
+        "word_patch"
+      ],
+      "path": "source/owner_metadata_v2.py",
+      "sha256": "e3f669572517104e94051e6a5e5937ebbc78210f087914704e9cb6a68cc7d470"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 5828,
+      "imports": [
+        "f32_page",
+        "hashlib",
+        "hepta.hia_agent_buffers",
+        "hepta.hia_agent_runner",
+        "hepta.hia_agent_store",
+        "json",
+        "owner_metadata_v2",
+        "time"
+      ],
+      "path": "source/leased_backend.py",
+      "sha256": "e024ac533997b710980238cebb40100cfa9d5291b4e4f9c9bef54773901eaa32"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 2358,
+      "imports": [
+        "struct"
+      ],
+      "path": "source/f32_page.py",
+      "sha256": "cc45110412e06358388fd82c5de55dc6fdd1481043bc22ca7d08398571c9e69f"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 2111,
+      "imports": [
+        "struct"
+      ],
+      "path": "source/word_patch.py",
+      "sha256": "6e08bb380f9a80b3be473ba3c8069eb3b270394e5c1afef182f5de45cc82d62a"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 81,
+      "imports": [],
+      "path": "source/saved_inputs/__init__.py",
+      "sha256": "7c36cd9a9b283cab881ffa0585d7325805156f8ba210226a516541caf7081b76"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 9707,
+      "imports": [
+        "ast",
+        "fractions",
+        "gzip",
+        "hashlib",
+        "io",
+        "json",
+        "os",
+        "pathlib",
+        "stat",
+        "struct",
+        "time",
+        "zipfile"
+      ],
+      "path": "source/saved_inputs/bounded_io.py",
+      "sha256": "fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 7196,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "saved_inputs.bounded_io",
+        "struct"
+      ],
+      "path": "source/saved_inputs/input_adapter.py",
+      "sha256": "93fa487f0b6179d9c5f6cb280942f8c5857b980f494c23e8aca8071742f51259"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 7464,
+      "imports": [
+        "fractions",
+        "saved_inputs.two_parameter_contract"
+      ],
+      "path": "source/saved_inputs/primary12_algebra.py",
+      "sha256": "a6d8c6ddd3b943aec1bad860436d2b3ad350c3dd4edd2ff307e2d74b4a3a908c"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 7754,
+      "imports": [
+        "fractions"
+      ],
+      "path": "source/saved_inputs/two_parameter_contract.py",
+      "sha256": "0b8d7ed76c9058d05486be83d9ae9fece2192b161bf111c222d79023b0516cf7"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 21680,
+      "imports": [
+        "__future__",
+        "importlib.util",
+        "os",
+        "pathlib",
+        "posix",
+        "stat",
+        "struct",
+        "sys",
+        "types"
+      ],
+      "path": "source/original_bound_open_guard.py",
+      "sha256": "0af2984d3ff0a5bef8f47671a173c706347a6897928b0f84a04e3d4361a5b422"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 3538,
+      "imports": [
+        "original_bound_open_guard",
+        "os",
+        "sys",
+        "types"
+      ],
+      "path": "source/task_open_guard.py",
+      "sha256": "89995bb4577a9edf51f4cb1e2403c5728b3ecef13614c5a8c6c12ce6967b3ac5"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 9075,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "math",
+        "re",
+        "reference_original379",
+        "struct"
+      ],
+      "path": "source/packet_original379.py",
+      "sha256": "df48432d09e4f9cb4894b8dc26a30fac92b2b8c137aeb5b101e5aa2436f0925a"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 6375,
+      "imports": [
+        "struct"
+      ],
+      "path": "source/reference_original379.py",
+      "sha256": "3be501699ebc5fb73718adf5c4277ad5fcf22521e16c48bb20098ccd040e63d4"
+    },
+    {
+      "bytes": 36230,
+      "path": "PARAMETER_STORE_SNAPSHOT.public.json",
+      "sha256": "3a7930cbcfc1ec05df6e2b46b401f6d7b43502a6f5e1cf5939abb60190bdcbac"
+    },
+    {
+      "bytes": 449248,
+      "path": "upstream/original379.core.json",
+      "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+    },
+    {
+      "bytes": 4012,
+      "path": "upstream/ABI.original.json",
+      "sha256": "6e133c44fcde42cbeab98b3b02b3ef9d55bd92fb96f65b0fa51d1f7fb4cb550f"
+    },
+    {
+      "bytes": 12814,
+      "path": "upstream/ORIGINAL379_PROOF.md",
+      "sha256": "d1f5db24350b4fb4fa864a829edbf5b8838aad324a3d437a35e347b951fe51d2"
+    },
+    {
+      "bytes": 13803,
+      "path": "upstream/OPTIMIZATION_PROOF.md",
+      "sha256": "da47b85873b255216362373c4b8671369bffa260fe7c78f2b556ea60c1a51767"
+    },
+    {
+      "bytes": 10849,
+      "path": "upstream/OPTIMIZATION_SOURCE_FREEZE.json",
+      "sha256": "464933ddea54a3b156aa9de7a1e8d36ab4bbfb47ac09e789d9501d3391fff77b"
+    },
+    {
+      "bytes": 2618,
+      "path": "upstream/DERIVED_CORE_SOURCE_REVIEW.json",
+      "sha256": "367f27fd875a89a891e6aa55a5da4df74e547046f07fe68a6a3ccd596bc8792f"
+    },
+    {
+      "bytes": 923,
+      "path": "upstream/GENERATION_EXTERNAL_OBSERVATION.json",
+      "sha256": "b1e4180df37adee1028bf904cb3fe82288d49d02219762840bda039e5c56ad29"
+    },
+    {
+      "bytes": 734,
+      "path": "upstream/ACTUAL_GENERATION_PROVIDER_STATUS.json",
+      "sha256": "ca6b5f1b9841a0f980e50f9607246a77064f4e71764c9ea2745bb8b50d1eba90"
+    },
+    {
+      "bytes": 3692,
+      "path": "upstream/ACTUAL_GENERATION_RESULT.json",
+      "sha256": "e3802ac42da7e51e3b7dbe01116c5073447dcf76f0edc7af504c9aed4b2666aa"
+    },
+    {
+      "bytes": 14319,
+      "path": "upstream/ACTUAL_STATIC_FUEL_SHAPE.json",
+      "sha256": "355fc1045904b883f6dacedf51fe45c7e607c5d88995b1f67451b236b1ac64b9"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 9536,
+      "imports": [
+        "fractions",
+        "json",
+        "packet_original379",
+        "qualification_common",
+        "reference_original379",
+        "saved_inputs",
+        "struct"
+      ],
+      "path": "source/real_fields.py",
+      "sha256": "6cc1bc634b999600679a2cc4468f4539acb23c47f3eedc630f9906e153f51df4"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 8568,
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "qualification_common",
+        "sqlite3",
+        "stat",
+        "zipfile"
+      ],
+      "path": "source/parameter_clone.py",
+      "sha256": "633a1396a3b91c6dcc9535ca6779336373adb136d31df50a2ec5b10566906685"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 13794,
+      "imports": [
+        "base64",
+        "contextlib",
+        "json",
+        "pathlib",
+        "qualification_common",
+        "real_fields",
+        "sys"
+      ],
+      "path": "source/lease_custody.py",
+      "sha256": "5c449741de811364bbe2c9600939e31b6bb081b42412cc7d27a4a38046338ebf"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 4678,
+      "imports": [
+        "f32_page",
+        "hashlib",
+        "json",
+        "native_owner_integration",
+        "owner_metadata_v2",
+        "real_fields",
+        "struct"
+      ],
+      "path": "source/flat_field_owner.py",
+      "sha256": "7662ad6e1e2d1d5dc85e7e8c946c76a66f22b01cd2b28ad75f27dc43b3ec6bb9"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 20245,
+      "imports": [
+        "flat_field_owner",
+        "hepta.hia_agent_runner",
+        "hepta.hia_agent_service",
+        "hepta.hia_agent_store",
+        "json",
+        "lease_custody",
+        "leased_backend",
+        "native_owner_integration",
+        "parameter_clone",
+        "pathlib",
+        "qualification_common",
+        "real_fields",
+        "signal",
+        "struct",
+        "sys"
+      ],
+      "path": "source/real_owner_controller.py",
+      "sha256": "a30a23a5e89d3e1aa17f5a6fb195f6fc64d288446944b095a7963c446b4cb032"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 32265,
+      "imports": [
+        "__future__",
+        "hashlib",
+        "hepta.hia_agent_contract",
+        "hepta.hia_agent_runner",
+        "hepta.hia_agent_service",
+        "hepta.hia_agent_store",
+        "hepta.hia_native_helpers",
+        "importlib",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "shutil",
+        "stat",
+        "sys",
+        "task_open_guard",
+        "time"
+      ],
+      "path": "source/qualification_common.py",
+      "sha256": "07b9d3ea8f08bb2060e56e7b42e2cc0584b292d7e91eb6924abbcf7f77d1ada0"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 15256,
+      "imports": [
+        "json",
+        "qualification_common",
+        "real_fields"
+      ],
+      "path": "source/runner_custody.py",
+      "sha256": "a3fddade565707966f502e3bc6d9c06bdb5142aebdc5ffe7bc195d63b0b16b70"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 14551,
+      "imports": [
+        "pathlib",
+        "qualification_common",
+        "runner_custody",
+        "sys"
+      ],
+      "path": "source/raw_runner_custody.py",
+      "sha256": "0b7242850e499de0ac114acb67ba50db84e8f6f8e6fa5f589f535bcdb2073b43"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 11760,
+      "imports": [
+        "hia_agent_native_qualification",
+        "json",
+        "parameter_clone",
+        "qualification_common",
+        "raw_runner_custody",
+        "real_fields",
+        "real_owner_controller",
+        "sys"
+      ],
+      "path": "source/qualification_phase.py",
+      "sha256": "65941debaff94b4b8589e36e082b774cd3db6fd8c801adb3ca98143ff9be70f2"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 6647,
+      "imports": [
+        "argparse",
+        "json",
+        "os",
+        "pathlib",
+        "qualification_common",
+        "qualification_phase",
+        "real_owner_controller",
+        "resource",
+        "signal",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "path": "source/run_worker.py",
+      "sha256": "7078a5dac98be05e305b90879f75343b64e4ce2c696446468b11d63d10283e16"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 4856,
+      "imports": [
+        "argparse",
+        "ast",
+        "json",
+        "os",
+        "pathlib",
+        "qualification_common",
+        "resource",
+        "signal",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "path": "source/prepare_metadata.py",
+      "sha256": "32bad4e1d0de7c569074e48e0d3259f2c4982f57f03e90e9b943a364f78b73dc"
+    },
+    {
+      "ast_parsed": true,
+      "bytes": 16517,
+      "imports": [
+        "argparse",
+        "ctypes",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "resource",
+        "signal",
+        "stat",
+        "subprocess",
+        "sys",
+        "time"
+      ],
+      "path": "source/run_supervisor.py",
+      "sha256": "fbb57fbe3c636842aa2da502f8f37dbe3837d6a90f3cdf89f6a1f2cc4b321b2a"
+    },
+    {
+      "bytes": 10262,
+      "path": "PROOF_AND_LIFECYCLE_ZH.md",
+      "sha256": "35e6b532652feed347fb94fcf2cb9fbd126e287c22a674bc6fcf3810beeb8eaa"
+    },
+    {
+      "bytes": 1656,
+      "path": "INPUT_BINDINGS.json",
+      "sha256": "1d4521fbdd1249ef22f34bb2d07bcbf144604255cd21b0a04e8163f7396ad0a9"
+    },
+    {
+      "bytes": 3385,
+      "path": "PROTOCOL.json",
+      "sha256": "911a0cdaf1bcff4172c8d579d5fca9b829e23be6c5e3217c8dd61ebeff03df2f"
+    },
+    {
+      "bytes": 4264,
+      "path": "CONFIG_TEMPLATES.json",
+      "sha256": "69d1d80f9b11bd52e8b978ea18aa7955266bd7c63803b69b5311a2507c890d2a"
+    },
+    {
+      "bytes": 3160,
+      "path": "REQUEST_TEMPLATES.json",
+      "sha256": "6e796e9aee2b9640a3c0f9b440a22774b7ee0f679373693028d5ab464fd0ca3c"
+    },
+    {
+      "bytes": 5503,
+      "path": "history/STATIC_FIRST_DRAFT_AST.json",
+      "sha256": "89b05f5dbd96a5437d10311560b257413fb7730d88d63637234723f849295e72"
+    },
+    {
+      "bytes": 9848,
+      "path": "SOURCE_ORIGINS.json",
+      "sha256": "908718337c4ecfedd9ecc36226c509fbbba9b16d4b9ab4071e350173c5131282"
+    },
+    {
+      "bytes": 3753,
+      "path": "README.md",
+      "sha256": "51969d835e7f09c73bc0b819ef3b7ea839b8f6c6241908e0e19bcb53c4260106"
+    },
+    {
+      "bytes": 16149,
+      "path": "history/v1/STATIC_FINAL_AST_RESULT.json",
+      "sha256": "11e4ae2cf7780d18babf9159334b7218ddc1a806d905f468c21ca3eb69f558a6"
+    },
+    {
+      "bytes": 8051,
+      "path": "history/v1/SOURCE_FREEZE.json",
+      "sha256": "c0e35fe28813df3b49c0b10b22494dd698e8daa93d2f903824228cc8a2d2edb7"
+    },
+    {
+      "bytes": 10887,
+      "path": "history/v1/MANIFEST.json",
+      "sha256": "d938836831e7527b132101b410b5a034b0fefde17dca8feac546f55ee948e689"
+    },
+    {
+      "bytes": 2094,
+      "path": "REVISION_R2.json",
+      "sha256": "7ae20ca9a287503e4510fe8743a72dd17c04dbfe8e3ec6cf7ea238cd3131e79e"
+    }
+  ],
+  "files_verified": 50,
+  "identity_only_Python_files": 3,
+  "minimal_patch_sha256": "2e9b2a2bcc5275212ff6bf55d4b162f44e0425f0926bc120b1a91c1df413ab1f",
+  "non_release_controller_functions_AST_identical_after_ID_normalization": true,
+  "schema": "hepta.original379-real3.final-static-source-validation.v1",
+  "scope": "byte/hash and AST metadata only; no program import, fixture, reference, SQL or target execution",
+  "semantic_Python_files": 1,
+  "source_only": true,
+  "target_calls": 0,
+  "target_imports": 0,
+  "total_bytes": 928456,
+  "transitive_local_imports_resolved": true,
+  "unchanged_Python_files": 23,
+  "wall_seconds": 0.3536282279965235
+}
