@@ -1,0 +1,1 @@
+package android.app; public class ActivityManager { public static android.os.IInterface service; public static android.os.IInterface getService(){return service;} }

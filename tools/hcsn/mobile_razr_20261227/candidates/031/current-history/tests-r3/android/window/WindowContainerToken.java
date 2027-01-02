@@ -1,0 +1,1 @@
+package android.window; public final class WindowContainerToken { private final android.os.IBinder value; public WindowContainerToken(android.os.IBinder x){value=x;} public android.os.IBinder asBinder(){return value;} }
