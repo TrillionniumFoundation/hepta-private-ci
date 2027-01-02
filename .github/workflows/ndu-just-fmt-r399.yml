@@ -1,0 +1,355 @@
+name: NDU exact-span original just fmt
+on:
+  push:
+    branches: ['research/ndu-reference-policy-282018-r386-v1']
+    paths:
+      - '.github/workflows/ndu-just-fmt-r399.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  format-once:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_NO_LAZY_FETCH: '1'
+      NDU_TRIGGER_BEFORE: ${{ github.event.before }}
+    steps:
+      - name: Preserve workflow intent
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "ndu-r399-exact-span-fmt-v1"
+          root.mkdir(mode=0o700)
+          evidence = root / "evidence"
+          evidence.mkdir(mode=0o700)
+          with (evidence / "WORKFLOW_INTENT.json").open("x") as stream:
+              json.dump({"schema": "hepta.ndu.exact-span-fmt.intent.v1",
+                         "workflow_head": os.environ["GITHUB_SHA"],
+                         "run_id": os.environ["GITHUB_RUN_ID"],
+                         "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                         "base": "a70bfbcf835f1d94d5bf6cd5845e4a5d57b28aa8",
+                         "head": "7acd12eb1fb6bf79006c82d32e7ab67665e915f4",
+                         "fmt_entries": 0}, stream, sort_keys=True)
+              stream.write("\n")
+              stream.flush()
+              os.fsync(stream.fileno())
+          PY
+      - name: Checkout the complete frozen research tree
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 7acd12eb1fb6bf79006c82d32e7ab67665e915f4
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Install the existing CI just version
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457
+        with:
+          tool: just@1.51.0
+          checksum: true
+          fallback: none
+      - name: Reconstruct the exact staged span and run original just fmt
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="$RUNNER_TEMP/ndu-r399-exact-span-fmt-v1/evidence/FMT_OWNER.py"
+          test ! -e "$owner"
+          cat > "$owner" <<'PY'
+          """One original just fmt on a complete, exact staged Git span; no model/native/H task."""
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path
+          import resource
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import time
+          import traceback
+          
+          BASE = "a70bfbcf835f1d94d5bf6cd5845e4a5d57b28aa8"
+          HEAD = "7acd12eb1fb6bf79006c82d32e7ab67665e915f4"
+          BASE_TREE = "320b60a6a5996cc5286e781403aa9a8348ecf5fe"
+          HEAD_TREE = "d41d40c469ca2166f9542bf21d1679c27306ea1c"
+          EXPECTED = [{"path":".github/workflows/ndu-hia-mm-r399.yml","blob":"f6edfec4fdcde4410e7b97833f5d1050b5d3cfd4","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/NATIVE_CI_CONTRACT_ZH.md","blob":"091ba066e74f2e0f1ccf89591aac4ba256a3d4e4","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/NATIVE_CI_PEER.original.packet.json","blob":"49898de48ec43cd56490f572478cc4f6d807bad9","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/NATIVE_CI_PEER_REVIEW_ZH.md","blob":"87c19336eb68a494328ae7ea274dbc61ce52b48c","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/NATIVE_CI_ROOT_STATIC.original.json","blob":"d69d53af9addce06f51b3f7bc8422f76ba91987d","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/WORKLOAD.json","blob":"7a104c3d436b417847e98bfc2c66331c27e18e01","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/native_ci.py","blob":"93d7b7dd121a652e60423252de6b18ebd8e7d359","status":"added"},{"path":"research/ndu_completion_20261219/hia_mm_gate_r399/ndu_mm_gate.core.json","blob":"607d8111ba54e60745e7bb6dfb60b6192b66d9df","status":"added"}]
+          CONTROL_PINS = {"AGENTS.md":{"bytes":22519,"sha256":"c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"},"justfile":{"bytes":7838,"sha256":"74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"},"scripts/format.py":{"bytes":18054,"sha256":"104ee3e030efaa7f56f9f4643df045310a71c203d04001a1cdc7b4328a9b796f"},"scripts/just-shell.py":{"bytes":2030,"sha256":"444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"}}
+          MAX_CAPTURE = 64 << 20
+          SECONDARY = []
+          COMMANDS = []
+          HERE = Path(__file__).resolve().parent
+          RUN_ROOT = HERE.parent
+          CHECKOUT = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          WORKTREE = RUN_ROOT / "worktree"
+          STARTED = time.monotonic_ns()
+          REPORT = {"schema": "hepta.ndu.exact-span-just-fmt.v1", "status": "STARTING",
+                    "base": BASE, "head": HEAD, "workflow_head": os.environ.get("GITHUB_SHA"),
+                    "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+                    "trigger_before": os.environ.get("NDU_TRIGGER_BEFORE"),
+                    "fmt_entries": 0, "fmt_returncode": None, "applicable_groups": None,
+                    "full_repository_formatting_claimed": False, "model_calls": 0,
+                    "HIA_native_calls": 0, "H_calls": 0, "ordinary_ref_updates": 0,
+                    "failure": None, "secondary": SECONDARY, "commands": COMMANDS}
+          
+          def need(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          
+          def describe(error):
+              return {"type": type(error).__name__, "message": str(error),
+                      "traceback": "".join(traceback.format_exception(type(error), error, error.__traceback__))}
+          
+          def keep(name, value):
+              data = value if type(value) is bytes else (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+              need(len(data) <= MAX_CAPTURE, "evidence item exceeds fixed cap")
+              fd = os.open(HERE / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600)
+              primary = None
+              try:
+                  offset = 0
+                  while offset < len(data):
+                      n = os.write(fd, data[offset:])
+                      need(n > 0, "evidence write made no progress")
+                      offset += n
+                  os.fsync(fd)
+              except BaseException as error:
+                  primary = error
+              try:
+                  os.close(fd)
+              except BaseException as error:
+                  if primary is None:
+                      primary = error
+                  else:
+                      SECONDARY.append({"stage": "close:" + name, **describe(error)})
+              if primary is not None:
+                  raise primary
+              return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          
+          def bounded_read(path):
+              need(path.is_file() and not path.is_symlink(), "ordinary evidence/source file required")
+              need(path.stat().st_size <= MAX_CAPTURE, "file exceeds fixed read cap")
+              with path.open("rb") as stream:
+                  data = stream.read(MAX_CAPTURE + 1)
+              need(len(data) <= MAX_CAPTURE, "file grew past fixed read cap")
+              return data
+          
+          def command(label, argv, cwd, allowed=(0,)):
+              seq = len(COMMANDS)
+              stem = f"{seq:02d}_{label}"
+              row = {"label": label, "argv": list(argv), "cwd": str(cwd), "entered": False, "returncode": None}
+              COMMANDS.append(row)
+              keep(stem + ".INTENT.json", row)
+              primary = None
+              streams = []
+              try:
+                  for suffix in ("stdout", "stderr"):
+                      streams.append((HERE / (stem + "." + suffix)).open("xb"))
+                  row["entered"] = True
+                  result = subprocess.run(argv, cwd=cwd, stdin=subprocess.DEVNULL,
+                                          stdout=streams[0], stderr=streams[1], check=False)
+                  row["returncode"] = result.returncode
+                  if label == "JUST_FMT":
+                      REPORT["fmt_returncode"] = result.returncode
+              except BaseException as error:
+                  primary = error
+                  row["exception"] = describe(error)
+              for stream in streams:
+                  try:
+                      stream.flush()
+                      os.fsync(stream.fileno())
+                  except BaseException as error:
+                      if primary is None:
+                          primary = error
+                      else:
+                          SECONDARY.append({"stage": "stream_flush:" + stem, **describe(error)})
+                  try:
+                      stream.close()
+                  except BaseException as error:
+                      if primary is None:
+                          primary = error
+                      else:
+                          SECONDARY.append({"stage": "stream_close:" + stem, **describe(error)})
+              for suffix in ("stdout", "stderr"):
+                  try:
+                      p = HERE / (stem + "." + suffix)
+                      if p.is_file():
+                          data = bounded_read(p)
+                          row[suffix] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                  except BaseException as error:
+                      if primary is None:
+                          primary = error
+                      else:
+                          SECONDARY.append({"stage": "stream_pin:" + stem, **describe(error)})
+              try:
+                  keep(stem + ".RESULT.json", row)
+              except BaseException as error:
+                  if primary is None:
+                      primary = error
+                  else:
+                      SECONDARY.append({"stage": "command_result:" + stem, **describe(error)})
+              if primary is not None:
+                  raise primary
+              if allowed is not None:
+                  need(row["returncode"] in allowed, "original command failed: " + label)
+              return bounded_read(HERE / (stem + ".stdout"))
+          
+          def git(label, root, *args, allowed=(0,)):
+              return command(label, ["git", "--no-optional-locks", "-C", str(root), *args], root, allowed)
+          
+          def identity(label):
+              head = git(label + "_head", WORKTREE, "rev-parse", "HEAD", "HEAD^{tree}").decode().splitlines()
+              index = git(label + "_index", WORKTREE, "write-tree").decode().strip()
+              tracked = git(label + "_tracked", WORKTREE, "ls-files", "--stage", "-z")
+              need(head == [BASE, BASE_TREE] and index == HEAD_TREE, "HEAD/index differs from exact staged span")
+              flags = git(label + "_index_flags", WORKTREE, "ls-files", "-v", "-z")
+              need(all(r.startswith(b"H ") for r in flags.split(b"\0") if r), "skip-worktree/assume-unchanged entries refused")
+              untracked = git(label + "_untracked", WORKTREE, "ls-files", "--others", "--exclude-standard", "-z")
+              need(not untracked, "unexpected untracked file in isolated worktree")
+              rows = []
+              for record in tracked.split(b"\0"):
+                  if not record:
+                      continue
+                  metadata, path = record.split(b"\t", 1)
+                  mode, blob, stage = metadata.decode("ascii").split()
+                  need(stage == "0" and mode in ("100644", "100755", "120000"), "unmerged/submodule/unknown tracked entry")
+                  relative = Path(os.fsdecode(path))
+                  need(not relative.is_absolute() and ".." not in relative.parts, "unsafe tracked path")
+                  p = WORKTREE / relative
+                  s = p.lstat()
+                  need(stat.S_ISLNK(s.st_mode) if mode == "120000" else stat.S_ISREG(s.st_mode),
+                       "tracked file missing or has wrong type")
+                  rows.append({"path": os.fsdecode(path), "mode": mode, "blob": blob,
+                               "bytes": s.st_size, "mtime_ns": s.st_mtime_ns})
+              need(0 < len(rows) <= 100000, "complete nonempty tracked namespace required")
+              keep(label + "_FULL_TRACKED_NAMESPACE.json", rows)
+              status = git(label + "_status", WORKTREE, "status", "--porcelain=v1", "-z", "--untracked-files=all")
+              staged = git(label + "_staged", WORKTREE, "diff", "--cached", "--binary", "--full-index",
+                           "--no-renames", "--no-ext-diff", "--no-textconv", BASE, "--")
+              unstaged = git(label + "_unstaged", WORKTREE, "diff", "--binary", "--full-index",
+                             "--no-renames", "--no-ext-diff", "--no-textconv", "--")
+              keep(label + "_IDENTITY.json", {"HEAD": head[0], "HEAD_tree": head[1], "index_tree": index,
+                   "tracked_files": len(rows), "status_bytes": len(status), "staged_diff_bytes": len(staged),
+                   "unstaged_diff_bytes": len(unstaged)})
+              return staged, unstaged
+          
+          def controls(label):
+              values = {}
+              for path, pin in CONTROL_PINS.items():
+                  data = bounded_read(WORKTREE / path)
+                  actual = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                  need(actual == pin, "original formatter control changed: " + path)
+                  values[path] = actual
+              keep(label + "_FORMAT_CONTROLS.json", values)
+          
+          def main():
+              prepared = False
+              expected_patch = None
+              try:
+                  resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+                  resource.setrlimit(resource.RLIMIT_CPU, (120, 150))
+                  resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_CAPTURE, MAX_CAPTURE))
+                  resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+                  need(REPORT["run_attempt"] == "1", "only the original workflow attempt is admitted")
+                  git_runtime_config = {"core.packedGitWindowSize": "16m", "core.packedGitLimit": "64m",
+                                        "core.deltaBaseCacheLimit": "16m"}
+                  os.environ["GIT_CONFIG_COUNT"] = str(len(git_runtime_config))
+                  for index, (key, value) in enumerate(git_runtime_config.items()):
+                      os.environ[f"GIT_CONFIG_KEY_{index}"] = key
+                      os.environ[f"GIT_CONFIG_VALUE_{index}"] = value
+                  keep("GIT_PROCESS_RESOURCE_CONFIG.json", git_runtime_config)
+                  keep("OWNER_INTENT.json", REPORT)
+                  need(git("checkout_head", CHECKOUT, "rev-parse", "HEAD", "HEAD^{tree}").decode().splitlines()
+                       == [HEAD, HEAD_TREE], "full checkout is not the frozen research head")
+                  need(git("base_tree", CHECKOUT, "rev-parse", BASE + "^{tree}").decode().strip() == BASE_TREE,
+                       "original comparison base unavailable")
+                  git("ancestor", CHECKOUT, "merge-base", "--is-ancestor", BASE, HEAD)
+                  sparse = git("sparse_config", CHECKOUT, "config", "--get", "core.sparseCheckout", allowed=(0, 1)).strip()
+                  need(sparse in (b"", b"false"), "a sparse checkout is not admitted")
+                  need(not WORKTREE.exists() and not WORKTREE.is_symlink(), "new isolated worktree required")
+                  expected_patch = git("expected_exact_patch", CHECKOUT, "diff", "--binary", "--full-index",
+                      "--no-renames", "--no-ext-diff", "--no-textconv", BASE, HEAD, "--")
+                  expected_names = git("expected_names", CHECKOUT, "diff", "--name-only", "--no-renames", "-z", BASE, HEAD, "--")
+                  names = [os.fsdecode(x) for x in expected_names.split(b"\0") if x]
+                  need(names == [x["path"] for x in EXPECTED] and expected_patch, "nonempty complete frozen eight-file diff required")
+                  git("new_detached_worktree", CHECKOUT, "worktree", "add", "--detach", str(WORKTREE), BASE)
+                  git("stage_exact_head_tree", WORKTREE, "read-tree", "--reset", "-u", HEAD)
+                  prepared = True
+                  staged, unstaged = identity("BEFORE")
+                  need(staged == expected_patch and not unstaged, "staged patch is not the exact complete frozen diff")
+                  controls("BEFORE")
+                  for item in EXPECTED:
+                      data = bounded_read(WORKTREE / item["path"])
+                      blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                      need(blob == item["blob"], "changed file bytes differ from frozen Git blob")
+                  spec = importlib.util.spec_from_file_location("ndu_original_format_scope", WORKTREE / "scripts/format.py")
+                  module = importlib.util.module_from_spec(spec)
+                  sys.modules[spec.name] = module
+                  spec.loader.exec_module(module)
+                  paths = module.changed_paths()
+                  groups = module.scoped_formatter_groups(paths, check=False)
+                  group_rows = [{"name": g.name, "commands": [{"argv": list(c.args), "cwd": str(c.cwd)}
+                                for c in g.commands]} for g in groups]
+                  keep("APPLICABLE_FORMATTER_GROUPS.json", {"actual_changed_paths": paths, "groups": group_rows,
+                       "source": CONTROL_PINS["scripts/format.py"], "candidate_HIA_imports": 0})
+                  need(paths == names and group_rows == [], "unexpected formatter scope for this frozen eight-file span")
+                  REPORT["applicable_groups"] = group_rows
+                  just_path = shutil.which("just")
+                  need(just_path is not None, "normal installed just executable is missing")
+                  tool_rows = []
+                  for name, path in (("python", Path(sys.executable).resolve(strict=True)),
+                                     ("just", Path(just_path).resolve(strict=True))):
+                      data = bounded_read(path)
+                      tool_rows.append({"name": name, "path": str(path), "bytes": len(data),
+                                        "sha256": hashlib.sha256(data).hexdigest()})
+                  keep("TOOL_IDENTITIES.json", {"python_version": sys.version, "files": tool_rows})
+                  version = command("just_version", ["just", "--version"], WORKTREE).decode().strip()
+                  need(version == "just 1.51.0", "normal pinned just version required")
+                  REPORT["fmt_entries"] += 1
+                  command("JUST_FMT", ["just", "fmt"], WORKTREE / "codex-rs", allowed=None)
+                  REPORT["fmt_returncode"] = COMMANDS[-1]["returncode"]
+                  need(REPORT["fmt_returncode"] == 0, "original just fmt returned failure")
+                  REPORT["status"] = "JUST_FMT_COMPLETED_NO_APPLICABLE_GROUP"
+              except BaseException as error:
+                  REPORT["failure"] = describe(error)
+                  REPORT["status"] = "FAILED_OR_INCOMPLETE"
+              finally:
+                  if prepared:
+                      try:
+                          staged, unstaged = identity("AFTER")
+                          controls("AFTER")
+                          need(staged == expected_patch, "formatter changed the frozen staged index")
+                          need(not unstaged, "unexpected edits despite zero applicable formatter groups")
+                          need(git("source_checkout_after", CHECKOUT, "rev-parse", "HEAD", "HEAD^{tree}").decode().splitlines()
+                               == [HEAD, HEAD_TREE], "source checkout changed")
+                      except BaseException as error:
+                          SECONDARY.append({"stage": "after", **describe(error)})
+                          REPORT["status"] = "FAILED_OR_INCOMPLETE"
+                  REPORT["elapsed_ns"] = time.monotonic_ns() - STARTED
+                  if SECONDARY:
+                      REPORT["status"] = "FAILED_OR_INCOMPLETE"
+                  try:
+                      keep("RESULT.json", REPORT)
+                  except BaseException as error:
+                      SECONDARY.append({"stage": "final_result", **describe(error)})
+                      REPORT["status"] = "FAILED_OR_INCOMPLETE"
+                  print(json.dumps(REPORT, ensure_ascii=False, sort_keys=True))
+              return 0 if REPORT["status"] == "JUST_FMT_COMPLETED_NO_APPLICABLE_GROUP" else 1
+          
+          if __name__ == "__main__":
+              raise SystemExit(main())
+          PY
+          python3 -I -B "$owner"
+      - name: Retain complete original streams, identities and diffs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-r399-exact-span-fmt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-r399-exact-span-fmt-v1/evidence/
+          if-no-files-found: error
+          retention-days: 30
