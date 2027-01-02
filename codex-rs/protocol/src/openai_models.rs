@@ -483,7 +483,10 @@ impl ModelInfo {
     pub fn auto_compact_token_limit(&self) -> Option<i64> {
         let context_limit = self
             .resolved_context_window()
-            .map(|context_window| (context_window * 9) / 10);
+            .map(|context_window| {
+                // Scale in parts so the intermediate product cannot overflow.
+                (context_window / 10) * 9 + (context_window % 10) * 9 / 10
+            });
         let config_limit = self.auto_compact_token_limit;
         if let Some(context_limit) = context_limit {
             return Some(
@@ -1761,6 +1764,61 @@ mod tests {
 
         assert_eq!(model.resolved_context_window(), Some(400_000));
         assert_eq!(model.auto_compact_token_limit(), Some(360_000));
+    }
+
+    #[test]
+    fn auto_compact_token_limit_scales_deserialized_i64_windows_without_overflow() {
+        for context_window in [
+            i64::MIN,
+            i64::MIN + 1,
+            -11,
+            -1,
+            0,
+            1,
+            11,
+            272_000,
+            i64::MAX - 1,
+            i64::MAX,
+        ] {
+            let model = ModelInfo {
+                context_window: Some(context_window),
+                ..test_model(/*spec*/ None)
+            };
+            let value = serde_json::to_value(model).expect("serialize model info");
+            let model: ModelInfo =
+                serde_json::from_value(value).expect("deserialize i64 context window");
+            let expected = i64::try_from(i128::from(context_window) * 9 / 10)
+                .expect("90 percent of an i64 context window fits i64");
+
+            assert_eq!(
+                model.auto_compact_token_limit(),
+                Some(expected),
+                "context window: {context_window}"
+            );
+        }
+    }
+
+    #[test]
+    fn auto_compact_token_limit_preserves_context_and_config_precedence() {
+        let scaled_max = i64::try_from(i128::from(i64::MAX) * 9 / 10)
+            .expect("90 percent of i64::MAX fits i64");
+        for (context_window, max_context_window, auto_compact_token_limit, expected) in [
+            (None, Some(i64::MAX), None, Some(scaled_max)),
+            (None, Some(i64::MAX), Some(100), Some(100)),
+            (Some(11), Some(i64::MAX), Some(i64::MAX), Some(9)),
+            (Some(11), None, Some(-1), Some(-1)),
+            (None, None, Some(i64::MAX), Some(i64::MAX)),
+            (None, None, None, None),
+        ] {
+            let model = ModelInfo {
+                context_window,
+                max_context_window,
+                auto_compact_token_limit,
+                ..test_model(/*spec*/ None)
+            };
+
+            assert_eq!(model.auto_compact_token_limit(), expected);
+        }
     }
 
     #[test]
