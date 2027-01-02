@@ -1,0 +1,15 @@
+--- old27f809/alpha_input_binding.py
++++ durable-v2/alpha_input_binding.py
+@@ -244,10 +244,10 @@
+         if (record["source_row"] != TRAIN_ROWS[i] or record["valid_samples"] != length
+                 or row != expected):
+             raise ValueError("train row ordering and original-record linkage")
+-        prefix = pcm_raw[i * 8192:i * 8192 + 2 * length]
++        prefix = pcm_raw[i * 8192:(i + 1) * 8192]
+         meter.add("pcm_prefix_sha256_bytes", len(prefix))
+         if hashlib.sha256(prefix).hexdigest() != record["pcm_prefix_sha256"]:
+-            raise ValueError("raw valid PCM prefix differs")
++            raise ValueError("raw padded 4096-sample PCM prefix differs")
+ 
+ 
+ @dataclass(frozen=True)
