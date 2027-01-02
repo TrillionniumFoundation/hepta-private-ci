@@ -1,0 +1,109 @@
+{
+  "actual_build": {
+    "bytes": 228137,
+    "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/BUILD-RESULT.json",
+    "sha256": "5201caae7ad42904b1191a3363abe0dde666eab69e6afc3669b30a480662de2c"
+  },
+  "actual_metadata_positives": 4,
+  "actual_parent_install_result": {
+    "bytes": 207423,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/install-functional032-r1/RESULT.json",
+    "sha256": "acafe974f91587f92654cf65a064f5d01cb861e15692cfcfd6e5608bb98a5293"
+  },
+  "actual_signed_result": {
+    "bytes": 4130,
+    "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/release568766034-r1/sign-r1/RESULT.json",
+    "sha256": "29526aaff5059de64a64b4dabd487d5cf0af0c42e6591144bbea8185632ed796"
+  },
+  "binding_written": false,
+  "changed_functions": [
+    "Runner.run",
+    "configure_upgrade",
+    "require_current_release",
+    "require_parent_install",
+    "require_upgrade_metadata",
+    "validate"
+  ],
+  "expected_refusals": [
+    "old_parent_apk",
+    "wrong_parent_installer",
+    "wrong_target_apk",
+    "wrong_target_apk_size",
+    "wrong_main_preservation",
+    "wrong_version",
+    "extra_binding_key"
+  ],
+  "full_final_recovery_and_host_check_required": true,
+  "generator_source": {
+    "bytes": 11582,
+    "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/installer-preparation-r1/prepare_installer034.py",
+    "sha256": "0032be8404acb3ffef01bbc11af78a6ba07d0f2c841ba05afdc3b1c3e7431887"
+  },
+  "historical_accessibility_verified": {
+    "current_phone_binding_verified": false,
+    "fresh_preinstall_and_postinstall_binding_required": true,
+    "historical_connected_proof": {
+      "activity_service": {
+        "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.HeptaAccessibilityService",
+        "owner_uid": 10481,
+        "process_id": 30323,
+        "service_connected": true,
+        "service_present": true
+      },
+      "app_static_callback_directly_observed": false,
+      "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.HeptaAccessibilityService",
+      "manager": {
+        "component": "org.trillionnium.hepta.local/org.trillionnium.hepta.local.HeptaAccessibilityService",
+        "current_user": 0,
+        "enabled_components": [
+          "com.motorola.actioncore/com.motorola.actioncore.screenhelper.TalkBackService",
+          "org.trillionnium.hepta.local/org.trillionnium.hepta.local.HeptaAccessibilityService"
+        ],
+        "hepta_binding": false,
+        "hepta_crashed": false,
+        "hepta_enabled": true,
+        "hepta_manager_bound": true,
+        "manager_bound_label": "Hepta 手机助手",
+        "owner_uid": 10481
+      },
+      "owner_uid": 10481,
+      "passed": true,
+      "schema": "hepta.030.actual-accessibility-binding.v1",
+      "service_settings_changed": false,
+      "service_start_requested": false,
+      "settings_only_evidence_accepted": false
+    },
+    "restoration_result": {
+      "bytes": 104379,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller029-r1/accessibility-hepta-restore-once-r1/RESULT.json",
+      "sha256": "63608b813a8c33c758be72a0eb30ee383fc2e0d264ddd1f04c9fe31183e4d5a8"
+    },
+    "service_settings_changed_here": false,
+    "source": {
+      "bytes": 7611,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/installer-source-r1/accessibility_binding030.py",
+      "sha256": "b0ea092f0c06d6988e19fb89ea08e3778d71a15e0e29df6d25f0c9c3649e185a"
+    }
+  },
+  "installer_written": false,
+  "parent_install_verified": {
+    "current_live_idle_verified": false,
+    "historical_installed032_verified": true,
+    "install_result": {
+      "bytes": 207423,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/install-functional032-r1/RESULT.json",
+      "sha256": "acafe974f91587f92654cf65a064f5d01cb861e15692cfcfd6e5608bb98a5293"
+    }
+  },
+  "parent_source": {
+    "bytes": 44441,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/installer-final-r1/install_hcsn_candidate032_functional_final_r1.py",
+    "sha256": "f5ea3883fab99682aff41142d0a3c1abced6d2836df95eed49ee2df42b4c2d63"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "recovery_verification_performed": false,
+  "schema": "hepta.034.actual-installer-metadata-qualification.v1",
+  "synthetic_unused_archive_pin": true,
+  "unchanged_function_count": 31
+}
