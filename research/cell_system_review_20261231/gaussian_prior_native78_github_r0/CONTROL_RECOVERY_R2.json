@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.prior-migration.reference-control-recovery.r2",
+  "original_failure": {
+    "run_id": 53287665678,
+    "attempt": 1,
+    "artifact_id": 18462284728,
+    "archive_bytes": 6491053,
+    "archive_sha256": "df7c41fdcf47f53ecbd6a3a1995ba975855567d86a369e4115f51efaf611eac2",
+    "first_error": "stage_runtime.bootstrap could not mkdir stages/reference because stages parent was absent",
+    "cleanup_error": "original identity permitted empty ControlGroup only for successful terminal; failure cleanup was not completed",
+    "no_original_stage_directory_or_reference_outputs": true,
+    "old_scope_closed_proven": false
+  },
+  "corrections": [
+    "create-only stages parent during preparation before any service start",
+    "identity cleanup_failed flag is supplied only by stop_original; original successful terminal expression and entire run_service remain exact",
+    "after bounded original stop, same failed retained terminal is allowed only with original pidfd exited, exact identity and unchanged terminal; held original cgroup must still be proved empty or removed",
+    "new r2 workflow/capsule/work/operation identity; unchanged runtime schema and r1 service prefix remain bound by new run ID and protocol SHA"
+  ],
+  "numeric_source_and_all_limits_unchanged": true,
+  "reference_acceptance_remains_false": true,
+  "scientific_or_reference_or_control_dispatches": 0,
+  "cleanup_snapshot_cases_not_executed": true
+}

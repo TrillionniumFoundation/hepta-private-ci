@@ -1,0 +1,18 @@
+--- r0
++++ r1
+@@ -83,7 +83,7 @@
+ base = Path('/tmp/hepta-a77714-r30/featureless_control_original')
+ same = {}
+ for name in ('qualify_ci.py','source_guard.py'):
+-    old = functions(base/name)
++    old = functions(base/('qualify.py' if name == 'qualify_ci.py' else name))
+     new = functions(G/name)
+     same[name] = sorted(k for k in old.keys() & new.keys() if old[k] == new[k])
+ assert len(same['qualify_ci.py']) == 28 and len(same['source_guard.py']) == 11
+@@ -98,5 +98,5 @@
+     'migration48':lineage_result, 'candidate_imports':0, 'compiler_calls':0,
+     'Rust_tests':0, 'native_calls':0, 'scientific_reference_evaluations':0,
+     'dispatches':0}
+-(OUT/'ROOT_FROZEN_CONTROLS_STATIC_R0.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
++(OUT/'ROOT_FROZEN_CONTROLS_STATIC_R1.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+ print(json.dumps(result,sort_keys=True))
