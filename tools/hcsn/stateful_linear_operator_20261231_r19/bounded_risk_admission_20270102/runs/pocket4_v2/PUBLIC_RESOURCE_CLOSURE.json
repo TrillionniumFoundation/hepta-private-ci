@@ -1,0 +1,49 @@
+{
+  "schema": "hcsn-v6-public-resource-closure-v1",
+  "scope": "independent_scientific_task_root_and_its_children",
+  "task_backend": "HeptaRuntime pocket4 Linux CPU",
+  "cleanup_job_id": "1a2d66d6ba5-2493-1ca1",
+  "cleanup_terminal_state": "succeeded",
+  "cleanup_exit_code": 0,
+  "cleanup_output_complete": true,
+  "cleanup_output_durable": true,
+  "closed_unix_ns": 1798893825446600579,
+  "task_root_absent": true,
+  "independent_absence_probe": "FileNotFoundError errno 2 for the exact original task root",
+  "dependency_files_verified_after_science": 87,
+  "original_scientific_artifact_verified_before_delete": true,
+  "known_task_jobs_quiescent": [
+    {
+      "job_id": "1a2d667dc2a-2493-1c23",
+      "query_exit_code": 0,
+      "systemd": {
+        "ActiveState": "inactive",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "SubState": "dead"
+      }
+    },
+    {
+      "job_id": "1a2d668c56c-2493-1c3a",
+      "query_exit_code": 0,
+      "systemd": {
+        "ActiveState": "inactive",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "SubState": "dead"
+      }
+    }
+  ],
+  "deleted": {
+    "allocated_regular_file_bytes": 16351232,
+    "directories": 122,
+    "logical_regular_file_bytes": 14169278,
+    "regular_files": 988,
+    "symlinks": 4
+  },
+  "net_free_space_change_measured": false,
+  "other_task_roots_touched": false,
+  "historical_unknown_operations_replayed": false,
+  "science_reexecuted_for_cleanup": false,
+  "rog_staging_history_remains_separate": true
+}
