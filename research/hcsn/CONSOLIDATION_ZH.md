@@ -80,3 +80,16 @@ B2保留微小有效时间和全域误差，B4保留业务消费，B12保留真�
 - [Phase forecast owner生产](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbb9e0baf08b65643442136f7ff8ae73a958d51d/codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs)bbb9e0ba与[测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8e5390d23fde8261f67c2dddbd7ead86122358da/codex-rs/hepta-neuron/src/cell_phase_forecast_tests.rs)8e5390d2已发布；17 F32及滤波语义不变，horizon-only genesis形成H=0与1.6秒子代，实际owner决定a/b，同H异标签决定及信号一致。V2定向4/全包512过1skip、fix/fmt exit0；四案包含在512中，格式后未重测。V1宏导入编译失败exit101原件保留，不能写成首轮全部通过。Q24是同tick只读重评并与实际proposal完整checkpoint相等，不是receipt存概率；未增加新episode或forecast专用新进程案例。
 
 Phase V2冻结/COMMANDS/日志及formatter记录已按SHA登记；[完整执行证据4b71869d](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4b71869dc6d1f85105c24d0765db408c86e28aad/research/hcsn/20270101_phase_type_stem/evidence/rust_phase_forecast_v1/README_ZH.md)已发布，含冻结122成员归档和独立终态附录，源码发布与测试运行身份仍分开。B2只关闭已核反例和16配置；B12只新增同滤波器预测目标分化。异权重过滤迁移、正式admission、HIA-owner、父cutover、真实设备与foundation/RSI仍须独立验收。
+## 2027-01-02 唯一入口校正与有限资格整合
+
+从 main `f77277696007462888bb1880ec41c938d67c3683` 新读 README、机器台账、人读表和本记录四份前像，与保存快照逐字一致。本次只维护这一组当前入口；[公共源审计说明](CURRENT_AUDIT_20270102_ZH.md)是本次固定依据，不建立第二份滚动 blocker 表。
+
+- 原 35 个闭合工作包的对象字节及原失败/UNKNOWN 保留，新增 4 个明确子范围：连续单 Cell V4、森林预算当前本地面板 V5、causal belief 有限确认、F2 独立 V2 研究链。B7/B11 的当前差距改指后继证据，父 blocker 不自动关闭。
+- 连续 V2 的宽风险界改为明确历史前驱，连续 V4 的固定风险可行成为当前导航；森林当前 V5 是另一面板，本地 2,110 断言通过。森林 V4 的 1,977 项有限面板通过保留；后续独立 430 位审阅发现其正常 fee=.2 例掩盖极小 dual 中间下溢，修复后 V5 新面板单列。旧 173981a 的 run 53278052494 曾排队超过 10 分钟且无产物，不提供 V5 资格；新冻结独立 runner 尚待确认。连续与森林结果不合并成一份连续多 Cell 证明。
+- 普通树控制、entropy/rate 编辑和共同核的既有归档继续复用。新森林活动实现复用原首达、count potential 和固定历史准入；不把旧 common-core 的 56,989 检查重新计为本轮新实验。
+- 234 组非空相同 blob 只用于来源映射和新活动依赖整理；12,034,659 逻辑额外字节不等于物理磁盘节省。冻结算术、失败原件、不同 profile/wire、原资格和作者身份均不删除、不替换成未受测导入包装。
+- F2 是独立 V2 profile；公开三个 consumer delta 只是重组输入，不能覆盖 F1 冻结目录或假称为完整受测闭包。原 F1/旧 store 缺口和后继 F2 有限成功分列。
+
+本次索引维护科学执行为 0；森林当前执行由 `runs/local_v5` 原件登记；`runs/local_v4` 原件、初始实现 f7727769、资格 173981a、理论 fd2c02fd 及原结果 239b202a 的发布身份保留。固定 217 模块与 205 旧源的 blob 连续性、1,308 目录身份核对不表示全仓全部证明已语义审完。旧分支按固定 pin/逐路径前像整合，不能整枝或整目录覆盖并发主干。
+
+当前森林 V5 源已发布于 [a543b6bc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a543b6bc613d00a302ebdaf8d91d63e56b502595)，2,110 项原结果与独立下溢复核已发布于 [18e2911c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/18e2911c183741c4e47b5ee1a1d3a1f06731defe)。9 份冻结依赖的远端 Git blob 与本地冻结内容全部一致；源码发布与独立运行资格分别登记。
