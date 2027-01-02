@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.train30.mirror-release.protocol.v1",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v1",
+  "revision": "saved-check-start-and-explicit-baseline-recheck-v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW_AND_ROOT_ADMISSION",
+  "source_base_tree": "cbd33d5010cf452735493b87269c9e2ef979ddb0",
+  "old_input_actual_job": "1a2d634bafd-2493-17b1",
+  "fixed_arms": [
+    {
+      "name": "PAIR_RELEASE375",
+      "removed_row_ids": [
+        24220046,
+        24220047,
+        24220104,
+        24220105
+      ],
+      "domain_rows": 375,
+      "truth_rows": 30,
+      "total_LP_rows": 405
+    },
+    {
+      "name": "WRONG22_RELAX357",
+      "removed_row_ids": [
+        24220006,
+        24220007,
+        24220046,
+        24220047,
+        24220064,
+        24220065,
+        24220076,
+        24220077,
+        24220090,
+        24220091,
+        24220104,
+        24220105,
+        24220112,
+        24220113,
+        24220120,
+        24220121,
+        24420020,
+        24420021,
+        24420042,
+        24420043,
+        24420104,
+        24420105
+      ],
+      "domain_rows": 357,
+      "truth_rows": 30,
+      "total_LP_rows": 387
+    }
+  ],
+  "goal": "For each changed continuous IDEAL domain, maximize the same minimum signed margin of the original 30 unprotected TRAIN rows.",
+  "fixed_start": "The exact point saved in original IDEAL.CHECK, independently reverified once, is shared by both arms. It lies in the original domain, hence each deletion domain. Neither new arm starts from the other arm result.",
+  "preserved": {
+    "dimension_a": 12,
+    "LP_dimension": 13,
+    "original_parent_L1_budget": 4,
+    "old_physical_F32_words": 48,
+    "nonnegative_rows": 12,
+    "finite_word_hull_rows": 12,
+    "remaining_protected_row_bytes": true,
+    "all_original_truth_row_bytes_and_order": true,
+    "heldout_or_exposed_rows": 0,
+    "new_labels": 0
+  },
+  "counts": {
+    "original_LP_calls": 0,
+    "new_LP_call_cap": 2,
+    "baseline_saved_KKT_rechecks": 1,
+    "new_independent_variant_KKT_checks_max": 2,
+    "independent_change_identity_checks_success": 4,
+    "baseline_primal_slacks": 409,
+    "new_variant_primal_slacks": 792,
+    "released_original_slacks_newly_evaluated": 26,
+    "successful_primal_slack_evaluations_in_independent_KKT_checks": 1227,
+    "full_original_domain_slack_reports_each": 379,
+    "new_independent_checks_stationarity_components": 26,
+    "baseline_stationarity_components": 13
+  },
+  "verification": "Independent checker imports no proposer or elimination. It independently reparses all three pinned original JSON documents, reconstructs saved rows, validates 354+30 partition and original budget/type/hull rows, checks exact removal maps, all primal slacks, all complementarity, zero-filled unique exact-int sparse multipliers, 13 stationarity equations, truth dual sum one, and primal=dual. All original379 slacks are reported at each returned point.",
+  "primary_outcomes": {
+    "exact_upper_negative": "The 30-row all-correct necessary closure remains impossible in that IDEAL deletion domain.",
+    "verified_positive_primal_margin": "One exact continuous point satisfies all30 strict IDEAL margins; no F32 or actual backend claim.",
+    "exact_zero_upper": "Strict positive common margin is impossible; zero/tie conventions remain material.",
+    "incomplete": "Only reached prefix and feasible checked lower bound, if any. No infeasibility or optimality conclusion."
+  },
+  "nested_sanity": "If both verified exact optima exist, original_upper <= pair_upper <= wrong22_upper must hold.",
+  "exclusions": {
+    "F32_materialization": 0,
+    "score_calls": 0,
+    "model_encoder_filter": 0,
+    "RNG": 0,
+    "training": 0,
+    "StageA_feature_generation": 0,
+    "production_adoption": false,
+    "actual_backend_qualified": false,
+    "actual_binary64_classification": null,
+    "full_trajectory_NDU": false,
+    "IIS_or_maximum_correct_subset": false
+  },
+  "failure": "No retry, new seed, fallback solve or parameter selection. Resource/cycle/iteration exhaustion is INCOMPLETE. Persistent intentions, returned proposals, checks and all prefixes are retained. Parent terminal plus Root/provider external terminal, not an inner RESULT alone, determines process completion.",
+  "publication": "Private raw inputs and all exact rows/points remain in the private evidence packet. Public report may expose curated identities and aggregate conclusions. Preserve original failed and partial histories."
+}

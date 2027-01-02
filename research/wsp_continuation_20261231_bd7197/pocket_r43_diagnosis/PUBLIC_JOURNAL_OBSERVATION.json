@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.pocket-source-and-journal.public-observation.r43",
+  "job": "1a2d68f0ef9-2493-1f50",
+  "H_exit_code": 0,
+  "H_complete_durable_terminal": true,
+  "original_stdout": {
+    "bytes": 27401,
+    "sha256": "d0d1c73f866d08ef65bb69dc234b8f75ebb41efd3cb44b8c54aaa8207cbd1494"
+  },
+  "observer_status": "COMPLETED_READONLY_OBSERVATION",
+  "wall_seconds_prefix": 0.1261254090059083,
+  "counts": {
+    "credential_files_opened": 0,
+    "environment_files_opened": 0,
+    "hash_only_bytes": 7850424,
+    "hash_only_files": 2,
+    "journal_messages_inspected": 66,
+    "launcher_decodes": 1,
+    "ledger_files_opened": 0,
+    "model_or_array_files_opened": 0,
+    "readonly_subprocess_attempted": 3,
+    "readonly_subprocess_reaped": 3,
+    "readonly_subprocess_started": 3,
+    "regular_bytes": 11100,
+    "regular_reads": 7,
+    "services_changed": 0,
+    "socket_connect_attempts": 0
+  },
+  "window": "last 30 minutes; at most 120 matching messages per exact unit",
+  "execution_reason_counts": {
+    "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID": 59
+  },
+  "gateway_reason_counts": {
+    "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT": 7
+  },
+  "units": [
+    {
+      "selected": {
+        "ActiveState": "activating",
+        "ExecMainStatus": "6",
+        "Id": "heptatrader-execution.service",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "NRestarts": "4043",
+        "SubState": "auto-restart"
+      },
+      "effective_binary": {
+        "bytes": 5832328,
+        "sha256": "b18eb6e57e421803442927c0f81312d13bf5c13423f50dfd3b38c753e29b3370",
+        "matches_historical_binary": true,
+        "binary_executed": false
+      }
+    },
+    {
+      "selected": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Id": "heptatrader-gateway.service",
+        "LoadState": "loaded",
+        "MainPID": "1130438",
+        "NRestarts": "507",
+        "SubState": "running"
+      },
+      "effective_binary": {
+        "bytes": 2018096,
+        "sha256": "e17a4d871b512becaa50d0d67988e234835d3b50d5d88fbf0afd22e317d22c2a",
+        "matches_historical_binary": true,
+        "binary_executed": false
+      }
+    },
+    {
+      "selected": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Id": "heptatrader-laya-feed.service",
+        "LoadState": "loaded",
+        "MainPID": "3276",
+        "NRestarts": "0",
+        "SubState": "running"
+      }
+    },
+    {
+      "selected": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Id": "heptatrader-laya-trainer.service",
+        "LoadState": "loaded",
+        "MainPID": "3370",
+        "NRestarts": "0",
+        "SubState": "running"
+      }
+    },
+    {
+      "selected": {
+        "Accept": "no",
+        "ActiveState": "active",
+        "Id": "heptatrader-execution.socket",
+        "Listen": "/run/user/1000/heptatrader/execution.sock (Stream)",
+        "LoadState": "loaded",
+        "SubState": "running"
+      }
+    },
+    {
+      "selected": {
+        "Accept": "no",
+        "ActiveState": "active",
+        "Id": "heptatrader-events.socket",
+        "Listen": "/run/user/1000/heptatrader/events.sock (Stream)",
+        "LoadState": "loaded",
+        "SubState": "listening"
+      }
+    }
+  ],
+  "launcher": {
+    "bytes": 6879,
+    "sha256": "1611e218c9b627b88d2336beea9492e5d86cbf5cf2233c2f423a9f2f22b39a51",
+    "matches_historical_launcher": true,
+    "default_socket_name": "tools.sock",
+    "current_feed_environment_read": false,
+    "launcher_executions": 0
+  },
+  "passive_endpoints": [
+    {
+      "name": "tools.sock",
+      "exists": false,
+      "errno": 2
+    },
+    {
+      "name": "supervisor.sock",
+      "exists": false,
+      "errno": 2
+    },
+    {
+      "name": "execution.sock",
+      "exists": true,
+      "kind": "socket"
+    },
+    {
+      "name": "events.sock",
+      "exists": true,
+      "kind": "socket"
+    }
+  ],
+  "interpretation": {
+    "active_unit_does_not_establish_tools_endpoint_ready": true,
+    "execution_catchup_rejection_observed": true,
+    "reason_link_supported_by_source_and_journal_not_an_atomic_trace": true,
+    "live_connect_errno_not_measured": true,
+    "owner_registration_connected_false_is_not_an_attempt_result": true
+  },
+  "production_changes": 0,
+  "credential_or_ledger_reads": 0,
+  "account_values_published": false
+}

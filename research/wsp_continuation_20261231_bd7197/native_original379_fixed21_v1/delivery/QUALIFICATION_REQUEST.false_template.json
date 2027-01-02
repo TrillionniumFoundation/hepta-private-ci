@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.original379-fixed21.qualification-request-template.v1",
+  "template_only": true,
+  "root_unique_dispatcher": true,
+  "scientific_execution_admitted": false,
+  "requirements": [
+    "new actual metadata original external exit0/full/durable/terminal",
+    "complete independent owner source review",
+    "create-only exact run config and distinct Root science admission"
+  ],
+  "h_process_start": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-original379-fixed21-qualification-v1",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/source/run_supervisor.py",
+      "--phase",
+      "qualification",
+      "--config",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/RUN_CONFIG.json",
+      "--config_sha256",
+      "<ACTUAL_RUN_CONFIG_SHA256>",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/ROOT_ADMISSION.json",
+      "--admission_sha256",
+      "<ACTUAL_ROOT_ADMISSION_SHA256>"
+    ],
+    "timeout_seconds": 245,
+    "memory_max_bytes": 1073741824
+  },
+  "automatic_retry": false,
+  "whole_original_failure_prefix_collection_required": true
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.train30.mirror-release.role-correction.v2",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v2",
+  "predecessor_tree": "71fc6bb55284e4b39c704ad60f82dd5ff4662f13",
+  "predecessor_failure": {
+    "job_id": "1a2d67e1102-2493-1dfb",
+    "actual_external": {
+      "state": "failed",
+      "exit_code": 1,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 444,
+      "final_CPU_seconds": 0.173903
+    },
+    "phase": "independent_original_domain_input_check",
+    "error_class": "ValueError",
+    "error_code": "ORIGINAL354_ROLE_SIGN_INDEX_MAP",
+    "baseline_KKT_calls": 0,
+    "new_LP_calls": 0,
+    "files": {
+      "actual_once/TERMINAL.json": {
+        "bytes": 1645,
+        "sha256": "dd56b39012b55cbe85a6cdeb77be1a49df1bedc8fe0b93e596f4936c7dba4f9b"
+      },
+      "actual_once/FAILURE.json": {
+        "bytes": 524,
+        "sha256": "58fe960270c790afd986cbfb994cf5b409e3a0c1882ee1bfdfc15c7eef753fbc"
+      },
+      "actual_once/EVIDENCE_MANIFEST.json": {
+        "bytes": 2239,
+        "sha256": "f307206748040e6d9b5271928d3d613d0912541950805a12c1e15f734f083225",
+        "self_excluded_members": 17,
+        "self_excluded_bytes": 48297
+      },
+      "science_outer_once/OBSERVATION.json": {
+        "bytes": 1059,
+        "sha256": "5d2835654835371f7037f5d2607f5f3770aace27b85f55542746a24e6fe7e3e0"
+      },
+      "actual_once/JOURNAL.000.private.jsonl": {
+        "bytes": 421,
+        "sha256": "593af3c10f53919885e4ff857df0968f1a2fd51b4aad310d12f6e74a95fbb79d",
+        "events": [
+          "SAVED_SETUP_INTENT"
+        ],
+        "LP_START_events": 0
+      }
+    },
+    "source_runtime_inputs_after_equal": true,
+    "stage_metadata_external_success": true,
+    "descriptor_source": "Root full original readback and message; these are descriptors, not recreated original failure bytes."
+  },
+  "correct_original_role_partition": {
+    "selected_static_truth": 8,
+    "correct_static_old_sign": 90,
+    "dynamic_old_sign": 256
+  },
+  "changed_Python": {
+    "source/independent_variant_check.py": "Only original role allow-list and exact counts/error-code assertion.",
+    "owner_common.py": "Only execution_id literal v1→v2."
+  },
+  "unchanged_Python_count": 7,
+  "unchanged": [
+    "all379 affine values",
+    "all30 truth values/objective",
+    "fixed4/22 release IDs",
+    "old CHECK shared start",
+    "original exact proposer and baseline checker",
+    "iteration/time/CPU/AS/output budgets",
+    "worker and root_outer bodies"
+  ],
+  "new_namespace": true,
+  "old_files_overwritten": false,
+  "target_functions_executed_in_v2_preparation": 0,
+  "scientific_execution_admitted": false
+}

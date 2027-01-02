@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.original379-fixed21.count-and-cost-contract.v1",
+  "status": "PLANNED_NOT_EXECUTED",
+  "fixed_plan": {
+    "bytes": 11554,
+    "sha256": "d92fe08cdcab2284fd592caf28376d89138bb12b6f42f2299e30480cd61851a2",
+    "cases": 21,
+    "field_cases": 18,
+    "helper_cases": 3,
+    "expected_return_statuses": {
+      "status0": 10,
+      "status1": 2,
+      "status2": 6,
+      "status3": 3
+    },
+    "synthetic_not_actual354": true
+  },
+  "host_construction": {
+    "direct_field_packets": 10,
+    "mutated_packets": 8,
+    "helper_packets": 3,
+    "complete_reference_calls": 10,
+    "complete_reference_checkpoints": 177500,
+    "independent_full_output_cases": 15,
+    "unsupported_cases_without_full_oracle": 6
+  },
+  "normal_sdk": {
+    "new_constructor": 1,
+    "target_compiles": 2,
+    "reference_batches": 2,
+    "VM_cases": 42,
+    "native_batches": 2,
+    "native_calls": 42,
+    "warmup": 0,
+    "repetitions": 1,
+    "artifact_same_for_both_roles": true,
+    "leases": 0,
+    "adoptions": 0
+  },
+  "observation_success": {
+    "full_original_runner_return_objects": 4,
+    "prevalidation_original_return_copies": 4,
+    "original_projector_calls_for_observation": 42,
+    "raw_child_stream_files": 8,
+    "raw_native_backing_files": 78,
+    "raw_native_backing_bytes": 13695760,
+    "pending_bytes_per_native_role": 6847880,
+    "status_checks": 84,
+    "immutable_input_hash_comparisons": 72,
+    "independent_full_output_hash_comparisons": 60,
+    "VM_native_buffer_parity_comparisons": 78,
+    "unsupported_discard_observations": 24,
+    "additional_runner_or_backing_read_calls": 0
+  },
+  "resources": {
+    "success_wall_seconds": 240,
+    "cleanup_seconds": 4,
+    "provider_seconds": 245,
+    "cgroup_cpu_quota_cores": 1,
+    "cgroup_memory_max_bytes": 1073741824,
+    "nice_minimum": 15,
+    "worker_CPU_soft_hard_seconds": [
+      200,
+      241
+    ],
+    "worker_virtual_AS_bytes": 4294967296,
+    "supervisor_CPU_soft_hard_seconds": [
+      5,
+      241
+    ],
+    "supervisor_initial_AS_bytes": 268435456,
+    "supervisor_hard_AS_bytes": 4294967296,
+    "SDK_max_total_wall_ms": 240000,
+    "SDK_shared_max_native_wall_ms": 10000,
+    "SDK_context_max_memory_bytes": 536870912,
+    "official_VM_fuel_per_case": 10000000,
+    "final_run_max_bytes": 67108864,
+    "final_run_max_files": 4096,
+    "per_file_max_bytes": 8388608,
+    "owner_stdout_stderr_each_max_bytes": 65536,
+    "raw_child_stdout_each_max_bytes": 2097152,
+    "raw_child_stderr_each_max_bytes": 65536
+  },
+  "metadata": {
+    "exception_trigger_seconds": 45,
+    "provider_seconds": 50,
+    "CPU_soft_hard_seconds": [
+      30,
+      31
+    ],
+    "virtual_AS_bytes": 268435456,
+    "Python_AST_files": 11,
+    "Core_JSON_metadata_files": 2,
+    "fixture_reference_SDK_compiler_VM_native_calls": 0
+  },
+  "cost_scope": {
+    "static_cap_composed_entry_upper": 8396239,
+    "source_bound_entry_upper": 9218350,
+    "declared_entry_upper": 9250000,
+    "fuel_is_not_walltime_prediction": true,
+    "full_42_VM_completion_under_wall_limit_unknown": true,
+    "runner_wall_excludes_observer_after_return_fsync": true,
+    "observer_cost_charged_to_absolute_owner_deadline": true,
+    "CPU_and_wall_prefixes_have_different_origins_not_additive": true,
+    "prior_generation_costs_preserved_separately": true,
+    "complete_historical_end_to_end_cost_unknown": true
+  },
+  "failure_rules": {
+    "attempt_return_durable_separate": true,
+    "missing_not_zero": true,
+    "partial_IO_physical_tail_not_falsely_counted_as_durable": true,
+    "external_complete_prefix_collection_required": true,
+    "automatic_retry": false,
+    "unknown_must_not_be_replayed": true
+  },
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false
+}

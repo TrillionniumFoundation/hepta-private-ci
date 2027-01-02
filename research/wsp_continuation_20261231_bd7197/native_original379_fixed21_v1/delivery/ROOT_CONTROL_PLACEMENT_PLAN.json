@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.original379-fixed21.control-placement-plan.v1",
+  "root_only": true,
+  "no_actions_performed_by_this_document": true,
+  "sequence": [
+    {
+      "after": "complete source-stage external success",
+      "operation": "create-only exact file bytes",
+      "local_file": "GENERATION_BINDING.json",
+      "remote": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/GENERATION_BINDING.json",
+        "bytes": 1843,
+        "sha256": "9d1e0f8b796602a1832f6316f8c1040f7a0c9430e592765210b3963bbf8bb4b3"
+      },
+      "precondition": "absent",
+      "on_unknown": "stop and retain original transfer identity; no automatic repeat"
+    },
+    {
+      "after": "complete source-stage external success",
+      "operation": "create-only exact independently reviewed file",
+      "local_file": "INDEPENDENT_SOURCE_REVIEW.json",
+      "remote": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-qualification-bd719729-v1/INDEPENDENT_SOURCE_REVIEW.json",
+        "bytes": 5631,
+        "sha256": "910501bda4b0c9547e66e7c40146f00a5cfeee02a883011331ef1bda35b1194a"
+      },
+      "precondition": "absent",
+      "review_is_source_only_not_science_admission": true,
+      "on_unknown": "retain original transfer identity; no automatic repeat"
+    },
+    {
+      "after": "generation binding exact file_info/readback",
+      "operation": "Root metadata request once",
+      "request": "METADATA_REQUEST.root_only.json",
+      "target_calls": 0
+    },
+    {
+      "after": "metadata exact RESULT and authoritative original external success plus independent complete source review",
+      "operation": "Root alone creates actual run config, metadata external observation, independent source review and science admission",
+      "templates": [
+        "RUN_CONFIG.false_template.json",
+        "METADATA_EXTERNAL.false_template.json",
+        "SOURCE_REVIEW.false_template.json",
+        "ROOT_ADMISSION.false_template.json"
+      ],
+      "templates_are_not_authorization": true
+    },
+    {
+      "after": "new complete actual config/admission reviewed",
+      "operation": "Root qualification once",
+      "request": "QUALIFICATION_REQUEST.false_template.json",
+      "no_retry": true
+    }
+  ],
+  "old_generation_store_writes": 0,
+  "old_SDK_store_accesses": 0,
+  "no_script_to_fake_metadata_or_admission": true
+}

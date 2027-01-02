@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.train30.mirror-release.resource-plan.v1",
+  "execution_id": "wsp-bd719729-train30-wrong-guard-margin-counterfactual-v1",
+  "scientific_execution_admitted": false,
+  "science": {
+    "external_timeout_seconds": 120,
+    "CPU_affinity_count": 1,
+    "total_CPU_success_max_seconds": 40,
+    "total_CPU_hard_bound_seconds": 42,
+    "parent_CPU_after_spawn_soft_hard": [
+      1,
+      2
+    ],
+    "child_CPU_soft_hard": [
+      38,
+      40
+    ],
+    "parent_AS_bytes": 67108864,
+    "child_AS_bytes": 469762048,
+    "total_AS_budget_bytes": 536870912,
+    "work_seconds": 100,
+    "worker_alarm_exit_trigger_seconds": 106,
+    "owner_child_exit_observation_gate_seconds": 114,
+    "owner_cleanup_seconds": 2,
+    "stderr_stdout_each_max_bytes": 1048576,
+    "output_file_max_bytes": 4194304,
+    "all_metadata_and_science_output_max_bytes": 16777216,
+    "all_metadata_and_science_output_file_cap": 128
+  },
+  "allocations": {
+    "shared_saved_decode_binding_and_baseline_recheck_deadline_seconds": 20,
+    "each_changed_row_precheck_deadline_seconds": 3,
+    "each_new_LP_deadline_seconds": 30,
+    "each_new_independent_KKT_check_deadline_seconds": 8,
+    "new_LP_iteration_cap_each": 128,
+    "new_LP_calls_max": 2,
+    "old_LP_calls": 0
+  },
+  "evidence": {
+    "prefix_reserved_byte_cap": 12582912,
+    "prefix_file_cap": 112,
+    "journal_record_and_segment_max_bytes": 524288,
+    "journal_event_attempt_cap": 512,
+    "reserve_before_IO": true,
+    "each_complete_record_fsync_and_readback": true,
+    "complete_all_phase_inventory_required": true
+  },
+  "accounting": "Subphase deadlines are capped by the shared work deadline. They do not add extra CPU or wall budget. Completion is not guaranteed; incomplete/cycle/limit is never infeasibility. Source/runtime/input hashing, Fraction construction, old-record recheck, two constructions, all proposals/checks, persistence and finalization are charged.",
+  "staging": {
+    "external_timeout_seconds": 90,
+    "work_seconds": 85,
+    "CPU_soft_hard": [
+      12,
+      14
+    ],
+    "AS_bytes": 268435456,
+    "CPU_affinity_count": 1,
+    "source_or_input_file_max_bytes": 1048576,
+    "science_or_target_imports": 0
+  },
+  "authority": "Root alone binds actual Python/metadata/review and dispatches; provider availability and actual external terminal remain required."
+}
