@@ -265,7 +265,7 @@ class LegacyDocumentTests(unittest.TestCase):
             REPOSITORY
             / "research/hcsn_continuation_20261228/editing/results/pocket4_v1"
         )
-        for name in ("QUALIFICATION_STATUS.json", "PACKAGING_STATUS.json"):
+        for name in ("NATIVE_JOB_STATUS.json", "PACKAGING_STATUS.json"):
             original = (base / name).read_bytes()
             self.write(self.path, original)
             self.assert_paths([self.path], [])
