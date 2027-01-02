@@ -1,0 +1,50 @@
+diff --git a/scripts/check_codespell_evidence.py b/scripts/check_codespell_evidence.py
+--- a/scripts/check_codespell_evidence.py
++++ b/scripts/check_codespell_evidence.py
+@@ -141,7 +141,7 @@
+ }
+ CURRENT_AGGREGATE_PATH = "scripts/codespell_aggregate_scan_review.json"
+ CURRENT_AGGREGATE_DIGEST = (
+-    "15af75f0fa5e8b4e85a2168eef2c53416906dfcf097c6ca72b6b2acaf13d1cc6"
++    "aa81c7e53ff728e5acf4b1beec5dee3d36a03aa52c5e48268dc1374e230b3a47"
+ )
+ CURRENT_AGGREGATE_COMMIT = "64750e79652f310ac1511a7db04e8a90f96bc269"
+ CURRENT_AGGREGATE_IDENTITY = {
+diff --git a/scripts/codespell_aggregate_scan_review.json b/scripts/codespell_aggregate_scan_review.json
+--- a/scripts/codespell_aggregate_scan_review.json
++++ b/scripts/codespell_aggregate_scan_review.json
+@@ -1259,9 +1259,9 @@
+     },
+     {
+       "path": "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md",
+-      "blob": "4d5db0c131ba5705b833ba5d97bd5f088ca49457",
++      "blob": "155ab3cefab3106cb9c53409e729bbb65d4144f6",
+       "review_basis": "mathematical identifier or published author address",
+-      "review_note": "The single finding is the institution component of the linked recursive-utility author paper URL, not a prose misspelling; retain the published address. Fixed main revision 6d969f92 moves the byte-identical published-address line from 36 to 41; its complete prose changes were read. A full scan of that revision is still pending.",
++      "review_note": "The single finding is the institution component of the linked recursive-utility author paper URL, not a prose misspelling; retain the published address. Fixed main revision 6d969f92 moves the byte-identical published-address line from 36 to 41; its complete prose changes were read. A full scan of that revision is still pending. Fixed main revision 5be885e8 retains the identical address line at 41 and appends only the reviewed R5 status section. Its full-source binding is renewed; no new complete scan has been executed.",
+       "diagnostics": [
+         {
+           "line": 41,
+@@ -1292,5 +1292,22 @@
+     "prior_observed_scan_remains_historical": true,
+     "new_source_full_scan_executed": false,
+     "accepted_diagnostic_count_unchanged": true
++  },
++  "latest_source_review": {
++    "source_commit": "5be885e8dd2ab7aa4e1e90c202dc28e2cdf5badb",
++    "path": "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md",
++    "before_blob": "4d5db0c131ba5705b833ba5d97bd5f088ca49457",
++    "after_blob": "155ab3cefab3106cb9c53409e729bbb65d4144f6",
++    "before_sha256": "7b15ff82e882b21dbdb4d468de8bd70a74168f26908e1fa06fbe9c8020ba19a5",
++    "after_sha256": "ed063f2ae4520647f077cf158582648860ff92fc6deb2ed82e3c23e34a8be0d5",
++    "old_line": 41,
++    "new_line": 41,
++    "entire_address_line_unchanged": true,
++    "line_sha256": "811e91aca5ca712fc9f879d5625f4c44c493e67608247edfa499477f62d7d59f",
++    "change_scope": "Existing source is an exact prefix; only the final R5 status section and its separating blank lines were appended.",
++    "previous_followup_review_preserved": true,
++    "prior_observed_scan_remains_historical": true,
++    "new_source_full_scan_executed": false,
++    "accepted_diagnostic_count_unchanged": true
+   }
+ }

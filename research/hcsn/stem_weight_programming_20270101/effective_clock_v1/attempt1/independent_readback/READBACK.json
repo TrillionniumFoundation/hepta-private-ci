@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.hcsn.effective-clock.archive-readback.v1",
+  "source_commit": "920f44d3e5ac77d29c63ed53e48f48fdbac729b6",
+  "archive": {
+    "bytes": 40684,
+    "sha256": "1027c3ff8c0ff5306bfa7b193a9ac6a2a39d2de03d3e2f4f9849c63d5ee050f0",
+    "git_blob": "6a9815d2539d9ffc24d740c5314b350639360fa3"
+  },
+  "member_count": 39,
+  "artifact_identities_verified": 38,
+  "source_identities_verified": 13,
+  "controls_verified": 4,
+  "trace_steps": 4,
+  "original_recorded_checks": 49,
+  "original_execution": {
+    "started_utc": "2027-01-02T09:11:56.669114+00:00",
+    "finished_utc": "2027-01-02T09:11:57.466253+00:00",
+    "exit_code": 0,
+    "elapsed_ns": 797137169,
+    "attempt": 1
+  },
+  "cases": [
+    {
+      "case": "tiny_low",
+      "input_keys": [
+        "boundary",
+        "cursor",
+        "elapsed",
+        "inputs",
+        "memory",
+        "physical_time",
+        "ready"
+      ],
+      "output_keys": [
+        "boundary",
+        "cursor",
+        "features",
+        "memory",
+        "outputs",
+        "physical_time",
+        "ready"
+      ],
+      "memory_unchanged": true,
+      "output_clock": 1.0,
+      "output_memory_hex": [
+        "0x1.0000000000000p-2",
+        "0x1.0000000000000p-2",
+        "0x1.0000000000000p-2",
+        "0x1.0000000000000p-2"
+      ]
+    },
+    {
+      "case": "tiny_high",
+      "input_keys": [
+        "boundary",
+        "cursor",
+        "elapsed",
+        "inputs",
+        "memory",
+        "physical_time",
+        "ready"
+      ],
+      "output_keys": [
+        "boundary",
+        "cursor",
+        "features",
+        "memory",
+        "outputs",
+        "physical_time",
+        "ready"
+      ],
+      "memory_unchanged": true,
+      "output_clock": 1.0,
+      "output_memory_hex": [
+        "0x1.8000000000000p-1",
+        "0x1.8000000000000p-1",
+        "0x1.8000000000000p-1",
+        "0x1.8000000000000p-1"
+      ]
+    },
+    {
+      "case": "normal_low",
+      "input_keys": [
+        "boundary",
+        "cursor",
+        "elapsed",
+        "inputs",
+        "memory",
+        "physical_time",
+        "ready"
+      ],
+      "output_keys": [
+        "boundary",
+        "cursor",
+        "features",
+        "memory",
+        "outputs",
+        "physical_time",
+        "ready"
+      ],
+      "memory_unchanged": false,
+      "output_clock": 2.0,
+      "output_memory_hex": [
+        "0x1.7055b6df92a0cp-2",
+        "0x1.7055b6df92a0cp-2",
+        "0x1.7055b6df92a0cp-2",
+        "0x1.7055b6df92a0cp-2"
+      ]
+    },
+    {
+      "case": "normal_high",
+      "input_keys": [
+        "boundary",
+        "cursor",
+        "elapsed",
+        "inputs",
+        "memory",
+        "physical_time",
+        "ready"
+      ],
+      "output_keys": [
+        "boundary",
+        "cursor",
+        "features",
+        "memory",
+        "outputs",
+        "physical_time",
+        "ready"
+      ],
+      "memory_unchanged": false,
+      "output_clock": 2.0,
+      "output_memory_hex": [
+        "0x1.165834487d0d4p-1",
+        "0x1.165834487d0d4p-1",
+        "0x1.165834487d0d4p-1",
+        "0x1.165834487d0d4p-1"
+      ]
+    }
+  ],
+  "normal_decimal_error": "6.2143768363941815838609414803825535827460815991512692521275500983214263628270401782E-18",
+  "model_npz_fields": [
+    "blocks.0.drive.bias",
+    "blocks.0.drive.weight",
+    "blocks.0.gate.bias",
+    "blocks.0.gate.weight",
+    "blocks.0.out.bias",
+    "blocks.0.out.weight",
+    "blocks.0.time.bias",
+    "blocks.0.time.weight",
+    "input_projection.bias",
+    "input_projection.weight",
+    "memory_weights",
+    "metadata",
+    "rates",
+    "readout"
+  ],
+  "imported_sources_verified": 10,
+  "source_before_after_equal": true,
+  "control_before_after_equal": true,
+  "audit_model_imports": 0,
+  "audit_model_calls": 0,
+  "audit_native_calls": 0,
+  "boundary": "NPZ arrays and the archived receipts are checked; this does not replay the original experiment."
+}
+
