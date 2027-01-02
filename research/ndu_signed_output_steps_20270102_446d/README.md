@@ -1,0 +1,26 @@
+# Signed finite output steps for the fixed OOF portfolio
+
+Four saved positive OOF directions are strictly negative. Allowing signed output weights with l1 norm at most one gives four reverse directions with positive finite steps on the same empirical objective. This directory records the proof, one exact aggregate arithmetic execution and its independent static review.
+
+In existing ridge order `[1e-6, 1e-3, 1, 1000]`, the coefficients applied to stored post-tanh outputs are `[-2^-10, -2^-10, -2^-10, -2^-1]`. Ideal F gain lower bounds are approximately `[1.3615557252833953e-9, 9.8713486230985866e-10, 2.2796908564000497e-10, 2.787539880146019e-10]`. Exact fractions are retained in `SIGNED_STEP_RESULT.json`.
+
+The Chinese theorem proves signed-family concavity, a curvature lower bound, finite steps, speech MSE improvement, the outer NDU bound and a sufficient added-cost gate. Its error allowance is the total comparison error across both baseline and candidate endpoints.
+
+## Inputs and execution
+
+Inputs come from commit `3f5d53f69a584709cfc268a554e249d1ee4c7c1c`, below `research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/oof_output_portfolio_20270102/`:
+
+| Driver input | Original path below that directory | Git blob |
+|---|---|---|
+| OOF_RESULT.json | actual_v1/RESULT.json | 51c09146cc443220b1a71d0e3d5557a84db30c27 |
+| OOF_INDEPENDENT_READBACK_V3.json | independent_readback/v3/INDEPENDENT_READBACK.json | 727d46ebfd2a5fb88d5fb20bbcc71af164611d9b |
+
+For an independent reproduction, put the driver and these two exact inputs in a fresh empty directory and run `python3 -B evaluate_signed_steps.py`. The driver verifies byte counts and SHA256 hashes; exclusive start/result files refuse accidental reuse of a completed directory. Committed results preserve the original execution.
+
+That execution completed four aggregate ray evaluations in 0.005706750991521403 seconds. It performed no new coordinate dots, row aggregate reductions, model calls, tanh, fits, inverse roots, image atom reads, validation/test reads, prediction-array writes or weight writes. The original owner's 81-check OOF readback was read, not rerun.
+
+## Scope
+
+The OOF data were already used for development. The result applies to their saved binary64 words interpreted as real outputs and uniformly to each original admissible fixed image law. Image outputs are unchanged. Output scaling does not equal scaling a pre-tanh head.
+
+The small margins must pay for actual rounding and added costs. Production floating-point reductions, a tensor deployment mapping, actual cost conversion and new-source adoption remain unqualified. The prior fullfit validation failure is unchanged. All six macro blockers remain open.

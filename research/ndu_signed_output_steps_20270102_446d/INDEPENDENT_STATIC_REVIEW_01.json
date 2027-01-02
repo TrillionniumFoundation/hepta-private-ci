@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.signed-output-step-independent-static-review.v1",
+  "reviewer": "/root/pq_migration",
+  "scope": "Full static read of theorem and aggregate evaluator; no scientific re-execution",
+  "mathematical_checks": {
+    "signed_ray_derivatives": "PASS",
+    "speech_MSE_factors_4_and_2": "PASS",
+    "curvature_lower_minus_1_plus_8_beta_times_qbar": "PASS",
+    "H_prime_upper_a_H_on_nonpositive_U": "PASS",
+    "quality_cost_lipschitz_1_plus_4_beta": "PASS"
+  },
+  "clarifications_applied_by_root": [
+    "The cost threshold is a sufficient condition supplied by the conservative lower bound, not a necessary condition for actual positive gain.",
+    "R denotes the total error budget for the final comparison, including both baseline and candidate endpoints."
+  ],
+  "numeric_driver_sha256_unchanged": "33e565c8b5cb348f4a3a7b3bced666b239b407f5dcc699cf7eb486215b82fafa",
+  "numeric_execution_repeated": false,
+  "coordinate_dots_repeated": false,
+  "new_validation_test_reads": false,
+  "actual_rounding_or_cost_qualification": false,
+  "fresh_cross_source_adoption": false,
+  "all_macro_blockers_closed": false
+}
