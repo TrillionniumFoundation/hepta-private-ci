@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.skills-install-nonblocking.root-review.v2",
+  "status": "SOURCE_ACCEPTED_RUST_UNRUN",
+  "reviewed_parent": "8862d351c450500906b9f1a4c40ff7d53577fd56",
+  "packet": {
+    "git_blob": "8f852b104d2e8566d78812832b56863b5da44a66",
+    "bytes": 3703244,
+    "sha256": "aea3aca6b2a5efb29ad1d454ed904eb31374587179751c33f06102ba0d13cc3e",
+    "whole_members_verified": 88
+  },
+  "files": [
+    "codex-rs/skills/src/lib.rs",
+    "codex-rs/skills/src/system_skills_install_tests.rs",
+    "codex-rs/ext/skills/src/host_service.rs",
+    "codex-rs/core/src/thread_manager.rs",
+    "codex-rs/ext/skills/src/host_service_installation_tests.rs"
+  ],
+  "source_changes": 422,
+  "new_tests": 6,
+  "actual_new_tests_run": 0,
+  "root_read": "Complete patch, both small production modules, both new test modules, ThreadManager changed constructor, Session warmup and SkillsWatcher true caller sections; other full originals retained by exact pin, not all claimed newly semantically read.",
+  "behavior": "Same-version cooperating installers serialize destructive updates and recheck marker inside a permanent lock. Normal ThreadManager construction defers installation; both asynchronous system-root paths await spawn_blocking. Explicit eager public constructors remain available.",
+  "cancellation": "Already started blocking work retains its own file handle and path until it returns; no hard cancellation or finite lock-wait claim.",
+  "preserved": "CWD fix and all old host/loader regression sources, Cargo dependencies, existing best-effort error policy, runtime owner and capability ownership unchanged.",
+  "new_gate_required": "Complete source at the published commit; skills, skills-extension, core and full TEST before scoped FIX then original fmt. No older source qualification is transferred.",
+  "normal_commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-skills"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-skills-extension"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-core"
+    ],
+    [
+      "just",
+      "test"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-skills",
+      "-p",
+      "codex-skills-extension",
+      "-p",
+      "codex-core"
+    ],
+    [
+      "just",
+      "fmt",
+      "--base",
+      "8862d351c450500906b9f1a4c40ff7d53577fd56"
+    ]
+  ],
+  "guard_join": [
+    {
+      "path": "AGENTS.md",
+      "ok": true,
+      "sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "codex-rs/skills/Cargo.toml",
+      "ok": true,
+      "sha": "0b2f1e622547ac47c84d948b3f676ea5907f28a9"
+    },
+    {
+      "path": "codex-rs/ext/skills/Cargo.toml",
+      "ok": true,
+      "sha": "5fe7824e4eecde06ba115e68fb90b68dfcd67667"
+    },
+    {
+      "path": "codex-rs/core/Cargo.toml",
+      "ok": true,
+      "sha": "02ebd98bd864fd5b758c9ac0832304c443a64173"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "ok": true,
+      "sha": "6c995a6197032575551e2941ae4427999cdb6240"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "ok": true,
+      "sha": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "ok": true,
+      "sha": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "justfile",
+      "ok": true,
+      "sha": "619dd8663edee70e2511edbaddcee80ebd811145"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "ok": true,
+      "sha": "d6c66d5de62b45279bd88ba1f58b4fcdf6e7ef9d"
+    },
+    {
+      "path": "codex-rs/ext/skills/src/host_service_tests.rs",
+      "ok": true,
+      "sha": "046e5cf549e13eb708a2c51ab48513bf3bde1f16"
+    },
+    {
+      "path": "codex-rs/ext/skills/src/loader/io_test_support.rs",
+      "ok": true,
+      "sha": "b9c86b6a828f0acf260e0a3afaaf8cbc9a5c1838"
+    },
+    {
+      "path": "codex-rs/ext/skills/src/host_service_invalidation_tests.rs",
+      "ok": true,
+      "sha": "bb135ce6bbbd78ffe676750565d7c8cb381417c0"
+    }
+  ]
+}
