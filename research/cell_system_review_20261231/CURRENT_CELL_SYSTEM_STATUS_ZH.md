@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
+**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [统一开发文档第25节](../../docs/DEVELOPMENT.md#25-cell-and-rsi-source-audit)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
 
 日期按用户时区记为 2026-12-31，原执行 UTC 时间戳保留。研究封存基线为 `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`；实际发布父提交为 `4021a52bcfa2f9f2a42f2bfbbcd4eec2c2ccef73`，保留期间并发加入的三个 NDU 研究文件。第 1—10 节逐字保留前次发布的历史判断和当时状态；第 11 节追加风险边界门 R2、D5—Gaussian 映射与 Q16 条件格点稳定性、独立拒绝切片和 current134 分层资格的实际结果。各结果仍绑定自己的固定源码与执行；尚未把真实动作前 forecast、转换、成本和原 owner 下一任务采用连成完整闭环，不据分开通过或运行时长宣称自主 RSI。
 
@@ -363,7 +363,7 @@ ProgramCell对象任务增量已把四项继承修补接入显式整数HIA后端
 
 下一终点是：在普通任务中冻结真实Cell/模型/目标，沿原worker与effect owner提交真实结果；由原历史形成候选，独立选择后在不同新run冷加载并实际使用；计入搜索、失败、评价、迁移、恢复和推理全部成本后，检验独立未来净收益。随后再检验改进器自身在新任务和同总预算下是否更能产生有效改进。外部助手提交代码、内部数值通过或持续运行时长不能替代这条链。
 
-完整职责、每族HIA切片和文献机制见 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
+完整职责、每族HIA切片和文献机制见 [统一开发文档第25节](../../docs/DEVELOPMENT.md#25-cell-and-rsi-source-audit)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
 
 ## 13. 已发布的 worker、待执行的因果 forecast 与主线并发更新
 

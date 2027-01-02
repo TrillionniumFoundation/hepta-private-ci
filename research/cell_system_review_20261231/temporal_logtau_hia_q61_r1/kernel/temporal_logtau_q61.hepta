@@ -1,0 +1,397 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_temporal_logtau_q61_r1
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  required:usize = const() {"value":80}
+  exact:bool = compare.eq(size,required)
+  branch exact validate(source,output) invalid()
+block validate(v_source:readbuf,v_output:mutbuf)
+  valid:bool = call(v_source) {"function":"valid_source"}
+  branch valid capacity(v_source,v_output) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf)
+  available:usize = buffer.len(c_output)
+  reply:usize = const() {"value":152}
+  enough:bool = compare.ge(available,reply)
+  branch enough calculate(c_source,c_output) short()
+block calculate(k_source:readbuf,k_output:mutbuf)
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  previous:u64 = buffer.load.u64.le(k_source,p8)
+  tau:u64 = buffer.load.u64.le(k_source,p16)
+  dt:u64 = buffer.load.u64.le(k_source,p24)
+  old_low:u64 = buffer.load.u64.le(k_source,p32)
+  old_high:u64 = buffer.load.u64.le(k_source,p40)
+  drive:u64 = buffer.load.u64.le(k_source,p48)
+  p64:usize = const() {"value":64}
+  p72:usize = const() {"value":72}
+  old_g_low:u64 = buffer.load.u64.le(k_source,p64)
+  old_g_high:u64 = buffer.load.u64.le(k_source,p72)
+  zero:u64 = const() {"value":0}
+  first:bool = compare.eq(previous,zero)
+  branch first seed(k_source,k_output,drive) transition(k_source,k_output,old_low,old_high,old_g_low,old_g_high,drive,tau,dt)
+block seed(s_source:readbuf,s_output:mutbuf,s_drive:u64)
+  seed_low:u64,seed_high:u64 = call(s_drive) {"function":"drive_state"}
+  no_divisions:u64 = const() {"value":0}
+  seed_written:u32 = call(s_source,s_output,seed_low,seed_high,no_divisions,no_divisions,no_divisions) {"function":"emit"}
+  ret(seed_written)
+block transition(t_source:readbuf,t_output:mutbuf,t_old_low:u64,t_old_high:u64,t_g_low:u64,t_g_high:u64,t_drive:u64,t_tau:u64,t_dt:u64)
+  next_low:u64,next_high:u64 = call(t_old_low,t_old_high,t_drive,t_tau,t_dt) {"function":"integrate_q61"}
+  old_h_low:u64,old_h_high:u64 = call(t_old_low,t_old_high,t_g_low,t_g_high) {"function":"pair_add"}
+  next_h_low:u64,next_h_high:u64 = call(old_h_low,old_h_high,next_low,next_high,t_tau,t_dt) {"function":"integrate_state"}
+  g_low:u64,g_high:u64 = call(next_h_low,next_h_high,next_low,next_high) {"function":"pair_subtract"}
+  division_rounds:u64 = const() {"value":204}
+  written:u32 = call(t_source,t_output,next_low,next_high,g_low,g_high,division_rounds) {"function":"emit"}
+  ret(written)
+block invalid()
+  rejected:u32 = const() {"value":4294967295}
+  ret(rejected)
+block short()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end
+fn valid_source(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  p56:usize = const() {"value":56}
+  version:u64 = buffer.load.u64.le(source,p0)
+  previous:u64 = buffer.load.u64.le(source,p8)
+  tau:u64 = buffer.load.u64.le(source,p16)
+  dt:u64 = buffer.load.u64.le(source,p24)
+  low:u64 = buffer.load.u64.le(source,p32)
+  high:u64 = buffer.load.u64.le(source,p40)
+  drive:u64 = buffer.load.u64.le(source,p48)
+  prediction:u64 = buffer.load.u64.le(source,p56)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  maximum:u64 = const() {"value":18446744073709551615}
+  max_tau:u64 = const() {"value":86400000000}
+  bound:u64 = const() {"value":134217728}
+  version_ok:bool = compare.eq(version,four)
+  previous_ok:bool = compare.le(previous,one)
+  tau_min:bool = compare.ge(tau,one)
+  tau_max:bool = compare.le(tau,max_tau)
+  has_previous:bool = compare.eq(previous,one)
+  dt_zero:bool = compare.eq(dt,zero)
+  dt_positive:bool = compare.gt(dt,zero)
+  dt_ok:bool = select(has_previous,dt_positive,dt_zero)
+  low_zero:bool = compare.eq(low,zero)
+  high_zero:bool = compare.eq(high,zero)
+  high_one:bool = compare.eq(high,one)
+  high_max:bool = compare.eq(high,maximum)
+  positive_limit:bool = bool.and(high_one,low_zero)
+  nonnegative:bool = bool.or(high_zero,positive_limit)
+  state_ok:bool = bool.or(nonnegative,high_max)
+  state_zero:bool = bool.and(low_zero,high_zero)
+  genesis_ok:bool = bool.or(has_previous,state_zero)
+  drive_magnitude:u64 = call(drive) {"function":"magnitude"}
+  prediction_magnitude:u64 = call(prediction) {"function":"magnitude"}
+  drive_ok:bool = compare.le(drive_magnitude,bound)
+  prediction_ok:bool = compare.le(prediction_magnitude,bound)
+  a:bool = bool.and(version_ok,previous_ok)
+  b:bool = bool.and(tau_min,tau_max)
+  c:bool = bool.and(dt_ok,state_ok)
+  d:bool = bool.and(genesis_ok,drive_ok)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  original_ok:bool = bool.and(abcd,prediction_ok)
+  p64:usize = const() {"value":64}
+  p72:usize = const() {"value":72}
+  g_low:u64 = buffer.load.u64.le(source,p64)
+  g_high:u64 = buffer.load.u64.le(source,p72)
+  two:u64 = const() {"value":2}
+  negative_two:u64 = const() {"value":18446744073709551614}
+  g_low_zero:bool = compare.eq(g_low,zero)
+  g_high_zero:bool = compare.eq(g_high,zero)
+  g_positive_interior:bool = compare.lt(g_high,two)
+  g_at_upper_high:bool = compare.eq(g_high,two)
+  g_at_upper:bool = bool.and(g_at_upper_high,g_low_zero)
+  g_negative:bool = compare.ge(g_high,negative_two)
+  g_nonnegative:bool = bool.or(g_positive_interior,g_at_upper)
+  g_bounded:bool = bool.or(g_nonnegative,g_negative)
+  g_zero:bool = bool.and(g_low_zero,g_high_zero)
+  g_seed_ok:bool = bool.or(has_previous,g_zero)
+  g_ok:bool = bool.and(g_bounded,g_seed_ok)
+  bounded:bool = bool.and(original_ok,g_ok)
+  branch bounded joint(low,high,g_low,g_high) invalid()
+block joint(j_low:u64,j_high:u64,j_g_low:u64,j_g_high:u64)
+  h_low:u64,h_high:u64 = call(j_low,j_high,j_g_low,j_g_high) {"function":"pair_add"}
+  j_zero:u64 = const() {"value":0}
+  j_one:u64 = const() {"value":1}
+  j_maximum:u64 = const() {"value":18446744073709551615}
+  h_low_zero:bool = compare.eq(h_low,j_zero)
+  h_high_zero:bool = compare.eq(h_high,j_zero)
+  h_high_one:bool = compare.eq(h_high,j_one)
+  h_high_max:bool = compare.eq(h_high,j_maximum)
+  h_upper:bool = bool.and(h_low_zero,h_high_one)
+  h_nonnegative:bool = bool.or(h_high_zero,h_upper)
+  result:bool = bool.or(h_nonnegative,h_high_max)
+  ret(result)
+block invalid()
+  denied:bool = const() {"value":false}
+  ret(denied)
+end
+fn magnitude(raw:u64) -> (u64) effects(trap) entry(entry)
+block entry(raw:u64)
+  sign:u64 = const() {"value":9223372036854775808}
+  zero:u64 = const() {"value":0}
+  negative:bool = compare.ge(raw,sign)
+  negated:u64 = int.sub.wrap(zero,raw)
+  value:u64 = select(negative,negated,raw)
+  ret(value)
+end
+fn pair_add(a_low:u64,a_high:u64,b_low:u64,b_high:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(a_low:u64,a_high:u64,b_low:u64,b_high:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  low:u64 = int.add.wrap(a_low,b_low)
+  carry:bool = compare.lt(low,a_low)
+  carry_word:u64 = select(carry,one,zero)
+  upper:u64 = int.add.wrap(a_high,b_high)
+  high:u64 = int.add.wrap(upper,carry_word)
+  ret(low,high)
+end
+fn pair_negate(low:u64,high:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(low:u64,high:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  borrow:bool = compare.gt(low,zero)
+  borrow_word:u64 = select(borrow,one,zero)
+  next_low:u64 = int.sub.wrap(zero,low)
+  upper:u64 = int.sub.wrap(zero,high)
+  next_high:u64 = int.sub.wrap(upper,borrow_word)
+  ret(next_low,next_high)
+end
+fn pair_subtract(a_low:u64,a_high:u64,b_low:u64,b_high:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(a_low:u64,a_high:u64,b_low:u64,b_high:u64)
+  negative_low:u64,negative_high:u64 = call(b_low,b_high) {"function":"pair_negate"}
+  low:u64,high:u64 = call(a_low,a_high,negative_low,negative_high) {"function":"pair_add"}
+  ret(low,high)
+end
+fn wide_less_equal(a_low:u64,a_high:u64,b_low:u64,b_high:u64) -> (bool) effects() entry(entry)
+block entry(a_low:u64,a_high:u64,b_low:u64,b_high:u64)
+  upper_less:bool = compare.lt(a_high,b_high)
+  upper_equal:bool = compare.eq(a_high,b_high)
+  lower_less_equal:bool = compare.le(a_low,b_low)
+  same_upper:bool = bool.and(upper_equal,lower_less_equal)
+  result:bool = bool.or(upper_less,same_upper)
+  ret(result)
+end
+fn multiply_wide(a:u64,b:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  a0:u64 = bit.and(a,mask)
+  a1:u64 = int.shr.checked(a,shift)
+  b0:u64 = bit.and(b,mask)
+  b1:u64 = int.shr.checked(b,shift)
+  p0:u64 = int.mul.checked(a0,b0)
+  p1:u64 = int.mul.checked(a0,b1)
+  p2:u64 = int.mul.checked(a1,b0)
+  p3:u64 = int.mul.checked(a1,b1)
+  carry0:u64 = int.shr.checked(p0,shift)
+  bottom1:u64 = bit.and(p1,mask)
+  bottom2:u64 = bit.and(p2,mask)
+  middle0:u64 = int.add.checked(carry0,bottom1)
+  middle:u64 = int.add.checked(middle0,bottom2)
+  top1:u64 = int.shr.checked(p1,shift)
+  top2:u64 = int.shr.checked(p2,shift)
+  carry1:u64 = int.shr.checked(middle,shift)
+  upper0:u64 = int.add.checked(p3,top1)
+  upper1:u64 = int.add.checked(upper0,top2)
+  high:u64 = int.add.checked(upper1,carry1)
+  bottom0:u64 = bit.and(p0,mask)
+  middle_low:u64 = bit.and(middle,mask)
+  shifted:u64 = int.shl.checked(middle_low,shift)
+  low:u64 = bit.or(bottom0,shifted)
+  ret(low,high)
+end
+fn divide_102(n_low:u64,n_high:u64,d_low:u64,d_high:u64) -> (u64,u64,bool) effects(trap) entry(entry)
+block entry(n_low:u64,n_high:u64,d_low:u64,d_high:u64)
+  count:u64 = const() {"value":102}
+  zero:u64 = const() {"value":0}
+  jump loop(n_low,n_high,d_low,d_high,count,zero,zero,zero,zero)
+block loop(l_n_low:u64,l_n_high:u64,l_d_low:u64,l_d_high:u64,l_count:u64,l_q_low:u64,l_q_high:u64,l_r_low:u64,l_r_high:u64)
+  l_zero:u64 = const() {"value":0}
+  more:bool = compare.gt(l_count,l_zero)
+  branch more bit(l_n_low,l_n_high,l_d_low,l_d_high,l_count,l_q_low,l_q_high,l_r_low,l_r_high) done(l_q_low,l_q_high,l_r_low,l_r_high)
+block bit(b_n_low:u64,b_n_high:u64,b_d_low:u64,b_d_high:u64,b_count:u64,b_q_low:u64,b_q_high:u64,b_r_low:u64,b_r_high:u64)
+  b_one:u64 = const() {"value":1}
+  index:u64 = int.sub.checked(b_count,b_one)
+  split:u64 = const() {"value":64}
+  in_high:bool = compare.ge(index,split)
+  branch in_high high_bit(b_n_low,b_n_high,b_d_low,b_d_high,index,b_q_low,b_q_high,b_r_low,b_r_high) low_bit(b_n_low,b_n_high,b_d_low,b_d_high,index,b_q_low,b_q_high,b_r_low,b_r_high)
+block high_bit(h_n_low:u64,h_n_high:u64,h_d_low:u64,h_d_high:u64,h_index:u64,h_q_low:u64,h_q_high:u64,h_r_low:u64,h_r_high:u64)
+  h_split:u64 = const() {"value":64}
+  h_shift:u64 = int.sub.checked(h_index,h_split)
+  h_shifted:u64 = int.shr.checked(h_n_high,h_shift)
+  h_one:u64 = const() {"value":1}
+  h_bit:u64 = bit.and(h_shifted,h_one)
+  jump advance(h_n_low,h_n_high,h_d_low,h_d_high,h_index,h_q_low,h_q_high,h_r_low,h_r_high,h_bit)
+block low_bit(i_n_low:u64,i_n_high:u64,i_d_low:u64,i_d_high:u64,i_index:u64,i_q_low:u64,i_q_high:u64,i_r_low:u64,i_r_high:u64)
+  i_shifted:u64 = int.shr.checked(i_n_low,i_index)
+  i_one:u64 = const() {"value":1}
+  i_bit:u64 = bit.and(i_shifted,i_one)
+  jump advance(i_n_low,i_n_high,i_d_low,i_d_high,i_index,i_q_low,i_q_high,i_r_low,i_r_high,i_bit)
+block advance(a_n_low:u64,a_n_high:u64,a_d_low:u64,a_d_high:u64,a_index:u64,a_q_low:u64,a_q_high:u64,a_r_low:u64,a_r_high:u64,a_bit:u64)
+  a_two:u64 = const() {"value":2}
+  a_shift:u64 = const() {"value":63}
+  r_carry:u64 = int.shr.checked(a_r_low,a_shift)
+  r_lower:u64 = int.mul.wrap(a_r_low,a_two)
+  r_low:u64 = int.add.checked(r_lower,a_bit)
+  r_upper:u64 = int.mul.checked(a_r_high,a_two)
+  r_high:u64 = int.add.checked(r_upper,r_carry)
+  q_carry:u64 = int.shr.checked(a_q_low,a_shift)
+  q_low:u64 = int.mul.wrap(a_q_low,a_two)
+  q_upper:u64 = int.mul.checked(a_q_high,a_two)
+  q_high:u64 = int.add.checked(q_upper,q_carry)
+  fits:bool = call(a_d_low,a_d_high,r_low,r_high) {"function":"wide_less_equal"}
+  branch fits subtract(a_n_low,a_n_high,a_d_low,a_d_high,a_index,q_low,q_high,r_low,r_high) loop(a_n_low,a_n_high,a_d_low,a_d_high,a_index,q_low,q_high,r_low,r_high)
+block subtract(s_n_low:u64,s_n_high:u64,s_d_low:u64,s_d_high:u64,s_index:u64,s_q_low:u64,s_q_high:u64,s_r_low:u64,s_r_high:u64)
+  reduced_low:u64,reduced_high:u64 = call(s_r_low,s_r_high,s_d_low,s_d_high) {"function":"pair_subtract"}
+  s_one:u64 = const() {"value":1}
+  quotient_low:u64 = int.add.checked(s_q_low,s_one)
+  jump loop(s_n_low,s_n_high,s_d_low,s_d_high,s_index,quotient_low,s_q_high,reduced_low,reduced_high)
+block done(d_q_low:u64,d_q_high:u64,d_r_low:u64,d_r_high:u64)
+  remainder_bits:u64 = bit.or(d_r_low,d_r_high)
+  d_zero:u64 = const() {"value":0}
+  nonzero:bool = compare.gt(remainder_bits,d_zero)
+  ret(d_q_low,d_q_high,nonzero)
+end
+fn drive_state(raw:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(raw:u64)
+  value:u64 = call(raw) {"function":"magnitude"}
+  mask:u64 = const() {"value":134217727}
+  low_bits:u64 = bit.and(value,mask)
+  fraction_bits:u64 = const() {"value":37}
+  shift:u64 = const() {"value":27}
+  low:u64 = int.shl.checked(low_bits,fraction_bits)
+  high:u64 = int.shr.checked(value,shift)
+  negative_low:u64,negative_high:u64 = call(low,high) {"function":"pair_negate"}
+  sign:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(raw,sign)
+  result_low:u64 = select(negative,negative_low,low)
+  result_high:u64 = select(negative,negative_high,high)
+  ret(result_low,result_high)
+end
+fn project_q24(low:u64,high:u64) -> (u64) effects(trap) entry(entry)
+block entry(low:u64,high:u64)
+  sign:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(high,sign)
+  negative_low:u64,negative_high:u64 = call(low,high) {"function":"pair_negate"}
+  magnitude_low:u64 = select(negative,negative_low,low)
+  magnitude_high:u64 = select(negative,negative_high,high)
+  fraction_bits:u64 = const() {"value":37}
+  shift:u64 = const() {"value":27}
+  bottom:u64 = int.shr.checked(magnitude_low,fraction_bits)
+  top:u64 = int.shl.checked(magnitude_high,shift)
+  magnitude:u64 = bit.or(bottom,top)
+  zero:u64 = const() {"value":0}
+  negated:u64 = int.sub.wrap(zero,magnitude)
+  raw:u64 = select(negative,negated,magnitude)
+  ret(raw)
+end
+fn integrate_state(old_low:u64,old_high:u64,target_low:u64,target_high:u64,tau:u64,dt:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(old_low:u64,old_high:u64,target_low:u64,target_high:u64,tau:u64,dt:u64)
+  delta_low:u64,delta_high:u64 = call(old_low,old_high,target_low,target_high) {"function":"pair_subtract"}
+  negative_low:u64,negative_high:u64 = call(delta_low,delta_high) {"function":"pair_negate"}
+  sign:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(delta_high,sign)
+  magnitude_low:u64 = select(negative,negative_low,delta_low)
+  magnitude_high:u64 = select(negative,negative_high,delta_high)
+  product_low:u64,product_high:u64 = call(magnitude_low,tau) {"function":"multiply_wide"}
+  extra_high:u64 = int.mul.checked(magnitude_high,tau)
+  numerator_high:u64 = int.add.checked(product_high,extra_high)
+  zero:u64 = const() {"value":0}
+  denominator_low:u64,denominator_high:u64 = call(tau,zero,dt,zero) {"function":"pair_add"}
+  quotient_low:u64,quotient_high:u64,remainder:bool = call(product_low,numerator_high,denominator_low,denominator_high) {"function":"divide_102"}
+  minus_low:u64,minus_high:u64 = call(quotient_low,quotient_high) {"function":"pair_negate"}
+  signed_low:u64 = select(negative,minus_low,quotient_low)
+  signed_high:u64 = select(negative,minus_high,quotient_high)
+  base_low:u64,base_high:u64 = call(target_low,target_high,signed_low,signed_high) {"function":"pair_add"}
+  base_bits:u64 = bit.or(base_low,base_high)
+  base_nonzero:bool = compare.gt(base_bits,zero)
+  base_nonnegative:bool = compare.lt(base_high,sign)
+  base_positive:bool = bool.and(base_nonzero,base_nonnegative)
+  base_negative:bool = compare.ge(base_high,sign)
+  no:bool = const() {"value":false}
+  numerator_nonnegative:bool = compare.eq(negative,no)
+  decrease_sign:bool = bool.and(base_positive,negative)
+  increase_sign:bool = bool.and(base_negative,numerator_nonnegative)
+  decrease:bool = bool.and(decrease_sign,remainder)
+  increase:bool = bool.and(increase_sign,remainder)
+  one:u64 = const() {"value":1}
+  lowered_low:u64,lowered_high:u64 = call(base_low,base_high,one,zero) {"function":"pair_subtract"}
+  raised_low:u64,raised_high:u64 = call(base_low,base_high,one,zero) {"function":"pair_add"}
+  first_low:u64 = select(decrease,lowered_low,base_low)
+  first_high:u64 = select(decrease,lowered_high,base_high)
+  result_low:u64 = select(increase,raised_low,first_low)
+  result_high:u64 = select(increase,raised_high,first_high)
+  ret(result_low,result_high)
+end
+fn integrate_q61(old_low:u64,old_high:u64,drive:u64,tau:u64,dt:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(old_low:u64,old_high:u64,drive:u64,tau:u64,dt:u64)
+  target_low:u64,target_high:u64 = call(drive) {"function":"drive_state"}
+  next_low:u64,next_high:u64 = call(old_low,old_high,target_low,target_high,tau,dt) {"function":"integrate_state"}
+  ret(next_low,next_high)
+end
+fn emit(source:readbuf,output:mutbuf,low:u64,high:u64,g_low:u64,g_high:u64,rounds:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,low:u64,high:u64,g_low:u64,g_high:u64,rounds:u64)
+  first:usize = const() {"value":0}
+  jump copy(source,output,low,high,g_low,g_high,rounds,first)
+block copy(c_source:readbuf,c_output:mutbuf,c_low:u64,c_high:u64,c_g_low:u64,c_g_high:u64,c_rounds:u64,c_offset:usize)
+  end_at:usize = const() {"value":80}
+  more:bool = compare.lt(c_offset,end_at)
+  branch more word(c_source,c_output,c_low,c_high,c_g_low,c_g_high,c_rounds,c_offset) result(c_source,c_output,c_low,c_high,c_g_low,c_g_high,c_rounds)
+block word(w_source:readbuf,w_output:mutbuf,w_low:u64,w_high:u64,w_g_low:u64,w_g_high:u64,w_rounds:u64,w_offset:usize)
+  value:u64 = buffer.load.u64.le(w_source,w_offset)
+  _ = buffer.store.u64.le(w_output,w_offset,value)
+  stride:usize = const() {"value":8}
+  next_offset:usize = int.add.checked(w_offset,stride)
+  jump copy(w_source,w_output,w_low,w_high,w_g_low,w_g_high,w_rounds,next_offset)
+block result(r_source:readbuf,r_output:mutbuf,r_low:u64,r_high:u64,r_g_low:u64,r_g_high:u64,r_rounds:u64)
+  projection:u64 = call(r_low,r_high) {"function":"project_q24"}
+  response:u64 = call(r_g_low,r_g_high) {"function":"project_q24"}
+  prediction_at:usize = const() {"value":56}
+  prediction:u64 = buffer.load.u64.le(r_source,prediction_at)
+  difference:u64 = int.sub.wrap(projection,prediction)
+  error:u64 = call(difference) {"function":"magnitude"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  sign:u64 = const() {"value":9223372036854775808}
+  nonzero:bool = compare.gt(projection,zero)
+  nonnegative:bool = compare.lt(projection,sign)
+  positive:bool = bool.and(nonzero,nonnegative)
+  active:u64 = select(positive,one,zero)
+  p80:usize = const() {"value":80}
+  p88:usize = const() {"value":88}
+  p96:usize = const() {"value":96}
+  p104:usize = const() {"value":104}
+  p112:usize = const() {"value":112}
+  p120:usize = const() {"value":120}
+  p128:usize = const() {"value":128}
+  p136:usize = const() {"value":136}
+  p144:usize = const() {"value":144}
+  _ = buffer.store.u64.le(r_output,p80,r_low)
+  _ = buffer.store.u64.le(r_output,p88,r_high)
+  _ = buffer.store.u64.le(r_output,p96,r_g_low)
+  _ = buffer.store.u64.le(r_output,p104,r_g_high)
+  _ = buffer.store.u64.le(r_output,p112,projection)
+  _ = buffer.store.u64.le(r_output,p120,response)
+  _ = buffer.store.u64.le(r_output,p128,error)
+  _ = buffer.store.u64.le(r_output,p136,active)
+  _ = buffer.store.u64.le(r_output,p144,r_rounds)
+  written:u32 = const() {"value":152}
+  ret(written)
+end

@@ -1,0 +1,85 @@
+{
+  "additional_numerical_guard": 0.0,
+  "assets": {
+    "cold": {
+      "bytes": 9989,
+      "path": "/home/agent/pft_recovery_20261230/neuron/reconstructed_run/closed_loop/candidate/CONSUMED_ARRAYS.npz",
+      "sha256": "193a57f90d5c23729dc55e4bd13f5e8de4d0e85d1252275ac6a1f1f1cae2f9fc"
+    },
+    "drift": {
+      "bytes": 40154,
+      "path": "/home/agent/pft_recovery_20261230/neuron/reconstructed_run/drift/hcsn_drift_arrays.npz",
+      "sha256": "668afc3b580dd50d50520f26326819c824f7e1f95f64f428441563214561a266"
+    },
+    "episodes": {
+      "bytes": 235925,
+      "path": "/home/agent/pft_recovery_20261230/neuron/reconstructed_run/prospective/EPISODE_MANIFEST.json",
+      "sha256": "3b49cfcb0f96eb00b4aaa8b4b708d84eeeb6b22b79eef5638c06848fd4939545"
+    },
+    "inputs": {
+      "bytes": 5991031,
+      "path": "/home/agent/pft_recovery_20261230/neuron/reconstructed_run/prospective/INPUTS.npz",
+      "sha256": "5e84a9af37e05a9c4f82db3b493798d19d674758ff18d3a46296260466300b7e"
+    },
+    "panel": {
+      "bytes": 3400541,
+      "path": "/home/agent/pft_recovery_20261230/neuron/reconstructed_run/prospective/core_readout/CONSUMED_ARRAYS.npz",
+      "sha256": "b1704a55bae3030665ad3f648b2695fe9f29406505a2b35267211cac792ee030"
+    },
+    "parent": {
+      "bytes": 6900,
+      "path": "/home/agent/pft_recovery_20261230/neuron/reconstructed_run/closed_loop/evidence_fast_core_and_readout_edit.npz",
+      "sha256": "53a6d90aed6aceca8b24a690330bc03b2a8bf217e13b84e7818d942df98972be"
+    }
+  },
+  "budget_reporting": "No original norm/energy cap. If feasible report this witness q2/six-row norm and fixed-feature COLD/all-other-events margin RMSE against original .01 gates. Not a minimum-cost QP, no F32 qualification.",
+  "constraints": "A v >= b; target h[0] with b=.020001; ascending original-correct terminal rows y_i*h_i with b=min(y_i*native_margin_i,1e-4); COLD final row label+1 same cap. All constructed F64 A,b entries interpreted as exact rational for exact checks.",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "dual_convention": "lambda=-ineqlin.marginals, A.T lambda=0, lambda>=0, sum lambda<=1. Raw duals retained.",
+  "exact_infeasibility_attempt": "Use every strictly positive unrounded uniform-slack dual entry. Exact Fraction RREF of A_support.T lambda=0, sum lambda=1. Free columns, if any, fixed to exact binary rational values of corresponding solver dual entries. Accept an exact contradiction only after lambda>=0, A.T lambda exactly zero, and lambda.T b strictly positive.",
+  "exact_primal_attempt": "Check each returned F64 primal exactly as dyadic rational. If violated but every A_i v>0, scale by smallest power of two covering max b_i/(A_i v), then recheck exactly; reject overflow or unchanged violations. This only constructs a mathematical witness, not a consumed model.",
+  "field": "Original stored F32 readout rows 8,9 promoted to F64; v=w1-w0; original core_readout parent with 637 correct terminals. P1 excluded as parent.",
+  "linprog": {
+    "calls": 2,
+    "feasibility": "zero objective, all 11 v coordinates unbounded",
+    "method": "highs-ds",
+    "options": {
+      "dual_feasibility_tolerance": 1e-09,
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-09,
+      "time_limit": 30.0
+    },
+    "uniform_slack": "min t >=0 with A v + t*ones >= b; v unbounded"
+  },
+  "not_included": [
+    "QP optimization",
+    "new model forwards",
+    "P1 as parent",
+    "data/label/threshold changes",
+    "unseen evaluation",
+    "general cryptanalysis or hardness work"
+  ],
+  "original_correct_rule": "np.where(native_margin > 0, +1, -1) == truth terminal label; fail on any zero old-correct signed margin. Native margin = outputs[...,9]-outputs[...,8].",
+  "required_dimensions": [
+    639,
+    11
+  ],
+  "retention_margin_cap": 0.0001,
+  "retention_margin_cap_f64_hex": "0x1.a36e2eb1c432dp-14",
+  "row_order": [
+    "target index0",
+    "all original-correct terminal indices ascending",
+    "COLD terminal row0 step64"
+  ],
+  "runner_sha256": "968b25d6d01c4848800ab2079d32df5d2f42adf9123b4cca6141d879030ec8dd",
+  "schema": "pft.hcsn-terminal-feasibility-protocol.v1",
+  "scope": "Readonly algebra on existing frozen true features; no model calls, no new readout file, all panels exposed",
+  "status": "FIXED_BEFORE_LP_EXECUTION",
+  "target_index": 0,
+  "target_label": 1,
+  "target_margin": 0.020001,
+  "target_margin_f64_hex": "0x1.47b24638c9753p-6"
+}

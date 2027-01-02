@@ -85,6 +85,11 @@ REVIEWED_CURRENT_HISTORICAL_SOURCES = {
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
     }
 }
+HISTORICAL_EVOLUTION_PATH = "scripts/codespell_historical_source_evolution.json"
+HISTORICAL_EVOLUTION_DIGEST = (
+    "d7c2692e4df955a3bfdfa8f11800da9e16575d882cdca6ed95b2dcf305c6958a"
+)
+HISTORICAL_EVOLUTION_COMMIT = "16b5b0e18cf217077402a5523f6c42deb2c5db6f"
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
     "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a"
@@ -687,6 +692,120 @@ def historical_replay_plan(files, overrides=None):
     return sources, bindings
 
 
+def load_historical_source_evolution(data, expected_digest):
+    """Keep a later source insertion separate from the sealed historical ledger."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("historical source evolution review changed")
+    review = json.loads(data)
+    if (
+        review.get("schema") != 1
+        or review.get("review_state")
+        != "task-authorized-historical-source-evolution-review"
+        or review.get("scanner_version") != SCANNER_VERSION
+        or review.get("source_commit") != HISTORICAL_EVOLUTION_COMMIT
+        or review.get("ledger_sha256") != LEDGER_DIGEST
+        or not isinstance(review.get("review_note"), str)
+        or not review["review_note"].strip()
+    ):
+        raise ValueError("unreviewed historical source evolution")
+    entry = review.get("entry")
+    fields = {
+        "path",
+        "reviewed_blob",
+        "current_blob",
+        "retained_path",
+        "reviewed_bytes",
+        "reviewed_sha256",
+        "current_bytes",
+        "current_sha256",
+        "insert_after_line",
+        "inserted_lines",
+        "inserted_bytes",
+        "inserted_sha256",
+    }
+    if not isinstance(entry, dict) or set(entry) != fields:
+        raise ValueError("invalid historical source evolution fields")
+    path = canonical_path(entry["path"])
+    sealed = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
+    if (
+        sealed is None
+        or sealed["ledger_digest"] != LEDGER_DIGEST
+        or entry["reviewed_blob"] != sealed["current_blob"]
+        or not isinstance(entry["current_blob"], str)
+        or not HEX40.fullmatch(entry["current_blob"])
+        or entry["current_blob"] in {entry["reviewed_blob"], sealed["prior_blob"]}
+        or canonical_path(entry["retained_path"])
+        != f"{HISTORICAL_REPLAY_PREFIX}/{entry['reviewed_blob']}/{PurePosixPath(path).name}.bin"
+    ):
+        raise ValueError("historical source evolution lacks its exact sealed source")
+    for name in ("reviewed_bytes", "current_bytes", "inserted_bytes"):
+        if type(entry[name]) is not int or entry[name] <= 0:
+            raise ValueError("invalid historical source evolution size")
+    for name in ("reviewed_sha256", "current_sha256", "inserted_sha256"):
+        if not isinstance(entry[name], str) or not HEX64.fullmatch(entry[name]):
+            raise ValueError("invalid historical source evolution digest")
+    if (
+        type(entry["insert_after_line"]) is not int
+        or entry["insert_after_line"] != 1
+        or type(entry["inserted_lines"]) is not int
+        or entry["inserted_lines"] != 4
+        or entry["current_bytes"] != entry["reviewed_bytes"] + entry["inserted_bytes"]
+    ):
+        raise ValueError("historical source evolution must preserve every old byte")
+    return entry
+
+
+def apply_historical_source_evolution(files, sources, bindings, entry):
+    """Replay the sealed generation while requiring exactly one later live source."""
+    path = entry["path"]
+    retained = entry["retained_path"]
+    sealed = REVIEWED_CURRENT_HISTORICAL_SOURCES[path]
+    original = HISTORICAL_REPLAY[path]["source"]
+    if (
+        files.get(path) != entry["reviewed_blob"]
+        or sources.get(path) != path
+        or bindings.get(path) != entry["reviewed_blob"]
+        or bindings.get(original) != sealed["prior_blob"]
+        or retained in files
+        or retained in bindings
+        or retained in sources.values()
+    ):
+        raise ValueError("historical source evolution is outside its sealed replay")
+    evolved_sources = dict(sources)
+    evolved_bindings = dict(bindings)
+    evolved_sources[path] = retained
+    evolved_bindings[path] = entry["current_blob"]
+    evolved_bindings[retained] = entry["reviewed_blob"]
+    return evolved_sources, evolved_bindings
+
+
+def verify_historical_source_evolution(root, entry):
+    """Require the complete old document plus the one reviewed insertion."""
+    verify_files(
+        root,
+        {
+            entry["path"]: entry["current_blob"],
+            entry["retained_path"]: entry["reviewed_blob"],
+        },
+    )
+    old = (root / entry["retained_path"]).read_bytes()
+    current = (root / entry["path"]).read_bytes()
+    lines = current.splitlines(keepends=True)
+    start = entry["insert_after_line"]
+    stop = start + entry["inserted_lines"]
+    insertion = b"".join(lines[start:stop])
+    if (
+        len(old) != entry["reviewed_bytes"]
+        or hashlib.sha256(old).hexdigest() != entry["reviewed_sha256"]
+        or len(current) != entry["current_bytes"]
+        or hashlib.sha256(current).hexdigest() != entry["current_sha256"]
+        or len(insertion) != entry["inserted_bytes"]
+        or hashlib.sha256(insertion).hexdigest() != entry["inserted_sha256"]
+        or b"".join(lines[:start] + lines[stop:]) != old
+    ):
+        raise ValueError("historical source evolution changes the reviewed document")
+
+
 def materialize_historical_replay(root, destination, files, sources):
     """Copy exact retained inputs into an isolated tree at their original paths."""
     if set(files) != set(sources) or len(set(sources.values())) != len(sources):
@@ -782,6 +901,14 @@ def main():
         files.update(frozen_files)
         historical_files = dict(files)
         historical_sources, files = historical_replay_plan(historical_files)
+        evolution_path = root / HISTORICAL_EVOLUTION_PATH
+        evolution = load_historical_source_evolution(
+            evolution_path.read_bytes(), HISTORICAL_EVOLUTION_DIGEST
+        )
+        evolution_blob = actual_blob(root, HISTORICAL_EVOLUTION_PATH)
+        historical_sources, files = apply_historical_source_evolution(
+            historical_files, historical_sources, files, evolution
+        )
         historical_inputs = sorted(historical_files)
         files.update(
             {REVIEWED_CONFIG_PATH: CONFIG_BLOB, REVIEWED_IGNORE_PATH: IGNORE_BLOB}
@@ -832,6 +959,7 @@ def main():
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
         verify_files(root, files)
+        verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
@@ -915,7 +1043,13 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, HISTORICAL_EVOLUTION_PATH) != evolution_blob:
+            raise ValueError("historical source evolution review changed during scan")
+        load_historical_source_evolution(
+            evolution_path.read_bytes(), HISTORICAL_EVOLUTION_DIGEST
+        )
         verify_files(root, files)
+        verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)

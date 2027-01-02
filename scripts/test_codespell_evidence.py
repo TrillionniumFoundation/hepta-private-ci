@@ -1450,5 +1450,227 @@ class HistoricalReplayTests(unittest.TestCase):
             gate.verify_findings(old_coordinates, selected)
 
 
+class HistoricalSourceEvolutionTests(unittest.TestCase):
+    def setUp(self):
+        self.repository = Path(__file__).resolve().parents[1]
+        self.data = (self.repository / gate.HISTORICAL_EVOLUTION_PATH).read_bytes()
+        self.entry = gate.load_historical_source_evolution(
+            self.data, gate.HISTORICAL_EVOLUTION_DIGEST
+        )
+
+    def fixture(self, root):
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        for name in (self.entry["path"], self.entry["retained_path"]):
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((self.repository / name).read_bytes())
+        subprocess.run(["git", "add", "--", "."], cwd=root, check=True)
+
+    def test_evolution_replays_the_complete_sealed_document_without_changing_ledger(
+        self,
+    ):
+        ledger = self.repository / "scripts/codespell_evidence_ledger.json"
+        original = ledger.read_bytes()
+        files, expected, warnings = gate.load_ledger(original, gate.LEDGER_DIGEST)
+        sources, bindings = gate.historical_replay_plan(files)
+        before = (
+            dict(files),
+            dict(sources),
+            dict(bindings),
+            expected.copy(),
+            dict(warnings),
+        )
+        evolved_sources, evolved_bindings = gate.apply_historical_source_evolution(
+            files, sources, bindings, self.entry
+        )
+        path = self.entry["path"]
+        retained = self.entry["retained_path"]
+        self.assertEqual((files, sources, bindings, expected, warnings), before)
+        self.assertEqual(evolved_sources, {**sources, path: retained})
+        self.assertEqual(
+            evolved_bindings,
+            {**bindings, path: self.entry["current_blob"], retained: files[path]},
+        )
+        selected = Counter(
+            {key: count for key, count in expected.items() if key[0] == path}
+        )
+        ledger_entry = next(
+            row for row in json.loads(original)["entries"] if row["path"] == path
+        )
+        self.assertEqual(
+            selected,
+            Counter(
+                {
+                    (path, row["line"], row["diagnostic_sha256"]): row["count"]
+                    for row in ledger_entry["diagnostics"]
+                }
+            ),
+        )
+        self.assertEqual(ledger.read_bytes(), original)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.fixture(root)
+            gate.verify_historical_source_evolution(root, self.entry)
+            gate.materialize_historical_replay(
+                root, root / "replay", {path: files[path]}, {path: retained}
+            )
+            self.assertEqual(
+                (root / "replay" / path).read_bytes(), (root / retained).read_bytes()
+            )
+            self.assertEqual(
+                (root / path).read_bytes(), (self.repository / path).read_bytes()
+            )
+
+    def test_evolution_rejects_review_changes_and_unsealed_paths(self):
+        with self.assertRaises(ValueError):
+            gate.load_historical_source_evolution(
+                self.data + b" ", gate.HISTORICAL_EVOLUTION_DIGEST
+            )
+        for change in (
+            {"path": "unreviewed/document.md"},
+            {"reviewed_blob": "0" * 40},
+            {"current_blob": self.entry["reviewed_blob"]},
+            {"retained_path": "../outside.bin"},
+            {"retained_path": self.entry["path"]},
+            {"insert_after_line": True},
+            {"inserted_lines": 5},
+            {"inserted_bytes": 0},
+            {"skip": True},
+        ):
+            review = json.loads(self.data)
+            review["entry"].update(change)
+            data = json.dumps(review).encode()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.load_historical_source_evolution(
+                    data, hashlib.sha256(data).hexdigest()
+                )
+        for field in ("source_commit", "ledger_sha256"):
+            review = json.loads(self.data)
+            review[field] = "0" * len(review[field])
+            data = json.dumps(review).encode()
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gate.load_historical_source_evolution(
+                    data, hashlib.sha256(data).hexdigest()
+                )
+
+    def test_evolution_cannot_alias_sources_or_replace_an_unsealed_replay(self):
+        ledger = (
+            self.repository / "scripts/codespell_evidence_ledger.json"
+        ).read_bytes()
+        files, _, _ = gate.load_ledger(ledger, gate.LEDGER_DIGEST)
+        sources, bindings = gate.historical_replay_plan(files)
+        path = self.entry["path"]
+        retained = self.entry["retained_path"]
+        original = gate.HISTORICAL_REPLAY[path]["source"]
+        cases = (
+            ({**files, path: "0" * 40}, sources, bindings),
+            (files, {**sources, path: original}, bindings),
+            (files, sources, {**bindings, original: "0" * 40}),
+            ({**files, retained: files[path]}, sources, bindings),
+            (files, sources, {**bindings, retained: files[path]}),
+            (files, {**sources, "another.md": retained}, bindings),
+        )
+        for inputs in cases:
+            with self.subTest(inputs=inputs), self.assertRaises(ValueError):
+                gate.apply_historical_source_evolution(*inputs, self.entry)
+
+    def test_evolution_rejects_staged_and_unstaged_changes_to_either_generation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.fixture(root)
+            for name in (self.entry["path"], self.entry["retained_path"]):
+                original = (root / name).read_bytes()
+                for staged in (False, True):
+                    (root / name).write_bytes(original + b"Changed source.\n")
+                    if staged:
+                        subprocess.run(["git", "add", "--", name], cwd=root, check=True)
+                    with (
+                        self.subTest(name=name, staged=staged),
+                        self.assertRaises(ValueError),
+                    ):
+                        gate.verify_historical_source_evolution(root, self.entry)
+                    (root / name).write_bytes(original)
+                    subprocess.run(["git", "add", "--", name], cwd=root, check=True)
+                    gate.verify_historical_source_evolution(root, self.entry)
+
+    def test_evolution_never_accepts_the_old_live_document_as_a_second_version(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.fixture(root)
+            (root / self.entry["path"]).write_bytes(
+                (root / self.entry["retained_path"]).read_bytes()
+            )
+            subprocess.run(
+                ["git", "add", "--", self.entry["path"]], cwd=root, check=True
+            )
+            with self.assertRaises(ValueError):
+                gate.verify_historical_source_evolution(root, self.entry)
+
+    def test_evolution_requires_real_files_and_the_exact_inserted_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.fixture(root)
+            retained = root / self.entry["retained_path"]
+            original = retained.read_bytes()
+            retained.unlink()
+            with self.assertRaises((OSError, ValueError)):
+                gate.verify_historical_source_evolution(root, self.entry)
+            substitute = root / "same-bytes.bin"
+            substitute.write_bytes(original)
+            retained.symlink_to(substitute)
+            with self.assertRaises(ValueError):
+                gate.verify_historical_source_evolution(root, self.entry)
+            retained.unlink()
+            retained.write_bytes(original)
+            for change in ({"inserted_sha256": "0" * 64}, {"insert_after_line": 2}):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    gate.verify_historical_source_evolution(
+                        root, {**self.entry, **change}
+                    )
+
+    def test_evolution_proof_rejects_replacing_any_part_of_the_original_document(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.fixture(root)
+            path = root / self.entry["path"]
+            current = path.read_bytes()
+            changed = current[:-1] + b"!"
+            path.write_bytes(changed)
+            subprocess.run(
+                ["git", "add", "--", self.entry["path"]], cwd=root, check=True
+            )
+            forged = {
+                **self.entry,
+                "current_blob": HistoricalReplayTests.blob(changed),
+                "current_sha256": hashlib.sha256(changed).hexdigest(),
+            }
+            with self.assertRaisesRegex(ValueError, "changes the reviewed document"):
+                gate.verify_historical_source_evolution(root, forged)
+
+    def test_new_retained_source_survives_line_ending_conversion(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.fixture(root)
+            subprocess.run(
+                ["git", "config", "core.autocrlf", "true"], cwd=root, check=True
+            )
+            (root / ".gitattributes").write_bytes(
+                (self.repository / ".gitattributes").read_bytes()
+            )
+            source = self.entry["retained_path"]
+            original = (root / source).read_bytes()
+            subprocess.run(
+                ["git", "add", "--", ".gitattributes", source], cwd=root, check=True
+            )
+            (root / source).unlink()
+            subprocess.run(
+                ["git", "checkout-index", "--", source], cwd=root, check=True
+            )
+            self.assertEqual((root / source).read_bytes(), original)
+            self.assertEqual(
+                gate.actual_blob(root, source), self.entry["reviewed_blob"]
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

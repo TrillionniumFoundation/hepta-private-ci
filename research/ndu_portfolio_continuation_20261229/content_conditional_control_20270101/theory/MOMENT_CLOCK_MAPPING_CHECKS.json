@@ -1,0 +1,316 @@
+{
+  "schema": "hepta.unscaled-to-native-unit-step-mapping-checks.v1",
+  "source_ref": "00b776c041b6861273df65d41462869a76b9d17e",
+  "status": "EXACT_ALGEBRA_AND_BINARY64_DIAGNOSTICS_CHECKED",
+  "checks": [
+    {
+      "name": "same beta matches first variance Taylor coefficient",
+      "passed": true
+    },
+    {
+      "name": "nonunit physical delta fails second variance Taylor coefficient",
+      "passed": true
+    },
+    {
+      "name": "dyadic quarter-step mapped products exact",
+      "passed": true
+    },
+    {
+      "name": "general binary64 step requires mapping error",
+      "passed": true
+    },
+    {
+      "name": "unit-step exact coefficient diagnostics agree",
+      "passed": true
+    },
+    {
+      "name": "delta<1 apparent gain is objective mismatch",
+      "passed": true
+    },
+    {
+      "name": "one adjusted beta cannot match two tested variances",
+      "passed": true
+    },
+    {
+      "name": "beta0 admits the physical-delta mapping",
+      "passed": true
+    },
+    {
+      "name": "lambda0 utility rescaling preserves the whole equation",
+      "passed": true
+    },
+    {
+      "name": "positive logcosh curvature prevents nontrivial utility rescaling",
+      "passed": true
+    },
+    {
+      "name": "two-period complete tree preserves layer count and value",
+      "passed": true
+    },
+    {
+      "name": "averaging random fees loses risk",
+      "passed": true
+    },
+    {
+      "name": "continuous limits remain distinct",
+      "passed": true
+    }
+  ],
+  "mappings": [
+    {
+      "physical_step_word": "3fd0000000000000",
+      "native_delta_word": "3ff0000000000000",
+      "products": {
+        "rho": {
+          "ideal": {
+            "numerator": "3602879701896397",
+            "denominator": "72057594037927936",
+            "approx": 0.05
+          },
+          "mapped_f64": 0.05,
+          "mapped_word": "3fa999999999999a",
+          "absolute_mapping_error": {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0
+          },
+          "exact": true
+        },
+        "lambda": {
+          "ideal": {
+            "numerator": "5764607523034235",
+            "denominator": "4611686018427387904",
+            "approx": 0.00125
+          },
+          "mapped_f64": 0.00125,
+          "mapped_word": "3f547ae147ae147b",
+          "absolute_mapping_error": {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0
+          },
+          "exact": true
+        },
+        "reward_magnitude": {
+          "ideal": {
+            "numerator": "5764607523034235",
+            "denominator": "2305843009213693952",
+            "approx": 0.0025
+          },
+          "mapped_f64": 0.0025,
+          "mapped_word": "3f647ae147ae147b",
+          "absolute_mapping_error": {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0
+          },
+          "exact": true
+        },
+        "reward_bound": {
+          "ideal": {
+            "numerator": "5764607523034235",
+            "denominator": "1152921504606846976",
+            "approx": 0.005
+          },
+          "mapped_f64": 0.005,
+          "mapped_word": "3f747ae147ae147b",
+          "absolute_mapping_error": {
+            "numerator": "0",
+            "denominator": "1",
+            "approx": 0
+          },
+          "exact": true
+        }
+      },
+      "all_binary64_products_exact": true
+    },
+    {
+      "physical_step_word": "3fd3333333333333",
+      "native_delta_word": "3ff0000000000000",
+      "products": {
+        "rho": {
+          "ideal": {
+            "numerator": "19471113219505603967277331424215",
+            "denominator": "324518553658426726783156020576256",
+            "approx": 0.06
+          },
+          "mapped_f64": 0.06,
+          "mapped_word": "3faeb851eb851eb8",
+          "absolute_mapping_error": {
+            "numerator": "1080863910568919",
+            "denominator": "324518553658426726783156020576256",
+            "approx": 3.3306690738754695e-18
+          },
+          "exact": false
+        },
+        "lambda": {
+          "ideal": {
+            "numerator": "31153781151208965266779819709825",
+            "denominator": "20769187434139310514121985316880384",
+            "approx": 0.0015
+          },
+          "mapped_f64": 0.0015,
+          "mapped_word": "3f589374bc6a7efa",
+          "absolute_mapping_error": {
+            "numerator": "1152921504606847",
+            "denominator": "20769187434139310514121985316880384",
+            "approx": 5.551115123125783e-20
+          },
+          "exact": false
+        },
+        "reward_magnitude": {
+          "ideal": {
+            "numerator": "31153781151208965266779819709825",
+            "denominator": "10384593717069655257060992658440192",
+            "approx": 0.003
+          },
+          "mapped_f64": 0.003,
+          "mapped_word": "3f689374bc6a7efa",
+          "absolute_mapping_error": {
+            "numerator": "1152921504606847",
+            "denominator": "10384593717069655257060992658440192",
+            "approx": 1.1102230246251566e-19
+          },
+          "exact": false
+        },
+        "reward_bound": {
+          "ideal": {
+            "numerator": "31153781151208965266779819709825",
+            "denominator": "5192296858534827628530496329220096",
+            "approx": 0.006
+          },
+          "mapped_f64": 0.006,
+          "mapped_word": "3f789374bc6a7efa",
+          "absolute_mapping_error": {
+            "numerator": "1152921504606847",
+            "denominator": "5192296858534827628530496329220096",
+            "approx": 2.220446049250313e-19
+          },
+          "exact": false
+        }
+      },
+      "all_binary64_products_exact": false
+    }
+  ],
+  "one_step_diagnostics": [
+    {
+      "outcomes": [
+        -1,
+        0
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "variance": 0.25,
+      "target": -0.48981276083332326,
+      "naive_physical_delta": -0.4884336562469784,
+      "normalized_unit_step": -0.48981276083332326,
+      "naive_minus_target": 0.0013791045863448814,
+      "normalized_minus_target": 0,
+      "beta_required_for_this_variance": 0.11398370258439579
+    },
+    {
+      "outcomes": [
+        -2,
+        0
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "variance": 1,
+      "target": -0.9942108154641043,
+      "naive_physical_delta": -0.9841920947023758,
+      "normalized_unit_step": -0.9942108154641043,
+      "naive_minus_target": 0.010018720761728495,
+      "normalized_minus_target": 0,
+      "beta_required_for_this_variance": 0.1340423245041685
+    }
+  ],
+  "two_period_tree": {
+    "children_target": [
+      -0.48981276083332326,
+      -0.4815025148956585
+    ],
+    "children_mapped": [
+      -0.48981276083332326,
+      -0.4815025148956585
+    ],
+    "root_target": -0.46491285820296113,
+    "root_mapped": -0.46491285820296113
+  },
+  "random_fee_counterexample": {
+    "counts": [
+      3,
+      1
+    ],
+    "net_outcomes": [
+      -0.5,
+      -0.625
+    ],
+    "base_continuation": -0.5,
+    "target_joint_fee": -0.508472740231917,
+    "mean_fee_only": -0.5083333333333333,
+    "mean_fee_only_minus_target": 0.00013940689858371602
+  },
+  "continuous_limit_diagnostics": {
+    "A": 0.015625,
+    "unscaled_risk_rate_limit": 0.00078125,
+    "physical_delta_scaled_risk_rate_limit": 0.0007782218537318707,
+    "sequence": [
+      {
+        "physical_step": 0.0625,
+        "unscaled_risk_per_time": 0.0007322543136313027,
+        "naive_scaled_risk_per_time": 0.0007297591330387327
+      },
+      {
+        "physical_step": 0.00390625,
+        "unscaled_risk_per_time": 0.0007781864145684409,
+        "naive_scaled_risk_per_time": 0.0007751936164724021
+      },
+      {
+        "physical_step": 0.000244140625,
+        "unscaled_risk_per_time": 0.0007810585204438326,
+        "naive_scaled_risk_per_time": 0.0007780325915690007
+      },
+      {
+        "physical_step": 0.0000152587890625,
+        "unscaled_risk_per_time": 0.0007812380325063428,
+        "naive_scaled_risk_per_time": 0.0007782100248571044
+      }
+    ]
+  },
+  "exact_taylor_coefficients": {
+    "first": {
+      "numerator": "3602879701896397",
+      "denominator": "72057594037927936",
+      "approx": 0.05
+    },
+    "unscaled_second": {
+      "numerator": "-3602879701896397",
+      "denominator": "288230376151711744",
+      "approx": -0.0125
+    },
+    "physical_delta_second": {
+      "numerator": "-3602879701896397",
+      "denominator": "72057594037927936",
+      "approx": -0.05
+    }
+  },
+  "risk_free_diagnostic": {
+    "target": -0.4785714285714285,
+    "native": -0.4785714285714285
+  },
+  "zero_curvature_utility_rescaling_diagnostic": {
+    "scale": 0.5,
+    "target": -0.48981276083332326,
+    "mapped_back": -0.48981276083332326
+  },
+  "scalar_equation_evaluations": 17,
+  "iterative_H_solves": 0,
+  "neural_model_calls": 0,
+  "native_kernel_calls": 0,
+  "numerical_diagnostics_are_outward_intervals": false,
+  "scope": "Exact product/Taylor rational checks plus lambda=0 closed-form scalar diagnostics; not a native point/enclosure/Cell integration qualification."
+}

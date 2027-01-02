@@ -1,0 +1,161 @@
+{
+  "schema": "hcsn.refined_bounded_actuator.protocol.v1",
+  "label": "central-midpoint-one-hit-20270101-v1",
+  "status_at_freeze": "not_executed",
+  "purpose": "Qualify a separate central Hamiltonian-midpoint solver and safeguarded root-dual Newton method.",
+  "development_disclosure": "V1 smoke and coarse fits observed. Original Newton needed 25/26 solves; V2 coarse fits used six each. V3 only adds optional complete time-layer capture. Remaining panels and thresholds frozen before this driver runs.",
+  "main": {
+    "beta": 0.2,
+    "diffusion": 0.5,
+    "horizon": 0.75,
+    "refractory": 1,
+    "start": 0.6,
+    "temperature": 0.8,
+    "hit_cost": 0.1,
+    "bound": 1
+  },
+  "comparison_dual": 1.2,
+  "grids": [
+    {
+      "extent": 9,
+      "space_steps": 225,
+      "time_steps": 260
+    },
+    {
+      "extent": 9,
+      "space_steps": 450,
+      "time_steps": 1040
+    },
+    {
+      "extent": 9,
+      "space_steps": 900,
+      "time_steps": 4160
+    }
+  ],
+  "constant_policies": {
+    "passive": 0,
+    "maximum": 1,
+    "minimum": -1
+  },
+  "policies": [
+    "passive",
+    "maximum",
+    "minimum",
+    "optimal",
+    "clipped_free"
+  ],
+  "upwind_baseline": {
+    "extent": 9,
+    "space_steps": 1200,
+    "time_steps": 1200,
+    "policies": [
+      "passive",
+      "maximum"
+    ]
+  },
+  "same_risk": {
+    "epsilon": 0.35,
+    "risk_tolerance": 2e-7,
+    "newton_max_solves": 16,
+    "bisection_max_solves": 28,
+    "policies": [
+      "optimal",
+      "clipped_free"
+    ],
+    "fit_grid_indices": [
+      0,
+      1,
+      2
+    ],
+    "bisection_grid_index": 0
+  },
+  "sensitivity": {
+    "unsaturated_dual": 0.01,
+    "unsaturated_hit_cost": 0,
+    "steps": [
+      0.0001,
+      0.00005
+    ],
+    "switch_case_dual": 1.2,
+    "switch_steps": [
+      0.00002,
+      0.00001
+    ],
+    "unsaturated_minimum_distance": 0.001,
+    "policy_kinds": [
+      "optimal",
+      "clipped_free"
+    ]
+  },
+  "time_refinement": {
+    "extent": 9,
+    "space_steps": 225,
+    "time_steps": 520
+  },
+  "far_separation": [
+    {
+      "extent": 6,
+      "space_steps": 150,
+      "time_steps": 260
+    },
+    {
+      "extent": 12,
+      "space_steps": 300,
+      "time_steps": 260
+    }
+  ],
+  "thresholds": {
+    "constant_risk_fine_abs": 0.00005,
+    "constant_energy_fine_abs": 0.00005,
+    "constant_refinement_ratio": 0.5,
+    "forward_mass_abs": 5e-9,
+    "forward_objective_abs": 5e-9,
+    "value_decomposition_abs": 5e-9,
+    "grid_dominance_abs": 2e-7,
+    "unsaturated_value_envelope_abs": 0.000003,
+    "unsaturated_risk_sensitivity_abs": 0.000003,
+    "switch_risk_sensitivity_abs": 0.00005,
+    "fit_objective_agreement_abs": 5e-7,
+    "far_value_difference_abs": 1e-7
+  },
+  "budgets": {
+    "science_cpu_seconds": 360,
+    "process_cpu_hard_seconds": 420,
+    "maximum_candidate_call_entries": 240,
+    "job_timeout_minutes": 15,
+    "automatic_retries": 0,
+    "training_steps": 0,
+    "owner_writes": 0
+  },
+  "ci_version_pins": {
+    "python": "3.12",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "mpmath": "1.3.0"
+  },
+  "required_regressions": [
+    "last bracketing solve accepted",
+    "last Newton solve accepted",
+    "exhausted unconverged budget rejected",
+    "below-floor screen uses zero PDE solves",
+    "both central positivity conditions reject",
+    "optional time-layer arrays preserve all stages",
+    "invalid inputs produce strict JSON logs"
+  ],
+  "artifacts": [
+    "RESULT.json",
+    "OBSERVATIONS.json",
+    "CALLS.json",
+    "MANIFEST.json"
+  ],
+  "artifact_scope": "Original JSON metrics, checks and complete solve-entry logs. Full policy and V/q/E arrays are optional runtime return values, not serialized in these four artifacts.",
+  "limits": [
+    "Single-cell, one-hit finite-grid evidence only.",
+    "Nonlinear Hamiltonian midpoint is distinct from a trapezoidal nonlinear average.",
+    "Clipping risk sensitivity is one-sided/generalized at switches.",
+    "No rigorous continuous error bound or application/owner qualification.",
+    "Pure bisection uses the same full solver, including unused sensitivity.",
+    "Local and CI library versions are recorded.",
+    "Frozen upwind sources and prior results remain unchanged."
+  ]
+}

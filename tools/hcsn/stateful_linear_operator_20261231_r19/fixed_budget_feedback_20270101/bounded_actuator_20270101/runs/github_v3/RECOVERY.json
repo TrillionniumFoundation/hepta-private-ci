@@ -1,0 +1,62 @@
+{
+  "schema": "hcsn.bounded-actuator.ci-v3-recovery.v1",
+  "run_id": 53251767033,
+  "job_id": 164910448649,
+  "run_attempt": 1,
+  "source_commit": "a5ee42f2ec0081769ed400f860754f2c115e44df",
+  "status": "completed_success",
+  "originals": [
+    {
+      "name": "RESULT.json",
+      "sha": "67e1aa804f1540e1a75973809bfc09539afe2b98",
+      "bytes": 37323,
+      "sha256": "38cabec213e95d3d4d1d9eae6a115f944b861f25c1fac6c53669b78e76ae2408",
+      "chunks": 9
+    },
+    {
+      "name": "OBSERVATIONS.json",
+      "sha": "84dbae5d24ef30f865f978a0c6dc4318407d190b",
+      "bytes": 66872,
+      "sha256": "250eb4e2da2176555f4c9c67b8d09c6e5a7a0838e1179875670f1d80c45eff27",
+      "chunks": 15
+    },
+    {
+      "name": "CALLS.json",
+      "sha": "0c36f1e9392b9cbe75fa84e30e27adba76b979f3",
+      "bytes": 35699,
+      "sha256": "8b848c73362a6fc5e3ca5cb54adf78f9604faad2d5cc60f4d82a59a1c7013002",
+      "chunks": 8
+    },
+    {
+      "name": "MANIFEST.json",
+      "sha": "b3dd3817b6ab79902ab62f920463022b0def7198",
+      "bytes": 599,
+      "sha256": "b2286776fc750b1faf4e66645f65e41e4374120aebc572cc4fc6922bac8f7a26",
+      "chunks": 1
+    }
+  ],
+  "job_log_git_blob": "50cd8f580e7c2738c7e7c31faaf6cd02b1c1bc94",
+  "verification": {
+    "files": 4,
+    "base64_chunks": 33,
+    "decoded_bytes": 140493,
+    "git_blob_identity": true,
+    "sha256_identity": true,
+    "strict_json": true,
+    "actual_process_cpu_limits": [
+      240,
+      240
+    ]
+  },
+  "result": {
+    "checks_total": 163,
+    "checks_passed": 163,
+    "checks_failed": 0,
+    "calls_total": 103,
+    "calls_completed": 95,
+    "calls_rejected_or_failed": 8,
+    "science_cpu_seconds": 20.093042135,
+    "elapsed_seconds": 20.26749900499999
+  },
+  "scope": "Exact new V3 originals. Same scientific cases as V2 plus one actual CPU-limit check; not independent task gain. Candidate/ref frozen. No Colab/Kaggle execution or runtime release inherited."
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "hcsn.bounded_actuator.protocol.v1",
+  "label": "bounded-one-hit-actuator-20270101-v3",
+  "status_at_freeze": "not_executed",
+  "timezone": "America/New_York",
+  "purpose": "Finite-grid bounded-control qualification; separate analytic feasibility, same-dual C and same-risk J.",
+  "development_disclosure": "Main parameters explored on preserved old source; this is numerical correctness, not unseen application confirmation.",
+  "main": {
+    "beta": 0.2,
+    "diffusion": 0.5,
+    "horizon": 0.75,
+    "refractory": 1,
+    "start": 0.6,
+    "temperature": 0.8,
+    "hit_cost": 0.1,
+    "bound": 1
+  },
+  "other_panels": [
+    {
+      "id": "outward",
+      "problem": {
+        "beta": -0.3,
+        "diffusion": 0.3,
+        "horizon": 0.5,
+        "refractory": 0.5,
+        "start": 0.45,
+        "temperature": 0.6,
+        "hit_cost": 0.25,
+        "bound": 0.7
+      },
+      "dual": 0.9
+    },
+    {
+      "id": "beta_above_action_box",
+      "problem": {
+        "beta": 1.4,
+        "diffusion": 0.4,
+        "horizon": 0.4,
+        "refractory": 0.5,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0,
+        "bound": 0.4
+      },
+      "dual": 0.8
+    },
+    {
+      "id": "beta_below_action_box",
+      "problem": {
+        "beta": -1.2,
+        "diffusion": 0.5,
+        "horizon": 0.8,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 0.3
+      },
+      "dual": 0.7
+    },
+    {
+      "id": "zero_bound",
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 0
+      },
+      "dual": 1.2
+    }
+  ],
+  "extent": 9,
+  "main_grid_steps": [
+    300,
+    600,
+    1200
+  ],
+  "other_grid_steps": 300,
+  "comparison_dual": 1.2,
+  "same_risk": {
+    "epsilon": 0.35,
+    "grid_steps": 600,
+    "risk_tolerance": 2e-07,
+    "max_solves": 28,
+    "policies": [
+      "optimal",
+      "clipped_free"
+    ]
+  },
+  "tight_budget": {
+    "epsilon": 0.29,
+    "grid_steps": 600,
+    "risk_tolerance": 2e-06,
+    "max_solves": 28,
+    "policy": "optimal",
+    "clipped_finite_dual_limit": 20
+  },
+  "thresholds": {
+    "cdf_reference_abs": 2e-13,
+    "constant_risk_fine_abs": 0.003,
+    "constant_energy_fine_abs": 0.002,
+    "constant_refinement_ratio": 0.8,
+    "grid_dominance_abs": 2e-07,
+    "forward_mass_abs": 5e-09,
+    "forward_objective_abs": 5e-09,
+    "value_decomposition_abs": 5e-09,
+    "hamiltonian_dense_abs": 2e-10
+  },
+  "budgets": {
+    "science_cpu_seconds": 180,
+    "process_cpu_hard_seconds": 240,
+    "job_timeout_minutes": 15,
+    "automatic_retries": 0,
+    "training_steps": 0,
+    "owner_writes": 0
+  },
+  "required_regressions": [
+    "last bracketing solve accepted",
+    "last bisection solve accepted",
+    "unconverged budget exhaustion preserved",
+    "below-floor screen uses zero PDE solves",
+    "invalid inputs rejected"
+  ],
+  "limits": [
+    "No outward-rounded continuous error bound.",
+    "Adjoint and backward share one discrete policy; not independent application trials.",
+    "Excludes solver, observation, waiting, failure and rollback cost.",
+    "No multi-cell/multi-event/HIA/NPU/owner/generalization qualification."
+  ],
+  "backend_preference": {
+    "first": "HeptaRuntime Colab/Kaggle",
+    "blocker": "direct SSH owner stopped; no automatic replacement",
+    "fallback": "finite GitHub Actions path-scoped push qualification; no schedule"
+  },
+  "launch_contract_revision": "Enforce and record actual soft/hard CPU limit 240/240; preserve prior V2 configuration 240/245 and its science."
+}

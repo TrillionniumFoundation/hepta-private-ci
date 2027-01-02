@@ -1,0 +1,70 @@
+{
+  "protocol_id": "bounded_reference_selfcheck_v1",
+  "scope": "Independent reference only: constant-control first-passage density quadrature and killed-mass normalization; no candidate PDE execution.",
+  "expected_reference_git_blob": "51308117b799cd5f5491af6b4e99e4ed479f0116",
+  "reference_dps": 80,
+  "quadrature_dps": 100,
+  "absolute_tolerance": "1e-65",
+  "cases": [
+    {
+      "id": "zero_toward_drift",
+      "beta": "0.2",
+      "diffusion": "0.5",
+      "horizon": "0.75",
+      "start": "0.6",
+      "control": "0.2",
+      "temperature": "0.8",
+      "hit_cost": "0.1",
+      "dual": "1.2"
+    },
+    {
+      "id": "positive_toward_drift",
+      "beta": "0.2",
+      "diffusion": "0.5",
+      "horizon": "0.75",
+      "start": "0.6",
+      "control": "-0.4",
+      "temperature": "0.8",
+      "hit_cost": "0.1",
+      "dual": "1.2"
+    },
+    {
+      "id": "negative_toward_drift",
+      "beta": "0.2",
+      "diffusion": "0.5",
+      "horizon": "0.75",
+      "start": "0.6",
+      "control": "1",
+      "temperature": "0.8",
+      "hit_cost": "0.1",
+      "dual": "1.2"
+    }
+  ],
+  "quadratures_per_case": [
+    "integral_0_T_f",
+    "integral_0_T_t_f",
+    "integral_0_T_(T-t)_f",
+    "integral_0_inf_killed_images"
+  ],
+  "comparisons_per_case": [
+    "probability",
+    "hit_time_moment",
+    "active_time",
+    "killed_mass_plus_probability",
+    "energy",
+    "original_value",
+    "penalized_value",
+    "killed_density_y_x_over_4",
+    "killed_density_y_x",
+    "killed_density_y_x_plus_sigma",
+    "killed_density_y_x_plus_4sigma"
+  ],
+  "planned_counts": {
+    "cases": 3,
+    "quadratures": 12,
+    "comparisons": 33,
+    "density_spot_checks": 12
+  },
+  "tolerance_interpretation": "Observed high-precision discrepancy only. mpmath quadrature estimates are not rigorous error bounds.",
+  "failure_rule": "Preserve result/traceback and source identities; do not modify tolerance after execution. New successor protocol requires a distinct ID and preserved predecessor."
+}
