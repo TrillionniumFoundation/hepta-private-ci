@@ -1,0 +1,7 @@
+# 当前聚合源的 NDU 原生桥接首次执行
+
+实际 run 53268590896 / job 164963680116、source head 703718b8808df99c9e36f888d806ea12d1e6aa20 已完成。首次构建生成192个模块与2个平台组件；11项当前构建输入检查和10项原协议测试通过，跳过0。release桥接的实际请求与响应逐字绑定，结果为 abstain，authority 为 DENY_ALL。
+
+根只读复核完整11,384,298字节原ZIP、2364成员及其中2356个原生文件摘要；source和transport两份完整artifact映射相同。九个原始记录与日志无损保存在compact_originals.tar.xz。完整ZIP已入Library，其精确身份见ARCHIVE_CUSTODY.json。此复核没有再次编译、运行原生库或执行测试。
+
+该工作使用原HIA构建链与Rust传输宿主；whole_ndu_owner_rewritten、whole_native_delivery_qualified和native_source_cli_selected仍为false。这里证明具体桥接源在本次实际环境完成构建与协议执行，未宣称整个RSI或全HIA系统完成。
