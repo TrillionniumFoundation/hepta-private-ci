@@ -94,3 +94,10 @@ compatible observation counts and return rational outer parameter regions
 with a fixed-budget coverage statement. Sampling cost, unique F32 recovery
 and task acceptance remain separately measured quantities.
 
+## From parameter regions to future loss
+
+For the declared C4 phase family, [population risk bounds](PHASE_RISK_BOUND.md)
+convert a jointly covered parameter region into a conditional bound on future
+expected excess log loss. The bound uses a common initial distribution and an
+exogenous observation schedule; it does not certify per-history error, tail
+risk, finite filter arithmetic, or production acceptance.
