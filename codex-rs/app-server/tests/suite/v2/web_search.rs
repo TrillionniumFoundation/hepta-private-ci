@@ -7,15 +7,19 @@ use app_test_support::ChatGptAuthFixture;
 use app_test_support::MockResponsesConfig;
 use app_test_support::TestAppServer;
 use app_test_support::write_chatgpt_auth;
+use codex_app_server_protocol::ErrorNotification;
 use codex_app_server_protocol::ItemCompletedNotification;
 use codex_app_server_protocol::ItemStartedNotification;
+use codex_app_server_protocol::JSONRPCMessage;
 use codex_app_server_protocol::ThreadItem;
 use codex_app_server_protocol::ThreadReadParams;
 use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::TurnStartResponse;
+use codex_app_server_protocol::TurnStatus;
 use codex_app_server_protocol::UserInput as V2UserInput;
 use codex_app_server_protocol::WebSearchAction;
 use codex_app_server_protocol::WebSearchItem;
@@ -31,6 +35,7 @@ use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::MockServer;
 use wiremock::ResponseTemplate;
+use wiremock::matchers::body_partial_json;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
 
@@ -414,4 +419,405 @@ async fn search_request(server: &MockServer, search_path: &str) -> Result<wiremo
         .into_iter()
         .find(|request| request.url.path() == search_path)
         .context("expected standalone search request")
+}
+
+#[tokio::test]
+async fn standalone_web_search_http_error_completes_item_before_failing_turn() -> Result<()> {
+    assert_standalone_web_search_failure_completes_item(
+        ResponseTemplate::new(/*s*/ 400).set_body_string("standalone-search-http-rejected"),
+        "standalone-search-http-rejected",
+    )
+    .await
+}
+
+#[tokio::test]
+async fn standalone_web_search_invalid_json_completes_item_before_failing_turn() -> Result<()> {
+    assert_standalone_web_search_failure_completes_item(
+        ResponseTemplate::new(/*s*/ 200).set_body_string("not valid search JSON"),
+        "failed to decode search response",
+    )
+    .await
+}
+
+async fn assert_standalone_web_search_failure_completes_item(
+    response: ResponseTemplate,
+    expected_error: &str,
+) -> Result<()> {
+    let call_id = "web-run-failure";
+    let query = "standalone web search failure";
+    let search_path = "/v1/alpha/search";
+    let server = responses::start_mock_server().await;
+    Mock::given(method("POST"))
+        .and(path(search_path))
+        .respond_with(response)
+        .expect(/*r*/ 1)
+        .mount(&server)
+        .await;
+    let response_mock = responses::mount_sse_once(
+        &server,
+        responses::sse(vec![
+            responses::ev_response_created("resp-web-failure"),
+            responses::ev_function_call_with_namespace(
+                call_id,
+                "web",
+                "run",
+                &json!({"search_query": [{"q": query}]}).to_string(),
+            ),
+            responses::ev_completed("resp-web-failure"),
+        ]),
+    )
+    .await;
+
+    let codex_home = TempDir::new()?;
+    MockResponsesConfig::new(&server.uri())
+        .with_root_config(&format!("chatgpt_base_url = \"{}\"", server.uri()))
+        .enable_feature(Feature::StandaloneWebSearch)
+        .with_model_provider("custom-responses")
+        .with_provider_name("Custom Responses")
+        .with_provider_base_url(&format!("{}/v1", server.uri()))
+        .with_provider_config("env_key = \"CUSTOM_RESPONSES_API_KEY\"")
+        .with_provider_config("supports_standalone_web_search = true")
+        .with_provider_config("requires_openai_auth = false")
+        .with_provider_config("supports_websockets = false")
+        .write(codex_home.path())?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .with_env_overrides(&[
+            ("OPENAI_API_KEY", None),
+            ("CUSTOM_RESPONSES_API_KEY", Some("test-api-key")),
+        ])
+        .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
+        .await?;
+    let thread_req = mcp
+        .send_thread_start_request_with_auto_env(ThreadStartParams {
+            service_name: Some("chatgpt_cca".to_string()),
+            ..Default::default()
+        })
+        .await?;
+    let ThreadStartResponse { thread, .. } =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(thread_req)).await??;
+    let turn_req = mcp
+        .send_turn_start_request(TurnStartParams {
+            thread_id: thread.id.clone(),
+            client_user_message_id: None,
+            input: vec![V2UserInput::Text {
+                text: "Search the web".to_string(),
+                text_elements: Vec::new(),
+            }],
+            ..Default::default()
+        })
+        .await?;
+    let TurnStartResponse { turn } =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(turn_req)).await??;
+
+    let (lifecycle, started, completed, errors, terminal) = timeout(DEFAULT_READ_TIMEOUT, async {
+        let mut lifecycle = Vec::new();
+        let mut started = Vec::new();
+        let mut completed = Vec::new();
+        let mut errors = Vec::new();
+        loop {
+            let JSONRPCMessage::Notification(notification) = mcp.read_next_message().await? else {
+                continue;
+            };
+            match notification.method.as_str() {
+                "item/started" => {
+                    let item: ItemStartedNotification = serde_json::from_value(
+                        notification.params.context("item/started params")?,
+                    )?;
+                    if matches!(&item.item, ThreadItem::WebSearch(_)) {
+                        lifecycle.push("item/started");
+                        started.push(item);
+                    }
+                }
+                "item/completed" => {
+                    let item: ItemCompletedNotification = serde_json::from_value(
+                        notification.params.context("item/completed params")?,
+                    )?;
+                    if matches!(&item.item, ThreadItem::WebSearch(_)) {
+                        lifecycle.push("item/completed");
+                        completed.push(item);
+                    }
+                }
+                "error" => {
+                    let error: ErrorNotification =
+                        serde_json::from_value(notification.params.context("error params")?)?;
+                    lifecycle.push("error");
+                    errors.push(error);
+                }
+                "turn/completed" => {
+                    let terminal: TurnCompletedNotification = serde_json::from_value(
+                        notification.params.context("turn/completed params")?,
+                    )?;
+                    lifecycle.push("turn/completed");
+                    break Ok::<_, anyhow::Error>((lifecycle, started, completed, errors, terminal));
+                }
+                _ => {}
+            }
+        }
+    })
+    .await??;
+
+    assert_eq!(
+        lifecycle,
+        vec!["item/started", "item/completed", "error", "turn/completed"]
+    );
+    assert_eq!(started.len(), 1);
+    assert_eq!(completed.len(), 1);
+    assert_eq!(
+        (&started[0].thread_id, &started[0].turn_id),
+        (&thread.id, &turn.id)
+    );
+    assert_eq!(
+        (&completed[0].thread_id, &completed[0].turn_id),
+        (&thread.id, &turn.id)
+    );
+    assert_eq!(
+        started[0].item,
+        ThreadItem::WebSearch(WebSearchItem {
+            id: call_id.to_string(),
+            query: String::new(),
+            action: None,
+            results: None,
+        })
+    );
+    assert_eq!(
+        completed[0].item,
+        ThreadItem::WebSearch(WebSearchItem {
+            id: call_id.to_string(),
+            query: query.to_string(),
+            action: Some(WebSearchAction::Search {
+                query: Some(query.to_string()),
+                queries: None,
+            }),
+            results: None,
+        })
+    );
+    assert_eq!(
+        (&terminal.thread_id, &terminal.turn.id),
+        (&thread.id, &turn.id)
+    );
+    assert_eq!(terminal.turn.status, TurnStatus::Failed);
+    let terminal_error = terminal
+        .turn
+        .error
+        .context("failed turn must retain the search error")?;
+    assert!(
+        terminal_error.message.contains(expected_error),
+        "original search failure should survive: {terminal_error:?}"
+    );
+    assert_eq!(
+        errors,
+        vec![ErrorNotification {
+            error: terminal_error,
+            will_retry: false,
+            thread_id: thread.id,
+            turn_id: turn.id,
+        }]
+    );
+    response_mock.single_request();
+    let request = search_request(&server, search_path).await?;
+    assert_eq!(
+        request
+            .headers
+            .get("authorization")
+            .context("provider auth")?
+            .to_str()?,
+        "Bearer test-api-key"
+    );
+    assert_eq!(
+        request.body_json::<Value>()?["commands"],
+        json!({"search_query": [{"q": query}]})
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn standalone_web_search_fatal_drains_pending_items_without_stream_retry() -> Result<()> {
+    let first_call_id = "web-drain-first";
+    let second_call_id = "web-drain-second";
+    let first_query = "first failing search";
+    let second_query = "second pending search";
+    let first_error = "first-search-http-rejected";
+    let second_error = "second-search-http-rejected";
+    let search_path = "/v1/alpha/search";
+    let server = responses::start_mock_server().await;
+    for (query, message, delay) in [
+        (first_query, first_error, Duration::ZERO),
+        (
+            second_query,
+            second_error,
+            Duration::from_millis(/*millis*/ 200),
+        ),
+    ] {
+        Mock::given(method("POST"))
+            .and(path(search_path))
+            .and(body_partial_json(json!({
+                "commands": {"search_query": [{"q": query}]}
+            })))
+            .respond_with(
+                ResponseTemplate::new(/*s*/ 400)
+                    .set_body_string(message)
+                    .set_delay(delay),
+            )
+            .expect(/*r*/ 1)
+            .mount(&server)
+            .await;
+    }
+    let mut events = vec![responses::ev_response_created("resp-web-drain")];
+    for (call_id, query) in [(first_call_id, first_query), (second_call_id, second_query)] {
+        events.push(responses::ev_function_call_with_namespace(
+            call_id,
+            "web",
+            "run",
+            &json!({"search_query": [{"q": query}]}).to_string(),
+        ));
+    }
+    // EOF makes the sampling outcome retryable while both tools are already queued.
+    let response_mock = responses::mount_sse_once(&server, responses::sse(events)).await;
+    let codex_home = TempDir::new()?;
+    MockResponsesConfig::new(&server.uri())
+        .with_root_config(&format!("chatgpt_base_url = \"{}\"", server.uri()))
+        .enable_feature(Feature::StandaloneWebSearch)
+        .with_model_provider("custom-responses")
+        .with_provider_name("Custom Responses")
+        .with_provider_base_url(&format!("{}/v1", server.uri()))
+        .with_provider_config("env_key = \"CUSTOM_RESPONSES_API_KEY\"")
+        .with_provider_config("supports_standalone_web_search = true")
+        .with_provider_config("requires_openai_auth = false")
+        .with_provider_config("supports_websockets = false")
+        .write(codex_home.path())?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .with_env_overrides(&[
+            ("OPENAI_API_KEY", None),
+            ("CUSTOM_RESPONSES_API_KEY", Some("test-api-key")),
+        ])
+        .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
+        .await?;
+    let thread_req = mcp
+        .send_thread_start_request_with_auto_env(ThreadStartParams {
+            service_name: Some("chatgpt_cca".to_string()),
+            ..Default::default()
+        })
+        .await?;
+    let ThreadStartResponse { thread, .. } =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(thread_req)).await??;
+    let turn_req = mcp
+        .send_turn_start_request(TurnStartParams {
+            thread_id: thread.id.clone(),
+            client_user_message_id: None,
+            input: vec![V2UserInput::Text {
+                text: "Run both web searches".to_string(),
+                text_elements: Vec::new(),
+            }],
+            ..Default::default()
+        })
+        .await?;
+    let TurnStartResponse { turn } =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(turn_req)).await??;
+    let mut started = HashMap::new();
+    let mut completed = HashMap::new();
+    let mut errors = Vec::new();
+    let terminal = timeout(DEFAULT_READ_TIMEOUT, async {
+        loop {
+            let JSONRPCMessage::Notification(notification) = mcp.read_next_message().await? else {
+                continue;
+            };
+            match notification.method.as_str() {
+                "item/started" => {
+                    let item: ItemStartedNotification = serde_json::from_value(
+                        notification.params.context("item/started params")?,
+                    )?;
+                    if let ThreadItem::WebSearch(web) = item.item {
+                        assert_eq!((&item.thread_id, &item.turn_id), (&thread.id, &turn.id));
+                        assert!(started.insert(web.id.clone(), web).is_none());
+                    }
+                }
+                "item/completed" => {
+                    let item: ItemCompletedNotification = serde_json::from_value(
+                        notification.params.context("item/completed params")?,
+                    )?;
+                    if let ThreadItem::WebSearch(web) = item.item {
+                        assert_eq!((&item.thread_id, &item.turn_id), (&thread.id, &turn.id));
+                        assert!(started.contains_key(&web.id));
+                        assert!(completed.insert(web.id.clone(), web).is_none());
+                    }
+                }
+                "error" => {
+                    assert_eq!(
+                        completed.len(),
+                        2,
+                        "all pending items must finish before the turn error"
+                    );
+                    errors.push(serde_json::from_value::<ErrorNotification>(
+                        notification.params.context("error params")?,
+                    )?);
+                }
+                "turn/completed" => {
+                    break Ok::<_, anyhow::Error>(
+                        serde_json::from_value::<TurnCompletedNotification>(
+                            notification.params.context("turn/completed params")?,
+                        )?,
+                    );
+                }
+                _ => {}
+            }
+        }
+    })
+    .await??;
+    assert_eq!(started.len(), 2);
+    assert_eq!(completed.len(), 2);
+    for (call_id, query) in [(first_call_id, first_query), (second_call_id, second_query)] {
+        assert!(started.contains_key(call_id));
+        let item = completed.get(call_id).context("missing completed search")?;
+        assert_eq!(item.query, query);
+        assert_eq!(item.results, None);
+        assert_eq!(
+            item.action,
+            Some(WebSearchAction::Search {
+                query: Some(query.to_string()),
+                queries: None,
+            })
+        );
+    }
+    assert_eq!(
+        (&terminal.thread_id, &terminal.turn.id),
+        (&thread.id, &turn.id)
+    );
+    assert_eq!(terminal.turn.status, TurnStatus::Failed);
+    let error = terminal
+        .turn
+        .error
+        .context("failed turn must retain the first tool error")?;
+    assert!(error.message.contains(first_error), "{error:?}");
+    assert!(!error.message.contains(second_error), "{error:?}");
+    assert_eq!(
+        errors,
+        vec![ErrorNotification {
+            error,
+            will_retry: false,
+            thread_id: thread.id,
+            turn_id: turn.id,
+        }]
+    );
+    response_mock.single_request();
+    let requests = server
+        .received_requests()
+        .await
+        .context("recorded requests")?;
+    assert_eq!(
+        requests
+            .iter()
+            .filter(|r| r.url.path() == "/v1/responses")
+            .count(),
+        1
+    );
+    assert_eq!(
+        requests
+            .iter()
+            .filter(|r| r.url.path() == search_path)
+            .count(),
+        2
+    );
+    Ok(())
 }

@@ -2615,6 +2615,8 @@ async fn drain_in_flight(
     sess: Arc<Session>,
     turn_context: Arc<TurnContext>,
 ) -> CodexResult<()> {
+    let mut first_error = None;
+    let mut tool_index = 0_usize;
     while let Some(res) = in_flight.next().await {
         match res {
             Ok(response_input) => {
@@ -2629,11 +2631,23 @@ async fn drain_in_flight(
                 .await;
             }
             Err(err) => {
-                error_or_panic(format!("in-flight tool future failed during drain: {err}"));
+                error!(
+                    tool_index,
+                    first_in_queue = first_error.is_none(),
+                    error = ?err,
+                    "in-flight tool future failed during drain"
+                );
+                if first_error.is_none() {
+                    first_error = Some(err);
+                }
             }
         }
+        tool_index += 1;
     }
-    Ok(())
+    match first_error {
+        Some(err) => Err(err),
+        None => Ok(()),
+    }
 }
 
 fn assign_missing_streamed_response_item_id(
@@ -3309,7 +3323,7 @@ async fn try_run_sampling_request(
     } else {
         Some(turn_context.turn_timing_state.begin_tool_blocking())
     };
-    drain_in_flight(&mut in_flight, sess.clone(), turn_context.clone()).await?;
+    let tool_outcome = drain_in_flight(&mut in_flight, sess.clone(), turn_context.clone()).await;
     drop(tool_blocking_timing_guard);
 
     if should_emit_token_count {
@@ -3321,6 +3335,12 @@ async fn try_run_sampling_request(
     }
 
     if cancellation_token.is_cancelled() {
+        if let Err(err) = &outcome {
+            error!(error = ?err, "sampling error retained while cancelling turn");
+        }
+        if let Err(err) = &tool_outcome {
+            error!(error = ?err, "tool error retained while cancelling turn");
+        }
         return Err(CodexErr::TurnAborted);
     }
 
@@ -3335,7 +3355,22 @@ async fn try_run_sampling_request(
         }
     }
 
-    outcome
+    match (outcome, tool_outcome) {
+        (Ok(output), Ok(())) => Ok(output),
+        (Ok(_), Err(tool_error)) => Err(tool_error),
+        (Err(stream_error), Ok(())) => Err(stream_error),
+        (Err(stream_error), Err(tool_error)) => {
+            // A retryable stream failure must not hide a fatal tool failure and
+            // send the already-dispatched work through another sampling attempt.
+            if stream_error.is_retryable() && !tool_error.is_retryable() {
+                error!(error = ?stream_error, "secondary sampling error after fatal tool failure");
+                Err(tool_error)
+            } else {
+                error!(error = ?tool_error, "secondary tool error after sampling failure");
+                Err(stream_error)
+            }
+        }
+    }
 }
 
 pub(crate) fn get_last_assistant_message_from_turn<'a>(

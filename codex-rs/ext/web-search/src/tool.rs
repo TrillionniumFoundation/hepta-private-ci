@@ -135,12 +135,10 @@ impl WebSearchTool {
                 }),
             ))
             .await;
-        let response = client
-            .search(&request, extra_headers)
-            .await
-            .map_err(|err| FunctionCallError::Fatal(err.to_string()))?;
-        let output = response.output;
-        let results = response.results;
+        let (output, results) = match client.search(&request, extra_headers).await {
+            Ok(response) => (Ok(response.output), response.results),
+            Err(err) => (Err(FunctionCallError::Fatal(err.to_string())), None),
+        };
         if let Some(results) = results.as_ref()
             && let Some(metrics) = codex_otel::global()
             && let Ok(payload) = serde_json::to_vec(results)
@@ -178,7 +176,8 @@ impl WebSearchTool {
             ))
             .await;
 
-        Ok(Box::new(SearchOutput::new(output)))
+        // Completion closes the item lifecycle; a failed search still fails the turn.
+        Ok(Box::new(SearchOutput::new(output?)))
     }
 }
 
