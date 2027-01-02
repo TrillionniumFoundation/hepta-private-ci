@@ -1,0 +1,862 @@
+{
+  "schema": "hepta.structured-retention-actual-readback.v2",
+  "source_result": {
+    "bytes": 349880,
+    "sha256": "15c2e3ecd21d1c13442f440e083890e2a610fb7dc15158addef2abbcef8750f4"
+  },
+  "expected_source_freeze_sha256": "fcc783be96f56f9b77e52b22c1038ecabc3aac6c3004d03a9e30ccd514223af1",
+  "scope": "Public scalar/accounting projection; no private tensor audit",
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "new_root_calls": 0,
+  "actual_execution_status": "COMPLETED_FUNCTIONAL_NO_PRODUCTION_ADOPTION",
+  "actual_execution_complete": true,
+  "actual_functional_passed": true,
+  "actual_work": {
+    "block_events": 565248,
+    "dense_macs": 3949461504,
+    "model_backward_attempts": 64,
+    "model_backward_completed": 64,
+    "output_bytes": 119930880,
+    "prediction_attempts": 768,
+    "prediction_completed": 768
+  },
+  "active_computation_seconds": 35.04792034700222,
+  "production_adoption_authorized": false,
+  "checks": [
+    {
+      "name": "exact_four_arm_order",
+      "passed": true
+    },
+    {
+      "name": "source_input_rng_unchanged",
+      "passed": true
+    },
+    {
+      "name": "no_production_adoption",
+      "passed": true
+    },
+    {
+      "name": "no_evidence_retention_errors",
+      "passed": true
+    },
+    {
+      "name": "original_mean.bounded_updates",
+      "passed": true
+    },
+    {
+      "name": "original_mean.initial_validation_tensor_preserved",
+      "passed": true
+    },
+    {
+      "name": "original_mean.initial_train_law_preserved",
+      "passed": true
+    },
+    {
+      "name": "original_mean.test_final_only",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.paid_six_rejections",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.trial.0.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.trial.1.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.trial.2.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.trial.3.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.trial.4.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_mean.step.0.trial.5.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_mean.zero_update_preserved_all_values",
+      "passed": true
+    },
+    {
+      "name": "original_mean.all_measured_neural_work_accounted",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.bounded_updates",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.initial_validation_tensor_preserved",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.initial_train_law_preserved",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.test_final_only",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.paid_six_rejections",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.trial.0.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.trial.1.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.trial.2.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.trial.3.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.trial.4.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.step.0.trial.5.rollback",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.zero_update_preserved_all_values",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.all_measured_neural_work_accounted",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.bounded_updates",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.initial_validation_tensor_preserved",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.initial_train_law_preserved",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.test_final_only",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.paid_six_rejections",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.trial.0.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.trial.1.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.trial.2.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.trial.3.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.trial.4.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.step.0.trial.5.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.zero_update_preserved_all_values",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.all_measured_neural_work_accounted",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.bounded_updates",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.initial_validation_tensor_preserved",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.initial_train_law_preserved",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.test_final_only",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.paid_six_rejections",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.trial.0.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.trial.1.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.trial.2.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.trial.3.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.trial.4.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.step.0.trial.5.rollback",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.zero_update_preserved_all_values",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.all_measured_neural_work_accounted",
+      "passed": true
+    },
+    {
+      "name": "all_arm_work_sums_to_actual_total",
+      "passed": true
+    },
+    {
+      "name": "actual_scalar_calls_accounted",
+      "passed": true
+    },
+    {
+      "name": "final_quality_comparison_recomputed",
+      "passed": true
+    }
+  ],
+  "arms": [
+    {
+      "arm": "original_mean",
+      "status": "COMPLETED_NO_ACCEPTABLE_UPDATE",
+      "accepted_updates": 0,
+      "attempted_updates": 1,
+      "candidate_trials": 6,
+      "validation_trials": 0,
+      "actual_work": {
+        "block_events": 141312,
+        "dense_macs": 951189504,
+        "model_backward_attempts": 16,
+        "model_backward_completed": 16,
+        "output_bytes": 29982720,
+        "prediction_attempts": 192,
+        "prediction_completed": 192
+      },
+      "train_gate_rejections": 6,
+      "validation_gate_rejections": 0,
+      "splits": {
+        "validation": {
+          "initial_common_U": -0.2776546185708927,
+          "final_common_U": -0.2776546185708927,
+          "initial_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          },
+          "final_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          }
+        },
+        "test": {
+          "initial_common_U": -0.2774385248483704,
+          "final_common_U": -0.2774385248483704,
+          "initial_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          },
+          "final_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          }
+        }
+      },
+      "final_train": {
+        "common_U": -0.27971150055182714,
+        "mse": {
+          "image": 0.06759919142374103,
+          "speech": 0.004946989110510143
+        }
+      }
+    },
+    {
+      "arm": "original_ndu",
+      "status": "COMPLETED_NO_ACCEPTABLE_UPDATE",
+      "accepted_updates": 0,
+      "attempted_updates": 1,
+      "candidate_trials": 6,
+      "validation_trials": 0,
+      "actual_work": {
+        "block_events": 141312,
+        "dense_macs": 951189504,
+        "model_backward_attempts": 16,
+        "model_backward_completed": 16,
+        "output_bytes": 29982720,
+        "prediction_attempts": 192,
+        "prediction_completed": 192
+      },
+      "train_gate_rejections": 6,
+      "validation_gate_rejections": 0,
+      "splits": {
+        "validation": {
+          "initial_common_U": -0.2776546185708927,
+          "final_common_U": -0.2776546185708927,
+          "initial_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          },
+          "final_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          }
+        },
+        "test": {
+          "initial_common_U": -0.2774385248483704,
+          "final_common_U": -0.2774385248483704,
+          "initial_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          },
+          "final_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          }
+        }
+      },
+      "final_train": {
+        "common_U": -0.27971150055182714,
+        "mse": {
+          "image": 0.06759919142374103,
+          "speech": 0.004946989110510143
+        }
+      }
+    },
+    {
+      "arm": "structured_mean",
+      "status": "COMPLETED_NO_ACCEPTABLE_UPDATE",
+      "accepted_updates": 0,
+      "attempted_updates": 1,
+      "candidate_trials": 6,
+      "validation_trials": 0,
+      "actual_work": {
+        "block_events": 141312,
+        "dense_macs": 1023541248,
+        "model_backward_attempts": 16,
+        "model_backward_completed": 16,
+        "output_bytes": 29982720,
+        "prediction_attempts": 192,
+        "prediction_completed": 192
+      },
+      "train_gate_rejections": 6,
+      "validation_gate_rejections": 0,
+      "splits": {
+        "validation": {
+          "initial_common_U": -0.2776546185708927,
+          "final_common_U": -0.2776546185708927,
+          "initial_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          },
+          "final_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          }
+        },
+        "test": {
+          "initial_common_U": -0.2774385248483704,
+          "final_common_U": -0.2774385248483704,
+          "initial_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          },
+          "final_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          }
+        }
+      },
+      "final_train": {
+        "common_U": -0.27971150055182714,
+        "mse": {
+          "image": 0.06759919142374103,
+          "speech": 0.004946989110510143
+        }
+      }
+    },
+    {
+      "arm": "structured_ndu",
+      "status": "COMPLETED_NO_ACCEPTABLE_UPDATE",
+      "accepted_updates": 0,
+      "attempted_updates": 1,
+      "candidate_trials": 6,
+      "validation_trials": 0,
+      "actual_work": {
+        "block_events": 141312,
+        "dense_macs": 1023541248,
+        "model_backward_attempts": 16,
+        "model_backward_completed": 16,
+        "output_bytes": 29982720,
+        "prediction_attempts": 192,
+        "prediction_completed": 192
+      },
+      "train_gate_rejections": 6,
+      "validation_gate_rejections": 0,
+      "splits": {
+        "validation": {
+          "initial_common_U": -0.2776546185708927,
+          "final_common_U": -0.2776546185708927,
+          "initial_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          },
+          "final_mse": {
+            "image": 0.06570287178602266,
+            "speech": 0.00037239308774690354
+          }
+        },
+        "test": {
+          "initial_common_U": -0.2774385248483704,
+          "final_common_U": -0.2774385248483704,
+          "initial_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          },
+          "final_mse": {
+            "image": 0.06533002390810382,
+            "speech": 0.00023034214739253136
+          }
+        }
+      },
+      "final_train": {
+        "common_U": -0.27971150055182714,
+        "mse": {
+          "image": 0.06759919142374103,
+          "speech": 0.004946989110510143
+        }
+      }
+    }
+  ],
+  "readback_complete": true,
+  "all_checks_passed": true,
+  "check_count": 59,
+  "final_quality": {
+    "original_mean": {
+      "passed": false,
+      "splits": {
+        "validation": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06570287178602266,
+              "reference_floor": 0.06570287178602266,
+              "limit": 0.06570287180116323,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00037239308774690354,
+              "reference_floor": 0.00030650454992974256,
+              "limit": 0.00030650455199104345,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "original_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "paired_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "mean_image_silence": {
+              "image": 0.09021065468850413,
+              "speech": 0.00030650454992974256
+            },
+            "mean_image_mean_speech": {
+              "image": 0.09021065468850413,
+              "speech": 0.0003938542480180983
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        },
+        "test": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06533002390810382,
+              "reference_floor": 0.06533002390810382,
+              "limit": 0.06533002392316982,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00023034214739253136,
+              "reference_floor": 0.0001626565077991375,
+              "limit": 0.00016265650983166878,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "original_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "paired_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "mean_image_silence": {
+              "image": 0.08820886004834629,
+              "speech": 0.0001626565077991375
+            },
+            "mean_image_mean_speech": {
+              "image": 0.08820886004834629,
+              "speech": 0.0002494866699258588
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        }
+      },
+      "scope": "selected_validation_and_exposed_final_test_only",
+      "production_adoption_authorized": false
+    },
+    "original_ndu": {
+      "passed": false,
+      "splits": {
+        "validation": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06570287178602266,
+              "reference_floor": 0.06570287178602266,
+              "limit": 0.06570287180116323,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00037239308774690354,
+              "reference_floor": 0.00030650454992974256,
+              "limit": 0.00030650455199104345,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "original_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "paired_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "mean_image_silence": {
+              "image": 0.09021065468850413,
+              "speech": 0.00030650454992974256
+            },
+            "mean_image_mean_speech": {
+              "image": 0.09021065468850413,
+              "speech": 0.0003938542480180983
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        },
+        "test": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06533002390810382,
+              "reference_floor": 0.06533002390810382,
+              "limit": 0.06533002392316982,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00023034214739253136,
+              "reference_floor": 0.0001626565077991375,
+              "limit": 0.00016265650983166878,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "original_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "paired_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "mean_image_silence": {
+              "image": 0.08820886004834629,
+              "speech": 0.0001626565077991375
+            },
+            "mean_image_mean_speech": {
+              "image": 0.08820886004834629,
+              "speech": 0.0002494866699258588
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        }
+      },
+      "scope": "selected_validation_and_exposed_final_test_only",
+      "production_adoption_authorized": false
+    },
+    "structured_mean": {
+      "passed": false,
+      "splits": {
+        "validation": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06570287178602266,
+              "reference_floor": 0.06570287178602266,
+              "limit": 0.06570287180116323,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00037239308774690354,
+              "reference_floor": 0.00030650454992974256,
+              "limit": 0.00030650455199104345,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "original_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "paired_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "mean_image_silence": {
+              "image": 0.09021065468850413,
+              "speech": 0.00030650454992974256
+            },
+            "mean_image_mean_speech": {
+              "image": 0.09021065468850413,
+              "speech": 0.0003938542480180983
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        },
+        "test": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06533002390810382,
+              "reference_floor": 0.06533002390810382,
+              "limit": 0.06533002392316982,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00023034214739253136,
+              "reference_floor": 0.0001626565077991375,
+              "limit": 0.00016265650983166878,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "original_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "paired_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "mean_image_silence": {
+              "image": 0.08820886004834629,
+              "speech": 0.0001626565077991375
+            },
+            "mean_image_mean_speech": {
+              "image": 0.08820886004834629,
+              "speech": 0.0002494866699258588
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        }
+      },
+      "scope": "selected_validation_and_exposed_final_test_only",
+      "production_adoption_authorized": false
+    },
+    "structured_ndu": {
+      "passed": false,
+      "splits": {
+        "validation": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06570287178602266,
+              "reference_floor": 0.06570287178602266,
+              "limit": 0.06570287180116323,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00037239308774690354,
+              "reference_floor": 0.00030650454992974256,
+              "limit": 0.00030650455199104345,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "original_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "paired_mean": {
+              "image": 0.06570287178602266,
+              "speech": 0.00037239308774690354
+            },
+            "mean_image_silence": {
+              "image": 0.09021065468850413,
+              "speech": 0.00030650454992974256
+            },
+            "mean_image_mean_speech": {
+              "image": 0.09021065468850413,
+              "speech": 0.0003938542480180983
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        },
+        "test": {
+          "schema": "hepta.per-modality-retention.v1",
+          "passed": false,
+          "modalities": {
+            "image": {
+              "candidate": 0.06533002390810382,
+              "reference_floor": 0.06533002390810382,
+              "limit": 0.06533002392316982,
+              "passed": true
+            },
+            "speech": {
+              "candidate": 0.00023034214739253136,
+              "reference_floor": 0.0001626565077991375,
+              "limit": 0.00016265650983166878,
+              "passed": false
+            }
+          },
+          "references": {
+            "initial": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "original_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "paired_mean": {
+              "image": 0.06533002390810382,
+              "speech": 0.00023034214739253136
+            },
+            "mean_image_silence": {
+              "image": 0.08820886004834629,
+              "speech": 0.0001626565077991375
+            },
+            "mean_image_mean_speech": {
+              "image": 0.08820886004834629,
+              "speech": 0.0002494866699258588
+            }
+          },
+          "atol": 2e-12,
+          "rtol": 2e-10,
+          "authority": "DENY_ALL",
+          "authenticated_measurements": false
+        }
+      },
+      "scope": "selected_validation_and_exposed_final_test_only",
+      "production_adoption_authorized": false
+    }
+  },
+  "actual_recorded_accepted_updates": 0,
+  "actual_implicit_forward_attempts": 67,
+  "actual_implicit_backward_attempts": 8
+}

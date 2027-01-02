@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.structured-retention-direction-and-data-diagnostics.v1",
+  "source_result_sha256": "15c2e3ecd21d1c13442f440e083890e2a610fb7dc15158addef2abbcef8750f4",
+  "scope": "Standard-library binary64 diagnostics of already-retained real result scalars; no gradient Tensor read, no new model calls and no outward curvature certificate",
+  "mean_arm_direction_diagnostics": [
+    {
+      "arm": "original_mean",
+      "group_gradient_direction_products": {
+        "image": 0.088399704534397,
+        "speech": 0.02278635509448904
+      },
+      "reported_global_F_slope": 0.11118605962888602,
+      "reconstructed_global_F_slope": 0.11118605962888603,
+      "speech_train_mse_directional_derivative_from_stored_norms": -0.09114542037795616,
+      "last_two_actual_trials": [
+        {
+          "trial": 4,
+          "eta": 0.0009765625,
+          "actual_speech_train_mse_change": 0.00011138738801516092,
+          "first_order_predicted_change": -8.900919958784781e-05,
+          "observed_remainder_divided_by_eta_squared": 210.13105224241247
+        },
+        {
+          "trial": 5,
+          "eta": 0.00048828125,
+          "actual_speech_train_mse_change": 5.668706571485688e-06,
+          "first_order_predicted_change": -4.4504599793923905e-05,
+          "observed_remainder_divided_by_eta_squared": 210.44209958166292
+        }
+      ]
+    },
+    {
+      "arm": "structured_mean",
+      "group_gradient_direction_products": {
+        "image": 0.1134958445814635,
+        "speech": 0.02382101780354129
+      },
+      "reported_global_F_slope": 0.1373168623850048,
+      "reconstructed_global_F_slope": 0.1373168623850048,
+      "speech_train_mse_directional_derivative_from_stored_norms": -0.09528407121416516,
+      "last_two_actual_trials": [
+        {
+          "trial": 4,
+          "eta": 0.0009765625,
+          "actual_speech_train_mse_change": 0.0001314204646202556,
+          "first_order_predicted_change": -9.305085079508316e-05,
+          "observed_remainder_divided_by_eta_squared": 235.37523403295427
+        },
+        {
+          "trial": 5,
+          "eta": 0.00048828125,
+          "actual_speech_train_mse_change": 9.77728398267319e-06,
+          "first_order_predicted_change": -4.652542539754158e-05,
+          "observed_remainder_divided_by_eta_squared": 236.15067916427233
+        }
+      ]
+    }
+  ],
+  "valid_pcm_mean_square_against_silence": {
+    "train": {
+      "mean_mse": 0.004929705529560645,
+      "p50_mse": 0.00308444143302164,
+      "p90_mse": 0.009852665481605205,
+      "p95_mse": 0.013986349721301286,
+      "maximum_mse": 0.020526517105281528,
+      "top_four_fraction_of_sum": 0.21592423966156832
+    },
+    "validation": {
+      "mean_mse": 0.00030650454992974256,
+      "p50_mse": 4.169201404954059e-05,
+      "p90_mse": 0.0001848514116016,
+      "p95_mse": 0.0019615232354496946,
+      "maximum_mse": 0.007742570927634373,
+      "top_four_fraction_of_sum": 0.8040559054766474
+    },
+    "test": {
+      "mean_mse": 0.0001626565077991375,
+      "p50_mse": 0.00013716909991612968,
+      "p90_mse": 0.0002633526980528638,
+      "p95_mse": 0.00030599268932094537,
+      "maximum_mse": 0.0003802545986582408,
+      "top_four_fraction_of_sum": 0.13851089655065987
+    }
+  },
+  "train_to_other_split_mean_square_ratio": {
+    "train": 1.0,
+    "validation": 16.08362920123254,
+    "test": 30.307459543200554
+  },
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "new_root_calls": 0,
+  "private_tensor_reads": 0,
+  "inferred_success_at_untested_steps": false,
+  "validation_candidate_branch_executed": false,
+  "production_adoption_authorized": false
+}
