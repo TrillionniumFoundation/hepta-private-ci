@@ -1,0 +1,90 @@
+{
+  "schema": "pft.exact-gap.execution-receipt.v1",
+  "execution_host": "rog",
+  "launcher": "HeptaRuntime durable operator process",
+  "job_id": "1a2d557f255-2493-88a",
+  "idempotency_key": "pft-gap-rog-functional-20270102-05110-v1",
+  "source_commit": "ae0f9589a09936364599a79233cb7b26780880c2",
+  "wrapper_commit": "54f8486ba016105343ef500264e29a2c7a3790c2",
+  "wrapper_sha256": "b08e4c2e9bf9a3dbfb60babd2d669f3228827f747da286bf7002c8c113625818",
+  "source_preflight_passed": true,
+  "status": "passed",
+  "tests_run": 7,
+  "successful_reported_api_calls": 11,
+  "expected_rejections_observed": [
+    "impossible count mass",
+    "negative count",
+    "negative error",
+    "negative total",
+    "noncanonical zero weight",
+    "count shape",
+    "input bits",
+    "axis budget",
+    "combined element budget",
+    "intermediate preflight",
+    "operation budget",
+    "candidate type bool",
+    "candidate type float",
+    "candidate type str",
+    "float gate",
+    "boolean label",
+    "float weight",
+    "float delta",
+    "float count error",
+    "off simplex",
+    "below delta",
+    "zero delta",
+    "delta boundary",
+    "negative gate",
+    "zero gate row",
+    "negative weight",
+    "label range",
+    "sample shape",
+    "empty input"
+  ],
+  "successful_reported_rational_operations": 678,
+  "rational_counter_scope": "successful API reports only; rejected work and direct budget fixtures are not included",
+  "functional_wall_seconds": 0.01685620799253229,
+  "functional_cpu_seconds": 0.016330580000000004,
+  "wrapper_wall_seconds": 0.09510036598658189,
+  "wrapper_parent_cpu_seconds": 0.0015226049999999998,
+  "cost_scope": "functional timer includes target module import and tests; wrapper interval begins after wrapper standard-library imports and ends before result serialization; parent CPU excludes child CPU",
+  "python": "3.14.4",
+  "original_files": [
+    {
+      "filename": "GAP_EXACT_FUNCTIONAL_CHECKS.json",
+      "bytes": 24282,
+      "sha256": "b1c80114b35e3c9f49d762ce319158329049202ff680e15c305e8acd1832a1b9"
+    },
+    {
+      "filename": "PFT_GAP_FUNCTIONAL_TASK_RESULT_V1.json",
+      "bytes": 19857,
+      "sha256": "81379db51ab94a3fd713bc731f847a58099b1a97676887c3b0361cf73b4ec891"
+    }
+  ],
+  "exact_counterexample": {
+    "parent_statistics_on_new_candidate_gap": "0/1",
+    "recomputed_current_candidate_gap": "3/25",
+    "stale_statistics_source_flags_verified": false,
+    "conditional_l1_error": "3/10",
+    "conditional_charged_upper": "39/50"
+  },
+  "counts": {
+    "observed_functional_executions": 1,
+    "parameter_selection": 0,
+    "quality_dataset_reads": 0
+  },
+  "claims": {
+    "external_data_authentication": false,
+    "gaussian_exp_computed": false,
+    "ideal_libm_verified": false,
+    "model_quality_evaluated": false,
+    "consensus_credit": 0,
+    "native_payment_authorized": false
+  },
+  "result_representation": {
+    "github_json_reformatted_compact": true,
+    "original_raw_result_preserved_in_library": true,
+    "json_value_equality_checked": true
+  }
+}
