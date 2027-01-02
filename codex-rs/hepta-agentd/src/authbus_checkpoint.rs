@@ -236,22 +236,26 @@ fn write_private_atomic(
     if payload.len() as u64 > MAX_CHECKPOINT_BYTES {
         return Err(invalid("external replay checkpoint encoding is too large"));
     }
+    // Cleanup may remove only a temporary file created by this call. A
+    // create_new collision belongs to an earlier attempt or another writer.
+    let mut file = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .mode(0o600)
+        .open(&temporary)?;
     let result = (|| -> Result<(), AgentdError> {
-        let mut file = OpenOptions::new()
-            .create_new(true)
-            .write(true)
-            .mode(0o600)
-            .open(&temporary)?;
         file.write_all(&payload)?;
         file.sync_all()?;
         std::fs::rename(&temporary, path)?;
-        File::open(parent)?.sync_all()?;
         Ok(())
     })();
+    drop(file);
     if result.is_err() {
         let _ = std::fs::remove_file(&temporary);
     }
-    result
+    result?;
+    File::open(parent)?.sync_all()?;
+    Ok(())
 }
 
 #[cfg(not(unix))]
@@ -264,3 +268,7 @@ fn write_private_atomic(
         "external replay checkpoint currently requires Unix ownership checks",
     ))
 }
+
+#[cfg(all(test, unix))]
+#[path = "authbus_checkpoint_cleanup_tests.rs"]
+mod cleanup_tests;
