@@ -17,6 +17,8 @@ mod fence;
 mod gaussian;
 #[path = "cell_owner_gaussian_failure.rs"]
 mod gaussian_failure;
+#[path = "cell_owner_gaussian_fence.rs"]
+mod gaussian_fence;
 
 struct Partition<K: CellKernelV1> {
     snapshot: CellOwnerSnapshotV1<K>,
@@ -26,7 +28,7 @@ struct Partition<K: CellKernelV1> {
     gaussian_receipts: Vec<crate::CellGaussianReceiptV1>,
     gaussian_failures: Vec<crate::CellGaussianFailureReceiptV1>,
     external_gaussian: bool,
-    fence: Option<crate::cell_fence::RetainedParentFenceV1>,
+    fence: Option<crate::cell_fence::RetainedCellFenceV1>,
 }
 
 pub struct CellPartitionOwnerV1<K: CellKernelV1 = SparseConfig> {
@@ -360,7 +362,12 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
 
 impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
     fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
-        if self.retained_parent_fence(scope)?.is_some() {
+        let partition = self
+            .partitions
+            .iter()
+            .find(|p| &p.snapshot.scope == scope)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        if partition.fence.is_some() {
             return Err(CellExecutionError::PartitionFenced);
         }
         Ok(())

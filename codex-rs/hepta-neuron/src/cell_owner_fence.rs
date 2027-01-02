@@ -8,6 +8,7 @@ use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
 use crate::cell_fence::ParentFenceRecordV1;
+use crate::cell_fence::RetainedCellFenceV1;
 use crate::cell_fence::RetainedParentFenceV1;
 
 impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
@@ -15,11 +16,16 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         &self,
         scope: &CellScopeV1,
     ) -> Result<Option<&RetainedParentFenceV1>, CellExecutionError> {
-        self.partitions
+        let partition = self
+            .partitions
             .iter()
             .find(|partition| &partition.snapshot.scope == scope)
-            .map(|partition| partition.fence.as_ref())
-            .ok_or(CellExecutionError::ScopeMismatch)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        match &partition.fence {
+            Some(RetainedCellFenceV1::Ordinary(fence)) => Ok(Some(fence)),
+            Some(RetainedCellFenceV1::Gaussian(_)) => Err(CellExecutionError::OperationConflict),
+            None => Ok(None),
+        }
     }
 
     pub(crate) fn check_parent_fence(
@@ -84,10 +90,10 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter_mut()
             .find(|partition| &partition.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
-        partition.fence = Some(RetainedParentFenceV1 {
+        partition.fence = Some(RetainedCellFenceV1::Ordinary(RetainedParentFenceV1 {
             record,
             frame_anchor,
-        });
+        }));
         Ok(())
     }
 }

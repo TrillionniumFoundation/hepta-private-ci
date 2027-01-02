@@ -597,3 +597,6 @@ fn linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request
 
 #[path = "cell_gaussian_failure_tests.rs"]
 mod failure;
+
+#[path = "cell_gaussian_parent_fence_tests.rs"]
+mod parent_fence;
