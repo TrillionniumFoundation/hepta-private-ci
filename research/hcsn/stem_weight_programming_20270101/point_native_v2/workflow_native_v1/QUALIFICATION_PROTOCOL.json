@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.native-workflow.qualification.v1",
+  "phase": "frozen_before_first_workflow_qualification",
+  "executions": 0,
+  "case_names": [
+    "test_01_parent_child_handoff",
+    "test_02_recovery_shared_budget_no_refill",
+    "test_03_infeasible_does_not_open_future",
+    "test_04_future_binding_rejected_before_any_start",
+    "test_05_pending_uncertain_retains_original",
+    "test_06_pending_expiry_keeps_handle_without_point",
+    "test_07_invalid_clock_frame_before_ffi",
+    "test_08_second_axis_failure_keeps_snapshot_charges_calls",
+    "test_09_next_start_failure_keeps_pending_allows_retry"
+  ],
+  "cases": [
+    {
+      "name": "test_01_parent_child_handoff",
+      "contract": "parent_child_handoff",
+      "program_transport_calls": 6,
+      "point_transport_calls": 4,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_02_recovery_shared_budget_no_refill",
+      "contract": "recovery_shared_budget_no_refill",
+      "program_transport_calls": 8,
+      "point_transport_calls": 6,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_03_infeasible_does_not_open_future",
+      "contract": "initial_and_later_infeasibility",
+      "program_transport_calls": 3,
+      "point_transport_calls": 2,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_04_future_binding_rejected_before_any_start",
+      "contract": "future_model_binding_rejections",
+      "program_transport_calls": 0,
+      "point_transport_calls": 0,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_05_pending_uncertain_retains_original",
+      "contract": "pending_tick_then_uncertain",
+      "program_transport_calls": 4,
+      "point_transport_calls": 2,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_06_pending_expiry_keeps_handle_without_point",
+      "contract": "pending_and_workflow_deadlines",
+      "program_transport_calls": 4,
+      "point_transport_calls": 4,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_07_invalid_clock_frame_before_ffi",
+      "contract": "clock_and_frame_pre_ffi_rejections",
+      "program_transport_calls": 2,
+      "point_transport_calls": 0,
+      "injected_program_returns": 0,
+      "injected_point_returns": 0
+    },
+    {
+      "name": "test_08_second_axis_failure_keeps_snapshot_charges_calls",
+      "contract": "second_point_axis_refusal",
+      "program_transport_calls": 2,
+      "point_transport_calls": 2,
+      "injected_program_returns": 0,
+      "injected_point_returns": 1
+    },
+    {
+      "name": "test_09_next_start_failure_keeps_pending_allows_retry",
+      "contract": "next_start_refusal_then_explicit_feedback_retry",
+      "program_transport_calls": 8,
+      "point_transport_calls": 4,
+      "injected_program_returns": 1,
+      "injected_point_returns": 0
+    }
+  ],
+  "expected_counts": {
+    "program_transport_calls": 37,
+    "actual_program_ffi_returns": 36,
+    "injected_program_returns": 1,
+    "point_transport_calls": 24,
+    "actual_point_ffi_returns": 23,
+    "injected_point_returns": 1
+  },
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "numpy": "2.3.5",
+    "qualifier_processes": 1,
+    "timeout_seconds": 60
+  },
+  "owner_source_commit": "549122ec23e20b3440e0282fae69d361e8669b69",
+  "owner_sha256": "d98bb03fb24995b6d1749827ce4fc7c463d34ece30c63e2c186a933f31545ee9",
+  "prior_session_evidence_commit": "15a7d6564c66e8fc698cec99e0c4d0e97634024a",
+  "models": {
+    "parent_sha256": "7c6a98def835452c386aa1edec91a5fe6e82d9e9dee20ba5a30abb35e01e471d",
+    "child_sha256": "5da40d819cb8bbd9f6c68818f4b673bee73263fa3aa98710aef2ae0c0a9daf1c"
+  },
+  "fixed_observation": {
+    "frame": [
+      128,
+      128
+    ],
+    "bounds": [
+      10,
+      20,
+      91,
+      93
+    ],
+    "role": "button",
+    "stage_labels": [
+      "stage0",
+      "stage1"
+    ]
+  },
+  "reference": "numeric default Workflow paired with native execution; explicit contract states, identity relations, snapshot equality and call budgets independently specified",
+  "comparison": {
+    "point": "exact f64 bytes",
+    "snapshot": "all fields after checked stage/session identity renaming",
+    "faults": "exact same-owner Snapshot equality and retained pending object identity"
+  },
+  "failure_injections": {
+    "point": "first axis real; second returns u32 0xfffffffc",
+    "program": "future start raw arguments [0,0]; return u64 0xffffffffffffffff"
+  },
+  "next_start_failure": "current verified computation happened but frontier and completed receipts did not commit; retry same pending feedback explicitly, retaining all real and injected costs",
+  "excluded": [
+    "new compilation",
+    "old point 4716 matrix",
+    "old Session eleven-case panel",
+    "old Workflow twenty-two-case panel",
+    "device actions",
+    "GPU",
+    "cross-process recovery",
+    "durable verified receipt",
+    "unbounded RSI or universal task success"
+  ]
+}
