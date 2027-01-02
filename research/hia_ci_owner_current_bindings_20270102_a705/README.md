@@ -37,9 +37,9 @@ All local Python qualification used the normal, non-optimized `python3 -B -E -s`
 
 | Recorded stage | Observed result | Evidence |
 | --- | --- | --- |
-| Original current binding check | Exit 1; 69 paths and 1,044 current identity fields stale | `raw_evidence.tar.gz`: `baseline_001/` |
+| Original current binding check | Exit 1; 69 paths and 1,044 current identity fields stale | `raw_evidence/`: `baseline_001/` |
 | Original matrix | 57 tests, three errors: two stale source identity errors and one missing workflow input in the sparse checkout | `logs/baseline_matrix.stderr` |
-| Existing guarded derivation | Original `--write` and subsequent `--check` both exit 0 | `raw_evidence.tar.gz`: `refresh_001/` |
+| Existing guarded derivation | Original `--write` and subsequent `--check` both exit 0 | `raw_evidence/`: `refresh_001/` |
 | Matrix after metadata refresh | One remaining failure caused by the absent SDK test directory in the sparse checkout | `logs/after_refresh_matrix.stderr` |
 | Matrix after restoring exact tracked inputs | 57 tests passed | `logs/validation_matrix.stderr`, `VALIDATION_RECEIPT.json` |
 | Current source protection tests | 8 tests passed | `logs/current_sources.stderr` |
@@ -63,12 +63,18 @@ This package provides local source, metadata, orchestration, and formatter evide
 
 Before publication, `PUSH_MAIN_RELATION.json` separately records main `4ef693bc37ca94730c9626cc913f6c5f910d0e20`, observed at 2027-01-02 15:46 UTC. Its 32 commits and 651 changed paths relative to the fixed base also have empty intersections with the 72 candidate paths, 54 Python input paths, and 2,594 declared current dependency paths. The source candidate remains on its original base; no new native qualification or qualification transfer is claimed.
 
+## Packaging correction and first GitHub failure
+
+The initial evidence commit used one 4,329,599-byte archive. The unchanged repository blob-size checker rejected it against the 512,000-byte limit. This evidence-only successor organizes the same 646 original members into 80 complete logical bundles by stage, directory, and control-contract family. The largest bundle is 287,038 bytes. Every original member is present exactly once with the same bytes, and RAW_EVIDENCE_MANIFEST.json remains unchanged. The earlier complete archive is retained at the original Git commit and in the durable work directory; its SHA256 is 1b3d3e86c6c30587282cc587058109d775614a1b0e533a67ddbf146879ae1a61. PACKAGING_REVISION.json records the original checker/allowlist identities and the regrouping. No blob policy or allowlist was changed.
+
+The first actual NDU bridge run, 53320363795 at source d0b0554f6cb8c9e02d252aaf1f9772ab20850835, prepared the pinned compiler from cold sources and then failed in the native artifact build with exit 2: the allocator profile v1 requires native-selfhost and explicit GNU postprocessing. The workflow selected incompatible native source/archive/ELF options. Its subsequent Rust protocol and typed transport stages did not execute. FOLLOWUP_EVIDENCE_001.tar.gz retains the complete original job log, job metadata, failure record, and original blob-policy failure output; FOLLOWUP_EVIDENCE_MANIFEST.json binds those files. This packaging change does not fix or requalify that separate build-route failure.
+
 ## Evidence layout
 
 - The JSON records and seven selected raw test logs are copied byte-for-byte into this directory for direct review.
 - `SOURCE_THREE_FILE_DIFF.patch` is the exact independently reviewed final source diff.
-- `raw_evidence.tar.gz` preserves the relevant original observations, red controls, derivation preimages and reports, source snapshots, raw logs, formatting before/after bytes, independent reviews, and ordinary commit records.
-- `RAW_EVIDENCE_MANIFEST.json` identifies every archive member by relative path, byte count, and SHA256. The archive uses normalized metadata; its member contents are unchanged.
-- `PUBLICATION_MANIFEST.json` identifies the archive, all reviewable copies, and this README. Raw evidence paths retain their original local paths and original run identities for provenance.
+- The 80 bundles under `raw_evidence/` preserve the relevant original observations, red controls, derivation preimages and reports, source snapshots, raw logs, formatting before/after bytes, independent reviews, and ordinary commit records.
+- `RAW_EVIDENCE_MANIFEST.json` retains the original inventory of all 646 members by path, byte count, and SHA256. EVIDENCE_ARCHIVES.json maps every member to exactly one of the 80 bundles. Bundles use normalized metadata; all member contents are unchanged.
+- `PUBLICATION_MANIFEST.json` identifies all bundles, all reviewable copies, and this README. Raw evidence paths retain their original local paths and original run identities for provenance.
 
-The raw archive includes no checkout authentication or clone command bundle. It excludes unrelated peer reviews. No source test was added solely to validate this evidence packaging.
+The raw evidence bundles include no checkout authentication or clone command bundle. They exclude unrelated peer reviews. No source test was added solely to validate this evidence packaging.

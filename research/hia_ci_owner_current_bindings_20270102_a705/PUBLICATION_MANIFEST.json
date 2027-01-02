@@ -3,7 +3,7 @@
   "source_head": "1e0ef397a1b089c39c182200e09e898a68336061",
   "source_base": "142afe5d3e953cdae01d5d0717ed2838a6ac5a1e",
   "destination": "research/hia_ci_owner_current_bindings_20270102_a705",
-  "created_at_utc": "2027-01-02T15:49:19.829691+00:00",
+  "created_at_utc": "2027-01-02T16:24:45.242808+00:00",
   "files": [
     {
       "path": "BASELINE_RECEIPT.json",
@@ -22,6 +22,24 @@
       "bytes": 3645,
       "sha256": "00cc2409122de1bf98009a5343fe62762fe7b2bfc15f077590c8d6cb79d8048d",
       "original": "baseline_001/HIA_CURRENT_BINDINGS_SOURCE_REVIEW_001.json"
+    },
+    {
+      "path": "EVIDENCE_ARCHIVES.json",
+      "bytes": 72152,
+      "sha256": "51a0ac220d8daf42ad76dc3f191c1545ccc1a147ac57b028ee7b3d63047e158d",
+      "original": null
+    },
+    {
+      "path": "FOLLOWUP_EVIDENCE_001.tar.gz",
+      "bytes": 20284,
+      "sha256": "cd1208e5c59127e6a9a6ae6eea5daba9519707fc216bc67ad54cefcd645b3506",
+      "original": null
+    },
+    {
+      "path": "FOLLOWUP_EVIDENCE_MANIFEST.json",
+      "bytes": 1072,
+      "sha256": "80e5eab3b7ce57676ad30bc1b1b114977330fd510f41fd28d7284ddeca615b0d",
+      "original": null
     },
     {
       "path": "FORMATTER_PASS_RECEIPT.json",
@@ -48,10 +66,22 @@
       "original": "publication_preflight_001/TYPE_AWARE_NONCURRENT_AUDIT.json"
     },
     {
+      "path": "PACKAGING_REVISION.json",
+      "bytes": 3519,
+      "sha256": "3eaa8c995932779f064dc1672c43618b288fb1bd18f2bb16b0e8b8ea8885cb2d",
+      "original": null
+    },
+    {
       "path": "POST_TOOLING_CHECK.json",
       "bytes": 498,
       "sha256": "e725406120fe0057e896e6164384235e02e386573a06faf870eadf9b600b4855",
       "original": "final_candidate_002/POST_TOOLING_CHECK.json"
+    },
+    {
+      "path": "PREVIOUS_PUBLICATION_MANIFEST.json",
+      "bytes": 5767,
+      "sha256": "dbf0f84ab66e892b95ed587aeaff0ad1e5f03ae08b86646846af9db018ac945d",
+      "original": null
     },
     {
       "path": "PUSH_MAIN_RELATION.json",
@@ -67,8 +97,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8909,
-      "sha256": "f2792217b9333b397a9d006792dd04f19fbc0323e78f6fe231136ffa178284b6",
+      "bytes": 10524,
+      "sha256": "904bf97a79aa3c4f50c7c48f88df11728d1ec5090818378a66c398389fd00ac8",
       "original": null
     },
     {
@@ -144,15 +174,490 @@
       "original": "validation_002/validation_matrix.stderr"
     },
     {
-      "path": "raw_evidence.tar.gz",
-      "bytes": 4329599,
-      "sha256": "1b3d3e86c6c30587282cc587058109d775614a1b0e533a67ddbf146879ae1a61",
+      "path": "raw_evidence/baseline_001/check.tar.gz",
+      "bytes": 27848,
+      "sha256": "15a6bacccd0bc7b54de2059c9ab33b18175baea68d3a5774772a68d0a23e00a1",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/baseline_001.tar.gz",
+      "bytes": 31329,
+      "sha256": "b12305daa4d80fac9a195cb9758cb4fb0616a91695c8aa7b83f7496fd526a94d",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/dependency_selection_001.tar.gz",
+      "bytes": 16430,
+      "sha256": "72347b955b3fb11c2291f0ae0fe1bb16d72b0eba7f97913649652e179307dcef",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_001.tar.gz",
+      "bytes": 379,
+      "sha256": "4892a92e5761fa1323ff2f14c472c902bf67e79ca55a3731083f26da796d71c6",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/control_contracts.tar.gz",
+      "bytes": 286155,
+      "sha256": "b98d027fb30753d52759b8eaf41a259a2fb6da0bf7e0f7c35a9285cf9ace4f2f",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/other_inputs.tar.gz",
+      "bytes": 237795,
+      "sha256": "d48efb26f86a03dc0a64eb48579296c0862b221bbedacc62585936a45625ffcc",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "bytes": 24892,
+      "sha256": "c042cafc667f88c0f7e64a6b296de8254af29c0aa350600301170f4f542637fc",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "bytes": 27363,
+      "sha256": "2543382f0d86b77a5a5f90bf0f7754d2d8bdf10a2e045f80f1c431475337ddf1",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "bytes": 27494,
+      "sha256": "81a6155f6c4ffc1d134a55e61ef48b65458520bfb7d0bef91b1e6afe4c27f3d2",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "bytes": 24413,
+      "sha256": "856c66fd67c4726800e37d92edaf6cc6e8e2533947acd44fb855b391404919ee",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "bytes": 27360,
+      "sha256": "6b21fb17bbe199785286e99bdc166037574ae420f97c369c55c2ff10a61a6b8f",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_format.tar.gz",
+      "bytes": 27494,
+      "sha256": "66a548986dd8b081acbc7a51152e698b2ac4c4323ac8a2bd14769eee60900cf4",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "bytes": 24280,
+      "sha256": "200a5e45d2e42968b74cbbf9bc4d6fb33cc1975fff6179bd4b161ecfdb28632a",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/scripts.tar.gz",
+      "bytes": 18040,
+      "sha256": "295e7d4f24e1c81b5f509b872c349398eb4f3fb583f5b63f7e8f203c3c0f37b6",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/post_tooling_check.tar.gz",
+      "bytes": 21186,
+      "sha256": "c67058bfbc361ca525fa630608401edafc2f03f040fe7beccddf09e5398c24d6",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/final_candidate_002.tar.gz",
+      "bytes": 41793,
+      "sha256": "c75e55a998dbc8609ebf3259834bc742ee6cf9eb0c779e72cff1d1dc0e9198c6",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/formatter_config_priority_001.tar.gz",
+      "bytes": 1152,
+      "sha256": "5ff03332bc63df79c8ff69336fe8e55248354f3c08b777d1093c08d38412e9df",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/formatter_revision_001.tar.gz",
+      "bytes": 21429,
+      "sha256": "0e944f90d8c0612d4dd5d8554926c19d45d01acbc78495efd32f63c258b81eda",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/formatter_revision_002.tar.gz",
+      "bytes": 21536,
+      "sha256": "92ea33305aa165300576c5ccea9e0973ed70ebfec2a6603f1124408c592a2c7a",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/old_binding_comparison_001/old/hia.tar.gz",
+      "bytes": 74300,
+      "sha256": "e3301c608a1b07de9a44285a342862e24e232b05f185cdb4f7fa6609a7deb6e2",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/old_binding_comparison_001.tar.gz",
+      "bytes": 3920,
+      "sha256": "019bbcad07539f76b36bf54cafe1eaf6d91ac01abb00d115687789b31a001837",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main/hia/tests.tar.gz",
+      "bytes": 18937,
+      "sha256": "558bd95391fe323f83074c6622836ccca40b375e1b21b1ba3d8bcb8ca890e1dd",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main/hia.tar.gz",
+      "bytes": 22830,
+      "sha256": "0df930abe93ebe1fa1b579e593cccaf70aefc82bf5843404e30c1969d4b5e147",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main/tools.tar.gz",
+      "bytes": 4639,
+      "sha256": "14ca9e5b759b78946d9cf4b59219f9feea493b9ce45b72fa4afac5e5cf4e6cec",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main.tar.gz",
+      "bytes": 9269,
+      "sha256": "ef1e1875ae8bed06a6dbaa04966c59bdc08277b68ef8da3c6a6238e81f10676c",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/hia/fixtures/external_system_manifest_encoding.tar.gz",
+      "bytes": 3672,
+      "sha256": "7bfbfb7e7940b51fe8f87726aa6f4bf4c3d48622b4c435e725946d1255ee7023",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/hia/tests.tar.gz",
+      "bytes": 44524,
+      "sha256": "48b83b0ec56455b9e2e04612e90ab04307917024c52fa00b8e2ce000acbe264b",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/hia.tar.gz",
+      "bytes": 166796,
+      "sha256": "521c070a615582af34164f0d2577c2518558636a9b4e46424a3be11941554c5d",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts.tar.gz",
+      "bytes": 8660,
+      "sha256": "8c733bf38e489e91c85b94e69989c305df0003099b6ab7d69815d6adf4a7b203",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery.tar.gz",
+      "bytes": 8004,
+      "sha256": "81b4a4204487ff9e24f3d1bef56c2fd0595cb971f870ce8adb05b0c806b5c308",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation.tar.gz",
+      "bytes": 221,
+      "sha256": "4fc9e72f19c357b5b23b5c950de7e650f700bf2aed945128f172fb2d8a37195f",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control.tar.gz",
+      "bytes": 6793,
+      "sha256": "d8ece5e16a84176bd71abb56061a46ead32d4417126b2d15bb1d1aed3291bd1d",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/original_observations_001.tar.gz",
+      "bytes": 79759,
+      "sha256": "79a4b70c7feeb5a9248d1b5230578f1e93585ef908d066d071689a28874e0d27",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/publication_preflight_001.tar.gz",
+      "bytes": 6428,
+      "sha256": "d85602e8cd3e0e3d7eb1e4a593ee2906e7cf182182fdbd56032f8b50eb140d18",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/check.tar.gz",
+      "bytes": 21167,
+      "sha256": "33a505e2d36b77a97763ed115c448e3344c7447c803c7e1dc7d21b4e5b84790c",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/control_contracts.tar.gz",
+      "bytes": 286293,
+      "sha256": "39ada361391f94b25061f93002bbab56768c348ef57f4dd6ee69145e0f71e9c5",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/other_inputs.tar.gz",
+      "bytes": 234989,
+      "sha256": "9928fc1b721fece8421a0723279ee0e9fca4c204123cb8a16070b5a1bb00e4ec",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "bytes": 24758,
+      "sha256": "f75386db6475befae14fb564772b84a00a2f9026eb0be087dffaecd51df60a4f",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "bytes": 27254,
+      "sha256": "8c44454f0b13916ac543a5a8d684566c5fa536e871fbfa3681c209d1b901c29f",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "bytes": 27386,
+      "sha256": "58cca5f3760856f2723d11f6093778eccaae402fe12b1ee43ee7344c09502228",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "bytes": 24282,
+      "sha256": "b0e4367479260160861e554e308209e0c2f03f52fb9bba2191bcede3740178ef",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "bytes": 27256,
+      "sha256": "7fe6071760fce4854d6d644ccff376dda3947085ab72bde4018a0c1989f34f13",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_format.tar.gz",
+      "bytes": 27384,
+      "sha256": "20032a2b32497718fa53696a9b9868b47c952410deab6c8f8ff8b3113f53a63e",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "bytes": 24153,
+      "sha256": "c074fc1859bdb08afb723480a060a16ccc21519b7248e1fa8a8f670587007918",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001/write.tar.gz",
+      "bytes": 44088,
+      "sha256": "28e76ec6b6977fb462ce4682051b22db8b6b1765820730bf1e5eb91d15e57adc",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/refresh_001.tar.gz",
+      "bytes": 6354,
+      "sha256": "7b1e246cff5980a06d491c0556960fdbe686c53ae5504dc57556396b6ff97a5e",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/resumption_preflight_002.tar.gz",
+      "bytes": 3887,
+      "sha256": "fb843cb5cbd6dc6dd65ab37014114beedacf94a55a040d45fcb7a5e7e0fbe5f3",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/control_contracts.tar.gz",
+      "bytes": 287038,
+      "sha256": "de3a80ca611cf13086119030a74e86c31bf7d66c9f28b8784fb0184b1b36a820",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/other_inputs.tar.gz",
+      "bytes": 241523,
+      "sha256": "8a4cc64f517cec6db7ed8fbe04b5d02dcbd5db3618a918523fa89ece036478d2",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "bytes": 24880,
+      "sha256": "99bec05354c3e99cf475b5d66f32a996b617bb487e377adde9cce148a9cc7b34",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "bytes": 27354,
+      "sha256": "8e1e32a41770f24804922df7bf502331c3cde470a71ded43ba3a8a62bfaa262f",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "bytes": 27486,
+      "sha256": "092a9b33554ae4929d46610f711c8959d0b2d6e59140a1d707e54e65a672af03",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "bytes": 24402,
+      "sha256": "1a6a37077a3243236475ae5520fbad8386203ead34236d57f93c7ed995554a49",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "bytes": 27351,
+      "sha256": "ac339610d055ea1f9d94048067f46a76e59916e692f0a7b3b96fd724f9804a12",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_format.tar.gz",
+      "bytes": 27485,
+      "sha256": "ccb397ea9e07a40b53de39ae180af7b7e8d5a8ec6aa52e34cf86b8517d7a3d5b",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "bytes": 24272,
+      "sha256": "56f6d89650ebc7d7097a3b0f66b55bf277056be1c9112cb8865da2e093fa32d5",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/scripts.tar.gz",
+      "bytes": 18052,
+      "sha256": "0e16d1dfd21c1fd497c8fbbf95b2ea0439036679a275136144db245e4de496d9",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/source_commits_001.tar.gz",
+      "bytes": 3778,
+      "sha256": "76f40d91889ffedf40c6aedae9d4be9c9252f5bd8f9815f975ac50f79913ddeb",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/control_contracts.tar.gz",
+      "bytes": 286159,
+      "sha256": "8d8b8ca0cb4a9fe6f54e63778c572ecb734014bbb2cc84c191d9779146ef95f8",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/other_inputs.tar.gz",
+      "bytes": 237799,
+      "sha256": "1cb22a5d761ff2c09afe1699a32e4eb4c33fdd8cc829c53758dfcb5259976fc3",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "bytes": 24890,
+      "sha256": "88bc9681cc039c113535b21a90555c6dcc17d2e911b3b38c172830b30f190463",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "bytes": 27361,
+      "sha256": "c8ce62e590b984105df038f0ba2ff5ea7dc190429325908b21cf27278b63a12a",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "bytes": 27493,
+      "sha256": "8583b841fa0c383fe4675225a0b4bc1fa0ca099e34c702e09e96c5d95c219633",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "bytes": 24410,
+      "sha256": "cacf82cca4447169a4f58304345bd14545a027ca4963a2bf1c7e8c8d725daaf5",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "bytes": 27358,
+      "sha256": "10872f1cfa9dc62880e9328db62b9a5e5578bf6478063f7aefe21421d6c3e0d0",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_format.tar.gz",
+      "bytes": 27491,
+      "sha256": "bfab5e6ea7d11747333e6e853b91fef4ba061da61753ab184fe5d9abe9195899",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "bytes": 24279,
+      "sha256": "2caa51ab61cd71074f35e0f3e12a62c4e6288b0adcb15d4aa15a61c3d15d18a9",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/scripts.tar.gz",
+      "bytes": 18036,
+      "sha256": "d982e8559262c57c98e7f14de2d327b9d945fd180c1186b90295211368c6dc57",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/control_contracts.tar.gz",
+      "bytes": 286154,
+      "sha256": "c85c915d19e6d5bcd1bfc133e348cda7e57acf80d8371a75fa44df6b4be7d7ec",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/other_inputs.tar.gz",
+      "bytes": 237802,
+      "sha256": "c0a8fe03943d552e960f2cae4dcc626b007cb4274dcc8731a87e552672513041",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "bytes": 24891,
+      "sha256": "470d7090515cd7f2e76e2d59bb11d03c93d423ab8754d28d55be590501244277",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "bytes": 27362,
+      "sha256": "7a50815867c5d997a4773a193a8450979a6e79defea869c3befea85f12a03392",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "bytes": 27494,
+      "sha256": "541ec7f16ef7fc4abc18fae5e2ecae93baa3f1dfce9a5527a58b758665adf7ef",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "bytes": 24411,
+      "sha256": "336a47ff3866a9f7593f9f12abcd77e1bd64cfdeb8c29a15e89cbc9bd025ca0b",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "bytes": 27359,
+      "sha256": "ed77c4aab4f41a6fe8ae2e81c2d56fd52495c5d1a2dbf9a9c64b1d5223f1aa87",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_format.tar.gz",
+      "bytes": 27493,
+      "sha256": "cfc66ecdea41828aa36d30fee5e714baa8e20e2f8f713ab973d0a590e9c386a2",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "bytes": 24280,
+      "sha256": "1e3de5d3bf56f86f5e7a62e14a72e655aed5ea394dd2d65227814e5b6921de1a",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/scripts.tar.gz",
+      "bytes": 18027,
+      "sha256": "a637e3c0301a85881e2327efa831dad8d595e86de7ed880a1724b8293d786ed5",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/tooling_002.tar.gz",
+      "bytes": 5152,
+      "sha256": "ba1d8ea3f4862ed64a276bd2df76e7368588111245d7af888391c07b3a201f98",
+      "original": null
+    },
+    {
+      "path": "raw_evidence/validation_002.tar.gz",
+      "bytes": 9126,
+      "sha256": "2df0dfb79a0f92f50c6675a42282bece2c2e3def71d3416885e693c76ec10b15",
       "original": null
     }
   ],
   "tests_run": false,
   "native_commands_run": false,
   "source_changed": false,
-  "evidence_publication_revision": 2,
-  "previous_publication_manifest_sha256": "573ebc888a17827996baa1e4c55588de5fb12365a75b9ca36338e25f65cc4a98"
+  "evidence_publication_revision": 3,
+  "previous_publication_manifest_sha256": "dbf0f84ab66e892b95ed587aeaff0ad1e5f03ae08b86646846af9db018ac945d",
+  "old_evidence_head": "d0b0554f6cb8c9e02d252aaf1f9772ab20850835"
 }
