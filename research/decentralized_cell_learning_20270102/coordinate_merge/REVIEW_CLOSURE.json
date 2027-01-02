@@ -1,0 +1,28 @@
+{
+  "schema": "coordinate-merge-independent-review-closure-v1",
+  "reviewer": "wsp_research",
+  "original_review_sha256": "f5c6a77f7172715199f104cd5f476355a1039ac5cfecc377159cf13acefb85c9",
+  "reviewed_proof_sha256": "ba2d51d78380f8e86ea85532be40c1f3d65249f6b239bfbe927d40ba1aed433a",
+  "reviewed_source_sha256": "02353bb552173645264a09c2655fcdcb9ed75ec5c3a1c5aad69929129900d098",
+  "closed": [
+    {
+      "id": "M1",
+      "status": "closed",
+      "evidence": "Section 5 now explicitly gives per-action/infinity-norm error R(B+e)+2^-24 and vector 2-norm error R(B+e)+sqrt(m)*2^-24. The two-sided argmax margin uses the per-action bound."
+    },
+    {
+      "id": "M2",
+      "status": "closed",
+      "evidence": "Revised counterexamples compute local, combined, duplicate-prior and duplicate-contribution weights through batch_statistics and fit. Exact duplicated statistics also equal recomputation on left+right+left. Actual002 and independent ROG003 retain the resulting statistics."
+    },
+    {
+      "id": "M3",
+      "status": "scope clarified",
+      "evidence": "57 bits applies to the 64 centralized solutions. The text explicitly states one-source withdrawals and no exhaustive subset or floating-point qualification. Coordinates in the generator are unimodular integer matrices."
+    }
+  ],
+  "mathematics": "Fixed unit-weight ridge optimum, known invertible coordinate transport direction, one shared prior, exact source-statistic withdrawal and nonlinear nonidentifiability are correct under the stated representation assumptions.",
+  "counting": "All runs reuse the same 64 seed trials; do not sum their examples, transports, permutations or withdrawals as independent data.",
+  "runtime_scope": "Synthetic exact rational arithmetic only. No BP, external model call, production adoption, Gaussian state migration, multi-parent V1 admission or weight-unlearning qualification.",
+  "original_local_artifacts": "Actual001 and Actual002 original bytes were read after local reconnection and are preserved separately from the independent ROG003 execution."
+}
