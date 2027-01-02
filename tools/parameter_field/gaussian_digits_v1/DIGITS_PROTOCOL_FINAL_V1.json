@@ -1,0 +1,296 @@
+{
+  "schema": "hepta.gaussian-field.digits-experiment.protocol.v1",
+  "status": "frozen_before_training_or_validation_selection",
+  "scientific_scope": "real 8x8 handwritten-image sample holdout; not a large language model or writer-disjoint/OOD evaluation",
+  "field_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "469485c3f54dca0588107ddccf00bd956819f2f1",
+    "path": "tools/parameter_field/gaussian_decoupling_field.py",
+    "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+    "numeric_profile": "numpy-binary64-logsumexp-v1",
+    "implementation_source_freeze_required_before_execution": true
+  },
+  "dataset": {
+    "name": "scikit-learn bundled digits.csv.gz",
+    "bytes": 57523,
+    "sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+    "rows": 1797,
+    "features": 64,
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "split_manifest_sha256": "afb75c181ea4ea95ff69850b322fa7ab03abecb3901149da787f1374d9225bce",
+    "split_counts": {
+      "train": 1000,
+      "validation": 300,
+      "test": 497
+    },
+    "split_rule": "source-pinned label-blind complete-image grouping and fixed SHA256 order; see digits_split_v1.json",
+    "exact_duplicate_groups": 0,
+    "test_labels_before_final_evaluation": 0
+  },
+  "encoder": {
+    "pixel_divisor": 16,
+    "pca_components": 32,
+    "pca_svd_solver": "full",
+    "whiten": false,
+    "fit_rows": "train only",
+    "apply_formula": "((pixels / 16) - mean) @ components.T",
+    "refit_on_train_validation": false,
+    "dtype": "float64"
+  },
+  "centers": {
+    "counts": [
+      64,
+      128,
+      256
+    ],
+    "domain": "pft-digits-input-field-centers-20270101-v1\u0000",
+    "order": "SHA256(domain UTF8 || source SHA256 bytes || original row-id encoded uint32 little-endian), restricted to train; ascending digest",
+    "nested": true,
+    "labels_used": false
+  },
+  "geometry": {
+    "distance_scale": "median of all strictly positive Euclidean pairwise distances among the maximum 256 training centers in PCA32",
+    "distance_scale_name": "d_med",
+    "initial_variance_multipliers": [
+      0.25,
+      0.5,
+      1,
+      2
+    ],
+    "nominal_initial_variance": "w0 = multiplier * d_med**2",
+    "ell2": "w0 / 2",
+    "sigma": "sqrt(w0 / 2)",
+    "nu": "sigma**2",
+    "horizon": 1,
+    "t_eval": 0,
+    "masses": "all ones",
+    "initial_readout": "zeros(K,10)",
+    "control_lambda": "sigma**2/nu = 1",
+    "baseline_variance": "actual F64 ell2 + sigma**2 * horizon, recorded separately from nominal w0",
+    "protection_anchors": null
+  },
+  "shared_field": {
+    "method": "GaussianField + fit_readout",
+    "ridge": [
+      1e-08,
+      1e-06,
+      0.0001,
+      0.01
+    ],
+    "objective": "0.5 * mean_row_squared_vector_error + 0.5 * ridge * squared_Frobenius_readout_change",
+    "targets": "10-dimensional one-hot train labels",
+    "logical_candidates": 48,
+    "solver": "one direct fit_readout SVD per candidate; no decomposition reuse in V1",
+    "neural_backward_calls": 0,
+    "gradient_optimizer_steps": 0
+  },
+  "baselines": {
+    "linear_ridge": {
+      "ridge": [
+        1e-08,
+        1e-06,
+        0.0001,
+        0.01,
+        1,
+        100
+      ],
+      "input": "same PCA32",
+      "fit_intercept": true,
+      "intercept_penalty": 0,
+      "logical_candidates": 6,
+      "solver": "centered direct SVD"
+    },
+    "rbf_svc": {
+      "C": [
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "variance": "same four actual field initial variances",
+      "gamma": "1/(2*actual_initial_variance)",
+      "input": "same PCA32",
+      "probability": false,
+      "decision_function_shape": "ovr",
+      "break_ties": true,
+      "tol": 1e-05,
+      "max_iter": 100000,
+      "cache_size_mib": 128,
+      "logical_candidates": 16
+    },
+    "unnormalized_rbf": {
+      "centers": "same nested centers",
+      "variance": "same actual field initial variance",
+      "feature": "exp(-squared_distance/(2*actual_initial_variance))",
+      "ridge": [
+        1e-08,
+        1e-06,
+        0.0001,
+        0.01
+      ],
+      "objective": "same mean-scaled direct ridge objective",
+      "solver": "direct SVD",
+      "logical_candidates": 48
+    }
+  },
+  "selection": {
+    "metric": "validation correct count",
+    "field_ties": [
+      "fewer centers",
+      "larger ridge",
+      "larger variance multiplier"
+    ],
+    "unnormalized_ties": [
+      "fewer centers",
+      "larger ridge",
+      "larger variance multiplier"
+    ],
+    "linear_ties": [
+      "larger ridge"
+    ],
+    "svc_ties": [
+      "smaller C",
+      "smaller gamma"
+    ],
+    "classification": "argmax raw ten scores; ties choose lowest class index",
+    "strong_baseline_selection": "largest validation correct count; ties: rbf_svc, unnormalized_rbf, linear_ridge",
+    "test_feedback": false
+  },
+  "decoder": {
+    "name": "softmax(scores / temperature)",
+    "applied_after_bsde_semantic_score": true,
+    "probability_is_not_claimed_to_satisfy_the_same_bsde": true,
+    "temperature_grid": [
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1,
+      2,
+      5
+    ],
+    "temperature_selection": "validation NLL minimum for each already-selected model",
+    "temperature_ties": [
+      "smallest abs(log(T))",
+      "larger T"
+    ],
+    "nll": "logsumexp(scores/T)-true_class_score/T without clipping",
+    "probability_training": false,
+    "temperature_grid_evaluations": 28
+  },
+  "evaluation": {
+    "main_metric": "test accuracy",
+    "secondary_metrics": [
+      "test NLL with frozen decoder",
+      "multiclass Brier sum",
+      "confusion matrix",
+      "paired errors against validation-selected strongest baseline"
+    ],
+    "bootstrap": {
+      "replicates": 5000,
+      "seed": 2027010107,
+      "bit_generator": "PCG64",
+      "interval": "percentile95",
+      "quantile_method": "linear",
+      "status": "approximate descriptive paired interval"
+    },
+    "noninferiority_margin_accuracy": 0.02,
+    "noninferiority_rule": "bootstrap lower bound of candidate-minus-baseline accuracy >= -0.02",
+    "superiority_claim": "no automatic general superiority or acceleration claim",
+    "test_evaluations_allowed": 1,
+    "refit_after_test": false
+  },
+  "numerical": {
+    "relative_normal_equation_residual_limit": 1e-10,
+    "finite_outputs_required": true,
+    "field_feature_formula_check_absolute_limit": 1e-12,
+    "bsde_theory_validation": "separate pinned source checks; classifier evaluation does not prove general FBSDE solvability",
+    "failed_candidate_policy": "retain failure; do not silently replace candidate; unexpected errors abort stage"
+  },
+  "execution": {
+    "provider": "local ChatGPT executor because normal HeptaRuntime process/file owner is stopped",
+    "gpu": false,
+    "model_downloads": 0,
+    "expected_versions": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "threadpoolctl": "3.6.0"
+    },
+    "blas_threads": 1,
+    "thread_env": [
+      "OPENBLAS_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ],
+    "logical_model_fits": 118,
+    "actual_svd_decompositions_planned": 102,
+    "svc_fits_planned": 16,
+    "pca_svd_decompositions_planned": 1,
+    "wall_budget_seconds": 240,
+    "cpu_budget_seconds": 180,
+    "peak_memory_budget_bytes": 1073741824,
+    "enforcement": "record actual mechanism; a declared limit is not a measurement or enforcement proof",
+    "each_fit_cost": [
+      "wall",
+      "process CPU"
+    ],
+    "stage_cost": [
+      "data",
+      "encoder",
+      "centers",
+      "fit",
+      "validation",
+      "calibration",
+      "serialization",
+      "test_prediction",
+      "test_scoring",
+      "bootstrap"
+    ],
+    "nested_costs_must_not_be_added": true
+  },
+  "artifacts": {
+    "required": [
+      "protocol.json",
+      "split.json",
+      "sources manifest",
+      "encoder.json",
+      "selected field JSON",
+      "48 shared-field candidate rows",
+      "all118 candidate rows with fit costs",
+      "validation selected score/probability artifacts",
+      "selected baseline artifacts",
+      "candidate manifest SHA",
+      "TRAIN_RESULT.json",
+      "TEST_RESULT.json",
+      "whole-process cost and observed environment"
+    ],
+    "test_requires": [
+      "expected protocol SHA256",
+      "expected candidate-manifest SHA256",
+      "original source/dataset/split/artifact identity checks"
+    ],
+    "stage_markers": "create-only; failed/partial stages retained, never overwritten"
+  },
+  "preselection_record": {
+    "labels_parsed_by_resource_agent": 0,
+    "models_fitted_by_resource_agent": 0,
+    "test_evaluations": 0,
+    "cloud_scientific_submissions": 0
+  }
+}
