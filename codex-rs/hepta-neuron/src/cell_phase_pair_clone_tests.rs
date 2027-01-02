@@ -10,6 +10,9 @@ type Kernel = CellRoleKernelV1<PhasePairProgramConfigV1>;
 type Spec = CellJournalPartitionV1<Kernel>;
 type Journal = CellOwnerJournalV1<FileAnchorWitnessStore, Kernel>;
 
+#[path = "cell_phase_pair_clone_rejection_tests.rs"]
+mod rejection;
+
 fn source_spec() -> Spec {
     let definition = pair_definition(NUMERIC);
     let (mut role, metrics) = super::super::roles::describe(&definition, CellRoleV1::Predictor);
