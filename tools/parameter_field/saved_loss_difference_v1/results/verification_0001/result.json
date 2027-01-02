@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "bytes": 135330,
+      "path": "loss_certificate.json",
+      "sha256": "a1e5eac3860c3594bd306682ee5201d3425f7d86b30e4b41f437105be923fa25"
+    }
+  ],
+  "budget": {
+    "arithmetic_operations": 939749,
+    "auxiliary_integer_operations": {
+      "integer_bit_length": 512,
+      "integer_divmod": 17252,
+      "integer_shift": 513
+    },
+    "input_bits_limit": 1024,
+    "operation_limit": 2000000,
+    "operation_scope": "Original Budget.op calls plus this package's metered integer divmod/shift/bit_length; one unchanged 2m maximum. Core codec host loops/parsing/hash/IO retain the original wall-accounted scope.",
+    "original_budget_op_calls": 921472,
+    "peak_value_bits": 301,
+    "profile": "hierarchical-fixed-rational-gates-v1",
+    "temporary_bits_limit": 8194,
+    "value_bits_limit": 4096
+  },
+  "budget_resets": 0,
+  "cpu_seconds_after_initial_freeze_check": 11.190934503,
+  "dataset_identity": "539408ac6af8b62ab929b9f56a6877fd05714c2a739dc3a700c24d3b33615635",
+  "display_only_mean_lower": "5.223840129540363132222178542381113658670632047958222767187190575259073",
+  "display_only_mean_upper": "5.223840129540363132222178543072925730110991662058787600748463838130097",
+  "environment": {
+    "core_import_path": "/workspace/scratch/80a60dcb04f5/implementation/tools/parameter_field/hierarchical_probability_v1",
+    "execution": "single-process CPU; no accelerator",
+    "package_import_path": "/tmp/pft_80a60dcb04f5/saved_loss_difference_v1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "finished_utc": "2027-01-02T13:10:20.203834+00:00",
+  "frozen_sources_inputs_and_originals_unchanged": true,
+  "global_epsilon_optimality": "not_evaluated",
+  "mean_lower": "267156476929350795780652719459325/51141778902957629916632619941888",
+  "mean_upper": "534312953858701591561305438989411/102283557805915259833265239883776",
+  "original_eta_acceptance": "not_evaluated",
+  "original_scale_request_not_modified": true,
+  "parent_identity": "5a57006614f9cb4a52cfbc69f31641c4ac503d22da4574b1e6d89cf7b515635c",
+  "peak_rss_bytes": 61902848,
+  "protocol_sha256": "e91377c47c1bd06ea9fa5613d179fa50443d1f3144f733b916a52ff626ba83e1",
+  "raw_lower": "267156476929350795780652719459325/39614081257132168796771975168",
+  "raw_upper": "534312953858701591561305438989411/79228162514264337593543950336",
+  "request_id": "verification_0001",
+  "request_kind": "verification",
+  "saved_candidate_identity": "691add446010ada2a7f46f07373306213e637bbe202d4a9928ba92147295dda4",
+  "schema": "hepta.saved-loss-difference.request-result.v1",
+  "scope": "Actual saved-model loss change only; original eta gate and global epsilon optimality not evaluated.",
+  "stages": [
+    {
+      "arithmetic_operations": 312898,
+      "cpu_seconds": 4.63911112,
+      "name": "decode_actual_parent_bytes",
+      "operations_after": 312898,
+      "operations_before": 0,
+      "status": "completed",
+      "wall_seconds": 4.672236837010132
+    },
+    {
+      "arithmetic_operations": 312898,
+      "cpu_seconds": 4.405732383,
+      "name": "decode_actual_candidate_bytes",
+      "operations_after": 625796,
+      "operations_before": 312898,
+      "status": "completed",
+      "wall_seconds": 4.430367053995724
+    },
+    {
+      "arithmetic_operations": 512,
+      "cpu_seconds": 0.0138516580000001,
+      "name": "admit_complete_frozen_dataset",
+      "operations_after": 626308,
+      "operations_before": 625796,
+      "status": "completed",
+      "wall_seconds": 0.01701560900255572
+    },
+    {
+      "arithmetic_operations": 313441,
+      "cpu_seconds": 1.9883622790000004,
+      "name": "strict_full_data_loss_difference",
+      "operations_after": 939749,
+      "operations_before": 626308,
+      "status": "completed",
+      "wall_seconds": 2.0469014429982053
+    }
+  ],
+  "started_utc": "2027-01-02T13:10:08.932785+00:00",
+  "status": "certified_saved_loss_decrease",
+  "tree_identity": "85e551b489e7e8fcc30221946ccb4e84102fca70a54dd4e99edcf0f467c33ee9",
+  "wall_seconds_after_initial_freeze_check": 11.331603837999864
+}
