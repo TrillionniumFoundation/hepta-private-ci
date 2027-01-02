@@ -535,6 +535,64 @@ class RealRustfmtTests(unittest.TestCase):
         self.assertEqual(product.read_bytes(), b"pub fn product() {}\n")
         self.assertEqual({path: path.read_bytes() for path in references}, before)
 
+    def test_shared_hia_module_keeps_owning_cargo_format_context(self):
+        repository = Path(__file__).resolve().parents[1]
+        workspace = self.root / "codex-rs"
+        package = workspace / "utils" / "hia-native"
+        (package / "src").mkdir(parents=True)
+        (workspace / "Cargo.toml").write_text(
+            '[workspace]\nmembers = ["utils/hia-native"]\nresolver = "3"\n'
+            '[workspace.package]\nedition = "2024"\n'
+        )
+        (workspace / "rust-toolchain.toml").write_bytes(
+            (repository / "codex-rs" / "rust-toolchain.toml").read_bytes()
+        )
+        manifest = package / "Cargo.toml"
+        manifest.write_text(
+            '[package]\nname = "format-shared-hia"\nversion = "0.0.0"\n'
+            "edition.workspace = true\n"
+        )
+        (package / "src" / "lib.rs").write_text(
+            '#[path = "../../../../hia/cargo_owned_object.rs"]\nmod admission;\n'
+        )
+        source = self.root / "hia" / "cargo_owned_object.rs"
+        source.parent.mkdir()
+        original = (repository / "hia" / source.name).read_bytes()
+        neighbor = source.with_name("unselected.rs")
+        neighbor.write_bytes(b"pub fn broken(\n")
+        cargo = ["cargo", "fmt", "--", "--config", "imports_granularity=Item"]
+
+        for directory, configuration in (
+            (workspace, 'edition = "2024"\n'),
+            (workspace, 'edition = "2024"\nmax_width = 72\n'),
+            (package, 'edition = "2024"\nmax_width = 88\n'),
+        ):
+            with self.subTest(directory=directory, configuration=configuration):
+                (directory / "rustfmt.toml").write_text(configuration)
+                source.write_bytes(original)
+                formatted = subprocess.run(cargo, cwd=workspace, capture_output=True)
+                self.assertEqual(formatted.returncode, 0, formatted.stderr)
+                expected = source.read_bytes()
+
+                checked, _ = self.run_group(self.group([source], check=True))
+                self.assertEqual(checked.returncode, 0, checked.output)
+                self.assertEqual(source.read_bytes(), expected)
+
+                source.write_bytes(b"\n" + expected)
+                fixed, _ = self.run_group(self.group([source], check=False))
+                self.assertEqual(fixed.returncode, 0, fixed.output)
+                self.assertEqual(source.read_bytes(), expected)
+                cargo_checked = subprocess.run(
+                    [*cargo, "--check"], cwd=workspace, capture_output=True
+                )
+                self.assertEqual(cargo_checked.returncode, 0, cargo_checked.stdout)
+                self.assertEqual(neighbor.read_bytes(), b"pub fn broken(\n")
+
+        manifest.unlink()
+        with self.assertRaisesRegex(ValueError, "owning Rust crate missing"):
+            self.group([source], check=False)
+        self.assertEqual(source.read_bytes(), expected)
+
     def test_full_rust_group_keeps_one_real_cargo_fmt_invocation(self):
         workspace = self.root / "codex-rs"
         (workspace / "Cargo.toml").write_bytes(
