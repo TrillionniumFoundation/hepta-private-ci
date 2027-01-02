@@ -1,0 +1,245 @@
+--- prospective/SOURCE_CAPSULE.json
++++ final/SOURCE_CAPSULE.json
+@@ -1,4 +1,19 @@
+ {
++  "actual_source_pair_final": {
++    "canonical_reader_capsule": {
++      "bytes": 187194,
++      "git_blob": "f6fc8ff660876967d3c5a2debc8d4e91f523d3a3",
++      "sha256": "077d3a46c7bc6d664768dfa4c0902928a7ebdc42c508324ada8fc629d6e348e9"
++    },
++    "only_replaced_path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
++    "original_attempt": 1,
++    "original_final_capsule": {
++      "bytes": 187317,
++      "git_blob": "3135c77580aa9f5494b68dee5d2404ef1656db1a",
++      "sha256": "378128e37e091575f0ebbe8f4e9122437665405225dcd3b1378c73f835173ed0"
++    },
++    "original_run_id": 53288079198
++  },
+   "base_codex_tree": "09685eb4dd9406292e68cfda8b061de6a141f94c",
+   "base_revision": "f9357e12607725ac29e957b7dc683a20b9009025",
+   "before_files": [
+@@ -168,11 +183,11 @@
+     },
+     {
+       "bytes": 13745,
+-      "content": "//! Live Gaussian source material from the original locked CJ03 journal.\n//! A full replay authenticates two complete checkpoints, not a caller's state.\n\nuse std::io::Read;\nuse std::io::Seek;\nuse std::io::SeekFrom;\n\nuse codex_hepta_types::Digest32;\nuse codex_hepta_types::StableId;\n\nuse super::CellOwnerJournalV1;\nuse super::MAX_JOURNAL_BYTES;\nuse super::apply_frame;\nuse super::initial_owner;\nuse super::next_anchor;\nuse crate::AnchorWitnessStore;\nuse crate::CellCheckpointV1;\nuse crate::CellExecutionError;\nuse crate::CellGaussianDispositionV1;\nuse crate::CellGaussianKernelV1;\nuse crate::CellGaussianReceiptV1;\nuse crate::CellOwnerSnapshotV1;\nuse crate::CellScopeV1;\nuse crate::CellStateOwnerV1;\nuse crate::JournalAnchor;\nuse crate::cell_gaussian_checkpoint::CHECKPOINT_BYTES;\nuse crate::cell_journal_codec::gaussian::RETURN_TAG;\nuse crate::cell_journal_codec::MAX_FRAME_BYTES;\n\n// Two original return payloads and two complete 19,512-byte checkpoints.\n// This bounds source material, not total replay heap or process cost.\nconst MAX_OUTPUT_MATERIAL_BYTES: usize = 2 * (MAX_FRAME_BYTES + CHECKPOINT_BYTES);\n\n/// A complete committed Gaussian checkpoint at its original journal frame.\n/// The snapshot's revision/epoch belong to this historical commit.\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellGaussianCommittedCheckpointV1 {\n    pub commit_frame_anchor: JournalAnchor,\n    pub partition_snapshot: CellOwnerSnapshotV1<CellGaussianKernelV1>,\n    pub receipt: CellGaussianReceiptV1,\n}\n\n/// Live-owner observation with the exact full-checkpoint predecessor.\n/// Seed has no predecessor. Shared-journal adjacency and revision subtraction\n/// never identify the numerical predecessor. These public values grant no\n/// continuing freshness, parent-fence, migration, adoption or effect authority.\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellWitnessedGaussianSourcePairV1 {\n    pub journal_header_digest: Digest32,\n    pub observed_current_head: JournalAnchor,\n    pub current_writer_epoch: u64,\n    pub current_revision: u64,\n    pub current: CellGaussianCommittedCheckpointV1,\n    pub predecessor: Option<CellGaussianCommittedCheckpointV1>,\n}\n\nimpl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {\n    /// Export the requested current committed state and its linked t-1 state.\n    /// Scans the whole bounded journal, including all subsequent frames, through\n    /// the unchanged independent witness. Pending work in this partition rejects;\n    /// other partitions' pending work is still replayed and preserved.\n    ///\n    /// Restores the file cursor on every scan exit. Malformed/stale requests do\n    /// not fence; storage, replay or witness inconsistency does. No write, fsync,\n    /// CAS, repair, worker dispatch or native replay occurs.\n    pub fn witnessed_gaussian_source_pair(\n        &mut self,\n        scope: &CellScopeV1,\n        operation: &StableId,\n        semantic_digest: Digest32,\n    ) -> Result<CellWitnessedGaussianSourcePairV1, CellExecutionError> {\n        self.require_healthy()?;\n        if self.owner.pending_inference(scope)?.is_some()\n            || self.owner.pending_gaussian(scope)?.is_some()\n        {\n            return Err(CellExecutionError::InferencePending);\n        }\n        let live = self.owner.snapshot(scope)?;\n        let spec = &self.specs[self.partition_index(scope)?];\n        if live.definition_digest != spec.definition.semantic_digest()? {\n            return Err(CellExecutionError::IncompatibleBundle);\n        }\n        let checkpoint = live\n            .checkpoint\n            .as_ref()\n            .ok_or(CellExecutionError::OperationConflict)?;\n        let current_digest = checkpoint.digest();\n        let predecessor_digest = checkpoint.previous_checkpoint_digest();\n        let expected_receipt = self\n            .owner\n            .gaussian_receipt(scope, operation, semantic_digest)?\n            .ok_or(CellExecutionError::OperationConflict)?;\n        if expected_receipt.disposition() != CellGaussianDispositionV1::Committed\n            || expected_receipt.checkpoint_after() != current_digest\n            || expected_receipt.checkpoint_before != predecessor_digest\n        {\n            return Err(CellExecutionError::OperationConflict);\n        }\n        let expected_head = self.head.ok_or(CellExecutionError::OperationConflict)?;\n        let position = match self.file.stream_position() {\n            Ok(position) => position,\n            Err(_) => {\n                self.healthy = false;\n                return Err(CellExecutionError::OwnerUnavailable);\n            }\n        };\n        let replayed = (|| {\n            let length = self\n                .file\n                .metadata()\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?\n                .len();\n            if length != self.length {\n                return Err(CellExecutionError::CommitUncertain);\n            }\n            if !(self.header.len() as u64..=MAX_JOURNAL_BYTES).contains(&length) {\n                return Err(CellExecutionError::JournalCorrupt);\n            }\n            self.file\n                .rewind()\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?;\n            let mut bytes = vec![0; length as usize];\n            self.file\n                .read_exact(&mut bytes)\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?;\n            if bytes[..self.header.len()] != self.header {\n                return Err(CellExecutionError::JournalCorrupt);\n            }\n            let mut owner = initial_owner(&self.specs)?;\n            let mut offset = self.header.len();\n            let mut head = None;\n            let mut current = None;\n            let mut predecessor = None;\n            let mut material_bytes = 0_usize;\n            while offset < bytes.len() {\n                let size_bytes = bytes\n                    .get(offset..offset + 4)\n                    .ok_or(CellExecutionError::JournalCorrupt)?;\n                let size = u32::from_be_bytes(\n                    size_bytes\n                        .try_into()\n                        .map_err(|_| CellExecutionError::JournalCorrupt)?,\n                ) as usize;\n                if !(1..=MAX_FRAME_BYTES).contains(&size) {\n                    return Err(CellExecutionError::JournalCorrupt);\n                }\n                let end = offset\n                    .checked_add(4 + size + 32)\n                    .filter(|end| *end <= bytes.len())\n                    .ok_or(CellExecutionError::JournalCorrupt)?;\n                let payload = &bytes[offset + 4..end - 32];\n                let anchor = next_anchor(&self.header, head, payload)?;\n                if anchor.sequence > self.max_records as u64 {\n                    return Err(CellExecutionError::CapacityExceeded);\n                }\n                if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {\n                    return Err(CellExecutionError::JournalCorrupt);\n                }\n                let admission = if payload.first() == Some(&RETURN_TAG) {\n                    owner.pending_gaussian(scope)?\n                } else {\n                    None\n                };\n                apply_frame(\n                    payload,\n                    &self.specs,\n                    &mut owner,\n                    &super::FrameContext {\n                        header: &self.header,\n                        previous: head,\n                        anchor,\n                    },\n                    self.genesis.as_ref(),\n                )?;\n                if let Some(admission) = admission\n                    && let Some(receipt) = owner.gaussian_receipt(\n                        scope,\n                        &admission.input.operation_id,\n                        admission.semantic_digest,\n                    )?\n                    && receipt.disposition() == CellGaussianDispositionV1::Committed\n                {\n                    let snapshot = owner.snapshot(scope)?;\n                    let checkpoint = snapshot\n                        .checkpoint\n                        .as_ref()\n                        .ok_or(CellExecutionError::JournalCorrupt)?;\n                    let digest = checkpoint.digest();\n                    if digest == current_digest || digest == predecessor_digest {\n                        if admission.snapshot.revision.checked_add(1) != Some(snapshot.revision)\n                            || receipt.checkpoint_after() != digest\n                            || receipt.checkpoint_before != checkpoint.previous_checkpoint_digest()\n                        {\n                            return Err(CellExecutionError::JournalCorrupt);\n                        }\n                        material_bytes = material_bytes\n                            .checked_add(payload.len() + checkpoint.bounded_encoded_bytes())\n                            .filter(|bytes| *bytes <= MAX_OUTPUT_MATERIAL_BYTES)\n                            .ok_or(CellExecutionError::CapacityExceeded)?;\n                        let retained = CellGaussianCommittedCheckpointV1 {\n                            commit_frame_anchor: anchor,\n                            partition_snapshot: snapshot,\n                            receipt,\n                        };\n                        let slot = if digest == current_digest {\n                            &mut current\n                        } else {\n                            &mut predecessor\n                        };\n                        if slot.replace(retained).is_some() {\n                            return Err(CellExecutionError::JournalCorrupt);\n                        }\n                    }\n                }\n                head = Some(anchor);\n                offset = end;\n            }\n            if head != Some(expected_head)\n                || owner.snapshot(scope)? != live\n                || owner.pending_inference(scope)?.is_some()\n                || owner.pending_gaussian(scope)?.is_some()\n            {\n                return Err(CellExecutionError::CommitUncertain);\n            }\n            let current = current.ok_or(CellExecutionError::JournalCorrupt)?;\n            if current.receipt != expected_receipt\n                || current.partition_snapshot.checkpoint != live.checkpoint\n                || current.partition_snapshot.definition_digest != live.definition_digest\n                || current.partition_snapshot.source_frontier != live.source_frontier\n                || current.partition_snapshot.writer_epoch != live.writer_epoch\n                || current.partition_snapshot.revision > live.revision\n            {\n                return Err(CellExecutionError::JournalCorrupt);\n            }\n            match predecessor.as_ref() {\n                None if predecessor_digest.is_zero()\n                    && checkpoint.sequence() == 1\n                    && checkpoint.numeric_frame().cursor() == 0 => {}\n                Some(previous) => {\n                    let previous_checkpoint = previous\n                        .partition_snapshot\n                        .checkpoint\n                        .as_ref()\n                        .ok_or(CellExecutionError::JournalCorrupt)?;\n                    if previous_checkpoint.digest() != predecessor_digest\n                        || previous_checkpoint.sequence().checked_add(1)\n                            != Some(checkpoint.sequence())\n                        || previous_checkpoint.numeric_frame().cursor().checked_add(1)\n                            != Some(checkpoint.numeric_frame().cursor())\n                        || previous_checkpoint.complete_model_digest()\n                            != checkpoint.complete_model_digest()\n                        || previous.partition_snapshot.definition_digest != live.definition_digest\n                        || previous.partition_snapshot.source_frontier != live.source_frontier\n                        || previous.partition_snapshot.writer_epoch != live.writer_epoch\n                        || previous.commit_frame_anchor.sequence\n                            >= current.commit_frame_anchor.sequence\n                    {\n                        return Err(CellExecutionError::JournalCorrupt);\n                    }\n                }\n                None => return Err(CellExecutionError::JournalCorrupt),\n            }\n            Ok((current, predecessor))\n        })();\n        if self.file.seek(SeekFrom::Start(position)).is_err() {\n            self.healthy = false;\n            return Err(CellExecutionError::OwnerUnavailable);\n        }\n        let (current, predecessor) = match replayed {\n            Ok(pair) => pair,\n            Err(error) => {\n                self.healthy = false;\n                return Err(error);\n            }\n        };\n        let final_observation = (|| {\n            if self\n                .file\n                .metadata()\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?\n                .len()\n                != self.length\n                || self\n                    .witness\n                    .current()\n                    .map_err(|_| CellExecutionError::OwnerUnavailable)?\n                    != Some(expected_head)\n            {\n                return Err(CellExecutionError::CommitUncertain);\n            }\n            Ok(())\n        })();\n        if let Err(error) = final_observation {\n            self.healthy = false;\n            return Err(error);\n        }\n        Ok(CellWitnessedGaussianSourcePairV1 {\n            journal_header_digest: Digest32::of_bytes(&self.header),\n            observed_current_head: expected_head,\n            current_writer_epoch: live.writer_epoch,\n            current_revision: live.revision,\n            current,\n            predecessor,\n        })\n    }\n}\n",
+-      "git_blob": "57f055357346359f90a0d817956b016a9afdfc63",
++      "content": "//! Live Gaussian source material from the original locked CJ03 journal.\n//! A full replay authenticates two complete checkpoints, not a caller's state.\n\nuse std::io::Read;\nuse std::io::Seek;\nuse std::io::SeekFrom;\n\nuse codex_hepta_types::Digest32;\nuse codex_hepta_types::StableId;\n\nuse super::CellOwnerJournalV1;\nuse super::MAX_JOURNAL_BYTES;\nuse super::apply_frame;\nuse super::initial_owner;\nuse super::next_anchor;\nuse crate::AnchorWitnessStore;\nuse crate::CellCheckpointV1;\nuse crate::CellExecutionError;\nuse crate::CellGaussianDispositionV1;\nuse crate::CellGaussianKernelV1;\nuse crate::CellGaussianReceiptV1;\nuse crate::CellOwnerSnapshotV1;\nuse crate::CellScopeV1;\nuse crate::CellStateOwnerV1;\nuse crate::JournalAnchor;\nuse crate::cell_gaussian_checkpoint::CHECKPOINT_BYTES;\nuse crate::cell_journal_codec::MAX_FRAME_BYTES;\nuse crate::cell_journal_codec::gaussian::RETURN_TAG;\n\n// Two original return payloads and two complete 19,512-byte checkpoints.\n// This bounds source material, not total replay heap or process cost.\nconst MAX_OUTPUT_MATERIAL_BYTES: usize = 2 * (MAX_FRAME_BYTES + CHECKPOINT_BYTES);\n\n/// A complete committed Gaussian checkpoint at its original journal frame.\n/// The snapshot's revision/epoch belong to this historical commit.\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellGaussianCommittedCheckpointV1 {\n    pub commit_frame_anchor: JournalAnchor,\n    pub partition_snapshot: CellOwnerSnapshotV1<CellGaussianKernelV1>,\n    pub receipt: CellGaussianReceiptV1,\n}\n\n/// Live-owner observation with the exact full-checkpoint predecessor.\n/// Seed has no predecessor. Shared-journal adjacency and revision subtraction\n/// never identify the numerical predecessor. These public values grant no\n/// continuing freshness, parent-fence, migration, adoption or effect authority.\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct CellWitnessedGaussianSourcePairV1 {\n    pub journal_header_digest: Digest32,\n    pub observed_current_head: JournalAnchor,\n    pub current_writer_epoch: u64,\n    pub current_revision: u64,\n    pub current: CellGaussianCommittedCheckpointV1,\n    pub predecessor: Option<CellGaussianCommittedCheckpointV1>,\n}\n\nimpl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {\n    /// Export the requested current committed state and its linked t-1 state.\n    /// Scans the whole bounded journal, including all subsequent frames, through\n    /// the unchanged independent witness. Pending work in this partition rejects;\n    /// other partitions' pending work is still replayed and preserved.\n    ///\n    /// Restores the file cursor on every scan exit. Malformed/stale requests do\n    /// not fence; storage, replay or witness inconsistency does. No write, fsync,\n    /// CAS, repair, worker dispatch or native replay occurs.\n    pub fn witnessed_gaussian_source_pair(\n        &mut self,\n        scope: &CellScopeV1,\n        operation: &StableId,\n        semantic_digest: Digest32,\n    ) -> Result<CellWitnessedGaussianSourcePairV1, CellExecutionError> {\n        self.require_healthy()?;\n        if self.owner.pending_inference(scope)?.is_some()\n            || self.owner.pending_gaussian(scope)?.is_some()\n        {\n            return Err(CellExecutionError::InferencePending);\n        }\n        let live = self.owner.snapshot(scope)?;\n        let spec = &self.specs[self.partition_index(scope)?];\n        if live.definition_digest != spec.definition.semantic_digest()? {\n            return Err(CellExecutionError::IncompatibleBundle);\n        }\n        let checkpoint = live\n            .checkpoint\n            .as_ref()\n            .ok_or(CellExecutionError::OperationConflict)?;\n        let current_digest = checkpoint.digest();\n        let predecessor_digest = checkpoint.previous_checkpoint_digest();\n        let expected_receipt = self\n            .owner\n            .gaussian_receipt(scope, operation, semantic_digest)?\n            .ok_or(CellExecutionError::OperationConflict)?;\n        if expected_receipt.disposition() != CellGaussianDispositionV1::Committed\n            || expected_receipt.checkpoint_after() != current_digest\n            || expected_receipt.checkpoint_before != predecessor_digest\n        {\n            return Err(CellExecutionError::OperationConflict);\n        }\n        let expected_head = self.head.ok_or(CellExecutionError::OperationConflict)?;\n        let position = match self.file.stream_position() {\n            Ok(position) => position,\n            Err(_) => {\n                self.healthy = false;\n                return Err(CellExecutionError::OwnerUnavailable);\n            }\n        };\n        let replayed = (|| {\n            let length = self\n                .file\n                .metadata()\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?\n                .len();\n            if length != self.length {\n                return Err(CellExecutionError::CommitUncertain);\n            }\n            if !(self.header.len() as u64..=MAX_JOURNAL_BYTES).contains(&length) {\n                return Err(CellExecutionError::JournalCorrupt);\n            }\n            self.file\n                .rewind()\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?;\n            let mut bytes = vec![0; length as usize];\n            self.file\n                .read_exact(&mut bytes)\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?;\n            if bytes[..self.header.len()] != self.header {\n                return Err(CellExecutionError::JournalCorrupt);\n            }\n            let mut owner = initial_owner(&self.specs)?;\n            let mut offset = self.header.len();\n            let mut head = None;\n            let mut current = None;\n            let mut predecessor = None;\n            let mut material_bytes = 0_usize;\n            while offset < bytes.len() {\n                let size_bytes = bytes\n                    .get(offset..offset + 4)\n                    .ok_or(CellExecutionError::JournalCorrupt)?;\n                let size = u32::from_be_bytes(\n                    size_bytes\n                        .try_into()\n                        .map_err(|_| CellExecutionError::JournalCorrupt)?,\n                ) as usize;\n                if !(1..=MAX_FRAME_BYTES).contains(&size) {\n                    return Err(CellExecutionError::JournalCorrupt);\n                }\n                let end = offset\n                    .checked_add(4 + size + 32)\n                    .filter(|end| *end <= bytes.len())\n                    .ok_or(CellExecutionError::JournalCorrupt)?;\n                let payload = &bytes[offset + 4..end - 32];\n                let anchor = next_anchor(&self.header, head, payload)?;\n                if anchor.sequence > self.max_records as u64 {\n                    return Err(CellExecutionError::CapacityExceeded);\n                }\n                if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {\n                    return Err(CellExecutionError::JournalCorrupt);\n                }\n                let admission = if payload.first() == Some(&RETURN_TAG) {\n                    owner.pending_gaussian(scope)?\n                } else {\n                    None\n                };\n                apply_frame(\n                    payload,\n                    &self.specs,\n                    &mut owner,\n                    &super::FrameContext {\n                        header: &self.header,\n                        previous: head,\n                        anchor,\n                    },\n                    self.genesis.as_ref(),\n                )?;\n                if let Some(admission) = admission\n                    && let Some(receipt) = owner.gaussian_receipt(\n                        scope,\n                        &admission.input.operation_id,\n                        admission.semantic_digest,\n                    )?\n                    && receipt.disposition() == CellGaussianDispositionV1::Committed\n                {\n                    let snapshot = owner.snapshot(scope)?;\n                    let checkpoint = snapshot\n                        .checkpoint\n                        .as_ref()\n                        .ok_or(CellExecutionError::JournalCorrupt)?;\n                    let digest = checkpoint.digest();\n                    if digest == current_digest || digest == predecessor_digest {\n                        if admission.snapshot.revision.checked_add(1) != Some(snapshot.revision)\n                            || receipt.checkpoint_after() != digest\n                            || receipt.checkpoint_before != checkpoint.previous_checkpoint_digest()\n                        {\n                            return Err(CellExecutionError::JournalCorrupt);\n                        }\n                        material_bytes = material_bytes\n                            .checked_add(payload.len() + checkpoint.bounded_encoded_bytes())\n                            .filter(|bytes| *bytes <= MAX_OUTPUT_MATERIAL_BYTES)\n                            .ok_or(CellExecutionError::CapacityExceeded)?;\n                        let retained = CellGaussianCommittedCheckpointV1 {\n                            commit_frame_anchor: anchor,\n                            partition_snapshot: snapshot,\n                            receipt,\n                        };\n                        let slot = if digest == current_digest {\n                            &mut current\n                        } else {\n                            &mut predecessor\n                        };\n                        if slot.replace(retained).is_some() {\n                            return Err(CellExecutionError::JournalCorrupt);\n                        }\n                    }\n                }\n                head = Some(anchor);\n                offset = end;\n            }\n            if head != Some(expected_head)\n                || owner.snapshot(scope)? != live\n                || owner.pending_inference(scope)?.is_some()\n                || owner.pending_gaussian(scope)?.is_some()\n            {\n                return Err(CellExecutionError::CommitUncertain);\n            }\n            let current = current.ok_or(CellExecutionError::JournalCorrupt)?;\n            if current.receipt != expected_receipt\n                || current.partition_snapshot.checkpoint != live.checkpoint\n                || current.partition_snapshot.definition_digest != live.definition_digest\n                || current.partition_snapshot.source_frontier != live.source_frontier\n                || current.partition_snapshot.writer_epoch != live.writer_epoch\n                || current.partition_snapshot.revision > live.revision\n            {\n                return Err(CellExecutionError::JournalCorrupt);\n            }\n            match predecessor.as_ref() {\n                None if predecessor_digest.is_zero()\n                    && checkpoint.sequence() == 1\n                    && checkpoint.numeric_frame().cursor() == 0 => {}\n                Some(previous) => {\n                    let previous_checkpoint = previous\n                        .partition_snapshot\n                        .checkpoint\n                        .as_ref()\n                        .ok_or(CellExecutionError::JournalCorrupt)?;\n                    if previous_checkpoint.digest() != predecessor_digest\n                        || previous_checkpoint.sequence().checked_add(1)\n                            != Some(checkpoint.sequence())\n                        || previous_checkpoint.numeric_frame().cursor().checked_add(1)\n                            != Some(checkpoint.numeric_frame().cursor())\n                        || previous_checkpoint.complete_model_digest()\n                            != checkpoint.complete_model_digest()\n                        || previous.partition_snapshot.definition_digest != live.definition_digest\n                        || previous.partition_snapshot.source_frontier != live.source_frontier\n                        || previous.partition_snapshot.writer_epoch != live.writer_epoch\n                        || previous.commit_frame_anchor.sequence\n                            >= current.commit_frame_anchor.sequence\n                    {\n                        return Err(CellExecutionError::JournalCorrupt);\n                    }\n                }\n                None => return Err(CellExecutionError::JournalCorrupt),\n            }\n            Ok((current, predecessor))\n        })();\n        if self.file.seek(SeekFrom::Start(position)).is_err() {\n            self.healthy = false;\n            return Err(CellExecutionError::OwnerUnavailable);\n        }\n        let (current, predecessor) = match replayed {\n            Ok(pair) => pair,\n            Err(error) => {\n                self.healthy = false;\n                return Err(error);\n            }\n        };\n        let final_observation = (|| {\n            if self\n                .file\n                .metadata()\n                .map_err(|_| CellExecutionError::OwnerUnavailable)?\n                .len()\n                != self.length\n                || self\n                    .witness\n                    .current()\n                    .map_err(|_| CellExecutionError::OwnerUnavailable)?\n                    != Some(expected_head)\n            {\n                return Err(CellExecutionError::CommitUncertain);\n            }\n            Ok(())\n        })();\n        if let Err(error) = final_observation {\n            self.healthy = false;\n            return Err(error);\n        }\n        Ok(CellWitnessedGaussianSourcePairV1 {\n            journal_header_digest: Digest32::of_bytes(&self.header),\n            observed_current_head: expected_head,\n            current_writer_epoch: live.writer_epoch,\n            current_revision: live.revision,\n            current,\n            predecessor,\n        })\n    }\n}\n",
++      "git_blob": "70568d8c6a8a95bcffd652567a2babd971cd5bd8",
+       "mode": "100644",
+       "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+-      "sha256": "b4741bcbf15bb3f25d35d5b21e0e015474ccdedeaaee6ffd250ac4e1eb8334fe"
++      "sha256": "bd1c48c4acd2573dac805cd222ed280b03410af615ef5b9809efc8384ed6faaa"
+     },
+     {
+       "bytes": 20989,
+@@ -247,6 +262,6 @@
+     }
+   ],
+   "schema": "hepta.gaussian.prior-featureless19.source.r0",
+-  "source_revision": "three_original_capsules_static_merge_r0",
+-  "status": "prospective_static_merge_waiting_original_source_pair_R1_actual_final_and_root_review"
++  "source_revision": "three_reviewed_capsules_plus_actual_source_pair_R1_fmt_final_r0",
++  "status": "frozen_for_root_review_and_single_execution"
+ }
+--- prospective/PROTOCOL.json
++++ final/PROTOCOL.json
+@@ -331,7 +331,7 @@
+     "original_parent_fence_regressions": 8,
+     "selected_total": 25
+   },
+-  "source_capsule_sha256": "425b12f3d5316d1bdce7c0fb5f43f20a5df7498f062221e311aa296460bb3515",
++  "source_capsule_sha256": "9df9309ac5c5a4ce6c18b9b1400ba7f6bdfe38658441207fcf60b538ae4766ed",
+   "source_mutations": {
+     "all_other_tracked_and_unignored_paths_immutable": true,
+     "allowed": [
+@@ -364,17 +364,28 @@
+     "semantic_changes_require_separate_root_review_before_promotion": true
+   },
+   "source_pair_r1_prerequisite": {
+-    "accepted": false,
+-    "actual_fmt_final_capsule_sha256": null,
+-    "independent_saved_reader_result_sha256": null,
++    "accepted": true,
++    "actual_fmt_final_capsule_sha256": "378128e37e091575f0ebbe8f4e9122437665405225dcd3b1378c73f835173ed0",
++    "actual_source_delta": "only two independent use declarations reordered; three shared wiring parents unchanged",
++    "independent_saved_reader_checks": 59671,
++    "independent_saved_reader_result_sha256": "953ce1213bf749b93820f0584acd592edde817d813474ced155cbf15a83a4011",
++    "observed_main_codex_tree": "09685eb4dd9406292e68cfda8b061de6a141f94c",
++    "observed_main_commit": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
++    "original_artifact_bytes": 27881490,
++    "original_artifact_id": 18463900368,
++    "original_artifact_sha256": "4da5826766ad7c2fb5f3caad55b0cf09beec691d27032820cce52c5b60c12b2d",
+     "original_attempt": 1,
++    "original_conclusion": "success",
+     "original_control_commit": "3f5d53f69a584709cfc268a554e249d1ee4c7c1c",
++    "original_job_id": 165025987336,
+     "original_run_id": 53288079198,
+-    "production_parent_binding_final": false,
+-    "this_draft_is_not_dispatchable": true
+-  },
+-  "source_parent_requirement": "Prospective fixed production plus three reviewed capsules. No execution before the original source-pair R1 final bytes are reconciled and a new final binding is reviewed.",
+-  "status": "unbound_waiting_source_pair_R1_actual_fmt_final_and_root_review",
++    "production_parent_binding_final": true,
++    "root_review_and_single_publication_still_required": true,
++    "this_draft_is_not_dispatchable": false,
++    "whole_reader_exit": 0
++  },
++  "source_parent_requirement": "Fixed f935 complete checkout; actual source-pair R1 final bytes reconciled. Observed current main Codex tree exactly equals fixed production baseline; unrelated paths must be preserved at publication.",
++  "status": "frozen_for_root_review_and_single_execution",
+   "tools": {
+     "dotslash": "0.5.9",
+     "just": "1.58.0",
+--- prospective/README_ZH.md
++++ final/README_ZH.md
+@@ -1,23 +1,8 @@
+-# Gaussian source-pair、typed prior 与 source fence：19 源组合草案
++# Gaussian source-pair、typed prior 与 source fence：最终19源封套
++本包将已审 prospective 19 文件组合绑定到原 source-pair R1 的实际成功末态。原唯一 run 53288079198 / attempt1 的13命令、四个结构测试、完整test ELF与原始归档已闭合；一次独立保存件 reader 实际59,671检查通过。原R0 E0432失败及零测试事实保留。
+ 
+-本包是等待原 source-pair R1 实际最终格式源码的静态组合。协议 status 明确为 unbound；prepare、source guard、launch 和 qualifier 保留原执行前 status 拒绝。不得发布后直接当作已获准的可执行门。
++完整资格基线仍固定 f9357e12607725ac29e957b7dc683a20b9009025；观察到 main 19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0 的Codex tree完全相同。19唯一路径、七生产父、十二新增。实际R1只改变cell_journal_gaussian_source.rs中两条独立use的排序；三共用接线父和其他十八候选完全不变。原fmt_final胶囊和560字节原patch均保存。
+ 
+-## 组合
++PROSPECTIVE_*三件为原静态历史报告，其中pending描述保留；当前绑定以ACTUAL_THREE_WAY_BINDING_R0.json、FINAL_BINDING_STATIC_R0.json、PROTOCOL.json为准。四个控制程序、workflow、13条命令、25个精确测试名字与资源限制全部保持已审字节。25=17新结构用例+8原parent-fence回归；完整inventory、过滤和ignored另记。no-default-features Neuron库门没有新HIA/native、worker、数值迁移或目标安装。typed回复夹具仅验证格式与身份，不证明数值重权。
+ 
+-固定生产父为 f9357e12607725ac29e957b7dc683a20b9009025。完整 19 源由 source-pair R1 六件、root typed prior 七件和 source fence 十二件组成，唯一路径 19，生产父像 7，新路径 12。三个共享文件为 cell_journal.rs、lib.rs、cell_gaussian_journal_tests.rs。先核 typed 的全部父字节等于 source-pair R1，再用唯一原上下文合入 source fence；其余 16 件保留各自原字节。完整来源与每个合并 hunk 在 THREE_WAY_MERGE_R0.json。
+-
+-source-pair 读取当前和确切前驱完整 checkpoint；typed prior 只绑定完整模型、state、身份与 reply；source fence 在原 File/witness/Partition 中追加 tag10，并与旧 parent fence 共用写入排斥域。本组合没有加入 native19、ACT23、数值迁移或目标 Gaussian genesis/安装路径。
+-
+-## 精确门
+-
+-原 source-pair R1 的 13 条命令、工具版本、隔离缓存、held-leader 监督与 cgroup 外层保持。仅两条测试 argv 的 -E 改为精确 25 名。17 项来自这三片新增结构测试；另 8 项原 parent-fence 正常、故障和 replay 回归，模块全名从原注册链静态核定。完整 nextest inventory、过滤项和 ignored 项必须另行保留，不能把 25 当作库全部测试数。
+-
+-旧 parent-fence 回归会使用原 Temporal split/local genesis fixture；此处零 Gaussian 数值迁移、零 HIA 编译/VM/native、零外部模型和零 worker 派发的范围不覆盖掉这些原测试内部的结构操作。
+-
+-正式门仍为 no-default-features 的 Neuron library；未改 Cargo.toml、Cargo.lock 或 feature 注册，所以本片没有新的 Bazel lock 更新触发。任何 fmt/fix 仅允许改变列明的 19 源，完整前后 bytes/diff 必须保管，结果后仍需独立逐字语义审阅。不得把成功门自动解释为生产晋升。
+-
+-## 先决条件与未执行状态
+-
+-原 run 53288079198 必须按其唯一身份取得实际终态与完整 fmt_final；如其失败，保留失败而不运行成功件 reader。本组合最终必须据实际末态和当时生产父再次核对；任何差异须保留完整新身份并交 root 审核。当前所有 Rust 编译、测试、HIA/native、worker 和 CI 派发计数均为 0。源级注册/名字及 Python 控制语法检查不提供候选执行资格。
+-
+-资源保持原 12 GiB cgroup、2 CPU、7185 s 触发、7200 s unit、7240 s 外等待，初始 60 GiB/剩余 8 GiB，target 45 GiB/home 6 GiB，原始单流 32 MiB、总 evidence 512 MiB，测试 ELF 2 GiB/其 ZIP 256 MiB，自动重试 0。
++原12GiB cgroup/2CPU、7185/7200/7240秒、初始60GiB/剩余8GiB、target45GiB/home6GiB、单流32MiB/evidence512MiB、test ELF2GiB/ZIP256MiB及零自动重试保持。仅root完整审核后发布一次push；当前新组合编译/测试/派发均0。任何fmt/fix须保管全字节差分，并在生产晋升前再次审阅，前一门通过或源码不重叠都不代替组合运行。
+--- prospective/COMPLETE_SOURCE_DELTA_R0.patch
++++ final/COMPLETE_SOURCE_DELTA_R0.patch
+@@ -46,7 +46,7 @@
+ +
+ +#[path = "cell_gaussian_source_fence_tests.rs"]
+ +mod source_fence;
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
+ @@ -0,0 +1,114 @@
+ +use super::*;
+@@ -163,7 +163,7 @@
+ +    ), Err(CellExecutionError::InferencePending));
+ +    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), pending);
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs
+ @@ -0,0 +1,78 @@
+ +//! A source-only Gaussian lifecycle record. These public values are claims and
+@@ -244,7 +244,7 @@
+ +        Ok(())
+ +    }
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
+ @@ -0,0 +1,144 @@
+ +use super::*;
+@@ -391,7 +391,7 @@
+ +        assert_eq!(checked(fs::read(copy.0.join("witness"))), witness_before);
+ +    }
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
+ @@ -0,0 +1,195 @@
+ +//! Real file/witness lifecycle fixtures; imported numeric frames are structural
+@@ -589,7 +589,7 @@
+ +
+ +#[path = "cell_gaussian_source_fence_fault_tests.rs"]
+ +mod faults;
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
+ @@ -0,0 +1,367 @@
+ +use super::*;
+@@ -996,7 +996,7 @@
+      apply_record(payload, specs, owner)
+  }
+  
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs
+ @@ -0,0 +1,117 @@
+ +//! Source-only fencing under the original exclusive File and independent witness.
+@@ -1116,7 +1116,7 @@
+ +        }
+ +    }
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs
+ @@ -0,0 +1,113 @@
+ +//! Separate source-fence domain in CJ03; old readers refuse this new tag.
+@@ -1232,7 +1232,7 @@
+ +        .install_gaussian_source_fence(request, frame.anchor)
+ +        .map_err(|_| CellExecutionError::JournalCorrupt)
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs
+ @@ -0,0 +1,90 @@
+ +//! A source-owned immutable calculation request; this is not an adoption API.
+@@ -1325,7 +1325,7 @@
+ +        })
+ +    }
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
+ @@ -0,0 +1,306 @@
+ +//! Live Gaussian source material from the original locked CJ03 journal.
+@@ -1354,8 +1354,8 @@
+ +use crate::CellStateOwnerV1;
+ +use crate::JournalAnchor;
+ +use crate::cell_gaussian_checkpoint::CHECKPOINT_BYTES;
+++use crate::cell_journal_codec::MAX_FRAME_BYTES;
+ +use crate::cell_journal_codec::gaussian::RETURN_TAG;
+-+use crate::cell_journal_codec::MAX_FRAME_BYTES;
+ +
+ +// Two original return payloads and two complete 19,512-byte checkpoints.
+ +// This bounds source material, not total replay heap or process cost.
+@@ -1703,7 +1703,7 @@
+          Ok(())
+      }
+  }
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
+ +++ b/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
+ @@ -0,0 +1,126 @@
+ +//! The same current-source check runs before append and on original replay.
+@@ -1832,7 +1832,7 @@
+ +        Ok(())
+ +    }
+ +}
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
+ +++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
+ @@ -0,0 +1,291 @@
+ +//! Full-byte request and reply for the independent one-edit Gaussian profile.
+@@ -2126,7 +2126,7 @@
+ +#[cfg(test)]
+ +#[path = "gaussian_prior_migration_tests.rs"]
+ +mod tests;
+---- /dev/null
++--- a/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
+ +++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
+ @@ -0,0 +1,137 @@
+ +use pretty_assertions::assert_eq;

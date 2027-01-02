@@ -1,0 +1,61 @@
+{
+  "acceptance": [
+    "Actual original process exit0 and complete reader RESULT/OUTER with no FAILURE",
+    "Complete external stdout/stderr and actual wall outcome",
+    "Preflight observation with exact exec argv, PID, before/after masks and signal dispositions",
+    "Original input hashes before/after unchanged and original saved reader acceptance unchanged"
+  ],
+  "exact_exec_options": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "executions": {
+    "candidate": 0,
+    "preflight": 0,
+    "reader": 0
+  },
+  "limits_note": "External whole-invocation timeout must be applied by the final frozen caller; this preflight only establishes the signal conditions and execs the same reviewed reader. No claim of actual signal observation is made before execution.",
+  "original_attempt": 1,
+  "original_run": 53288079198,
+  "outer_contract": {
+    "automatic_retries": 0,
+    "entire_preflight_plus_exec_wall_seconds": 120,
+    "no_original_CI_or_native_reexecution": true,
+    "original_stdout_stderr_exit_retained": true,
+    "preflight_receipt_max_bytes": 16384,
+    "preflight_success_is_not_reader_success": true,
+    "reader_address_space_bytes": 536870912,
+    "reader_cpu_hard_seconds": 100,
+    "reader_cpu_soft_seconds": 90,
+    "reader_sidecar_each_max_bytes": 16777216
+  },
+  "preconditions": [
+    "Original run/job/whole artifact success and complete immutable input binding",
+    "Original reader bytes unchanged",
+    "No inherited ITIMER_REAL may be silently removed",
+    "Actual mask after SIG_UNBLOCK must equal original mask minus SIGALRM and SIGXCPU",
+    "SIGALRM and SIGXCPU dispositions must be actual SIG_DFL before same-process exec"
+  ],
+  "preflight": {
+    "bytes": 5063,
+    "git_blob": "957c90cfc12a4e73e13fa6d00493a4b126cc359b",
+    "name": "preflight_reader_exec_r0.py",
+    "sha256": "7285e1173d6d351f8a025f8f2289e22639de0b879ced62f0662b65b2aeb5082b"
+  },
+  "reader": {
+    "bytes": 39859,
+    "git_blob": "5350c365ce7e9d6e6186e182fbd4610dd548485d",
+    "name": "review_source_pair_saved_r1.py",
+    "sha256": "0e0c4c726b6cdd5f7ab126aa25cd3622bb9412fa62535d002836826e20eb2549"
+  },
+  "reader_options": [
+    "--archive",
+    "--products",
+    "--controls",
+    "--binding",
+    "--output"
+  ],
+  "schema": "hepta.gaussian.source-pair.saved-reader-signal-preflight-protocol.r0",
+  "status": "frozen_source_only_waiting_original_success_and_actual_input_binding"
+}

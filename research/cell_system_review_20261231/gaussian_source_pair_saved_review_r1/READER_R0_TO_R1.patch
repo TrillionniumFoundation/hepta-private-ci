@@ -1,0 +1,45 @@
+--- r0/review_source_pair_saved_r0.py
++++ r1/review_source_pair_saved_r1.py
+@@ -22,16 +22,16 @@
+ GIB = 1024 ** 3
+ P = ""
+ CHECKS = 0
+-CONTROL = "8d0c5cf27e6dd7dbb8096cdcc20f1ff969467c87"
++CONTROL = "3f5d53f69a584709cfc268a554e249d1ee4c7c1c"
+ BASE = "f9357e12607725ac29e957b7dc683a20b9009025"
+ CODEX_TREE = "09685eb4dd9406292e68cfda8b061de6a141f94c"
+-RUN = 53282258243
+-JOB = 165007430151
+-KEY = "a77714-gaussian-live-source-pair-github-r0"
+-PROTOCOL_SHA = "78f7fed2c8bf959401f1f8b564f51fdda09fc8c67b3bcfda8698b5acabde2370"
+-CAPSULE_SHA = "e180af16880d72fcb3f839486f950bb5e7cce16773c76a8ff573859add14079e"
+-MANIFEST_SHA = "80fd48b80fafbce376def06afdaa3dc304c466c28ae76c7f8b62d92131fa2a2b"
+-WORKFLOW_SHA = "966b8b706700b58b01651b2564fe7ab13eaa01e7263c8eed59065777f94f40d1"
++RUN = 53288079198
++JOB = 165025987336
++KEY = "a77714-gaussian-live-source-pair-github-r1"
++PROTOCOL_SHA = "63852675dab447b2dab0e07ae9a91a0f82052d0f112f715e0703a224904c4745"
++CAPSULE_SHA = "37102e5eb7d7f4c5c4668aac18c1876a0dbe11025fd92e1a5196f4a5fa652b42"
++MANIFEST_SHA = "63500939abf9ae3de4f1d36f9641d6c778a887cd56f236c55783b7965f03f1ad"
++WORKFLOW_SHA = "d402fcb17b514e56bd9d8b148bab2c3a72257834b0427e4b8fe653dcc479753e"
+ QUALIFIER_SHA = "4e0219b0c32f23e83fb0fe99c46a1731d75859465b9cb89bbd871e4971a5ad02"
+ FIELDS = ("path", "mode", "bytes", "sha256", "git_blob")
+ PHASES = ("fmt_initial", "scoped_fix", "fmt_final")
+@@ -170,7 +170,7 @@
+     need(run["id"] == RUN and run["head_sha"] == CONTROL and run["run_attempt"] == 1
+          and run["event"] == "push" and run["status"] == "completed"
+          and run["conclusion"] == "success", "original first successful push attempt")
+-    need(run["path"] == ".github/workflows/gaussian-live-source-pair-gate.yml",
++    need(run["path"] == ".github/workflows/gaussian-live-source-pair-gate-r1.yml",
+          "exact source-pair workflow")
+     need(len(jobs) == 1 and jobs[0]["id"] == JOB and jobs[0]["run_id"] == RUN
+          and jobs[0]["name"] == "fixed-source" and jobs[0]["status"] == "completed"
+@@ -282,7 +282,7 @@
+     unchanged = set(base) - set(paths)
+     need(all(current[path] == base[path] for path in unchanged), "all other source and lock rows unchanged")
+     final_capsule = dict(schema="hepta.gaussian.source-pair.complete-overlay.r0", base_revision=BASE,
+-         source_revision="original-ci-r0-fmt-final", before_files=cap["before_files"],
++         source_revision="original-ci-r1-fmt-final", before_files=cap["before_files"],
+          files=[dict(current[path], content=text[path]) for path in paths])
+     return dict(baseline_files=len(base), initial_files=len(initial), final_files=len(current),
+                 overlay=6, parents=4, added=added, source_records=guards, phases=reports,

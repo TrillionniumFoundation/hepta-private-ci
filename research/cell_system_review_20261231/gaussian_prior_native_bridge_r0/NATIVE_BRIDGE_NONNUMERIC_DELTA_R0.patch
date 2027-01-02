@@ -1,0 +1,969 @@
+--- a/codex-rs/hepta-neuron/Cargo.toml
++++ b/codex-rs/hepta-neuron/Cargo.toml
+@@ -23,6 +23,11 @@
+ gaussian-pairwise-forecast-native = [
+     "dep:codex-utils-hia-native",
+     "codex-utils-hia-native/gaussian-pairwise-forecast",
++]
++# Independent one-edit calculation only; no owner or model installation.
++gaussian-prior-migration-native = [
++    "dep:codex-utils-hia-native",
++    "codex-utils-hia-native/gaussian-prior-migration",
+ ]
+ hia-native = [
+     "codex-hepta-types/hia-native",
+--- a/codex-rs/utils/hia-native/Cargo.toml
++++ b/codex-rs/utils/hia-native/Cargo.toml
+@@ -142,6 +142,7 @@
+ binary64-affine = ["hia-native"]
+ gaussian-pairwise-frame = ["hia-native"]
+ gaussian-pairwise-forecast = ["hia-native"]
++gaussian-prior-migration = ["hia-native"]
+ memory-cell-q12 = ["hia-native"]
+ supervisor-restart = ["hia-native"]
+ supervisor-lifecycle = ["hia-native"]
+--- a/codex-rs/utils/hia-native/build.rs
++++ b/codex-rs/utils/hia-native/build.rs
+@@ -10,6 +10,11 @@
+ 
+ #[cfg(feature = "gaussian-pairwise-forecast")]
+ mod gaussian_forecast_owned {
++    include!("../../../hia/cargo_owned_build.rs");
++}
++
++#[cfg(feature = "gaussian-prior-migration")]
++mod gaussian_prior_owned {
+     include!("../../../hia/cargo_owned_build.rs");
+ }
+ 
+@@ -40,6 +45,8 @@
+     gaussian_owned::link_owned_native("gaussian_pairwise_frame");
+     #[cfg(feature = "gaussian-pairwise-forecast")]
+     gaussian_forecast_owned::link_owned_native("gaussian_pairwise_forecast");
++    #[cfg(feature = "gaussian-prior-migration")]
++    gaussian_prior_owned::link_owned_native("gaussian_prior_migration");
+     if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {
+         link_native("native_turn_capture_state");
+     }
+--- a/codex-rs/utils/hia-native/src/lib.rs
++++ b/codex-rs/utils/hia-native/src/lib.rs
+@@ -178,6 +178,7 @@
+     feature = "neuron-phase-belief",
+     feature = "gaussian-pairwise-frame",
+     feature = "gaussian-pairwise-forecast",
++    feature = "gaussian-prior-migration",
+     feature = "memory-cell-q12",
+     feature = "supervisor-restart",
+     feature = "supervisor-lifecycle",
+@@ -550,6 +551,15 @@
+ pub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256;
+ #[cfg(feature = "gaussian-pairwise-forecast")]
+ pub use gaussian_pairwise_forecast::gaussian_pairwise_forecast;
++
++#[cfg(feature = "gaussian-prior-migration")]
++mod gaussian_prior_migration;
++#[cfg(feature = "gaussian-prior-migration")]
++pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_ARCHIVE_SHA256;
++#[cfg(feature = "gaussian-prior-migration")]
++pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_SOURCE_SHA256;
++#[cfg(feature = "gaussian-prior-migration")]
++pub use gaussian_prior_migration::gaussian_prior_migration;
+ 
+ #[cfg(feature = "inference-admission")]
+ mod inference_admission;
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -50,6 +50,8 @@
+ mod gaussian_pairwise_forecast_native;
+ mod gaussian_pairwise_frame;
+ mod gaussian_prior_migration;
++#[cfg(feature = "gaussian-prior-migration-native")]
++mod gaussian_prior_migration_native;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ mod gaussian_pairwise_native;
+ mod hcsn_lattice_stopping;
+@@ -109,6 +111,14 @@
+ pub use gaussian_prior_migration::GaussianPriorMigrationIdentityV1;
+ pub use gaussian_prior_migration::GaussianPriorMigrationReplyV1;
+ pub use gaussian_prior_migration::GaussianPriorMigrationRequestV1;
++#[cfg(feature = "gaussian-prior-migration-native")]
++pub use gaussian_prior_migration_native::GaussianPriorMigrationLocalAttemptV1;
++#[cfg(feature = "gaussian-prior-migration-native")]
++pub use gaussian_prior_migration_native::GaussianPriorMigrationNativeErrorV1;
++#[cfg(feature = "gaussian-prior-migration-native")]
++pub use gaussian_prior_migration_native::GaussianPriorMigrationPurposeV1;
++#[cfg(feature = "gaussian-prior-migration-native")]
++pub use gaussian_prior_migration_native::GaussianPriorMigrationRefusalV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ pub use gaussian_pairwise_native::GaussianPairwiseLocalAttemptV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+--- a/hia/cargo_owned_object.rs
++++ b/hia/cargo_owned_object.rs
+@@ -30,7 +30,9 @@
+ pub(crate) fn text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {
+     assert!(matches!(
+         symbol,
+-        "codex_hia_gaussian_pairwise_frame" | "codex_hia_gaussian_pairwise_forecast"
++        "codex_hia_gaussian_pairwise_frame"
++            | "codex_hia_gaussian_pairwise_forecast"
++            | "codex_hia_gaussian_prior_migration"
+     ));
+     assert!(
+         data.len() >= 64
+--- a/hia/platform_manifest.py
++++ b/hia/platform_manifest.py
+@@ -43,7 +43,8 @@
+         r'|\blink_native(?:_fd)?)'
+         r'\s*\(\s*"([a-z0-9_]+)"\s*\)', text)
+     owned = {"gaussian_pairwise_frame": "gaussian_owned::link_owned_native",
+-             "gaussian_pairwise_forecast": "gaussian_forecast_owned::link_owned_native"}
++             "gaussian_pairwise_forecast": "gaussian_forecast_owned::link_owned_native",
++             "gaussian_prior_migration": "gaussian_prior_owned::link_owned_native"}
+     for function, name in pairs:
+         if function.endswith("link_owned_native") or name in owned:
+             require(function == owned.get(name) and name not in platforms,
+--- a/hia/toolchain.json
++++ b/hia/toolchain.json
+@@ -198,14 +198,16 @@
+     "memory_projection_canonicalize",
+     "neuron_phase_belief",
+     "gaussian_pairwise_frame",
+-    "gaussian_pairwise_forecast"
++    "gaussian_pairwise_forecast",
++    "gaussian_prior_migration"
+   ],
+   "entry_profiles": {
+     "token_budget": "u64-pair-to-u64-v1",
+     "prefix_admission": "u64-pair-to-u64-v1",
+     "neuron_phase_belief": "borrowed-buffers-u32-v1",
+     "gaussian_pairwise_frame": "borrowed-buffers-u32-v1",
+-    "gaussian_pairwise_forecast": "borrowed-buffers-u32-v1"
++    "gaussian_pairwise_forecast": "borrowed-buffers-u32-v1",
++    "gaussian_prior_migration": "borrowed-buffers-u32-v1"
+   },
+   "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+   "platform_components": [
+@@ -221,5 +223,6 @@
+     "knowledge_support_normalize": "knowledge-support-normalize-owned-slice-extents-v1",
+     "memory_projection_canonicalize": "memory-projection-canonicalize-owned-slice-extents-v1"
+   },
+-  "gaussian_pairwise_allocator_profile": "libc-calloc-free-v1"
++  "gaussian_pairwise_allocator_profile": "libc-calloc-free-v1",
++  "gaussian_prior_migration_allocator_profile": "libc-calloc-free-v1"
+ }
+--- a/hia/owned_allocator_backend.py
++++ b/hia/owned_allocator_backend.py
+@@ -3,21 +3,27 @@
+ import struct
+ 
+ MODULE = "gaussian_pairwise_frame"
+-MODULES = (MODULE, "gaussian_pairwise_forecast")
++GAUSSIAN_MODULES = (MODULE, "gaussian_pairwise_forecast")
++PRIOR_MODULE = "gaussian_prior_migration"
++MODULES = (*GAUSSIAN_MODULES, PRIOR_MODULE)
++PRIOR_SOURCE_SHA256 = "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4"
++PRIOR_LOCK_FIELD = "gaussian_prior_migration_allocator_profile"
+ PROFILE = "libc-calloc-free-v1"
+ LOCK_FIELD = "gaussian_pairwise_allocator_profile"
+ PROFILE_FIELDS = ("allocator_profile", "owned_build_helper_sha256", "owned_cargo_helper_sha256", "owned_object_helper_sha256")
+ 
+ 
+ def admitted_profile(lock, *, seed_only):
+-    declared = lock.get(LOCK_FIELD)
+     present = [name for name in MODULES if name in lock["modules"]]
++    for names, field in ((GAUSSIAN_MODULES, LOCK_FIELD), ((PRIOR_MODULE,), PRIOR_LOCK_FIELD)):
++        selected = any(name in present for name in names)
++        declared = lock.get(field)
++        if selected and declared != PROFILE:
++            raise ValueError("owned module requires its explicit bounded allocator profile")
++        if not selected and declared is not None:
++            raise ValueError("allocator profile names an absent locked module")
+     if not present:
+-        if declared is not None:
+-            raise ValueError("allocator profile names an absent locked module")
+         return None
+-    if declared != PROFILE:
+-        raise ValueError("Gaussian pairwise requires its explicit bounded allocator profile")
+     if seed_only:
+         raise ValueError("the allocator profile requires the actual complete B3 build")
+     if any(lock["modules"].count(name) != 1
+--- a/hia/cargo_owned_build.rs
++++ b/hia/cargo_owned_build.rs
+@@ -20,6 +20,7 @@
+     let feature = match module {
+         "gaussian_pairwise_frame" => "CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME",
+         "gaussian_pairwise_forecast" => "CARGO_FEATURE_GAUSSIAN_PAIRWISE_FORECAST",
++        "gaussian_prior_migration" => "CARGO_FEATURE_GAUSSIAN_PRIOR_MIGRATION",
+         _ => panic!("allocator module scope"),
+     };
+     assert!(std::env::var_os(feature).is_some());
+@@ -80,13 +81,23 @@
+     ] {
+         assert_eq!(get(key), expected, "allocator receipt {key}");
+     }
++    let allocator_field = if module == "gaussian_prior_migration" {
++        assert_eq!(
++            get("source_sha256"),
++            "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4",
++            "exact prior migration source"
++        );
++        "gaussian_prior_migration_allocator_profile"
++    } else {
++        "gaussian_pairwise_allocator_profile"
++    };
+     let lock = hia_checked(&root.join("toolchain.json"), get("toolchain_lock_sha256"));
+     let lock = std::str::from_utf8(&lock).unwrap_or_else(|_| panic!("toolchain JSON UTF8"));
+     for (key, expected) in [
+         ("revision", get("revision")),
+         ("target", get("target")),
+         ("bootstrap_sha256", get("compiler_sha256")),
+-        ("gaussian_pairwise_allocator_profile", OWNED_PROFILE),
++        (allocator_field, OWNED_PROFILE),
+     ] {
+         assert_eq!(
+             hia_json_field(lock, key),
+@@ -111,10 +122,7 @@
+         ("status", "\"built\""),
+         ("build_mode", "\"native-selfhost\""),
+         ("compiler_fixed_point", "true"),
+-        (
+-            "gaussian_pairwise_allocator_profile",
+-            "\"libc-calloc-free-v1\"",
+-        ),
++        (allocator_field, "\"libc-calloc-free-v1\""),
+     ] {
+         assert_eq!(
+             hia_json_field(report, key),
+@@ -187,6 +195,12 @@
+             get("archive_sha256")
+         );
+     }
++    if module == "gaussian_prior_migration" {
++        println!(
++            "cargo:rustc-env=CODEX_HIA_GAUSSIAN_PRIOR_MIGRATION_ARCHIVE_SHA256={}",
++            get("archive_sha256")
++        );
++    }
+     println!("cargo:rustc-link-search=native={}", out.display());
+     println!("cargo:rustc-link-lib=static={symbol}");
+     println!("cargo:rustc-link-lib=dylib=c");
+--- a/hia/build.py
++++ b/hia/build.py
+@@ -400,8 +400,11 @@
+         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
+     }
+     if owned_profile:
+-        record.update(gaussian_pairwise_allocator_profile=owned_profile,
+-                      owned_build_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "owned_allocator_backend.py"]).hexdigest(),
++        if any(name in lock["modules"] for name in owned_backend.GAUSSIAN_MODULES):
++            record[owned_backend.LOCK_FIELD] = owned_profile
++        if owned_backend.PRIOR_MODULE in lock["modules"]:
++            record[owned_backend.PRIOR_LOCK_FIELD] = owned_profile
++        record.update(owned_build_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "owned_allocator_backend.py"]).hexdigest(),
+                       owned_cargo_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "cargo_owned_build.rs"]).hexdigest(),
+                       owned_object_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "cargo_owned_object.rs"]).hexdigest())
+     record["platform_components"] = {}
+@@ -545,6 +548,8 @@
+             source_path = ROOT / f"{name}.hepta"
+             source = source_path.read_bytes()
+             source_inputs[source_path] = source
++            if name == owned_backend.PRIOR_MODULE and hashlib.sha256(source).hexdigest() != owned_backend.PRIOR_SOURCE_SHA256:
++                raise ValueError("Gaussian prior migration source differs from its fixed profile")
+             checked = assemble_program(source)
+             profile = entry_profile(lock, name, checked.as_dict())
+             owned = owned_profile and name in owned_backend.MODULES
+@@ -576,6 +581,9 @@
+                         "scope": "source bound; allocator bookkeeping and call time measured separately"}
+                         if name == owned_backend.MODULE else
+                         {"maximum_live_payload_bytes": 36720, "maximum_forecast_allocations": 3,
++                         "scope": "source bound; allocator bookkeeping and call time measured separately"}
++                        if name == "gaussian_pairwise_forecast" else
++                        {"maximum_live_payload_bytes": 56080, "maximum_migration_allocations": 6,
+                          "scope": "source bound; allocator bookkeeping and call time measured separately"})
+                 else:
+                     row["object_inventory"] = (inspect_scalar_object(obj.read_bytes())
+--- a/hia/consumer_manifest.py
++++ b/hia/consumer_manifest.py
+@@ -186,17 +186,76 @@
+             "Gaussian owned helper path differs")
+ 
+ 
++PRIOR_OWNED_ROUTE = "gaussian-prior-migration-owned-opt-in-v1"
++PRIOR_CONSUMER = {
++    "package": "codex-hepta-neuron", "path": "codex-rs/hepta-neuron",
++    "route_kind": PRIOR_OWNED_ROUTE, "feature": "gaussian-prior-migration-native",
++    "link_feature": "gaussian-prior-migration",
++}
++OWNED_CONSUMERS = {**GAUSSIAN_CONSUMERS, "gaussian_prior_migration": PRIOR_CONSUMER}
++
++
++def prior_owned_route(repo, workspace, consumer, owner, row):
++    require(row["module"] == "gaussian_prior_migration"
++            and consumer == PRIOR_CONSUMER,
++            "Gaussian prior migration consumer must use its exact independent opt-in route")
++    require(owner["package"] == "codex-utils-hia-native"
++            and owner["path"] == "codex-rs/utils/hia-native",
++            "Gaussian prior migration owned route has an unexpected bridge")
++    require(row["entry_profile"] == "borrowed-buffers-u32-v1"
++            and row["role"] == "current_opt_in_production"
++            and row["production_link_sites"] == ["codex-rs/utils/hia-native/build.rs"]
++            and row["allocator_profile"] == "libc-calloc-free-v1",
++            "Gaussian prior migration owned role and profile differ")
++    import json
++    lock = json.loads((repo / "hia/toolchain.json").read_bytes())
++    require(lock["modules"].count(row["module"]) == 1
++            and lock.get("gaussian_prior_migration_allocator_profile") == "libc-calloc-free-v1"
++            and lock.get("entry_profiles", {}).get(row["module"]) == row["entry_profile"],
++            "Gaussian prior migration owned lock and role differ")
++    _, cargo = package_source(repo, consumer)
++    bridge_root, bridge = package_source(repo, owner)
++    linked_feature = "codex-utils-hia-native/" + consumer["link_feature"]
++    expected = {"dep:codex-utils-hia-native", linked_feature}
++    require(feature_closure(cargo, consumer["feature"]) == expected,
++            "Gaussian prior migration opt-in must enable exactly its optional native dependency")
++    native = feature_closure(cargo, "hia-native")
++    defaults = feature_closure(cargo, "default")
++    require(not expected.intersection(defaults)
++            and linked_feature not in native,
++            "Gaussian prior migration local profile must remain separate from default and ordinary native dispatch")
++    dependency_edge(repo, workspace, consumer, owner, consumer["link_feature"],
++                    bridge=True, source_feature=consumer["feature"])
++    require(bridge["features"][consumer["link_feature"]] == ["hia-native"],
++            "Gaussian prior migration bridge feature must enable exactly native linking")
++    build = (bridge_root / "build.rs").read_text()
++    helper_name = "gaussian_prior_owned"
++    declaration = ('#[cfg(feature = "' + consumer["link_feature"] + '")]\n'
++                   + "mod " + helper_name + " {\n"
++                   + '    include!("../../../hia/cargo_owned_build.rs");\n'
++                   + "}\n")
++    call = ('    #[cfg(feature = "' + consumer["link_feature"] + '")]\n'
++            + "    " + helper_name + '::link_owned_native("' + row["module"] + '");\n')
++    require(build.count(declaration) == build.count(call) == 1,
++            "Gaussian prior migration bridge lacks its exact cfg, owned helper include or call")
++    helper = repo / "hia/cargo_owned_build.rs"
++    require(helper.is_file() and not helper.is_symlink()
++            and (bridge_root / "../../../hia/cargo_owned_build.rs").resolve(strict=True)
++            == helper.resolve(strict=True),
++            "Gaussian prior migration owned helper path differs")
++
++
+ def selected_native_command(owner, native, command):
+     """Apply only the separately admitted Gaussian opt-in to complete commands."""
+     extras = owner.get("additional_native_features")
+     if extras is None:
+         return command
+-    expected = sorted(spec["feature"] for module, spec in GAUSSIAN_CONSUMERS.items()
++    expected = sorted(spec["feature"] for module, spec in OWNED_CONSUMERS.items()
+                       if module in owner["modules"])
+     require(owner["package"] == "codex-hepta-neuron"
+             and owner["path"] == "codex-rs/hepta-neuron"
+             and expected and all(owner["modules"].count(module) == 1
+-                                 for module in GAUSSIAN_CONSUMERS if module in owner["modules"])
++                                 for module in OWNED_CONSUMERS if module in owner["modules"])
+             and type(extras) is list and extras == expected,
+             "unexpected additional native consumer feature")
+     if not native:
+@@ -215,6 +274,8 @@
+ 
+ def native_route(repo, workspace, consumer, owner, row):
+     kind = consumer.get("route_kind", OPTIONAL_BRIDGE_ROUTE)
++    if kind == PRIOR_OWNED_ROUTE:
++        return prior_owned_route(repo, workspace, consumer, owner, row)
+     if kind == GAUSSIAN_OWNED_ROUTE:
+         return gaussian_owned_route(repo, workspace, consumer, owner, row)
+     if kind == DIRECT_UTILITY_ROUTE:
+@@ -305,7 +366,7 @@
+         seen = set()
+         for consumer in consumers:
+             kind = consumer.get("route_kind", OPTIONAL_BRIDGE_ROUTE)
+-            require(kind in (OPTIONAL_BRIDGE_ROUTE, DIRECT_UTILITY_ROUTE, GAUSSIAN_OWNED_ROUTE),
++            require(kind in (OPTIONAL_BRIDGE_ROUTE, DIRECT_UTILITY_ROUTE, GAUSSIAN_OWNED_ROUTE, PRIOR_OWNED_ROUTE),
+                     "unknown native consumer route kind")
+             package, relative = consumer["package"], consumer["path"]
+             package_source(repo, consumer)
+@@ -330,7 +391,7 @@
+                                                       "modules": []})
+             require(existing["path"] == relative, "consumer has multiple source paths")
+             existing["modules"].append(row["module"])
+-            if kind == GAUSSIAN_OWNED_ROUTE:
++            if kind in (GAUSSIAN_OWNED_ROUTE, PRIOR_OWNED_ROUTE):
+                 extras = existing.setdefault("additional_native_features", [])
+                 require(consumer["feature"] not in extras, "duplicate Gaussian opt-in declaration")
+                 extras.append(consumer["feature"])
+--- a/hia/tests/test_gaussian_forecast_registration.py
++++ b/hia/tests/test_gaussian_forecast_registration.py
+@@ -35,11 +35,11 @@
+         )
+         self.rows = [
+             row for row in json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())["modules"]
+-            if row["module"] in owned.MODULES
++            if row["module"] in owned.GAUSSIAN_MODULES
+         ]
+         self.owners = {"codex-utils-hia-native": {
+             "package": "codex-utils-hia-native", "path": "codex-rs/utils/hia-native",
+-            "modules": list(owned.MODULES),
++            "modules": list(owned.GAUSSIAN_MODULES),
+         }}
+ 
+     def test_both_closed_routes_retain_their_independent_native_features(self):
+@@ -96,7 +96,7 @@
+         self.assertEqual(owned.admitted_profile(lock, seed_only=False), owned.PROFILE)
+         with self.assertRaisesRegex(ValueError, "complete B3"):
+             owned.admitted_profile(lock, seed_only=True)
+-        for module in owned.MODULES:
++        for module in owned.GAUSSIAN_MODULES:
+             changed = copy.deepcopy(lock)
+             changed["entry_profiles"][module] = "u64-pair-to-u64-v1"
+             with self.subTest(module=module), self.assertRaisesRegex(ValueError, "borrowed-buffer ABI"):
+--- a/hia/joint_module_roles.json
++++ b/hia/joint_module_roles.json
+@@ -6442,6 +6442,38 @@
+       "owner_qualification_required": true,
+       "whole_product_qualified": false,
+       "allocator_failure_recovery_qualified": false
++    },
++    {
++      "module": "gaussian_prior_migration",
++      "role": "current_opt_in_production",
++      "production_protocol_superseded": false,
++      "replacement": null,
++      "entry_profile": "borrowed-buffers-u32-v1",
++      "allocator_profile": "libc-calloc-free-v1",
++      "hia_source": "hia/gaussian_prior_migration.hepta",
++      "production_link_sites": [
++        "codex-rs/utils/hia-native/build.rs"
++      ],
++      "production_entry": "The independent gaussian-prior-migration-native feature selects the fixed one-edit 21072/17648/0-byte local calculation and a separately declared B3 calloc/free static profile. Complete request, reply, raw status and local wall time are retained. This registration does not install a prior, provide worker isolation, authorize a checkpoint or transfer research, arithmetic, owner or allocator-failure qualification.",
++      "consumer_packages": [
++        {
++          "package": "codex-hepta-neuron",
++          "path": "codex-rs/hepta-neuron",
++          "route_kind": "gaussian-prior-migration-owned-opt-in-v1",
++          "feature": "gaussian-prior-migration-native",
++          "link_feature": "gaussian-prior-migration"
++        }
++      ],
++      "source_git_blob": "44e83c6b1d1ce78e4edf05e9810537a7901f6cf3",
++      "source_sha256": "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4",
++      "authored_from_revision": "9629782fc3ce9789cb99f8b22e3b6716d94f2b26",
++      "historical_qualification_transferred": false,
++      "performance_qualified": false,
++      "production_owner_linked": false,
++      "static_native_qualification_required": true,
++      "owner_qualification_required": true,
++      "whole_product_qualified": false,
++      "allocator_failure_recovery_qualified": false
+     }
+   ],
+   "platform_components": [
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration_native.rs
+@@ -0,0 +1,172 @@
++//! Optional local one-edit prior calculation; no owner, worker or adoption.
++//!
++//! A normally returned attempt retains the exact request, output and raw status.
++//! Allocation failure or another trap can prevent any attempt from being returned.
++
++use std::fmt;
++use std::time::Instant;
++
++use codex_utils_hia_native::NativeAbiError;
++
++use crate::GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1;
++use crate::GaussianPriorMigrationErrorV1;
++use crate::GaussianPriorMigrationReplyV1;
++use crate::GaussianPriorMigrationRequestV1;
++
++/// Attribution of deterministic local work, separate from an external dispatch.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum GaussianPriorMigrationPurposeV1 {
++    FreshCalculation,
++    DeterministicReplay,
++}
++
++/// The three normal refusal families of the fixed one-edit Core.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum GaussianPriorMigrationRefusalV1 {
++    Structure,
++    Numeric,
++    Compatibility,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum GaussianPriorMigrationNativeErrorV1 {
++    Core(GaussianPriorMigrationRefusalV1),
++    Native(NativeAbiError),
++    Output(GaussianPriorMigrationErrorV1),
++    OutputChangedOnRefusal,
++}
++
++impl fmt::Display for GaussianPriorMigrationNativeErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::Core(refusal) => write!(formatter, "Gaussian prior calculation refused: {refusal:?}"),
++            Self::Native(error) => fmt::Display::fmt(error, formatter),
++            Self::Output(error) => fmt::Display::fmt(error, formatter),
++            Self::OutputChangedOnRefusal => {
++                formatter.write_str("Gaussian prior calculation changed output before refusal")
++            }
++        }
++    }
++}
++
++impl std::error::Error for GaussianPriorMigrationNativeErrorV1 {}
++
++/// A normally returned local calculation, including an explicit refusal.
++/// Elapsed time covers this method's allocation, call, decoding and retention.
++/// CPU, RSS, preparation, billing and external dispatch costs are not measured.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct GaussianPriorMigrationLocalAttemptV1 {
++    purpose: GaussianPriorMigrationPurposeV1,
++    request: GaussianPriorMigrationRequestV1,
++    admitted_archive_sha256: &'static str,
++    elapsed_nanos: u128,
++    raw_status: Result<u32, NativeAbiError>,
++    output_before: Box<[u8]>,
++    output_after: Box<[u8]>,
++    result: Result<GaussianPriorMigrationReplyV1, GaussianPriorMigrationNativeErrorV1>,
++}
++
++impl GaussianPriorMigrationLocalAttemptV1 {
++    pub fn purpose(&self) -> GaussianPriorMigrationPurposeV1 {
++        self.purpose
++    }
++
++    pub fn request(&self) -> &GaussianPriorMigrationRequestV1 {
++        &self.request
++    }
++
++    pub fn admitted_source_sha256(&self) -> &'static str {
++        codex_utils_hia_native::GAUSSIAN_PRIOR_MIGRATION_SOURCE_SHA256
++    }
++
++    pub fn admitted_archive_sha256(&self) -> &'static str {
++        self.admitted_archive_sha256
++    }
++
++    pub fn elapsed_nanos(&self) -> u128 {
++        self.elapsed_nanos
++    }
++
++    pub fn raw_status(&self) -> Result<u32, NativeAbiError> {
++        self.raw_status
++    }
++
++    pub fn output_before(&self) -> &[u8] {
++        &self.output_before
++    }
++
++    pub fn output_after(&self) -> &[u8] {
++        &self.output_after
++    }
++
++    pub fn result(
++        &self,
++    ) -> &Result<GaussianPriorMigrationReplyV1, GaussianPriorMigrationNativeErrorV1> {
++        &self.result
++    }
++}
++
++impl GaussianPriorMigrationRequestV1 {
++    /// Invoke the independently admitted static profile exactly once.
++    /// This is an in-process numeric call, not the Gaussian worker profile.
++    /// An owner must not interpret a missing normal return as a refusal or retry
++    /// permission. A separate isolated-worker admission and commit path is required.
++    pub fn execute_local_prior_migration_native(
++        &self,
++        purpose: GaussianPriorMigrationPurposeV1,
++    ) -> GaussianPriorMigrationLocalAttemptV1 {
++        let started = Instant::now();
++        let request = self.clone();
++        let before = vec![0xa5; GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1].into_boxed_slice();
++        let mut after = before.clone();
++        let status = codex_utils_hia_native::gaussian_prior_migration(
++            request.as_bytes(),
++            &mut after,
++            &mut [],
++        );
++        let result = interpret_return(&request, status, &before, &after);
++        GaussianPriorMigrationLocalAttemptV1 {
++            purpose,
++            request,
++            admitted_archive_sha256:
++                codex_utils_hia_native::GAUSSIAN_PRIOR_MIGRATION_ARCHIVE_SHA256,
++            elapsed_nanos: started.elapsed().as_nanos(),
++            raw_status: status,
++            output_before: before,
++            output_after: after,
++            result,
++        }
++    }
++}
++
++fn interpret_return(
++    request: &GaussianPriorMigrationRequestV1,
++    status: Result<u32, NativeAbiError>,
++    before: &[u8],
++    after: &[u8],
++) -> Result<GaussianPriorMigrationReplyV1, GaussianPriorMigrationNativeErrorV1> {
++    use GaussianPriorMigrationNativeErrorV1 as Error;
++    if status != Ok(GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1 as u32) && after != before {
++        return Err(Error::OutputChangedOnRefusal);
++    }
++    match status {
++        Ok(written) if written as usize == GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1 => {
++            request.decode_output(after).map_err(Error::Output)
++        }
++        Ok(other) => Err(Error::Native(NativeAbiError::InvalidResult(u64::from(other)))),
++        Err(NativeAbiError::InvalidRequest) => {
++            Err(Error::Core(GaussianPriorMigrationRefusalV1::Structure))
++        }
++        Err(NativeAbiError::InvalidResult(0xffff_fffd)) => {
++            Err(Error::Core(GaussianPriorMigrationRefusalV1::Numeric))
++        }
++        Err(NativeAbiError::InvalidResult(0xffff_fffc)) => {
++            Err(Error::Core(GaussianPriorMigrationRefusalV1::Compatibility))
++        }
++        Err(error) => Err(Error::Native(error)),
++    }
++}
++
++#[cfg(test)]
++#[path = "gaussian_prior_migration_native_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/utils/hia-native/src/gaussian_prior_migration.rs
+@@ -0,0 +1,32 @@
++use crate::NativeAbiError;
++
++/// Full source identity of the independent one-edit prior calculation.
++pub const GAUSSIAN_PRIOR_MIGRATION_SOURCE_SHA256: &str =
++    "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4";
++
++/// SHA of the exact archive admitted and staged by the owned static linker.
++pub const GAUSSIAN_PRIOR_MIGRATION_ARCHIVE_SHA256: &str =
++    env!("CODEX_HIA_GAUSSIAN_PRIOR_MIGRATION_ARCHIVE_SHA256");
++
++unsafe extern "C" {
++    fn codex_hia_gaussian_prior_migration(
++        request: *const u8,
++        request_len: u64,
++        output: *mut u8,
++        output_len: u64,
++        workspace: *mut u8,
++        workspace_len: u64,
++    ) -> u64;
++}
++
++/// Call the exact 21,072/17,648/0-byte profile through its admitted static symbol.
++/// Numeric (0xffff_fffd) and compatibility (0xffff_fffc) refusals retain their
++/// original words in NativeAbiError::InvalidResult for the typed caller.
++/// This does not install a model, migrate an owner, or authorize a checkpoint.
++pub fn gaussian_prior_migration(
++    request: &[u8],
++    output: &mut [u8],
++    workspace: &mut [u8],
++) -> Result<u32, NativeAbiError> {
++    crate::borrowed::invoke(codex_hia_gaussian_prior_migration, request, output, workspace)
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration_native_tests.rs
+@@ -0,0 +1,166 @@
++use pretty_assertions::assert_eq;
++
++use super::*;
++use crate::GaussianPairwiseFrameV1;
++
++const MODEL: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/model.bin");
++const SEED: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_seed.bin");
++const FIRST: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_t1.bin");
++const LAST: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_t64.bin");
++
++fn capture(model: &[u8], raw_frame: &[u8]) -> GaussianPriorMigrationRequestV1 {
++    let frame = GaussianPairwiseFrameV1::decode_numeric(raw_frame).unwrap();
++    let mut candidate = model.to_vec();
++    candidate[32] ^= 0x80;
++    // This is a fixed numeric fixture word, not a host clock observation.
++    GaussianPriorMigrationRequestV1::capture_numeric(
++        model,
++        &candidate,
++        &frame,
++        /*observation_clock_micros*/ 1001,
++        frame.generation().checked_add(1).unwrap(),
++    )
++    .unwrap()
++}
++
++#[test]
++fn formal_prior_migration_retains_bound_complete_outputs_and_exact_replay() {
++    // Three original frame fixtures; no owner migration or new trajectory is run.
++    // These checks validate the typed static bridge. Full numerical equality to
++    // the independent word oracle remains a separate qualification requirement.
++    for raw in [SEED, FIRST, LAST] {
++        let request = capture(MODEL, raw);
++        let before = request.clone();
++        let fresh = request.execute_local_prior_migration_native(
++            GaussianPriorMigrationPurposeV1::FreshCalculation,
++        );
++        let replay = request.execute_local_prior_migration_native(
++            GaussianPriorMigrationPurposeV1::DeterministicReplay,
++        );
++        for attempt in [&fresh, &replay] {
++            assert_eq!(attempt.request(), &before);
++            assert_eq!(
++                attempt.raw_status(),
++                Ok(GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1 as u32)
++            );
++            assert_eq!(
++                attempt.output_before(),
++                vec![0xa5; GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1]
++            );
++            assert_eq!(
++                attempt.admitted_archive_sha256(),
++                codex_utils_hia_native::GAUSSIAN_PRIOR_MIGRATION_ARCHIVE_SHA256
++            );
++            let reply = attempt.result().as_ref().unwrap();
++            assert_eq!(reply.as_bytes(), attempt.output_after());
++            assert_eq!(reply.verify_request(&before), Ok(()));
++            assert_eq!(reply.identity(), request.identity());
++        }
++        assert_eq!(
++            fresh.purpose(),
++            GaussianPriorMigrationPurposeV1::FreshCalculation
++        );
++        assert_eq!(
++            replay.purpose(),
++            GaussianPriorMigrationPurposeV1::DeterministicReplay
++        );
++        assert_eq!(fresh.output_after(), replay.output_after());
++        assert_eq!(request, before);
++    }
++}
++
++#[test]
++fn formal_prior_migration_retains_three_core_refusals_and_unmodified_outputs() {
++    let mut nonfinite_model = MODEL.to_vec();
++    nonfinite_model[128..136].copy_from_slice(&0x7ff8_0000_0000_0000_u64.to_le_bytes());
++    let mut bad_mass_sum = SEED.to_vec();
++    bad_mass_sum[160..168].copy_from_slice(&0x3ff0_0000_0000_0000_u64.to_le_bytes());
++    let mut incompatible_prior_sum = SEED.to_vec();
++    incompatible_prior_sum[144] ^= 1;
++    let cases = [
++        (
++            capture(&nonfinite_model, SEED),
++            NativeAbiError::InvalidRequest,
++            GaussianPriorMigrationRefusalV1::Structure,
++        ),
++        (
++            capture(MODEL, &bad_mass_sum),
++            NativeAbiError::InvalidResult(0xffff_fffd),
++            GaussianPriorMigrationRefusalV1::Numeric,
++        ),
++        (
++            capture(MODEL, &incompatible_prior_sum),
++            NativeAbiError::InvalidResult(0xffff_fffc),
++            GaussianPriorMigrationRefusalV1::Compatibility,
++        ),
++    ];
++    for (request, status, refusal) in cases {
++        let before = request.clone();
++        let attempt = request.execute_local_prior_migration_native(
++            GaussianPriorMigrationPurposeV1::FreshCalculation,
++        );
++        assert_eq!(attempt.request(), &before);
++        assert_eq!(attempt.raw_status(), Err(status));
++        assert_eq!(
++            attempt.result(),
++            &Err(GaussianPriorMigrationNativeErrorV1::Core(refusal))
++        );
++        assert_eq!(attempt.output_after(), attempt.output_before());
++        assert_eq!(request, before);
++    }
++}
++
++#[test]
++fn prior_return_decoder_keeps_unrecognized_status_and_rejects_short_success() {
++    // Synthetic statuses exercise only the Rust interpretation boundary.
++    let request = capture(MODEL, SEED);
++    let output = vec![0xa5; GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1];
++    for (status, expected) in [
++        (
++            Ok(1),
++            GaussianPriorMigrationNativeErrorV1::Native(NativeAbiError::InvalidResult(1)),
++        ),
++        (
++            Err(NativeAbiError::InvalidResult(0x1234)),
++            GaussianPriorMigrationNativeErrorV1::Native(NativeAbiError::InvalidResult(0x1234)),
++        ),
++        (
++            Err(NativeAbiError::InsufficientBuffer),
++            GaussianPriorMigrationNativeErrorV1::Native(NativeAbiError::InsufficientBuffer),
++        ),
++    ] {
++        assert_eq!(
++            interpret_return(&request, status, &output, &output),
++            Err(expected)
++        );
++    }
++}
++
++#[test]
++fn prior_return_decoder_rejects_any_write_before_refusal_and_invalid_success() {
++    // This is explicitly a shape-only fixture, never a captured numeric reply.
++    let request = capture(MODEL, SEED);
++    let before = vec![0xa5; GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1];
++    let mut after = before.clone();
++    after[56] = 1;
++    assert_eq!(
++        interpret_return(
++            &request,
++            Err(NativeAbiError::InvalidResult(0xffff_fffc)),
++            &before,
++            &after,
++        ),
++        Err(GaussianPriorMigrationNativeErrorV1::OutputChangedOnRefusal)
++    );
++    assert_eq!(
++        interpret_return(
++            &request,
++            Ok(GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1 as u32),
++            &before,
++            &after,
++        ),
++        Err(GaussianPriorMigrationNativeErrorV1::Output(
++            GaussianPriorMigrationErrorV1::Header
++        ))
++    );
++}
+--- /dev/null
++++ b/hia/tests/test_gaussian_prior_migration_registration.py
+@@ -0,0 +1,129 @@
++"""Closed prior-migration registration checks; no HIA or native call."""
++
++import copy
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "hia"))
++import consumer_manifest as consumers
++import owned_allocator_backend as owned
++from platform_manifest import native_links
++
++
++class GaussianPriorMigrationRegistrationTests(unittest.TestCase):
++    def setUp(self):
++        temporary = tempfile.TemporaryDirectory(prefix="hia-prior-migration-route-")
++        self.addCleanup(temporary.cleanup)
++        self.repo = Path(temporary.name)
++        for relative in (
++            "codex-rs/hepta-neuron/Cargo.toml",
++            "codex-rs/utils/hia-native/Cargo.toml",
++            "codex-rs/utils/hia-native/build.rs",
++            "hia/cargo_owned_build.rs",
++            "hia/toolchain.json",
++        ):
++            target = self.repo / relative
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_bytes((ROOT / relative).read_bytes())
++        (self.repo / "codex-rs/Cargo.toml").write_text(
++            '[workspace.dependencies]\n'
++            'codex-utils-hia-native = { path = "utils/hia-native" }\n'
++        )
++        self.all_rows = [
++            row for row in json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())["modules"]
++            if row["module"] in owned.MODULES
++        ]
++        self.rows = [row for row in self.all_rows if row["module"] == "gaussian_prior_migration"]
++        self.owners = {"codex-utils-hia-native": {
++            "package": "codex-utils-hia-native", "path": "codex-rs/utils/hia-native",
++            "modules": list(owned.MODULES),
++        }}
++
++    def test_separate_profile_and_complete_build_requirement(self):
++        lock = json.loads((self.repo / "hia/toolchain.json").read_bytes())
++        self.assertEqual(owned.admitted_profile(lock, seed_only=False), owned.PROFILE)
++        with self.assertRaisesRegex(ValueError, "complete B3"):
++            owned.admitted_profile(lock, seed_only=True)
++        for mutation in ("profile", "entry", "duplicate", "orphan"):
++            changed = copy.deepcopy(lock)
++            if mutation == "profile":
++                del changed[owned.PRIOR_LOCK_FIELD]
++            elif mutation == "entry":
++                changed["entry_profiles"][owned.PRIOR_MODULE] = "u64-pair-to-u64-v1"
++            elif mutation == "duplicate":
++                changed["modules"].append(owned.PRIOR_MODULE)
++            else:
++                changed["modules"].remove(owned.PRIOR_MODULE)
++                del changed["entry_profiles"][owned.PRIOR_MODULE]
++            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
++                owned.admitted_profile(changed, seed_only=False)
++
++    def test_independent_and_combined_routes_retain_exact_features(self):
++        command = ["just", "test", "-p", "codex-hepta-neuron", "--features",
++                   "codex-hepta-neuron/hia-native"]
++        selected = consumers.select_consumers(self.repo, self.rows, self.owners)[0]
++        self.assertEqual(selected["additional_native_features"], ["gaussian-prior-migration-native"])
++        self.assertEqual(consumers.selected_native_command(selected, False, command), command)
++        self.assertEqual(
++            consumers.selected_native_command(selected, True, command),
++            command[:-1] + [command[-1] + ",codex-hepta-neuron/gaussian-prior-migration-native"],
++        )
++        combined = consumers.select_consumers(self.repo, self.all_rows, self.owners)[0]
++        self.assertEqual(combined["additional_native_features"], [
++            "gaussian-pairwise-forecast-native", "gaussian-pairwise-native",
++            "gaussian-prior-migration-native",
++        ])
++        self.assertEqual(
++            consumers.select_consumers(self.repo, list(reversed(self.all_rows)), self.owners),
++            [combined],
++        )
++
++    def test_crossed_feature_and_missing_helper_are_rejected(self):
++        crossed = copy.deepcopy(self.rows)
++        crossed[0]["consumer_packages"][0]["link_feature"] = "gaussian-pairwise-forecast"
++        with self.assertRaisesRegex(ValueError, "exact independent opt-in"):
++            consumers.select_consumers(self.repo, crossed, self.owners)
++        build = self.repo / "codex-rs/utils/hia-native/build.rs"
++        build.write_text(build.read_text().replace("mod gaussian_prior_owned {", "mod other_owned {"))
++        with self.assertRaisesRegex(ValueError, "exact cfg"):
++            consumers.select_consumers(self.repo, self.rows, self.owners)
++
++    def test_default_and_ordinary_native_do_not_implicitly_select_migration(self):
++        cargo = self.repo / "codex-rs/hepta-neuron/Cargo.toml"
++        original = cargo.read_text()
++        changes = [
++            original.replace("default = []", 'default = ["gaussian-prior-migration-native"]'),
++            original.replace(
++                'hia-native = [\n',
++                'hia-native = [\n    "codex-utils-hia-native/gaussian-prior-migration",\n',
++            ),
++        ]
++        for changed in changes:
++            self.assertNotEqual(changed, original)
++            cargo.write_text(changed)
++            with self.assertRaisesRegex(ValueError, "separate from default"):
++                consumers.select_consumers(self.repo, self.rows, self.owners)
++        cargo.write_text(original)
++
++    def test_legacy_and_crossed_owned_link_names_are_rejected(self):
++        self.assertEqual(
++            native_links('gaussian_prior_owned::link_owned_native("gaussian_prior_migration");', []),
++            ["gaussian_prior_migration"],
++        )
++        for statement in (
++            'link_native("gaussian_prior_migration");',
++            'gaussian_owned::link_owned_native("gaussian_prior_migration");',
++            'gaussian_forecast_owned::link_owned_native("gaussian_prior_migration");',
++            'gaussian_prior_owned::link_owned_native("gaussian_pairwise_forecast");',
++            'gaussian_prior_owned::link_owned_native("another_module");',
++        ):
++            with self.subTest(statement=statement), self.assertRaises(ValueError):
++                native_links(statement, [])
++
++
++if __name__ == "__main__":
++    unittest.main()

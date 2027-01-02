@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** GitHub 与原执行记录的 UTC 时间保留，部分原件为 2027-01-02。本文维护当前状态，完整历史留在 Git。并发研究增量固定审读至 `76b5524e28bcbfd308153045448916cf209218d3`，已补入真实 OOF 四方向、Copy5 前缀门22案和 HCSN V5 pocket4远端原结果。Gaussian 43件及 failure49 实际17件生产变化已合入；ACT R3 hosted-direct数值及保存件通过。source-pair 原 run `53282258243` 已真实失败于一处私有模块导入路径，0测试／0HIA，原件保留，最小R1已冻结并随本版启动独立资格。七源typed prior和78-call控制仍分别推进；本版仅准入reference-only工作流，native接受状态保持false。
+**会话日期：2026-12-31，America/New_York。** GitHub 与原执行记录的 UTC 时间保留，部分原件为 2027-01-02。本文维护当前状态，完整历史留在 Git。Gaussian 43件及 failure49 实际17件生产变化已合入；ACT R3 hosted-direct数值及保存件通过。source-pair 修订R1原run `53288079198` 已通过13原命令及4精确测试，完整保存件reader完成59,671项检查；实际格式后六源已接受为组合门的输入。19源组合原run `53294976242`／attempt1已随提交d3f17b4a启动首次25项结构资格，首次状态queued，尚未晋升生产。prior reference R1原run `53287665678` 失败于父目录初始化，且暴露失败终态清理缺口；原件完整保管，R2最小修订已独立审阅并随本版启动reference-only原执行。ACT准备新增相同清理修复与双B3存储预算修订。详见3.19至3.24；native prior接受仍false。
 
 ## 1. 三个核心判断
 
@@ -175,7 +175,7 @@ Copy5原三进程实际执行与native work55,810保持；新的可选前缀门�
 
 七份源码候选包含4个新模块／测试和3处接线，完整胶囊Git为 `7c2377333f478e62be3000c8146fd11a68a85abc`。独立静审已核全部七候选、三完整父像和原kernel／checkpoint／source-pair。输入21072 B捕获旧新两模型、完整joint、原clock和target generation；输出17648 B保管完整迁移信封与frame。公共数字对象与活journal只读来源分开，均不制造原执行或采用许可。四个纯字节测试和两个journal测试已写，Rust／HIA／native执行尚为0。三父必须待修复后source-pair实际格式后源码再次绑定。
 
-先验数值Core保持R0原字节。新的固定调用数为51标准＋13重复＋12 ABI＋2邻接=78，原计划76的算术错误保留。reference-only阶段先保管51完整输入及原返回，再对13成功例核全部2178质量字和末步metadata；原参考完整结果独立接受后才能准入native，当前接受模板仍为false。reference-only原run为53287665678／attempt1，绑定dd52ca88，首次读取为queued；源码与两阶段控制的实际执行分别留证。
+先验数值Core保持R0原字节。新的固定调用数为51标准＋13重复＋12 ABI＋2邻接=78，原计划76的算术错误保留。reference-only阶段先保管51完整输入及原返回，再对13成功例核全部2178质量字和末步metadata；原参考完整结果独立接受后才能准入native，当前接受模板仍为false。reference-only原run为53287665678／attempt1，绑定dd52ca88；后续读取确认失败，具体原件及两个控制原因见3.23。源码与两阶段控制的实际执行分别留证。
 
 [原owner接面的具体审阅](GAUSSIAN_MIGRATION_LINEAGE_R1_ZH.md)发现：普通parent fence走普通receipt lookup，现有genesis至少2目标，Gaussian checkpoint又绑定不可变原model。下一步需专用Gaussian fence、单目标genesis与可恢复route交接；模型世代、观察cursor、owner revision和实际编辑次数分开保管。
 
@@ -184,6 +184,44 @@ Copy5原三进程实际执行与native work55,810保持；新的可选前缀门�
 canonical R0胶囊为 `095b02d7e6dd90dce74ed092c0882b721d0efab8`，23个唯一源路径。Root重新读取实际胶囊确认，Gaussian注册测试已经使用 `owned.GAUSSIAN_MODULES`，对应blob `a4ae2f8644f2b1b10db842e9227ff3943b66eea6`。把旧生产父像的测试误当候选而提出的“确定注册阻断”已撤回。未执行R1草案有24行但仅23个唯一路径，重复同一测试文件，不能应用或发布成修复。
 
 Core仍与R3原79438 B一致。正式194+2模块／B3、8633固定面板、40 ACT＋3 forecast生产typed调用继续准备首次资格；控制必须先拒绝重复路径，再对真实生产父像逐字合并绑定。源码静审与正式执行分别计数。
+
+### 3.19 专用source fence与19源结构组合
+
+[增量审阅R2](MIGRATION_AND_FORMAL_BUILD_REVIEW_R2_ZH.md)记录专用fence12与source-pair6、typed prior7的实际三方源码合成。组合胶囊为`ac83c43a33d688209cf99c6b0d588ba9d0947d88`，19唯一路径、7完整生产父像、12新路径；3共享接线已完整审阅，其余16件逐字保留。专用tag10沿原File/witness冻结源，通用writable同时拒绝Parent/Gaussian fence，exact retry不追加。
+
+25项定向回归已固定：17新增结构测试与8原parent-fence正常/故障/replay。原source-pair R1完整成功结果及实际fmt_final已接受；最终组合胶囊为`fa6a70bb3c46695d19eff99f076ed0442aafa44c`，SHA256 `9df9309ac5c5a4ce6c18b9b1400ba7f6bdfe38658441207fcf60b538ae4766ed`。相对先前草案，只有source导出文件两条use顺序采用实际格式后字节，其余18候选和7父像不变。四控制程序、13命令、25测试及资源约束逐字保持。
+
+Root全文读取22件Git载荷与manifest，在独立目录从7原父像执行git apply --check及git apply均退出0，19件重建字节全部一致。新工作流随本版进入首次结构资格；提交时新Rust执行仍0，须依据原run终态、完整产物、实际fmt/fix后源码判断结果。它没有加入native19、ACT23、target genesis或实际Gaussian迁移采用。[最终根审阅](gaussian_prior_featureless19_review_r0/COMBINED19_ROOT_FINAL_REVIEW_R0_ZH.md)
+
+### 3.20 prior原生桥接：源码完成与非平凡编辑测试缺口
+
+独立19源桥接胶囊`c20b5a88bed86ae92c30dcbb6f08ec7ea9f20845`保留原62809 B Core。输入/输出/work21072/17648/0 B；正常attempt保管完整请求、输出前后、原状态、archive身份与方法墙时，feature独立opt-in。Root及独立审阅未见ABI/错误码/保存边界的必须先改问题，编译/native执行0。
+
+现有六次正向计划仅翻模型tag，prior数组未变，不能检出“复制重标但不reweight”的实现。下一正式桥接版本应复用同一已接受reference三条tilt原input/output并核全部17648 B；不将面板复用计为新轨迹。与ACT共有14路径，联合owned注册需明确4模块，正式195+2须由最终完整清单核定。
+
+### 3.21 ACT正式控制：先闭合准备与失败原件路径
+
+独立审阅完整覆盖两Rust harness、14 controls及原保存数学字节。已发现四项定点修订：实际fmt/fix前绑定循环、全仓ls-tree超过4MiB、未完成ZIP被误当完整保管、外部reader未明确解除继承信号mask。修订沿原控制和预算，Core、原期望及8676应用调用计划保持。正式执行仍待实际准备源码和完整绑定，不由静态盘点自动取得资格。
+
+原基线58207文件的ls-tree为9031132 B；紧凑inventory15844228 B仍小于16MiB，两种上限分别判断。ACT canonical保持23唯一路径R0，错误重复路径草案不参与。新的目标genesis/可信lineage接面继续开发，当前专用source freeze不等于target已被采用。
+
+### 3.22 source-pair R1：实际成功与完整源码接受
+
+原run53288079198／attempt1、job165025987336、head3f5d53f69a584709cfc268a554e249d1ee4c7c1c，17 GitHub步骤与13命令全部成功，原进程组均关闭。571项完整清单中实际通过4项，566过滤、1 ignored。原artifact18463900368为27,881,490 B，SHA256 `4da5826766ad7c2fb5f3caad55b0cf09beec691d27032820cce52c5b60c12b2d`，125成员已完整保管。
+
+冻结保存件reader一次完成59,671项检查并退出0；root另核原13命令、4选择测试、完整产物身份及6候选／4父像。原fmt仅调整两条use顺序，其他候选与父像全部相同；完整测试ELF22,633,384 B已保管。原outer耗时247.201258637秒，真实CPUUsageNSec与MemoryPeak未提供，保持null。这个结果只关闭固定六源结构资格；19源组合、生产晋升和活迁移采用另行判断。[根接受记录](gaussian_source_pair_qualified_r1/SOURCE_PAIR_ROOT_ACTUAL_REVIEW_R1.json)
+
+### 3.23 prior reference R1：原失败已定位，R2独立修订
+
+原run53287665678／attempt1、job165024718714失败，artifact18462284728为6,491,053 B，393成员完整CRC与SHA已核。`stage_runtime.py`创建`stages/reference`时父目录未创建，在数值输入生成和reference算子前退出；实际reference、HIA compile和native调用均0。
+
+同一原件显示原服务已处于failed/failed、MainPID0、原ExecMainPID保持；成功终态谓词同时阻断finally中的失败清理。本次没有scope-closed资格。R2只创建stages父目录，并给已绑定原invocation／pidfd／持有cgroup的清理路径增加失败终态识别；成功资格谓词保持严格，数学源码和51／78调用计划保持。Root已核47完整对象、39不变载荷、7控制／说明变化；11个held函数含整个run_service逐字相同，成功谓词AST相同。新R2随本版启动独立reference-only工作流；提交时没有新数值结果。[完整失败报告](gaussian_prior_reference_failure_r1/PRIOR_REFERENCE_ORIGINAL_FAILURE_R1_ZH.md)、[R2根审阅](gaussian_prior_reference_review_r2/PRIOR_REFERENCE_R2_ROOT_REVIEW_ZH.md)
+
+### 3.24 谱系与ACT准备的继续推进
+
+Gaussian lineage A包含9候选／5完整父像，记录root/current模型、观察cursor、实际编辑次数E及Returned/Migrated来源。完整source-pair replay比较私有谱系；迁移codec仅描述完整字节，不发行采用许可。完整17 hunk差分已审阅，6测试已编写，Rust/fmt/native执行0。后继B1已生成完整unissued单目标payload，B2继续原第一帧与只读冷恢复；尚未发行可信selection、clock或worker能力。[谱系A范围](gaussian_lineage_a_r0/REVIEW_SCOPE_R0_ZH.md)
+
+ACT准备沿实际f935父像合并保持23唯一路径。首次准备前同步修复失败清理E；另外完整读取旧193+2模块的2368件产品发现，两B3 raw加清单需508,494,671 B，确定超过原256 MiB。准备专用raw上限修订为512 MiB；archive ZIP仍256 MiB、总体evidence仍512 MiB、工作树4 GiB不变，raw/archive分别实际检查。正式单B3原256 MiB门保持。这是原产品只读测量，不是新B3构建或正式8676调用资格。
 
 ## 4. 当前尚在执行或待实测的具体项
 
@@ -194,7 +232,8 @@ Core仍与R3原79438 B一致。正式194+2模块／B3、8633固定面板、40 AC
 | 宽域含费 ACT | R3 `53272849816` attempt1、原 job、service、child、作业内数值读者与作业外原件读者均通过；8,591 成功＋39 Core 拒绝＋2 extent＋1 alias；完整 8,633 缓冲区与 redzones 均核验 | 固定 hosted-direct 数值／ABI 和该次真实终态已闭合；B3／原生源、生产 typed caller、业务 owner／effect 采用另列，R0/R1/R2 历史失败不变 |
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
 | 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | 78-call数值资格及七源typed首次Rust执行；专用Gaussian fence／单目标genesis／route交接；独立保持集、真实采用与新任务使用 |
-| Gaussian 当前状态与前驱导出 | 原run53282258243／attempt1已失败：fmt与metadata为0，scoped_fix为101；新模块把journal私有codec误从crate根导入。原artifact完整保管，0测试／0HIA／0native | 六源已从原实际格式后源码作唯一import修订，独立R1本版发布；13argv／4测试／四控制程序不变，成功后核测试ELF、完整终态和实际源码再晋升；公开观察DTO不授予迁移或采用权限 |
+| Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 固定六源结构资格已闭合，19源组合25项首次资格随本版启动；完整产物接受后再判断生产合入。公开DTO不授予采用权限 |
+| Gaussian prior参考与单目标迁移 | 原reference R1失败已完整保管，目录初始化和失败清理两个原因已定位；lineage A完整审阅，B1/B2继续 | R2参考原结果接受，再执行78-call数值资格；可信selection／clock、单目标冷恢复与原owner路由交接分别闭合 |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
 
@@ -228,7 +267,7 @@ HIA 适合实现可独立审查的数值内核、状态 codec、原生 ABI 和�
 
 一个可检验的净收益定义是独立任务上效用差的保守估计，减去搜索、训练／编辑、评价、部署、通信、恢复和失败成本。成本缺失保留未知；不能以局部 NLL、动作一致、单个 benchmark 或一次构建通过替代该目标。保持历史能力与获得新能力分别评价；IID、突变、多模态、延迟反馈及跨来源任务分层保留，负向结果用于改进设计。
 
-本次的审计覆盖包含固定全树／分支清单、相关核心源全文审阅、实际构建和定向回归。早期树清单 55,836 路径／6,092 分支与本次不同基线的 56,493 件预期源码并非同一时间切片；清单覆盖也不等于逐文件形式证明。当前工作未擅自删除 HIA 分支，未以定时续研替代执行，所有已发布修改按原回执记录。持续推进以上具体闭合点，完成一项即更新实际状态。
+本次的审计覆盖包含固定全树／分支清单、相关核心源全文审阅、实际构建和定向回归。早期树清单55,836路径／6,092分支、较早门的56,493件预期源码，以及f935原运行真实58,207件基线文件属于不同切片；清单覆盖不等于逐文件形式证明。当前工作未擅自删除 HIA 分支，未以定时续研替代执行，所有已发布修改按原回执记录。持续推进以上具体闭合点，完成一项即更新实际状态。
 
 
 

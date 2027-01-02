@@ -1,0 +1,63 @@
+{
+  "schema": "fee-act.independent-control-review.r0",
+  "transport_git": "e9290702af40e6d73e9ebd76167ef1ee9c0cba5d",
+  "status": "two_control_contract_repairs_required_beyond_known_A_B",
+  "known_root_findings_not_rediscovered": [
+    "A_final_format_fix_prebinding_cycle",
+    "B_ls_tree_output_and_run_control_4MiB_cap"
+  ],
+  "findings": [
+    {
+      "id": "C_partial_native_custody",
+      "severity": "must_fix_custody_path",
+      "files": [
+        "controls/collect.py",
+        "controls/qualification_common.py",
+        "controls/worker.py"
+      ],
+      "trigger": "seal_tree creates COMPLETE_FORMAL_NATIVE.zip then fails before full verification and FORMAL_CUSTODY",
+      "current_effect": "exists check suppresses capture of still-existing actual native products; overall qualification remains failed",
+      "minimal_requirement": "distinguish verified complete custody from file existence; preserve incomplete original; attempt create-only partial archive within original caps; no native rerun"
+    },
+    {
+      "id": "D_external_reader_signal_contract",
+      "severity": "must_fix_or_bind_explicit_environment",
+      "files": [
+        "controls/verify_download.py"
+      ],
+      "trigger": "inherited blocked SIGALRM or nondefault/blocked SIGXCPU",
+      "current_effect": "installed handler/timer alone does not enforce declared external wall/soft-CPU behavior",
+      "minimal_requirement": "explicitly set and check default dispositions and unblocked masks; retain original limits; post-publication wall check"
+    }
+  ],
+  "numeric_input_scope": {
+    "old_expected_rows": 8633,
+    "raw_success": 8591,
+    "Core_refusal": 39,
+    "ABI_extent": 2,
+    "ABI_alias": 1,
+    "saved_ACT": 25,
+    "causal_ACT": 15,
+    "forecast": 3,
+    "total_application_calls": 8676,
+    "new_IID": 0
+  },
+  "static_only": {
+    "candidate_import": 0,
+    "candidate_execution": 0,
+    "Rust_compile_test": 0,
+    "native": 0,
+    "dispatch": 0,
+    "ref": 0
+  },
+  "mechanical_byte_reader": {
+    "executions": 1,
+    "exit_code": 0,
+    "numerical_oracle_calls": 0,
+    "candidate_calls": 0
+  },
+  "full_control_count_correction": {
+    "earlier_message": 15,
+    "actual": 14
+  }
+}

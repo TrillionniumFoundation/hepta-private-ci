@@ -1,0 +1,267 @@
+{
+  "classification": "source_registration_and_names_only_not_runtime_discovery_or_execution",
+  "external_model": 0,
+  "gaussian_numeric_migration_or_install": 0,
+  "groups": [
+    {
+      "bytes": 11928,
+      "category": "new",
+      "count": 4,
+      "git_blob": "d0c1e126f386d0a5b013aac43560fc1c3405cb7e",
+      "group": "source_pair",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+      "prefix": "cell_journal::tests::gaussian::source_pair::",
+      "sha256": "5121d2f02230a4c04f0c496b6015b6295d4f425a5f067ede2c9bc7f9d9bc7e60",
+      "test_names": [
+        "source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen",
+        "source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes",
+        "source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair",
+        "source_pair_rejects_advanced_independent_witness_without_cas_or_repair"
+      ]
+    },
+    {
+      "bytes": 6592,
+      "category": "new",
+      "count": 4,
+      "git_blob": "90c628a223d42b77291b81c193d83653cace44db",
+      "group": "typed",
+      "path": "codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs",
+      "prefix": "gaussian_prior_migration::tests::",
+      "sha256": "e09a70faa91e50cae4f5ac0cb2f30651460a97e87b0c0ad7f7cd2c7c1918e22c",
+      "test_names": [
+        "transport_keeps_full_models_state_and_independent_clock_generation",
+        "source_headers_dynamics_tags_and_numeric_sequence_keep_separate_checks",
+        "reply_checks_envelope_and_every_unchanged_frame_region",
+        "shape_parser_retains_all_metadata_and_mass_bytes_without_attesting_arithmetic"
+      ]
+    },
+    {
+      "bytes": 5376,
+      "category": "new",
+      "count": 2,
+      "git_blob": "79ee458dd839ef8190351caece652319a5c60d81",
+      "group": "prior_source",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs",
+      "prefix": "cell_journal::tests::gaussian::prior_source::",
+      "sha256": "384fa83c36e502346004d306442002f3619c21d9a3389e236ef10131d426637b",
+      "test_names": [
+        "prior_source_captures_original_full_state_without_writes_and_reopens_identically",
+        "prior_source_rejects_identity_candidate_and_pending_conflicts_without_persistence"
+      ]
+    },
+    {
+      "bytes": 10071,
+      "category": "new",
+      "count": 4,
+      "git_blob": "f9cba4cb2e18dcdcfca2b2d5fc010ed9f2a98b2c",
+      "group": "gaussian_fence",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs",
+      "prefix": "cell_journal::tests::gaussian::source_fence::",
+      "sha256": "c971317c8efe4e622ca58c2c23b1e7921647a30e7a80dbde4b8cfedfbf605c66",
+      "test_names": [
+        "gaussian_fence_cold_retry_preserves_full_source_and_blocks_mutation",
+        "gaussian_fence_rechecks_every_expected_source_claim_before_append",
+        "gaussian_fence_pending_and_noncommitted_receipts_cannot_replace_current_source",
+        "gaussian_fence_shared_reservation_and_other_partition_progress_remain_original"
+      ]
+    },
+    {
+      "bytes": 6382,
+      "category": "new",
+      "count": 3,
+      "git_blob": "ddde3bcfcca03d54e86808976b374865ed4caf3c",
+      "group": "gaussian_fence_faults",
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs",
+      "prefix": "cell_journal::tests::gaussian::source_fence::faults::",
+      "sha256": "55430f7121c5bf17fc1cc5d3ef9ac148ea2093d7b7d1db7935f261baa8423336",
+      "test_names": [
+        "gaussian_fence_complete_lost_ack_recovers_without_another_record",
+        "gaussian_fence_torn_tail_recovery_distinguishes_acknowledged_history",
+        "gaussian_fence_replay_validates_original_source_even_with_a_recomputed_chain"
+      ]
+    },
+    {
+      "bytes": 14313,
+      "category": "regression",
+      "count": 3,
+      "git_blob": "64ad95cbda4ff5e9e668ec54f17ec308f249937d",
+      "group": "parent_fence",
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_tests.rs",
+      "prefix": "cell_journal::tests::temporal::v2::split::parent_fence::",
+      "sha256": "ef3d83c00e9961f8054228876e61fd4964ecf5d87f1c36d5858724328dd166dd",
+      "test_names": [
+        "witnessed_fence_blocks_new_work_and_old_tokens_before_contact_even_after_reopen",
+        "conflicting_freeze_selections_do_not_append_or_replace_a_fence",
+        "pending_or_advanced_source_cannot_freeze_an_old_selection"
+      ]
+    },
+    {
+      "bytes": 8023,
+      "category": "regression",
+      "count": 3,
+      "git_blob": "c3a45180e8b623d52c112a23c9dc2d59d55a9064",
+      "group": "parent_fence_faults",
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_fault_tests.rs",
+      "prefix": "cell_journal::tests::temporal::v2::split::parent_fence_faults::",
+      "sha256": "d03b679c6d06f0e7c0a2b7663be1e317ee8c60c62c42693fc70fbfcc5e7bd627",
+      "test_names": [
+        "complete_fence_recovers_whether_witness_ack_was_applied_or_lost",
+        "only_unacknowledged_incomplete_fence_tails_can_recover_as_writable",
+        "witnessed_fence_deletion_or_corruption_preserves_evidence_and_fails_closed"
+      ]
+    },
+    {
+      "bytes": 6724,
+      "category": "regression",
+      "count": 2,
+      "git_blob": "0ce3ba05ce8dfbde046bf51b4d7c31f910980843",
+      "group": "parent_fence_replay",
+      "path": "codex-rs/hepta-neuron/src/cell_parent_fence_replay_tests.rs",
+      "prefix": "cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::",
+      "sha256": "f13881cdac0b79b87db3c689bfcd6f21fa0b56264308bc32512dbcc51436826c",
+      "test_names": [
+        "rehashed_fence_with_wrong_source_binding_is_rejected_without_repair",
+        "complete_rehashed_suffix_cannot_reset_admit_or_repeat_a_fenced_partition"
+      ]
+    }
+  ],
+  "native": 0,
+  "new_selected": 17,
+  "old_parent_fence_selected": 8,
+  "old_parent_tests_use_original_temporal_split_fixtures": true,
+  "registration_chain": [
+    {
+      "module": "tests",
+      "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "source_identity": {
+        "bytes": 22592,
+        "git_blob": "756da7780921be1b371866a3088b7e8452a9aff7",
+        "sha256": "9fca4d99083ed45dab46ebe8b2a11141ac15dce50837a31b1bfcdbd875f2d27b"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_journal_tests.rs"
+    },
+    {
+      "module": "gaussian",
+      "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "source_identity": {
+        "bytes": 24450,
+        "git_blob": "5d811836882b0fb73b61fe5be091a2642e4f49d7",
+        "sha256": "3ffde2823e67715a6fff1359d33160738df6a443d257b69d95696ac7f7d72d96"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs"
+    },
+    {
+      "module": "source_pair",
+      "source": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "source_identity": {
+        "bytes": 21904,
+        "git_blob": "62b023b22cf7965a37d8d8f9230b1a9a21f3e726",
+        "sha256": "885f62889623480c5cb570727ee6486d7afeab82585d02bf05a9261d4d10d2b9"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs"
+    },
+    {
+      "module": "prior_source",
+      "source": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "source_identity": {
+        "bytes": 21904,
+        "git_blob": "62b023b22cf7965a37d8d8f9230b1a9a21f3e726",
+        "sha256": "885f62889623480c5cb570727ee6486d7afeab82585d02bf05a9261d4d10d2b9"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs"
+    },
+    {
+      "module": "source_fence",
+      "source": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "source_identity": {
+        "bytes": 21904,
+        "git_blob": "62b023b22cf7965a37d8d8f9230b1a9a21f3e726",
+        "sha256": "885f62889623480c5cb570727ee6486d7afeab82585d02bf05a9261d4d10d2b9"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs"
+    },
+    {
+      "module": "faults",
+      "source": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs",
+      "source_identity": {
+        "bytes": 10071,
+        "git_blob": "f9cba4cb2e18dcdcfca2b2d5fc010ed9f2a98b2c",
+        "sha256": "c971317c8efe4e622ca58c2c23b1e7921647a30e7a80dbde4b8cfedfbf605c66"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs"
+    },
+    {
+      "module": "tests",
+      "source": "codex-rs/hepta-neuron/src/gaussian_prior_migration.rs",
+      "source_identity": {
+        "bytes": 10127,
+        "git_blob": "9f54d1424f6da1166d20379f5447736528ddb5bd",
+        "sha256": "bccc1e080aeaef1a8266fb14c0cefba6c082cd71b4b88e6f6bbe75fa45c704f6"
+      },
+      "target": "codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs"
+    },
+    {
+      "module": "temporal",
+      "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "source_identity": {
+        "bytes": 24450,
+        "git_blob": "5d811836882b0fb73b61fe5be091a2642e4f49d7",
+        "sha256": "3ffde2823e67715a6fff1359d33160738df6a443d257b69d95696ac7f7d72d96"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs"
+    },
+    {
+      "module": "v2",
+      "source": "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs",
+      "source_identity": {
+        "bytes": 16570,
+        "git_blob": "5aaf36dd8a75b999fddb5875c4de191215d9a10d",
+        "sha256": "bba7f6a3dfd61a59218e6e28208ef38cc59fc15add864b5d41f65391527cc090"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs"
+    },
+    {
+      "module": "split",
+      "source": "codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs",
+      "source_identity": {
+        "bytes": 8956,
+        "git_blob": "4ec0dce24ade0faa6d4b1afdb89a25e1deb5f0b2",
+        "sha256": "7f58c79df34c6c7ba36b0c5cc65c85d415ccdf285f0bd12c27860726e38b926b"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs"
+    },
+    {
+      "module": "parent_fence",
+      "source": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs",
+      "source_identity": {
+        "bytes": 19367,
+        "git_blob": "7501db29fa1e709e57492f8dddd66896a29faede",
+        "sha256": "ba6e321635814bb171f3a43ec6774c535396e99552eee1cadbc2ea36855e4d3b"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_parent_fence_tests.rs"
+    },
+    {
+      "module": "parent_fence_faults",
+      "source": "codex-rs/hepta-neuron/src/cell_temporal_split_tests.rs",
+      "source_identity": {
+        "bytes": 19367,
+        "git_blob": "7501db29fa1e709e57492f8dddd66896a29faede",
+        "sha256": "ba6e321635814bb171f3a43ec6774c535396e99552eee1cadbc2ea36855e4d3b"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_parent_fence_fault_tests.rs"
+    },
+    {
+      "module": "replay",
+      "source": "codex-rs/hepta-neuron/src/cell_parent_fence_fault_tests.rs",
+      "source_identity": {
+        "bytes": 8023,
+        "git_blob": "c3a45180e8b623d52c112a23c9dc2d59d55a9064",
+        "sha256": "d03b679c6d06f0e7c0a2b7663be1e317ee8c60c62c42693fc70fbfcc5e7bd627"
+      },
+      "target": "codex-rs/hepta-neuron/src/cell_parent_fence_replay_tests.rs"
+    }
+  ],
+  "schema": "hepta.gaussian.prior-featureless19.tests.r0",
+  "selected_total": 25,
+  "worker": 0
+}

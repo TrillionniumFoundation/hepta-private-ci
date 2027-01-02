@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.gaussian-lineage-a.static-source-check.v1",
+  "scope": "text/hash/gitapply only; no Rust parser, candidate import, format, compile, tests, native, owner or dispatch",
+  "candidate_count": 9,
+  "before_count": 5,
+  "independent_actual_gitapply": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "COMPLETE_DELTA_R0.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "exact_after_reconstruction": true,
+  "legacy_HPTAGC01_decoder_byte_identical": true,
+  "V1_RETURN_plus_one_same_model_constraints_preserved": true,
+  "lineage_preappend_and_prepublication_checks_present": true,
+  "private_live_replay_equality_present": true,
+  "authored_cases": [
+    "edits_are_derived_and_failed_next_prefix_keeps_original_lineage",
+    "rollback_is_another_origin_and_same_checkpoint_does_not_reset_edits",
+    "derived_migration_checks_overflow_without_mutating_retained_state",
+    "original_seed_and_observe_replay_the_complete_private_lineage",
+    "expired_return_changes_revision_without_replacing_lineage_or_cursor",
+    "migration_shape_has_distinct_origin_and_legacy_decoder_stays_strict"
+  ],
+  "test_execution": 0,
+  "local_pre_freeze_text_corrections": [
+    {
+      "file": "SOURCE_CAPSULE_R0.json",
+      "local_apply_patch_added_lf": true,
+      "before_sha256": "8b6f5405553ff9d9961c505edde95f82fbcf465255f14cadc89b12fcc1c5d67a"
+    },
+    {
+      "file": "COMPLETE_DELTA_R0.patch",
+      "local_apply_patch_added_lf": true,
+      "before_sha256": "0f8b9f1d58a8ffb28efe3ec39ae697e9784c59dd8ebd331a09e1ef2317a8a67e"
+    },
+    {
+      "file": "CONTRACT_R0_ZH.md",
+      "local_apply_patch_added_lf": true,
+      "before_sha256": "87093e259cdb63b7e02b783b045177b646348b7b308ed6c5b23add516248966b"
+    },
+    {
+      "file": "CONTRACT_ADDENDUM_R1_ZH.md",
+      "local_apply_patch_added_lf": true,
+      "before_sha256": "ba36501e5e8534e76b1f0c9e759629febecbca06840fe47b5ac1e959c9761353"
+    }
+  ]
+}
