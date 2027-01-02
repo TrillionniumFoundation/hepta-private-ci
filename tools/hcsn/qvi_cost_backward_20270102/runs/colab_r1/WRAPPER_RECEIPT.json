@@ -1,0 +1,136 @@
+{
+  "aggregate_scientific_cpu_cgroup_enforced": false,
+  "all_blockers_closed": false,
+  "compile_process_submissions": 1,
+  "compiled_binary": {
+    "bytes": 4613792,
+    "sha256": "526a5691525a33c3d3e301121aab041b7fc629d94e919509a90ba033df63fa0a"
+  },
+  "completed": true,
+  "feedback_bellman_solves": 0,
+  "native_process_submissions": 1,
+  "native_science_entry_confirmed": true,
+  "native_summary": {
+    "cell_updates": 51928,
+    "checks": 734,
+    "failed": 0,
+    "feedback_bellman_solves": 0,
+    "law_attempts": 6493,
+    "law_successes": 6491,
+    "new_training": 0,
+    "parameter_gradients": 0,
+    "phase_observation_calls": 49,
+    "primal_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+    "schema": "qvi_cost_native_v1",
+    "scope": "conditional-frozen-single-cell-path-cost"
+  },
+  "new_training": 0,
+  "observed_task_directory_bytes_before_archive": 558929580,
+  "original_count_pair_J_improvement_claimed": false,
+  "owner_writes": 0,
+  "parameter_gradients": 0,
+  "peak_observed_task_directory_bytes": 582438827,
+  "per_scientific_file_size_bytes": 67108864,
+  "per_scientific_process_address_space_bytes": 536870912,
+  "per_scientific_process_cpu_seconds": 120,
+  "physical_observations": 0,
+  "preparation_wall_seconds": 33.96153408100008,
+  "provider_artifact_aggregate_limit_bytes": 33554432,
+  "reference_process_submissions": 1,
+  "reference_result_created": true,
+  "reference_summary": {
+    "checks": 1090,
+    "failed": 0,
+    "path_enumerations": [
+      {
+        "case": "a0_short",
+        "cost_exact": "-53103195/2147483648",
+        "leaves": 43,
+        "nodes": 71
+      },
+      {
+        "case": "q0_short",
+        "cost_exact": "-43386101/536870912",
+        "leaves": 108,
+        "nodes": 161
+      },
+      {
+        "case": "mixed_short",
+        "cost_exact": "1835371227/34359738368",
+        "leaves": 196,
+        "nodes": 313
+      }
+    ],
+    "reference": "nominal-real Fraction plus Decimal120; independent matrices and exact short paths",
+    "schema": "qvi_cost_reference_v1"
+  },
+  "requested_preparation_wall_seconds": 300,
+  "requested_provider_wall_seconds": 600,
+  "requested_science_wall_seconds": 120,
+  "schema": "hcsn-qvi-cost-frozen-wrapper-r1",
+  "scientific_cpu_seconds": 1.678567,
+  "scientific_panel_passed": true,
+  "scientific_source_count": 5,
+  "scientific_wall_seconds": 1.7937144399998033,
+  "source_archive_member_count": 13,
+  "source_archive_sha256": "bc7f9f08ba70d2ca4992a5e49e2fbdee620b54b189cdd6f278e16c75c2b3495e",
+  "source_freeze_sha256": "5e883807c810e63993e3cde32a0632ee722c8498cf8c9938765f0c94b1232875",
+  "source_guard_verified": true,
+  "source_unchanged": true,
+  "stages": {
+    "compile": {
+      "child_cpu_seconds": 0.671154,
+      "child_peak_rss_kib_cumulative_across_preceding_stages": 166876,
+      "cpu_measurement": "RUSAGE_CHILDREN difference; no concurrent child in this wrapper",
+      "exit_code": 0,
+      "limits_verified": true,
+      "native_exec_attempted": false,
+      "reference_runpy_attempted": false,
+      "timed_out": false,
+      "wall_seconds": 0.683400236000125,
+      "work_exceeded": false
+    },
+    "native": {
+      "child_cpu_seconds": 0.8672689999999998,
+      "child_peak_rss_kib_cumulative_across_preceding_stages": 166876,
+      "cpu_measurement": "RUSAGE_CHILDREN difference; no concurrent child in this wrapper",
+      "exit_code": 0,
+      "limits_verified": true,
+      "native_exec_attempted": true,
+      "reference_runpy_attempted": false,
+      "timed_out": false,
+      "wall_seconds": 0.8872869329998139,
+      "work_exceeded": false
+    },
+    "reference": {
+      "child_cpu_seconds": 0.8112980000000001,
+      "child_peak_rss_kib_cumulative_across_preceding_stages": 166876,
+      "cpu_measurement": "RUSAGE_CHILDREN difference; no concurrent child in this wrapper",
+      "exit_code": 0,
+      "limits_verified": true,
+      "native_exec_attempted": false,
+      "reference_runpy_attempted": true,
+      "timed_out": false,
+      "wall_seconds": 0.8373747659998116,
+      "work_exceeded": false
+    }
+  },
+  "wall_seconds_before_archive": 35.79677551499981,
+  "work_directory_budget_bytes": 1073741824,
+  "work_directory_enforcement": "periodic observed logical bytes; not filesystem quota",
+  "wrapper_limits": {
+    "RLIMIT_AS": [
+      1073741824,
+      1073741824
+    ],
+    "RLIMIT_CPU": [
+      240,
+      240
+    ],
+    "RLIMIT_FSIZE": [
+      536870912,
+      536870912
+    ]
+  },
+  "wrapper_sha256": "499e4275bf6cd4e7ede652eb24f27ee755509d66d1ff9fb7c37f857434d5f107"
+}

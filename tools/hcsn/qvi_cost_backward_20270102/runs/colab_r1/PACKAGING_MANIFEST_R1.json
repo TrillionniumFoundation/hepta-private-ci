@@ -1,0 +1,155 @@
+{
+  "author_and_first_linker_failure_retained": true,
+  "compiler_preparation": {
+    "compile_address_space_bytes": 1073741824,
+    "official_components": {
+      "compiler_commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+      "compiler_release": "1.96.0",
+      "components": {
+        "rust-std": {
+          "available": true,
+          "hash": "36e577b66f7b2f8fc6493f97f81329e5f6e1514360d0c6c31d5d8463184e6773",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/rust-std-1.96.0-x86_64-unknown-linux-gnu.tar.gz",
+          "xz_hash": "c09c7c646248f14f473f5f7a029af15ee57c3a9f9bc93dfa72d9621938586b82",
+          "xz_url": "https://static.rust-lang.org/dist/2026-05-28/rust-std-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        },
+        "rustc": {
+          "available": true,
+          "hash": "71143d6075582b7e65233992c77e375aadbec4dfda6df2675160bf05b89410f9",
+          "url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-unknown-linux-gnu.tar.gz",
+          "xz_hash": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+          "xz_url": "https://static.rust-lang.org/dist/2026-05-28/rustc-1.96.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      },
+      "expected_rustc_binary_sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+      "manifest_bytes": 857570,
+      "manifest_sha256": "9af50610e1d82699f78a40b985c9277ae1a2c5a0bec86ae430cfe58832038285",
+      "manifest_url": "https://static.rust-lang.org/dist/channel-rust-1.96.0.toml",
+      "preparation_policy": "Materialize both exact pinned official rustc and rust-std components in this task-owned runtime directory; no global installation, environment switch, or scientific source changes.",
+      "schema": "hcsn-qvi-rust196-official-components-v1",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "separate_from_science": true,
+    "wall_budget_seconds": 300
+  },
+  "new_scientific_input": "format-only bytes; original gates",
+  "original_primal_unchanged": true,
+  "planned_counts": {
+    "completed_cell_updates": 51928,
+    "cost_cases": 7,
+    "independent_reference_checks": 1090,
+    "law_attempts": 6493,
+    "law_successes": 6491,
+    "matrix_cases": 7,
+    "matrix_probability_entries": 16807,
+    "native_checks": 734,
+    "phase_observation_calls": 49,
+    "short_path_enumerations": 3
+  },
+  "runtime_budget": {
+    "artifact_aggregate_bytes": 33554432,
+    "observed_work_directory_bytes": 1073741824,
+    "provider_wall_seconds": 600,
+    "work_directory_quota_claimed": false
+  },
+  "schema": "hcsn-qvi-cost-colab-packaging-r1",
+  "scientific_budget": {
+    "aggregate_cpu_cgroup_claimed": false,
+    "combined_native_reference_wall_seconds": 120,
+    "per_file_bytes": 67108864,
+    "per_process_address_space_bytes": 536870912,
+    "per_process_cpu_seconds": 120
+  },
+  "source_archive": {
+    "bytes": 49949,
+    "git_blob": "03f9714ad4b970e35abd1a2f79ce73b2c95d13e1",
+    "name": "FROZEN_SOURCE_R1.zip",
+    "sha256": "bc7f9f08ba70d2ca4992a5e49e2fbdee620b54b189cdd6f278e16c75c2b3495e"
+  },
+  "source_freeze_sha256": "5e883807c810e63993e3cde32a0632ee722c8498cf8c9938765f0c94b1232875",
+  "sources": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi.rs": {
+      "bytes": 18313,
+      "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    "codex-rs/rustfmt.toml": {
+      "bytes": 164,
+      "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"
+    },
+    "justfile": {
+      "bytes": 8121,
+      "git_blob": "619dd8663edee70e2511edbaddcee80ebd811145",
+      "sha256": "8f0566b32f7c54bbc1bc6ce9ed777da277e33d9031ae6a5f4ef2f35db99162ed"
+    },
+    "scripts/format.py": {
+      "bytes": 52579,
+      "git_blob": "5970d2055dd4f75fd62d1384b97746afa8cf3675",
+      "sha256": "bbb4bc571908f561fd51da92ba431464848e195e15bd6fdfd7e25087aa61596e"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "tools/hcsn/qvi_cost_backward_20270102/PROTOCOL_ZH.md": {
+      "bytes": 6885,
+      "git_blob": "75456ad865ceefe54928336d0add97c5d54dc2de",
+      "sha256": "df5c78ed816eb228cb5932e1cec72aef2f39bbb0073f6e042796a6576955257e"
+    },
+    "tools/hcsn/qvi_cost_backward_20270102/SOURCE_FREEZE_R0.json": {
+      "bytes": 3591,
+      "git_blob": "9b908d04c08fed5fb03096b1d69356fc5b8af0f7",
+      "sha256": "e00db7cc0199824334a6013de4f95b88da44c4770c3121a8eb1c22eefd1c2c16"
+    },
+    "tools/hcsn/qvi_cost_backward_20270102/SOURCE_FREEZE_R1.json": {
+      "bytes": 3687,
+      "git_blob": "2ddf0ca99938628c3890b58d24c7f85b98251c6c",
+      "sha256": "5e883807c810e63993e3cde32a0632ee722c8498cf8c9938765f0c94b1232875"
+    },
+    "tools/hcsn/qvi_cost_backward_20270102/cost.rs": {
+      "bytes": 10240,
+      "git_blob": "cf09951c9aa3d083b66b2a5a50845b52290d2a43",
+      "sha256": "a7cf80a7a5a97881abe541f3e92b403edd47b786788736abf6ea0ce11895d08f"
+    },
+    "tools/hcsn/qvi_cost_backward_20270102/qualification.rs": {
+      "bytes": 13053,
+      "git_blob": "799280970a89a460403a7eb55a95f70f716a7b78",
+      "sha256": "0b590ea06d66ee6798c6e1e3b17e7e28b793552361ae20deb47ee3969c353e36"
+    },
+    "tools/hcsn/qvi_cost_backward_20270102/reference.py": {
+      "bytes": 10472,
+      "git_blob": "b4a98ad74c3298681bf666af4821433b6e00430f",
+      "sha256": "b5988a0d04f2d1f5942ce758f9f1669a7b68b8bf1ea4ab1afa1f63c7942e3c5b"
+    }
+  },
+  "static_preflight": {
+    "limited_child_parsed": true,
+    "python_sources_parsed": [
+      "scripts/format.py",
+      "scripts/just-shell.py",
+      "tools/hcsn/qvi_cost_backward_20270102/reference.py"
+    ],
+    "runtime_allocations": 0,
+    "scientific_executions": 0,
+    "scientific_imports": 0,
+    "wrapper_parsed": true
+  },
+  "wrapper": {
+    "bytes": 95330,
+    "git_blob": "2cf285d50c512154edb72cb00b060d75b30c5eb3",
+    "name": "RUN_FROZEN_R1.py",
+    "sha256": "499e4275bf6cd4e7ede652eb24f27ee755509d66d1ff9fb7c37f857434d5f107"
+  }
+}

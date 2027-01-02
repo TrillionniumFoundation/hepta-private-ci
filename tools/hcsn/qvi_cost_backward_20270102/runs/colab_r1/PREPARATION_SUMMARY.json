@@ -1,0 +1,72 @@
+{
+  "author_to_formatted_patch_sha256": "6fe1365d0bd451bfd1668180a33c2db17244305d53983f0084bd80da24aec550",
+  "first_compile": {
+    "exit_code": 1,
+    "limits": {
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ]
+    },
+    "linker_error": "std::system_error: Resource temporarily unavailable",
+    "original_stderr_sha256": "1b933bd0d863cc8c2ea6ab66eb5fe6bbf206ca285216a2a2e42b3c05d84873b2",
+    "preparation_stage_children_cpu_seconds": 0.284001,
+    "preparation_stage_wall_seconds": 0.3551831920049153,
+    "scientific_entries": 0,
+    "timing_scope": "tool version checks, formatting and first compilation within one preparation stage"
+  },
+  "format_changed_sources": [
+    "cost.rs",
+    "qualification.rs"
+  ],
+  "format_command": [
+    "just",
+    "fmt"
+  ],
+  "format_scope": "new standalone Rust sources; original driver selects fallback edition2021 outside Cargo manifests; compilation uses2024",
+  "formatting_entries": 1,
+  "just_version": "1.58.0",
+  "original_guidance_respected": true,
+  "original_primal_and_reference_and_protocol_unchanged": true,
+  "private_originals": "Private operator originals are delivered separately; exact persistence and cleanup states are recorded in the final closure receipt.",
+  "rustc_commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+  "rustc_release": "1.96.0",
+  "rustfmt_version": "1.9.0-stable",
+  "schema": "hcsn-qvi-format-and-compiler-preparation-summary-v1",
+  "second_compile": {
+    "binary": {
+      "bytes": 4615080,
+      "executed": false,
+      "sha256": "8d60b7c98d686db8ca6cf9dddeb0bdc25cf0741d2905bf136ccb530bac804e96"
+    },
+    "children_cpu_seconds": 0.18373899999999999,
+    "exit_code": 0,
+    "limits": {
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CPU": [
+        120,
+        120
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ]
+    },
+    "original_stderr_sha256": "bb7ad87f0c119bf104dbc207d9f849e59f7ea6cbff1ba709e43fc3a03c3ef3f8",
+    "scientific_entries": 0,
+    "single_linker_thread_flag": "-C link-arg=-Wl,--threads=1",
+    "source_changed": false,
+    "wall_seconds": 0.14889348200813401
+  }
+}

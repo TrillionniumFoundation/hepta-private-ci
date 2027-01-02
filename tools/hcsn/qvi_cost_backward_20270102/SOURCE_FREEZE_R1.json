@@ -1,0 +1,92 @@
+{
+  "author_freeze_git_blob": "9b908d04c08fed5fb03096b1d69356fc5b8af0f7",
+  "author_freeze_sha256": "e00db7cc0199824334a6013de4f95b88da44c4770c3121a8eb1c22eefd1c2c16",
+  "author_to_formatted_patch_git_blob": "1d65afea48bb5e9144527a8f598ef328354e38b4",
+  "compiler": {
+    "commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+    "compile_preparation_succeeded": true,
+    "compiler_preparation_attempts": 2,
+    "first_linker_resource_failure_retained": true,
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "link-arg=-Wl,--threads=1"
+    ],
+    "release": "1.96.0",
+    "scientific_executions_before_freeze": 0,
+    "standalone_std_only": true,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "files": [
+    {
+      "bytes": 18313,
+      "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "bytes": 10240,
+      "git_blob": "cf09951c9aa3d083b66b2a5a50845b52290d2a43",
+      "path": "tools/hcsn/qvi_cost_backward_20270102/cost.rs",
+      "sha256": "a7cf80a7a5a97881abe541f3e92b403edd47b786788736abf6ea0ce11895d08f"
+    },
+    {
+      "bytes": 13053,
+      "git_blob": "799280970a89a460403a7eb55a95f70f716a7b78",
+      "path": "tools/hcsn/qvi_cost_backward_20270102/qualification.rs",
+      "sha256": "0b590ea06d66ee6798c6e1e3b17e7e28b793552361ae20deb47ee3969c353e36"
+    },
+    {
+      "bytes": 10472,
+      "git_blob": "b4a98ad74c3298681bf666af4821433b6e00430f",
+      "path": "tools/hcsn/qvi_cost_backward_20270102/reference.py",
+      "sha256": "b5988a0d04f2d1f5942ce758f9f1669a7b68b8bf1ea4ab1afa1f63c7942e3c5b"
+    },
+    {
+      "bytes": 6885,
+      "git_blob": "75456ad865ceefe54928336d0add97c5d54dc2de",
+      "path": "tools/hcsn/qvi_cost_backward_20270102/PROTOCOL_ZH.md",
+      "sha256": "df5c78ed816eb228cb5932e1cec72aef2f39bbb0073f6e042796a6576955257e"
+    }
+  ],
+  "format_manifest_git_blob": "26407588483f37258a9571204bd81561102c69f0",
+  "formatting": {
+    "entry": "just fmt",
+    "fallback_edition_selected_by_original_format_driver": "2021",
+    "rustfmt": "1.9.0-stable (ac68faa20c 2026-05-25)",
+    "scientific_compilation_edition": "2024",
+    "selected_rs_files": 2
+  },
+  "original_primal_unchanged": true,
+  "planned_counts": {
+    "completed_cell_updates": 51928,
+    "cost_cases": 7,
+    "independent_reference_checks": 1090,
+    "law_attempts": 6493,
+    "law_successes": 6491,
+    "matrix_cases": 7,
+    "matrix_probability_entries": 16807,
+    "native_checks": 734,
+    "phase_observation_calls": 49,
+    "short_path_enumerations": 3
+  },
+  "reference_and_protocol_unchanged": true,
+  "schema": "hepta.hcsn.qvi.conditional-cost.scientific-source-freeze.v1",
+  "scientific_input_frozen": true,
+  "scientific_limits": {
+    "no_aggregate_cpu_cgroup_claim": true,
+    "per_file_size_bytes": 67108864,
+    "per_process_address_space_bytes": 536870912,
+    "per_process_cpu_seconds": 120,
+    "whole_native_then_reference_wall_seconds": 120
+  },
+  "scientific_source_count": 5,
+  "scope": [
+    "Fixed single-cell b/v path; no law-feedback reoptimization or parameter gradient.",
+    "Captured binary64 matrix and general primal propagation are paired within declared finite rounding gates, not asserted bitwise linear.",
+    "Nominal Fraction/Decimal reference is separate from the original binary64 arithmetic.",
+    "Independent cost source/terminal/timing does not reinterpret legacy Risk or checkpoint semantics.",
+    "Original source must remain exact; author and final formatted identities must both be retained before science."
+  ],
+  "source_semantic_edits_after_author_freeze": 0
+}

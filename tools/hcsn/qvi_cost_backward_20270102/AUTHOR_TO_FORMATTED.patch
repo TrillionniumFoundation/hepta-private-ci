@@ -1,0 +1,558 @@
+--- author/tools/hcsn/qvi_cost_backward_20270102/cost.rs
++++ formatted/tools/hcsn/qvi_cost_backward_20270102/cost.rs
+@@ -3,7 +3,8 @@
+ //! parameter gradients or a Bellman optimum over law-dependent feedback.
+ #![forbid(unsafe_code)]
+ use crate::hcsn_qvi as q;
+-use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
+ 
+ pub const STATES: usize = q::ACTIVE + q::AGE + 1;
+ pub const ESCAPE: usize = STATES - 1;
+@@ -44,7 +45,10 @@
+     }
+ }
+ pub fn law_counters() -> (usize, usize) {
+-    (ATTEMPTS.load(Ordering::Relaxed), SUCCESSES.load(Ordering::Relaxed))
++    (
++        ATTEMPTS.load(Ordering::Relaxed),
++        SUCCESSES.load(Ordering::Relaxed),
++    )
+ }
+ pub fn dot(a: &Vector, b: &Vector) -> f64 {
+     a.iter().zip(b).map(|(x, y)| x * y).sum()
+@@ -58,9 +62,7 @@
+ }
+ fn state(boundary: f64, mass: &Vector) -> Result<q::State, Error> {
+     finite(mass)?;
+-    if mass.iter().any(|value| *value < 0.0)
+-        || (mass.iter().sum::<f64>() - 1.0).abs() > 1e-9
+-    {
++    if mass.iter().any(|value| *value < 0.0) || (mass.iter().sum::<f64>() - 1.0).abs() > 1e-9 {
+         return Err(Error::Probability);
+     }
+     let result = q::State {
+@@ -149,7 +151,11 @@
+             kernel.next_boundary = next.boundary[0];
+             kernel.columns[source] = column;
+             kernel.lower[source] = lower;
+-            kernel.escape_entry[source] = if source == ESCAPE { 0.0 } else { column[ESCAPE] };
++            kernel.escape_entry[source] = if source == ESCAPE {
++                0.0
++            } else {
++                column[ESCAPE]
++            };
+         }
+         Ok(kernel)
+     }
+@@ -171,7 +177,11 @@
+         let (next, lower_hit) = primal(self.boundary, self.velocity, mass)?;
+         let escape_entry = dot(&self.escape_entry, mass);
+         finite(&[lower_hit, escape_entry])?;
+-        Ok(Flow { mass: flatten(&next), lower_hit, escape_entry })
++        Ok(Flow {
++            mass: flatten(&next),
++            lower_hit,
++            escape_entry,
++        })
+     }
+     /// A value transpose, not a parameter or controller pullback.
+     pub fn continuation_values(&self, next: &Vector) -> Result<Vector, Error> {
+@@ -188,9 +198,10 @@
+         let continuation = self.continuation_values(next)?;
+         let result = std::array::from_fn(|source| {
+             cost.running_present[source]
+-                + beta * (continuation[source]
+-                    + self.lower[source] * cost.lower_hit_end
+-                    + self.escape_entry[source] * cost.escape_entry_end)
++                + beta
++                    * (continuation[source]
++                        + self.lower[source] * cost.lower_hit_end
++                        + self.escape_entry[source] * cost.escape_entry_end)
+         });
+         finite(&result)?;
+         Ok(result)
+@@ -212,7 +223,9 @@
+     pub fn new(boundary: f64, velocities: &[f64], scope: Scope) -> Result<Self, Error> {
+         match scope {
+             Scope::FrozenPath => {}
+-            Scope::FeedbackBellman | Scope::ParameterGradient => return Err(Error::UnsupportedScope),
++            Scope::FeedbackBellman | Scope::ParameterGradient => {
++                return Err(Error::UnsupportedScope)
++            }
+         }
+         if velocities.len() > MAX_COST_STEPS {
+             return Err(Error::Horizon);
+@@ -227,9 +240,17 @@
+             current = kernel.next_boundary();
+             kernels.push(kernel);
+         }
+-        Ok(Self { initial_boundary: boundary, kernels })
+-    }
+-    fn validate_costs(&self, costs: &[StepCost], terminal: &Vector, beta: f64) -> Result<(), Error> {
++        Ok(Self {
++            initial_boundary: boundary,
++            kernels,
++        })
++    }
++    fn validate_costs(
++        &self,
++        costs: &[StepCost],
++        terminal: &Vector,
++        beta: f64,
++    ) -> Result<(), Error> {
+         if costs.len() != self.kernels.len() {
+             return Err(Error::Length);
+         }
+@@ -242,7 +263,12 @@
+         }
+         Ok(())
+     }
+-    pub fn backward(&self, costs: &[StepCost], terminal: Vector, beta: f64) -> Result<Vec<Vector>, Error> {
++    pub fn backward(
++        &self,
++        costs: &[StepCost],
++        terminal: Vector,
++        beta: f64,
++    ) -> Result<Vec<Vector>, Error> {
+         self.validate_costs(costs, &terminal, beta)?;
+         let mut values = vec![[0.0; STATES]; self.kernels.len() + 1];
+         values[self.kernels.len()] = terminal;
+@@ -252,7 +278,11 @@
+         Ok(values)
+     }
+     pub fn forward_cost(
+-        &self, initial: Vector, costs: &[StepCost], terminal: &Vector, beta: f64,
++        &self,
++        initial: Vector,
++        costs: &[StepCost],
++        terminal: &Vector,
++        beta: f64,
+     ) -> Result<ForwardCost, Error> {
+         self.validate_costs(costs, terminal, beta)?;
+         state(self.initial_boundary, &initial)?;
+@@ -263,9 +293,11 @@
+         let mut total_escape_entries = 0.0;
+         for (kernel, cost) in self.kernels.iter().zip(costs) {
+             let flow = kernel.forward(&mass)?;
+-            value += discount * (dot(&mass, &cost.running_present)
+-                + beta * (flow.lower_hit * cost.lower_hit_end
+-                    + flow.escape_entry * cost.escape_entry_end));
++            value += discount
++                * (dot(&mass, &cost.running_present)
++                    + beta
++                        * (flow.lower_hit * cost.lower_hit_end
++                            + flow.escape_entry * cost.escape_entry_end));
+             total_lower_hits += flow.lower_hit;
+             total_escape_entries += flow.escape_entry;
+             discount *= beta;
+@@ -274,6 +306,11 @@
+         }
+         value += discount * dot(&mass, terminal);
+         finite(&[value])?;
+-        Ok(ForwardCost { value, final_mass: mass, total_lower_hits, total_escape_entries })
+-    }
+-}
++        Ok(ForwardCost {
++            value,
++            final_mass: mass,
++            total_lower_hits,
++            total_escape_entries,
++        })
++    }
++}
+--- author/tools/hcsn/qvi_cost_backward_20270102/qualification.rs
++++ formatted/tools/hcsn/qvi_cost_backward_20270102/qualification.rs
+@@ -1,13 +1,25 @@
+ //! Native finite qualification; no checkpoint, training or feedback solve.
++mod cost;
+ #[path = "../../../codex-rs/hepta-neuron/src/hcsn_qvi.rs"]
+ mod hcsn_qvi;
+-mod cost;
+-use cost::{ESCAPE, Error, FrozenPath, Kernel, Scope, STATES, StepCost, Vector, dot};
++use cost::dot;
++use cost::Error;
++use cost::FrozenPath;
++use cost::Kernel;
++use cost::Scope;
++use cost::StepCost;
++use cost::Vector;
++use cost::ESCAPE;
++use cost::STATES;
+ use std::fs::File;
+ use std::io::Write;
+ use std::path::Path;
+ 
+-struct Audit { file: File, checks: usize, failed: usize }
++struct Audit {
++    file: File,
++    checks: usize,
++    failed: usize,
++}
+ impl Audit {
+     fn check(&mut self, name: &str, passed: bool, value: f64) -> std::io::Result<()> {
+         self.checks += 1;
+@@ -16,7 +28,7 @@
+     }
+ }
+ fn close(a: f64, b: f64) -> bool {
+-    a.is_finite() && b.is_finite() && (a-b).abs() <= 2e-12 * (1.0+a.abs()+b.abs())
++    a.is_finite() && b.is_finite() && (a - b).abs() <= 2e-12 * (1.0 + a.abs() + b.abs())
+ }
+ fn basis(index: usize) -> Vector {
+     let mut result = [0.0; STATES];
+@@ -31,14 +43,18 @@
+     result
+ }
+ fn prices(steps: usize) -> Vec<StepCost> {
+-    (0..steps).map(|n| StepCost {
+-        running_present: std::array::from_fn(|i| ((i%7) as f64-3.0)*(n+1) as f64/64.0),
+-        lower_hit_end: (n+2) as f64/8.0,
+-        escape_entry_end: -((n+1) as f64)/16.0,
+-    }).collect()
++    (0..steps)
++        .map(|n| StepCost {
++            running_present: std::array::from_fn(|i| {
++                ((i % 7) as f64 - 3.0) * (n + 1) as f64 / 64.0
++            }),
++            lower_hit_end: (n + 2) as f64 / 8.0,
++            escape_entry_end: -((n + 1) as f64) / 16.0,
++        })
++        .collect()
+ }
+ fn terminal() -> Vector {
+-    std::array::from_fn(|i| ((i*3%11) as f64-5.0)/16.0)
++    std::array::from_fn(|i| ((i * 3 % 11) as f64 - 5.0) / 16.0)
+ }
+ fn vectors(file: &mut File, name: &str, kind: &str, values: &Vector) -> std::io::Result<()> {
+     for (index, value) in values.iter().enumerate() {
+@@ -57,8 +73,10 @@
+                 if current[count][source] {
+                     for target in 0..STATES {
+                         if kernel.columns()[source][target] > 0.0 {
+-                            let new_count = count+usize::from(source == 0 && target == 47);
+-                            if new_count >= 10 { panic!("event-counter support exceeded"); }
++                            let new_count = count + usize::from(source == 0 && target == 47);
++                            if new_count >= 10 {
++                                panic!("event-counter support exceeded");
++                            }
+                             next[new_count][target] = true;
+                         }
+                     }
+@@ -70,57 +88,106 @@
+             first = n;
+         }
+     }
+-    let maximum = current.iter().rposition(|row| row.iter().any(|v| *v)).unwrap_or(0);
++    let maximum = current
++        .iter()
++        .rposition(|row| row.iter().any(|v| *v))
++        .unwrap_or(0);
+     (first, maximum)
+ }
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    let argument = std::env::args().nth(1).ok_or("new output directory required")?;
++    let argument = std::env::args()
++        .nth(1)
++        .ok_or("new output directory required")?;
+     let root = Path::new(&argument);
+     std::fs::create_dir(root)?;
+-    let mut audit = Audit { file: File::create_new(root.join("checks.csv"))?, checks: 0, failed: 0 };
++    let mut audit = Audit {
++        file: File::create_new(root.join("checks.csv"))?,
++        checks: 0,
++        failed: 0,
++    };
+     writeln!(audit.file, "check,passed,value")?;
+     let mut columns = File::create_new(root.join("columns.csv"))?;
+-    writeln!(columns, "case,source,target,probability,lower_mark,escape_mark")?;
++    writeln!(
++        columns,
++        "case,source,target,probability,lower_mark,escape_mark"
++    )?;
+     let mut scalar = File::create_new(root.join("scalars.csv"))?;
+     writeln!(scalar, "case,value")?;
+     let mut values = File::create_new(root.join("vectors.csv"))?;
+     writeln!(values, "case,kind,index,value")?;
+     let mut cost_rows = File::create_new(root.join("costs.csv"))?;
+-    writeln!(cost_rows, "case,steps,forward,backward,lower_hits,escape_entries")?;
++    writeln!(
++        cost_rows,
++        "case,steps,forward,backward,lower_hits,escape_entries"
++    )?;
+     let matrix_cases = [
+-        ("center", -0.25, 0.0), ("speed_plus", -0.40, 0.6),
+-        ("speed_minus", -0.06, -0.6), ("lower", -0.45, 0.0),
+-        ("upper", -0.05, 0.0), ("b3_knot", -0.225, 0.0),
++        ("center", -0.25, 0.0),
++        ("speed_plus", -0.40, 0.6),
++        ("speed_minus", -0.06, -0.6),
++        ("lower", -0.45, 0.0),
++        ("upper", -0.05, 0.0),
++        ("b3_knot", -0.225, 0.0),
+         ("new_frame", -0.23, 0.4),
+     ];
+     for (name, boundary, velocity) in matrix_cases {
+         let kernel = Kernel::new(boundary, velocity)?;
+         for source in 0..STATES {
+             let forward = kernel.forward(&basis(source))?;
+-            audit.check(&format!("{name}_basis_{source}"), forward.mass == kernel.columns()[source], 0.0)?;
++            audit.check(
++                &format!("{name}_basis_{source}"),
++                forward.mass == kernel.columns()[source],
++                0.0,
++            )?;
+             for target in 0..STATES {
+-                writeln!(columns, "{name},{source},{target},{:.17e},{:.17e},{:.17e}",
+-                    forward.mass[target], kernel.lower_marks()[source], kernel.escape_marks()[source])?;
++                writeln!(
++                    columns,
++                    "{name},{source},{target},{:.17e},{:.17e},{:.17e}",
++                    forward.mass[target],
++                    kernel.lower_marks()[source],
++                    kernel.escape_marks()[source]
++                )?;
+             }
+         }
+         for target in 0..STATES {
+             let transpose = kernel.continuation_values(&basis(target))?;
+-            audit.check(&format!("{name}_transpose_{target}"),
+-                (0..STATES).all(|source| transpose[source] == kernel.columns()[source][target]), 0.0)?;
+-        }
+-        let payoff = std::array::from_fn(|i| if i%2 == 0 { (i+1) as f64/32.0 } else { -((i+1) as f64)/32.0 });
++            audit.check(
++                &format!("{name}_transpose_{target}"),
++                (0..STATES).all(|source| transpose[source] == kernel.columns()[source][target]),
++                0.0,
++            )?;
++        }
++        let payoff = std::array::from_fn(|i| {
++            if i % 2 == 0 {
++                (i + 1) as f64 / 32.0
++            } else {
++                -((i + 1) as f64) / 32.0
++            }
++        });
+         let forward = kernel.forward(&mixed())?;
+         let lhs = dot(&forward.mass, &payoff);
+         let rhs = dot(&mixed(), &kernel.continuation_values(&payoff)?);
+-        audit.check(&format!("{name}_mixed_dual"), close(lhs, rhs), lhs-rhs)?;
+-        let minimum_reset = kernel.columns()[40].iter().position(|p| *p > 0.0).ok_or("empty reset")?;
+-        audit.check(&format!("{name}_reset_corridor"), minimum_reset >= 3, minimum_reset as f64)?;
++        audit.check(&format!("{name}_mixed_dual"), close(lhs, rhs), lhs - rhs)?;
++        let minimum_reset = kernel.columns()[40]
++            .iter()
++            .position(|p| *p > 0.0)
++            .ok_or("empty reset")?;
++        audit.check(
++            &format!("{name}_reset_corridor"),
++            minimum_reset >= 3,
++            minimum_reset as f64,
++        )?;
+     }
+     let cases = [
+         ("a0_short", -0.25, vec![0.0; 4], 0.75, basis(0)),
+         ("q0_short", -0.25, vec![0.0; 4], 0.75, basis(40)),
+         ("mixed_short", -0.25, vec![0.0; 4], 0.75, mixed()),
+-        ("moving_mix", -0.25, vec![0.2,-0.2,0.4,-0.4,0.2,-0.2,0.4,-0.4], 0.75, mixed()),
++        (
++            "moving_mix",
++            -0.25,
++            vec![0.2, -0.2, 0.4, -0.4, 0.2, -0.2, 0.4, -0.4],
++            0.75,
++            mixed(),
++        ),
+         ("hit_release", -0.05, vec![0.0; 13], 0.75, basis(0)),
+         ("long80", -0.05, vec![0.0; 80], 1.0, basis(0)),
+         ("terminal_only", -0.25, vec![], 1.0, mixed()),
+@@ -131,15 +198,29 @@
+         let backward = path.backward(&fees, terminal(), beta)?;
+         let forward = path.forward_cost(initial, &fees, &terminal(), beta)?;
+         let value = dot(&initial, &backward[0]);
+-        audit.check(&format!("{name}_cost_pairing"), close(forward.value, value), forward.value-value)?;
++        audit.check(
++            &format!("{name}_cost_pairing"),
++            close(forward.value, value),
++            forward.value - value,
++        )?;
+         let mass: f64 = forward.final_mass.iter().sum();
+         audit.check(&format!("{name}_mass"), close(mass, 1.0), mass)?;
+-        writeln!(cost_rows, "{name},{},{:.17e},{value:.17e},{:.17e},{:.17e}",
+-            velocities.len(), forward.value, forward.total_lower_hits, forward.total_escape_entries)?;
++        writeln!(
++            cost_rows,
++            "{name},{},{:.17e},{value:.17e},{:.17e},{:.17e}",
++            velocities.len(),
++            forward.value,
++            forward.total_lower_hits,
++            forward.total_escape_entries
++        )?;
+         vectors(&mut values, name, "u0", &backward[0])?;
+         vectors(&mut values, name, "final_mass", &forward.final_mass)?;
+         if name == "long80" {
+-            audit.check("long80_expected_count_bound", forward.total_lower_hits <= 7.0, forward.total_lower_hits)?;
++            audit.check(
++                "long80_expected_count_bound",
++                forward.total_lower_hits <= 7.0,
++                forward.total_lower_hits,
++            )?;
+         }
+     }
+     let boundary = -0.25;
+@@ -150,21 +231,33 @@
+         let state = hcsn_qvi::State {
+             boundary: [boundary; hcsn_qvi::CELLS],
+             active: [std::array::from_fn(|j| mass[j]); hcsn_qvi::CELLS],
+-            age: [std::array::from_fn(|j| mass[40+j]); hcsn_qvi::CELLS],
++            age: [std::array::from_fn(|j| mass[40 + j]); hcsn_qvi::CELLS],
+             escape: [mass[48]; hcsn_qvi::CELLS],
+         };
+         hcsn_qvi::phase_observations(&state, 0).expect("valid legacy basis")[1]
+     });
+     let kernel = Kernel::new(boundary, 0.0)?;
+-    let beta = (-hcsn_qvi::R*hcsn_qvi::DT).exp();
++    let beta = (-hcsn_qvi::R * hcsn_qvi::DT).exp();
+     let matched = kernel.backward(&StepCost::zero(), &legacy_risk, beta)?[40];
+-    let residual = legacy_risk[40]-matched;
++    let residual = legacy_risk[40] - matched;
+     audit.check("q0_legacy_not_cost_value", residual > 0.0, residual)?;
+-    writeln!(scalar, "q0_legacy,{:.17e}\nq0_matched,{matched:.17e}\nq0_residual,{residual:.17e}", legacy_risk[40])?;
++    writeln!(
++        scalar,
++        "q0_legacy,{:.17e}\nq0_matched,{matched:.17e}\nq0_residual,{residual:.17e}",
++        legacy_risk[40]
++    )?;
+     let top = kernel.forward(&basis(39))?;
+     let escape_value = kernel.backward(&StepCost::zero(), &basis(ESCAPE), 1.0)?[39];
+-    audit.check("upper_escape_5_over_16", close(top.mass[ESCAPE], 5.0/16.0), top.mass[ESCAPE])?;
+-    audit.check("escape_terminal_pair", close(escape_value, top.mass[ESCAPE]), escape_value)?;
++    audit.check(
++        "upper_escape_5_over_16",
++        close(top.mass[ESCAPE], 5.0 / 16.0),
++        top.mass[ESCAPE],
++    )?;
++    audit.check(
++        "escape_terminal_pair",
++        close(escape_value, top.mass[ESCAPE]),
++        escape_value,
++    )?;
+     writeln!(scalar, "escape_one_step,{escape_value:.17e}")?;
+     let fastest = Kernel::new(-0.05, 0.0)?;
+     let (after_hit, _) = reachable(&fastest, basis(47).map(|v| v > 0.0), 20);
+@@ -177,35 +270,96 @@
+     writeln!(scalar, "fifo_repeat,{after_hit}\nfirst_active,{first_active}\nfirst_reset,{first_reset}\nmax_events80,{maximum}")?;
+     let before = cost::law_counters();
+     for scope in [Scope::FeedbackBellman, Scope::ParameterGradient] {
+-        audit.check(&format!("reject_{scope:?}"),
+-            matches!(FrozenPath::new(-0.25, &[0.0], scope), Err(Error::UnsupportedScope)), 0.0)?;
+-    }
+-    audit.check("scope_reject_before_law", before == cost::law_counters(), 0.0)?;
+-    audit.check("reject_horizon",
+-        matches!(FrozenPath::new(-0.25, &[0.0; cost::MAX_COST_STEPS+1], Scope::FrozenPath), Err(Error::Horizon)), 0.0)?;
++        audit.check(
++            &format!("reject_{scope:?}"),
++            matches!(
++                FrozenPath::new(-0.25, &[0.0], scope),
++                Err(Error::UnsupportedScope)
++            ),
++            0.0,
++        )?;
++    }
++    audit.check(
++        "scope_reject_before_law",
++        before == cost::law_counters(),
++        0.0,
++    )?;
++    audit.check(
++        "reject_horizon",
++        matches!(
++            FrozenPath::new(-0.25, &[0.0; cost::MAX_COST_STEPS + 1], Scope::FrozenPath),
++            Err(Error::Horizon)
++        ),
++        0.0,
++    )?;
+     let path = FrozenPath::new(-0.25, &[0.0], Scope::FrozenPath)?;
+-    audit.check("reject_cost_length", matches!(path.backward(&[], terminal(), 1.0), Err(Error::Length)), 0.0)?;
+-    audit.check("reject_discount", matches!(path.backward(&[StepCost::zero()], terminal(), 0.0), Err(Error::Discount)), 0.0)?;
++    audit.check(
++        "reject_cost_length",
++        matches!(path.backward(&[], terminal(), 1.0), Err(Error::Length)),
++        0.0,
++    )?;
++    audit.check(
++        "reject_discount",
++        matches!(
++            path.backward(&[StepCost::zero()], terminal(), 0.0),
++            Err(Error::Discount)
++        ),
++        0.0,
++    )?;
+     let mut bad_terminal = terminal();
+     bad_terminal[0] = f64::NAN;
+-    audit.check("reject_nonfinite_terminal",
+-        matches!(path.backward(&[StepCost::zero()], bad_terminal, 1.0), Err(Error::Nonfinite)), 0.0)?;
++    audit.check(
++        "reject_nonfinite_terminal",
++        matches!(
++            path.backward(&[StepCost::zero()], bad_terminal, 1.0),
++            Err(Error::Nonfinite)
++        ),
++        0.0,
++    )?;
+     let mut bad_price = StepCost::zero();
+     bad_price.escape_entry_end = f64::INFINITY;
+-    audit.check("reject_nonfinite_fee",
+-        matches!(path.backward(&[bad_price], terminal(), 1.0), Err(Error::Nonfinite)), 0.0)?;
++    audit.check(
++        "reject_nonfinite_fee",
++        matches!(
++            path.backward(&[bad_price], terminal(), 1.0),
++            Err(Error::Nonfinite)
++        ),
++        0.0,
++    )?;
+     let mut negative = basis(0);
+     negative[1] = -1e-15;
+-    audit.check("reject_negative_mass", matches!(kernel.forward(&negative), Err(Error::Probability)), 0.0)?;
+-    audit.check("reject_mass_total", matches!(kernel.forward(&[0.0; STATES]), Err(Error::Probability)), 0.0)?;
+-    audit.check("reject_velocity",
+-        matches!(Kernel::new(-0.25, 0.7), Err(Error::Primal(hcsn_qvi::Error::InvalidVelocity))), 0.0)?;
+-    audit.check("reject_boundary_path",
+-        matches!(Kernel::new(-0.05, 0.6), Err(Error::Primal(hcsn_qvi::Error::InvalidBoundary))), 0.0)?;
++    audit.check(
++        "reject_negative_mass",
++        matches!(kernel.forward(&negative), Err(Error::Probability)),
++        0.0,
++    )?;
++    audit.check(
++        "reject_mass_total",
++        matches!(kernel.forward(&[0.0; STATES]), Err(Error::Probability)),
++        0.0,
++    )?;
++    audit.check(
++        "reject_velocity",
++        matches!(
++            Kernel::new(-0.25, 0.7),
++            Err(Error::Primal(hcsn_qvi::Error::InvalidVelocity))
++        ),
++        0.0,
++    )?;
++    audit.check(
++        "reject_boundary_path",
++        matches!(
++            Kernel::new(-0.05, 0.6),
++            Err(Error::Primal(hcsn_qvi::Error::InvalidBoundary))
++        ),
++        0.0,
++    )?;
+     let (attempts, successes) = cost::law_counters();
+     let mut summary = File::create_new(root.join("NATIVE_SUMMARY.json"))?;
+     writeln!(summary, "{{\"schema\":\"qvi_cost_native_v1\",\"scope\":\"{}\",\"primal_blob\":\"{}\",\"checks\":{},\"failed\":{},\"law_attempts\":{attempts},\"law_successes\":{successes},\"cell_updates\":{},\"phase_observation_calls\":{phase_observation_calls},\"new_training\":0,\"parameter_gradients\":0,\"feedback_bellman_solves\":0}}",
+         cost::VALUE_SCOPE, cost::PRIMAL_BLOB, audit.checks, audit.failed, successes*hcsn_qvi::CELLS)?;
+-    if audit.failed != 0 { return Err("native checks failed; retain every output".into()); }
++    if audit.failed != 0 {
++        return Err("native checks failed; retain every output".into());
++    }
+     Ok(())
+ }
