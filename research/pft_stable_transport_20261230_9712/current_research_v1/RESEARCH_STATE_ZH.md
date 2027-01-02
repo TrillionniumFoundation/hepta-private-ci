@@ -2,6 +2,22 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
+## 最新推进：非线性保护编辑、完整有限前沿与运行恢复
+
+已完成并复核[非线性受保护边界编辑证明](../nonlinear_protected_boundary_edit_v1/NONLINEAR_PROTECTED_BOUNDARY_EDIT_V1R1_ZH.md)与[有界算法契约](../nonlinear_protected_boundary_edit_v1/ALGORITHM_CONTRACT_V1_ZH.md)。固定父模型和可编辑参数坐标，令保护映射为 G、目标映射为 F，A=DG、B=DF、P 为 ker A 的正交投影。线性化任务 Av=0、Bv=r 可解当且仅当 r∈range(BP)，最小范数步为 (BP)†r；这给行为约束的候选参数，不识别未知历史权重。
+
+真正的非线性误差已有显式界：保护泄漏≤LG||v||²/2、目标残差≤LF||v||²/2。完整保护正则且 aL||v||≤1/4 时，法向修正球的自映射常数为25/32、收缩率≤5/16；理想不动点精确保留G。有限迭代、存储、量化及原生误差须另加，不能把单点 Jacobian 零空间当作真实输出精确保留。统一右逆、曲率和留域条件下，联合Newton及投影—法向方法都有二次残差递推；没有取得新模型的这些常数或运行该算法。
+
+这也明确了 PFT/FBSDE 的边界：对已知系数求状态与从端点识别未知系数是不同逆问题。若已有父模型、指定可编辑类、额外观测及可验证局部条件，可以做受保护行为编辑；仅知道初始input与最终output仍不能一般唯一恢复原大模型parameter field。Jacobian与投影的构造可能使用反向自动微分，闭式末步不等于整套无BP或高效。
+
+私有有限研究继续保留正负结果：精确Q绑定已核全60984别名；扩大的64项可选目录完成唯一实际前沿。最小最佳代表为k=1，k=1至13在固定Q分布下同最优值，k≥14均低于当前300。最佳绝对J约−0.05798103554920294，相对当前300约增加0.00001015625，绝对净效用仍负。[完整实际与语义审阅](https://github.com/TrillionniumFoundation/hepta-papers/commit/4da445b67ad23d0d4c2bf74e7d9b689a6c81b6c1)。固定策略/轨迹下，另以精确有理数余项界证明从Q净值改用RN64(r−C)后该代表的增益仍严格为正，原有界证明没有把整个最优平台等同为机器算术平台。[舍入界与HIA源](https://github.com/TrillionniumFoundation/hepta-papers/commit/919ce841e85b45ce90238f0886b00c2de8aa2169)。这不是新Actor执行或大模型训练加速。
+
+固定共享线性层的全保护/目标可实现性也已有必要充分条件和最小范数代表：对U H=0、U K=R，P=proj ker Hᵀ、Z=P K，需要R=R Z†Z；自由rank-r因子类另需rankR≤r。实际hidden矩阵与秩仍未取得，不能把有限表oracle策略直接说成同一个共享头已经实现。[证明与原件](https://github.com/TrillionniumFoundation/hepta-papers/commit/18ac0a57fb52e3a897788092ebcdc4a92d0ad624)。
+
+当前实际执行状态单列：原allSAFE Colab请求仍unknown，已取得阶段链的574项保存记录检查，固定原调用在24次PUT后因archive readback OSError离开，未到科学wrapper；原因尚无errno/traceback，不能自动重放。HIA新的33例冻结资格只尝试第一artifact，因选中部署的解释器文件缺失而worker未启动，0 context、0 VM/native、0 adoption；不影响早先独立版本的实际通过事实。原安装脚本与payload的精确来源已恢复，但尚未完成部署恢复。
+
+正常Colab观察路径的判断已更正：真实registered view已经选择CPU600协议，先前额外selector候选对该view不兼容，已停止部署。六项实际mock测试的通过保留且只适用于其mock范围。正常原stage-inspect已尝试，H wrapper为launch_unknown；随后原status/read通道报告SSH owner停止，健康挑战通过不代表进程通道可用。没有替换owner、改ledger或更换原科学请求。[完整更正、实际测试及恢复状态](https://github.com/TrillionniumFoundation/hepta-papers/commit/c5deff1f0822f9d9f9860142cf0053f67b2bd753)。
+
 ## 新完成：真实 held152、完整原件及摘要缺陷定位
 
 唯一 R3 运行 [53230001514](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53230001514) 已完成 152 次真实模型 forward、2032 个 token positions、88 个原生路由、64 个同进程父反事实和 155 个持久 RPC outcomes。12 个 teacher 达到原完整词表 margin 门，64 个保护输入的全部 50304 logits 与父模型原字节相同，四条序列依据逐次实际 argmax 到达 EOS；最终 seal.done 绑定已知退出与完整流。[完整实际报告](../runtime_weight_held_live152_actions_actual_v3/ACTUAL_RESULT_V3_ZH.md)。
@@ -28,7 +44,7 @@
 
 当前300之后的93项缺口已分为16项既有路由锁定、29项实际输入保护冲突、48项旧逐别名非负充分门排除。新有号联合补偿方案以当前300为基线，保留原SAFE/保护和路由优先级，使用候选占用与风险阈值重优化slack；旧205的B和Γ不作为新增益。追加48的V2完整结构筛查已唯一执行完成：12输入8437754 B、全57635物理状态/60984别名、60607保护、original SAFE和旧300优先级通过，计划动作表58171 B，计划覆盖332/377。完整child CPU0.964217秒，658684项join检查；无模型、native、lookup或PMF调用。332仍是计划策略覆盖，未成为实际新head或收益验收。固定128世界新PMF已完整完成，追加48整包降低净效用：少调用没有抵过平均收益下降与风险增加，完整负结果及前一次报告字段缺失的失败均已保全于[私有d89f5f85提交](https://github.com/TrillionniumFoundation/hepta-papers/commit/d89f5f85718008a832f0f7495e94e2897232ab26)。随后对这48条的全部子集做精确目录求解：26世界110局部PMF、260个损失阈值、469300次DP转移和49次独立tail回验完成，458件科学原件完整。k=0至4的最优J等于当前300；k=5至48的最优J均严格更低。目录内没有严格增益，最大非降k=4，所有绝对J仍为负。该结论是固定目录的完整最优性结果，不推广到其它动作或输入表示；源码、证明与唯一入口已发布[私有d7af60b2](https://github.com/TrillionniumFoundation/hepta-papers/commit/d7af60b20f6077ffe375cb311d2a1b705b39da34)。完整child CPU9.376477秒、wall9.510155827秒，Root外层wall11.580869272秒；计时范围分开保留，没有新Actor或原生部署。完整实际原件与独立审阅已发布[私有a2602ff0](https://github.com/TrillionniumFoundation/hepta-papers/commit/a2602ff084db5b7fbecb4a017f6b3427d75339cb)。
 
-原费用图的逐边字节和精确费用记忆条件也已完成：128 个世界、60984 个别名的原边闭合、单调费用、完整链接和原生舍入字已核验；完整 child CPU20.583084 秒，完整808成员包与实测误差推论见[私有2834cbee](https://github.com/TrillionniumFoundation/hepta-papers/commit/2834cbee2f19b9cfb183b74e28a49d8f2e250379)。这是后续精确控制的输入条件，不是新模型训练。当前并行推进全60984行Q记忆绑定、包含16项旧路由替换的64位前沿，以及全SAFE动作域共同风险阈值求解。64位V1静态审阅发现旧392B键摘要绑定错列，已禁止派发并进入独立R1修订；未执行的源码不计作结果。
+原费用图的逐边字节和精确费用记忆条件也已完成：128 个世界、60984 个别名的原边闭合、单调费用、完整链接和原生舍入字已核验；完整 child CPU20.583084 秒，完整808成员包与实测误差推论见[私有2834cbee](https://github.com/TrillionniumFoundation/hepta-papers/commit/2834cbee2f19b9cfb183b74e28a49d8f2e250379)。这是后续精确控制的输入条件，不是新模型训练。全60984行精确Q绑定与64位可选目录的R1实际前沿现已完成，结果见本页最新推进；原V1错列的静态失败保留。全SAFE动作域共同风险阈值源码已冻结，原Colab请求在上传读回阶段离开，尚无科学结果，不将准备代码或保存记录审阅计作全SAFE求解完成。
 
 ## 新完成：逐条到达请求的持久原生helper
 
@@ -81,9 +97,9 @@ Actions V1 在 HIA 安装 roster 对资源文件的检查处失败，0 模型/EL
 | 原目标 | 当前可支持结论 | 尚需完成的义务 |
 |---|---|---|
 | 从输入输出反推未知历史权重 | FBSDE解的唯一性不推出系数场可识别性；已有明确非唯一反例 | 额外观测、结构与选择原则须先固定，不能把缺失信息当待优化参数 |
-| 求满足指定行为的参数场 | 固定父body、结构约束和有限状态下，已有闭式rank-one、共享key约束及有限自回归实现推导 | 跨分布与大模型规模、真正新鲜整轨迹验证 |
+| 求满足指定行为的参数场 | 固定父body的线性精确条件、有限自回归推导，以及非线性投影/法向修正的局部充分定理已完成 | 实际曲率/右逆/留域验证、跨分布与大模型规模、真正新鲜整轨迹 |
 | 存储后的真实模型编辑 | Native176当前12Cell完整词表与递归效果通过 | 原生算术图的全域形式证明；历史逐位漂移保持失败 |
-| HIA可用性 | indexed13、Variable24、Indexed152联合运行和已保存88查询的逐条/批量原生对照通过 | 生产调用、全输入机器语义、多平台资格及真实body接入后的端到端成本比较 |
+| HIA可用性 | 既有indexed13、Variable24、Indexed152及88查询对照通过；新33例未运行，选中部署文件缺失 | 先恢复原运行环境；另需生产调用、全输入机器语义、多平台资格及真实body端到端成本比较 |
 | 完整F32输出持久保存 | F32 raw sidecar V2原锁offline构建、12父控制和4个受控SIGKILL恢复通过 | 真正checkpoint/lease/驻留tensor生产闭环、断电情形 |
 | Runtime接口 | 原接口控制、Indexed152与held152真实模型后端、持久Session及76参数恢复通过；held152摘要缺陷由原wire/done记录独立审定 | 外部checkpoint/lease、崩溃恢复与多运营商闭环；summary副本修复尚为SOURCE_ONLY |
 | 去中心化权重编辑 | 本地四分块精确合并通过；四台同一用户主机的保存分布精确归约已核验 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
@@ -113,6 +129,6 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 私有原始数据、动作/收益记录及相关Cell推导仅在[hepta-papers的研究分支](https://github.com/TrillionniumFoundation/hepta-papers/tree/journal/jmlr/research/ndu_net_utility_repair_971240_v1)保全，不复制到公开仓库。固定射线头的实际零增益、可观察单Cell诊断与后续完整Actor验收按独立版本记录，条件证明不代替实际新策略净效用。
 
-私有207路由候选及其独立原件审阅已经完成，296/300联合候选已完成真实Actor和完整新分布验收；剩余目标仍须区分保护冲突、既有路由锁定与旧逐alias非负充分门。新索引已完成保存观察等价，补偿编辑与持久模型接线继续执行各自新资格，不修改或重跑原合格三臂来替换历史成本。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper R2已完成唯一真实88请求及完整保全，首轮发送前截止失败仍保留；真实held body接线已完成有限fixture验收，独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链已用于HIA资格。最新正常hepta-compute evaluate在ROG以原job 1a2d4306b9d-5600-3799结束，完整exit0及两流EOF已读回：三个Colab账户报告authenticated/ready=true、runtime count0和无allocation blocker，但allocation_guarantee=false；三个Kaggle候选仍401且authenticated/ready=false，remote_effect_unknown原样保留。此次仅检查就绪状态，尚无新Colab科学任务分配；正在准备正常执行链路。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
+私有207路由候选及其独立原件审阅已经完成，296/300联合候选已完成真实Actor和完整新分布验收；剩余目标仍须区分保护冲突、既有路由锁定与旧逐alias非负充分门。新索引已完成保存观察等价，补偿编辑与持久模型接线继续执行各自新资格，不修改或重跑原合格三臂来替换历史成本。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper R2已完成唯一真实88请求及完整保全，首轮发送前截止失败仍保留；真实held body接线已完成有限fixture验收，独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链曾用于HIA资格。此前正常compute就绪检查中三个Colab账户为ready、三个Kaggle候选仍401；随后原Colab科学请求已真实进入正常分配/上传链，但archive readback失败，科学run保持unknown，尚无结果。正常stage-inspect的源接口已核定并尝试；目前H进程/文件通道与owner状态阻塞恢复，未更换原身份或直接SDK重放。新的HIA33例也因部署缺失而未进入worker。完整失败与当前恢复证据见本页最新推进；此前提交前所有权拒绝和旧UNKNOWN均保留。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
