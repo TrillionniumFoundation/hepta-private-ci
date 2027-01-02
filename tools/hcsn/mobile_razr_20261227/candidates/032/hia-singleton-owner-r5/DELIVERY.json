@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.hia.owner.r5.delivery.v3",
+  "status": "source_candidate_ready_for_real_dependency_host_build",
+  "source_tree": "0ca34038ddc12929b899a532dae0b26ad5afb726",
+  "source_manifest_sha256": "c20b1ce1958bf2e0901711200bd649911384f36089a1dfb01768a439e84d7e87",
+  "source_archive": {
+    "filename": "hepta-hia-r5-singleton-source-r3.tar.xz",
+    "bytes": 19312,
+    "sha256": "5c4974f00b259a3f75e0add8d29f27c763564fd49b876e35758447d98fdb63b6",
+    "git_blob": "dcad6d65ba76d211f07a0df5fdaa14709fab1f19"
+  },
+  "independent_review_tree": "e2c3bd54a413e3289f22c9e25ccf99efef563812",
+  "independent_java8_marker_evidence_tree": "bea350519fd9563e7cf47a5e2ee10593ae92b228",
+  "unchanged_host_tools_evidence_tree": "fd061074e9e9b6403e22ecd862d788fabbbae6f4",
+  "local_redundant_cleanup_tree": "006bf1347351652f8260a29f50229690408aa57f",
+  "actual032_adapter_compiled": false,
+  "actual_main_activity_patched": false,
+  "android_execution": false,
+  "apk_built": false,
+  "phone_calls": 0,
+  "git_ref_updates": 0,
+  "host_entry": "build_hia_manual_owner_r5.py",
+  "host_argv_from_materialized_source_directory": [
+    "python3",
+    "-B",
+    "build_hia_manual_owner_r5.py",
+    "--baseline-jar",
+    "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar",
+    "--android-jar",
+    "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+    "--java",
+    "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+    "--manifest-sha256",
+    "c20b1ce1958bf2e0901711200bd649911384f36089a1dfb01768a439e84d7e87",
+    "--out",
+    "/home/qq/hepta-hia-singleton-r5-r3-host-build-r1"
+  ],
+  "output_identity_requirement": "The suggested output directory must not exist; if occupied, choose a different new execution identity and retain the prior one. Output and source must be disjoint.",
+  "host_jdk_historical_refs": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "bytes": 16320,
+      "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/lib/ct.sym",
+      "bytes": 8301486,
+      "sha256": "13f5f941be19378cb22569fed3c472e71d4761ccf08bfeaecb713d9f5759c50e"
+    }
+  ],
+  "jdk_ref_scope": "Historical actual032 retained-dependencies; parent must confirm current host availability. Cloud JDK missing release-8 support is separately retained in independent review and does not substitute for a real host build.",
+  "known_source_blockers_resolved": [
+    "two Java 8 synthetic constructor markers included in exact expected eleven-class closure",
+    "parsed current request and prepared intent budgets equal original UI budget at preparation and handoff"
+  ],
+  "original_r4_source_bytes_preserved": true,
+  "required_actual_host_evidence": [
+    "product adapter compile against pinned real JAR and SDK",
+    "eleven-class closure and Java 8 major versions",
+    "independent exact original MainActivity method and metadata audit",
+    "unchanged original JAR entry bytes besides MainActivity",
+    "new MainActivity and all eleven added classes ASM dataflow",
+    "complete RESULT and raw command outputs"
+  ],
+  "does_not_claim": [
+    "arbitrary HIA understanding",
+    "Android APK execution",
+    "RSI foundation training",
+    "GPU or NPU inference",
+    "app workflow success",
+    "background display isolation"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.hia-r5.independent-source-review.v1",
+  "reviewed_tree": "68fb6a81c1f6d4828e001c89804b6db4b518dec1",
+  "source_manifest_sha256": "e02a3e3e69d50a6fa20c0f217b8450e5af18bb8e844c06365d99883386b8c514",
+  "manifest_verified_file_count": 12,
+  "source_tree_file_count": 13,
+  "scope": "Read-only source review plus unmodified product-subset compiler closure observation; no phone, no ref, no scalar execution, no stubs.",
+  "findings": [
+    {
+      "id": "HIA-R5-CLOSURE-01",
+      "severity": "build-blocker",
+      "file": "build_hia_manual_owner_r5.py",
+      "symbol": "ADDED / compiled product class closure differs",
+      "finding": "Exact set of nine allowed classes omits Java-8-target synthetic constructor marker classes.",
+      "observed": "Three unmodified product sources emitted six classes, including HiaScalarInterpreter$1.class.",
+      "mechanism": "Result has a private constructor invoked by its enclosing class; target 8 emits a synthetic access constructor taking the marker class.",
+      "second_marker": "HiaRuntimeTaskAdmission.Prepared uses the same private-constructor pattern; HiaRuntimeTaskAdmission$1 is predicted, not observed without real product dependencies.",
+      "fix": "Keep original r4 sources unchanged, include both exact marker names, and confirm all eleven outputs in the real pinned-dependency build.",
+      "exact_r5_host_build_passed": false
+    }
+  ],
+  "local_compiler": "javac 21.0.13.1",
+  "failed_exact_release8_probe": {
+    "directory": "hia-r5-independent-class-closure-r1",
+    "returncode": 2,
+    "error": "release version 8 not supported"
+  },
+  "bounded_target8_observation": {
+    "directory": "hia-r5-independent-class-closure-r2",
+    "returncode": 0,
+    "changed_flags": "-source 8 -target 8 -Xlint:all,-options (local --release 8 unsupported)",
+    "scalar_programs_executed": 0,
+    "observed_classes": 6
+  },
+  "qualifier_limits": [
+    "No actual032 MainActivity.class was available locally for independent transformation.",
+    "Historical actual027 javap and inherited reference Java inform ordering only, not exact032 validation.",
+    "No actual032 adapter build, Android/D8 run, APK/signing/install or device operation was performed."
+  ],
+  "dataflow_review": {
+    "fixed_core_bytes": 495,
+    "fixed_argument": "0",
+    "single_original_request": true,
+    "result_is_request_index": true,
+    "owner_permission_attempt_creation_in_bridge": false,
+    "uses_original_session_start": true
+  },
+  "host_builder_review": {
+    "subprocess_tools": [
+      "provided Java executable (javac module, ASM transformer, ASM analyzer)",
+      "current Python executable (independent method audit)"
+    ],
+    "phone_or_adb_calls_found": false,
+    "apk_or_signing_operations_found": false,
+    "host_output_only": true
+  },
+  "file_integrity": [
+    {
+      "path": "hia-r5-independent-class-closure-r1/RESULT.json",
+      "bytes": 1121,
+      "sha256": "b1f7152f96e934d36c6b858c8f598e091c56817933dc745c1c6e8ddaa99e04dc",
+      "git_blob_sha1": "ac7beaa380d02642e17613f36af6ad8ebbdbde39"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r1/stderr",
+      "bytes": 119,
+      "sha256": "8170fa29d743b759ed08aa256ec3def67c7f2916b32e6eecd7441d8113a0f090",
+      "git_blob_sha1": "248bab19d62a8613f0cfe631e47cdd2e09f4b66b"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r1/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/RESULT.json",
+      "bytes": 2368,
+      "sha256": "97e8a57bfe064d7f016a886eddf936627cf71cbf0325e6b5faac78487e0b9e0b",
+      "git_blob_sha1": "cdc51b0f6c9f2a8aefc16ac7d0b0f9fddb1f8e56"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/classes/org/trillionnium/hepta/local/HiaCompiledScalar.class",
+      "bytes": 744,
+      "sha256": "401aae29653ca1061cf2b4ba44df442fce90498d5bbbac972037cde2738c1a55",
+      "git_blob_sha1": "aca0726a97305f8a3f1de00d389647946f7de7b8"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/classes/org/trillionnium/hepta/local/HiaRequestIndexPolicy.class",
+      "bytes": 1140,
+      "sha256": "8703e8eb35d299a443359efbe4bcd02bd5ccb04a41c8b9ba34662f078e4997be",
+      "git_blob_sha1": "a681f2fa5b3e6ee4507b4f7de28ad39067f12c6b"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/classes/org/trillionnium/hepta/local/HiaScalarInterpreter$1.class",
+      "bytes": 266,
+      "sha256": "3a13ad7dd0059c5b4b12bd96e456cd1b84bdbb47acb5a490b18a5cf1f6958662",
+      "git_blob_sha1": "656abb41966a84164af6f4dee883e44ebe279215"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/classes/org/trillionnium/hepta/local/HiaScalarInterpreter$Program.class",
+      "bytes": 2554,
+      "sha256": "d9f36826b2f4887d804b64c3f38cfef7ac07d6080bbf9a85eed1d4039a4932a7",
+      "git_blob_sha1": "2131b29973c4fc7592003f843f005f8a534f0f25"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/classes/org/trillionnium/hepta/local/HiaScalarInterpreter$Result.class",
+      "bytes": 1673,
+      "sha256": "96dcf6879394c69ab01ffc4560218c36f1fbc36acedcae713929db38c0f89596",
+      "git_blob_sha1": "d71ab3ed1722d40542d829544d18fb272ef9c01d"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/classes/org/trillionnium/hepta/local/HiaScalarInterpreter.class",
+      "bytes": 3536,
+      "sha256": "e480f446027bdaa25b06b7033dd78a56b4902025ede3168e1fc124dd98faa578",
+      "git_blob_sha1": "ad9eb20d4f6673ee217693cb12a557206e08c227"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "hia-r5-independent-class-closure-r2/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ]
+}

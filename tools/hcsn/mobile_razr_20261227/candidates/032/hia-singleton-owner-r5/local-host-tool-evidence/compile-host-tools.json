@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+    "-m",
+    "jdk.compiler/com.sun.tools.javac.Main",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+    "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+    "-encoding",
+    "UTF-8",
+    "-Xlint:all",
+    "-Werror",
+    "-proc:none",
+    "-implicit:none",
+    "-sourcepath",
+    "/tmp/hepta-hia-r5-recovery2-hosttools/empty-sourcepath",
+    "-d",
+    "/tmp/hepta-hia-r5-recovery2-hosttools/classes",
+    "/tmp/hepta-hia-r5-recovery2-source/tools/ApplyHiaManualOwner.java",
+    "/tmp/hepta-hia-r5-recovery2-source/tools/VerifyHiaClassFlow.java"
+  ],
+  "ended_unix_ns": 1798868838241818317,
+  "exit_code": 0,
+  "label": "compile-host-tools",
+  "started_unix_ns": 1798868832888866417,
+  "stderr": {
+    "bytes": 0,
+    "path": "compile-host-tools.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "compile-host-tools.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false
+}

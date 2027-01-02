@@ -1,0 +1,269 @@
+{
+  "schema": "hepta.razr.htp-scalar-device-differential-proposal.v1",
+  "status": "PROPOSED_NOT_IMPLEMENTED_NOT_EXECUTED",
+  "purpose": "One additional real Dense316Fp32 execution distinguishes the reference arithmetic from specific FMA, reassociation, input-denormal, weight-denormal, output-denormal and bias-order alternatives.",
+  "not_model_training_or_holdout": true,
+  "reference_profile": "hepta.phone-readout.scalar-f32-separate-mul-add.reference.v1",
+  "reference_assumptions": [
+    "IEEE binary32 round-to-nearest ties-to-even",
+    "Round each scalar product to F32 before adding to F32 accumulator",
+    "Columns 0..70 ascending",
+    "Accumulator starts positive zero",
+    "Gradual underflow",
+    "Separate final F32 bias addition"
+  ],
+  "exact_package": {
+    "original_dsp_sha256": "84bcbaad66a2f390e4ef5f8bb889ae3c538691696d11a06ff293b16b04a9a9d2",
+    "original_dsp_bytes": 1220984,
+    "original_prepare_sha256": "c50f671416f3f66873365708facfde9264786ee8a23739a87c6e783066b3897f",
+    "original_prepare_bytes": 249792,
+    "package": "hepta.Fp32Probe",
+    "op": "Dense316Fp32",
+    "shape": [
+      28,
+      71
+    ],
+    "all_tensors": "FLOAT32",
+    "grouped_bf6_package_not_equivalent_evidence": true
+  },
+  "minimal_source_increment": {
+    "dsp_changes": 0,
+    "new_weight_training": 0,
+    "new_dense_graphs": 1,
+    "new_dense_graph_executes": 1,
+    "existing_affine_guard": "Retain the existing slot11 real affine guard. Do not rerun synthetic HOST FMA demonstrations as device evidence.",
+    "bank_caveat": "The production bank has fixed graphs[12], graph_count==11 and slot<12 admission. A slot12 call into the unmodified bank is invalid. Add an explicitly test-only diagnostic graph owner with its own bounded lifecycle, reusing the original package/profile/runtime gates; do not change production model dispatch or replace original slot10 weights.",
+    "arithmetic_data_encoding": "Materialize uint32 bit patterns and memcpy into F32 buffers; avoid decimal parsers, compiler constant evaluation of witness expressions or double-to-float conversion as the source of test values. Retain exact input/static-weight/bias bytes before QNN calls.",
+    "result_hook": "Retain all 28 raw F32 output words immediately after graphExecute and before the existing F32-to-F64 output conversion. Exact uint32 comparison is required, including zero sign.",
+    "graph_owner": "Use only the parent-approved numerical test owner under the existing original absolute deadline and process/domain lease. No App/HIA authority is granted by this file.",
+    "integration_status": "No test-only native adapter or APK has been implemented or built in this review."
+  },
+  "matrix_encoding": {
+    "order": "row-major W[28][71]",
+    "default_weight_u32": "00000000",
+    "default_bias_u32": "00000000",
+    "input_u32": [
+      "bf800000",
+      "3f800001",
+      "3f800000",
+      "3f800000",
+      "3f800000",
+      "00000001",
+      "3f000000",
+      "4b000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "3f800000"
+    ],
+    "row_overrides": [
+      {
+        "row": 0,
+        "name": "dense_fma",
+        "weights": {
+          "0": "3f800000",
+          "1": "3f7ffffe"
+        },
+        "expected_u32": "00000000",
+        "derivation": "(-1) + roundF32((1+2^-23)*(1-2^-23)) = 0",
+        "specific_alternative": {
+          "fused_accumulation_u32": "a8800000",
+          "value": "-2^-46"
+        }
+      },
+      {
+        "row": 1,
+        "name": "ascending_half_ulp_cancellation",
+        "weights": {
+          "2": "3f800000",
+          "3": "33800000",
+          "4": "bf800000"
+        },
+        "expected_u32": "00000000",
+        "derivation": "roundF32(roundF32(1+2^-24)-1) = 0",
+        "specific_alternative": {
+          "reassociate_cancellation_first_u32": "33800000",
+          "value": "2^-24"
+        }
+      },
+      {
+        "row": 2,
+        "name": "permuted_cancellation_control",
+        "weights": {
+          "2": "3f800000",
+          "3": "bf800000",
+          "4": "33800000"
+        },
+        "expected_u32": "33800000",
+        "derivation": "roundF32(roundF32(1-1)+2^-24) = 2^-24"
+      },
+      {
+        "row": 3,
+        "name": "input_subnormal_normal_result",
+        "weights": {
+          "5": "4b000000"
+        },
+        "expected_u32": "00800000",
+        "derivation": "2^-149 * 2^23 = 2^-126",
+        "specific_alternative": {
+          "input_denormals_are_zero_u32": "00000000"
+        }
+      },
+      {
+        "row": 4,
+        "name": "normal_inputs_subnormal_result",
+        "weights": {
+          "6": "00800000"
+        },
+        "expected_u32": "00400000",
+        "derivation": "2^-126 * 0.5 = 2^-127",
+        "specific_alternative": {
+          "flush_output_underflow_u32": "00000000"
+        }
+      },
+      {
+        "row": 5,
+        "name": "weight_subnormal_normal_result",
+        "weights": {
+          "7": "00000001"
+        },
+        "expected_u32": "00800000",
+        "derivation": "2^-149 * 2^23 = 2^-126",
+        "specific_alternative": {
+          "weight_denormals_are_zero_u32": "00000000"
+        }
+      },
+      {
+        "row": 6,
+        "name": "bias_added_last",
+        "weights": {
+          "2": "3f800000",
+          "3": "33800000",
+          "4": "bf800000"
+        },
+        "bias_u32": "33800000",
+        "expected_u32": "33800000",
+        "derivation": "Ascending separate dot is zero, then bias 2^-24",
+        "specific_alternative": {
+          "bias_used_as_initial_accumulator_u32": "00000000"
+        }
+      }
+    ],
+    "rows_7_through_27": "All weights/bias positive zero; all expected output words 00000000.",
+    "expected_output_u32": [
+      "00000000",
+      "00000000",
+      "33800000",
+      "00800000",
+      "00400000",
+      "00800000",
+      "33800000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "expected_words_status": "Analytically specified reference values; not measured hardware outputs and not a newly executed HOST test."
+  },
+  "required_real_execution_evidence": [
+    "Actual loaded APK/JNI/custom DSP/prepare and six QNN runtime artifact identities, UID/PID/process/owner and original deadline.",
+    "Exact compiler/source manifest for the diagnostic adapter; original DSP binary remains byte-identical.",
+    "Original affine guard result, diagnostic graph creation/finalize/execute return codes, and actual complete bounded profile tree with positive event type3004 microseconds.",
+    "Raw F32 input, static weights, bias and all output words; signed-zero-aware comparison to this exact fixture.",
+    "Original deadline not renewed; all late outputs rejected and cleanup outcome retained.",
+    "Observed FP-control mode only if a supported read-only source is available; do not invent mode values or silently mutate them.",
+    "All observed failures retained without changing expected values to make a run pass."
+  ],
+  "interpretation": {
+    "scope": "One concrete end-to-end QNN/custom-DSP pipeline discriminator for the actual selected DDR/TCM variant; not proof over every input, every registered variant or every edited head.",
+    "failed_subnormal_row": "Shows a pipeline mismatch but does not by itself locate whether QNN transport, scalar instruction behavior or runtime FP mode caused it.",
+    "passing_diagnostic_is_not_edited_weights_qualification": true,
+    "passing_diagnostic_is_not_app_business_or_general_foundation_qualification": true
+  },
+  "actual_candidate_followup": {
+    "blocked_by_data": "Existing B1 still contains one episode, four approved positive coordinates and 332 unknown coordinates. Do not relabel unknowns or manufacture a holdout.",
+    "step": "Only after an authorized edit request has sufficient approved fit/protection/evaluation data, write the exact 7952-byte stored-F32 head through the existing parameter writer. Revalidate the same approved constraints against its stored bytes under the reference profile, then run that actual candidate on the real original readout path.",
+    "hardware_comparison": "Use identical frozen input features and exact stored candidate weights; retain raw F32 outputs, all original labels/protection constraints, difference coordinates, profile and artifact identity.",
+    "failure_behavior": "Keep the original head bytes and original model pointers unchanged. A failing numerical/device gate must not overwrite the original.",
+    "dataset_or_split_replacement": false
+  },
+  "phone_operations_executed": 0,
+  "host_compiler_calls_executed": 0,
+  "device_pass_claim": false
+}

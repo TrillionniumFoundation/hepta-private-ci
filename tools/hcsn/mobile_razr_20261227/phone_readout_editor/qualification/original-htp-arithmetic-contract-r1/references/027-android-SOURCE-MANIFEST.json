@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.htp316.android-build-entry-source-package.v3",
+  "canonical_prefix": "tools/hcsn/mobile_razr_20261227/candidates/027/native/android-build",
+  "stable_workspace_root": "/workspace/scratch/daf91a501abb/release027/android-jni-build-recipe-r3",
+  "scope": "Complete HOST build recipe plus actual source-preflight/parser/refusal qualification; no Android SDK build",
+  "files": [
+    {
+      "path": "build_android_jni.py",
+      "bytes": 37407,
+      "sha256": "5fb37e4169583811667c1f73d227728e8fd4318b829edbfbd3ba1caa1897938d",
+      "git_blob": "ff2a79b36f66ad92369c70371e16485157147569",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "test_android_build_refusals.py",
+      "bytes": 15110,
+      "sha256": "1dc9a3f221ac0a21b2ea283e22ea6ed6be80938cdcbf757543c6d90b0425661d",
+      "git_blob": "9314030cc02cf619247679924f144c2d6bc74a93",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "qualification-a1/RESULT.json",
+      "bytes": 3996,
+      "sha256": "388bbf79d0e53601f434c1823773326ff93fd00f14eb6d7dc0ab90981f99b843",
+      "git_blob": "520bbf89b1b98fd7266b9afb841928fbd998ab73",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "qualification-a1/stdout",
+      "bytes": 3872,
+      "sha256": "c4d70862ea3742332e38bdb8103c11219f002e79feac5e13c8ff4b32434acf12",
+      "git_blob": "2b22e3fa8148edd2a30dfc0402dfb89ba2b06f9e",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "qualification-a1/stderr",
+      "bytes": 4710,
+      "sha256": "76e54967e9392d59a7e91af25cc1be96658f51a009a3055ba3a59fbe6a9f49c6",
+      "git_blob": "67f73578d311e9c46f92e462a3daf338be87e9bd",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "qualification-a1/EXECUTION.json",
+      "bytes": 1726,
+      "sha256": "17c5bec580e63f5e73a6752921c127a490d89d7a3ec8c7189ab0d2d352bbcb45",
+      "git_blob": "d291e0481b5185a6fc9938f1ee0485baa592ee71",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 11633,
+      "sha256": "b77b83f75daeb9d059dd6f47ce088bca1306bb59d6a0db6da79b70856b256d1a",
+      "git_blob": "b9c33f406552b57712a77b24f39bcbc2859b0cd9",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    },
+    {
+      "path": "OWNER-LOOP-NATIVE-REVIEW.json",
+      "bytes": 2885,
+      "sha256": "f579e699c8f151cb3cd363c768324231de7499fbb4b828d8e1de41f10d0b4af4",
+      "git_blob": "2ba5c1390e0c060c0667f0973b29068c4b270013",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true
+    }
+  ],
+  "qualification": {
+    "host_refusal_tests": "PASS",
+    "tests_run": 43,
+    "failures": 0,
+    "errors": 0,
+    "actual_frozen_source_inputs": 20,
+    "original_inputs_unchanged": true,
+    "compiler_processes_started": 0,
+    "synthetic_elf_metadata_only": true,
+    "execution_tool_chunk": "2d80b5",
+    "execution_wrapper_exit_code": 0,
+    "actual_suite_exit_code": 0,
+    "existing_sdk_capture": "NOT_EXECUTED",
+    "android_ndk_link": "NOT_EXECUTED",
+    "qnn_runtime_execution": "NOT_EXECUTED",
+    "apk_integration": "NOT_EXECUTED",
+    "app_uid_admission": "NOT_QUALIFIED",
+    "business_window_1500_ms": "NOT_QUALIFIED",
+    "device_operations": 0,
+    "sdk_downloads": 0,
+    "refs_changed": 0,
+    "synthetic_descriptor_checks_only": true
+  },
+  "fixed_inputs": {
+    "stem_sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+    "head_sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929",
+    "parameter_source_sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c",
+    "parameter_source_git_blob": "03a4b760e8a6217b28df645623b67ddf0f6c6ffc",
+    "native_jni_git_blob": "e90d889b2eb86af4c00cf3849eb9fb34733b98da",
+    "all_source_sha256": {
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/derived-r4/lsq_qnn_bank.c": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/derived-r4/lsq_qnn_bank.h": "23cc433e74196699fe2fab40d3e423d21f67b074b7d0da734fb728cca4333959",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/derived-r4/probe_runtime.c": "77c3aa39647b11cef11342ab1cec42d9c27da9216c5e888a50ba0e0cbe87e2fb",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/derived-r4/probe_runtime.h": "428187ce7ee904d0437500a068a883fd472ed788d75ccfed768d119b0c3d2b56",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/drafts/htpa_jni.draft.c": "38824c979e5fc1f6260ab3b58e3d16e63502da102dabaa968a7d80b6594cd7f2",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/source/htpa_backend.h": "5d81310a85b910b01a3d2d41654e0947e7e28c01fa6ceb43e1ee9bc9992466d4",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/source/htpa_backend_qnn.c": "db0da5215f6be9325565da728ce474132b94d6185b6eac0ba715360fbe0f16db",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/source/htpa_bridge.c": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/source/htpa_bridge.h": "a2761cb70883c78439f28179d9b1d5857087bc60ec4d9adf6a7fa278e597e7c3",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/source/htpa_scope.c": "edd2babfdab481f1678060ba7018e6f2dd6db464fb58c8f9b2300c48f6ecebfd",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-native/source/htpa_scope.h": "6247bcb6351b45682c6b85eaf9a5cf2f9961046f0c5df02dd33362327afb53f8",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/lsq_half.h": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/lsq_model.h": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/lsq_output_guard.c": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/lsq_output_guard.h": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/lsq_precision.c": "38885a774bb0c9592f7285ba22943662367a99f1a37e551f5979fdaad2ca063c",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/probe_integrity.c": "02499e787404e2f84092947165e7905d81961650a8b21855401d8fe77276ed16",
+      "/tmp/daf91a-razr-native-android-build-review-r3/input-r4/probe_integrity.h": "0e934742796578824a21638c04babfcb770d5eb27e6037eca06bed293a622eaf",
+      "/workspace/scratch/daf91a501abb/release027/r4-app-integration-audit-r1/candidate-source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java": "73fd24cd9ae921e920416b02bcc7d7309cf125dfad5945f740b10d88cece5ec4",
+      "/workspace/scratch/daf91a501abb/release027/readout-native-identity-r1/source-inputs/native-r4/lsq_parameters.c": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+    },
+    "new_parameter_writer_outputs_adopted": false
+  },
+  "historical_references": [
+    {
+      "path": "research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/build.py",
+      "git_blob": "1031f5725b132dd77abd53052bf5902877c53725"
+    },
+    {
+      "description": "Original R4 public source manifest",
+      "git_blob": "5d26c468b6b788ad4cab92ddd34eca93c4afb3bf"
+    },
+    {
+      "description": "Original NATIVE_INPUTS_018.json",
+      "git_blob": "1b4b567a764b750344ae93598736f7be1e14967a"
+    },
+    {
+      "description": "Reviewed Java HTP artifact eight-library pins",
+      "git_blob": "5a99cd431865b88f07f831390e2c5bcdb936bcc6"
+    }
+  ],
+  "sdk_observation_policy": {
+    "known_historical_pins_required": true,
+    "full_current_existing_sdk_inventory_recorded_as_new_observation": true,
+    "historical_complete_inventory_claimed": false,
+    "missing_old_complete_inventory_is_not_permanent_build_blocker": true,
+    "current_sdk_not_accessed": true,
+    "host_system_libraries_fully_hermetic": false
+  },
+  "implementation": {
+    "target": "aarch64-none-linux-android21",
+    "sdk_build": "v2.37.0.250724175447_124859",
+    "soname": "libhepta_leased316_htp.so",
+    "java_compiler": "real java jdk.compiler module",
+    "generated_jni_header_required": true,
+    "actual_javap_descriptors_required": true,
+    "actual_original_clang_and_lld_required": true,
+    "translation_units": 11,
+    "load_alignment_required": 16384,
+    "exact_export_count": 6,
+    "allowed_direct_dependencies": [
+      "libc.so",
+      "libdl.so",
+      "libm.so"
+    ],
+    "all_vendor_libraries_16k_qualified": false,
+    "source_or_vendor_modification": false,
+    "frozen_r4_modification": false,
+    "cpu_dense_fallback": false,
+    "java_f64_recurrence_replaced": false,
+    "output_completion_marker_required": true
+  },
+  "version_notes": {
+    "predecessor_complete_builder_git_blob": "2ef73281f44705e6a089fef5eb15c1044abc5c3c",
+    "prior_39_case_result_git_blob": "caadb08f1bc54b041a406e62488d6aa1d90b7a52",
+    "prior_39_case_result_unchanged": true,
+    "change": "The build protected-root set now also includes every original runtime-file parent and the historical-manifest parent. At build entry, recipe bytes+identity are captured before descriptor/SDK scanning. The retained snapshot is verified unchanged and its original bytes are staged; later rewrites are rejected before tool invocation. Four regression methods bring this exact new builder's independently executed suite to 43 tests.",
+    "old_partial_local_builder_used": false,
+    "prior_results_not_relabelled": true
+  },
+  "availability": {
+    "all_listed_git_blobs_actually_created": true,
+    "all_listed_blobs_fully_fetched_and_compared": true,
+    "all_original_result_and_stream_bytes_retained": true,
+    "sha256_and_git_identities_are_not_placeholders": true
+  }
+}

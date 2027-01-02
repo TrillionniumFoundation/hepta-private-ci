@@ -1,0 +1,634 @@
+{
+  "actual032_adapter_compiled": true,
+  "actual_main_activity_patched": true,
+  "added_classes": 11,
+  "android_execution": false,
+  "android_input": {
+    "bytes": 27768026,
+    "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+    "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+  },
+  "apk_built": false,
+  "baseline_input": {
+    "bytes": 8368658,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/hepta-032-classes.jar",
+    "sha256": "185f8321ce35b252e9f5163237f61330c987753ce71f7c282b68a1efc0e97378"
+  },
+  "candidate_jar": {
+    "bytes": 8383278,
+    "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+    "sha256": "489f7a44c68f66a8599c8955a5ceaa1a2dd5be642d032ad1ef97eede86a5bdd7"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-version"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869518726853388,
+      "exit_code": 0,
+      "label": "java-version",
+      "started_unix_ns": 1798869518675803020,
+      "stderr": {
+        "bytes": 193,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/00-java-version.stderr",
+        "sha256": "290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/00-java-version.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/empty-sourcepath",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/actual032.jar:/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/java/org/trillionnium/hepta/local/HiaScalarInterpreter.java",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/java/org/trillionnium/hepta/local/HiaCompiledScalar.java",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/java/org/trillionnium/hepta/local/HiaRequestIndexPolicy.java",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/java/org/trillionnium/hepta/local/HiaRuntimeTaskAdmission.java",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/java/org/trillionnium/hepta/local/HiaManualOwnerAdmission.java"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869519158673069,
+      "exit_code": 0,
+      "label": "compile-actual032-adapter",
+      "started_unix_ns": 1798869518727345101,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/01-compile-actual032-adapter.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/01-compile-actual032-adapter.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-Werror",
+        "-proc:none",
+        "-implicit:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/empty-sourcepath",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/tools/ApplyHiaManualOwner.java",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/tools/VerifyHiaClassFlow.java"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869519459367205,
+      "exit_code": 0,
+      "label": "compile-host-tools",
+      "started_unix_ns": 1798869519159484481,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/02-compile-host-tools.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/02-compile-host-tools.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "ApplyHiaManualOwner",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/MainActivity.before.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/MainActivity.after.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/actual032.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869519592987423,
+      "exit_code": 0,
+      "label": "insert-singleton-hia",
+      "started_unix_ns": 1798869519459929076,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/03-insert-singleton-hia.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 60,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/03-insert-singleton-hia.stdout",
+        "sha256": "eee1470122f268f5dd25862157e68932836cd789675f95c587270a8a45e34ddd"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/source-snapshot/tools/audit_hia_owner_class.py",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/MainActivity.before.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/MainActivity.after.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/INDEPENDENT-METHOD-AUDIT.json"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869519628220523,
+      "exit_code": 0,
+      "label": "audit-original-method-preservation",
+      "started_unix_ns": 1798869519593479325,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/04-audit-original-method-preservation.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 289,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/04-audit-original-method-preservation.stdout",
+        "sha256": "5536027b0ecddefe433faee70aa8bd3d137ff2ead9328beb40a6732071a457f7"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/MainActivity.after.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520160684381,
+      "exit_code": 0,
+      "label": "dataflow-MainActivity.after",
+      "started_unix_ns": 1798869519998854249,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/05-dataflow-MainActivity.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/05-dataflow-MainActivity.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaCompiledScalar.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520225175781,
+      "exit_code": 0,
+      "label": "dataflow-HiaCompiledScalar",
+      "started_unix_ns": 1798869520161153715,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/06-dataflow-HiaCompiledScalar.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/06-dataflow-HiaCompiledScalar.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaManualOwnerAdmission.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520294793501,
+      "exit_code": 0,
+      "label": "dataflow-HiaManualOwnerAdmission",
+      "started_unix_ns": 1798869520225536248,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/07-dataflow-HiaManualOwnerAdmission.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/07-dataflow-HiaManualOwnerAdmission.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaRequestIndexPolicy.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520356333654,
+      "exit_code": 0,
+      "label": "dataflow-HiaRequestIndexPolicy",
+      "started_unix_ns": 1798869520295081381,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/08-dataflow-HiaRequestIndexPolicy.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/08-dataflow-HiaRequestIndexPolicy.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaRuntimeTaskAdmission$1.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520414293211,
+      "exit_code": 0,
+      "label": "dataflow-HiaRuntimeTaskAdmission_1",
+      "started_unix_ns": 1798869520356651952,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/09-dataflow-HiaRuntimeTaskAdmission_1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/09-dataflow-HiaRuntimeTaskAdmission_1.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaRuntimeTaskAdmission$Prepared.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520485064461,
+      "exit_code": 0,
+      "label": "dataflow-HiaRuntimeTaskAdmission_Prepared",
+      "started_unix_ns": 1798869520414549912,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/10-dataflow-HiaRuntimeTaskAdmission_Prepared.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/10-dataflow-HiaRuntimeTaskAdmission_Prepared.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaRuntimeTaskAdmission$Snapshot.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520557024050,
+      "exit_code": 0,
+      "label": "dataflow-HiaRuntimeTaskAdmission_Snapshot",
+      "started_unix_ns": 1798869520485421009,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/11-dataflow-HiaRuntimeTaskAdmission_Snapshot.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/11-dataflow-HiaRuntimeTaskAdmission_Snapshot.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaRuntimeTaskAdmission.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520618296672,
+      "exit_code": 0,
+      "label": "dataflow-HiaRuntimeTaskAdmission",
+      "started_unix_ns": 1798869520557322040,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/12-dataflow-HiaRuntimeTaskAdmission.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/12-dataflow-HiaRuntimeTaskAdmission.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaScalarInterpreter$1.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520676836199,
+      "exit_code": 0,
+      "label": "dataflow-HiaScalarInterpreter_1",
+      "started_unix_ns": 1798869520618573252,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/13-dataflow-HiaScalarInterpreter_1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/13-dataflow-HiaScalarInterpreter_1.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaScalarInterpreter$Program.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520750863675,
+      "exit_code": 0,
+      "label": "dataflow-HiaScalarInterpreter_Program",
+      "started_unix_ns": 1798869520677092260,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/14-dataflow-HiaScalarInterpreter_Program.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/14-dataflow-HiaScalarInterpreter_Program.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaScalarInterpreter$Result.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520811669033,
+      "exit_code": 0,
+      "label": "dataflow-HiaScalarInterpreter_Result",
+      "started_unix_ns": 1798869520751362078,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/15-dataflow-HiaScalarInterpreter_Result.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/15-dataflow-HiaScalarInterpreter_Result.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree.analysis=ALL-UNNAMED",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/host-classes",
+        "VerifyHiaClassFlow",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/product-classes/org/trillionnium/hepta/local/HiaScalarInterpreter.class",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/hepta-032-hia-singleton-r5-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/inputs/android.jar"
+      ],
+      "cwd": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+      "ended_unix_ns": 1798869520884417085,
+      "exit_code": 0,
+      "label": "dataflow-HiaScalarInterpreter",
+      "started_unix_ns": 1798869520811926354,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/16-dataflow-HiaScalarInterpreter.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/commands/16-dataflow-HiaScalarInterpreter.stdout",
+        "sha256": "8827e2484d7e60da4f179a4d118eb112f28a4d50836d4cc2999328a011cd42a1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    }
+  ],
+  "ended_unix_ns": 1798869520937139525,
+  "execution_id": "hepta-razr-d1b5e200-r8-hia-singleton-build-r3",
+  "fixed_hia_argument": "0",
+  "foundation_model_completed": false,
+  "independent_method_audit": {
+    "automatic_path_original_instructions_preserved": true,
+    "fields_and_class_metadata_preserved": true,
+    "inserted_instructions": 12,
+    "original_exception_ranges_preserved": 1,
+    "original_instructions_preserved": 250,
+    "other_method_info_bytes_preserved": 292,
+    "passed": true,
+    "phone_calls": 0
+  },
+  "independent_method_audit_file": {
+    "bytes": 307,
+    "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/INDEPENDENT-METHOD-AUDIT.json",
+    "sha256": "3ddf7d8a25b470e0b6faf3ee33ffa578f024a5861cd770d54b877a14b72f8b40"
+  },
+  "installed": false,
+  "java_executable": {
+    "bytes": 16320,
+    "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+    "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+  },
+  "original_automatic_start_preserved": true,
+  "original_main_sha256": "685bb49fe960db60db9e9dd3134ea476ddc6c46b94a73cdd22efc756ccc4dd16",
+  "passed": true,
+  "patched_main": {
+    "bytes": 181087,
+    "path": "/home/qq/hepta-razr-d1b5e200-r8-hia-singleton-build-r3/MainActivity.after.class",
+    "sha256": "b60e527e6876fe1d192c9292aee08acb0b1653e12649743ea86b94991c01057b"
+  },
+  "phone_calls": 0,
+  "requests_available": 1,
+  "schema": "hepta.hia.owner.actual032.host-build.v1",
+  "signed": false,
+  "singleton_owner_budget_selection_unchanged": true,
+  "source_manifest_sha256": "c20b1ce1958bf2e0901711200bd649911384f36089a1dfb01768a439e84d7e87",
+  "started_unix_ns": 1798869518486006413,
+  "unchanged_original_jar_entries": 2838
+}
+

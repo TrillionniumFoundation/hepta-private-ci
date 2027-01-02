@@ -1,0 +1,168 @@
+{
+  "actual_training_episode_count": 0,
+  "arithmetic_profile": "hepta.phone-readout.scalar-f32-separate-mul-add.reference.v1",
+  "check_count": 11,
+  "checks": [
+    {
+      "name": "original_B1_readout",
+      "passed": true,
+      "result": {
+        "bytes": 14345,
+        "path": "run-r2/original_B1_readout.json",
+        "sha256": "95dc092d10d651dacce13be0c2600c9d5919b6ad46714beb6bec77eb2e9bc754"
+      }
+    },
+    {
+      "name": "incomplete_real_B1_refused",
+      "passed": true,
+      "result": {
+        "bytes": 1929,
+        "path": "run-r2/incomplete_real_B1_refused.json",
+        "sha256": "44d587598cdeb84c650cbb64377f7881302391f84c93c8f18cfa8bcfc993cec5"
+      }
+    },
+    {
+      "name": "ordered_addition_counterexample",
+      "passed": true,
+      "result": {
+        "bytes": 33897,
+        "path": "run-r2/ordered_addition_counterexample.json",
+        "sha256": "34c91fb6a250fa6806e53976a014d4952a77368107bd57eccf6d461cb7a6f33b"
+      }
+    },
+    {
+      "name": "input_conversion_counterexample",
+      "passed": true,
+      "result": {
+        "bytes": 33728,
+        "path": "run-r2/input_conversion_counterexample.json",
+        "sha256": "6180c5c38a153cf00130098fda68dd702fc5387c1b97b43ad1bb242bda5c5f5d"
+      }
+    },
+    {
+      "name": "fit_rounding_counterexample",
+      "passed": true,
+      "result": {
+        "bytes": 37659,
+        "path": "run-r2/fit_rounding_counterexample.json",
+        "sha256": "be1736231042327b519e56f84281ed602c3a0eac31da437585ef47fa3f0c7c32"
+      }
+    },
+    {
+      "name": "synthetic_protected_proposal",
+      "passed": true,
+      "result": {
+        "bytes": 31825,
+        "path": "run-r2/synthetic_protected_proposal.json",
+        "sha256": "e8fc94a4d727c29ef620720b28f6dda51c554368d08b14dc288d2a3c68303c97"
+      }
+    },
+    {
+      "name": "finite_f64_outside_f32_range",
+      "passed": true,
+      "result": {
+        "bytes": 32390,
+        "path": "run-r2/finite_f64_outside_f32_range.json",
+        "sha256": "3ce5e3cc8ff7642991688871db9f905d65b6f9aedba8209a82552e39ec77b471"
+      }
+    },
+    {
+      "name": "cli_scalar_accept_observed",
+      "passed": true,
+      "result": {
+        "bytes": 12233,
+        "path": "run-r2/cli_scalar_accept_observed.json",
+        "sha256": "42d0bf280cd1f9fbcdd750bbdb09aa6b7ca1eacfeaf396588314ca72507467fe"
+      }
+    },
+    {
+      "name": "cli_scalar_refuse_observed",
+      "passed": true,
+      "result": {
+        "bytes": 11201,
+        "path": "run-r2/cli_scalar_refuse_observed.json",
+        "sha256": "f0373ccee35c81021a10b58ef8b8c488928cf679eabaac328791cbedac6111e2"
+      }
+    },
+    {
+      "name": "cli_legacy_preserved_observed",
+      "passed": true,
+      "result": {
+        "bytes": 6988,
+        "path": "run-r2/cli_legacy_preserved_observed.json",
+        "sha256": "8b93a2fa8733576cdf1fad5d37cf7a035885584706fdf789c6fd2b130028b67b"
+      }
+    },
+    {
+      "name": "cli_profile_mismatch_observed",
+      "passed": true,
+      "result": {
+        "bytes": 1385,
+        "path": "run-r2/cli_profile_mismatch_observed.json",
+        "sha256": "78b1d1f2c5dc5306fc4e54713614122e4f4e4846016c4605a1822bb48903d2af"
+      }
+    }
+  ],
+  "edited_device_differential_qualified": false,
+  "hardware_precision_observed": false,
+  "hexagon_compiler_arithmetic_contract_verified": false,
+  "inputs": [
+    {
+      "bytes": 910429,
+      "path": "inputs/lsq_parameters.c",
+      "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+    },
+    {
+      "bytes": 94238,
+      "path": "inputs/EPISODE.json",
+      "sha256": "11122f4b8d24ad8348dbae1c72a62163c55a3a9a72057b2f5923b930808eb0d6"
+    },
+    {
+      "bytes": 32251,
+      "path": "inputs/EDITOR-INPUTS.partial.json",
+      "sha256": "dad3e5c8ed95a170d887b8c7d89a6de9eaaa7c8cabe653ffaf9a510d11522c3c"
+    },
+    {
+      "bytes": 7952,
+      "path": "inputs/phone_head.original.bin",
+      "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+    }
+  ],
+  "model_adopted": false,
+  "original_input_and_source_bytes_unchanged": true,
+  "original_run_r1_raw_files_recovered": false,
+  "passed": true,
+  "phone_calls": 0,
+  "qualifier_restored_after_executor_reset": true,
+  "real_b1_fitting_calls": 0,
+  "run_id": "run-r2",
+  "schema": "hepta.phone-readout.scalar-f32-admission-qualification.v1",
+  "sources": [
+    {
+      "bytes": 6638,
+      "path": "source/checked_edit.py",
+      "sha256": "a4ca599fe6787edd116256ad67a7a6b5918706d290c669d8070682ffcd794824"
+    },
+    {
+      "bytes": 12248,
+      "path": "source/masked_readout.py",
+      "sha256": "39919c5be52324cc6e77d387b05cebf3f2bed6bf9b7ea7646b2972c3e6e87f0c"
+    },
+    {
+      "bytes": 7042,
+      "path": "source/checked_scalar_edit.py",
+      "sha256": "40951346b1bd8af59f3956a95a1f556caa072b2d4722f6d461dfed97cfb9a5ae"
+    },
+    {
+      "bytes": 6918,
+      "path": "tools/propose_edit.py",
+      "sha256": "02656801455b256f82da84cd6351ff769925195c4672bb2335c6ae03a6b93b66"
+    },
+    {
+      "bytes": 13542,
+      "path": "qualify_scalar.py",
+      "sha256": "56b63bab9697ed4bad96b8a62fd2401d134e1b42bdbb369260b9c1545183f0b2"
+    }
+  ],
+  "synthetic_tests_are_independent_real_episodes": false
+}

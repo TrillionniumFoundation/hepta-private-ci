@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.hia.owner.r5.source-revision.v1",
+  "revision": 2,
+  "parent_source_tree": "68fb6a81c1f6d4828e001c89804b6db4b518dec1",
+  "parent_manifest_sha256": "e02a3e3e69d50a6fa20c0f217b8450e5af18bb8e844c06365d99883386b8c514",
+  "change": "Include Java 8 synthetic constructor marker classes in the exact expected product class closure; preserve every Java source byte.",
+  "expected_product_classes": 11,
+  "added_marker_names": [
+    "org/trillionnium/hepta/local/HiaScalarInterpreter$1.class",
+    "org/trillionnium/hepta/local/HiaRuntimeTaskAdmission$1.class"
+  ],
+  "evidence_scope": "Independent review observed HiaScalarInterpreter$1 in a real three-source Java 8-target compile without stubs or scalar execution. HiaRuntimeTaskAdmission$1 follows its same private nested constructor access; the complete eleven-class closure still requires the real actual032 build.",
+  "previous_host_tool_evidence_tree": "fd061074e9e9b6403e22ecd862d788fabbbae6f4",
+  "previous_host_tool_evidence_scope": "Only unchanged host Java tools; not the revised builder or actual Android integration.",
+  "actual032_adapter_compiled": false,
+  "actual_main_activity_patched": false,
+  "android_execution": false,
+  "phone_calls": 0
+}

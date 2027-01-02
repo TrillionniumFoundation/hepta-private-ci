@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.hia.owner.r5.source-revision.v1",
+  "revision": 3,
+  "parent_source_tree": "c026677f166b08df26750a0417e9c35e2217233c",
+  "parent_manifest_sha256": "ea307ef5b4932c5b68a2a9acc5dc27d1861ed92dcc0d7e50c5e1f03b6c04dfcb",
+  "change": "Require both parsed current request and prepared singleton intent budgets to equal the exact original UI budget at both preparation and handoff; reject id, SHA256, TTL or max-round differences. Preserve every original r4 source byte.",
+  "reason": "The reusable r4 Snapshot allows requests below an original UI ceiling and its handoff passes intent.budget. This manual singleton insertion must preserve the original selected budget, without assuming an unavailable TaskIntent.parse implementation already enforces equality.",
+  "modified_java": "java/org/trillionnium/hepta/local/HiaManualOwnerAdmission.java",
+  "unchanged_original_r4_sources": [
+    "HiaScalarInterpreter.java",
+    "HiaRequestIndexPolicy.java",
+    "HiaRuntimeTaskAdmission.java",
+    "HiaCompiledScalar.java"
+  ],
+  "expected_product_classes": 11,
+  "actual032_adapter_compiled": false,
+  "actual_main_activity_patched": false,
+  "android_execution": false,
+  "phone_calls": 0,
+  "independent_java8_marker_evidence_tree": "bea350519fd9563e7cf47a5e2ee10593ae92b228",
+  "cloud_release8_limit": "Independent review's original --release 8 invocation failed because the cloud JDK lacks release-8 support. Its separate -source 8 -target 8 probe establishes only synthetic marker behavior; it is not an exact builder pass. The real host builder retains --release 8 unchanged."
+}

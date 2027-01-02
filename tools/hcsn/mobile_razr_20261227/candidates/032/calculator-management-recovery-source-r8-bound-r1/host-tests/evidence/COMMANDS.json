@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.calculator032.performed-host-test-commands.v1",
+  "commands": [
+    {
+      "label": "build-report-contract",
+      "cmd": "python3 /tmp/hepta-r8-final-audit-test-run-r1/source/verify_build_reports.py --wrapper /tmp/hepta-r8-final-audit-test-run-r1/source/calculator032_emergency_candidate.py --native-report /tmp/hepta-r8-final-audit-test-run-r1/evidence/native-NATIVE-BUILD.json --getter-report /tmp/hepta-r8-final-audit-test-run-r1/evidence/getter-RESULT.json --out /tmp/hepta-r8-final-audit-test-run-r1/evidence/BUILD-REPORT-COMPATIBILITY.json > /tmp/hepta-r8-final-audit-test-run-r1/evidence/build-report-contract.stdout 2> /tmp/hepta-r8-final-audit-test-run-r1/evidence/build-report-contract.stderr",
+      "exit_code": 0,
+      "stdout": "cloud-run-r1/build-report-contract.stdout",
+      "stderr": "cloud-run-r1/build-report-contract.stderr"
+    },
+    {
+      "label": "baseline",
+      "cmd": "python3 /tmp/hepta-r8-final-audit-test-run-r1/source/run_host_suite.py baseline > /tmp/hepta-r8-final-audit-test-run-r1/evidence/baseline.stdout 2> /tmp/hepta-r8-final-audit-test-run-r1/evidence/baseline.stderr",
+      "exit_code": 0,
+      "stdout": "cloud-run-r1/baseline.stdout",
+      "stderr": "cloud-run-r1/baseline.stderr"
+    },
+    {
+      "label": "targeted",
+      "cmd": "python3 /tmp/hepta-r8-final-audit-test-run-r1/source/run_host_suite.py targeted > /tmp/hepta-r8-final-audit-test-run-r1/evidence/targeted.stdout 2> /tmp/hepta-r8-final-audit-test-run-r1/evidence/targeted.stderr",
+      "exit_code": 0,
+      "stdout": "cloud-run-r1/targeted.stdout",
+      "stderr": "cloud-run-r1/targeted.stderr"
+    }
+  ]
+}

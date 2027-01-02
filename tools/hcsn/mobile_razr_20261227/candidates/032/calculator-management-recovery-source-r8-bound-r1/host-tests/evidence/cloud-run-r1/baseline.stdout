@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.calculator032.management-recovery-offline-regression.v1",
+  "passed": true,
+  "positive_checks": 6,
+  "expected_refusals": 29,
+  "checks": [
+    "effective-WM-two-and-stable-original-display",
+    "real-frozen-task-parser-pre-live-pair",
+    "real-frozen-task-parser-post-absence",
+    "exact-outside-projection-preserved",
+    "all-native-stage-argv-under8192",
+    "single-exclusive-new-staging-directory"
+  ],
+  "refusals": [
+    "unknown-both-builds-before-capability-load",
+    "unknown-getter-build-before-capability-load",
+    "mode-effective_remove_content_mode-1",
+    "mode-wm_destroy_constant-1",
+    "mode-wm_destroy_constant-True",
+    "mode-release_proof-True",
+    "mode-effective_query_returned-False",
+    "mode-signal_actions-1",
+    "mode-finished_elapsed_ms-1000004000",
+    "identity-boot_id",
+    "identity-serial",
+    "identity-uid",
+    "identity-pid",
+    "VD-uniqueId",
+    "VD-displayId",
+    "VD-ownerUid",
+    "VD-removeMode",
+    "duplicate-JSON-mode",
+    "root-token",
+    "leaf-activity-token",
+    "wrong-target-UID",
+    "missing-target-recents",
+    "target-on-physical",
+    "outer-display-present",
+    "foreign-inner-task",
+    "old-owner-still-present-after",
+    "old-target-still-present-after",
+    "oversize-native-artifact",
+    "native-archive-cannot-claim-cleanup"
+  ],
+  "fixtures": "SIMULATED_HOST_INPUTS_NO_PHONE_AUTHORITY",
+  "frozen_task_parser_used_unmodified": true,
+  "frozen_task_parser_sha256": "47918730fb16a8c35abadb24a10e43229ab5caf0b163f77e0118345f34e138e5",
+  "phone_calls": 0,
+  "native_executed": false,
+  "wrapper_build_pins_bound": true,
+  "fixture_build_pins_restored": true,
+  "pin_gate_capability_read_count": 0,
+  "strict_refusal_details": [
+    {
+      "name": "unknown-both-builds-before-capability-load",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN"
+    },
+    {
+      "name": "unknown-getter-build-before-capability-load",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_HOST_ARM_AND_GETTER_BUILDS_STILL_UNKNOWN"
+    },
+    {
+      "name": "mode-effective_remove_content_mode-1",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: WM_DESTROY_TWO_NOT_DISPLAYINFO_ONE"
+    },
+    {
+      "name": "mode-wm_destroy_constant-1",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: WM_DESTROY_TWO_NOT_DISPLAYINFO_ONE"
+    },
+    {
+      "name": "mode-wm_destroy_constant-True",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: WM_DESTROY_TWO_NOT_DISPLAYINFO_ONE"
+    },
+    {
+      "name": "mode-release_proof-True",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: READONLY_SUCCESS"
+    },
+    {
+      "name": "mode-effective_query_returned-False",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: ACTUAL_GETTER_RETURNED"
+    },
+    {
+      "name": "mode-signal_actions-1",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: NO_MUTATION_signal_actions"
+    },
+    {
+      "name": "mode-finished_elapsed_ms-1000004000",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: ABSOLUTE_CLOCK"
+    },
+    {
+      "name": "identity-boot_id",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: HARDWARE_BOOT"
+    },
+    {
+      "name": "identity-serial",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: HARDWARE_BOOT"
+    },
+    {
+      "name": "identity-uid",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: GETTER_IDENTITY"
+    },
+    {
+      "name": "identity-pid",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: GETTER_IDENTITY"
+    },
+    {
+      "name": "VD-uniqueId",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: EXACT_DISPLAY_ORDER_IDENTITY"
+    },
+    {
+      "name": "VD-displayId",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: EXACT_DISPLAY_ORDER_IDENTITY"
+    },
+    {
+      "name": "VD-ownerUid",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: ORIGINAL_VD1059"
+    },
+    {
+      "name": "VD-removeMode",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: ORIGINAL_VD1059"
+    },
+    {
+      "name": "duplicate-JSON-mode",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_WM_PROOF: DUPLICATE_JSON"
+    },
+    {
+      "name": "root-token",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_ROOT"
+    },
+    {
+      "name": "leaf-activity-token",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_EXACT_ORIGINAL_LEAF_ACTIVITY"
+    },
+    {
+      "name": "wrong-target-UID",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_CURRENT_COMPLETE_ORIGINAL_TARGET_RECENT"
+    },
+    {
+      "name": "missing-target-recents",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_CURRENT_COMPLETE_ORIGINAL_TARGET_RECENT"
+    },
+    {
+      "name": "target-on-physical",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_ONLY_ORIGINAL_ROOT_LEAF_ON_INNER_VD"
+    },
+    {
+      "name": "outer-display-present",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_FULL_DISPLAY_INVENTORY_AND_BOTH_OUTERS_ABSENT"
+    },
+    {
+      "name": "foreign-inner-task",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_ONLY_ORIGINAL_ROOT_LEAF_ON_INNER_VD"
+    },
+    {
+      "name": "old-owner-still-present-after",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_CURRENT_ORIGINAL_PROCESS_SET"
+    },
+    {
+      "name": "old-target-still-present-after",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_FULL_DISPLAY_INVENTORY_AND_BOTH_OUTERS_ABSENT"
+    },
+    {
+      "name": "oversize-native-artifact",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_BOUNDED_FIXED_NATIVE_ARTIFACT"
+    },
+    {
+      "name": "native-archive-cannot-claim-cleanup",
+      "exception": "RuntimeError",
+      "message": "CALCULATOR032_EMERGENCY_ARCHIVE_NO_AUTHORITY_cleanup_known"
+    }
+  ],
+  "production_arm_build_status": "NOT_EXECUTED_BY_THIS_SUITE",
+  "getter_dex_build_status": "NOT_EXECUTED_BY_THIS_SUITE",
+  "phone_qualified": false
+}
+{"schema": "hepta.calculator032.host-suite-containment.v1", "case": "baseline", "passed": true, "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]", "candidate_sha256": "3639cf0b7b8cb0d32ba213f7b32d80a29540aa1813e78f4a2c2d7c6d80090e14", "source_unchanged": true, "script": "/tmp/hepta-r8-final-audit-test-run-r1/source/offline_regression_r8_bound.py", "script_sha256": "3e65e67e5b202819c0d8dfb41ae123eb3d27ddca4a26a1f6cc1278c260738882", "started_unix_ns": 1798869733435075351, "finished_unix_ns": 1798869733800991713, "forbidden_effect_attempts": [], "phone_calls": 0, "h_calls": 0, "native_executed": false, "getter_executed": false}

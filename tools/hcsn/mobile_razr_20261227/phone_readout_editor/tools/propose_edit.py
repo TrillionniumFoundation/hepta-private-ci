@@ -12,6 +12,7 @@ import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"source"))
 from checked_edit import propose_edit
+from checked_scalar_edit import PROFILE, REQUEST_SCHEMA, propose_edit as scalar_propose_edit
 from masked_readout import EditRefused, RIDGE
 
 
@@ -81,15 +82,24 @@ def main():
                            parse_constant=reject_constant)
         required={"schema","original_sha256","features","targets","mask","protection",
                   "training_episode_ids","validation","max_stored_update_norm"}
+        scalar_request=type(request) is dict and request.get("schema")==REQUEST_SCHEMA
+        if scalar_request:
+            required.add("arithmetic_profile")
         if type(request) is not dict or not required<=request.keys() or request.keys()-required-{"ridge"}:
             raise EditRefused("FROZEN_REQUEST_FIELDS")
-        if request["schema"]!="hepta.phone-stem.frozen-edit-request.v2":
+        if request["schema"]!="hepta.phone-stem.frozen-edit-request.v2" and not scalar_request:
             raise EditRefused("FROZEN_REQUEST_SCHEMA")
+        if scalar_request and request["arithmetic_profile"]!=PROFILE:
+            raise EditRefused("FROZEN_ARITHMETIC_PROFILE")
+        if scalar_request:
+            result["schema"]="hepta.phone-stem.frozen-scalar-f32-edit-cli.v1"
+            result["arithmetic_profile"]=PROFILE
         original=read_bounded(a.original,7952)
         result["original_sha256"]=hashlib.sha256(original).hexdigest()
         if result["original_sha256"]!=request["original_sha256"]:
             raise EditRefused("ORIGINAL_SHA256_MISMATCH")
-        selected,proposal=propose_edit(original,request["features"],request["targets"],
+        proposer=scalar_propose_edit if scalar_request else propose_edit
+        selected,proposal=proposer(original,request["features"],request["targets"],
           request["mask"],request["protection"],training_episode_ids=request["training_episode_ids"],
           validation=request["validation"],max_stored_update_norm=request["max_stored_update_norm"],
           ridge=request.get("ridge",RIDGE))
