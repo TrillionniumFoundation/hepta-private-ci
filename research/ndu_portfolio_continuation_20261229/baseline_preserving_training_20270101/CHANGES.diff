@@ -1,0 +1,683 @@
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py
+@@ -1,4 +1,4 @@
+-"""Source-only prototype of one encoding and actual cached HCSN state steps.
++"""Structured encoder memory and zero-initialized persistent residual context.
+ 
+ Uses a caller-loaded, exact pinned original image/speech model. No owner, optimizer,
+ serialization, native authority, or quality claim is implemented here.
+@@ -31,7 +31,7 @@
+ 
+ 
+ class ContextHead(nn.Module):
+-    """Ordered fixed-size context compression; initialization is explicitly seeded."""
++    """Zero-initialized residual context; original per-event embeddings are retained."""
+     def __init__(self, kind, seed):
+         super().__init__()
+         if kind not in PROFILE or type(seed) is not int or not 0 <= seed < 2**31:
+@@ -41,6 +41,10 @@
+         with torch.random.fork_rng(devices=[]):
+             torch.manual_seed(seed)
+             self.linear = nn.Linear(self.steps*32, 32, device="cpu", dtype=torch.float64)
++            with torch.no_grad():
++                self.linear.weight.zero_()
++                self.linear.bias.zero_()
++        self.initialization = "zero_residual_context_v1"
+ 
+     def forward(self, embedding, mask):
+         if (not finite64(embedding) or tuple(embedding.shape[1:]) != (self.steps,32) or
+@@ -77,6 +81,8 @@
+             raise ValueError("original active allocation")
+         self.events, self.poisoned, self.encoded = [], False, False
+         self.slot, self.context, self.states, self.valid_steps = 0, None, None, None
++        self.embedding = None
++        self._embedding_version = None
+         self._versions = None
+         self._context_version = None
+         self._state_versions = None
+@@ -107,6 +113,8 @@
+                 raise ValueError("parameters changed within one context episode")
+             if self.context is not None and (id(self.context),self.context._version) != self._context_version:
+                 raise ValueError("context was changed in place")
++            if self.embedding is not None and (id(self.embedding),self.embedding._version) != self._embedding_version:
++                raise ValueError("retained encoder memory was changed in place")
+             if self.states is not None and tuple((id(v),v._version) for pair in self.states for v in pair) != self._state_versions:
+                 raise ValueError("fast state was changed outside the stream")
+             if self.valid_steps is not None and (id(self.valid_steps),self.valid_steps._version) != self._length_version:
+@@ -154,11 +162,16 @@
+                 raise ArithmeticError("context shape/domain")
+             states = tuple((torch.full_like(context,.5),torch.full_like(context,.5)) for _ in range(2))
+             self.context, self.states = context, states
++            self.embedding = embedded
++            self._embedding_version = (id(embedded),embedded._version)
+             self.valid_steps, self.slot, self.encoded = lengths.clone(), 0, True
+             self._versions, self._context_version = self._version(), (id(context),context._version)
+             row.update(declared_dense_macs_for_completed_call=batch*self.steps*(self.input_dim*32+32*32),
+                        original_projection_calls=1, context_head_calls=1,
+                        context_tensor_bytes=context.numel()*context.element_size(),
++                       retained_embedding_tensor_bytes=embedded.numel()*embedded.element_size(),
++                       retained_encoder_memory_bytes=(embedded.numel()+context.numel())*8,
++                       initialization=self.head.initialization,
+                        fast_state_tensor_bytes=sum(v.numel()*v.element_size() for pair in states for v in pair))
+             return context
+         return self._invoke("encode",compute)
+@@ -170,7 +183,8 @@
+             batch = self.context.shape[0]
+             row["kernel_started"] = True
+             hidden, proposed, caches = self.model.stem._forward_blocks(
+-                self.context[:,None,:], self.states, True, None, "sequential")
++                self.embedding[:,self.slot:self.slot+1,:] + self.context[:,None,:],
++                self.states, True, None, "sequential")
+             if len(proposed) != 2:
+                 raise ArithmeticError("two actual HCSN state pairs required")
+             active = (self.slot < self.valid_steps)[:,None]
+@@ -183,7 +197,9 @@
+             self.slot += 1
+             row.update(declared_dense_macs_for_completed_call=batch*2*4*32*32, original_block_calls=2,
+                        completed_block_events=batch*2, context_read_elements=batch*32,
+-                       context_read_bytes=batch*32*8)
++                       context_read_bytes=batch*32*8,
++                       embedding_read_elements=batch*32, embedding_read_bytes=batch*32*8,
++                       residual_add_elements=batch*32)
+             return dict(states=self.states, hidden=hidden, block_cache=caches, slot=self.slot)
+         return self._invoke("advance",compute)
+ 
+@@ -209,7 +225,8 @@
+             self.states = tuple((torch.full_like(self.context,.5),torch.full_like(self.context,.5)) for _ in range(2))
+             self.slot = 0
+             row.update(declared_dense_macs_for_completed_call=0, context_reencoded=False,
++                       retained_embedding_reencoded=False,
+                        state_elements_allocated=4*self.context.numel(),
+                        zero_dense_macs_does_not_mean_zero_host_or_memory_cost=True)
+             return self.states
+-        return self._invoke("reset_fast_preserve_C",compute)
++        return self._invoke("reset_fast_preserve_encoder_memory",compute)
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py
+@@ -40,6 +40,8 @@
+         implicit_backward_attempts=result["implicit_backward_attempts"],
+         scalar_iterations=result["scalar_iterations"],
+         scientific_seconds_before_result_write=result.get("scientific_seconds_before_result_write"),
++        structured_ndu_final_quality_gates_passed=result.get("structured_ndu_final_quality_gates_passed", False),
++        production_adoption_authorized=False,
+         quality_is_separate_from_functional_update=True), sort_keys=True))
+     return 0 if result["passed"] else 1
+ 
+@@ -50,7 +52,7 @@
+     except SystemExit:
+         raise
+     except BaseException as error:
+-        failure = dict(schema="hepta.global-ndu-training-bootstrap-failure.v1",
++        failure = dict(schema="hepta.structured-retention-training-bootstrap-failure.v2",
+             error_type=type(error).__name__, error=str(error)[:1024],
+             traceback=traceback.format_exc()[-8192:], scientific_retry_performed=False,
+             scientific_completion_not_inferred=True)
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/retention_gate.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/retention_gate.py
+@@ -0,0 +1,122 @@
++"""Pure per-modality gates; caller measurements are not authenticated here."""
++import math
++
++KINDS = ("image", "speech")
++ATOL, RTOL = 2e-12, 2e-10
++
++
++def scores(value):
++    if type(value) is not dict or set(value) != set(KINDS):
++        raise ValueError("exact image/speech MSE fields required")
++    result = {}
++    for kind, number in value.items():
++        if type(number) not in (int, float) or not math.isfinite(number) or number < 0:
++            raise ValueError("finite nonnegative per-modality MSE required")
++        result[kind] = float(number)
++    return result
++
++
++def measured(content):
++    return scores({kind: content[kind]["mean_mse"] for kind in KINDS})
++
++
++def compare(candidate, references):
++    candidate = scores(candidate)
++    if type(references) is not dict or not references or len(references) > 8:
++        raise ValueError("one to eight named frozen references required")
++    refs = {name: scores(value) for name, value in references.items()}
++    if any(type(name) is not str or not name for name in refs):
++        raise ValueError("named reference identity required")
++    rows = {}
++    for kind in KINDS:
++        floor = min(value[kind] for value in refs.values())
++        limit = floor + ATOL + RTOL * abs(floor)
++        rows[kind] = dict(candidate=candidate[kind], reference_floor=floor,
++                          limit=limit, passed=candidate[kind] <= limit)
++    return dict(schema="hepta.per-modality-retention.v1", passed=all(
++        row["passed"] for row in rows.values()), modalities=rows,
++        references=refs, atol=ATOL, rtol=RTOL, authority="DENY_ALL",
++        authenticated_measurements=False)
++
++
++def training_gate(candidate, current, initial):
++    # Fixed initial floor prevents successive tolerances from resetting the floor.
++    return compare(candidate, {"current_train": current, "initial_train": initial})
++
++
++def validation_gate(candidate, current, initial):
++    return compare(candidate, {"current_validation": current,
++                               "initial_validation": initial})
++
++
++def initial_training_preservation(arm, continuation, cache):
++    if len(continuation) != 128 or any(not math.isfinite(x) for x in continuation):
++        raise ValueError("complete finite initial training law required")
++    if arm == "original_mean":
++        cache["original_initial_training_law"] = tuple(continuation)
++    reference = cache.get("original_initial_training_law")
++    if reference is None:
++        raise ValueError("original initial training law must precede candidate arms")
++    maximum = max(abs(left - right) for left, right in zip(continuation, reference))
++    if any(abs(left - right) > ATOL + RTOL * abs(right)
++           for left, right in zip(continuation, reference)):
++        raise ValueError("zero-context initial training law preservation failed")
++    return dict(passed=True, compared_atoms=128, maximum_absolute_error=maximum,
++        reference="original_mean.initial_train", atol=ATOL, rtol=RTOL,
++        scope="per_example_terminal_continuation_only", test_used=False)
++
++
++def initial_preservation(record, cache):
++    if record["arm"] == "original_mean":
++        cache["original_initial_outputs"] = {"validation": record["initial"]["validation"]}
++    reference = cache.get("original_initial_outputs")
++    if reference is None:
++        raise ValueError("original baseline must precede residual-context arms")
++    maximum = 0.0
++    for split in ("validation",):
++        actual = record["initial"][split]["content"]["continuation"]
++        expected = reference[split]["content"]["continuation"]
++        if len(actual) != 128 or len(expected) != 128:
++            raise ValueError("complete initial 128-atom output comparison")
++        for left, right in zip(actual, expected):
++            if not math.isfinite(left) or not math.isfinite(right):
++                raise ValueError("finite initial values required")
++            difference = abs(left - right)
++            maximum = max(maximum, difference)
++            if difference > ATOL + RTOL * abs(right):
++                raise ValueError("zero-context initial function preservation failed")
++    return dict(passed=True, maximum_absolute_error=maximum,
++                reference="original_mean.initial.validation", compared_atoms=128,
++                scope="per_example_terminal_continuation_only",
++                atol=ATOL, rtol=RTOL, gradient_preservation_not_measured_here=True)
++
++
++def adoption_records(arms, baselines):
++    by_name = {arm["arm"]: arm for arm in arms}
++    if len(by_name) != len(arms):
++        raise ValueError("duplicate arm identity")
++    results = {}
++    for name, arm in by_name.items():
++        if not arm.get("completed") or not by_name.get("original_mean", {}).get("completed"):
++            results[name] = dict(passed=False, reason="incomplete execution")
++            continue
++        prefix = name.rsplit("_", 1)[0]
++        if prefix not in ("original", "structured", "context"):
++            raise ValueError("unknown architecture identity")
++        own_mean = prefix + "_mean"
++        if not by_name.get(own_mean, {}).get("completed"):
++            results[name] = dict(passed=False, reason="paired mean arm incomplete")
++            continue
++        splits = {}
++        for split in ("validation", "test"):
++            refs = {"initial": measured(arm["initial"][split]["content"]),
++                    "original_mean": measured(by_name["original_mean"]["final"][split]["content"]),
++                    "paired_mean": measured(by_name[own_mean]["final"][split]["content"])}
++            for row in baselines["rows"]:
++                if row["split"] == split:
++                    refs[row["name"]] = measured(row["content"])
++            splits[split] = compare(measured(arm["final"][split]["content"]), refs)
++        results[name] = dict(passed=all(row["passed"] for row in splits.values()),
++                             splits=splits, scope="selected_validation_and_exposed_final_test_only",
++                             production_adoption_authorized=False)
++    return results
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py
+@@ -24,7 +24,7 @@
+     if file_identity(freeze_path)["sha256"] != freeze_sha256:
+         raise ValueError("external scientific freeze identity")
+     doc = json.loads(freeze_path.read_bytes())
+-    if doc["schema"] != "hepta.global-ndu-training-source-freeze.v1" or not 16 <= len(doc["files"]) <= 64:
++    if doc["schema"] != 'hepta.structured-retention-training-source-freeze.v2' or not 16 <= len(doc["files"]) <= 64:
+         raise ValueError("bounded complete training source freeze")
+     observed = {}
+     for row in doc["files"]:
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py
+@@ -1,19 +1,50 @@
+-"""Fixed development-heldout evaluation; never used to select an update."""
++"""Selected development validation and final-only, previously exposed test."""
++import torch
+ from training_models import KINDS
+ from training_passes import forward_dataset
+ from training_law import value, common_value, content_summary
++from retention_gate import ATOL, RTOL
+ 
+ 
+-def evaluate(predictors, dataset, split, beta, meter, trace, evidence, arm, phase):
++def initial_predictions(arm, predictions, cache):
++    if arm == "original_mean":
++        cache["original_validation_predictions"] = predictions
++    reference = cache.get("original_validation_predictions")
++    if reference is None or set(predictions) != set(KINDS):
++        raise ValueError("complete original validation predictions must precede candidate arms")
++    rows = {}
++    for kind in KINDS:
++        actual, expected = predictions[kind], reference[kind]
++        if (actual.dtype != torch.float64 or actual.shape != expected.shape
++                or not torch.isfinite(actual).all() or not torch.isfinite(expected).all()
++                or not torch.allclose(actual, expected, atol=ATOL, rtol=RTOL)):
++            raise ValueError("zero-context initial validation output tensor preservation failed")
++        rows[kind] = dict(elements=actual.numel(),
++            maximum_absolute_difference=float((actual - expected).abs().max()), passed=True)
++    return dict(passed=True, modalities=rows, atol=ATOL, rtol=RTOL,
++        scope="actual_initial_validation_output_tensors", test_used=False,
++        all_inputs_or_all_gradients_claim=False)
++
++
++def evaluate(predictors, dataset, split, beta, meter, trace, evidence, arm, phase,
++             initial_cache=None):
+     label = arm + "." + phase + "." + split
++    initial_validation = phase == "initial" and split == "validation"
+     result = forward_dataset(predictors, dataset, split, meter, evidence, label,
+-                             retain_predictions=phase == "final")
++                             retain_predictions=phase == "final" or initial_validation)
+     own_u, own = value(result["y"], beta, trace, evidence, label + ".own")
+     _, common = common_value(result["y"], beta, own_u, own, trace, evidence, label)
+     record = dict(label=label, generation=result["generation"], split=split, phase=phase,
+         own_objective=own, common_ndu_objective=common,
+         content=content_summary(result["y"], result["losses"]),
+-        heldout_kind="development_heldout", used_for_step_selection=False)
++        heldout_kind=("selected_development_validation" if split == "validation"
++                      else "previously_exposed_development_test_final_evaluation_only"),
++        used_for_step_selection=split == "validation")
++    if initial_validation:
++        if initial_cache is None:
++            raise ValueError("initial output preservation cache required")
++        record["initial_output_tensor_preservation"] = initial_predictions(
++            arm, result["predictions"], initial_cache)
+     if phase == "final":
+         artifacts = {}
+         for index, kind in enumerate(KINDS):
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py
+@@ -2,6 +2,7 @@
+ import time
+ import traceback
+ import torch
++from retention_gate import adoption_records
+ from training_data import load, unchanged
+ from training_implicit_ndu import Trace
+ from training_meter import Budget
+@@ -17,10 +18,10 @@
+ def run(args, before, environment, started):
+     evidence = Evidence(args.output, started)
+     trace, budget = Trace(maximum_calls=512), Budget()
+-    report = dict(schema="hepta.global-ndu-training-round.v1", passed=False,
++    report = dict(schema="hepta.structured-retention-training.v2", passed=False,
+         execution_complete=False, training_started=False, native_calls=0,
+         whole_network_global_optimum_claim=False, simultaneous_multimodal_semantic_claim=False,
+-        heldout_kind="development_heldout", quality_is_separate_from_functional_update=True,
++        heldout_kind="selected_validation_and_previously_exposed_final_test", quality_is_separate_from_functional_update=True,
+         arms=[], no_automatic_scientific_retry=True)
+     loaded = None
+     try:
+@@ -32,7 +33,6 @@
+         evidence.document("NORMALIZED_INPUT_IDENTITIES.json", loaded["normalized_identities"])
+         rng = torch.get_rng_state().clone()
+         report["scalar_replication_preflight"] = repeated_atom_preflight(trace, evidence)
+-        report["baselines"] = baselines(loaded["datasets"], trace, evidence)
+         pinned_types = module_types(args.repo)
+         report["pinned_module_type_loads"] = 1
+         initial_cache = {}
+@@ -43,6 +43,11 @@
+             report["arms"].append(record)
+             if evidence.retention_errors or time.monotonic() > evidence.deadline:
+                 break
++        report["baselines"] = baselines(loaded["datasets"], trace, evidence)
++        report["per_modality_final_quality"] = adoption_records(report["arms"], report["baselines"])
++        report["structured_ndu_final_quality_gates_passed"] = report["per_modality_final_quality"].get(
++            "structured_ndu", {}).get("passed", False)
++        report["production_adoption_authorized"] = False
+         report["active_computation_seconds"] = time.monotonic() - started
+         report["active_deadline_satisfied"] = report["active_computation_seconds"] <= 450.
+         source_after = sources(args.repo, args.source_freeze, args.freeze_sha256)
+@@ -57,7 +62,7 @@
+             and report["inputs_unchanged"] and report["rng_unchanged"])
+         report["all_arms_obtained_update"] = (len(report["arms"]) == 4
+             and all(row["accepted_updates"] > 0 for row in report["arms"]))
+-        report["passed"] = (report["execution_complete"] and report["all_arms_obtained_update"]
++        report["passed"] = (report["execution_complete"]
+                             and not evidence.retention_errors)
+     except BaseException as error:
+         report.update(error_type=type(error).__name__, error=str(error)[:1024],
+@@ -80,7 +85,7 @@
+             evidence.document("IMPLICIT_TRACE.json", trace.records)
+             report["evidence"] = evidence.finish()
+             report["scientific_seconds_before_result_write"] = time.monotonic() - started
+-            report["status"] = ("PASSED_FUNCTIONAL_UPDATE" if report["passed"] else
++            report["status"] = ("COMPLETED_FUNCTIONAL_NO_PRODUCTION_ADOPTION" if report["passed"] else
+                 "COMPLETED_WITH_FAILED_UPDATE_GATES" if report["execution_complete"] else
+                 "FAILED_OR_PARTIAL")
+             evidence.document("RESULT.json", report)
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py
+@@ -134,6 +134,7 @@
+         self.evidence.emit("prediction.begin", dict(label=label, generation=generation,
+             kind=kind, architecture=predictor.architecture, declared_quote=list(quote),
+             actual_after_admission=dict(self.budget.actual)))
++        predictor.last_stream = None
+         began = time.monotonic()
+         try:
+             output = predictor.forward(x, lengths, generation)
+@@ -152,6 +153,15 @@
+                 failed_uncompleted_kernel_work_not_inferred_as_zero=True)
+             raise
+         finally:
++            if predictor.last_stream is not None:
++                events = predictor.last_stream.events
++                complete = [row for row in events if row["status"] == "SUCCEEDED"]
++                self.current["structured_context_work"] = dict(
++                    successful_residual_add_elements=sum(row.get("residual_add_elements", 0) for row in complete),
++                    retained_encoder_memory_bytes_at_encode=max((row.get("retained_encoder_memory_bytes", 0) for row in complete), default=0),
++                    stream_attempts=len(events), stream_completed=len(complete),
++                    failed_stream_work_unknown=any(row["status"] != "SUCCEEDED" for row in events),
++                    aggregate_autograd_and_host_memory_not_measured=True)
+             self.current["host_seconds"] = time.monotonic() - began
+             self.current["actual_cumulative"] = dict(self.budget.actual)
+             failed = self.current["status"] == "FAILED"
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py
+@@ -8,10 +8,10 @@
+ 
+ KINDS = ("image", "speech")
+ HEAD_SEEDS = {"image": 3301, "speech": 3302}
+-ACTIVE_COUNTS = {"original": (66480, 282912), "context": (95184, 348480)}
++ACTIVE_COUNTS = {"original": (66480, 282912), "structured_context_v1": (95184, 348480)}
+ PER_EXAMPLE = {
+     "original": {"image": (312832, 56, 6272), "speech": (925696, 128, 32768)},
+-    "context": {"image": (341504, 56, 6272), "speech": (991232, 128, 32768)},
++    "structured_context_v1": {"image": (341504, 56, 6272), "speech": (991232, 128, 32768)},
+ }
+ 
+ 
+@@ -44,14 +44,15 @@
+         if kind not in KINDS or architecture not in ACTIVE_COUNTS:
+             raise ValueError("fixed predictor")
+         self.kind, self.architecture, self.model = kind, architecture, model
+-        self.head = ContextHead(kind, HEAD_SEEDS[kind]) if architecture == "context" else None
++        self.head = ContextHead(kind, HEAD_SEEDS[kind]) if architecture == "structured_context_v1" else None
++        self.last_stream = None
+         self.model.eval()
+         if self.head is not None:
+             self.head.eval()
+         active = self.parameters(active_only=True)
+         if sum(p.numel() for p in active.values()) != ACTIVE_COUNTS[architecture][KINDS.index(kind)]:
+             raise ValueError("frozen active parameter count")
+-        if len(active) != (20 if architecture == "context" else 18):
++        if len(active) != (20 if architecture == "structured_context_v1" else 18):
+             raise ValueError("frozen active tensor count")
+ 
+     def parameters(self, active_only=False):
+@@ -79,6 +80,7 @@
+                       else self.model(x, lengths, trace=True))
+         else:
+             stream = ContextStream(self.model, self.head, self.kind, generation)
++            self.last_stream = stream
+             stream.encode_once(x, lengths)
+             for _ in range(stream.steps):
+                 stream.advance_one()
+@@ -123,7 +125,8 @@
+     return {kind: dict(model=p.model.configuration, stem=asdict(p.model.stem.config),
+                        architecture=p.architecture,
+                        head=None if p.head is None else dict(
+-                           kind=p.head.kind, seed=p.head.seed, steps=p.head.steps))
++                           kind=p.head.kind, seed=p.head.seed, steps=p.head.steps,
++                            initialization=p.head.initialization))
+             for kind, p in predictors.items()}
+ 
+ 
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py
+@@ -1,4 +1,4 @@
+-"""Four predeclared paired-model training arms; quality is reported separately."""
++"""Four paired arms, at most three updates; test is evaluated after updates."""
+ import gc
+ import hashlib
+ import traceback
+@@ -6,16 +6,21 @@
+ from training_meter import Meter
+ from training_evaluate import evaluate
+ from training_updates import update
+-from training_update_utils import ARMS, retain_current
++from training_update_utils import ARMS, retain_current, restore
+ from training_law import common_value, content_summary
+ from training_run_helpers import check_reusable_values, movements
++from retention_gate import initial_preservation, measured
++
++MAX_UPDATES = 3
+ 
+ 
+ def run_arm(arm, pinned_types, loaded, trace, budget, evidence, initial_cache):
+     architecture, beta = ARMS[arm]
+     before = dict(budget.actual)
+     record = dict(arm=arm, architecture=architecture, beta=beta, status="STARTED",
+-                  completed=False, accepted_updates=0, updates=[], initial={}, final={})
++                  completed=False, accepted_updates=0, updates=[], initial={}, final={},
++                  maximum_updates=MAX_UPDATES, maximum_trials_per_update=6,
++                  validation_used_for_step_selection=True, test_used_for_step_selection=False)
+     predictors, meter = None, None
+     try:
+         evidence.guard()
+@@ -33,13 +38,18 @@
+         record["initial_checkpoint"] = saved
+         evidence.emit("arm.begin", dict(arm=arm, architecture=architecture, beta=beta,
+             checkpoint=saved, activity_before=before))
+-        for split in ("validation", "test"):
+-            record["initial"][split] = evaluate(predictors, loaded["datasets"][split],
+-                split, beta, meter, trace, evidence, arm, "initial")
++        record["initial"]["validation"] = evaluate(predictors, loaded["datasets"]["validation"],
++            "validation", beta, meter, trace, evidence, arm, "initial", initial_cache=initial_cache)
++        record["initial_continuation_preservation"] = initial_preservation(record, initial_cache)
++        initial_validation = measured(record["initial"]["validation"]["content"])
++        validation_state = dict(initial=dict(initial_validation), current=dict(initial_validation),
++                                current_parameter_identities=identities)
++        retention_floor = {}
+         last, last_value = None, None
+-        for step in range(6):
++        for step in range(MAX_UPDATES):
+             one, last, last_value = update(arm, step, predictors, loaded["datasets"]["train"],
+-                meter, budget, trace, evidence, record["accepted_updates"])
++                loaded["datasets"]["validation"], meter, budget, trace, evidence,
++                record["accepted_updates"], retention_floor, validation_state, initial_cache)
+             record["updates"].append(one)
+             if step == 0:
+                 record["initial_train_common"] = one["initial_common"]
+@@ -49,6 +59,8 @@
+             else:
+                 record["stopping_reason"] = one["status"]
+                 break
++        record["initial_train_floor"] = dict(retention_floor)
++        record["final_validation_reference"] = dict(validation_state["current"])
+         if last is None:
+             raise RuntimeError("no completed initial training law")
+         check_reusable_values(predictors, loaded["datasets"]["train"], last)
+@@ -63,13 +75,26 @@
+                 split, beta, meter, trace, evidence, arm, "final")
+         record["parameter_movements"] = movements(predictors, initial)
+         record["final_parameter_identities"] = value_identity(predictors)
++        final = {name: p.detach().clone() for name, p in parameters(predictors).items()}
++        try:
++            restore(parameters(predictors), initial)
++            if value_identity(predictors) != identities:
++                raise ValueError("initial test baseline must use exact initial parameters and buffers")
++            record["initial"]["test"] = evaluate(predictors, loaded["datasets"]["test"],
++                "test", beta, meter, trace, evidence, arm, "initial_after_training")
++        finally:
++            restore(parameters(predictors), final)
++            if value_identity(predictors) != record["final_parameter_identities"]:
++                raise ValueError("final weights must survive post-training initial-test comparison")
+         record["common_ndu_change"] = {split:
+             record["final"][split]["common_ndu_objective"]["value"] -
+             record["initial"][split]["common_ndu_objective"]["value"]
+             for split in ("validation", "test")}
+-        record.update(completed=True, status="COMPLETED",
++        record.update(completed=True,
++            status="COMPLETED" if record["accepted_updates"] else "COMPLETED_NO_ACCEPTABLE_UPDATE",
+             actual_parameter_update_observed=record["accepted_updates"] > 0,
+-            quality_requires_reported_heldout_comparison=True)
++            test_evaluated_only_after_training=True,
++            quality_requires_reported_final_comparison=True)
+     except BaseException as error:
+         record.update(status="FAILED", error_type=type(error).__name__,
+             error=str(error)[:1024], traceback=traceback.format_exc()[-8192:],
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py
+@@ -6,8 +6,8 @@
+ ARMS = {
+     "original_mean": ("original", 0.),
+     "original_ndu": ("original", .1),
+-    "context_mean": ("context", 0.),
+-    "context_ndu": ("context", .1),
++    "structured_mean": ("structured_context_v1", 0.),
++    "structured_ndu": ("structured_context_v1", .1),
+ }
+ 
+ 
+--- basis/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py
++++ candidate/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py
+@@ -1,19 +1,28 @@
+-"""One full-law update and its fixed, charged six-proposal search."""
++"""Full-law ascent, frozen train/validation constraints and charged rollback."""
+ import sys
+ import torch
+-from training_models import Fence, parameters, tensor_identity
++from training_models import Fence, parameters, tensor_identity, value_identity
+ from training_data import flat_tensors, keys
+ from training_passes import forward_dataset, replay_gradient
+ from training_law import law, value, common_value
+ from training_update_utils import ARMS, checkpoint, direction, restore, retain_current
++from retention_gate import training_gate, validation_gate, initial_training_preservation
+ 
+ 
+-def update(arm, step, predictors, dataset, meter, budget, trace, evidence, accepted_steps):
++def update(arm, step, predictors, dataset, validation, meter, budget, trace,
++           evidence, accepted_steps, retention_floor, validation_state, initial_cache):
+     architecture, beta = ARMS[arm]
+     label = arm + ".update." + str(step)
++    if value_identity(predictors) != validation_state["current_parameter_identities"]:
++        raise ValueError("validation reference must bind the current parameter values")
+     fence = Fence(predictors, flat_tensors(dataset), label)
+     first = forward_dataset(predictors, dataset, "train", meter, evidence,
+                             label + ".first", fence=fence)
++    preserved = (initial_training_preservation(arm, first["y"].tolist(), initial_cache)
++                 if step == 0 else None)
++    current_mse = {kind: float(loss.mean()) for kind, loss in first["losses"].items()}
++    if not retention_floor:
++        retention_floor.update(current_mse)
+     frozen, current = law(first["y"], beta, keys("train", dataset),
+                          fence.generation, trace, evidence, label)
+     initial_common = None
+@@ -35,12 +44,20 @@
+         replace=gradient_name in evidence.private_files)
+     result = dict(step=step, status="NO_ASCENT_DIRECTION", accepted=False,
+         old_value=current, initial_common=initial_common, generation=fence.generation,
++        initial_train_continuation_preservation=preserved,
++        initial_train_floor=dict(retention_floor), current_train_mse=current_mse,
++        initial_validation_floor=dict(validation_state["initial"]),
++        current_validation_mse=dict(validation_state["current"]),
++        optimizer=dict(kind="stateless_group_normalized_full_law_ascent",
++            persistent_optimizer_tensors=0, accepted_steps_before=accepted_steps,
++            accepted_steps_after=accepted_steps),
+         gradient_point=point, gradient=grad, direction_groups=groups,
+         slope=slope, trials=[], final_generation=fence.generation)
+     if slope <= 0.:
+         evidence.emit("optimizer.no_ascent_direction", result)
+         return result, first, current
+     original = {name: p.detach().clone() for name, p in active.items()}
++    original_values = value_identity(predictors)
+     inactive = {name: tensor_identity(p) for name, p in parameters(predictors).items()
+                 if not p.requires_grad}
+     committed = False
+@@ -61,10 +78,30 @@
+             candidate_u, candidate_value = value(candidate["y"], beta, trace, evidence, trial_label)
+             gain = candidate_value["rhs"] - current["rhs"]
+             required = 1e-4 * eta * slope + 8e-12
+-            accept = gain >= required
++            candidate_mse = {kind: float(loss.mean()) for kind, loss in candidate["losses"].items()}
++            retention = training_gate(candidate_mse, current_mse, retention_floor)
++            preliminary = gain >= required and retention["passed"]
++            validation_retention = dict(passed=False, attempted=False,
++                reason="train_gain_or_retention_gate_rejected")
++            candidate_validation_mse = None
++            if preliminary:
++                validation_result = forward_dataset(predictors, validation, "validation", meter,
++                    evidence, trial_label + ".validation")
++                candidate["fence"].check(content=True)
++                candidate_validation_mse = {
++                    kind: float(loss.mean()) for kind, loss in validation_result["losses"].items()}
++                validation_retention = validation_gate(candidate_validation_mse,
++                    validation_state["current"], validation_state["initial"])
++                validation_retention.update(attempted=True,
++                    measured_generation=validation_result["generation"],
++                    same_parameter_values_as_training_candidate=True,
++                    validation_used_for_step_selection=True, test_used_for_step_selection=False)
++            accept = preliminary and validation_retention["passed"]
+             row = dict(trial=j, eta=eta, observed_F_gain=gain, required_F_gain=required,
+                 accepted=bool(accept), observed_U_gain=candidate_value["value"] - current["value"],
+-                actual_trial_value=candidate_value, generation=candidate["generation"])
++                actual_trial_value=candidate_value, generation=candidate["generation"],
++                per_modality_train_retention=retention,
++                per_modality_validation_retention=validation_retention)
+             result["trials"].append(row)
+             evidence.emit("optimizer.trial_decision", dict(label=label, **row))
+             if accept:
+@@ -73,23 +110,38 @@
+                 saved = retain_current(evidence, arm, predictors, accepted_steps + 1,
+                                        candidate["generation"])
+                 committed = True
++                validation_state["current"] = dict(candidate_validation_mse)
++                validation_state["current_parameter_identities"] = value_identity(predictors)
+                 result.update(status="ACCEPTED", accepted=True, accepted_checkpoint=saved,
+                               final_generation=candidate["generation"])
++                result["optimizer"]["accepted_steps_after"] = accepted_steps + 1
+                 latest, latest_value = candidate, candidate_value
+                 break
+             restore(active, original)
+-            if any(tensor_identity(parameters(predictors)[name]) != pin for name, pin in inactive.items()):
+-                raise ValueError("inactive parameters changed")
++            if value_identity(predictors) != original_values:
++                raise ValueError("rejected trial must restore all parameter and buffer values")
++            row["rollback_verified"] = True
++            evidence.emit("optimizer.trial_rollback", dict(label=label, trial=j,
++                all_parameter_and_buffer_values_restored=True,
++                accepted_steps_unchanged=True, all_attempt_work_retained=True))
+         if not committed:
+-            result["status"] = "LINE_SEARCH_EXHAUSTED"
++            result.update(status="LINE_SEARCH_EXHAUSTED", rollback_verified=True,
++                no_acceptable_update=True, all_attempt_work_retained=True)
+         result["final_value"] = latest_value
+-        evidence.emit("optimizer.update_complete", result, allow_late=True)
++        completion = {key: value for key, value in result.items() if key != "trials"}
++        completion.update(trial_count=len(result["trials"]), trial_decisions=dict(
++            event="optimizer.trial_decision", label=label,
++            indices=[row["trial"] for row in result["trials"]],
++            complete_rows_also_retained_in_arm_and_result=True))
++        evidence.emit("optimizer.update_complete", completion, allow_late=True)
+         return result, latest, latest_value
+     finally:
+         active_error = sys.exc_info()[0] is not None
+         try:
+             if not committed:
+                 restore(active, original)
++                if value_identity(predictors) != original_values:
++                    raise ValueError("uncommitted update must restore model and buffers")
+             if any(tensor_identity(parameters(predictors)[name]) != pin for name, pin in inactive.items()):
+                 raise ValueError("inactive parameter preservation")
+         except BaseException as error:
