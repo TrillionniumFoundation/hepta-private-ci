@@ -1,0 +1,1471 @@
+{
+  "schema": "hcsn_shared_static_drift_observation_v1",
+  "status_before_execution": "frozen_protocol_only_no_science",
+  "scope": {
+    "model": "two shared static drift environments; common diffusion/reset/refractory/caps",
+    "new_candidate": "exact complete held-window observations, posterior enclosure, conditional prepayment coefficients",
+    "not_implemented": [
+      "complete mixed-root risk budget controller",
+      "owner observation transport",
+      "physical action execution",
+      "general partial-observation cost optimization"
+    ],
+    "observation_source_status": "mathematical fixtures; physical completeness and hidden-label exclusion remain source-unproven",
+    "prior_and_horizon": "original model inputs fixed; no posterior reset or deadline adjustment",
+    "reference": "direct killed Gaussian image difference and first-hit density product; no candidate imports or score calls",
+    "reference_uncertainty": "200/240-digit comparisons and their difference are reported; mpmath is not claimed to supply rigorous reference intervals",
+    "gradient_primitive_trust": "existing frozen-qualified hold_budget.gradient_integral; new checks cover mixing arithmetic, zero resource coefficients, and fixed absolute endpoint identity"
+  },
+  "source_anchor": {
+    "original_theory_head": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
+    "old_observation_admission_head": "142afe5d3e953cdae01d5d0717ed2838a6ac5a1e",
+    "old_twelve_source_freeze_blob": "1284cb0ca0ddb532a2d9724d292a8ff3726223d4",
+    "old_twelve_source_freeze_sha256": "2e1f74a61c5ab62567aa4718475641b67516648a821b828ecd8b0660fb20fc39",
+    "new_theory_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
+    "source_provenance_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063"
+  },
+  "candidate_precision": 100,
+  "reference_precisions": [
+    200,
+    240
+  ],
+  "reference_max_precision_difference": "1e-180",
+  "reference_mass_residual_tolerance": "1e-170",
+  "reference_flux_relative_residual_tolerance": "1e-170",
+  "maximum_nominal_posterior_interval_width": "1e-60",
+  "comparison_rule": "Both serialized high-precision Bayes values must lie inside the candidate interval; record both and their precision difference. Structural priors and identical hypotheses use the exact independent structural posterior.",
+  "reference_domain": {
+    "cells": [
+      1,
+      2
+    ],
+    "diffusion": [
+      "1/4",
+      "2"
+    ],
+    "active_distance": [
+      "1/20",
+      "4"
+    ],
+    "nohit_endpoint": [
+      "1/20",
+      "4"
+    ],
+    "active_duration": [
+      "1/100",
+      "2"
+    ],
+    "absolute_effective_drift_max": "4"
+  },
+  "cases": [
+    {
+      "name": "single_complete_nohit",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "41/4",
+          "actions": [
+            "1/4"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "1/4",
+                "end_distance": "9/20"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-17/80"
+          ],
+          "expected_A": [
+            "1/4"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "9/20"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        },
+        {
+          "absolute_end": "43/4",
+          "actions": [
+            "0"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "1/2",
+                "end_distance": "13/20"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-1/80"
+          ],
+          "expected_A": [
+            "3/4"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "13/20"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "single_hit_reset_tail",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "211/20",
+          "actions": [
+            "-1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "hit",
+                "duration": "1/10"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/5"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/4",
+                "end_distance": "4/5"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-9/40"
+          ],
+          "expected_A": [
+            "7/20"
+          ],
+          "expected_counts": [
+            1
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "4/5"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two_resets_and_unfinished_tail",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/10"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "53/5",
+          "actions": [
+            "0"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "hit",
+                "duration": "1/10"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/10"
+              },
+              {
+                "kind": "hit",
+                "duration": "1/10"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/10"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/5",
+                "end_distance": "1/2"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-13/10"
+          ],
+          "expected_A": [
+            "2/5"
+          ],
+          "expected_counts": [
+            2
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "1/2"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "known_action_changes_and_partial_wait",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "51/5",
+          "actions": [
+            "-1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "1/5",
+                "end_distance": "11/20"
+              }
+            ]
+          ],
+          "expected_S": [
+            "1/20"
+          ],
+          "expected_A": [
+            "1/5"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "11/20"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        },
+        {
+          "absolute_end": "209/20",
+          "actions": [
+            "3/4"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "hit",
+                "duration": "1/10"
+              },
+              {
+                "kind": "wait",
+                "duration": "3/20"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-23/40"
+          ],
+          "expected_A": [
+            "3/10"
+          ],
+          "expected_counts": [
+            1
+          ],
+          "expected_phases": [
+            "refractory"
+          ],
+          "expected_distances": [
+            "0"
+          ],
+          "expected_ages": [
+            "3/20"
+          ]
+        },
+        {
+          "absolute_end": "211/20",
+          "actions": [
+            "0"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "wait",
+                "duration": "1/20"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/20",
+                "end_distance": "31/50"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-111/200"
+          ],
+          "expected_A": [
+            "7/20"
+          ],
+          "expected_counts": [
+            1
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "31/50"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shared_environment_initial_refractory",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "refractory",
+            "age": "1/10"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "103/10",
+          "actions": [
+            "1/4",
+            "-1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "wait",
+                "duration": "1/10"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/5",
+                "end_distance": "1/2"
+              }
+            ],
+            [
+              {
+                "kind": "nohit",
+                "duration": "3/10",
+                "end_distance": "1"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-3/20",
+            "1/4"
+          ],
+          "expected_A": [
+            "1/5",
+            "3/10"
+          ],
+          "expected_counts": [
+            0,
+            0
+          ],
+          "expected_phases": [
+            "active",
+            "active"
+          ],
+          "expected_distances": [
+            "1/2",
+            "1"
+          ],
+          "expected_ages": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shared_environment_two_windows",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "52/5",
+          "actions": [
+            "0",
+            "1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "hit",
+                "duration": "1/10"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/5"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/10",
+                "end_distance": "13/20"
+              }
+            ],
+            [
+              {
+                "kind": "nohit",
+                "duration": "2/5",
+                "end_distance": "3/4"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-11/20",
+            "-7/20"
+          ],
+          "expected_A": [
+            "1/5",
+            "2/5"
+          ],
+          "expected_counts": [
+            1,
+            0
+          ],
+          "expected_phases": [
+            "active",
+            "active"
+          ],
+          "expected_distances": [
+            "13/20",
+            "3/4"
+          ],
+          "expected_ages": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "absolute_end": "107/10",
+          "actions": [
+            "-1/4",
+            "-1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "3/10",
+                "end_distance": "11/20"
+              }
+            ],
+            [
+              {
+                "kind": "hit",
+                "duration": "1/20"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/4"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-23/40",
+            "-43/40"
+          ],
+          "expected_A": [
+            "1/2",
+            "9/20"
+          ],
+          "expected_counts": [
+            1,
+            1
+          ],
+          "expected_phases": [
+            "active",
+            "active"
+          ],
+          "expected_distances": [
+            "11/20",
+            "7/10"
+          ],
+          "expected_ages": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "identical_hypotheses",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "1/5",
+            "-2/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "7/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "refractory",
+            "age": "1/10"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "103/10",
+          "actions": [
+            "1/4",
+            "-1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "wait",
+                "duration": "1/10"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/5",
+                "end_distance": "1/2"
+              }
+            ],
+            [
+              {
+                "kind": "nohit",
+                "duration": "3/10",
+                "end_distance": "1"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-3/20",
+            "1/4"
+          ],
+          "expected_A": [
+            "1/5",
+            "3/10"
+          ],
+          "expected_counts": [
+            0,
+            0
+          ],
+          "expected_phases": [
+            "active",
+            "active"
+          ],
+          "expected_distances": [
+            "1/2",
+            "1"
+          ],
+          "expected_ages": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "posterior_structural_exact": "7/8",
+      "posterior_structural_reason": "Identical drifts give identical killed/hit densities for every record."
+    },
+    {
+      "name": "structural_prior_0",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "0",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "41/4",
+          "actions": [
+            "1/4"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "1/4",
+                "end_distance": "9/20"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-17/80"
+          ],
+          "expected_A": [
+            "1/4"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "9/20"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ],
+      "posterior_structural_exact": "0",
+      "posterior_structural_reason": "The original prior has support on only one hypothesis."
+    },
+    {
+      "name": "structural_prior_1",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "41/4",
+          "actions": [
+            "1/4"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "1/4",
+                "end_distance": "9/20"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-17/80"
+          ],
+          "expected_A": [
+            "1/4"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "9/20"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ],
+      "posterior_structural_exact": "1",
+      "posterior_structural_reason": "The original prior has support on only one hypothesis."
+    },
+    {
+      "name": "all_cells_wait_no_information",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "refractory",
+            "age": "0"
+          }
+        ]
+      },
+      "posterior_structural_exact": "1/8",
+      "windows": [
+        {
+          "absolute_end": "41/4",
+          "actions": [
+            "-1"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "wait",
+                "duration": "1/4"
+              }
+            ]
+          ],
+          "expected_S": [
+            "0"
+          ],
+          "expected_A": [
+            "0"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "refractory"
+          ],
+          "expected_distances": [
+            "0"
+          ],
+          "expected_ages": [
+            "1/4"
+          ]
+        }
+      ],
+      "posterior_structural_reason": "Only deterministic waiting is observed; both likelihoods equal exactly one."
+    },
+    {
+      "name": "environment_label_swap",
+      "model": {
+        "beta_by_environment": [
+          [
+            "9/10",
+            "4/5"
+          ],
+          [
+            "1/5",
+            "-2/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "7/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "52/5",
+          "actions": [
+            "0",
+            "1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "hit",
+                "duration": "1/10"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/5"
+              },
+              {
+                "kind": "nohit",
+                "duration": "1/10",
+                "end_distance": "13/20"
+              }
+            ],
+            [
+              {
+                "kind": "nohit",
+                "duration": "2/5",
+                "end_distance": "3/4"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-11/20",
+            "-7/20"
+          ],
+          "expected_A": [
+            "1/5",
+            "2/5"
+          ],
+          "expected_counts": [
+            1,
+            0
+          ],
+          "expected_phases": [
+            "active",
+            "active"
+          ],
+          "expected_distances": [
+            "13/20",
+            "3/4"
+          ],
+          "expected_ages": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "absolute_end": "107/10",
+          "actions": [
+            "-1/4",
+            "-1/2"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "3/10",
+                "end_distance": "11/20"
+              }
+            ],
+            [
+              {
+                "kind": "hit",
+                "duration": "1/20"
+              },
+              {
+                "kind": "wait",
+                "duration": "1/4"
+              }
+            ]
+          ],
+          "expected_S": [
+            "-23/40",
+            "-43/40"
+          ],
+          "expected_A": [
+            "1/2",
+            "9/20"
+          ],
+          "expected_counts": [
+            1,
+            1
+          ],
+          "expected_phases": [
+            "active",
+            "active"
+          ],
+          "expected_distances": [
+            "11/20",
+            "7/10"
+          ],
+          "expected_ages": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "complement_of": "shared_environment_two_windows"
+    },
+    {
+      "name": "opposite_drift_informative_nohit",
+      "model": {
+        "beta_by_environment": [
+          [
+            "-3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "absolute_end": "51/5",
+          "actions": [
+            "-1"
+          ],
+          "records_by_cell": [
+            [
+              {
+                "kind": "nohit",
+                "duration": "1/5",
+                "end_distance": "2"
+              }
+            ]
+          ],
+          "expected_S": [
+            "8/5"
+          ],
+          "expected_A": [
+            "1/5"
+          ],
+          "expected_counts": [
+            0
+          ],
+          "expected_phases": [
+            "active"
+          ],
+          "expected_distances": [
+            "2"
+          ],
+          "expected_ages": [
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "density_mass_cases": [
+    {
+      "name": "zero_drift",
+      "diffusion": "1/2",
+      "drift": "0",
+      "distance": "3/5",
+      "duration": "3/4"
+    },
+    {
+      "name": "negative_drift",
+      "diffusion": "1/2",
+      "drift": "-4/5",
+      "distance": "3/5",
+      "duration": "3/4"
+    },
+    {
+      "name": "positive_drift",
+      "diffusion": "1/2",
+      "drift": "6/5",
+      "distance": "3/5",
+      "duration": "3/4"
+    },
+    {
+      "name": "short_positive",
+      "diffusion": "3/5",
+      "drift": "13/10",
+      "distance": "9/10",
+      "duration": "1/10"
+    },
+    {
+      "name": "near_boundary_endpoint_flux",
+      "diffusion": "1/4",
+      "drift": "-1",
+      "distance": "1/20",
+      "duration": "1/5"
+    },
+    {
+      "name": "longer_reset_distance",
+      "diffusion": "1",
+      "drift": "1/2",
+      "distance": "7/10",
+      "duration": "3/2"
+    }
+  ],
+  "coefficient_queries": {
+    "at_root_and_after_every_window": true,
+    "endpoint": "unchanged absolute deadline",
+    "resource_weights": "all ones, plus first coefficient structurally zero",
+    "independent_arithmetic": "exact Fraction endpoint maxima of reported frozen primitive upper bounds; posterior reference point also below upper coefficient",
+    "debits_or_owner_execution": 0
+  },
+  "statistic_boundary_cases": [
+    {
+      "name": "negative_huge_score_unresolved",
+      "beta_by_environment": [
+        [
+          "-100"
+        ],
+        [
+          "100"
+        ]
+      ],
+      "diffusion": [
+        "1/2"
+      ],
+      "prior_one": "1/2",
+      "S": [
+        "1000"
+      ],
+      "A": [
+        "1"
+      ],
+      "expected_status": "numeric_domain_unresolved",
+      "expected_interval": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "positive_huge_score_unresolved",
+      "beta_by_environment": [
+        [
+          "-100"
+        ],
+        [
+          "100"
+        ]
+      ],
+      "diffusion": [
+        "1/2"
+      ],
+      "prior_one": "1/2",
+      "S": [
+        "-1000"
+      ],
+      "A": [
+        "1"
+      ],
+      "expected_status": "numeric_domain_unresolved",
+      "expected_interval": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "zero_activity_exact_prior",
+      "beta_by_environment": [
+        [
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "diffusion": [
+        "1/2"
+      ],
+      "prior_one": "1/8",
+      "S": [
+        "0"
+      ],
+      "A": [
+        "0"
+      ],
+      "expected_status": "enclosed",
+      "expected_interval": [
+        "0.125",
+        "0.125"
+      ]
+    }
+  ],
+  "guard_names": [
+    "bad_prior",
+    "different_diffusion_environment_field",
+    "zero_diffusion",
+    "negative_reset",
+    "zero_refractory",
+    "negative_cap",
+    "drift_shape_mismatch",
+    "initial_active_zero_distance",
+    "initial_age_at_release",
+    "precision_79",
+    "stale_window_end",
+    "past_root_deadline",
+    "missing_cell",
+    "incomplete_tail",
+    "overlong_tail",
+    "zero_record_duration",
+    "negative_record_duration",
+    "nohit_zero_endpoint",
+    "nohit_negative_endpoint",
+    "nohit_missing_endpoint",
+    "nohit_extra_reset_jump",
+    "hit_extra_endpoint",
+    "wait_during_active",
+    "active_before_release",
+    "wait_past_release",
+    "action_above_cap",
+    "boolean_action",
+    "unknown_observation_kind",
+    "unknown_record_field",
+    "planned_stale_end",
+    "planned_past_deadline",
+    "negative_resource_weight",
+    "boolean_resource_weight",
+    "wrong_resource_shape",
+    "negative_activity_stat",
+    "displacement_without_activity",
+    "negative_statistic_diffusion"
+  ],
+  "state_integrity_checks": [
+    "all rejected observations leave snapshot unchanged",
+    "initial model mutation cannot change internal contract",
+    "returned snapshot mutation cannot change internal state",
+    "returned observation mutation cannot change internal state",
+    "returned coefficient mutation cannot change internal state"
+  ],
+  "source_limitations_checks": [
+    "all snapshots and successful records retain physical_observations_proved=false",
+    "owner_executions=0",
+    "planned coefficient reports pathwise_drift_bound=false and debited=false",
+    "record parser cannot independently detect false physical nohit assertions or hidden-label access"
+  ],
+  "correlation_algebra": {
+    "prior_one": "1/2",
+    "cell_hit_probabilities_by_environment": [
+      [
+        "1/10",
+        "1/10"
+      ],
+      [
+        "9/10",
+        "9/10"
+      ]
+    ],
+    "expected_joint_both": "41/100",
+    "incorrect_product_of_marginals": "1/4",
+    "scope": "algebraic shared-latent example, not a new physical simulation"
+  },
+  "no_random_time_refund_interface": true,
+  "outputs": [
+    "CASE_*_OBSERVATIONS.json",
+    "DENSITY_MASS.json",
+    "STATISTIC_BOUNDARIES.json",
+    "GUARDS.json",
+    "CHECKS.json",
+    "SUMMARY.json",
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "FAILURE.json if any"
+  ],
+  "retain_all_failures_and_unresolved": true,
+  "science_runs_before_freeze": 0,
+  "owner_executions": 0,
+  "zero_score_comparison": "Exact-zero-score nominal fixtures require an independent structural reason; numerical density products are not treated as exact from candidate score alone.",
+  "nominal_window_count": 17,
+  "boundary_model_checks": [
+    "zero root duration has prior posterior and completed state",
+    "zero cap admits only known zero action"
+  ],
+  "dependencies": {
+    "mpmath": "1.3.0"
+  }
+}
