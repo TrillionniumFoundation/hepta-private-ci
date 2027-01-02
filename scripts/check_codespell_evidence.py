@@ -85,6 +85,10 @@ REVIEWED_CURRENT_HISTORICAL_SOURCES = {
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
     }
 }
+HISTORICAL_TRANSITION_PATH = "scripts/codespell_historical_source_transition.json"
+HISTORICAL_TRANSITION_DIGEST = (
+    "672fc6d1f8ef62aab23fbf8ae4198fa12b357485d627fc0eff959dc29b58ec14"
+)
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
     "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a"
@@ -687,6 +691,138 @@ def historical_replay_plan(files, overrides=None):
     return sources, bindings
 
 
+def load_historical_transition(data, expected_digest):
+    """Append a source transition without changing any diagnostic allowance."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("historical source transition changed")
+    review = json.loads(data)
+    if not isinstance(review, dict) or set(review) != {
+        "schema", "review_state", "source_commit", "ledger_sha256",
+        "scanner_version", "path", "replay_source", "current_source",
+        "insertion", "additional_diagnostic_allowances", "review_note",
+    }:
+        raise ValueError("invalid historical source transition fields")
+    path = canonical_path(review["path"])
+    prior = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
+    if (
+        type(review["schema"]) is not int
+        or review["schema"] != 1
+        or review["review_state"] != "task-authorized-historical-source-transition"
+        or not isinstance(review["source_commit"], str)
+        or not HEX40.fullmatch(review["source_commit"])
+        or prior is None
+        or review["ledger_sha256"] != LEDGER_DIGEST
+        or prior["ledger_digest"] != LEDGER_DIGEST
+        or review["scanner_version"] != SCANNER_VERSION
+        or review["additional_diagnostic_allowances"] != []
+        or not isinstance(review["review_note"], str)
+        or not review["review_note"].strip()
+    ):
+        raise ValueError("unreviewed historical source transition")
+    old, current = review["replay_source"], review["current_source"]
+    for row, keys in (
+        (old, {"path", "blob", "bytes", "sha256"}),
+        (current, {"blob", "bytes", "sha256"}),
+    ):
+        if (
+            not isinstance(row, dict)
+            or set(row) != keys
+            or not isinstance(row["blob"], str)
+            or not HEX40.fullmatch(row["blob"])
+            or not isinstance(row["sha256"], str)
+            or not HEX64.fullmatch(row["sha256"])
+            or type(row["bytes"]) is not int
+            or not 0 < row["bytes"] <= 1048576
+        ):
+            raise ValueError("invalid transition source identity")
+    required = (
+        f"{HISTORICAL_REPLAY_PREFIX}/{prior['current_blob']}/"
+        f"{PurePosixPath(path).name}.bin"
+    )
+    if (
+        canonical_path(old["path"]) != required
+        or old["blob"] != prior["current_blob"]
+        or current["blob"] in {prior["prior_blob"], prior["current_blob"]}
+    ):
+        raise ValueError("transition must retain the sealed historical source")
+    insertion = review["insertion"]
+    if (
+        not isinstance(insertion, dict)
+        or set(insertion) != {"before_line", "utf8_text", "bytes", "sha256"}
+        or type(insertion["before_line"]) is not int
+        or insertion["before_line"] < 1
+        or not isinstance(insertion["utf8_text"], str)
+        or not insertion["utf8_text"].endswith("\n")
+        or "\r" in insertion["utf8_text"]
+        or type(insertion["bytes"]) is not int
+        or not 0 < insertion["bytes"] <= 65536
+    ):
+        raise ValueError("invalid transition insertion")
+    raw = insertion["utf8_text"].encode("utf-8")
+    if (
+        len(raw) != insertion["bytes"]
+        or hashlib.sha256(raw).hexdigest() != insertion["sha256"]
+        or current["bytes"] != old["bytes"] + len(raw)
+    ):
+        raise ValueError("transition insertion identity changed")
+    return review
+
+
+def transition_replay_plan(historical_files, sources, bindings, review):
+    """Keep the sealed replay while binding all three source generations."""
+    path, old = review["path"], review["replay_source"]
+    prior = REVIEWED_CURRENT_HISTORICAL_SOURCES[path]
+    if (
+        historical_files.get(path) != old["blob"]
+        or sources.get(path) != path
+        or bindings.get(path) != old["blob"]
+        or bindings.get(HISTORICAL_REPLAY[path]["source"]) != prior["prior_blob"]
+        or old["path"] in historical_files
+        or old["path"] in bindings
+        or old["path"] in sources.values()
+    ):
+        raise ValueError("transition conflicts with the sealed replay plan")
+    return (
+        {**sources, path: old["path"]},
+        {
+            **bindings,
+            old["path"]: old["blob"],
+            path: review["current_source"]["blob"],
+        },
+    )
+
+
+def verify_historical_transition(root, review):
+    """Check the exact insertion and both full byte identities before and after."""
+    data = []
+    for path, row in (
+        (review["replay_source"]["path"], review["replay_source"]),
+        (review["path"], review["current_source"]),
+    ):
+        source = root / path
+        if source.resolve() != source or not stat.S_ISREG(source.lstat().st_mode):
+            raise ValueError("transition source must be a real regular file")
+        raw = source.read_bytes()
+        if (
+            len(raw) != row["bytes"]
+            or hashlib.sha256(raw).hexdigest() != row["sha256"]
+            or hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+            != row["blob"]
+        ):
+            raise ValueError("transition source bytes changed: " + path)
+        raw.decode("utf-8", errors="strict")
+        data.append(raw)
+    old, current = data
+    lines = old.splitlines(keepends=True)
+    line = review["insertion"]["before_line"]
+    if line > len(lines) + 1:
+        raise ValueError("transition insertion is outside the historical source")
+    offset = sum(len(item) for item in lines[: line - 1])
+    inserted = review["insertion"]["utf8_text"].encode("utf-8")
+    if current != old[:offset] + inserted + old[offset:]:
+        raise ValueError("transition changed more than its reviewed insertion")
+
+
 def materialize_historical_replay(root, destination, files, sources):
     """Copy exact retained inputs into an isolated tree at their original paths."""
     if set(files) != set(sources) or len(set(sources.values())) != len(sources):
@@ -782,6 +918,14 @@ def main():
         files.update(frozen_files)
         historical_files = dict(files)
         historical_sources, files = historical_replay_plan(historical_files)
+        transition_path = root / HISTORICAL_TRANSITION_PATH
+        transition = load_historical_transition(
+            transition_path.read_bytes(), HISTORICAL_TRANSITION_DIGEST
+        )
+        transition_blob = actual_blob(root, HISTORICAL_TRANSITION_PATH)
+        historical_sources, files = transition_replay_plan(
+            historical_files, historical_sources, files, transition
+        )
         historical_inputs = sorted(historical_files)
         files.update(
             {REVIEWED_CONFIG_PATH: CONFIG_BLOB, REVIEWED_IGNORE_PATH: IGNORE_BLOB}
@@ -834,6 +978,7 @@ def main():
         verify_files(root, files)
         verify_files(root, current_files)
         verify_frozen_bindings(root, addendum)
+        verify_historical_transition(root, transition)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
             raise ValueError("scanner version changed")
@@ -901,6 +1046,8 @@ def main():
         )
         if actual_blob(root, "scripts/codespell_evidence_ledger.json") != ledger_blob:
             raise ValueError("reviewed ledger changed during scan")
+        if actual_blob(root, HISTORICAL_TRANSITION_PATH) != transition_blob:
+            raise ValueError("historical source transition changed during scan")
         if actual_blob(root, ADDENDUM_PATH) != addendum_blob:
             raise ValueError("frozen evidence addendum changed during scan")
         if actual_blob(root, CURRENT_REVIEW_PATH) != current_blob:
@@ -931,6 +1078,10 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_historical_transition(
+            transition_path.read_bytes(), HISTORICAL_TRANSITION_DIGEST
+        )
+        verify_historical_transition(root, transition)
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -948,6 +1099,8 @@ def main():
             "and no encoding warnings. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
+            "The appended source transition retains the complete historical replay "
+            "and leaves its current document in the full scan. "
             "No additional spelling diagnostic was accepted."
         )
         return 0
