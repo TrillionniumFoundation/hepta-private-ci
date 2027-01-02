@@ -1,0 +1,2328 @@
+--- a/codex-rs/hepta-neuron/src/cell_fence.rs
++++ b/codex-rs/hepta-neuron/src/cell_fence.rs
+@@ -80,3 +80,10 @@
+         }
+     }
+ }
++
++/// One retained lifecycle fence per original partition, with disjoint record domains.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(crate) enum RetainedSourceFenceV1 {
++    Parent(RetainedParentFenceV1),
++    Gaussian(crate::CellGaussianSourceFenceReceiptV1),
++}
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs
+@@ -54,6 +54,10 @@
+ 
+     pub fn complete_model_digest(&self) -> Digest32 {
+         Digest32::of_bytes(&self.bytes[HEADER_BYTES..HEADER_BYTES + MODEL_BYTES])
++    }
++
++    pub(crate) fn previous_checkpoint_digest(&self) -> Digest32 {
++        digest(&self.bytes, 168)
+     }
+ 
+     pub fn monotonic_micros(&self) -> u64 {
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs
+@@ -14,6 +14,12 @@
+ use std::sync::Arc;
+ use std::sync::atomic::AtomicBool;
+ use std::sync::atomic::Ordering;
++
++#[path = "cell_gaussian_source_tests.rs"]
++mod source_pair;
++
++#[path = "cell_gaussian_prior_source_tests.rs"]
++mod prior_source;
+ 
+ const MODEL: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/model.bin");
+ const SEED: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_seed.bin");
+@@ -597,3 +603,6 @@
+ 
+ #[path = "cell_gaussian_failure_tests.rs"]
+ mod failure;
++
++#[path = "cell_gaussian_source_fence_tests.rs"]
++mod source_fence;
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
+@@ -0,0 +1,114 @@
++use super::*;
++use pretty_assertions::assert_eq;
++use std::io::Seek;
++use std::io::SeekFrom;
++
++fn candidate_model() -> Vec<u8> {
++    let mut model = MODEL.to_vec();
++    model[32] ^= 0x80;
++    model[1448..1456].copy_from_slice(&0x3fe0_0000_0000_0000_u64.to_le_bytes());
++    model
++}
++
++// These tests use the original structural worker-return fixtures. They invoke
++// no worker, HIA migration, selection or model adoption.
++#[test]
++fn prior_source_captures_original_full_state_without_writes_and_reopens_identically() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let receipt = seed(&mut journal);
++    let model = candidate_model();
++    checked(journal.file.seek(SeekFrom::Start(7)));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++        checked(journal.snapshot(&scope("run1"))),
++    );
++    let source = checked(journal.prepare_gaussian_prior_source(
++        &scope("run1"),
++        &id("seed"),
++        receipt.semantic_digest(),
++        id("prior-edit"),
++        &model,
++        checked(Generation::new(/*value*/ 16)),
++    ));
++    assert_eq!(source.migration_operation_id(), &id("prior-edit"));
++    assert_eq!(source.observed_source().current.receipt, receipt);
++    assert_eq!(source.observed_source().predecessor, None);
++    assert_eq!(&source.numeric_request().as_bytes()[64..1776], MODEL);
++    assert_eq!(&source.numeric_request().as_bytes()[1776..3488], model.as_slice());
++    assert_eq!(&source.numeric_request().as_bytes()[3488..], SEED);
++    assert_eq!(source.numeric_request().identity().observation_clock_micros, 10);
++    assert_eq!(source.numeric_request().identity().old_generation, 7);
++    assert_eq!(source.numeric_request().identity().target_generation, 16);
++    assert_eq!(source.numeric_request().identity().cursor, 0);
++    assert_eq!(checked(journal.file.stream_position()), 7);
++    assert_eq!((
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++        checked(journal.snapshot(&scope("run1"))),
++    ), before);
++    drop(journal);
++    let mut journal = open(&fixture);
++    assert_eq!(checked(journal.prepare_gaussian_prior_source(
++        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
++        &model, checked(Generation::new(/*value*/ 16)),
++    )), source);
++
++    let dispatch = checked(journal.admit_gaussian(input(
++        "first", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++    ), || 21));
++    let admission = dispatch.admission();
++    checked(journal.record_gaussian_return(
++        &scope("run1"), &id("first"), admission.semantic_digest(),
++        first_return_fixture(admission, /*completed*/ 22), /*now_micros*/ 23,
++    ));
++    let advanced = (journal_bytes(&mut journal), checked(journal.witness.current()));
++    assert_eq!(journal.prepare_gaussian_prior_source(
++        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
++        &model, checked(Generation::new(/*value*/ 16)),
++    ), Err(CellExecutionError::OperationConflict));
++    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), advanced);
++}
++
++#[test]
++fn prior_source_rejects_identity_candidate_and_pending_conflicts_without_persistence() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let receipt = seed(&mut journal);
++    let model = candidate_model();
++    let before = (journal_bytes(&mut journal), checked(journal.witness.current()));
++    assert_eq!(journal.prepare_gaussian_prior_source(
++        &scope("run1"), &id("seed"), d("different-request"), id("prior-edit"),
++        &model, checked(Generation::new(/*value*/ 8)),
++    ), Err(CellExecutionError::OperationConflict));
++    assert_eq!(journal.prepare_gaussian_prior_source(
++        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("seed"),
++        &model, checked(Generation::new(/*value*/ 8)),
++    ), Err(CellExecutionError::InvalidInput));
++    let mut reused_tag = model.clone();
++    reused_tag[32..64].copy_from_slice(&MODEL[32..64]);
++    let mut dynamics = model.clone();
++    dynamics[128] ^= 1;
++    for candidate in [&reused_tag, &dynamics] {
++        assert_eq!(journal.prepare_gaussian_prior_source(
++            &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
++            candidate, checked(Generation::new(/*value*/ 8)),
++        ), Err(CellExecutionError::StateTransitionRejected));
++    }
++    assert_eq!(journal.prepare_gaussian_prior_source(
++        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
++        &model, checked(Generation::new(/*value*/ 7)),
++    ), Err(CellExecutionError::StateTransitionRejected));
++    assert!(journal.healthy);
++    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), before);
++    drop(checked(journal.admit_gaussian(input(
++        "pending", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++    ), || 21)));
++    let pending = (journal_bytes(&mut journal), checked(journal.witness.current()));
++    assert_eq!(journal.prepare_gaussian_prior_source(
++        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
++        &model, checked(Generation::new(/*value*/ 8)),
++    ), Err(CellExecutionError::InferencePending));
++    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), pending);
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs
+@@ -0,0 +1,78 @@
++//! A source-only Gaussian lifecycle record. These public values are claims and
++//! observations, never a target-genesis, worker, selection or routing capability.
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::CellExecutionError;
++use crate::CellScopeV1;
++use crate::JournalAnchor;
++
++/// Exact current source identity observed through its original live journal.
++/// The checkpoint digest binds the complete model, numeric state and clock.
++/// Revision counts owner events; it is not the numeric cursor or sequence.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct CellGaussianSourceFenceBindingV1 {
++    pub journal_header_digest: Digest32,
++    pub observed_anchor: JournalAnchor,
++    pub definition_digest: Digest32,
++    pub source_frontier: Digest32,
++    pub writer_epoch: u64,
++    pub revision: u64,
++    pub checkpoint_digest: Digest32,
++}
++
++/// The host supplies the original committed operation and a stable migration
++/// identity. The owner rechecks every source field before writing. The proposal
++/// digest binds opaque future intent; this slice does not validate that intent.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellGaussianSourceFenceRequestV1 {
++    pub scope: CellScopeV1,
++    pub source_operation_id: StableId,
++    pub source_semantic_digest: Digest32,
++    pub migration_operation_id: StableId,
++    pub expected_source: CellGaussianSourceFenceBindingV1,
++    pub proposal_digest: Digest32,
++}
++
++/// Original acknowledged source-fence data. A consumer must re-enter the live
++/// original owner; copying this observation provides no continuing authority.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellGaussianSourceFenceReceiptV1 {
++    pub request: CellGaussianSourceFenceRequestV1,
++    pub fence_frame_anchor: JournalAnchor,
++}
++
++impl CellGaussianSourceFenceReceiptV1 {
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
++
++impl CellGaussianSourceFenceRequestV1 {
++    pub(crate) fn validate(&self) -> Result<(), CellExecutionError> {
++        let source = &self.expected_source;
++        if self.source_operation_id.as_str().len() > 1024
++            || self.migration_operation_id.as_str().len() > 1024
++            || [
++                self.scope.digest(),
++                self.source_semantic_digest,
++                self.proposal_digest,
++                source.journal_header_digest,
++                source.observed_anchor.checkpoint_digest,
++                source.definition_digest,
++                source.source_frontier,
++                source.checkpoint_digest,
++            ]
++            .into_iter()
++            .any(|digest| digest.is_zero())
++            || source.observed_anchor.sequence == 0
++            || source.writer_epoch == 0
++            || source.revision == 0
++        {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        Ok(())
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
+@@ -0,0 +1,144 @@
++use super::*;
++use pretty_assertions::assert_eq;
++use std::fs;
++
++struct LostFenceAck {
++    inner: FileAnchorWitnessStore,
++    fail: bool,
++    apply_before_failure: bool,
++}
++
++impl AnchorWitnessStore for LostFenceAck {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        self.inner.current()
++    }
++
++    fn compare_and_swap(
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> Result<(), WitnessStoreError> {
++        if self.fail {
++            self.fail = false;
++            if self.apply_before_failure {
++                self.inner.compare_and_swap(expected, next)?;
++            }
++            return Err(WitnessStoreError::Unavailable);
++        }
++        self.inner.compare_and_swap(expected, next)
++    }
++}
++
++#[test]
++fn gaussian_fence_complete_lost_ack_recovers_without_another_record() {
++    for apply_before_failure in [false, true] {
++        let fixture = Fixture::new();
++        let witness = LostFenceAck {
++            inner: fixture.witness(), fail: false, apply_before_failure,
++        };
++        let mut journal = checked(CellOwnerJournalV1::open(
++            fixture.file("journal"), witness, partitions(MODEL), /*max_records*/ 64,
++        ));
++        let source = seed(&mut journal);
++        let request = freeze_request(&journal, &source);
++        let snapshot = checked(journal.snapshot(&scope("run1")));
++        journal.witness.fail = true;
++        assert_eq!(journal.fence_gaussian_source(request.clone()), Err(CellExecutionError::CommitUncertain));
++        assert!(!journal.healthy);
++        assert_eq!(journal.fence_gaussian_source(request.clone()), Err(CellExecutionError::CommitUncertain));
++        let complete = journal_bytes(&mut journal);
++        checked(journal.recover());
++        let receipt = checked(journal.fence_gaussian_source(request.clone()));
++        assert_eq!(checked(journal.witness.current()), Some(receipt.fence_frame_anchor));
++        assert_eq!(journal_bytes(&mut journal), complete);
++        assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
++        drop(journal);
++        let mut reopened = open(&fixture);
++        assert_eq!(checked(reopened.fence_gaussian_source(request)), receipt);
++        assert_eq!(journal_bytes(&mut reopened), complete);
++        assert_eq!(checked(reopened.snapshot(&scope("run1"))), snapshot);
++    }
++}
++
++#[test]
++fn gaussian_fence_torn_tail_recovery_distinguishes_acknowledged_history() {
++    for acknowledged in [false, true] {
++        let fixture = Fixture::new();
++        let witness = LostFenceAck {
++            inner: fixture.witness(), fail: false, apply_before_failure: false,
++        };
++        let mut journal = checked(CellOwnerJournalV1::open(
++            fixture.file("journal"), witness, partitions(MODEL), /*max_records*/ 64,
++        ));
++        let source = seed(&mut journal);
++        let request = freeze_request(&journal, &source);
++        let prefix = journal_bytes(&mut journal);
++        let snapshot = checked(journal.snapshot(&scope("run1")));
++        journal.witness.fail = !acknowledged;
++        let result = journal.fence_gaussian_source(request.clone());
++        if acknowledged {
++            assert!(result.is_ok());
++        } else {
++            assert_eq!(result, Err(CellExecutionError::CommitUncertain));
++        }
++        let complete = journal_bytes(&mut journal);
++        drop(journal);
++        let truncated = &complete[..complete.len() - 1];
++        checked(fs::write(fixture.0.join("journal"), truncated));
++        let witness_before = checked(fs::read(fixture.0.join("witness")));
++        let reopened = CellOwnerJournalV1::open(
++            fixture.file("journal"), fixture.witness(), partitions(MODEL), /*max_records*/ 64,
++        );
++        if acknowledged {
++            assert!(matches!(reopened, Err(CellExecutionError::AcknowledgedHistoryMissing)));
++            assert_eq!(checked(fs::read(fixture.0.join("journal"))), truncated);
++            assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
++        } else {
++            let mut reopened = checked(reopened);
++            assert_eq!(journal_bytes(&mut reopened), prefix);
++            assert_eq!(checked(reopened.snapshot(&scope("run1"))), snapshot);
++            assert_eq!(checked(reopened.gaussian_source_fence_receipt(&scope("run1"))), None);
++            checked(reopened.require_writable(&scope("run1")));
++            assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
++            checked(reopened.fence_gaussian_source(request));
++        }
++    }
++}
++
++#[test]
++fn gaussian_fence_replay_validates_original_source_even_with_a_recomputed_chain() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let source = seed(&mut journal);
++    let request = freeze_request(&journal, &source);
++    let prefix = journal_bytes(&mut journal);
++    let header = journal.header.clone();
++    for field in 0..4 {
++        let mut changed = request.clone();
++        match field {
++            0 => changed.expected_source.revision += 1,
++            1 => changed.expected_source.journal_header_digest = d("other-header"),
++            2 => changed.expected_source.observed_anchor.checkpoint_digest = d("other-prefix"),
++            3 => changed.expected_source.checkpoint_digest = d("other-checkpoint"),
++            _ => unreachable!(),
++        }
++        let payload = checked(crate::cell_journal::gaussian_fence_codec::encode(/*index*/ 0, &changed));
++        let anchor = checked(crate::cell_journal::next_anchor(
++            &header, Some(request.expected_source.observed_anchor), &payload,
++        ));
++        let mut bytes = prefix.clone();
++        bytes.extend_from_slice(&(payload.len() as u32).to_be_bytes());
++        bytes.extend_from_slice(&payload);
++        bytes.extend_from_slice(anchor.checkpoint_digest.as_array());
++        let copy = Fixture::new();
++        checked(fs::write(copy.0.join("journal"), &bytes));
++        let witness = copy.witness();
++        let witness_before = checked(fs::read(copy.0.join("witness")));
++        assert!(matches!(
++            CellOwnerJournalV1::open(copy.file("journal"), witness, partitions(MODEL), /*max_records*/ 64),
++            Err(CellExecutionError::JournalCorrupt),
++        ));
++        assert_eq!(checked(fs::read(copy.0.join("journal"))), bytes);
++        assert_eq!(checked(fs::read(copy.0.join("witness"))), witness_before);
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
+@@ -0,0 +1,195 @@
++//! Real file/witness lifecycle fixtures; imported numeric frames are structural
++//! inputs only. These tests never invoke a model or a native worker.
++
++use super::*;
++use pretty_assertions::assert_eq;
++
++fn freeze_request<W: AnchorWitnessStore>(
++    journal: &CellOwnerJournalV1<W, CellGaussianKernelV1>,
++    source: &CellGaussianReceiptV1,
++) -> CellGaussianSourceFenceRequestV1 {
++    CellGaussianSourceFenceRequestV1 {
++        scope: scope("run1"),
++        source_operation_id: source.operation_id().clone(),
++        source_semantic_digest: source.semantic_digest(),
++        migration_operation_id: id("migration"),
++        expected_source: checked(journal.gaussian_source_fence_binding(
++            &scope("run1"), source.operation_id(), source.semantic_digest(),
++        )),
++        proposal_digest: d("opaque-migration-proposal"),
++    }
++}
++
++#[test]
++fn gaussian_fence_cold_retry_preserves_full_source_and_blocks_mutation() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let source = seed(&mut journal);
++    let snapshot = checked(journal.snapshot(&scope("run1")));
++    let request = freeze_request(&journal, &source);
++    assert_eq!(
++        journal.lookup(&scope("run1"), source.operation_id(), source.semantic_digest()),
++        Err(CellExecutionError::OperationConflict),
++    );
++    let receipt = checked(journal.fence_gaussian_source(request.clone()));
++    assert_eq!(receipt.request, request);
++    assert_eq!(receipt.fence_frame_anchor.sequence, request.expected_source.observed_anchor.sequence + 1);
++    assert_eq!(receipt.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
++    let original = journal_bytes(&mut journal);
++    for _ in 0..2 {
++        assert_eq!(checked(journal.fence_gaussian_source(request.clone())), receipt);
++        assert_eq!(checked(journal.gaussian_source_fence_receipt(&scope("run1"))), Some(receipt.clone()));
++        assert_eq!(checked(journal.parent_fence_receipt(&scope("run1"))), None);
++        assert_eq!(
++            journal.gaussian_source_fence_binding(&scope("run1"), source.operation_id(), source.semantic_digest()),
++            Err(CellExecutionError::PartitionFenced),
++        );
++        assert_eq!(checked(journal.gaussian_receipt(&scope("run1"), source.operation_id(), source.semantic_digest())), Some(source.clone()));
++        assert_eq!(journal.require_writable(&scope("run1")), Err(CellExecutionError::PartitionFenced));
++        assert_eq!(
++            journal.reset_at_frontier(&scope("run1"), d("new-source"), /*writer_epoch*/ 2),
++            Err(CellExecutionError::PartitionFenced),
++        );
++        assert!(matches!(
++            journal.admit_gaussian(input("later", CellGaussianTransitionV1::Seed), || 30),
++            Err(CellExecutionError::PartitionFenced),
++        ));
++        let mut conflict = request.clone();
++        conflict.proposal_digest = d("different-proposal");
++        assert_eq!(journal.fence_gaussian_source(conflict), Err(CellExecutionError::OperationConflict));
++        assert_eq!(journal_bytes(&mut journal), original);
++        drop(journal);
++        journal = open(&fixture);
++        assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
++    }
++    let advanced = JournalAnchor {
++        sequence: receipt.fence_frame_anchor.sequence + 1,
++        checkpoint_digest: d("independent-witness-advanced"),
++    };
++    checked(journal.witness.compare_and_swap(Some(receipt.fence_frame_anchor), advanced));
++    assert_eq!(journal.gaussian_source_fence_receipt(&scope("run1")), Err(CellExecutionError::CommitUncertain));
++    assert_eq!(journal.fence_gaussian_source(request), Err(CellExecutionError::CommitUncertain));
++    assert_eq!(journal_bytes(&mut journal), original);
++}
++
++#[test]
++fn gaussian_fence_rechecks_every_expected_source_claim_before_append() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let source = seed(&mut journal);
++    let request = freeze_request(&journal, &source);
++    let original = journal_bytes(&mut journal);
++    let snapshot = checked(journal.snapshot(&scope("run1")));
++    for field in 0..10 {
++        let mut changed = request.clone();
++        let expected = match field {
++            0 => { changed.expected_source.journal_header_digest = d("wrong-header"); CellExecutionError::CommitConflict }
++            1 => { changed.expected_source.observed_anchor.sequence += 1; CellExecutionError::CommitConflict }
++            2 => { changed.expected_source.observed_anchor.checkpoint_digest = d("wrong-anchor"); CellExecutionError::CommitConflict }
++            3 => { changed.expected_source.definition_digest = d("wrong-definition"); CellExecutionError::CommitConflict }
++            4 => { changed.expected_source.source_frontier = d("wrong-frontier"); CellExecutionError::CommitConflict }
++            5 => { changed.expected_source.writer_epoch += 1; CellExecutionError::CommitConflict }
++            6 => { changed.expected_source.revision += 1; CellExecutionError::CommitConflict }
++            7 => { changed.expected_source.checkpoint_digest = d("wrong-checkpoint"); CellExecutionError::CommitConflict }
++            8 => { changed.source_semantic_digest = d("wrong-semantics"); CellExecutionError::OperationConflict }
++            9 => { changed.proposal_digest = Digest32::ZERO; CellExecutionError::InvalidInput }
++            _ => unreachable!(),
++        };
++        assert_eq!(journal.fence_gaussian_source(changed), Err(expected));
++        assert_eq!(journal_bytes(&mut journal), original);
++        assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
++    }
++    let ordinary_fixture = Fixture::new();
++    let mut ordinary = ordinary_fixture.open();
++    let ordinary_before = journal_bytes(&mut ordinary);
++    assert_eq!(
++        ordinary.gaussian_source_fence_binding(&scope("run1"), source.operation_id(), source.semantic_digest()),
++        Err(CellExecutionError::IncompatibleBundle),
++    );
++    assert_eq!(journal_bytes(&mut ordinary), ordinary_before);
++}
++
++#[test]
++fn gaussian_fence_pending_and_noncommitted_receipts_cannot_replace_current_source() {
++    for cancelled in [false, true] {
++        let fixture = Fixture::new();
++        let mut journal = open(&fixture);
++        let source = seed(&mut journal);
++        let stale = freeze_request(&journal, &source);
++        let before = checked(journal.snapshot(&scope("run1")));
++        let dispatch = checked(journal.admit_gaussian(
++            input("late", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative)),
++            || 21,
++        ));
++        let admission = dispatch.admission();
++        assert_eq!(
++            journal.gaussian_source_fence_binding(&scope("run1"), source.operation_id(), source.semantic_digest()),
++            Err(CellExecutionError::InferencePending),
++        );
++        let mut pending_claim = stale.clone();
++        pending_claim.expected_source.observed_anchor = journal.head.fixture_value("pending head");
++        assert_eq!(journal.fence_gaussian_source(pending_claim), Err(CellExecutionError::InferencePending));
++        let late = checked(journal.record_gaussian_return_with_cancellation(
++            &scope("run1"), &id("late"), admission.semantic_digest(),
++            first_return_fixture(admission, /*completed*/ 22), /*now_micros*/ 100, cancelled,
++        ));
++        let after = checked(journal.snapshot(&scope("run1")));
++        assert_eq!(after.checkpoint, before.checkpoint);
++        assert_eq!(after.revision, before.revision + 1);
++        assert_eq!(
++            journal.gaussian_source_fence_binding(&scope("run1"), late.operation_id(), late.semantic_digest()),
++            Err(CellExecutionError::CommitConflict),
++        );
++        assert_eq!(journal.fence_gaussian_source(stale), Err(CellExecutionError::CommitConflict));
++        let request = freeze_request(&journal, &source);
++        assert_eq!(request.expected_source.revision, after.revision);
++        checked(journal.fence_gaussian_source(request));
++        drop(journal);
++        let journal = open(&fixture);
++        assert_eq!(checked(journal.snapshot(&scope("run1"))), after);
++    }
++}
++
++#[test]
++fn gaussian_fence_shared_reservation_and_other_partition_progress_remain_original() {
++    for max_records in [4, 64] {
++        let fixture = Fixture::new();
++        let mut specs = partitions(MODEL);
++        let mut second = specs[0].clone();
++        second.scope = scope("run2");
++        specs.push(second);
++        let mut journal = checked(CellOwnerJournalV1::open(
++            fixture.file("journal"), fixture.witness(), specs, max_records,
++        ));
++        let source = seed(&mut journal);
++        let stale = freeze_request(&journal, &source);
++        let mut other = input("other-seed", CellGaussianTransitionV1::Seed);
++        other.scope = scope("run2");
++        let dispatch = checked(journal.admit_gaussian(other, || 11));
++        let admission = dispatch.admission();
++        assert_eq!(journal.fence_gaussian_source(stale), Err(CellExecutionError::CommitConflict));
++        let request = freeze_request(&journal, &source);
++        let before = journal_bytes(&mut journal);
++        let fenced = if max_records == 4 {
++            assert_eq!(journal.fence_gaussian_source(request), Err(CellExecutionError::CapacityExceeded));
++            assert_eq!(journal_bytes(&mut journal), before);
++            None
++        } else {
++            Some(checked(journal.fence_gaussian_source(request)))
++        };
++        checked(journal.record_gaussian_return(
++            &scope("run2"), &id("other-seed"), admission.semantic_digest(),
++            returned(admission, SEED, /*completed*/ 12), /*now_micros*/ 13,
++        ));
++        checked(journal.require_writable(&scope("run2")));
++        if let Some(receipt) = fenced {
++            let after_other = journal_bytes(&mut journal);
++            assert_eq!(checked(journal.fence_gaussian_source(receipt.request.clone())), receipt);
++            assert_eq!(journal_bytes(&mut journal), after_other);
++        }
++    }
++}
++
++#[path = "cell_gaussian_source_fence_fault_tests.rs"]
++mod faults;
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs
+@@ -0,0 +1,367 @@
++use super::*;
++use crate::cell_journal::next_anchor;
++use pretty_assertions::assert_eq;
++use std::io::Seek;
++use std::io::SeekFrom;
++use std::io::Write;
++
++// Structural journal tests reuse the parent's captured numeric fixtures.
++// They perform original File/witness operations, not worker/native execution.
++#[test]
++fn source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen() {
++    let fixture = Fixture::new();
++    let mut specs = partitions(MODEL);
++    let mut second = specs[0].clone();
++    second.scope = scope("run2");
++    specs.push(second);
++    let mut journal = checked(CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        fixture.witness(),
++        specs.clone(),
++        /*max_records*/ 64,
++    ));
++    let seed_receipt = seed(&mut journal);
++    let seed_snapshot = checked(journal.snapshot(&scope("run1")));
++    let seed_anchor = journal.head.fixture_value("seed anchor");
++    let seeded = CellWitnessedGaussianSourcePairV1 {
++        journal_header_digest: Digest32::of_bytes(&journal.header),
++        observed_current_head: seed_anchor,
++        current_writer_epoch: seed_snapshot.writer_epoch,
++        current_revision: seed_snapshot.revision,
++        current: CellGaussianCommittedCheckpointV1 {
++            commit_frame_anchor: seed_anchor,
++            partition_snapshot: seed_snapshot,
++            receipt: seed_receipt.clone(),
++        },
++        predecessor: None,
++    };
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            seed_receipt.semantic_digest(),
++        )),
++        seeded
++    );
++
++    let dispatch = checked(journal.admit_gaussian(
++        input(
++            "expired",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    ));
++    let admission = dispatch.admission();
++    let expired = checked(journal.record_gaussian_return(
++        &scope("run1"),
++        &id("expired"),
++        admission.semantic_digest(),
++        first_return_fixture(admission, /*completed*/ 22),
++        /*now_micros*/ 100,
++    ));
++    assert_eq!(expired.disposition(), CellGaussianDispositionV1::Expired);
++    let mut after_expiry = seeded.clone();
++    after_expiry.observed_current_head = journal.head.fixture_value("expired head");
++    after_expiry.current_revision += 1;
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            seed_receipt.semantic_digest(),
++        )),
++        after_expiry
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("expired"),
++            expired.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++
++    let mut first = input(
++        "first",
++        CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++    );
++    first.monotonic_micros = 110;
++    first.deadline_micros = 200;
++    let dispatch = checked(journal.admit_gaussian(first, || 111));
++    let admission = dispatch.admission();
++    let receipt = checked(journal.record_gaussian_return(
++        &scope("run1"),
++        &id("first"),
++        admission.semantic_digest(),
++        first_return_fixture(admission, /*completed*/ 112),
++        /*now_micros*/ 113,
++    ));
++    let snapshot = checked(journal.snapshot(&scope("run1")));
++    let commit_anchor = journal.head.fixture_value("first anchor");
++    let mut other = input("other-pending", CellGaussianTransitionV1::Seed);
++    other.scope = scope("run2");
++    other.monotonic_micros = 120;
++    other.deadline_micros = 200;
++    drop(checked(journal.admit_gaussian(other, || 121)));
++    let expected = CellWitnessedGaussianSourcePairV1 {
++        journal_header_digest: seeded.journal_header_digest,
++        observed_current_head: journal.head.fixture_value("shared head"),
++        current_writer_epoch: snapshot.writer_epoch,
++        current_revision: snapshot.revision,
++        current: CellGaussianCommittedCheckpointV1 {
++            commit_frame_anchor: commit_anchor,
++            partition_snapshot: snapshot,
++            receipt: receipt.clone(),
++        },
++        predecessor: Some(seeded.current),
++    };
++    checked(journal.file.seek(SeekFrom::Start(7)));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++        checked(journal.snapshot(&scope("run1"))),
++        checked(journal.pending_gaussian(&scope("run2"))),
++    );
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("first"),
++            receipt.semantic_digest(),
++        )),
++        expected
++    );
++    assert_eq!(checked(journal.file.stream_position()), 7);
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            seed_receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current()),
++            checked(journal.snapshot(&scope("run1"))),
++            checked(journal.pending_gaussian(&scope("run2"))),
++        ),
++        before
++    );
++    drop(journal);
++    let mut journal = checked(CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        fixture.witness(),
++        specs,
++        /*max_records*/ 64,
++    ));
++    assert_eq!(
++        checked(journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("first"),
++            receipt.semantic_digest(),
++        )),
++        expected
++    );
++}
++
++#[test]
++fn source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let receipt = seed(&mut journal);
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("absent"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(&scope("run1"), &id("seed"), d("wrong-semantic"),),
++        Err(CellExecutionError::OperationConflict)
++    );
++    let original_definition = journal.specs[0].definition.clone();
++    let mut changed = MODEL.to_vec();
++    changed[1448] ^= 1;
++    journal.specs[0].definition = gaussian_definition(&changed);
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::IncompatibleBundle)
++    );
++    journal.specs[0].definition = original_definition;
++    assert!(journal.healthy);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
++
++    let dispatch = checked(journal.admit_gaussian(
++        input(
++            "pending",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    ));
++    let admission = dispatch.admission().clone();
++    drop(dispatch);
++    drop(journal);
++    let mut journal = open(&fixture);
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::InferencePending)
++    );
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
++    checked(journal.record_gaussian_return_with_cancellation(
++        &scope("run1"),
++        &id("pending"),
++        admission.semantic_digest(),
++        first_return_fixture(&admission, /*completed*/ 22),
++        /*now_micros*/ 23,
++        /*cancelled*/ true,
++    ));
++    checked(journal.reset_at_frontier(&scope("run1"), d("new-frontier"), /*writer_epoch*/ 2));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert!(journal.healthy);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
++}
++
++#[test]
++fn source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair() {
++    let fixture = Fixture::new();
++    let mut specs = partitions(MODEL);
++    let mut other = specs[0].clone();
++    other.scope = scope("run2");
++    specs.push(other);
++    let mut journal = checked(CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        fixture.witness(),
++        specs,
++        /*max_records*/ 64,
++    ));
++    let receipt = seed(&mut journal);
++    let mut pending = input("other-pending", CellGaussianTransitionV1::Seed);
++    pending.scope = scope("run2");
++    drop(checked(journal.admit_gaussian(pending, || 14)));
++    let mut bytes = journal_bytes(&mut journal);
++    let mut offset = journal.header.len();
++    let mut head = None;
++    while offset < bytes.len() {
++        let size = u32::from_be_bytes(checked(bytes[offset..offset + 4].try_into())) as usize;
++        let end = offset + 4 + size + 32;
++        if end == bytes.len() {
++            bytes[offset + 4] = u8::MAX;
++        }
++        let anchor = checked(next_anchor(
++            &journal.header,
++            head,
++            &bytes[offset + 4..end - 32],
++        ));
++        bytes[end - 32..end].copy_from_slice(anchor.checkpoint_digest.as_array());
++        head = Some(anchor);
++        offset = end;
++    }
++    checked(journal.file.rewind());
++    checked(journal.file.write_all(&bytes));
++    checked(journal.file.seek(SeekFrom::Start(9)));
++    let witness = checked(journal.witness.current());
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::JournalCorrupt)
++    );
++    assert!(!journal.healthy);
++    assert_eq!(checked(journal.file.stream_position()), 9);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        (bytes, witness)
++    );
++    assert_eq!(
++        journal.reset_at_frontier(
++            &scope("run1"),
++            d("blocked-after-corruption"),
++            /*writer_epoch*/ 2,
++        ),
++        Err(CellExecutionError::CommitUncertain)
++    );
++}
++
++#[test]
++fn source_pair_rejects_advanced_independent_witness_without_cas_or_repair() {
++    let fixture = Fixture::new();
++    let mut journal = open(&fixture);
++    let receipt = seed(&mut journal);
++    let original = journal.head.fixture_value("original head");
++    let advanced = JournalAnchor {
++        sequence: original.sequence + 1,
++        checkpoint_digest: d("independent-new-head"),
++    };
++    checked(journal.witness.compare_and_swap(Some(original), advanced));
++    let bytes = journal_bytes(&mut journal);
++    checked(journal.file.seek(SeekFrom::Start(11)));
++    assert_eq!(
++        journal.witnessed_gaussian_source_pair(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++        ),
++        Err(CellExecutionError::CommitUncertain)
++    );
++    assert!(!journal.healthy);
++    assert_eq!(checked(journal.file.stream_position()), 11);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        (bytes, Some(advanced)),
++    );
++}
+--- a/codex-rs/hepta-neuron/src/cell_journal.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal.rs
+@@ -54,6 +54,13 @@
+ 
+ #[path = "cell_journal_gaussian.rs"]
+ mod gaussian;
++#[path = "cell_journal_gaussian_prior.rs"]
++mod gaussian_prior;
++pub use gaussian_prior::CellGaussianPriorSourceV1;
++#[path = "cell_journal_gaussian_source.rs"]
++mod gaussian_source;
++pub use gaussian_source::CellGaussianCommittedCheckpointV1;
++pub use gaussian_source::CellWitnessedGaussianSourcePairV1;
+ #[path = "cell_journal_gaussian_failure.rs"]
+ mod gaussian_failure;
+ #[path = "cell_gaussian_worker_port.rs"]
+@@ -77,6 +84,10 @@
+ mod fence;
+ #[path = "cell_journal_fence_codec.rs"]
+ mod fence_codec;
++#[path = "cell_journal_gaussian_fence.rs"]
++mod gaussian_fence;
++#[path = "cell_journal_gaussian_fence_codec.rs"]
++mod gaussian_fence_codec;
+ 
+ const MAGIC: &[u8; 8] = b"HPTACJ03";
+ const HEADER_BYTES: usize = 40;
+@@ -459,6 +470,9 @@
+     if payload.first() == Some(&fence_codec::TAG) {
+         return fence_codec::apply_record(payload, specs, owner, frame);
+     }
++    if payload.first() == Some(&gaussian_fence_codec::TAG) {
++        return gaussian_fence_codec::apply_record(payload, specs, owner, frame);
++    }
+     apply_record(payload, specs, owner)
+ }
+ 
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs
+@@ -0,0 +1,117 @@
++//! Source-only fencing under the original exclusive File and independent witness.
++//! The host already owns this journal; none of these DTOs grants lasting rights.
++
++use super::*;
++use crate::CellCheckpointV1;
++use crate::CellGaussianSourceFenceBindingV1;
++use crate::CellGaussianSourceFenceReceiptV1;
++use crate::CellGaussianSourceFenceRequestV1;
++
++impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
++    /// Observe an unfenced current Gaussian source. Pending work, noncommitted
++    /// receipts and historical checkpoints are refused. No write or dispatch.
++    pub fn gaussian_source_fence_binding(
++        &self,
++        scope: &CellScopeV1,
++        source_operation: &StableId,
++        source_semantic_digest: Digest32,
++    ) -> Result<CellGaussianSourceFenceBindingV1, CellExecutionError> {
++        self.require_gaussian_current()?;
++        self.owner.require_writable(scope)?;
++        let snapshot =
++            self.owner
++                .gaussian_fence_snapshot(scope, source_operation, source_semantic_digest)?;
++        let definition = &self.specs[self.partition_index(scope)?].definition;
++        if snapshot.definition_digest != definition.semantic_digest()? {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        let binding = CellGaussianSourceFenceBindingV1 {
++            journal_header_digest: Digest32::of_bytes(&self.header),
++            observed_anchor: self.head.ok_or(CellExecutionError::JournalCorrupt)?,
++            definition_digest: snapshot.definition_digest,
++            source_frontier: snapshot.source_frontier,
++            writer_epoch: snapshot.writer_epoch,
++            revision: snapshot.revision,
++            checkpoint_digest: snapshot
++                .checkpoint
++                .as_ref()
++                .ok_or(CellExecutionError::CommitConflict)?
++                .digest(),
++        };
++        self.require_gaussian_current()?;
++        Ok(binding)
++    }
++
++    /// Recheck the original fenced source and current shared witness. Returned
++    /// historical bytes are not a capability for target admission or routing.
++    pub fn gaussian_source_fence_receipt(
++        &self,
++        scope: &CellScopeV1,
++    ) -> Result<Option<CellGaussianSourceFenceReceiptV1>, CellExecutionError> {
++        self.require_gaussian_current()?;
++        let retained = self.owner.retained_gaussian_source_fence(scope)?;
++        if let Some(receipt) = retained {
++            self.owner.check_gaussian_fence_source(&receipt.request)?;
++            if receipt.request.expected_source.journal_header_digest
++                != Digest32::of_bytes(&self.header)
++            {
++                return Err(CellExecutionError::CommitConflict);
++            }
++        }
++        let result = retained.cloned();
++        self.require_gaussian_current()?;
++        Ok(result)
++    }
++
++    /// Persist one exact source fence, then return only after file fsync and
++    /// independent witness acknowledgement. All current source fields are
++    /// rechecked; a copied observation is never accepted as ongoing authority.
++    ///
++    /// Exact retries use the original retained pre-fence anchor, even after
++    /// other partitions append. Uncertain writes require original recover()
++    /// before retry. A torn unwitnessed tail may recover as never committed.
++    /// This performs no migration calculation, target genesis or worker call.
++    pub fn fence_gaussian_source(
++        &mut self,
++        request: CellGaussianSourceFenceRequestV1,
++    ) -> Result<CellGaussianSourceFenceReceiptV1, CellExecutionError> {
++        self.require_gaussian_current()?;
++        let scope = request.scope.clone();
++        let index = self.partition_index(&scope)?;
++        if let Some(retained) = self.owner.retained_gaussian_source_fence(&scope)? {
++            if retained.request != request {
++                return Err(CellExecutionError::OperationConflict);
++            }
++            self.owner.check_gaussian_fence_source(&request)?;
++        } else {
++            self.owner.require_writable(&scope)?;
++            if request.expected_source.journal_header_digest != Digest32::of_bytes(&self.header)
++                || Some(request.expected_source.observed_anchor) != self.head
++                || request.expected_source.definition_digest
++                    != self.specs[index].definition.semantic_digest()?
++            {
++                return Err(CellExecutionError::CommitConflict);
++            }
++            let payload = super::gaussian_fence_codec::encode(index, &request)?;
++            let anchor = next_anchor(&self.header, self.head, &payload)?;
++            self.owner.check_gaussian_source_fence(&request, anchor)?;
++            self.check_reserved_capacity(payload.len(), self.owner.pending_record_reservations())?;
++            self.persist(payload)?;
++            if let Err(error) = self.owner.install_gaussian_source_fence(request, anchor) {
++                self.healthy = false;
++                return Err(error);
++            }
++        }
++        match self.gaussian_source_fence_receipt(&scope) {
++            Ok(Some(receipt)) => Ok(receipt),
++            Ok(None) => {
++                self.healthy = false;
++                Err(CellExecutionError::JournalCorrupt)
++            }
++            Err(error) => {
++                self.healthy = false;
++                Err(error)
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs
+@@ -0,0 +1,113 @@
++//! Separate source-fence domain in CJ03; old readers refuse this new tag.
++//! This is neither a Gaussian RETURN nor a target genesis.
++
++use super::FrameContext;
++use crate::CellExecutionError;
++use crate::CellGaussianSourceFenceBindingV1;
++use crate::CellGaussianSourceFenceRequestV1;
++use crate::CellJournalPartitionV1;
++use crate::CellKernelV1;
++use crate::JournalAnchor;
++use crate::cell_journal_codec::Reader;
++use crate::cell_journal_codec::put_digest;
++use crate::cell_journal_codec::put_id;
++use crate::cell_journal_codec::put_u64;
++use crate::cell_owner::CellPartitionOwnerV1;
++use codex_hepta_types::Digest32;
++
++pub(super) const TAG: u8 = 10;
++const DOMAIN: &[u8; 8] = b"HPTAGS01";
++
++pub(super) fn encode(
++    index: usize,
++    request: &CellGaussianSourceFenceRequestV1,
++) -> Result<Vec<u8>, CellExecutionError> {
++    request.validate()?;
++    let source = &request.expected_source;
++    let mut bytes = vec![TAG];
++    put_u64(&mut bytes, index as u64);
++    bytes.extend_from_slice(DOMAIN);
++    put_id(&mut bytes, &request.migration_operation_id);
++    put_id(&mut bytes, &request.source_operation_id);
++    for digest in [
++        request.scope.digest(),
++        request.source_semantic_digest,
++        request.proposal_digest,
++        source.journal_header_digest,
++        source.observed_anchor.checkpoint_digest,
++        source.definition_digest,
++        source.source_frontier,
++        source.checkpoint_digest,
++    ] {
++        put_digest(&mut bytes, digest);
++    }
++    for value in [
++        source.observed_anchor.sequence,
++        source.writer_epoch,
++        source.revision,
++    ] {
++        put_u64(&mut bytes, value);
++    }
++    // 313 fixed bytes plus the two bounded original IDs: at most 2,361 bytes.
++    Ok(bytes)
++}
++
++pub(super) fn apply_record<K: CellKernelV1>(
++    bytes: &[u8],
++    specs: &[CellJournalPartitionV1<K>],
++    owner: &mut CellPartitionOwnerV1<K>,
++    frame: &FrameContext<'_>,
++) -> Result<(), CellExecutionError> {
++    let mut read = Reader(bytes);
++    if read.byte()? != TAG {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    let index = read.usize()?;
++    let spec = specs.get(index).ok_or(CellExecutionError::JournalCorrupt)?;
++    if &read.take::<8>()? != DOMAIN {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    let migration_operation_id = read.id()?;
++    let source_operation_id = read.id()?;
++    let scope_digest = read.digest()?;
++    let source_semantic_digest = read.digest()?;
++    let proposal_digest = read.digest()?;
++    let journal_header_digest = read.digest()?;
++    let anchor_digest = read.digest()?;
++    let definition_digest = read.digest()?;
++    let source_frontier = read.digest()?;
++    let checkpoint_digest = read.digest()?;
++    let observed_anchor = JournalAnchor {
++        sequence: read.u64()?,
++        checkpoint_digest: anchor_digest,
++    };
++    let writer_epoch = read.u64()?;
++    let revision = read.u64()?;
++    read.finish()?;
++    let request = CellGaussianSourceFenceRequestV1 {
++        scope: spec.scope.clone(),
++        source_operation_id,
++        source_semantic_digest,
++        migration_operation_id,
++        expected_source: CellGaussianSourceFenceBindingV1 {
++            journal_header_digest,
++            observed_anchor,
++            definition_digest,
++            source_frontier,
++            writer_epoch,
++            revision,
++            checkpoint_digest,
++        },
++        proposal_digest,
++    };
++    if scope_digest != spec.scope.digest()
++        || journal_header_digest != Digest32::of_bytes(frame.header)
++        || Some(observed_anchor) != frame.previous
++        || encode(index, &request).map_err(|_| CellExecutionError::JournalCorrupt)? != bytes
++    {
++        return Err(CellExecutionError::JournalCorrupt);
++    }
++    owner
++        .install_gaussian_source_fence(request, frame.anchor)
++        .map_err(|_| CellExecutionError::JournalCorrupt)
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs
+@@ -0,0 +1,90 @@
++//! A source-owned immutable calculation request; this is not an adoption API.
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use super::CellOwnerJournalV1;
++use super::CellWitnessedGaussianSourcePairV1;
++use crate::AnchorWitnessStore;
++use crate::CellExecutionError;
++use crate::CellGaussianKernelV1;
++use crate::CellScopeV1;
++use crate::CellStateOwnerV1;
++use crate::GaussianPriorMigrationRequestV1;
++
++/// Prepared only by the live source journal. Clones retain a past observation;
++/// every eventual selection, fence and target installation must recheck the
++/// original owner. No numerical call or persistent write occurs here.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellGaussianPriorSourceV1 {
++    migration_operation_id: StableId,
++    observed: CellWitnessedGaussianSourcePairV1,
++    request: GaussianPriorMigrationRequestV1,
++}
++
++impl CellGaussianPriorSourceV1 {
++    pub fn migration_operation_id(&self) -> &StableId {
++        &self.migration_operation_id
++    }
++
++    pub fn observed_source(&self) -> &CellWitnessedGaussianSourcePairV1 {
++        &self.observed
++    }
++
++    pub fn numeric_request(&self) -> &GaussianPriorMigrationRequestV1 {
++        &self.request
++    }
++}
++
++impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
++    /// Bind the full current Gaussian checkpoint to one proposed prior model.
++    /// The caller supplies candidate content, not a replacement owner snapshot.
++    /// Target generation is distinct from cursor, revision and edit count.
++    pub fn prepare_gaussian_prior_source(
++        &mut self,
++        scope: &CellScopeV1,
++        source_operation_id: &StableId,
++        source_semantic_digest: Digest32,
++        migration_operation_id: StableId,
++        new_model: &[u8],
++        target_generation: Generation,
++    ) -> Result<CellGaussianPriorSourceV1, CellExecutionError> {
++        self.require_writable(scope)?;
++        if migration_operation_id.as_str().len() > 1024
++            || &migration_operation_id == source_operation_id
++        {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        let observed = self.witnessed_gaussian_source_pair(
++            scope,
++            source_operation_id,
++            source_semantic_digest,
++        )?;
++        let kernel = &self.specs[self.partition_index(scope)?].definition.native;
++        let checkpoint = observed
++            .current
++            .partition_snapshot
++            .checkpoint
++            .as_ref()
++            .ok_or(CellExecutionError::OperationConflict)?;
++        if checkpoint.complete_model_digest() != kernel.complete_model_digest()
++            || checkpoint.numeric_frame().generation() != kernel.generation().get()
++        {
++            return Err(CellExecutionError::IncompatibleBundle);
++        }
++        let request = GaussianPriorMigrationRequestV1::capture_numeric(
++            kernel.model(),
++            new_model,
++            checkpoint.numeric_frame(),
++            checkpoint.monotonic_micros(),
++            target_generation.get(),
++        )
++        .map_err(|_| CellExecutionError::StateTransitionRejected)?;
++        Ok(CellGaussianPriorSourceV1 {
++            migration_operation_id,
++            observed,
++            request,
++        })
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs
+@@ -0,0 +1,306 @@
++//! Live Gaussian source material from the original locked CJ03 journal.
++//! A full replay authenticates two complete checkpoints, not a caller's state.
++
++use std::io::Read;
++use std::io::Seek;
++use std::io::SeekFrom;
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::CellOwnerJournalV1;
++use super::MAX_JOURNAL_BYTES;
++use super::apply_frame;
++use super::initial_owner;
++use super::next_anchor;
++use crate::AnchorWitnessStore;
++use crate::CellCheckpointV1;
++use crate::CellExecutionError;
++use crate::CellGaussianDispositionV1;
++use crate::CellGaussianKernelV1;
++use crate::CellGaussianReceiptV1;
++use crate::CellOwnerSnapshotV1;
++use crate::CellScopeV1;
++use crate::CellStateOwnerV1;
++use crate::JournalAnchor;
++use crate::cell_gaussian_checkpoint::CHECKPOINT_BYTES;
++use crate::cell_journal_codec::gaussian::RETURN_TAG;
++use crate::cell_journal_codec::MAX_FRAME_BYTES;
++
++// Two original return payloads and two complete 19,512-byte checkpoints.
++// This bounds source material, not total replay heap or process cost.
++const MAX_OUTPUT_MATERIAL_BYTES: usize = 2 * (MAX_FRAME_BYTES + CHECKPOINT_BYTES);
++
++/// A complete committed Gaussian checkpoint at its original journal frame.
++/// The snapshot's revision/epoch belong to this historical commit.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellGaussianCommittedCheckpointV1 {
++    pub commit_frame_anchor: JournalAnchor,
++    pub partition_snapshot: CellOwnerSnapshotV1<CellGaussianKernelV1>,
++    pub receipt: CellGaussianReceiptV1,
++}
++
++/// Live-owner observation with the exact full-checkpoint predecessor.
++/// Seed has no predecessor. Shared-journal adjacency and revision subtraction
++/// never identify the numerical predecessor. These public values grant no
++/// continuing freshness, parent-fence, migration, adoption or effect authority.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellWitnessedGaussianSourcePairV1 {
++    pub journal_header_digest: Digest32,
++    pub observed_current_head: JournalAnchor,
++    pub current_writer_epoch: u64,
++    pub current_revision: u64,
++    pub current: CellGaussianCommittedCheckpointV1,
++    pub predecessor: Option<CellGaussianCommittedCheckpointV1>,
++}
++
++impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
++    /// Export the requested current committed state and its linked t-1 state.
++    /// Scans the whole bounded journal, including all subsequent frames, through
++    /// the unchanged independent witness. Pending work in this partition rejects;
++    /// other partitions' pending work is still replayed and preserved.
++    ///
++    /// Restores the file cursor on every scan exit. Malformed/stale requests do
++    /// not fence; storage, replay or witness inconsistency does. No write, fsync,
++    /// CAS, repair, worker dispatch or native replay occurs.
++    pub fn witnessed_gaussian_source_pair(
++        &mut self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        semantic_digest: Digest32,
++    ) -> Result<CellWitnessedGaussianSourcePairV1, CellExecutionError> {
++        self.require_healthy()?;
++        if self.owner.pending_inference(scope)?.is_some()
++            || self.owner.pending_gaussian(scope)?.is_some()
++        {
++            return Err(CellExecutionError::InferencePending);
++        }
++        let live = self.owner.snapshot(scope)?;
++        let spec = &self.specs[self.partition_index(scope)?];
++        if live.definition_digest != spec.definition.semantic_digest()? {
++            return Err(CellExecutionError::IncompatibleBundle);
++        }
++        let checkpoint = live
++            .checkpoint
++            .as_ref()
++            .ok_or(CellExecutionError::OperationConflict)?;
++        let current_digest = checkpoint.digest();
++        let predecessor_digest = checkpoint.previous_checkpoint_digest();
++        let expected_receipt = self
++            .owner
++            .gaussian_receipt(scope, operation, semantic_digest)?
++            .ok_or(CellExecutionError::OperationConflict)?;
++        if expected_receipt.disposition() != CellGaussianDispositionV1::Committed
++            || expected_receipt.checkpoint_after() != current_digest
++            || expected_receipt.checkpoint_before != predecessor_digest
++        {
++            return Err(CellExecutionError::OperationConflict);
++        }
++        let expected_head = self.head.ok_or(CellExecutionError::OperationConflict)?;
++        let position = match self.file.stream_position() {
++            Ok(position) => position,
++            Err(_) => {
++                self.healthy = false;
++                return Err(CellExecutionError::OwnerUnavailable);
++            }
++        };
++        let replayed = (|| {
++            let length = self
++                .file
++                .metadata()
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?
++                .len();
++            if length != self.length {
++                return Err(CellExecutionError::CommitUncertain);
++            }
++            if !(self.header.len() as u64..=MAX_JOURNAL_BYTES).contains(&length) {
++                return Err(CellExecutionError::JournalCorrupt);
++            }
++            self.file
++                .rewind()
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
++            let mut bytes = vec![0; length as usize];
++            self.file
++                .read_exact(&mut bytes)
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?;
++            if bytes[..self.header.len()] != self.header {
++                return Err(CellExecutionError::JournalCorrupt);
++            }
++            let mut owner = initial_owner(&self.specs)?;
++            let mut offset = self.header.len();
++            let mut head = None;
++            let mut current = None;
++            let mut predecessor = None;
++            let mut material_bytes = 0_usize;
++            while offset < bytes.len() {
++                let size_bytes = bytes
++                    .get(offset..offset + 4)
++                    .ok_or(CellExecutionError::JournalCorrupt)?;
++                let size = u32::from_be_bytes(
++                    size_bytes
++                        .try_into()
++                        .map_err(|_| CellExecutionError::JournalCorrupt)?,
++                ) as usize;
++                if !(1..=MAX_FRAME_BYTES).contains(&size) {
++                    return Err(CellExecutionError::JournalCorrupt);
++                }
++                let end = offset
++                    .checked_add(4 + size + 32)
++                    .filter(|end| *end <= bytes.len())
++                    .ok_or(CellExecutionError::JournalCorrupt)?;
++                let payload = &bytes[offset + 4..end - 32];
++                let anchor = next_anchor(&self.header, head, payload)?;
++                if anchor.sequence > self.max_records as u64 {
++                    return Err(CellExecutionError::CapacityExceeded);
++                }
++                if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
++                    return Err(CellExecutionError::JournalCorrupt);
++                }
++                let admission = if payload.first() == Some(&RETURN_TAG) {
++                    owner.pending_gaussian(scope)?
++                } else {
++                    None
++                };
++                apply_frame(
++                    payload,
++                    &self.specs,
++                    &mut owner,
++                    &super::FrameContext {
++                        header: &self.header,
++                        previous: head,
++                        anchor,
++                    },
++                    self.genesis.as_ref(),
++                )?;
++                if let Some(admission) = admission
++                    && let Some(receipt) = owner.gaussian_receipt(
++                        scope,
++                        &admission.input.operation_id,
++                        admission.semantic_digest,
++                    )?
++                    && receipt.disposition() == CellGaussianDispositionV1::Committed
++                {
++                    let snapshot = owner.snapshot(scope)?;
++                    let checkpoint = snapshot
++                        .checkpoint
++                        .as_ref()
++                        .ok_or(CellExecutionError::JournalCorrupt)?;
++                    let digest = checkpoint.digest();
++                    if digest == current_digest || digest == predecessor_digest {
++                        if admission.snapshot.revision.checked_add(1) != Some(snapshot.revision)
++                            || receipt.checkpoint_after() != digest
++                            || receipt.checkpoint_before != checkpoint.previous_checkpoint_digest()
++                        {
++                            return Err(CellExecutionError::JournalCorrupt);
++                        }
++                        material_bytes = material_bytes
++                            .checked_add(payload.len() + checkpoint.bounded_encoded_bytes())
++                            .filter(|bytes| *bytes <= MAX_OUTPUT_MATERIAL_BYTES)
++                            .ok_or(CellExecutionError::CapacityExceeded)?;
++                        let retained = CellGaussianCommittedCheckpointV1 {
++                            commit_frame_anchor: anchor,
++                            partition_snapshot: snapshot,
++                            receipt,
++                        };
++                        let slot = if digest == current_digest {
++                            &mut current
++                        } else {
++                            &mut predecessor
++                        };
++                        if slot.replace(retained).is_some() {
++                            return Err(CellExecutionError::JournalCorrupt);
++                        }
++                    }
++                }
++                head = Some(anchor);
++                offset = end;
++            }
++            if head != Some(expected_head)
++                || owner.snapshot(scope)? != live
++                || owner.pending_inference(scope)?.is_some()
++                || owner.pending_gaussian(scope)?.is_some()
++            {
++                return Err(CellExecutionError::CommitUncertain);
++            }
++            let current = current.ok_or(CellExecutionError::JournalCorrupt)?;
++            if current.receipt != expected_receipt
++                || current.partition_snapshot.checkpoint != live.checkpoint
++                || current.partition_snapshot.definition_digest != live.definition_digest
++                || current.partition_snapshot.source_frontier != live.source_frontier
++                || current.partition_snapshot.writer_epoch != live.writer_epoch
++                || current.partition_snapshot.revision > live.revision
++            {
++                return Err(CellExecutionError::JournalCorrupt);
++            }
++            match predecessor.as_ref() {
++                None if predecessor_digest.is_zero()
++                    && checkpoint.sequence() == 1
++                    && checkpoint.numeric_frame().cursor() == 0 => {}
++                Some(previous) => {
++                    let previous_checkpoint = previous
++                        .partition_snapshot
++                        .checkpoint
++                        .as_ref()
++                        .ok_or(CellExecutionError::JournalCorrupt)?;
++                    if previous_checkpoint.digest() != predecessor_digest
++                        || previous_checkpoint.sequence().checked_add(1)
++                            != Some(checkpoint.sequence())
++                        || previous_checkpoint.numeric_frame().cursor().checked_add(1)
++                            != Some(checkpoint.numeric_frame().cursor())
++                        || previous_checkpoint.complete_model_digest()
++                            != checkpoint.complete_model_digest()
++                        || previous.partition_snapshot.definition_digest != live.definition_digest
++                        || previous.partition_snapshot.source_frontier != live.source_frontier
++                        || previous.partition_snapshot.writer_epoch != live.writer_epoch
++                        || previous.commit_frame_anchor.sequence
++                            >= current.commit_frame_anchor.sequence
++                    {
++                        return Err(CellExecutionError::JournalCorrupt);
++                    }
++                }
++                None => return Err(CellExecutionError::JournalCorrupt),
++            }
++            Ok((current, predecessor))
++        })();
++        if self.file.seek(SeekFrom::Start(position)).is_err() {
++            self.healthy = false;
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        let (current, predecessor) = match replayed {
++            Ok(pair) => pair,
++            Err(error) => {
++                self.healthy = false;
++                return Err(error);
++            }
++        };
++        let final_observation = (|| {
++            if self
++                .file
++                .metadata()
++                .map_err(|_| CellExecutionError::OwnerUnavailable)?
++                .len()
++                != self.length
++                || self
++                    .witness
++                    .current()
++                    .map_err(|_| CellExecutionError::OwnerUnavailable)?
++                    != Some(expected_head)
++            {
++                return Err(CellExecutionError::CommitUncertain);
++            }
++            Ok(())
++        })();
++        if let Err(error) = final_observation {
++            self.healthy = false;
++            return Err(error);
++        }
++        Ok(CellWitnessedGaussianSourcePairV1 {
++            journal_header_digest: Digest32::of_bytes(&self.header),
++            observed_current_head: expected_head,
++            current_writer_epoch: live.writer_epoch,
++            current_revision: live.revision,
++            current,
++            predecessor,
++        })
++    }
++}
+--- a/codex-rs/hepta-neuron/src/cell_owner.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner.rs
+@@ -17,6 +17,8 @@
+ mod gaussian;
+ #[path = "cell_owner_gaussian_failure.rs"]
+ mod gaussian_failure;
++#[path = "cell_owner_gaussian_fence.rs"]
++mod gaussian_fence;
+ 
+ struct Partition<K: CellKernelV1> {
+     snapshot: CellOwnerSnapshotV1<K>,
+@@ -26,7 +28,7 @@
+     gaussian_receipts: Vec<crate::CellGaussianReceiptV1>,
+     gaussian_failures: Vec<crate::CellGaussianFailureReceiptV1>,
+     external_gaussian: bool,
+-    fence: Option<crate::cell_fence::RetainedParentFenceV1>,
++    fence: Option<crate::cell_fence::RetainedSourceFenceV1>,
+ }
+ 
+ pub struct CellPartitionOwnerV1<K: CellKernelV1 = SparseConfig> {
+@@ -360,7 +362,12 @@
+ 
+ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
+     fn require_writable(&self, scope: &CellScopeV1) -> Result<(), CellExecutionError> {
+-        if self.retained_parent_fence(scope)?.is_some() {
++        let partition = self
++            .partitions
++            .iter()
++            .find(|partition| &partition.snapshot.scope == scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        if partition.fence.is_some() {
+             return Err(CellExecutionError::PartitionFenced);
+         }
+         Ok(())
+--- a/codex-rs/hepta-neuron/src/cell_owner_fence.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner_fence.rs
+@@ -9,6 +9,7 @@
+ use crate::JournalAnchor;
+ use crate::cell_fence::ParentFenceRecordV1;
+ use crate::cell_fence::RetainedParentFenceV1;
++use crate::cell_fence::RetainedSourceFenceV1;
+ 
+ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
+     pub(crate) fn retained_parent_fence(
+@@ -18,7 +19,10 @@
+         self.partitions
+             .iter()
+             .find(|partition| &partition.snapshot.scope == scope)
+-            .map(|partition| partition.fence.as_ref())
++            .map(|partition| match &partition.fence {
++                Some(RetainedSourceFenceV1::Parent(fence)) => Some(fence),
++                Some(RetainedSourceFenceV1::Gaussian(_)) | None => None,
++            })
+             .ok_or(CellExecutionError::ScopeMismatch)
+     }
+ 
+@@ -84,10 +88,10 @@
+             .iter_mut()
+             .find(|partition| &partition.snapshot.scope == scope)
+             .ok_or(CellExecutionError::ScopeMismatch)?;
+-        partition.fence = Some(RetainedParentFenceV1 {
++        partition.fence = Some(RetainedSourceFenceV1::Parent(RetainedParentFenceV1 {
+             record,
+             frame_anchor,
+-        });
++        }));
+         Ok(())
+     }
+ }
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
+@@ -0,0 +1,126 @@
++//! The same current-source check runs before append and on original replay.
++
++use super::CellPartitionOwnerV1;
++use crate::CellCheckpointV1;
++use crate::CellExecutionError;
++use crate::CellGaussianDispositionV1;
++use crate::CellGaussianSourceFenceReceiptV1;
++use crate::CellGaussianSourceFenceRequestV1;
++use crate::CellKernelV1;
++use crate::CellOwnerSnapshotV1;
++use crate::CellScopeV1;
++use crate::CellStateOwnerV1;
++use crate::JournalAnchor;
++use crate::cell_fence::RetainedSourceFenceV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
++    pub(crate) fn retained_gaussian_source_fence(
++        &self,
++        scope: &CellScopeV1,
++    ) -> Result<Option<&CellGaussianSourceFenceReceiptV1>, CellExecutionError> {
++        self.partitions
++            .iter()
++            .find(|partition| &partition.snapshot.scope == scope)
++            .map(|partition| match &partition.fence {
++                Some(RetainedSourceFenceV1::Gaussian(receipt)) => Some(receipt),
++                Some(RetainedSourceFenceV1::Parent(_)) | None => None,
++            })
++            .ok_or(CellExecutionError::ScopeMismatch)
++    }
++
++    pub(crate) fn gaussian_fence_snapshot(
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        semantic: Digest32,
++    ) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
++        let partition = self
++            .partitions
++            .iter()
++            .find(|partition| &partition.snapshot.scope == scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        if !partition.external_gaussian {
++            return Err(CellExecutionError::IncompatibleBundle);
++        }
++        if partition.pending.is_some() || partition.gaussian_pending.is_some() {
++            return Err(CellExecutionError::InferencePending);
++        }
++        let receipt = self
++            .gaussian_receipt(scope, operation, semantic)?
++            .ok_or(CellExecutionError::OperationConflict)?;
++        let checkpoint = partition
++            .snapshot
++            .checkpoint
++            .as_ref()
++            .ok_or(CellExecutionError::CommitConflict)?;
++        if receipt.disposition != CellGaussianDispositionV1::Committed
++            || receipt.scope != *scope
++            || receipt.checkpoint_after != checkpoint.digest()
++        {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        Ok(partition.snapshot.clone())
++    }
++
++    pub(crate) fn check_gaussian_fence_source(
++        &self,
++        request: &CellGaussianSourceFenceRequestV1,
++    ) -> Result<(), CellExecutionError> {
++        request.validate()?;
++        let snapshot = self.gaussian_fence_snapshot(
++            &request.scope,
++            &request.source_operation_id,
++            request.source_semantic_digest,
++        )?;
++        let expected = &request.expected_source;
++        if expected.definition_digest != snapshot.definition_digest
++            || expected.source_frontier != snapshot.source_frontier
++            || expected.writer_epoch != snapshot.writer_epoch
++            || expected.revision != snapshot.revision
++            || Some(expected.checkpoint_digest)
++                != snapshot.checkpoint.as_ref().map(CellCheckpointV1::digest)
++        {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        Ok(())
++    }
++
++    pub(crate) fn check_gaussian_source_fence(
++        &self,
++        request: &CellGaussianSourceFenceRequestV1,
++        frame_anchor: JournalAnchor,
++    ) -> Result<(), CellExecutionError> {
++        self.require_writable(&request.scope)?;
++        self.check_gaussian_fence_source(request)?;
++        if request.expected_source.observed_anchor.sequence.checked_add(1)
++            != Some(frame_anchor.sequence)
++            || frame_anchor.checkpoint_digest.is_zero()
++        {
++            return Err(CellExecutionError::CommitConflict);
++        }
++        Ok(())
++    }
++
++    pub(crate) fn install_gaussian_source_fence(
++        &mut self,
++        request: CellGaussianSourceFenceRequestV1,
++        frame_anchor: JournalAnchor,
++    ) -> Result<(), CellExecutionError> {
++        self.check_gaussian_source_fence(&request, frame_anchor)?;
++        let partition = self
++            .partitions
++            .iter_mut()
++            .find(|partition| partition.snapshot.scope == request.scope)
++            .ok_or(CellExecutionError::ScopeMismatch)?;
++        // No checkpoint, revision, clock, receipt or reservation is replaced.
++        partition.fence = Some(RetainedSourceFenceV1::Gaussian(
++            CellGaussianSourceFenceReceiptV1 {
++                request,
++                fence_frame_anchor: frame_anchor,
++            },
++        ));
++        Ok(())
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
+@@ -0,0 +1,291 @@
++//! Full-byte request and reply for the independent one-edit Gaussian profile.
++//!
++//! These types bind a calculation. They do not authenticate a model, reachable
++//! history, a current owner, the arithmetic producer, or an adoption decision.
++
++use std::fmt;
++
++use codex_hepta_types::Digest32;
++
++use crate::GaussianPairwiseFrameErrorV1;
++use crate::GaussianPairwiseFrameV1;
++
++pub const GAUSSIAN_PRIOR_MIGRATION_INPUT_BYTES_V1: usize = 21_072;
++pub const GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1: usize = 17_648;
++const MODEL_BYTES: usize = 1_712;
++const OLD_MODEL_OFFSET: usize = 64;
++const NEW_MODEL_OFFSET: usize = OLD_MODEL_OFFSET + MODEL_BYTES;
++const OLD_FRAME_OFFSET: usize = NEW_MODEL_OFFSET + MODEL_BYTES;
++const OUTPUT_FRAME_OFFSET: usize = 64;
++const ONE: u64 = 0x3ff0_0000_0000_0000;
++const HALF: u64 = 0x3fe0_0000_0000_0000;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum GaussianPriorMigrationErrorV1 {
++    Length,
++    Header,
++    ModelBinding,
++    DynamicsChanged,
++    Generation,
++    Frame(GaussianPairwiseFrameErrorV1),
++    ReplyBinding,
++}
++
++impl fmt::Display for GaussianPriorMigrationErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "Gaussian prior migration rejected: {self:?}")
++    }
++}
++
++impl std::error::Error for GaussianPriorMigrationErrorV1 {}
++
++/// Captured calculation identity. The observation clock is an original input
++/// word; copying it does not establish a real clock domain or freshness.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct GaussianPriorMigrationIdentityV1 {
++    pub input_digest: Digest32,
++    pub old_model_digest: Digest32,
++    pub new_model_digest: Digest32,
++    pub old_frame_digest: Digest32,
++    pub old_generation: u64,
++    pub target_generation: u64,
++    pub cursor: u64,
++    pub observation_clock_micros: u64,
++}
++
++#[derive(Clone, Eq, PartialEq)]
++pub struct GaussianPriorMigrationRequestV1 {
++    bytes: Box<[u8]>,
++    identity: GaussianPriorMigrationIdentityV1,
++}
++
++impl fmt::Debug for GaussianPriorMigrationRequestV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        formatter
++            .debug_struct("GaussianPriorMigrationRequestV1")
++            .field("identity", &self.identity)
++            .finish_non_exhaustive()
++    }
++}
++
++impl GaussianPriorMigrationRequestV1 {
++    /// Capture exact model and frame bytes without floating-point conversion.
++    /// The HIA profile separately checks prior products, ratios, pairwise sums,
++    /// full numeric model validity and all post-migration mass constraints.
++    pub fn capture_numeric(
++        old_model: &[u8],
++        new_model: &[u8],
++        previous: &GaussianPairwiseFrameV1,
++        observation_clock_micros: u64,
++        target_generation: u64,
++    ) -> Result<Self, GaussianPriorMigrationErrorV1> {
++        use GaussianPriorMigrationErrorV1 as Error;
++        model_header(old_model)?;
++        model_header(new_model)?;
++        if previous.as_bytes()[32..64] != old_model[32..64]
++            || (old_model != new_model && old_model[32..64] == new_model[32..64])
++        {
++            return Err(Error::ModelBinding);
++        }
++        if old_model[128..1184] != new_model[128..1184] {
++            return Err(Error::DynamicsChanged);
++        }
++        if target_generation <= previous.generation() {
++            return Err(Error::Generation);
++        }
++        if previous.sequence() != previous.cursor() {
++            return Err(Error::Frame(GaussianPairwiseFrameErrorV1::Binding));
++        }
++        if previous.cursor() == 0
++            && (previous.evidence_bits() != ONE
++                || previous.forecast_before_observation_bits() != HALF)
++        {
++            return Err(Error::Frame(GaussianPairwiseFrameErrorV1::Binding));
++        }
++        let mut bytes = vec![0; GAUSSIAN_PRIOR_MIGRATION_INPUT_BYTES_V1];
++        bytes[..8].copy_from_slice(b"GPEDIT01");
++        for (offset, value) in [
++            (8, 1),
++            (16, observation_clock_micros),
++            (24, target_generation),
++            (32, 1),
++        ] {
++            bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
++        }
++        bytes[OLD_MODEL_OFFSET..NEW_MODEL_OFFSET].copy_from_slice(old_model);
++        bytes[NEW_MODEL_OFFSET..OLD_FRAME_OFFSET].copy_from_slice(new_model);
++        bytes[OLD_FRAME_OFFSET..].copy_from_slice(previous.as_bytes());
++        let identity = GaussianPriorMigrationIdentityV1 {
++            input_digest: Digest32::of_bytes(&bytes),
++            old_model_digest: Digest32::of_bytes(old_model),
++            new_model_digest: Digest32::of_bytes(new_model),
++            old_frame_digest: previous.digest(),
++            old_generation: previous.generation(),
++            target_generation,
++            cursor: previous.cursor(),
++            observation_clock_micros,
++        };
++        Ok(Self {
++            bytes: bytes.into_boxed_slice(),
++            identity,
++        })
++    }
++
++    /// Reconstruct the same bounded numeric request, with no owner provenance.
++    pub fn decode_transport(bytes: &[u8]) -> Result<Self, GaussianPriorMigrationErrorV1> {
++        use GaussianPriorMigrationErrorV1 as Error;
++        if bytes.len() != GAUSSIAN_PRIOR_MIGRATION_INPUT_BYTES_V1 {
++            return Err(Error::Length);
++        }
++        if &bytes[..8] != b"GPEDIT01"
++            || word(bytes, 8) != 1
++            || word(bytes, 32) != 1
++            || [40, 48, 56].into_iter().any(|offset| word(bytes, offset) != 0)
++        {
++            return Err(Error::Header);
++        }
++        let previous = GaussianPairwiseFrameV1::decode_numeric(&bytes[OLD_FRAME_OFFSET..])
++            .map_err(Error::Frame)?;
++        let request = Self::capture_numeric(
++            &bytes[OLD_MODEL_OFFSET..NEW_MODEL_OFFSET],
++            &bytes[NEW_MODEL_OFFSET..OLD_FRAME_OFFSET],
++            &previous,
++            word(bytes, 16),
++            word(bytes, 24),
++        )?;
++        if request.as_bytes() != bytes {
++            return Err(Error::ModelBinding);
++        }
++        Ok(request)
++    }
++
++    pub fn as_bytes(&self) -> &[u8] {
++        &self.bytes
++    }
++
++    pub fn identity(&self) -> &GaussianPriorMigrationIdentityV1 {
++        &self.identity
++    }
++
++    /// Decode a normally returned complete numeric envelope. This preserves all
++    /// bytes and allowed changes but does not recompute the migration arithmetic
++    /// or turn a caller-supplied reply into a worker/adoption receipt.
++    pub fn decode_output(
++        &self,
++        bytes: &[u8],
++    ) -> Result<GaussianPriorMigrationReplyV1, GaussianPriorMigrationErrorV1> {
++        use GaussianPriorMigrationErrorV1 as Error;
++        if bytes.len() != GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1 {
++            return Err(Error::Length);
++        }
++        if &bytes[..8] != b"GPEOUT01"
++            || word(bytes, 8) != 1
++            || word(bytes, 48) != 1
++            || word(bytes, 56) != 1
++        {
++            return Err(Error::Header);
++        }
++        if word(bytes, 16) != self.identity.observation_clock_micros
++            || word(bytes, 24) != self.identity.old_generation
++            || word(bytes, 32) != self.identity.target_generation
++            || word(bytes, 40) != self.identity.cursor
++        {
++            return Err(Error::ReplyBinding);
++        }
++        let frame = GaussianPairwiseFrameV1::decode_numeric(&bytes[OUTPUT_FRAME_OFFSET..])
++            .map_err(Error::Frame)?;
++        let old_frame = &self.bytes[OLD_FRAME_OFFSET..];
++        if frame.as_bytes()[32..64] != self.bytes[NEW_MODEL_OFFSET + 32..NEW_MODEL_OFFSET + 64]
++            || frame.generation() != self.identity.target_generation
++            || [0..32, 64..72, 80..128, 152..160]
++                .into_iter()
++                .any(|range| frame.as_bytes()[range.clone()] != old_frame[range])
++        {
++            return Err(Error::ReplyBinding);
++        }
++        if frame.cursor() == 0
++            && (frame.evidence_bits() != ONE
++                || frame.forecast_before_observation_bits() != HALF)
++        {
++            return Err(Error::ReplyBinding);
++        }
++        Ok(GaussianPriorMigrationReplyV1 {
++            bytes: bytes.into(),
++            frame,
++            identity: self.identity.clone(),
++        })
++    }
++}
++
++#[derive(Clone, Eq, PartialEq)]
++pub struct GaussianPriorMigrationReplyV1 {
++    bytes: Box<[u8]>,
++    frame: GaussianPairwiseFrameV1,
++    identity: GaussianPriorMigrationIdentityV1,
++}
++
++impl fmt::Debug for GaussianPriorMigrationReplyV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        formatter
++            .debug_struct("GaussianPriorMigrationReplyV1")
++            .field("identity", &self.identity)
++            .field("reply_digest", &self.reply_digest())
++            .finish_non_exhaustive()
++    }
++}
++
++impl GaussianPriorMigrationReplyV1 {
++    pub fn as_bytes(&self) -> &[u8] {
++        &self.bytes
++    }
++
++    pub fn numeric_frame(&self) -> &GaussianPairwiseFrameV1 {
++        &self.frame
++    }
++
++    pub fn identity(&self) -> &GaussianPriorMigrationIdentityV1 {
++        &self.identity
++    }
++
++    pub fn reply_digest(&self) -> Digest32 {
++        Digest32::of_bytes(&self.bytes)
++    }
++
++    pub fn verify_request(
++        &self,
++        request: &GaussianPriorMigrationRequestV1,
++    ) -> Result<(), GaussianPriorMigrationErrorV1> {
++        if self.identity != request.identity {
++            return Err(GaussianPriorMigrationErrorV1::ReplyBinding);
++        }
++        Ok(())
++    }
++}
++
++fn model_header(model: &[u8]) -> Result<(), GaussianPriorMigrationErrorV1> {
++    use GaussianPriorMigrationErrorV1 as Error;
++    if model.len() != MODEL_BYTES {
++        return Err(Error::Length);
++    }
++    if &model[..8] != b"GPMODR00"
++        || word(model, 8) != 1
++        || word(model, 16) != 33
++        || word(model, 24) != 64
++        || [32..64, 64..96, 96..128]
++            .into_iter()
++            .any(|range| model[range].iter().all(|&byte| byte == 0))
++    {
++        return Err(Error::Header);
++    }
++    Ok(())
++}
++
++fn word(bytes: &[u8], offset: usize) -> u64 {
++    let mut word = [0; 8];
++    word.copy_from_slice(&bytes[offset..offset + 8]);
++    u64::from_le_bytes(word)
++}
++
++#[cfg(test)]
++#[path = "gaussian_prior_migration_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
+@@ -0,0 +1,137 @@
++use pretty_assertions::assert_eq;
++
++use super::GaussianPriorMigrationErrorV1 as Error;
++use super::GaussianPriorMigrationRequestV1;
++use crate::GaussianPairwiseFrameV1;
++
++const MODEL: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/model.bin");
++const SEED: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_seed.bin");
++const T1: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_t1.bin");
++const T64: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_t64.bin");
++
++fn changed_prior() -> Vec<u8> {
++    let mut model = MODEL.to_vec();
++    model[32] ^= 0x80;
++    model[1448..1456].copy_from_slice(&0x3fe0_0000_0000_0000_u64.to_le_bytes());
++    model
++}
++
++// A deliberately shape-only reply. It does not recompute prior_sum or masses
++// and is never presented as a native fixture or a valid arithmetic migration.
++fn shape_only_reply(request: &GaussianPriorMigrationRequestV1) -> Vec<u8> {
++    let identity = request.identity();
++    let mut bytes = vec![0; 17_648];
++    bytes[..8].copy_from_slice(b"GPEOUT01");
++    for (offset, word) in [
++        (8, 1),
++        (16, identity.observation_clock_micros),
++        (24, identity.old_generation),
++        (32, identity.target_generation),
++        (40, identity.cursor),
++        (48, 1),
++        (56, 1),
++    ] {
++        bytes[offset..offset + 8].copy_from_slice(&word.to_le_bytes());
++    }
++    bytes[64..].copy_from_slice(&request.as_bytes()[3488..]);
++    bytes[64 + 32..64 + 64].copy_from_slice(&request.as_bytes()[1776 + 32..1776 + 64]);
++    bytes[64 + 72..64 + 80].copy_from_slice(&identity.target_generation.to_le_bytes());
++    bytes
++}
++
++#[test]
++fn transport_keeps_full_models_state_and_independent_clock_generation() {
++    let new_model = changed_prior();
++    for raw in [SEED, T1, T64] {
++        let previous = GaussianPairwiseFrameV1::decode_numeric(raw).unwrap();
++        let request = GaussianPriorMigrationRequestV1::capture_numeric(
++            MODEL, &new_model, &previous, 41, previous.generation() + 9,
++        ).unwrap();
++        assert_eq!(request.as_bytes().len(), 21_072);
++        assert_eq!(&request.as_bytes()[64..1776], MODEL);
++        assert_eq!(&request.as_bytes()[1776..3488], new_model.as_slice());
++        assert_eq!(&request.as_bytes()[3488..], raw);
++        assert_eq!(request.identity().cursor, previous.cursor());
++        assert_eq!(request.identity().target_generation, previous.generation() + 9);
++        assert_eq!(request.identity().observation_clock_micros, 41);
++        assert_eq!(GaussianPriorMigrationRequestV1::decode_transport(request.as_bytes()), Ok(request));
++        assert_eq!(previous.as_bytes(), raw);
++    }
++}
++
++#[test]
++fn source_headers_dynamics_tags_and_numeric_sequence_keep_separate_checks() {
++    let previous = GaussianPairwiseFrameV1::decode_numeric(T1).unwrap();
++    let new_model = changed_prior();
++    let capture = |old: &[u8], new: &[u8], frame: &GaussianPairwiseFrameV1, generation| {
++        GaussianPriorMigrationRequestV1::capture_numeric(old, new, frame, 0, generation)
++    };
++    let next = previous.generation() + 1;
++    assert_eq!(capture(&MODEL[..1711], &new_model, &previous, next), Err(Error::Length));
++    assert_eq!(capture(MODEL, &new_model, &previous, previous.generation()), Err(Error::Generation));
++    let mut zero_tag = new_model.clone();
++    zero_tag[32..64].fill(0);
++    assert_eq!(capture(MODEL, &zero_tag, &previous, next), Err(Error::Header));
++    let mut reused_tag = new_model.clone();
++    reused_tag[32..64].copy_from_slice(&MODEL[32..64]);
++    assert_eq!(capture(MODEL, &reused_tag, &previous, next), Err(Error::ModelBinding));
++    let mut dynamics = new_model.clone();
++    dynamics[128] ^= 1;
++    assert_eq!(capture(MODEL, &dynamics, &previous, next), Err(Error::DynamicsChanged));
++    let mut bad_sequence = T1.to_vec();
++    bad_sequence[80..88].copy_from_slice(&99_u64.to_le_bytes());
++    let bad_sequence = GaussianPairwiseFrameV1::decode_numeric(&bad_sequence).unwrap();
++    assert!(matches!(capture(MODEL, &new_model, &bad_sequence, next), Err(Error::Frame(_))));
++    let request = capture(MODEL, &new_model, &previous, next).unwrap();
++    // Zero is retained as a numeric echo, not asserted to be a real owner clock.
++    assert_eq!(request.identity().observation_clock_micros, 0);
++    let mut reserved = request.as_bytes().to_vec();
++    reserved[56] = 1;
++    assert_eq!(GaussianPriorMigrationRequestV1::decode_transport(&reserved), Err(Error::Header));
++}
++
++#[test]
++fn reply_checks_envelope_and_every_unchanged_frame_region() {
++    let previous = GaussianPairwiseFrameV1::decode_numeric(T1).unwrap();
++    let request = GaussianPriorMigrationRequestV1::capture_numeric(
++        MODEL, &changed_prior(), &previous, 97, previous.generation() + 1,
++    ).unwrap();
++    let output = shape_only_reply(&request);
++    assert_eq!(request.decode_output(&output).unwrap().as_bytes(), output.as_slice());
++    assert_eq!(request.decode_output(&output[64..]), Err(Error::Length));
++    for offset in [0, 8, 16, 24, 32, 40, 48, 56] {
++        let mut changed = output.clone();
++        changed[offset] ^= 1;
++        assert!(request.decode_output(&changed).is_err(), "envelope offset {offset}");
++    }
++    for offset in [0, 8, 16, 24, 32, 63, 64, 72, 80, 88, 119, 120, 152] {
++        let mut changed = output.clone();
++        changed[64 + offset] ^= 1;
++        assert!(request.decode_output(&changed).is_err(), "frame offset {offset}");
++    }
++}
++
++#[test]
++fn shape_parser_retains_all_metadata_and_mass_bytes_without_attesting_arithmetic() {
++    let previous = GaussianPairwiseFrameV1::decode_numeric(T1).unwrap();
++    let new_model = changed_prior();
++    let request = GaussianPriorMigrationRequestV1::capture_numeric(
++        MODEL, &new_model, &previous, 101, previous.generation() + 2,
++    ).unwrap();
++    let original = shape_only_reply(&request);
++    let reply = request.decode_output(&original).unwrap();
++    assert_eq!(reply.verify_request(&request), Ok(()));
++    for offset in [128, 136, 144, 160, 17_576] {
++        let mut changed = original.clone();
++        changed[64 + offset] ^= 1;
++        let decoded = request.decode_output(&changed).unwrap();
++        assert_eq!(decoded.as_bytes(), changed.as_slice());
++        assert_ne!(decoded.reply_digest(), reply.reply_digest());
++    }
++    let different_clock = GaussianPriorMigrationRequestV1::capture_numeric(
++        MODEL, &new_model, &previous, 102, previous.generation() + 2,
++    ).unwrap();
++    assert_ne!(different_clock.identity(), request.identity());
++    assert_eq!(reply.verify_request(&different_clock), Err(Error::ReplyBinding));
++    assert_eq!(previous.as_bytes(), T1);
++}
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -25,6 +25,7 @@
+ mod cell_gaussian_failure_types;
+ mod cell_gaussian_journal_types;
+ mod cell_gaussian_kernel;
++mod cell_gaussian_source_fence;
+ mod cell_head;
+ mod cell_head_artifact;
+ mod cell_inference;
+@@ -49,6 +50,7 @@
+ #[cfg(feature = "gaussian-pairwise-forecast-native")]
+ mod gaussian_pairwise_forecast_native;
+ mod gaussian_pairwise_frame;
++mod gaussian_prior_migration;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ mod gaussian_pairwise_native;
+ mod hcsn_lattice_stopping;
+@@ -102,6 +104,12 @@
+ pub use gaussian_pairwise_frame::GaussianPairwiseFrameV1;
+ pub use gaussian_pairwise_frame::GaussianPairwiseObservationV1;
+ pub use gaussian_pairwise_frame::GaussianPairwiseRequestV1;
++pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_INPUT_BYTES_V1;
++pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1;
++pub use gaussian_prior_migration::GaussianPriorMigrationErrorV1;
++pub use gaussian_prior_migration::GaussianPriorMigrationIdentityV1;
++pub use gaussian_prior_migration::GaussianPriorMigrationReplyV1;
++pub use gaussian_prior_migration::GaussianPriorMigrationRequestV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ pub use gaussian_pairwise_native::GaussianPairwiseLocalAttemptV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+@@ -143,6 +151,9 @@
+ pub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;
+ pub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;
+ pub use cell_gaussian_kernel::CellGaussianKernelV1;
++pub use cell_gaussian_source_fence::CellGaussianSourceFenceBindingV1;
++pub use cell_gaussian_source_fence::CellGaussianSourceFenceReceiptV1;
++pub use cell_gaussian_source_fence::CellGaussianSourceFenceRequestV1;
+ pub use cell_head::CellHeadError;
+ pub use cell_head::CellHeadOutputV1;
+ pub use cell_head::CellHeadV1;
+@@ -159,8 +170,10 @@
+ pub use cell_inference::infer_cell;
+ pub use cell_inference::infer_cell_with_clock;
+ pub use cell_inference::recover_cell_inference;
++pub use cell_journal::CellGaussianCommittedCheckpointV1;
+ pub use cell_journal::CellGaussianFailureSettlementV1;
+ pub use cell_journal::CellGaussianHostClockV1;
++pub use cell_journal::CellGaussianPriorSourceV1;
+ pub use cell_journal::CellGaussianSettlementV1;
+ pub use cell_journal::CellGaussianTerminalSettlementV1;
+ pub use cell_journal::CellGaussianWorkerPortV1;
+@@ -174,6 +187,7 @@
+ pub use cell_journal::CellPlasticityActionV1;
+ pub use cell_journal::CellWitnessedCheckpointV1;
+ pub use cell_journal::CellWitnessedEligibilityHistoryV1;
++pub use cell_journal::CellWitnessedGaussianSourcePairV1;
+ pub use cell_journal::CellWitnessedHistoryV1;
+ pub use cell_kernel::CellCheckpointV1;
+ pub use cell_kernel::CellKernelFrontierV1;

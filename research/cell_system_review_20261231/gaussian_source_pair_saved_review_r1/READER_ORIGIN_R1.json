@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.gaussian.source-pair.saved-reader-origin.r1",
+  "original_reader": {
+    "name": "review_source_pair_saved_r0.py",
+    "bytes": 39856,
+    "sha256": "cae67b2a8fcecbb4121cafca5af0baf84d69b16a678de2a88c5891780828df1c",
+    "git_blob": "d28c9e12083385fa69817089fb73b230b5848aa1"
+  },
+  "new_reader": {
+    "name": "review_source_pair_saved_r1.py",
+    "bytes": 39859,
+    "sha256": "0e0c4c726b6cdd5f7ab126aa25cd3622bb9412fa62535d002836826e20eb2549",
+    "git_blob": "5350c365ce7e9d6e6186e182fbd4610dd548485d"
+  },
+  "exact_replacements": [
+    {
+      "before": "CONTROL = \"8d0c5cf27e6dd7dbb8096cdcc20f1ff969467c87\"",
+      "after": "CONTROL = \"3f5d53f69a584709cfc268a554e249d1ee4c7c1c\""
+    },
+    {
+      "before": "RUN = 53282258243",
+      "after": "RUN = 53288079198"
+    },
+    {
+      "before": "JOB = 165007430151",
+      "after": "JOB = 165025987336"
+    },
+    {
+      "before": "KEY = \"a77714-gaussian-live-source-pair-github-r0\"",
+      "after": "KEY = \"a77714-gaussian-live-source-pair-github-r1\""
+    },
+    {
+      "before": "PROTOCOL_SHA = \"78f7fed2c8bf959401f1f8b564f51fdda09fc8c67b3bcfda8698b5acabde2370\"",
+      "after": "PROTOCOL_SHA = \"63852675dab447b2dab0e07ae9a91a0f82052d0f112f715e0703a224904c4745\""
+    },
+    {
+      "before": "CAPSULE_SHA = \"e180af16880d72fcb3f839486f950bb5e7cce16773c76a8ff573859add14079e\"",
+      "after": "CAPSULE_SHA = \"37102e5eb7d7f4c5c4668aac18c1876a0dbe11025fd92e1a5196f4a5fa652b42\""
+    },
+    {
+      "before": "MANIFEST_SHA = \"80fd48b80fafbce376def06afdaa3dc304c466c28ae76c7f8b62d92131fa2a2b\"",
+      "after": "MANIFEST_SHA = \"63500939abf9ae3de4f1d36f9641d6c778a887cd56f236c55783b7965f03f1ad\""
+    },
+    {
+      "before": "WORKFLOW_SHA = \"966b8b706700b58b01651b2564fe7ab13eaa01e7263c8eed59065777f94f40d1\"",
+      "after": "WORKFLOW_SHA = \"d402fcb17b514e56bd9d8b148bab2c3a72257834b0427e4b8fe653dcc479753e\""
+    },
+    {
+      "before": "run[\"path\"] == \".github/workflows/gaussian-live-source-pair-gate.yml\"",
+      "after": "run[\"path\"] == \".github/workflows/gaussian-live-source-pair-gate-r1.yml\""
+    },
+    {
+      "before": "source_revision=\"original-ci-r0-fmt-final\"",
+      "after": "source_revision=\"original-ci-r1-fmt-final\""
+    }
+  ],
+  "new_candidate_calls": 0,
+  "reader_executions": 0,
+  "R0_reader_preserved_unexecuted": true,
+  "R0_failure_not_validated_as_success": true,
+  "original_helper_origin": {
+    "new_build_test_native_calls": 0,
+    "old_audits_not_executed": true,
+    "old_reader": {
+      "bytes": 40140,
+      "sha256": "28868dee1a1f3fa6e01ec3223007985490ae3706c7db48876a816beac36a2eac"
+    },
+    "source_pair_audits": "new, protocol-specific",
+    "verbatim_helpers": [
+      {
+        "function": "need",
+        "sha256": "2ab8e3fb049ef6def3665e42ee2a3e75e1cb9b4e048b0fd20b33c982c853e096",
+        "verbatim": true
+      },
+      {
+        "function": "sha",
+        "sha256": "2f1541faf4c4ebe2f74c17d4b666982327a0f1e144708a531c92f08669705d57",
+        "verbatim": true
+      },
+      {
+        "function": "strict",
+        "sha256": "eb920d2b80244a8c42f2d87b77ae88db21b462978317f59546b3431c985986f4",
+        "verbatim": true
+      },
+      {
+        "function": "signature",
+        "sha256": "840c46bbdf52962b8634d183e2888d75f14176616ca54c8ea4fc397688ac91e5",
+        "verbatim": true
+      },
+      {
+        "function": "identity",
+        "sha256": "fa678cf74a3001d28deb5840d70babec519a1c46809bd861e945ce95ebe2d48d",
+        "verbatim": true
+      },
+      {
+        "function": "read_member",
+        "sha256": "6f1b22cd3fcf9ba902c72f872a5b34848e1ef267b2de7bb69d4bcf9236d54bb7",
+        "verbatim": true
+      },
+      {
+        "function": "j",
+        "sha256": "eac0c323e52a82b0fbfc1e0f7426bfd064ffd90ced854a6d9c408649ba80ccb6",
+        "verbatim": true
+      },
+      {
+        "function": "digest",
+        "sha256": "1a06dfdec234e394a39af954bc2f8ff6096449755bc65a1a66f679de79fd7567",
+        "verbatim": true
+      },
+      {
+        "function": "source_identity",
+        "sha256": "971bace0e39a688b787e8d872e9c83a225d0c573c31947424efc4c8d4c1e2672",
+        "verbatim": true
+      },
+      {
+        "function": "rows_map",
+        "sha256": "56469a84c3d1a89cf29bc99302726d96a47bd0d8c46966c6f073e98fe913113c",
+        "verbatim": true
+      },
+      {
+        "function": "cost_observation",
+        "sha256": "507ad63fced99bd858a2db8d4003859491a979141882e6f1edeb29edba2a7f0f",
+        "verbatim": true
+      }
+    ]
+  }
+}

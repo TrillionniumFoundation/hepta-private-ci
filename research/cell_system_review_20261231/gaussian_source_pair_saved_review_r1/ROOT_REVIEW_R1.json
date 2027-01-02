@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.gaussian.source-pair.reader-root-review.r1",
+  "reader_git": "5350c365ce7e9d6e6186e182fbd4610dd548485d",
+  "reader_sha256": "0e0c4c726b6cdd5f7ab126aa25cd3622bb9412fa62535d002836826e20eb2549",
+  "original_reader_git": "d28c9e12083385fa69817089fb73b230b5848aa1",
+  "full_diff_read": true,
+  "exact_replacements": 10,
+  "binding_assignments": 8,
+  "functional_changes": {
+    "audit_controls": "R1 workflow literal only",
+    "audit_sources": "R1 final source provenance label only"
+  },
+  "unchanged_functions": 21,
+  "command_count": 13,
+  "selected_tests": 4,
+  "actual_reader_executions": 0,
+  "original_run": {
+    "run": 53288079198,
+    "job": 165025987336,
+    "head_sha": "3f5d53f69a584709cfc268a554e249d1ee4c7c1c",
+    "attempt": 1,
+    "observed_status": "queued"
+  },
+  "preconditions": [
+    "independently observe original completed successful run/job/upload/artifact",
+    "all exact byte identities and original full artifact bound before reader",
+    "outer frozen invocation explicitly unblocks SIGALRM and SIGXCPU and checks dispositions/mask before exec; reader source unchanged",
+    "preserve original failure; never execute success-only reader on failed run"
+  ],
+  "candidate_build_test_native_calls": 0
+}

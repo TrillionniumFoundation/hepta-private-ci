@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.gaussian-prior.native-bridge.qualification-plan.r0",
+  "status": "unbound_source_only_no_dispatch",
+  "production_base": "9629782fc3ce9789cb99f8b22e3b6716d94f2b26",
+  "requires_actual_source_pair_final": true,
+  "requires_root_review_before_execution": true,
+  "candidate_paths": 19,
+  "prospective_combined_paths": 28,
+  "opt_in": {
+    "neuron": "gaussian-prior-migration-native",
+    "bridge": "gaussian-prior-migration",
+    "symbol": "codex_hia_gaussian_prior_migration",
+    "allocator_lock_field": "gaussian_prior_migration_allocator_profile"
+  },
+  "numeric_core": {
+    "bytes": 62809,
+    "sha256": "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4",
+    "git_blob": "44e83c6b1d1ce78e4edf05e9810537a7901f6cf3",
+    "path": "hia/gaussian_prior_migration.hepta"
+  },
+  "stages": [
+    {
+      "name": "parent_and_final_source",
+      "actions": [
+        "Read original source-pair terminal and full fmt_final; preserve root typed-prior R0 and native R0.",
+        "Rebase exact files on current production main without overwriting concurrent ACT or Current120.",
+        "Run original just fmt and just bazel-lock-update in isolated fixed checkout; record complete changed bytes.",
+        "Freeze final source and all locks; require semantic review of non-format changes."
+      ]
+    },
+    {
+      "name": "python_registration",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "hia/tests/test_gaussian_prior_migration_registration.py"
+      ],
+      "tests": 5,
+      "executed": 0
+    },
+    {
+      "name": "original_gaussian_registration",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "hia/tests/test_gaussian_forecast_registration.py"
+      ],
+      "tests": 4,
+      "executed": 0
+    },
+    {
+      "name": "formal_hia",
+      "argv": [
+        "python3",
+        "hia/build.py",
+        "--hepta-root",
+        "UNBOUND_FIXED_OFFICIAL_HEPTA_ROOT",
+        "--output",
+        "UNBOUND_NEW_NATIVE_OUTPUT"
+      ],
+      "requires": [
+        "complete B0/B1/B2/B3, strict exact fixed point",
+        "194 modules plus 2 platform only after final inventory reconciliation",
+        "new full build report and owned link receipt",
+        "original seven-section/calloc+free/raw-named/static archive checks"
+      ],
+      "executed": 0
+    },
+    {
+      "name": "rust_fix_final_freeze",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-utils-hia-native",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/gaussian-prior-migration-native"
+      ],
+      "requires": [
+        "Actual qualified native artifacts in explicitly bound environment",
+        "Re-freeze all resulting source; if any HIA/helper input changes, rebuild under new identities before tests"
+      ],
+      "executed": 0
+    },
+    {
+      "name": "rust_test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "gaussian-prior-migration-native",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "-E",
+        "test(/^gaussian_prior_migration_native::tests::/)"
+      ],
+      "authored_required_tests": 4,
+      "planned_native_calls": 9,
+      "executed": 0
+    },
+    {
+      "name": "existing_typed_and_source_pair_tests",
+      "required_tests": {
+        "typed_prior_codec": 4,
+        "typed_prior_original_journal": 2,
+        "source_pair": 4
+      },
+      "filter": "UNBOUND_TO_ACTUAL_FINAL_TEST_INVENTORY",
+      "executed": 0
+    },
+    {
+      "name": "saved_record_review",
+      "requires": [
+        "all original terminal/commands/tool/source/format/lock inventories",
+        "full output before/after and raw return per native invocation",
+        "final source and product hashes, full source archive and Library custody",
+        "do not call nine bridge tests a full numeric oracle qualification"
+      ],
+      "executed": 0
+    }
+  ],
+  "resource_policy": {
+    "execution_envelope": null,
+    "native_calls": 9,
+    "new_external_model_calls": 0,
+    "new_owner_adoptions": 0,
+    "retries": 0,
+    "product_worker_limits_modified": false,
+    "aggregate_ci_budget": "not authorized or instantiated by this source-only plan"
+  },
+  "no_transfer": [
+    "source_pair_original_CI",
+    "root_typed_source_static_review",
+    "78_call_hosted_research",
+    "old_Gaussian_or_ACT_native",
+    "owner_adoption",
+    "allocator_failure_recovery"
+  ]
+}

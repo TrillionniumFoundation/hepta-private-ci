@@ -1,0 +1,385 @@
+{
+  "acceptance": [
+    "original source-pair R1 terminal, actual final-source reconciliation and final root binding precede any new dispatch",
+    "exact original new push attempt1 and fixed control/source identities",
+    "all thirteen commands successful with original held leader and complete streams",
+    "all nineteen final files plus complete fmt/fix diff retained; every unlisted source and lock unchanged",
+    "twenty-five exact discovered tests; complete inventory separate; matching twenty-five JUnit passes; no selected skip or retry",
+    "original test ELF SHA unchanged before/after and full archived bytes",
+    "cgroup closed/empty; outer0+RESULT+noFAILURE+artifact upload success",
+    "actual fmt/fix semantics reviewed independently before any production promotion"
+  ],
+  "allowed_overlay_paths": [
+    "codex-rs/hepta-neuron/src/cell_fence.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+    "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs",
+    "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+    "codex-rs/hepta-neuron/src/cell_owner.rs",
+    "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+    "codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs",
+    "codex-rs/hepta-neuron/src/gaussian_prior_migration.rs",
+    "codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "commands": {
+    "build_library": {
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--message-format",
+        "json"
+      ],
+      "timeout_seconds": 1200
+    },
+    "cargo_version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "fmt_check": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_final": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_initial": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "just_version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "list_selected": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "-E",
+        "test(=cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes) | test(=cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair) | test(=gaussian_prior_migration::tests::transport_keeps_full_models_state_and_independent_clock_generation) | test(=gaussian_prior_migration::tests::source_headers_dynamics_tags_and_numeric_sequence_keep_separate_checks) | test(=gaussian_prior_migration::tests::reply_checks_envelope_and_every_unchanged_frame_region) | test(=gaussian_prior_migration::tests::shape_parser_retains_all_metadata_and_mass_bytes_without_attesting_arithmetic) | test(=cell_journal::tests::gaussian::prior_source::prior_source_captures_original_full_state_without_writes_and_reopens_identically) | test(=cell_journal::tests::gaussian::prior_source::prior_source_rejects_identity_candidate_and_pending_conflicts_without_persistence) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_cold_retry_preserves_full_source_and_blocks_mutation) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_rechecks_every_expected_source_claim_before_append) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_pending_and_noncommitted_receipts_cannot_replace_current_source) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_shared_reservation_and_other_partition_progress_remain_original) | test(=cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_complete_lost_ack_recovers_without_another_record) | test(=cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_torn_tail_recovery_distinguishes_acknowledged_history) | test(=cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_replay_validates_original_source_even_with_a_recomputed_chain) | test(=cell_journal::tests::temporal::v2::split::parent_fence::witnessed_fence_blocks_new_work_and_old_tokens_before_contact_even_after_reopen) | test(=cell_journal::tests::temporal::v2::split::parent_fence::conflicting_freeze_selections_do_not_append_or_replace_a_fence) | test(=cell_journal::tests::temporal::v2::split::parent_fence::pending_or_advanced_source_cannot_freeze_an_old_selection) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::complete_fence_recovers_whether_witness_ack_was_applied_or_lost) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::only_unacknowledged_incomplete_fence_tails_can_recover_as_writable) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::witnessed_fence_deletion_or_corruption_preserves_evidence_and_fails_closed) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::rehashed_fence_with_wrong_source_binding_is_rejected_without_repair) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::complete_rehashed_suffix_cannot_reset_admit_or_repeat_a_fenced_partition)"
+      ],
+      "timeout_seconds": 1200
+    },
+    "metadata": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--locked",
+        "--offline",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "timeout_seconds": 300
+    },
+    "nextest_version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "rustc_version": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "timeout_seconds": 60
+    },
+    "scoped_clippy": {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "scoped_fix": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "selected_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(=cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes) | test(=cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair) | test(=cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair) | test(=gaussian_prior_migration::tests::transport_keeps_full_models_state_and_independent_clock_generation) | test(=gaussian_prior_migration::tests::source_headers_dynamics_tags_and_numeric_sequence_keep_separate_checks) | test(=gaussian_prior_migration::tests::reply_checks_envelope_and_every_unchanged_frame_region) | test(=gaussian_prior_migration::tests::shape_parser_retains_all_metadata_and_mass_bytes_without_attesting_arithmetic) | test(=cell_journal::tests::gaussian::prior_source::prior_source_captures_original_full_state_without_writes_and_reopens_identically) | test(=cell_journal::tests::gaussian::prior_source::prior_source_rejects_identity_candidate_and_pending_conflicts_without_persistence) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_cold_retry_preserves_full_source_and_blocks_mutation) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_rechecks_every_expected_source_claim_before_append) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_pending_and_noncommitted_receipts_cannot_replace_current_source) | test(=cell_journal::tests::gaussian::source_fence::gaussian_fence_shared_reservation_and_other_partition_progress_remain_original) | test(=cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_complete_lost_ack_recovers_without_another_record) | test(=cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_torn_tail_recovery_distinguishes_acknowledged_history) | test(=cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_replay_validates_original_source_even_with_a_recomputed_chain) | test(=cell_journal::tests::temporal::v2::split::parent_fence::witnessed_fence_blocks_new_work_and_old_tokens_before_contact_even_after_reopen) | test(=cell_journal::tests::temporal::v2::split::parent_fence::conflicting_freeze_selections_do_not_append_or_replace_a_fence) | test(=cell_journal::tests::temporal::v2::split::parent_fence::pending_or_advanced_source_cannot_freeze_an_old_selection) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::complete_fence_recovers_whether_witness_ack_was_applied_or_lost) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::only_unacknowledged_incomplete_fence_tails_can_recover_as_writable) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::witnessed_fence_deletion_or_corruption_preserves_evidence_and_fails_closed) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::rehashed_fence_with_wrong_source_binding_is_rejected_without_repair) | test(=cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::complete_rehashed_suffix_cannot_reset_admit_or_repeat_a_fenced_partition)"
+      ],
+      "timeout_seconds": 300
+    }
+  },
+  "fixed_codex_tree": "09685eb4dd9406292e68cfda8b061de6a141f94c",
+  "fixed_source_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
+  "full_original_parents": 7,
+  "initial_overlay_count": 19,
+  "new_paths": 12,
+  "qualification_key": "a77714-gaussian-prior-featureless19-github-r0",
+  "registration": {
+    "no_Bazel_lock_update_trigger": "No Cargo.toml/Cargo.lock dependency or feature change; original model/seed/t1 fixtures and old parent-fence fixtures remain in their original declared scopes.",
+    "no_Cargo_or_HIA_registration_change": true,
+    "rust_private_modules_and_public_reexports_compiled": true
+  },
+  "required_selected_count": 25,
+  "required_tests": [
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::transport_keeps_full_models_state_and_independent_clock_generation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::source_headers_dynamics_tags_and_numeric_sequence_keep_separate_checks"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::reply_checks_envelope_and_every_unchanged_frame_region"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::shape_parser_retains_all_metadata_and_mass_bytes_without_attesting_arithmetic"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::prior_source::prior_source_captures_original_full_state_without_writes_and_reopens_identically"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::prior_source::prior_source_rejects_identity_candidate_and_pending_conflicts_without_persistence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_cold_retry_preserves_full_source_and_blocks_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_rechecks_every_expected_source_claim_before_append"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_pending_and_noncommitted_receipts_cannot_replace_current_source"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_shared_reservation_and_other_partition_progress_remain_original"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_complete_lost_ack_recovers_without_another_record"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_torn_tail_recovery_distinguishes_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_replay_validates_original_source_even_with_a_recomputed_chain"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::witnessed_fence_blocks_new_work_and_old_tokens_before_contact_even_after_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::conflicting_freeze_selections_do_not_append_or_replace_a_fence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::pending_or_advanced_source_cannot_freeze_an_old_selection"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::complete_fence_recovers_whether_witness_ack_was_applied_or_lost"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::only_unacknowledged_incomplete_fence_tails_can_recover_as_writable"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::witnessed_fence_deletion_or_corruption_preserves_evidence_and_fails_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::rehashed_fence_with_wrong_source_binding_is_rejected_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::complete_rehashed_suffix_cannot_reset_admit_or_repeat_a_fenced_partition"
+    }
+  ],
+  "resources": {
+    "automatic_retries": 0,
+    "cargo_home_max_bytes": 6442450944,
+    "cpu_affinity": 2,
+    "cpu_quota_percent": 200,
+    "initial_min_free_bytes": 64424509440,
+    "memory_max_bytes": 12884901888,
+    "original_stream_max_bytes": 33554432,
+    "outer_wait_seconds": 7240,
+    "remaining_min_free_bytes": 8589934592,
+    "runner": "ubuntu-24.04",
+    "systemd_seconds": 7200,
+    "target_max_bytes": 48318382080,
+    "test_product_archive_max_bytes": 268435456,
+    "test_product_max_bytes": 2147483648,
+    "total_evidence_max_bytes": 536870912,
+    "wall_trigger_seconds": 7185
+  },
+  "schema": "hepta.gaussian.prior-featureless19.github-protocol.r0",
+  "scope": {
+    "Gaussian_migration_calculation_or_install": 0,
+    "fixture_bytes": "Original saved model/native_seed/native_t1; existing structural helper rebinds echoed nonce. Typed reply fixtures explicitly assert shape and identity only.",
+    "new_HIA_VM": 0,
+    "new_HIA_compile": 0,
+    "new_HIA_native": 0,
+    "new_Rust_structural_tests": 17,
+    "new_external_model": 0,
+    "new_worker_dispatch": 0,
+    "nonclaims": [
+      "no prior numerical reweight validation",
+      "no target Gaussian migration genesis or installation",
+      "no business adoption or effect authority",
+      "no ACT/native19 integration",
+      "no old34/28/full2395 rerun",
+      "no reuse of a source-only static review as Rust execution"
+    ],
+    "old_parent_fence_fixture_scope": "Eight retained regressions exercise original Temporal split/local genesis and File/witness recovery helpers; they are not Gaussian numeric migration or a new external model.",
+    "original_File_witness_partition_and_replay": true,
+    "original_parent_fence_regressions": 8,
+    "selected_total": 25
+  },
+  "source_capsule_sha256": "425b12f3d5316d1bdce7c0fb5f43f20a5df7498f062221e311aa296460bb3515",
+  "source_mutations": {
+    "all_other_tracked_and_unignored_paths_immutable": true,
+    "allowed": [
+      "codex-rs/hepta-neuron/src/cell_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_source_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_source_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_prior.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs",
+      "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs",
+      "codex-rs/hepta-neuron/src/gaussian_prior_migration.rs",
+      "codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "locks_unchanged": true,
+    "phases": [
+      "fmt_initial",
+      "scoped_fix",
+      "fmt_final"
+    ],
+    "semantic_changes_require_separate_root_review_before_promotion": true
+  },
+  "source_pair_r1_prerequisite": {
+    "accepted": false,
+    "actual_fmt_final_capsule_sha256": null,
+    "independent_saved_reader_result_sha256": null,
+    "original_attempt": 1,
+    "original_control_commit": "3f5d53f69a584709cfc268a554e249d1ee4c7c1c",
+    "original_run_id": 53288079198,
+    "production_parent_binding_final": false,
+    "this_draft_is_not_dispatchable": true
+  },
+  "source_parent_requirement": "Prospective fixed production plus three reviewed capsules. No execution before the original source-pair R1 final bytes are reconciled and a new final binding is reviewed.",
+  "status": "unbound_waiting_source_pair_R1_actual_fmt_final_and_root_review",
+  "tools": {
+    "dotslash": "0.5.9",
+    "just": "1.58.0",
+    "nextest": "0.9.143",
+    "python": "Ubuntu system Python; actual identity retained",
+    "rust": "1.96.0"
+  }
+}
