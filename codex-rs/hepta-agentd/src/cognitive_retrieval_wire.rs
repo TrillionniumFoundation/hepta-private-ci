@@ -105,7 +105,7 @@ fn append(value: &AppendReceipt) -> wire::RetrievalAppendReceiptV2 {
     }
 }
 
-fn assignment(value: &RetrievalAssignmentFact) -> wire::RetrievalAssignmentV2 {
+pub(crate) fn assignment(value: &RetrievalAssignmentFact) -> wire::RetrievalAssignmentV2 {
     wire::RetrievalAssignmentV2 {
         cue_digest: value.cue_digest.to_string(),
         policy_digest: value.policy_digest.to_string(),

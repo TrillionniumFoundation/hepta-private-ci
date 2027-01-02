@@ -363,6 +363,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 }
                 SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
                 | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                | SharedTerminalRuntimeReplyV1::NativeTypedRetrievalTerminalPrepared(_)
                 | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
                 | SharedTerminalRuntimeReplyV1::Snapshot(_)
                 | SharedTerminalRuntimeReplyV1::Dataset(_)
@@ -451,6 +452,28 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.resume_canonical_provider_output(run_id, host_attempt_id, state, cancellation)
                     .await?,
             )),
+            Request::PrepareNativeTypedRetrievalTerminal {
+                policy_id,
+                observation,
+                decision,
+                input,
+            } => Reply::NativeTypedRetrievalTerminalPrepared(Box::new(
+                self.prepare_native_typed_retrieval(
+                    policy_id,
+                    *observation,
+                    *decision,
+                    *input,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::CommitNativeTypedRetrievalTerminal { prepared, signed } => {
+                Reply::Append(Box::new(
+                    self.commit_native_typed_retrieval(*prepared, *signed, state, cancellation)
+                        .await?,
+                ))
+            }
             Request::PrepareNativeRetrievalTerminal {
                 policy_id,
                 observation,

@@ -24,6 +24,11 @@ pub use retrieval::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
 pub use retrieval::NativeRetrievalObserverPayloadV2;
 pub(super) use retrieval::VersionedNativeObserverPayload;
 
+#[path = "native_typed_retrieval_observer_wire.rs"]
+mod typed_retrieval;
+pub use typed_retrieval::NATIVE_TYPED_RETRIEVAL_OBSERVER_SCHEMA_V3;
+pub use typed_retrieval::NativeTypedRetrievalObserverPayloadV3;
+
 pub const NATIVE_OBSERVER_SCHEMA_V1: u16 = 1;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]

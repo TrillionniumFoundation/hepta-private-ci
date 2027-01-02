@@ -31,6 +31,7 @@ pub struct NativeRetrievalPreparedDispatchV1 {
     pub(super) reply_digest: String,
     pub(super) preparation_digest: String,
     pub(super) input: NativeRetrievalDispatchInputV1,
+    pub(super) dispatch_revision: u64,
     pub(super) current: NativeRunRecord,
 }
 
@@ -55,6 +56,10 @@ impl NativeRetrievalPreparedDispatchV1 {
     }
     pub fn input(&self) -> &NativeRetrievalDispatchInputV1 {
         &self.input
+    }
+    /// Original Dispatch revision recovered from the existing Prepare event.
+    pub fn dispatch_revision(&self) -> u64 {
+        self.dispatch_revision
     }
     pub fn current(&self) -> &NativeRunRecord {
         &self.current

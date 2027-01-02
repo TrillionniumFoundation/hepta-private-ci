@@ -365,3 +365,6 @@ async fn native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes
 
 #[path = "native_retrieval_terminal_capture_tests.rs"]
 mod retrieval;
+
+#[path = "native_typed_retrieval_tests.rs"]
+mod typed_retrieval;

@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.typed-outcome-native-qualification-summary.v1",
+  "source_base": "18e2911c183741c4e47b5ee1a1d3a1f06731defe",
+  "final_source_head": "4471850cde33df73ceaff0a3fc1c36126840c0d9",
+  "qualified_revision": 10,
+  "native_agentd": {
+    "invocation": "native-014-agentd",
+    "job_id": "1a2d685a81e-2493-1e8c",
+    "scope": "codex-hepta-agentd full crate",
+    "exit_code": 0,
+    "passed": 867,
+    "skipped": 34,
+    "flaky": 0,
+    "summary": "Summary [ 531.156s] 867 tests run: 867 passed (1 slow), 34 skipped",
+    "receipt_sha256": "daf6b819ab0bcfa3a2cc87a35fd2926cac639a619689fa879d79dc313ec764b4",
+    "source_unchanged": true,
+    "runtime_bytes_unchanged": true,
+    "qualification_inputs_unchanged": true
+  },
+  "native_worker": {
+    "invocation": "native-012-worker-agentd",
+    "scope": "codex-hepta-infer-worker-host full crate step",
+    "step_exit_code": 0,
+    "parent_invocation_exit_code": 100,
+    "passed": 235,
+    "skipped": 1,
+    "flaky": 0,
+    "summary": "Summary [  52.214s] 235 tests run: 235 passed, 1 skipped",
+    "scoped_source_files_unchanged_to_qualified_revision_010": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_readback_tests.rs",
+        "sha256": "0553712e0b37d16c63f5f7270b2811afecfae04d553f00e6d5093bb5f32c6305"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "sha256": "d126659e4a2b870a2c419edde08de54b15ea5e2b03b2491b09d5d8d3467391e0"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "sha256": "1ceb84e4f2edf879947a0cdc6460b9f99bc9a5aceed6de71f79ba4c9cb6745ad"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_durable_learning.rs",
+        "sha256": "7db3f91452b880fba12b1dcc77d338b1940c68aaac9378d8e2f670aa8572d01c"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_retrieval_observer_wire.rs",
+        "sha256": "2a62a7790350df58f84335f55871650c07d1db7f7dd0d8d6fc04861a4333fd2e"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+        "sha256": "ef6e36c6451e5a3e69871e2e553ce04a4ad30640b7b8a405327562bbd16d448d"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_server.rs",
+        "sha256": "b6abf05db891bea7bf0b83af3d8948b4acdd052afdf34baf705ec9ea52c013c5"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+        "sha256": "42fc69a985c3b498396a18a963d9274c6bbe7375c43756a8f60d79781b25dc9b"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_typed_retrieval_learning.rs",
+        "sha256": "24325f7c8643a6516552c8336ff6d5c9ca05c39684c610bf703ed4dd03af8d72"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_typed_retrieval_observer_wire.rs",
+        "sha256": "066fccad5d1839cd2fbce761ba00f20c5fb172d3525bafd09b1346fc1ba67402"
+      }
+    ]
+  },
+  "native_core": {
+    "invocation": "native-010-full",
+    "scope": "codex-hepta-infer-core full crate step",
+    "step_exit_code": 0,
+    "parent_invocation_exit_code": 100,
+    "passed": 209,
+    "skipped": 1,
+    "parent_invocation_runtime_bytes_unchanged": false,
+    "physical_runtime_qualification_from_this_row": false,
+    "summary": "Summary [  16.590s] 209 tests run: 209 passed, 1 skipped",
+    "scoped_source_files_unchanged_to_qualified_revision_010": [
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_journal.rs",
+        "sha256": "6c5972bd64a4e7e4a63e7b83e2e3dbcad47d72fd8ef9d4cff56643baebd39ad0"
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_types.rs",
+        "sha256": "157d7c99e6203aeee4a243d26b0f0ef70a6ccfd47cbe030f64aba5f86ca5f580"
+      }
+    ]
+  },
+  "scope_membership_boundary": "Scoped equality checks cover the changed files in each named crate; they are not complete transitive graph equality proofs. Per-invocation source vectors and original build metadata remain in the archive.",
+  "tests_after_fix_fmt": false,
+  "formatting": {
+    "scoped_fix_exit_code": 0,
+    "scoped_fix_changed_source": false,
+    "initial_fmt_exit_code": 1,
+    "sparse_restore_exit_code": 128,
+    "final_fmt_exit_code": 0,
+    "formatted_file_count": 19,
+    "independent_final_review_sha256": "605da553355ecbae83b6a0954e3e959fb5568e5bf20e9575794bef14c4f59374"
+  },
+  "limits": {
+    "full_workspace_qualified": false,
+    "windows_qualified_by_this_change": false,
+    "hia_native_qualified": false,
+    "real_model_quality_qualified": false,
+    "useful_work_or_reward_awarded": false,
+    "new_weight_training_or_adoption_qualified": false,
+    "v3_dataset_training_bridge_connected": false,
+    "atomic_cross_owner_transaction": false,
+    "post_training_unlearning_implemented": false,
+    "ignored_tests_qualified": false,
+    "all_skipped_names_recorded": false
+  },
+  "historical_launch_unknown": "The earlier Native014 job was explicitly fenced for future launch. Historical outcome remains unknown; it is not counted as a completed test invocation.",
+  "evidence_root": "originals/",
+  "final_source_manifest_sha256": "75e70ff3613b92123200ea4876044a72b799e97a7148034e5bb7ea952102f9a1",
+  "runtime_artifacts": [
+    {
+      "package": "codex-cli",
+      "package_id": "path+file:///home/qian-qi/work/hepta-typed-outcome-a705-20270102/repo/codex-rs/cli#codex-cli@0.0.0",
+      "target": "codex",
+      "source_path": "/home/qian-qi/work/hepta-typed-outcome-a705-20270102/repo/codex-rs/cli/src/main.rs",
+      "path": "/home/qian-qi/work/hepta-typed-outcome-a705-20270102/target/debug/codex",
+      "sha256": "e85651eb9dc6ccec6d737061aca64bc9a70836858671aa3b91c0328d511ef1a2"
+    },
+    {
+      "package": "codex-hepta-infer-worker-host",
+      "package_id": "path+file:///home/qian-qi/work/hepta-typed-outcome-a705-20270102/repo/codex-rs/hepta-infer-worker-host#codex-hepta-infer-worker-host@0.0.0",
+      "target": "hepta-infer-worker",
+      "source_path": "/home/qian-qi/work/hepta-typed-outcome-a705-20270102/repo/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "path": "/home/qian-qi/work/hepta-typed-outcome-a705-20270102/target/debug/hepta-infer-worker",
+      "sha256": "6953ac375824d84b27a62eec0e50d759c2b438efab6bd562976a1abfc19292f9"
+    }
+  ]
+}

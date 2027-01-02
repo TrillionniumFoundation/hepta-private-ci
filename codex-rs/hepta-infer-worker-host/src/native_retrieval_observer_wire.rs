@@ -14,7 +14,9 @@ use serde::Serialize;
 
 use super::NATIVE_OBSERVER_SCHEMA_V1;
 use super::NativeObserverPayloadV1;
+use super::NativeTypedRetrievalObserverPayloadV3;
 use super::Result;
+use codex_hepta_agentd::native_typed_retrieval_outcome_relation_payload_v3;
 
 pub const NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2: u16 = 2;
 
@@ -60,6 +62,7 @@ impl NativeRetrievalObserverPayloadV2 {
 pub(in crate::native_app_server) enum VersionedNativeObserverPayload {
     Native(NativeObserverPayloadV1),
     Retrieval(NativeRetrievalObserverPayloadV2),
+    TypedRetrieval(NativeTypedRetrievalObserverPayloadV3),
 }
 
 impl VersionedNativeObserverPayload {
@@ -71,6 +74,7 @@ impl VersionedNativeObserverPayload {
         {
             Some(1) => Ok(Self::Native(serde_json::from_str(json)?)),
             Some(2) => Ok(Self::Retrieval(serde_json::from_str(json)?)),
+            Some(3) => Ok(Self::TypedRetrieval(serde_json::from_str(json)?)),
             _ => Err("unsupported durable Observer payload schema".into()),
         }
     }
@@ -87,6 +91,13 @@ impl VersionedNativeObserverPayload {
                 &payload.native_record_digest,
                 &payload.observer_endpoint_digest,
                 payload.binding()?.observation.operation_id,
+            ),
+            Self::TypedRetrieval(payload) => (
+                &payload.expected_predecessor,
+                &payload.ledger_binding_digest,
+                &payload.native_record_digest,
+                &payload.observer_endpoint_digest,
+                payload.binding()?.terminal.observation.operation_id,
             ),
             Self::Retrieval(payload) => (
                 &payload.expected_predecessor,
@@ -117,6 +128,12 @@ impl VersionedNativeObserverPayload {
                 &payload.binding()?,
                 &signed.outcome,
             )?),
+            Self::TypedRetrieval(payload) => {
+                Ok(native_typed_retrieval_outcome_relation_payload_v3(
+                    &payload.binding()?,
+                    &signed.outcome,
+                )?)
+            }
             Self::Retrieval(payload) => Ok(native_retrieval_terminal_outcome_relation_payload_v2(
                 &payload.binding()?,
                 &signed.outcome,

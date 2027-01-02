@@ -212,10 +212,16 @@ async fn durable_history_reopens_in_a_new_process() {
         return;
     }
     #[cfg(unix)]
-    let host = tempfile::Builder::new()
-        .prefix("hepta-rh-")
-        .tempdir_in("/tmp")
-        .expect("short independent test host");
+    let host = {
+        let parent = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| std::path::PathBuf::from("/tmp"));
+        assert!(parent.is_absolute(), "absolute test host socket parent");
+        tempfile::Builder::new()
+            .prefix("hepta-rh-")
+            .tempdir_in(parent)
+            .expect("short independent test host")
+    };
     #[cfg(not(unix))]
     let host = tempfile::tempdir().expect("independent test host");
     let host_path = host.path().canonicalize().expect("canonical host");

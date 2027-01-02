@@ -37,6 +37,9 @@ mod retrieval;
 use retrieval::CaptureProfile;
 use retrieval::PreparedCapture;
 
+#[path = "native_typed_retrieval_learning.rs"]
+mod typed_retrieval;
+
 #[path = "native_terminal_capture_recovery.rs"]
 mod recovery;
 pub use recovery::NativeDurableCaptureRecoveryV1;
