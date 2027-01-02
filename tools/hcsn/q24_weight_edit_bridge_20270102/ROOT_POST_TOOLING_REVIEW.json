@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.q24-edit.root-review.v1",
+  "reviewer": "root",
+  "reviewed_at_utc": "2027-01-02T08:28:24.517938+00:00",
+  "frozen_base": "a83ff5aeca7ebdc27dfd401766277a150c3f9a60",
+  "reviewed_final_source": [
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 22859,
+      "sha256": "7383ed7839f530faae35e65282096295ca5afafbf9611f0b7d1697334c7dd208",
+      "git_blob": "2205e769d3309b6c48acccc10cb0f89d11628275",
+      "lines": 580
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/q24_weight_edit.rs",
+      "bytes": 10599,
+      "sha256": "33c31fcca1c1d7e806dce0429671bcf59fa7e50d2eaa33741bd92fae1405fd95",
+      "git_blob": "157b19a7ab156e0ae16695d9afdb75c4f91ae0d8",
+      "lines": 292
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/q24_edit_bridge_v1.rs",
+      "bytes": 11844,
+      "sha256": "8627c4cc0cdc5886f3099e97db51b1fa60628922600a2cf69bce8387decd6084",
+      "git_blob": "d9c21f04432fec1d5bf427fb4f6714b439e318bb",
+      "lines": 347
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/support/q24_edit_fixtures.rs",
+      "bytes": 4344,
+      "sha256": "56bc79529f0adc2deefa03b95f5a2c830c7c4459b904c940ddf933021fa4b3ec",
+      "git_blob": "466d847250e159db2e221418e9c0734f963505e7",
+      "lines": 149
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/support/q24_edit_boundaries.rs",
+      "bytes": 2285,
+      "sha256": "d118ab9ccbd950791a5767d8a22f074b5c8446fa35d3b57abd2e51c899c4b8da",
+      "git_blob": "81594ccf08c09fb605487e5dae235c9194870025",
+      "lines": 68
+    }
+  ],
+  "post_test_patch_sha256": "8c91009b10aed87734fbe84b91920d5174601a38329a4352554154cd7f8c843e",
+  "verdict": "no blocking source defect found; approve normal branch publication and draft PR",
+  "checks": [
+    "Five final files independently verified against manifest bytes, SHA256 and Git blob IDs.",
+    "Reviewed final production implementation and derivation: direct binary64 nearest-even quantization; signed truncation bins; bounded i128 arithmetic; exact feasible bias interval including parameter-word budget.",
+    "Completeness is restricted to fixed rounded weights and finite frozen feature rows; proposal-nearest bias is distinguished from minimum-source-cost bias.",
+    "Candidate construction preserves other rows and evaluates actual native CellHead outputs; no owner adoption authority or generalized learning benefit is granted by this review.",
+    "Full post-native003 tooling patch reviewed: formatting/import ordering and one redundant clone removal in test; no production semantic change identified.",
+    "Native003 production API 11/11 pass is before fix/fmt; tooling006 fix and tooling007 fmt success retained separately; tests not rerun after fix/fmt."
+  ],
+  "publication_constraints": [
+    "Frozen a83 base; no unverified rebase onto moving main.",
+    "Normal commit/hooks/non-force push; retain exact commit/tree/remote readback.",
+    "Do not label latest main or entire workspace qualified by these selected tests."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.q24-weight-edit.validation.v1",
+  "frozen_base": "a83ff5aeca7ebdc27dfd401766277a150c3f9a60",
+  "scope": "Finite frozen-feature candidate validation using native CellHead public APIs; no owner adoption or checkpoint training.",
+  "native_runs": [
+    {
+      "run": "native-001",
+      "exit_code": 101,
+      "elapsed_seconds": 5.838807339008781,
+      "tests_passed": 0,
+      "source_before_equals_after": true,
+      "scope": "dependency C compilation failed; no tests ran",
+      "original_receipt_sha256": "c2af8464bcb346e87d3ce06f33401bfb22f8bb55284b65e02230c427a12db719"
+    },
+    {
+      "run": "native-002",
+      "exit_code": 0,
+      "elapsed_seconds": 51.775458065007115,
+      "tests_passed": 9,
+      "source_before_equals_after": true,
+      "scope": "test-support reference implementation",
+      "original_receipt_sha256": "be5a3c8ea8424eef7104cd53a705fe0ff51d03f2cfc33e408ea276e3560900a3"
+    },
+    {
+      "run": "native-003",
+      "exit_code": 0,
+      "elapsed_seconds": 65.58349199600343,
+      "tests_passed": 11,
+      "source_before_equals_after": true,
+      "scope": "production API before fix/fmt",
+      "original_receipt_sha256": "d07a60ae0417a64ef17255d5cd92ffce08c15e35702edc3fef74aca8faf49ea2"
+    }
+  ],
+  "post_test_tooling": {
+    "tooling004": {
+      "fix_exit_code": 101,
+      "reason": "missing existing HIA fixture in sparse checkout",
+      "fmt_executed": false
+    },
+    "tooling006": [
+      {
+        "label": "fix",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron",
+          "--test",
+          "q24_edit_bridge_v1",
+          "--locked",
+          "--offline"
+        ],
+        "cwd": "/home/qian-qi/work/hepta-q24-bridge-20270102/repo/codex-rs",
+        "exit_code": 0,
+        "elapsed_seconds": 60.38502763900033
+      },
+      {
+        "label": "fmt",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt"
+        ],
+        "cwd": "/home/qian-qi/work/hepta-q24-bridge-20270102/repo/codex-rs",
+        "exit_code": 2,
+        "elapsed_seconds": 38.4103235139919
+      }
+    ],
+    "tooling007": [
+      {
+        "label": "fmt",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt"
+        ],
+        "cwd": "/home/qian-qi/work/hepta-q24-bridge-20270102/repo/codex-rs",
+        "exit_code": 0,
+        "elapsed_seconds": 1.2770312420034315
+      }
+    ],
+    "semantic_change_to_production_after_native003": false,
+    "other_change": "One redundant output.clone() removed from an assertion; remaining edits are formatting or import/module ordering.",
+    "tests_rerun_after_fix_or_fmt": false
+  },
+  "independent_review": {
+    "file": "ROOT_POST_TOOLING_REVIEW.json",
+    "sha256": "f5e3679090e82af97c76246530b77df55072a118713e682f6af6ad0c27b67e4f",
+    "reviewer": "root",
+    "verdict": "no blocking source defect found; approve normal branch publication and draft PR"
+  },
+  "normal_native_git": {
+    "api_commit": "bcd21caf8d137f7d07450b484125de37b664b250",
+    "tests_commit": "01a070b30a5c7560b291f248fedf7c8eb7a0ee1c",
+    "tree": "cf47055c0baa93261362b733e9c4089384a109a3",
+    "active_non_sample_executable_hooks": [],
+    "hooks_disabled_or_bypassed": false,
+    "commit_commands_exit_zero": true,
+    "post_commit_status_collection_failed": true,
+    "scoped_source_and_index_clean": true,
+    "operator_lock_cleanup_outcome": "unknown after SSH disconnect; no cleanup success claimed"
+  },
+  "github_api_publication": {
+    "api_commit": "2a06480b90c28e62ef2928bb905f7cbd2464d1df",
+    "tests_commit": "a1e6e52df29616c664bcdfb97b239bfd777a0fbf",
+    "api_tree": "5b789fd6039cf1884dace6dc9191147a6e43b50a",
+    "source_tree": "cf47055c0baa93261362b733e9c4089384a109a3",
+    "source_blobs": [
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "sha": "2205e769d3309b6c48acccc10cb0f89d11628275",
+        "bytes": 22859,
+        "sha256": "7383ed7839f530faae35e65282096295ca5afafbf9611f0b7d1697334c7dd208"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/q24_weight_edit.rs",
+        "sha": "157b19a7ab156e0ae16695d9afdb75c4f91ae0d8",
+        "bytes": 10599,
+        "sha256": "33c31fcca1c1d7e806dce0429671bcf59fa7e50d2eaa33741bd92fae1405fd95"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/q24_edit_bridge_v1.rs",
+        "sha": "d9c21f04432fec1d5bf427fb4f6714b439e318bb",
+        "bytes": 11844,
+        "sha256": "8627c4cc0cdc5886f3099e97db51b1fa60628922600a2cf69bce8387decd6084"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/support/q24_edit_fixtures.rs",
+        "sha": "466d847250e159db2e221418e9c0734f963505e7",
+        "bytes": 4344,
+        "sha256": "56bc79529f0adc2deefa03b95f5a2c830c7c4459b904c940ddf933021fa4b3ec"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/support/q24_edit_boundaries.rs",
+        "sha": "81594ccf08c09fb605487e5dae235c9194870025",
+        "bytes": 2285,
+        "sha256": "d118ab9ccbd950791a5767d8a22f074b5c8446fa35d3b57abd2e51c899c4b8da"
+      }
+    ],
+    "all_source_readbacks_exact": true,
+    "reason": "Operator SSH became unavailable after ordinary Git commits. API commits have new metadata and distinct SHAs; reviewed source tree is identical.",
+    "ref_written_at_manifest_creation": false
+  },
+  "latest_main_readonly_check": {
+    "ref": "27944c924debe7f03289d15b506e1bbffbb9ceaf",
+    "paths": [
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "state": "present",
+        "git_blob": "e12870f5ffdf0ddef2faa416d32689eeb6211f7d"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/q24_weight_edit.rs",
+        "state": "absent_404"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/q24_edit_bridge_v1.rs",
+        "state": "absent_404"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/support/q24_edit_fixtures.rs",
+        "state": "absent_404"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/support/q24_edit_boundaries.rs",
+        "state": "absent_404"
+      }
+    ]
+  },
+  "limits": [
+    "No real checkpoint was loaded or trained in this work; pre-existing V18 results are not counted as new training.",
+    "Feasibility completeness holds only for fixed rounded weights, 1..512 finite feature rows, and legal native bounds.",
+    "No whole-workspace, latest-main, cross-platform, owner-installation, or beneficial-learning qualification is inferred.",
+    "Native003 passes bind its original bytes; final source relation is established by exact diff and independent review, not a post-format test rerun."
+  ]
+}
