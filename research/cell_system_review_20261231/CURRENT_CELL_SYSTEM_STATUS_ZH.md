@@ -364,3 +364,27 @@ ProgramCell对象任务增量已把四项继承修补接入显式整数HIA后端
 下一终点是：在普通任务中冻结真实Cell/模型/目标，沿原worker与effect owner提交真实结果；由原历史形成候选，独立选择后在不同新run冷加载并实际使用；计入搜索、失败、评价、迁移、恢复和推理全部成本后，检验独立未来净收益。随后再检验改进器自身在新任务和同总预算下是否更能产生有效改进。外部助手提交代码、内部数值通过或持续运行时长不能替代这条链。
 
 完整职责、每族HIA切片和文献机制见 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
+
+## 13. 已发布的 worker、待执行的因果 forecast 与主线并发更新
+
+本节按 `da473d8f121fbe6284374b4a166592bc97e9111d` 的主分支内容更新，保留前面各固定版本、原始日期和失败记录。
+
+### 13.1 14 个 worker 文件已完成远端发布
+
+提交 [7dfdddd4031c06bff6226258e7f12484ecadf33b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7dfdddd4031c06bff6226258e7f12484ecadf33b) 在 `e35ba2e5288a57209d2f51c6243edaeb02e221b5` 之上只修改最终 14 个 worker、帧、分配相关生产与测试文件。发布使用非强制 expected-parent 更新；完整回读14个文件并逐字节核对，compare 为一个提交、14路径。源胶囊 SHA256 为 `688e3364c49fdbabd64edade3dea2e932753c08333ee34c973ed535343add292`。未把其余待组合资格的文件混入。
+
+current140 的完整 Clippy tests 检查曾发现23处测试 fixture 的 expect_used；四个测试文件已改为传播 Result，保持断言且不放宽 lint。后继入口又在 Rust/Cargo 前因复制原产物遭磁盘配额而退出，测试数为0；保管恢复的原 user unit journal 明确记录 OOM。随后有界流式、周期同步及完整校验后精确移除重复副本的独立恢复已实际成功；这些保管操作没有执行 Rust。新的组合门仍须用自身原终态与完整结果判定，不能继承原134的通过或称最新main全绿。
+
+### 13.2 因果 forecast 源码与实际服务边界
+
+[gaussian_causal_forecast_r2/README_ZH.md](gaussian_causal_forecast_r2/README_ZH.md) 发布21个原始源、7个控制模块、2个独立保存件 reader、完整R1快照及R2有效源码清单。R2只删除一个无用 future import，数值算法、46次固定面板及预算保持。输入不含未来观察，t=0不施加hazard，t>0恰施加一次，原状态只读；t=64的预测不伪造第65次状态更新。独立分配、零长workspace、Core结果与ABI状态、完整缓冲区、进程终态和原日志上限均已静态审查。**该源码发布时实际HIA编译、VM、native、参考算术和owner采用仍全为0。**
+
+[当前服务观察](hia_service_observation_r0/READOUT_ZH.md)依据真实部署manifest、成本schema及buffer生命周期原件。服务支持Core v1–v9，但选中的parser/renderer/compiler worker仍为hosted Python，whole_worker_self_hosted=false；现有scalar及scalar-call独立机器精化profile不覆盖Gaussian foreign-buffer入口。原acquire_slot/invoke_lease/release_slot可承接cell消费；旧lease和future-only rollback语义必须保留。未知成本仍为null/incomplete。本次发现没有执行候选。
+
+### 13.3 两项并发判断的更新
+
+已完整读取 `cell_mixed.rs`（Git blob `f434d9719819c7bba63255862f402e715ca9f2ec`）及其与1533030的差分。**Mixed已加入PhasePairProgram**，包含config/checkpoint、From、类型拒绝、digest/sequence/大小、runtime/frontier验证和step分派。第12.1节“Mixed仍只有原五种”只适用于其旧提交；当前为六个核版本/组合项，仍不是六个生物学细胞族。这不能自动证明Agentd普通任务、非Sparse信用或Pair HIA路径全部闭合，也不能替代当前混合闭包测试。
+
+同版本新增多模态v3的[实际读报](../ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/ACTUAL_READOUT_ZH.md)报告一次执行中12个候选、8次受约束更新和4次回滚。四臂图像/语音MSE均较共同初态改善，语音仍不及静音基线，最终质量门和adoption为false；NDU相对同架构mean的共同目标增量仍为微小负值。此处记录该版本已交付读报，不计为本轮独立原事件复核或新样本。第12.4节旧版本读报404不再代表此提交。
+
+下一闭合链保持为实际因果forecast、精确动作转换、费用匹配行为、原owner正向采纳和不同新任务真实使用，并计入全部可归属成本。源码、数值、保管和部署各层分别验收；完整RSI和普遍优越性仍需独立证明及部署证据。

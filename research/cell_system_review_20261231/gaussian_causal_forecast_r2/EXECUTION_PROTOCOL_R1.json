@@ -1,0 +1,131 @@
+{
+  "schema": "gaussian-forecast.execution-protocol.r1",
+  "status_at_freeze": "source_only_pending_actual_environment_and_request_binding",
+  "execution_authorized_by_this_document": false,
+  "source_protocol_sha256": "a75188de42c34505d2e53f8652ccf3b351d8a4befb11dc53d0f176577cc1c2dd",
+  "source_freeze_sha256": "95f5405fb969f2caaf063e4d46b7cc20f28f48afd034e7327fcdf9ce4674debc",
+  "source_packet_git_blob": "9655de037ebebab1e9b79afb4bacd5b964bb12d4",
+  "original_source_files": 21,
+  "original_source_files_changed": 0,
+  "revision_changes": [
+    "Add execution/supervision/custody/saved-reader code, preserving original R0 math/Core/reference/panel/protocol bytes.",
+    "Official borrowed ABI common extent is 19329; positive Core input stays 19328; source_long=19329 reaches Core refusal10, not ABI refusal1.",
+    "Bind all eight exports, compile implicit re-emit and report implicit verifications; explicit R0 assemble/emit caps unchanged.",
+    "Zero logical work has a distinct live allocation and complete redzones; no unsafe alias invocation.",
+    "Current full environment/compiler/request must be separately frozen; placeholders cannot execute."
+  ],
+  "native_calls": 46,
+  "panel": {
+    "distinct_positive": 6, "positive_repetitions": 2, "positive_native": 12,
+    "input_rejections": 33, "numeric_rejections": 1, "negative_native": 34,
+    "source": "source/materialize_panel.py", "immutable_input_files": 4,
+    "reference_arithmetic_total_max": 1000000, "unsafe_alias_calls": 0,
+    "synthetic_mutations_claim_reachable_history": false
+  },
+  "exports": ["add64", "f0", "gp_predict_minus", "mish_log32_shrjam_r46_v1", "mul64", "multiply_high", "pack64", "shrjam"],
+  "foreign_buffer_exports": [["f0", 19329]],
+  "official_owned_libc_import_allowlist": ["abort", "calloc", "free", "malloc", "memcpy", "memmove", "memset"],
+  "ABI": {
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "signature": "uint64_t f0(void *source, uint64_t source_len, void *output, uint64_t output_len, void *work, uint64_t work_len)",
+    "abi_status": "upper32, required0", "core_result": "lower32; success8, input4294967295, numeric4294967293",
+    "positive_source_output_work_bytes": [19328, 8, 0],
+    "allocation_bytes": "logical length+64, including zero logical workspace",
+    "redzone_byte": 199, "redzone_bytes_per_side": 32, "mutable_initial_byte": 165,
+    "three_live_nonoverlapping_allocations": true, "complete_before_after_capture": true,
+    "model_bytes": 1712, "state_bytes": 17584, "model_offset": 32, "state_offset": 1744,
+    "state_mutation_allowed": false, "observation_argument": false,
+    "cursor_inclusive": [0,64], "prediction_ordinal": "cursor+1"
+  },
+  "compiler": {
+    "repository": "TrillionniumFoundation/Hepta", "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "source_files": 3546, "source_bytes": 97229285,
+    "source_inventory_sha256": "dc4acae04d2af74499192c661918873467ba9d72b0b39e83f58d196e81031954",
+    "inventory_order": "Path component order, not string order",
+    "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "explicit_assemble": 1, "explicit_emit": 1, "compile_implicit_reemit": 1,
+    "observed_emit_total": 2, "compile": 1, "verify_total": 5,
+    "verify_derivation": "assemble1+report/normalization2+explicit_emit1+compile_reemit1; primitivev9",
+    "linker_commands": 2, "linker_mode": "gnu-ld", "linker_first_command": "--version",
+    "linker_whole_build_timeout_seconds": 60, "parent_death_guarded_linker": true,
+    "function_count": 14, "block_count": 118, "operation_and_terminator_count": 735,
+    "new_exact_source_artifact_required": true, "old_artifact_relabelled": false,
+    "full_dynamic_exports_imports_and_artifact_bound_before_native": true
+  },
+  "official_interface_inputs": {
+    "hia_agent_assembly.py": {"bytes":15306,"sha256":"629e7699588becbb290f50e300d89bc480a900d3ae22889ec66fec8458736790"},
+    "hia_native_byte_abi.py": {"bytes":6602,"sha256":"65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"},
+    "hia_opcodes.py": {"bytes":21931,"sha256":"529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f"},
+    "hia_program.py": {"bytes":45270,"sha256":"7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"},
+    "hia_program_native.py": {"bytes":53423,"sha256":"5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"},
+    "elf_shared_abi.py": {"bytes":11420,"sha256":"f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02"}
+  },
+  "environment": {
+    "current_probe_in_this_revision": false,
+    "pending_documents": ["ENVIRONMENT_OBSERVATION.json","HELPER_STARTUP_OBSERVATION.json","BYTECODE_OBSERVATION.json","COMPILER_SOURCE_INVENTORY.json"],
+    "require_actual_original_approved_allocation_identity": true,
+    "new_allocation_or_probe_authorized_here": false,
+    "whole_stdlib_py_extensions_helper_modules_maps_pth_cache_inventory": true,
+    "full_environment_and_affinity_equality": true, "loaded_and_mapped_full_bytes": true,
+    "only_new_loaded_artifact": "BUILD_RECEIPT-bound forecast.so",
+    "isolated_invocation": ["-I","-S","-B"], "empty_unique_pycache_prefix": true,
+    "native_child_imports_oracle_or_Hepta": false
+  },
+  "limits": {
+    "CPU_soft_hard_per_outer_worker": [120,125], "CPU_soft_hard_per_native_child": [2,3],
+    "AS_bytes_per_process": 1073741824, "worker_wall_seconds": 180,
+    "native_child_wall_seconds": 2, "outer_checked_wall_seconds": 205,
+    "outer_independent_alarm_seconds": 210, "external_outer_provider_seconds": 210,
+    "setup_checked_wall_seconds": 15, "native_cleanup_seconds_inside_outer": 3,
+    "worker_cleanup_seconds_inside_outer": 8,
+    "raw_bytes_including_inputs_and_index_max": 16777216, "closed_archive_bytes_max": 16777216,
+    "ordinary_file_bytes_max": 3145728, "object_text_shared_each_bytes_max": 1048576,
+    "raw_members_including_index_max": 1024, "all_stdout_stderr_bytes_max": 2097152,
+    "per_native_stdout_stderr_bytes_max": 65536,
+    "procfs_observer_seconds_max": 0.5, "procfs_observer_bytes_max": 8388608,
+    "procfs_observer_entries_max": 65536, "automatic_retries": 0,
+    "aggregate_descendant_CPU_memory_isolation_qualified": false,
+    "escaping_descendant_isolation_qualified": false
+  },
+  "supervision": {
+    "file_backed_logs_no_inherited_pipe_EOF_dependency": true,
+    "held_leader_WNOWAIT_before_complete_group_observation_and_reap": true,
+    "signals_only_before_reap_with_original_PID_start_ticks_PGID_SID": true,
+    "two_complete_final_procfs_scans": true,
+    "EPERM_partial_timeout_not_group_gone": true,
+    "independent_default_SIGALRM_until_exit_and_SIGXCPU_unblocked_default": true,
+    "original_parent_before_after_prctl_set_get_SIGKILL": true,
+    "cleanup_unknown_refuses": true,
+    "active_output": "Periodic ordinary-file/byte/count/log checks tolerate vanished linker temporaries and official publication hardlinks. Final custody rejects links and hashes/fsyncs complete files."
+  },
+  "acceptance": {
+    "all46_original_child_exit0_and_complete_buffers": true,
+    "all_source_compiler_runtime_guards": true,
+    "whole_archive_CRC_hash_exact_byte_readback": true,
+    "final_receipt_then_final_source_wall_fsync_guards": true,
+    "provider_required_artifacts": ["CLOSED_RAW.zip","OUTER_RESULT.json"],
+    "original_controller_provider_exit0_stopped_true_group_alive_false": true,
+    "FAILURE_absent": true, "counts_or_marker_alone_success": false,
+    "pre_owned_root_failure_only_original_control_output": true,
+    "partial_failure_custody_only_inside_remaining_original_limits": true,
+    "entered_marker_before_call_not_instruction_proof_after_kill": true
+  },
+  "saved_reader": {
+    "sources": ["saved_review/review_saved_r1.py","saved_review/saved_numeric_r1.py"],
+    "original_candidate_oracle_compiler_imports": 0,
+    "own_Fraction_RNE_and_complete46_input_reconstruction": true,
+    "complete_source_output_work_allocations_checked": true,
+    "actual_terminal_selector_contract_frozen_before_execution": true,
+    "missing_or_unknown_terminal_refuses_qualified_result": true,
+    "CPU_soft_hard_seconds": [60,65], "wall_seconds": 90, "AS_bytes": 536870912,
+    "per_file_output_cap": 4194304, "exact_add_multiply_max": 1000000,
+    "automatic_retries": 0, "new_native_or_scientific_execution": 0,
+    "saved_guard_review_remeasures_original_host": false
+  },
+  "scope": {
+    "new_observations": 0, "new_trajectories": 0, "old_transition_calls": 0,
+    "RNG": 0, "fits": 0, "Core_VM": 0, "owner_adoptions": 0,
+    "action_conversion_or_execution": 0, "opaque_tag_authenticates_full_model": false,
+    "universal_refinement_or_real_benefit_claim": false, "new_law_or_training_work": false
+  }
+}

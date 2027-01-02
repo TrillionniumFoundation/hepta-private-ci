@@ -1,0 +1,150 @@
+{
+  "VM": 0,
+  "blocks": 118,
+  "candidate_bytes": 36641,
+  "candidate_sha256": "f2a3876b95d3a8c0df0d30cba833fe82bf81d2cd3cbe23a6e4ff5c2230aadb6a",
+  "compile": 0,
+  "functions": 14,
+  "native": 0,
+  "official_parse": 0,
+  "opcodes": [
+    "bit.and",
+    "bit.or",
+    "bit.xor",
+    "bool.and",
+    "bool.or",
+    "borrow.mut",
+    "borrow.read",
+    "buffer.len",
+    "buffer.load.u64.le",
+    "buffer.new",
+    "buffer.store.u64.le",
+    "call",
+    "compare.eq",
+    "compare.ge",
+    "compare.gt",
+    "compare.le",
+    "compare.lt",
+    "compare.ne",
+    "const",
+    "int.add.checked",
+    "int.add.wrap",
+    "int.div.checked",
+    "int.mul.checked",
+    "int.mul.wrap",
+    "int.rem.checked",
+    "int.shl.checked",
+    "int.shr.checked",
+    "int.sub.checked",
+    "int.sub.wrap",
+    "loan.end",
+    "owner.drop",
+    "select"
+  ],
+  "operations_and_terminators": 735,
+  "owner_adoption": 0,
+  "planned_distinct_positive": 6,
+  "planned_native_calls": 46,
+  "planned_reject": 34,
+  "python_AST": {
+    "check_source_static.py": {
+      "bytes": 7728,
+      "sha256": "1e08e3e80966fdf2048f8cca9268c2f2a42489cc3ad5b933e6b509bb3a3dab22"
+    },
+    "forecast_reference.py": {
+      "bytes": 8228,
+      "sha256": "67c3c61a0661fe2e5aa2626127810b3f2b9c00d5fe1580c69d748ff062051c67"
+    },
+    "generate_forecast.py": {
+      "bytes": 12507,
+      "sha256": "c3443d28c89d9d345c91febff966f6a5fd9f5331ef5b8d8863809232242245df"
+    },
+    "materialize_panel.py": {
+      "bytes": 9767,
+      "sha256": "dea77d7e9c5238c9909c1b06877c3c2e20cf8281c7d52f50b1e08ff95a0107b6"
+    }
+  },
+  "reference_numeric_execution": 0,
+  "reused_functions": [
+    {
+      "bytes": 4347,
+      "name": "add64",
+      "sha256": "b84e6cc773c331d66833e9455fecacc7327d1cc8582c4cc0305114142c6b92cc"
+    },
+    {
+      "bytes": 836,
+      "name": "mish_log32_shrjam_r46_v1",
+      "sha256": "bacb17feed54d62943d4c5f7c741aa43f0de1469518cd24de92e2785e266b312"
+    },
+    {
+      "bytes": 4354,
+      "name": "mul64",
+      "sha256": "fe024dcd4c67e8032735d785d0a681cd80b132bf44548627ff85748cc38dc8d8"
+    },
+    {
+      "bytes": 800,
+      "name": "multiply_high",
+      "sha256": "da0c6d0b768e49268d356248069002407160ecf3e1443ba51978f6f2eba93e4b"
+    },
+    {
+      "bytes": 2837,
+      "name": "pack64",
+      "sha256": "1ac3d0eea9643c8e0f8bfc7929dbe73aaa62737a4659872ff1075aa9b2f1c215"
+    },
+    {
+      "bytes": 178,
+      "name": "shrjam",
+      "sha256": "94c763791d818ac751a5ae26dd6d993d3aaf466ee6134566b714d634802852dd"
+    },
+    {
+      "bytes": 2468,
+      "name": "gp_pairwise",
+      "sha256": "2685fc5b530b69971be70ab80aac14cfb0ccf539deedfe1faf1d7cee4071db51"
+    },
+    {
+      "bytes": 1206,
+      "name": "gp_scan_range",
+      "sha256": "0a0fbede35db3925185f62d0b7cf6b8bf9d03f7c80bdaa400e4510b141824432"
+    },
+    {
+      "bytes": 1150,
+      "name": "gp_equal_words",
+      "sha256": "a8de649e45b50b208a561c182f26384efc6984b62b3b0235ac4b1539e1b06d86"
+    },
+    {
+      "bytes": 1034,
+      "name": "gp_copy_words",
+      "sha256": "e6db18ebc7ea6accef29ec2d4fd0633375bce46d0cf4a857258e173b518ce00b"
+    },
+    {
+      "bytes": 652,
+      "name": "gp_predict_minus",
+      "sha256": "5ba289610b7eb6a08fce33c26b27f83f81806f5cc0a99c53c472a85db6297080"
+    },
+    {
+      "bytes": 4669,
+      "name": "gp_model_valid",
+      "sha256": "0120a337db35b691c90709bc1a01d5a653a653ec68f7d30996d1078f4811d31a"
+    }
+  ],
+  "schema": "gaussian-causal-forecast.static-check.r0",
+  "scientific_samples": 0,
+  "status": "source_checks_passed",
+  "step_bound": {
+    "add_complement": 315,
+    "add_positive": 242,
+    "assumptions": [
+      "all accepted forward products and sums are positive normal",
+      "at most one right pack iteration, no positive left normalization",
+      "complement difference at least 2^-11, at most eleven left pack iterations",
+      "all-block sums deliberately include mutually exclusive paths"
+    ],
+    "forecast_core_upper": 3383097,
+    "model_check": 24313,
+    "multiply_normal": 242,
+    "packed_f0_upper": 3409713,
+    "scope": "source-count conditional bound, not official parse, VM or native timing",
+    "tree1089": 289720,
+    "tree2178": 579406
+  }
+}

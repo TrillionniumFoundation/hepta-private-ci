@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.cell.hia-service-public-observation.r0",
+  "scope": "read_only_service_discovery_not_candidate_execution",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "original_manifest_sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+  "core_schemas": [
+    "hepta.hia.program.v1",
+    "hepta.hia.program.v2",
+    "hepta.hia.program.v3",
+    "hepta.hia.program.v4",
+    "hepta.hia.program.v5",
+    "hepta.hia.program.v6",
+    "hepta.hia.program.v7",
+    "hepta.hia.program.v8",
+    "hepta.hia.program.v9"
+  ],
+  "backend": {
+    "target": "x86_64-unknown-linux-gnu",
+    "output_kinds": [
+      "object",
+      "shared"
+    ],
+    "universal_refinement_proved": false
+  },
+  "frontend": {
+    "assembly_parser_owner": "hosted-python",
+    "assembly_renderer_owner": "hosted-python",
+    "native_assembly_core_selected": false,
+    "native_stdio_frontend_selected": false
+  },
+  "compiler": {
+    "backend": "hia-direct",
+    "worker_owner": "hosted-python",
+    "whole_worker_self_hosted": false
+  },
+  "proof": {
+    "scalar": {
+      "artifact_profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+      "entry_abi": "one unsigned scalar acyclic function; no borrowed or foreign entries",
+      "foreign_buffer_exports": [],
+      "inputs": "the exact retained build object, final ELF and canonical Core; no reemission",
+      "limits": {
+        "abi_argument_words": 6,
+        "blocks": 16,
+        "borrowed_ranges": 1,
+        "core_paths": 1024,
+        "foreign_extent": 1048576,
+        "functions": 1,
+        "machine_paths": 4096,
+        "machine_steps_across_paths": 65536,
+        "machine_text_bytes": 65536,
+        "operations": 64,
+        "stack_bytes": 16384
+      },
+      "method": "independent_safe_core_machine_validation",
+      "output_kind": "shared",
+      "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+      "proof_scope": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions."
+    },
+    "scalar_calls": {
+      "artifact_profile": "hia.safe-core.unsigned-straight-line-acyclic-calls.supplied-elf.x86_64.v1",
+      "base_program": null,
+      "claims": [
+        "lowering_refinement"
+      ],
+      "default_validation_profile_changed": false,
+      "execution_authority_granted": false,
+      "limits": {
+        "abi_argument_words": 6,
+        "blocks": 4,
+        "borrowed_ranges": 0,
+        "core_paths": 1024,
+        "expanded_calls": 128,
+        "expanded_operations": 256,
+        "foreign_extent": 1048576,
+        "functions": 4,
+        "machine_paths": 4096,
+        "machine_steps_across_paths": 65536,
+        "machine_text_bytes": 65536,
+        "operations": 64,
+        "source_call_sites": 32,
+        "stack_bytes": 16384
+      },
+      "method": "independent_scalar_call_supplied_elf_validation",
+      "output_kind": "shared",
+      "producer_reemission_used": false,
+      "proof_result_schema": "hepta.hia.agent.proof-result.v1",
+      "proof_scope": "hia.agent.safe-core.scalar-calls-supplied-elf.x86_64.v1: exact retained primitive v8/v9 Core/object/final shared ELF; one explicit exported invocation, two to four reachable straight-line unsigned scalar functions and an acyclic call graph; no resources or foreign entries. All-input return/abort refinement, modeled memory bounds, saved SysV state and model termination under explicit caller/loader/solver assumptions.",
+      "proved_meaning": "The identified checker established this property for this exact subject within this profile and under these assumptions. Unproved obligations remain open; this status is neither global safety nor execution authority.",
+      "receipt_consumption": "exact retained bytes and queries; same explicit profile on replay, evaluation and adoption",
+      "schema": "hepta.hia.agent.scalar-call-validation-profile.v1",
+      "service_profile": "hia.agent.safe-core.scalar-calls-supplied-elf.x86_64.v1",
+      "subject_kind": "native_artifact",
+      "true_explicit_export_required": true
+    }
+  },
+  "consumer_api": "HIAAgentService.acquire_slot/invoke_lease/release_slot",
+  "unknown_external_costs": "null and incomplete, never inferred as zero",
+  "buffer_guide": {
+    "bytes": 7380,
+    "sha256": "19da24a8bd3480cc169e9eceeb065b4ca7b94bb381708cb0c28795738e065aa2",
+    "full_original_read_and_terminal_verified": true,
+    "retained_old_leases_survive_future_only_rollback": true,
+    "foreign_buffer_independent_refinement_supported": false
+  },
+  "actual_candidate_calls": {
+    "compile": 0,
+    "VM": 0,
+    "native": 0,
+    "evaluate": 0,
+    "adopt": 0
+  },
+  "private_originals_saved": true
+}
