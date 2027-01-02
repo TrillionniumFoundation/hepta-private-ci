@@ -13,6 +13,9 @@ type Journal = CellOwnerJournalV1<FileAnchorWitnessStore, Kernel>;
 #[path = "cell_phase_pair_clone_rejection_tests.rs"]
 mod rejection;
 
+#[path = "cell_phase_pair_clone_recovery_tests.rs"]
+mod recovery;
+
 fn source_spec() -> Spec {
     let definition = pair_definition(NUMERIC);
     let (mut role, metrics) = super::super::roles::describe(&definition, CellRoleV1::Predictor);
