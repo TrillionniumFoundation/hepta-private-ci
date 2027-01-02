@@ -16,3 +16,11 @@
 保留已知参数、满足匹配条件的解析模块；共享后验分支使用正确的分离生成元及额外伴随信息。局部可解析支付作为接口核对，不替代完整 HCSN 的任务资格。后续耦合伴随实现应分别声明必要最优条件、可验证充分条件和边界适用域。
 
 [共享漂移过滤原理论](../../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)及其[独立 Colab 数值资格](../../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/static_drift_colab_v1/RESULT_ZH.md)分别提供模型和有限数值面板；本次数学推导和审阅的科学执行次数均为零。
+
+## 局部耦合伴随与实际执行费用
+
+[完整局部伴随接口](../../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/LOCAL_COUPLED_ADJOINT_INTERFACE_ZH.md)及其[独立全文静审](../../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/LOCAL_COUPLED_ADJOINT_STATIC_REVIEW_ZH.md)给出同一共享环境模型的有界 HJB、P/Q/Z 分离、活动/等待模式和原事件价值迹。实际保持或投影动作引入额外 Hessian 项；有界饱和动作的费用差包含非负投影交叉项。全局首达法向条件、解耦场存在和解析可解性继续开放。
+
+## 后验与原风险账本的组合资格
+
+[后验保持 Colab 原结果](../../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/posterior_hold_colab_v1/RESULT_ZH.md)完成唯一科学执行4383/4383，独立保存记录回读5383/5383；九主配置、44完整观察窗口、90成功操作、58拒绝。V1回读遗漏等待索引的原失败保留。实际动作34/36不同于nominal，过滤使用保存的实际动作；零时提前关闭不退款，根风险参数和余额不因观察重设。此有限资格不提供真实设备观察来源或原 count/pair J 改善。

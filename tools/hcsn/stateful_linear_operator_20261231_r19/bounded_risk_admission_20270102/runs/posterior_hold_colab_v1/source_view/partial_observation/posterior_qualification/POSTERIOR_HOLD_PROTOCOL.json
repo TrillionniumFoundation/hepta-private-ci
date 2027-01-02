@@ -1,0 +1,650 @@
+{
+  "schema": "hcsn_posterior_hold_composition_v1",
+  "profiles": [
+    {
+      "name": "single_learning",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "weights": [
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "epsilon": "9/10",
+      "delta": "3/5"
+    },
+    {
+      "name": "shared_pair",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "epsilon": "9/10",
+      "delta": "3/5"
+    },
+    {
+      "name": "initial_refractory",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "refractory",
+            "age": "1/10"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "epsilon": "9/10",
+      "delta": "0"
+    },
+    {
+      "name": "zero_resource_coordinate",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        0,
+        1
+      ],
+      "initial": 0,
+      "budget": 0,
+      "epsilon": "9/10",
+      "delta": "3/5"
+    },
+    {
+      "name": "structural_zero_balance",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 7,
+      "epsilon": "0",
+      "delta": "3/5"
+    },
+    {
+      "name": "zero_caps",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "0",
+          "0"
+        ],
+        "prior_one": "1/8",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "epsilon": "1",
+      "delta": "3/5"
+    },
+    {
+      "name": "prior_zero",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "0",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "epsilon": "9/10",
+      "delta": "3/5"
+    },
+    {
+      "name": "prior_one",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5",
+            "-2/5"
+          ],
+          [
+            "9/10",
+            "4/5"
+          ]
+        ],
+        "diffusion": [
+          "1/2",
+          "3/5"
+        ],
+        "reset": [
+          "3/5",
+          "7/10"
+        ],
+        "refractory": [
+          "1/5",
+          "1/4"
+        ],
+        "caps": [
+          "1",
+          "3/4"
+        ],
+        "prior_one": "1",
+        "absolute_start": "10",
+        "absolute_deadline": "43/4",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          },
+          {
+            "phase": "active",
+            "distance": "9/10"
+          }
+        ]
+      },
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "epsilon": "9/10",
+      "delta": "3/5"
+    },
+    {
+      "name": "zero_horizon",
+      "model": {
+        "beta_by_environment": [
+          [
+            "1/5"
+          ],
+          [
+            "9/10"
+          ]
+        ],
+        "diffusion": [
+          "1/2"
+        ],
+        "reset": [
+          "3/5"
+        ],
+        "refractory": [
+          "1/5"
+        ],
+        "caps": [
+          "1"
+        ],
+        "prior_one": "1/2",
+        "absolute_start": "10",
+        "absolute_deadline": "10",
+        "initial_states": [
+          {
+            "phase": "active",
+            "distance": "3/5"
+          }
+        ]
+      },
+      "weights": [
+        1
+      ],
+      "initial": 0,
+      "budget": 0,
+      "epsilon": "0",
+      "delta": "0"
+    }
+  ],
+  "scope": {
+    "new": "complete shared-drift observation and original root-mixture conditional-prepayment ledger",
+    "epsilon_contract": "New risk epsilons are fixed here before execution. The earlier filter qualification had no risk gate; no earlier epsilon is modified.",
+    "conditional": "Only accumulated charges are pathwise bounded. Actual risk drift uses conditional expectation and tower property.",
+    "not_claimed": [
+      "physical observation completeness",
+      "physical actuator execution",
+      "simulated risk success rates",
+      "general partially observed optimal control",
+      "original-cost improvement"
+    ],
+    "shared_primitives": "frozen floor/gradient/outward primitives; no repeat density mass or old integration panel",
+    "independent": "state and budget model, exact QP KKT, minimal binary64 upward rounding, stored-action statistics and killed/hit density product"
+  },
+  "source_anchor": {
+    "filter_source_freeze_blob": "d5cdd19c2c8c41c42e8330458a2cbed3e322045e",
+    "filter_source_freeze_sha256": "6d768eb6559a035e61aaf26d227ebbcc479f8d86e65c9a51347d3b879b30acda",
+    "candidate_blob": "a408b00c0b34cf4ccb26772a7e2dc91a2e88a13f",
+    "candidate_sha256": "640fef63614e1b4d1c954abed50964a68304516ff6f2ec8313ec42d612342d0e",
+    "theory_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
+    "static_review_blob": "ccb70b4318272043dadd6e885eadcdde70c8113f"
+  },
+  "precision": 100,
+  "reference_precisions": [
+    200,
+    240
+  ],
+  "reference_max_precision_difference": "1e-180",
+  "nominal_posterior_width": "1e-60",
+  "root_mixture_interval_width": "1e-60",
+  "dependencies": {
+    "mpmath": "1.3.0"
+  },
+  "schedule": [
+    {
+      "kind": "upper_gap",
+      "end_offset": "1/10",
+      "records": "survive_or_release"
+    },
+    {
+      "kind": "hold",
+      "latest_offset": "2/5",
+      "stop_offset": "1/5",
+      "records": "first_cell_hit",
+      "nominal": "negative_caps",
+      "allowance_divisor": 4
+    },
+    {
+      "kind": "hold",
+      "latest_offset": "1/2",
+      "stop_offset": "1/5",
+      "records": "empty_zero_time",
+      "nominal": "negative_caps",
+      "allowance_divisor": 5
+    },
+    {
+      "kind": "upper_gap",
+      "end_offset": "7/20",
+      "records": "survive_or_release"
+    },
+    {
+      "kind": "hold",
+      "latest_offset": "11/20",
+      "stop_offset": "11/20",
+      "records": "others_hit",
+      "nominal": "mixed_positive_first",
+      "allowance_divisor": 4
+    },
+    {
+      "kind": "hold",
+      "latest_offset": "3/4",
+      "stop_offset": "3/4",
+      "records": "survive_or_release",
+      "nominal": "mixed_negative_first",
+      "allowance_divisor": 2
+    }
+  ],
+  "record_rule": "survive_or_release waits to known release then nohit with endpoint +1/20; first_cell_hit has hit after1/20 plus wait; others_hit has first Cell nohit endpoint +1/10 and others hit after1/10 plus wait",
+  "expected_main": {
+    "profiles": 9,
+    "positive_duration_profiles": 8,
+    "prepares": 32,
+    "closes": 32,
+    "complete_observation_windows": 40,
+    "density_reference_calls": 80
+  },
+  "owner_writes": 0,
+  "source_unproven": true,
+  "constructor_rejections": [
+    "epsilon_negative",
+    "epsilon_above_one",
+    "delta_negative",
+    "weights_shape",
+    "negative_weight",
+    "boolean_weight",
+    "initial_negative",
+    "budget_negative",
+    "initial_noninteger",
+    "budget_bool",
+    "unrepresentable_cap",
+    "negative_cap",
+    "zero_diffusion",
+    "bad_prior",
+    "initial_phase_invalid",
+    "max_segments_zero",
+    "max_segments_bool",
+    "precision_invalid",
+    "prior_zero_unused_environment_domain",
+    "prior_one_unused_environment_domain",
+    "initial_overflow_below_one",
+    "initial_refractory_invalid"
+  ],
+  "idle_prepare_rejections": [
+    "prepare_end_now",
+    "prepare_end_after_deadline",
+    "prepare_negative_allowance",
+    "prepare_overspend",
+    "prepare_nominal_shape",
+    "prepare_nominal_nan",
+    "prepare_allowance_bool",
+    "prepare_end_bool"
+  ],
+  "pending_close_rejections": [
+    "close_wrong_id",
+    "close_boolean_id",
+    "close_before_start",
+    "close_after_latest",
+    "close_missing_cell",
+    "close_missing_tail_after_first_cell",
+    "close_zero_nonempty",
+    "close_unknown_action_field",
+    "close_nohit_nonpositive",
+    "close_wait_while_active",
+    "close_negative_duration",
+    "close_bool_time"
+  ],
+  "idle_gap_rejections": [
+    "gap_stale_end",
+    "gap_past_deadline",
+    "gap_missing_cell",
+    "gap_missing_tail",
+    "gap_extra_action_field",
+    "gap_phase_mismatch"
+  ],
+  "additional_rejections": [
+    "close_without_pending",
+    "second_prepare_pending",
+    "upper_gap_with_pending",
+    "close_repeated",
+    "prepare_after_complete",
+    "gap_after_complete",
+    "zero_horizon_prepare",
+    "zero_horizon_close",
+    "zero_horizon_gap",
+    "max_segments_after_zero_closes"
+  ],
+  "additional_admissions": [
+    "two_prepaid_zero_closes_consume_segments_without_observation",
+    "upper_gap_after_segment_exhaustion",
+    "input_and_deep_return_isolation"
+  ],
+  "reference_zero_boundary": "General comparisons use direct 200/240-digit density products. If the candidate interval is structural, exact equal-likelihood may be established separately from the Gaussian factor exponents of the full records using exact effective drifts, not by asserting that candidate score is zero. Raw numerical references and their deviations are retained; near-zero is never treated as exact zero.",
+  "limits": {
+    "both_environment_floors_evaluated_even_for_zero_prior": true,
+    "observer_window_limit": 4096,
+    "segment_limit_is_separate": true,
+    "observer_limit_exhaustion_experiment": false,
+    "density_mass_panel_repeated": false,
+    "old_gradient_quadrature_repeated": false,
+    "actual_stopping_observations": 0
+  },
+  "status_before_execution": "frozen_protocol_only_no_science",
+  "science_runs_before_freeze": 0,
+  "expected_total": {
+    "constructor_attempts": 34,
+    "accepted_constructors": 12,
+    "prepare_attempts": 48,
+    "accepted_prepares": 36,
+    "close_attempts": 51,
+    "accepted_closes": 36,
+    "upper_attempts": 27,
+    "accepted_upper": 18,
+    "density_reference_calls": 88,
+    "shared_floor_reference_calls": 24,
+    "shared_gradient_reference_calls": 136,
+    "rejection_cases": 58,
+    "successful_operation_records": 90
+  },
+  "outputs": [
+    "PROFILES.json",
+    "OPERATIONS.json",
+    "REJECTIONS.json",
+    "CHECKS.json",
+    "SUMMARY.json",
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "FAILURE.json if any"
+  ],
+  "zero_boundary_exact_identity": "For each active nohit/hit record with effective drift d_theta=beta_theta-stored_action and continuous displacement DeltaX, the independent killed/hit kernel equals a theta-independent base kernel times exp[-d_theta DeltaX/(2D)-d_theta^2 DeltaT/(4D)]. Exact equality of the two accumulated rational kernel exponents proves equal likelihood. It is used only for an exact structural reference boundary; direct density products remain the general reference, and their raw rounding deviations are retained."
+}
