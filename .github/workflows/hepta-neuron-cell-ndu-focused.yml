@@ -62,7 +62,7 @@ jobs:
           import os
           from pathlib import Path
           import re
-          
+
           record_dir = Path(os.environ["HEPTA_RECORD_DIR"])
           record_dir.mkdir(parents=True, exist_ok=False)
           fields = ("SOURCE_SHA", "BASE_SHA", "EXPECTED_WORKFLOW_SHA", "WORKFLOW_SHA", "GITHUB_SHA")
@@ -131,7 +131,7 @@ jobs:
           import os
           from pathlib import Path
           import subprocess
-          
+
           PINS = {
               "scripts/hepta_ci_exec.py": "c9434b3a4afb31f80e323d543936386a2fa738de",
               "scripts/hepta_ci_candidate.py": "5149fc59370a12d18a367a9c7cefd15fb738fc00",
@@ -154,7 +154,7 @@ jobs:
                   ["git", "--no-replace-objects", *args],
                   text=True, stderr=subprocess.PIPE, timeout=30,
               ).strip()
-          
+
           try:
               if root != Path(os.environ["GITHUB_WORKSPACE"]).resolve():
                   raise ValueError("checkout is not the expected workspace")
@@ -335,7 +335,7 @@ jobs:
           import os
           from pathlib import Path
           import subprocess
-          
+
           directory = Path(os.environ["HEPTA_RECORD_DIR"])
           names = ("candidate", "workspace", "lock", "ndu_source_policy", "metadata", "compile", "cell_tests", "ndu_identity_tests", "clippy", "fmt")
           records = {}
