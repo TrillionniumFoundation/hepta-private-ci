@@ -1,0 +1,11 @@
+--- frozen-r1/gaussian-owner-failure49-gate-20270102.yml
++++ display-corrected-r1/gaussian-owner-failure49-gate-20270102.yml
+@@ -179,7 +179,7 @@
+               'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+           PY
+ 
+-      - name: Execute bounded format, formal 193 modules, worker and required 28 tests
++      - name: Execute bounded format, formal 193 modules, worker and required 34 tests
+         timeout-minutes: 122
+         run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+ 

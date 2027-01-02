@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.binary64-scale-readback.v1",
+  "read_only": true,
+  "verification_passed": true,
+  "source_freeze_sha256": "70920ad3e1e97de013c08422f8e464715f5f6f3ac7bd2cfb60fdbea0568cb084",
+  "result_sha256": "0d2a61a00de46029b50314c9d5950696056a0ef2da115ebb8cd80de1e8072cf3",
+  "execution_receipt_sha256": "7a2d085faace2ec7b8bd1dbe0df987d863828b585dfeac8f671344482259a20d",
+  "checks": {
+    "exact_case_order": true,
+    "all_25_passed": true,
+    "declared_24_scale_calls": true,
+    "both_source_hashes_unchanged": true,
+    "bounded_exit_success": true,
+    "result_raw_identity": true,
+    "zero_real_work": true,
+    "identity_not_new_candidate": true,
+    "stdout_matches": true,
+    "stderr_empty": true
+  },
+  "additional_scale_calls": 0,
+  "additional_model_calls": 0,
+  "additional_inverse_roots": 0,
+  "invalid_inputs_declared_in_frozen_source": [
+    {
+      "word_hex": "7ff0000000000000",
+      "k": 0
+    },
+    {
+      "word_hex": "7ff0000000000001",
+      "k": 1
+    },
+    {
+      "word_integer": "-1",
+      "k": 0
+    },
+    {
+      "word_integer": "18446744073709551616",
+      "k": 0
+    },
+    {
+      "word_integer": "1",
+      "k": true
+    },
+    {
+      "word_integer": "1",
+      "k": -1
+    },
+    {
+      "word_integer": "1",
+      "k": 1075
+    }
+  ],
+  "qualification_scope": "finite synthetic integer-predicted RN-even word transformations only; no runtime floating-multiply/tanh/kernel certification"
+}
