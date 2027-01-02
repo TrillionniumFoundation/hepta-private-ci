@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.saved-data.materialize-request.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "operation_key": "ndu-video-validation-ndu34-282018-r399-v1",
+  "source_root": "/home/agent/ndu-r399-recovery/proof/video_validation_ndu_owner_v1/runtime",
+  "execution_root": "/home/agent/ndu-video-validation-ndu34-282018-r399-v1",
+  "create_only": true,
+  "may_execute_modules": false,
+  "may_launch_owner": false,
+  "available_disk_floor_bytes": 268435456,
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "files": [
+    {
+      "name": "RUN_ONCE.py",
+      "bytes": 9150,
+      "sha256": "f97ab10711f518cedc7b5b93f630bff7ce9db4ead09fb9ecc30ee41607506a49"
+    },
+    {
+      "name": "RUN_OWNER.py",
+      "bytes": 14160,
+      "sha256": "b25f5a51a0c048570ca7736e51819c8d4bf64980a85fbcc492ff809913dc70b7"
+    },
+    {
+      "name": "inputs/ABC_RESULT.original.json",
+      "bytes": 286956,
+      "sha256": "9ffc2534b347472c5ea64eb648d3577a837249ad1dbb1a27d1e115417ff07925"
+    },
+    {
+      "name": "inputs/ABC_SUCCESS_PACKET.original.json",
+      "bytes": 339304,
+      "sha256": "960758aea06dd4d69806a664693739c1a779c6b9844f30def4073be71b43779c"
+    },
+    {
+      "name": "inputs/INPUT_CONTRACT.json",
+      "bytes": 3001,
+      "sha256": "4ab41f011dc6fa6e915c41b0674f6f8cf01b9cfd0eedfc26a007fd9a15997128"
+    },
+    {
+      "name": "source/output_mixture_optimizer.py",
+      "bytes": 11033,
+      "sha256": "4e780b9476a11f02c300b5aaa64cb29e95899c6934ddfa865f1f4b783073ace8"
+    },
+    {
+      "name": "source/video_saved_task.py",
+      "bytes": 16872,
+      "sha256": "2e3a1017f864476b2aac8e7798e97771635dedbc259cd07fabaa8fce7f07f35c"
+    },
+    {
+      "name": "source/video_validation_ndu.py",
+      "bytes": 15163,
+      "sha256": "1e6fb7447d6a4023b3c8abe5604e461f34d2b0733831fad43347dae15d3dd5f7"
+    }
+  ],
+  "freeze": {
+    "name": "RUN_FREEZE.json",
+    "bytes": 2919,
+    "sha256": "8854f9ff5960979a27b16fec6756a156616604b541dfa2eaca4712a9f8106439",
+    "git_blob": "db3c308461cf86baee64b16a4a72457a66109b6b"
+  },
+  "required_checks": [
+    "destination absent; do not delete/overwrite a previous root",
+    "stable complete source reads and exact pins before copying",
+    "0700 owned root and 0600 new regular files; exact writes/file+directory fsync",
+    "complete eight copied files and freeze pins after copying",
+    "no AST/import/numerical execution during materialization"
+  ]
+}

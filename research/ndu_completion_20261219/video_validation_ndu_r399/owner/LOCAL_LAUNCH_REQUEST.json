@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.saved-data.local-launch-request.v1",
+  "status": "SOURCE_ONLY_ROOT_REVIEW_REQUIRED",
+  "operation_key": "ndu-video-validation-ndu34-282018-r399-v1",
+  "cwd": "/home/agent/ndu-video-validation-ndu34-282018-r399-v1",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "/home/agent/ndu-video-validation-ndu34-282018-r399-v1/RUN_ONCE.py",
+    "8854f9ff5960979a27b16fec6756a156616604b541dfa2eaca4712a9f8106439"
+  ],
+  "freeze": {
+    "bytes": 2919,
+    "sha256": "8854f9ff5960979a27b16fec6756a156616604b541dfa2eaca4712a9f8106439",
+    "git_blob": "db3c308461cf86baee64b16a4a72457a66109b6b"
+  },
+  "outer_wall_cover_seconds": 160,
+  "parent_wall_seconds": 135,
+  "cleanup_wait_seconds": 5,
+  "outer_capture": {
+    "directory": "/home/agent/ndu-video-validation-ndu34-282018-r399-v1.external_v1",
+    "create_only": true,
+    "stdout": "STDOUT.original",
+    "stderr": "STDERR.original",
+    "retain_full_request_dispatch_terminal": true
+  },
+  "scientific_calls": 1,
+  "producer_replays": 0,
+  "model_calls": 0,
+  "h_calls": 0,
+  "test_reads": 0,
+  "objective_family": "global_terminal_empirical_quality",
+  "H36_recursive_improvement_claimed": false,
+  "acceptance": "Require full parent/child terminal and complete streams, before/use/after identity, and complete RESULT. INCONCLUSIVE and failure retain originals; never relaunch an unknown or failed attempt automatically."
+}
