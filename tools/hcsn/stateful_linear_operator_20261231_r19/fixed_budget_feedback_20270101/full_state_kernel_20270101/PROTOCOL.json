@@ -1,0 +1,201 @@
+{
+  "schema": "hcsn-full-state-kernel-protocol-v2",
+  "version": 2,
+  "date": "2027-01-01",
+  "frozen_candidate_source": "/tmp/hcsn-ee51/local_qualification_v2/frozen_src",
+  "quadrature_orders": [
+    12,
+    20,
+    28
+  ],
+  "candidate_order": 20,
+  "active_upper": 6.0,
+  "cpu_limit_seconds": 90,
+  "scientific_cpu_stop_seconds": 80,
+  "max_candidate_calls": 16000,
+  "reference_precision": 75,
+  "probability_tolerance": 2e-06,
+  "objective_tolerance": 4e-06,
+  "quadrature_convergence_tolerance": 2e-06,
+  "candidate_point_atol": 3e-09,
+  "candidate_point_rtol": 3e-08,
+  "controlled_tail_tolerance": 1e-09,
+  "cases": [
+    {
+      "name": "two_active_multihit",
+      "split": 0.75,
+      "dual": 0.7,
+      "problem": {
+        "id": "two_active_multihit",
+        "origin_time": 0.0,
+        "duration": 1.25,
+        "temperature": 0.9,
+        "terminal_cost": 0.02,
+        "cells": [
+          {
+            "beta": 0.15,
+            "diffusion": 0.35,
+            "coordinate": 0.35,
+            "reset": 0.45,
+            "refractory": 0.5,
+            "kind": "active",
+            "count": 64
+          },
+          {
+            "beta": -0.1,
+            "diffusion": 0.3,
+            "coordinate": 0.4,
+            "reset": 0.4,
+            "refractory": 0.5,
+            "kind": "active",
+            "count": 64
+          }
+        ],
+        "hit_costs": [
+          0.05,
+          -0.04
+        ],
+        "pair_costs": [
+          [
+            0,
+            1,
+            0.004
+          ]
+        ],
+        "resource_weights": [
+          1,
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 1
+      }
+    },
+    {
+      "name": "retained_age_atom_zero_weight",
+      "split": 0.75,
+      "dual": 0.7,
+      "problem": {
+        "id": "retained_age_atom_zero_weight",
+        "origin_time": 0.0,
+        "duration": 1.5,
+        "temperature": 0.9,
+        "terminal_cost": 0.02,
+        "cells": [
+          {
+            "beta": 0.15,
+            "diffusion": 0.35,
+            "coordinate": 0.25,
+            "reset": 0.45,
+            "refractory": 1.5,
+            "kind": "refractory",
+            "count": 64
+          },
+          {
+            "beta": -0.1,
+            "diffusion": 0.3,
+            "coordinate": 0.4,
+            "reset": 0.4,
+            "refractory": 0.5,
+            "kind": "active",
+            "count": 64
+          }
+        ],
+        "hit_costs": [
+          0.05,
+          -0.04
+        ],
+        "pair_costs": [
+          [
+            0,
+            1,
+            0.004
+          ]
+        ],
+        "resource_weights": [
+          0,
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 1
+      }
+    },
+    {
+      "name": "exact_release_atom",
+      "split": 0.75,
+      "dual": 0.7,
+      "problem": {
+        "id": "exact_release_atom",
+        "origin_time": 9007199254740992.0,
+        "duration": 1.25,
+        "temperature": 0.9,
+        "terminal_cost": 0.02,
+        "cells": [
+          {
+            "beta": 0.15,
+            "diffusion": 0.35,
+            "coordinate": 0.25,
+            "reset": 0.45,
+            "refractory": 1.0,
+            "kind": "refractory",
+            "count": 63
+          },
+          {
+            "beta": -0.1,
+            "diffusion": 0.3,
+            "coordinate": 0.4,
+            "reset": 0.4,
+            "refractory": 0.75,
+            "kind": "active",
+            "count": 64
+          }
+        ],
+        "hit_costs": [
+          0.05,
+          -0.04
+        ],
+        "pair_costs": [
+          [
+            0,
+            1,
+            -0.002
+          ]
+        ],
+        "resource_weights": [
+          1,
+          1
+        ],
+        "resource_initial": 0,
+        "resource_budget": 1
+      }
+    }
+  ],
+  "scope": "Two known passive-independent cells, complete count-labelled phases and atoms; deterministic finite quadrature, no sampled paths, no strong-solution claim",
+  "quadrature_orders_by_case": {
+    "exact_release_atom": [
+      20,
+      48,
+      64
+    ]
+  },
+  "candidate_order_by_case": {
+    "exact_release_atom": 48
+  },
+  "revision": {
+    "predecessor_status": "failed",
+    "predecessor_protocol_sha256": "5d3585d152285be0a76e1879ff934347c23bb6c3d1834cf7a10aafc307359b26",
+    "predecessor_total_process_cpu_seconds": 20.334292786,
+    "changes": [
+      "Refine only exact_release_atom Gauss orders after preserved V1 quadrature failure at candidate order 20.",
+      "Keep all model parameters and numerical tolerances unchanged.",
+      "Retain positive physical densities and continuation probabilities in longdouble; use mpmath75 erfc if the double CDF underflows and reject if longdouble also underflows.",
+      "Freeze this protocol and source before execution; candidate six sources unchanged."
+    ],
+    "failure_classification": "V1 candidate calls all succeeded and pointwise values agreed; integrated risk at exact_release_atom order 20 differed by 8.384488995e-6 from root, exceeding 2e-6 quadrature tolerance."
+  },
+  "reference_numerics": {
+    "root_digits": 75,
+    "physical_and_grid_accumulation": "numpy.longdouble",
+    "cdf_positive_underflow_fallback_digits": 75,
+    "zero_rule": "Only structurally impossible nonpositive available time can return exact zero; a positive independent density or CDF outside numeric range rejects the run."
+  }
+}
