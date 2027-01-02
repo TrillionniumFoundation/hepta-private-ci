@@ -1,0 +1,5925 @@
+[
+  {
+    "name": "single_binding_field",
+    "problem": {
+      "id": "single_binding_field",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "single_binding_field",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.5604539581612595,
+      "log_h": -0.5790081840700645,
+      "unpenalized_log_h": -0.06647293194197794,
+      "unpenalized_good_log": -0.7925690894556682,
+      "unpenalized_bad_log": -0.727722230191072,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.1922970348080892,
+      "conditional_feasible": 0.8077029651919108,
+      "penalized_value": 0.4932065472560516,
+      "original_policy_value": 0.2624501054863445,
+      "unpenalized_optimal_value": 0.08317834555358236,
+      "original_objective_via_entropy": 0.2624501054863446,
+      "relative_entropy_to_passive": 0.2665255025069196,
+      "h_horizon_over_h": -0.46138453941609164,
+      "V_horizon": 0.36910763153287335,
+      "risk_horizon": 0.2018511609497346,
+      "linear_residual_ratio": 5.551115123125783e-17,
+      "hjb_residual": -2.7755575615628914e-17,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 1.012659994342997,
+          "h_xx_over_h": -0.5177050810949846,
+          "log_h_z": null,
+          "V_x": -0.8101279954743976,
+          "V_xx": 1.2345482761901947,
+          "V_z": null,
+          "risk_x": -0.4430287060857605,
+          "risk_xx": 1.123765733462348,
+          "risk_z": null,
+          "u_star": 1.012659994342997,
+          "Z": -0.8101279954743976
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.4526803238603925,
+          "controlled": 0.8077029651919108,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5473196761396075,
+          "controlled": 0.1922970348080892,
+          "overflow": true,
+          "cost": 0.1
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "zero_dual",
+    "problem": {
+      "id": "zero_dual",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 0.0,
+    "result": {
+      "id": "zero_dual",
+      "dual": 0.0,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.9356882427772,
+      "log_h": -0.06647293194197794,
+      "unpenalized_log_h": -0.06647293194197794,
+      "unpenalized_good_log": -0.7925690894556682,
+      "unpenalized_bad_log": -0.727722230191072,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.5162060361934229,
+      "conditional_feasible": 0.48379396380657713,
+      "penalized_value": 0.08317834555358236,
+      "original_policy_value": 0.08317834555358236,
+      "unpenalized_optimal_value": 0.08317834555358236,
+      "original_objective_via_entropy": 0.08317834555358236,
+      "relative_entropy_to_passive": 0.0019471774178000901,
+      "h_horizon_over_h": -0.04043503361444369,
+      "V_horizon": 0.03234802689155496,
+      "risk_horizon": 0.3245566491543461,
+      "linear_residual_ratio": 3.469446951953614e-18,
+      "hjb_residual": -8.673617379884035e-19,
+      "risk_martingale_residual": 8.326672684688674e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.08874796923859245,
+          "h_xx_over_h": -0.04537087953345041,
+          "log_h_z": null,
+          "V_x": -0.07099837539087396,
+          "V_xx": 0.04259766526193965,
+          "V_z": null,
+          "risk_x": -0.7123462240684684,
+          "risk_xx": 0.4906133702430169,
+          "risk_z": null,
+          "u_star": 0.08874796923859245,
+          "Z": -0.07099837539087396
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.4526803238603925,
+          "controlled": 0.48379396380657713,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5473196761396075,
+          "controlled": 0.5162060361934229,
+          "overflow": true,
+          "cost": 0.1
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "negative_drift_fee",
+    "problem": {
+      "id": "negative_drift_fee",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": -0.4,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        -0.3
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 0.7,
+    "result": {
+      "id": "negative_drift_fee",
+      "dual": 0.7,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.8524859854430541,
+      "log_h": -0.15959850932257935,
+      "unpenalized_log_h": 0.15749850593034276,
+      "unpenalized_good_log": -0.4698532326962235,
+      "unpenalized_bad_log": -0.6060799642032175,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.2667398460663244,
+      "conditional_feasible": 0.7332601539336756,
+      "penalized_value": 0.15767880745806348,
+      "original_policy_value": -0.02903908478836359,
+      "unpenalized_optimal_value": -0.09599880474427422,
+      "original_objective_via_entropy": -0.029039084788363617,
+      "relative_entropy_to_passive": 0.026228586289417117,
+      "h_horizon_over_h": -0.0991229115067759,
+      "V_horizon": 0.07929832920542072,
+      "risk_horizon": 0.17923741168847707,
+      "linear_residual_ratio": -1.3877787807814457e-17,
+      "hjb_residual": 6.938893903907228e-18,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.33109296408825406,
+          "h_xx_over_h": -0.463120194284155,
+          "log_h_z": null,
+          "V_x": -0.26487437127060326,
+          "V_xx": 0.45819419612232076,
+          "V_z": null,
+          "risk_x": -0.5986935311861563,
+          "risk_xx": 1.2338760799676554,
+          "risk_z": null,
+          "u_star": 0.33109296408825406,
+          "Z": -0.26487437127060326
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.6250940049122751,
+          "controlled": 0.7332601539336757,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.37490599508772493,
+          "controlled": 0.2667398460663244,
+          "overflow": true,
+          "cost": -0.3
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "multiple_events",
+    "problem": {
+      "id": "multiple_events",
+      "origin_time": 0.0,
+      "duration": 2.5,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 1
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "multiple_events",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 2.5,
+        "elapsed": 0.0,
+        "remaining": 2.5,
+        "absolute_endpoint_exact": "5/2"
+      },
+      "root_event_bounds": [
+        3
+      ],
+      "complete_event_bounds": [
+        3
+      ],
+      "resource_used": 0,
+      "resource_budget": 1,
+      "h": 0.6468492136665045,
+      "log_h": -0.4356420662539584,
+      "unpenalized_log_h": -0.14033878236023745,
+      "unpenalized_good_log": -0.5395244637124554,
+      "unpenalized_bad_log": -1.2516294707306563,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.0986687099609733,
+      "conditional_feasible": 0.9013312900390267,
+      "penalized_value": 0.37851365300316675,
+      "original_policy_value": 0.26011120104999874,
+      "unpenalized_optimal_value": 0.14227102588818996,
+      "original_objective_via_entropy": 0.26011120104999885,
+      "relative_entropy_to_passive": 0.19182361691591845,
+      "h_horizon_over_h": -0.2345335502084547,
+      "V_horizon": 0.1876268401667638,
+      "risk_horizon": 0.07555569498619145,
+      "linear_residual_ratio": 2.7755575615628914e-17,
+      "hjb_residual": -5.551115123125783e-17,
+      "risk_martingale_residual": 1.3877787807814457e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.5108276398272267,
+          "h_xx_over_h": -0.2647360444860188,
+          "log_h_z": null,
+          "V_x": -0.40866211186178136,
+          "V_xx": 0.42054473767797895,
+          "V_z": null,
+          "risk_x": -0.15758564829120192,
+          "risk_xx": 0.2490753402303784,
+          "risk_z": null,
+          "u_star": 0.5108276398272267,
+          "Z": -0.40866211186178136
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.2159093970692919,
+          "controlled": 0.33378628667640015,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.4159969718537082,
+          "controlled": 0.5675450033626265,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            2
+          ],
+          "passive": 0.36117338320025477,
+          "controlled": 0.09702805807290578,
+          "overflow": true,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            3
+          ],
+          "passive": 0.0069202478767451,
+          "controlled": 0.001640651888067505,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 4,
+        "cavity_terms": 4,
+        "tail_derivative_rows": 3,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "refractory_atom",
+    "problem": {
+      "id": "refractory_atom",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.25,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "refractory",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.25,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "refractory_atom",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        0
+      ],
+      "complete_event_bounds": [
+        0
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 1.0,
+      "log_h": 0.0,
+      "unpenalized_log_h": 0.0,
+      "unpenalized_good_log": 0.0,
+      "unpenalized_bad_log": null,
+      "structural_safe": true,
+      "structural_overflow": false,
+      "conditional_risk": 0.0,
+      "conditional_feasible": 1.0,
+      "penalized_value": 0.03,
+      "original_policy_value": 0.03,
+      "unpenalized_optimal_value": 0.03,
+      "original_objective_via_entropy": 0.03,
+      "relative_entropy_to_passive": 0.0,
+      "h_horizon_over_h": 0.0,
+      "V_horizon": -0.0,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "history_count": 0,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": 0.0,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": -0.0,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": 0.0,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 1.0,
+          "controlled": 1.0,
+          "overflow": false,
+          "cost": 0.0
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 1,
+        "joint_rows": 1,
+        "cavity_terms": 1,
+        "tail_derivative_rows": 0,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "refractory_with_future",
+    "problem": {
+      "id": "refractory_with_future",
+      "origin_time": 0.0,
+      "duration": 1.25,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.5,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "refractory",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.5,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "refractory_with_future",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 1.25,
+        "elapsed": 0.0,
+        "remaining": 1.25,
+        "absolute_endpoint_exact": "5/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.6156522953672391,
+      "log_h": -0.4850729303863004,
+      "unpenalized_log_h": -0.05787857773796679,
+      "unpenalized_good_log": -0.651213018139217,
+      "unpenalized_bad_log": -0.8619170777152244,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.15307241830308974,
+      "conditional_feasible": 0.8469275816969102,
+      "penalized_value": 0.4180583443090403,
+      "original_policy_value": 0.23437144234533266,
+      "unpenalized_optimal_value": 0.07630286219037344,
+      "original_objective_via_entropy": 0.23437144234533283,
+      "relative_entropy_to_passive": 0.23633025064377983,
+      "h_horizon_over_h": -0.45841761723285224,
+      "V_horizon": 0.3667340937862818,
+      "risk_horizon": 0.18257190667918868,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "history_count": 0,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": -0.45841761723285224,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": 0.3667340937862818,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": 0.18257190667918868,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.5214129096815276,
+          "controlled": 0.8469275816969102,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.47858709031847235,
+          "controlled": 0.15307241830308968,
+          "overflow": true,
+          "cost": 0.1
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "history65",
+    "problem": {
+      "id": "history65",
+      "origin_time": 0.0,
+      "duration": 2.5,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 64
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 2
+    },
+    "state": {
+      "elapsed": 0.5,
+      "cells": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.25,
+          "added_count": 1
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "history65",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 2.5,
+        "elapsed": 0.5,
+        "remaining": 2.0,
+        "absolute_endpoint_exact": "5/2"
+      },
+      "root_event_bounds": [
+        3
+      ],
+      "complete_event_bounds": [
+        2
+      ],
+      "resource_used": 1,
+      "resource_budget": 2,
+      "h": 0.924102986537247,
+      "log_h": -0.07893175625996252,
+      "unpenalized_log_h": -0.07453296589671868,
+      "unpenalized_good_log": -0.08019874837144703,
+      "unpenalized_bad_log": -5.250674789229044,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.0012661898158489537,
+      "conditional_feasible": 0.998733810184151,
+      "penalized_value": 0.09314540500797001,
+      "original_policy_value": 0.09162597722895127,
+      "unpenalized_optimal_value": 0.08962637271737495,
+      "original_objective_via_entropy": 0.09162597722895131,
+      "relative_entropy_to_passive": 0.005263496660018962,
+      "h_horizon_over_h": -0.11294309198564739,
+      "V_horizon": 0.09035447358851792,
+      "risk_horizon": 0.0220907058544532,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "history_count": 65,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": -0.11294309198564739,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": 0.09035447358851792,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": 0.0220907058544532,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.39469768413731204,
+          "controlled": 0.42711439080648766,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5985689140239783,
+          "controlled": 0.5716194193776635,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            2
+          ],
+          "passive": 0.006733401838709716,
+          "controlled": 0.0012661898158489548,
+          "overflow": true,
+          "cost": 0.2
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 3,
+        "cavity_terms": 3,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "history66",
+    "problem": {
+      "id": "history66",
+      "origin_time": 0.0,
+      "duration": 3.5,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 64
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 1
+    },
+    "state": {
+      "elapsed": 2.5,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.4,
+          "added_count": 2
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "history66",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 3.5,
+        "elapsed": 2.5,
+        "remaining": 1.0,
+        "absolute_endpoint_exact": "7/2"
+      },
+      "root_event_bounds": [
+        4
+      ],
+      "complete_event_bounds": [
+        2
+      ],
+      "resource_used": 2,
+      "resource_budget": 1,
+      "h": 0.2036608558035015,
+      "log_h": -1.591299140128712,
+      "unpenalized_log_h": -0.0912991401287123,
+      "unpenalized_good_log": null,
+      "unpenalized_bad_log": -0.09129914012871237,
+      "structural_safe": false,
+      "structural_overflow": true,
+      "conditional_risk": 1.0,
+      "conditional_feasible": 0.0,
+      "penalized_value": 1.3030393121029697,
+      "original_policy_value": 0.10303931210296985,
+      "unpenalized_optimal_value": 0.10303931210296985,
+      "original_objective_via_entropy": 0.10303931210296985,
+      "relative_entropy_to_passive": 0.0015527978152631867,
+      "h_horizon_over_h": -0.02013650967752169,
+      "V_horizon": 0.01610920774201735,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 1.734723475976807e-18,
+      "hjb_residual": -8.673617379884035e-19,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 66,
+          "log_h_x": 0.08410964076992558,
+          "h_xx_over_h": -0.006629163047073148,
+          "log_h_z": null,
+          "V_x": -0.06728771261594046,
+          "V_xx": 0.01096287577401526,
+          "V_z": null,
+          "risk_x": -0.0,
+          "risk_xx": -0.0,
+          "risk_z": null,
+          "u_star": 0.08410964076992558,
+          "Z": -0.06728771261594046
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.2574206943559946,
+          "controlled": 0.2820292614924069,
+          "overflow": true,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.7425793056440053,
+          "controlled": 0.717970738507593,
+          "overflow": true,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            2
+          ],
+          "passive": 0.0,
+          "controlled": 0.0,
+          "overflow": true,
+          "cost": 0.2
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 5,
+        "joint_rows": 3,
+        "cavity_terms": 3,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "already_overflow",
+    "problem": {
+      "id": "already_overflow",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 2,
+      "resource_budget": 1
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "already_overflow",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 2,
+      "resource_budget": 1,
+      "h": 0.20878026745987957,
+      "log_h": -1.5664729319419777,
+      "unpenalized_log_h": -0.06647293194197794,
+      "unpenalized_good_log": null,
+      "unpenalized_bad_log": -0.0664729319419779,
+      "structural_safe": false,
+      "structural_overflow": true,
+      "conditional_risk": 1.0,
+      "conditional_feasible": 0.0,
+      "penalized_value": 1.2831783455535823,
+      "original_policy_value": 0.08317834555358236,
+      "unpenalized_optimal_value": 0.08317834555358236,
+      "original_objective_via_entropy": 0.08317834555358236,
+      "relative_entropy_to_passive": 0.0019471774178000901,
+      "h_horizon_over_h": -0.04043503361444369,
+      "V_horizon": 0.03234802689155496,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 3.469446951953614e-18,
+      "hjb_residual": -8.673617379884035e-19,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.08874796923859245,
+          "h_xx_over_h": -0.04537087953345041,
+          "log_h_z": null,
+          "V_x": -0.07099837539087396,
+          "V_xx": 0.04259766526193965,
+          "V_z": null,
+          "risk_x": -0.0,
+          "risk_xx": -0.0,
+          "risk_z": null,
+          "u_star": 0.08874796923859245,
+          "Z": -0.07099837539087396
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.4526803238603925,
+          "controlled": 0.48379396380657713,
+          "overflow": true,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5473196761396075,
+          "controlled": 0.5162060361934229,
+          "overflow": true,
+          "cost": 0.1
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "terminal_safe",
+    "problem": {
+      "id": "terminal_safe",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.75,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.8,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "terminal_safe",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.75,
+        "remaining": 0.0,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        0
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 1.0,
+      "log_h": 0.0,
+      "unpenalized_log_h": 0.0,
+      "unpenalized_good_log": 0.0,
+      "unpenalized_bad_log": null,
+      "structural_safe": true,
+      "structural_overflow": false,
+      "conditional_risk": 0.0,
+      "conditional_feasible": 1.0,
+      "penalized_value": 0.03,
+      "original_policy_value": 0.03,
+      "unpenalized_optimal_value": 0.03,
+      "original_objective_via_entropy": 0.03,
+      "relative_entropy_to_passive": 0.0,
+      "h_horizon_over_h": 0.0,
+      "V_horizon": -0.0,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.0,
+          "h_xx_over_h": 0.0,
+          "log_h_z": null,
+          "V_x": -0.0,
+          "V_xx": -0.0,
+          "V_z": null,
+          "risk_x": 0.0,
+          "risk_xx": 0.0,
+          "risk_z": null,
+          "u_star": 0.0,
+          "Z": -0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 1.0,
+          "controlled": 1.0,
+          "overflow": false,
+          "cost": 0.0
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 1,
+        "cavity_terms": 1,
+        "tail_derivative_rows": 0,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "terminal_overflow",
+    "problem": {
+      "id": "terminal_overflow",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.75,
+      "cells": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.25,
+          "added_count": 1
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "terminal_overflow",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.75,
+        "remaining": 0.0,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        0
+      ],
+      "resource_used": 1,
+      "resource_budget": 0,
+      "h": 0.22313016014842987,
+      "log_h": -1.4999999999999998,
+      "unpenalized_log_h": 0.0,
+      "unpenalized_good_log": null,
+      "unpenalized_bad_log": 0.0,
+      "structural_safe": false,
+      "structural_overflow": true,
+      "conditional_risk": 1.0,
+      "conditional_feasible": 0.0,
+      "penalized_value": 1.23,
+      "original_policy_value": 0.03,
+      "unpenalized_optimal_value": 0.03,
+      "original_objective_via_entropy": 0.03,
+      "relative_entropy_to_passive": 0.0,
+      "h_horizon_over_h": 0.0,
+      "V_horizon": -0.0,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "history_count": 1,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": 0.0,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": -0.0,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": -0.0,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 1.0,
+          "controlled": 1.0,
+          "overflow": true,
+          "cost": 0.0
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 1,
+        "cavity_terms": 1,
+        "tail_derivative_rows": 0,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "structural_safe",
+    "problem": {
+      "id": "structural_safe",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 20
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "structural_safe",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 20,
+      "h": 0.9356882427772,
+      "log_h": -0.06647293194197794,
+      "unpenalized_log_h": -0.06647293194197794,
+      "unpenalized_good_log": -0.0664729319419779,
+      "unpenalized_bad_log": null,
+      "structural_safe": true,
+      "structural_overflow": false,
+      "conditional_risk": 0.0,
+      "conditional_feasible": 1.0,
+      "penalized_value": 0.08317834555358236,
+      "original_policy_value": 0.08317834555358236,
+      "unpenalized_optimal_value": 0.08317834555358236,
+      "original_objective_via_entropy": 0.08317834555358236,
+      "relative_entropy_to_passive": 0.0019471774178000901,
+      "h_horizon_over_h": -0.04043503361444369,
+      "V_horizon": 0.03234802689155496,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 3.469446951953614e-18,
+      "hjb_residual": -8.673617379884035e-19,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.08874796923859245,
+          "h_xx_over_h": -0.04537087953345041,
+          "log_h_z": null,
+          "V_x": -0.07099837539087396,
+          "V_xx": 0.04259766526193965,
+          "V_z": null,
+          "risk_x": 0.0,
+          "risk_xx": 0.0,
+          "risk_z": null,
+          "u_star": 0.08874796923859245,
+          "Z": -0.07099837539087396
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.4526803238603925,
+          "controlled": 0.48379396380657713,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5473196761396075,
+          "controlled": 0.5162060361934229,
+          "overflow": false,
+          "cost": 0.1
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "zero_resource",
+    "problem": {
+      "id": "zero_resource",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        0
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "zero_resource",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.9356882427772,
+      "log_h": -0.06647293194197794,
+      "unpenalized_log_h": -0.06647293194197794,
+      "unpenalized_good_log": -0.0664729319419779,
+      "unpenalized_bad_log": null,
+      "structural_safe": true,
+      "structural_overflow": false,
+      "conditional_risk": 0.0,
+      "conditional_feasible": 1.0,
+      "penalized_value": 0.08317834555358236,
+      "original_policy_value": 0.08317834555358236,
+      "unpenalized_optimal_value": 0.08317834555358236,
+      "original_objective_via_entropy": 0.08317834555358236,
+      "relative_entropy_to_passive": 0.0019471774178000901,
+      "h_horizon_over_h": -0.04043503361444369,
+      "V_horizon": 0.03234802689155496,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 3.469446951953614e-18,
+      "hjb_residual": -8.673617379884035e-19,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.08874796923859245,
+          "h_xx_over_h": -0.04537087953345041,
+          "log_h_z": null,
+          "V_x": -0.07099837539087396,
+          "V_xx": 0.04259766526193965,
+          "V_z": null,
+          "risk_x": 0.0,
+          "risk_xx": 0.0,
+          "risk_z": null,
+          "u_star": 0.08874796923859245,
+          "Z": -0.07099837539087396
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.4526803238603925,
+          "controlled": 0.48379396380657713,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5473196761396075,
+          "controlled": 0.5162060361934229,
+          "overflow": false,
+          "cost": 0.1
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "two_independent",
+    "problem": {
+      "id": "two_independent",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": -0.1,
+          "diffusion": 0.7,
+          "coordinate": 0.9,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1,
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1,
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.9,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "two_independent",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1,
+        1
+      ],
+      "complete_event_bounds": [
+        1,
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.42664918428859866,
+      "log_h": -0.8517931858996513,
+      "unpenalized_log_h": -0.1091635412514228,
+      "unpenalized_good_log": -1.2321116151000582,
+      "unpenalized_bad_log": -0.5026792993215577,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.31635631756224775,
+      "conditional_feasible": 0.6836436824377522,
+      "penalized_value": 0.7114345487197211,
+      "original_policy_value": 0.3318069676450238,
+      "unpenalized_optimal_value": 0.11733083300113825,
+      "original_objective_via_entropy": 0.33180696764502376,
+      "relative_entropy_to_passive": 0.327803324945952,
+      "h_horizon_over_h": -0.6587012071153245,
+      "V_horizon": 0.5269609656922597,
+      "risk_horizon": 0.35117915652075354,
+      "linear_residual_ratio": 1.5959455978986625e-16,
+      "hjb_residual": -8.326672684688674e-17,
+      "risk_martingale_residual": 1.6653345369377348e-16,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.8707515600522292,
+          "h_xx_over_h": -0.44515682413512636,
+          "log_h_z": null,
+          "V_x": -0.6966012480417834,
+          "V_xx": 0.9626920827748139,
+          "V_z": null,
+          "risk_x": -0.47199643658157353,
+          "risk_xx": 1.0632833626163463,
+          "risk_z": null,
+          "u_star": 0.8707515600522292,
+          "Z": -0.6966012480417834
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.45992397216823194,
+          "h_xx_over_h": -0.43994982893448414,
+          "log_h_z": null,
+          "V_x": -0.36793917773458557,
+          "V_xx": 0.521183911287591,
+          "V_z": null,
+          "risk_x": -0.23899215466364138,
+          "risk_xx": 0.448449351972933,
+          "risk_z": null,
+          "u_star": 0.6438935610355246,
+          "Z": -0.43535150616117557
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0
+          ],
+          "passive": 0.2916760194561208,
+          "controlled": 0.6836436824377523,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            1
+          ],
+          "passive": 0.16100430440427166,
+          "controlled": 0.07430842121072902,
+          "overflow": true,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            1,
+            0
+          ],
+          "passive": 0.35265509917689114,
+          "controlled": 0.162761137031145,
+          "overflow": true,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            1,
+            1
+          ],
+          "passive": 0.19466457696271638,
+          "controlled": 0.07928675932037374,
+          "overflow": true,
+          "cost": 0.2
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 4,
+        "cavity_terms": 8,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "two_coupled",
+    "problem": {
+      "id": "two_coupled",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 1
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.8,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 2
+        }
+      ],
+      "hit_costs": [
+        0.1,
+        0.1
+      ],
+      "pair_costs": [
+        [
+          0,
+          1,
+          -0.07
+        ]
+      ],
+      "resource_weights": [
+        1,
+        2
+      ],
+      "resource_initial": 0,
+      "resource_budget": 1
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.8,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "two_coupled",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1,
+        1
+      ],
+      "complete_event_bounds": [
+        1,
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 1,
+      "h": 0.6984378998709717,
+      "log_h": -0.35890900921811597,
+      "unpenalized_log_h": 0.03283471734790294,
+      "unpenalized_good_log": -0.5071043206719255,
+      "unpenalized_bad_log": -0.841315958497083,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.13773731128450328,
+      "conditional_feasible": 0.8622626887154967,
+      "penalized_value": 0.31712720737449274,
+      "original_policy_value": 0.15184243383308882,
+      "unpenalized_optimal_value": 0.0037322261216776453,
+      "original_objective_via_entropy": 0.15184243383308896,
+      "relative_entropy_to_passive": 0.18227291842017868,
+      "h_horizon_over_h": -0.4025405062730581,
+      "V_horizon": 0.3220324050184465,
+      "risk_horizon": 0.18478232362033672,
+      "linear_residual_ratio": 2.0816681711721685e-17,
+      "hjb_residual": -5.204170427930421e-17,
+      "risk_martingale_residual": 1.951563910473908e-18,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 1,
+          "log_h_x": -0.04366715164742478,
+          "h_xx_over_h": 0.02232408351381949,
+          "log_h_z": null,
+          "V_x": 0.03493372131793983,
+          "V_xx": -0.016333810704656237,
+          "V_z": null,
+          "risk_x": -0.0072623730482774375,
+          "risk_xx": 0.003078509568016966,
+          "risk_z": null,
+          "u_star": -0.04366715164742478,
+          "Z": 0.03493372131793983
+        },
+        {
+          "kind": "active",
+          "history_count": 2,
+          "log_h_x": 0.7065018877113642,
+          "h_xx_over_h": -0.56227120163436,
+          "log_h_z": null,
+          "V_x": -0.5652015101690914,
+          "V_xx": 0.8491328951792649,
+          "V_z": null,
+          "risk_x": -0.3035047998527184,
+          "risk_xx": 0.6703984422726302,
+          "risk_z": null,
+          "u_star": 0.7065018877113642,
+          "Z": -0.5652015101690914
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0
+          ],
+          "passive": 0.2651794333288083,
+          "controlled": 0.379675033926133,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            1
+          ],
+          "passive": 0.18750089053158425,
+          "controlled": 0.05769627446618935,
+          "overflow": true,
+          "cost": 0.03
+        },
+        {
+          "counts": [
+            1,
+            0
+          ],
+          "passive": 0.32061901946762944,
+          "controlled": 0.4825876547893636,
+          "overflow": false,
+          "cost": -0.04000000000000001
+        },
+        {
+          "counts": [
+            1,
+            1
+          ],
+          "passive": 0.22670065667197814,
+          "controlled": 0.08004103681831394,
+          "overflow": true,
+          "cost": -0.08000000000000002
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 4,
+        "cavity_terms": 8,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "two_phases",
+    "problem": {
+      "id": "two_phases",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.5,
+          "refractory": 1.0,
+          "reset": 0.7,
+          "kind": "refractory",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1,
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1,
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        },
+        {
+          "kind": "refractory",
+          "coordinate": 0.5,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "two_phases",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1,
+        1
+      ],
+      "complete_event_bounds": [
+        1,
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.4907824528079256,
+      "log_h": -0.7117543190095972,
+      "unpenalized_log_h": -0.0884741904048595,
+      "unpenalized_good_log": -0.9973756510440308,
+      "unpenalized_bad_log": -0.6042565044674106,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.24845285109836962,
+      "conditional_feasible": 0.7515471489016304,
+      "penalized_value": 0.5994034552076778,
+      "original_policy_value": 0.3012600338896342,
+      "unpenalized_optimal_value": 0.1007793523238876,
+      "original_objective_via_entropy": 0.3012600338896342,
+      "relative_entropy_to_passive": 0.3035322615106098,
+      "h_horizon_over_h": -1.1677420184070666,
+      "V_horizon": 0.9341936147256533,
+      "risk_horizon": 0.5421165784828157,
+      "linear_residual_ratio": -5.551115123125783e-17,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 5.551115123125783e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.9484247046560061,
+          "h_xx_over_h": -0.48486588922176466,
+          "log_h_z": null,
+          "V_x": -0.758739763724805,
+          "V_xx": 1.1075002476988778,
+          "V_z": null,
+          "risk_x": -0.46050283731910446,
+          "risk_xx": 1.1089287247825876,
+          "risk_z": null,
+          "u_star": 0.9484247046560061,
+          "Z": -0.758739763724805
+        },
+        {
+          "kind": "refractory",
+          "history_count": 0,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": -0.735624132864983,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": 0.5884993062919864,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": 0.33230391610532556,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0
+          ],
+          "passive": 0.3688461531387454,
+          "controlled": 0.7515471489016303,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            1
+          ],
+          "passive": 0.08383417072164703,
+          "controlled": 0.033635935640540356,
+          "overflow": true,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            1,
+            0
+          ],
+          "passive": 0.44595876259799055,
+          "controlled": 0.17892751974473547,
+          "overflow": true,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            1,
+            1
+          ],
+          "passive": 0.101360913541617,
+          "controlled": 0.035889395713093776,
+          "overflow": true,
+          "cost": 0.2
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 4,
+        "cavity_terms": 8,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "four_chain",
+    "problem": {
+      "id": "four_chain",
+      "origin_time": 0.0,
+      "duration": 1.25,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.0,
+          "diffusion": 0.5,
+          "coordinate": 0.4,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.1,
+          "diffusion": 0.5,
+          "coordinate": 0.55,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.7,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.30000000000000004,
+          "diffusion": 0.5,
+          "coordinate": 0.85,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "pair_costs": [
+        [
+          0,
+          1,
+          0.03
+        ],
+        [
+          1,
+          2,
+          -0.04
+        ],
+        [
+          2,
+          3,
+          0.05
+        ]
+      ],
+      "resource_weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 2
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.4,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.55,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.7,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.85,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "four_chain",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 1.25,
+        "elapsed": 0.0,
+        "remaining": 1.25,
+        "absolute_endpoint_exact": "5/4"
+      },
+      "root_event_bounds": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "complete_event_bounds": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "resource_used": 0,
+      "resource_budget": 2,
+      "h": 0.3977885672952035,
+      "log_h": -0.9218346528063242,
+      "unpenalized_log_h": -0.3667403087078256,
+      "unpenalized_good_log": -1.1615462062047262,
+      "unpenalized_bad_log": -0.9676162796921548,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.21314520607276688,
+      "conditional_feasible": 0.7868547939272331,
+      "penalized_value": 0.7674677222450594,
+      "original_policy_value": 0.5116934749577392,
+      "unpenalized_optimal_value": 0.32339224696626045,
+      "original_objective_via_entropy": 0.5116934749577391,
+      "relative_entropy_to_passive": 0.3404936583955172,
+      "h_horizon_over_h": -0.9360554164385281,
+      "V_horizon": 0.7488443331508225,
+      "risk_horizon": 0.3431853227576226,
+      "linear_residual_ratio": -1.3877787807814457e-16,
+      "hjb_residual": 1.3183898417423734e-16,
+      "risk_martingale_residual": -5.898059818321144e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.6225204214983028,
+          "h_xx_over_h": -0.4772392582085258,
+          "log_h_z": null,
+          "V_x": -0.49801633719864224,
+          "V_xx": 0.6918167467127603,
+          "V_z": null,
+          "risk_x": -0.23537056167895953,
+          "risk_xx": 0.4644028468222126,
+          "risk_z": null,
+          "u_star": 0.6225204214983028,
+          "Z": -0.49801633719864224
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.5091040678014681,
+          "h_xx_over_h": -0.36075792356133796,
+          "log_h_z": null,
+          "V_x": -0.4072832542411745,
+          "V_xx": 0.49595590033067194,
+          "V_z": null,
+          "risk_x": -0.20207135409608612,
+          "risk_xx": 0.34112314745233985,
+          "risk_z": null,
+          "u_star": 0.5091040678014681,
+          "Z": -0.4072832542411745
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.43696694731668256,
+          "h_xx_over_h": -0.28391270438586935,
+          "log_h_z": null,
+          "V_x": -0.3495735578533461,
+          "V_xx": 0.3798822539465039,
+          "V_z": null,
+          "risk_x": -0.17251646250738648,
+          "risk_xx": 0.25554224830916783,
+          "risk_z": null,
+          "u_star": 0.43696694731668256,
+          "Z": -0.3495735578533461
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.39893313929552865,
+          "h_xx_over_h": -0.23423347065703887,
+          "log_h_z": null,
+          "V_x": -0.3191465114364229,
+          "V_xx": 0.31470489622817965,
+          "V_z": null,
+          "risk_x": -0.14636615711357462,
+          "risk_xx": 0.19440711713883407,
+          "risk_z": null,
+          "u_star": 0.39893313929552865,
+          "Z": -0.3191465114364229
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.01655152119773038,
+          "controlled": 0.04160884087311465,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.019639604645287672,
+          "controlled": 0.043570609344813584,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "passive": 0.0016815092403280848,
+          "controlled": 0.0032921024402832455,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.022755304681164584,
+          "controlled": 0.05048281310607347,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.02700085280272715,
+          "controlled": 0.04966016504617908,
+          "overflow": false,
+          "cost": 0.25
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "passive": 0.0023117666727277006,
+          "controlled": 0.0007865072632879,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "passive": 0.002627854416751882,
+          "controlled": 0.00514488159244966,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "passive": 0.0031181437158451022,
+          "controlled": 0.0010608521653242833,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "passive": 0.00026697011297131893,
+          "controlled": 7.073718352364932e-05,
+          "overflow": true,
+          "cost": 0.6000000000000001
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.027453914135663598,
+          "controlled": 0.060906713215230966,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.03257610059817602,
+          "controlled": 0.06377833537997274,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "passive": 0.002789109819623249,
+          "controlled": 0.001075254240773011,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0377440945387679,
+          "controlled": 0.07768511587976099,
+          "overflow": false,
+          "cost": 0.16
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.04478616107729183,
+          "controlled": 0.017051426057733757,
+          "overflow": true,
+          "cost": 0.31
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "passive": 0.003834514240507266,
+          "controlled": 0.001210311076770074,
+          "overflow": true,
+          "cost": 0.46
+        },
+        {
+          "counts": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "passive": 0.00435880718495067,
+          "controlled": 0.0018571314968443592,
+          "overflow": true,
+          "cost": 0.22000000000000003
+        },
+        {
+          "counts": [
+            0,
+            1,
+            2,
+            1
+          ],
+          "passive": 0.00517204725866581,
+          "controlled": 0.0017161840508949533,
+          "overflow": true,
+          "cost": 0.42000000000000004
+        },
+        {
+          "counts": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "passive": 0.0004428218089892569,
+          "controlled": 0.00011443444255157558,
+          "overflow": true,
+          "cost": 0.62
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "passive": 0.004204417356637315,
+          "controlled": 0.008231517441470796,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "passive": 0.0049888523031626315,
+          "controlled": 0.0019232962997098573,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "passive": 0.00042713697133474744,
+          "controlled": 0.0001453201719432976,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            0
+          ],
+          "passive": 0.005780302415356107,
+          "controlled": 0.0024627796599736127,
+          "overflow": true,
+          "cost": 0.22000000000000003
+        },
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            1
+          ],
+          "passive": 0.006858756534315536,
+          "controlled": 0.002422647171616285,
+          "overflow": true,
+          "cost": 0.37
+        },
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "passive": 0.000587234962103957,
+          "controlled": 0.00017195961774604687,
+          "overflow": true,
+          "cost": 0.52
+        },
+        {
+          "counts": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "passive": 0.0006675275697331479,
+          "controlled": 0.000277387472154928,
+          "overflow": true,
+          "cost": 0.24000000000000002
+        },
+        {
+          "counts": [
+            0,
+            2,
+            2,
+            1
+          ],
+          "passive": 0.0007920708557704304,
+          "controlled": 0.00025633508259337415,
+          "overflow": true,
+          "cost": 0.44000000000000006
+        },
+        {
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "passive": 6.781574716129139e-05,
+          "controlled": 1.7092317264974016e-05,
+          "overflow": true,
+          "cost": 0.64
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.035575504479680845,
+          "controlled": 0.07892452195063702,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.04221296850548092,
+          "controlled": 0.08264564552816774,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            2
+          ],
+          "passive": 0.0036142019091344535,
+          "controlled": 0.0013933427441489832,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.048909791066955206,
+          "controlled": 0.09575685857893386,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.05803508622339441,
+          "controlled": 0.021018067297559947,
+          "overflow": true,
+          "cost": 0.35000000000000003
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            2
+          ],
+          "passive": 0.004968864471072219,
+          "controlled": 0.0014918634709146772,
+          "overflow": true,
+          "cost": 0.5
+        },
+        {
+          "counts": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "passive": 0.005648257067025661,
+          "controlled": 0.0021775092259062965,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "passive": 0.006702074957711275,
+          "controlled": 0.00201224663440738,
+          "overflow": true,
+          "cost": 0.5
+        },
+        {
+          "counts": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "passive": 0.0005738201544432308,
+          "controlled": 0.00013417577314310292,
+          "overflow": true,
+          "cost": 0.7000000000000001
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.05900888707752138,
+          "controlled": 0.11127701397325247,
+          "overflow": false,
+          "cost": 0.23
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.07001841093130821,
+          "controlled": 0.02599990472464795,
+          "overflow": true,
+          "cost": 0.33
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            2
+          ],
+          "passive": 0.005994856164395014,
+          "controlled": 0.001964497423337829,
+          "overflow": true,
+          "cost": 0.43000000000000005
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0811263924508377,
+          "controlled": 0.03166914908273488,
+          "overflow": true,
+          "cost": 0.29000000000000004
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.09626246766075991,
+          "controlled": 0.03115308108952149,
+          "overflow": true,
+          "cost": 0.44
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "passive": 0.008241827256293034,
+          "controlled": 0.0022112472581765634,
+          "overflow": true,
+          "cost": 0.5900000000000001
+        },
+        {
+          "counts": [
+            1,
+            1,
+            2,
+            0
+          ],
+          "passive": 0.009368731893690899,
+          "controlled": 0.0033929929332131245,
+          "overflow": true,
+          "cost": 0.35000000000000003
+        },
+        {
+          "counts": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "passive": 0.011116693639314385,
+          "controlled": 0.0031354809105731607,
+          "overflow": true,
+          "cost": 0.55
+        },
+        {
+          "counts": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "passive": 0.0009517922287141733,
+          "controlled": 0.00020907257001102884,
+          "overflow": true,
+          "cost": 0.75
+        },
+        {
+          "counts": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "passive": 0.009036889523242674,
+          "controlled": 0.0032321569111238404,
+          "overflow": true,
+          "cost": 0.36
+        },
+        {
+          "counts": [
+            1,
+            2,
+            0,
+            1
+          ],
+          "passive": 0.01072293811181327,
+          "controlled": 0.003384546244514851,
+          "overflow": true,
+          "cost": 0.46
+        },
+        {
+          "counts": [
+            1,
+            2,
+            0,
+            2
+          ],
+          "passive": 0.000918079556291195,
+          "controlled": 0.00025572910543068074,
+          "overflow": true,
+          "cost": 0.56
+        },
+        {
+          "counts": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "passive": 0.012424064955407788,
+          "controlled": 0.004333909263221014,
+          "overflow": true,
+          "cost": 0.38
+        },
+        {
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "passive": 0.014742072399063928,
+          "controlled": 0.004263285583045828,
+          "overflow": true,
+          "cost": 0.53
+        },
+        {
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "passive": 0.0012621909355267735,
+          "controlled": 0.00030260822450414525,
+          "overflow": true,
+          "cost": 0.68
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            0
+          ],
+          "passive": 0.001434770240369716,
+          "controlled": 0.0004881362935596862,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "passive": 0.00170246105726823,
+          "controlled": 0.0004510890710181726,
+          "overflow": true,
+          "cost": 0.6000000000000001
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "passive": 0.0001457617936205313,
+          "controlled": 3.0078432646052074e-05,
+          "overflow": true,
+          "cost": 0.8
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.007094430184726365,
+          "controlled": 0.013889659576892838,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.008418066372698528,
+          "controlled": 0.0032453227559090694,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "passive": 0.00072074039406817,
+          "controlled": 0.0002452096751661968,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.009753539778255304,
+          "controlled": 0.0037601728463076143,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.01157329666854355,
+          "controlled": 0.003698898549045634,
+          "overflow": true,
+          "cost": 0.45
+        },
+        {
+          "counts": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "passive": 0.0009908857963637063,
+          "controlled": 0.00026254800452471267,
+          "overflow": true,
+          "cost": 0.6000000000000001
+        },
+        {
+          "counts": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "passive": 0.001126369562806558,
+          "controlled": 0.00038321248106258296,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "passive": 0.0013365208329636624,
+          "controlled": 0.00035412847675083396,
+          "overflow": true,
+          "cost": 0.6000000000000001
+        },
+        {
+          "counts": [
+            2,
+            0,
+            2,
+            2
+          ],
+          "passive": 0.00011443061971507769,
+          "controlled": 2.3613140331590667e-05,
+          "overflow": true,
+          "cost": 0.8
+        },
+        {
+          "counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.011767491024308107,
+          "controlled": 0.004208790794994412,
+          "overflow": true,
+          "cost": 0.36
+        },
+        {
+          "counts": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.013962998846056106,
+          "controlled": 0.004407226341679679,
+          "overflow": true,
+          "cost": 0.46
+        },
+        {
+          "counts": [
+            2,
+            1,
+            0,
+            2
+          ],
+          "passive": 0.0011954879951194567,
+          "controlled": 0.0003330006353480423,
+          "overflow": true,
+          "cost": 0.56
+        },
+        {
+          "counts": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0161781409933317,
+          "controlled": 0.005368216135180466,
+          "overflow": true,
+          "cost": 0.42000000000000004
+        },
+        {
+          "counts": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.019196561404176252,
+          "controlled": 0.0052807377971682634,
+          "overflow": true,
+          "cost": 0.5700000000000001
+        },
+        {
+          "counts": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "passive": 0.001643576638463184,
+          "controlled": 0.00037482703369155025,
+          "overflow": true,
+          "cost": 0.7200000000000001
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            0
+          ],
+          "passive": 0.001868302791803603,
+          "controlled": 0.0005751439472858436,
+          "overflow": true,
+          "cost": 0.48000000000000004
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "passive": 0.0022168795091620608,
+          "controlled": 0.0005314932577353486,
+          "overflow": true,
+          "cost": 0.68
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "passive": 0.00018980541852426847,
+          "controlled": 3.543975055423023e-05,
+          "overflow": true,
+          "cost": 0.88
+        },
+        {
+          "counts": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "passive": 0.0018021271306594676,
+          "controlled": 0.0005277156717775986,
+          "overflow": true,
+          "cost": 0.52
+        },
+        {
+          "counts": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "passive": 0.0021383571904890456,
+          "controlled": 0.0005525963448555079,
+          "overflow": true,
+          "cost": 0.62
+        },
+        {
+          "counts": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "passive": 0.0001830824723751289,
+          "controlled": 4.175300283256121e-05,
+          "overflow": true,
+          "cost": 0.72
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "passive": 0.0024775941402879796,
+          "controlled": 0.0007075992599222562,
+          "overflow": true,
+          "cost": 0.54
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "passive": 0.0029398487791810735,
+          "controlled": 0.0006960685007877635,
+          "overflow": true,
+          "cost": 0.6900000000000001
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "passive": 0.0002517048065194291,
+          "controlled": 4.940697709632723e-05,
+          "overflow": true,
+          "cost": 0.8400000000000001
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "passive": 0.0002861203923963957,
+          "controlled": 7.969822603238307e-05,
+          "overflow": true,
+          "cost": 0.56
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "passive": 0.00033950301730516024,
+          "controlled": 7.364950981328366e-05,
+          "overflow": true,
+          "cost": 0.76
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passive": 2.9067665618964942e-05,
+          "controlled": 4.9109188465449656e-06,
+          "overflow": true,
+          "cost": 0.9600000000000001
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 81,
+        "joint_rows": 81,
+        "cavity_terms": 324,
+        "tail_derivative_rows": 8,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "four_cycle_zero_weight",
+    "problem": {
+      "id": "four_cycle_zero_weight",
+      "origin_time": 0.0,
+      "duration": 1.25,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.0,
+          "diffusion": 0.5,
+          "coordinate": 0.4,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.1,
+          "diffusion": 0.5,
+          "coordinate": 0.55,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.7,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.30000000000000004,
+          "diffusion": 0.5,
+          "coordinate": 0.85,
+          "refractory": 0.75,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "pair_costs": [
+        [
+          0,
+          1,
+          0.03
+        ],
+        [
+          0,
+          3,
+          -0.04
+        ],
+        [
+          1,
+          2,
+          0.05
+        ],
+        [
+          2,
+          3,
+          0.02
+        ]
+      ],
+      "resource_weights": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 2
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.4,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.55,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.7,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.85,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "four_cycle_zero_weight",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 1.25,
+        "elapsed": 0.0,
+        "remaining": 1.25,
+        "absolute_endpoint_exact": "5/4"
+      },
+      "root_event_bounds": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "complete_event_bounds": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "resource_used": 0,
+      "resource_budget": 2,
+      "h": 0.4090427849003097,
+      "log_h": -0.8939355198522145,
+      "unpenalized_log_h": -0.37890944907072344,
+      "unpenalized_good_log": -1.1089781050696355,
+      "unpenalized_bad_log": -1.036449949393491,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.19349290583394071,
+      "conditional_feasible": 0.8065070941660593,
+      "penalized_value": 0.7451484158817717,
+      "original_policy_value": 0.5129569288810428,
+      "unpenalized_optimal_value": 0.3331275592565788,
+      "original_objective_via_entropy": 0.5129569288810427,
+      "relative_entropy_to_passive": 0.3162152761693309,
+      "h_horizon_over_h": -0.7335600496121021,
+      "V_horizon": 0.5868480396896817,
+      "risk_horizon": 0.22607796244655629,
+      "linear_residual_ratio": -1.214306433183765e-16,
+      "hjb_residual": 3.8163916471489756e-17,
+      "risk_martingale_residual": 1.6154612370034016e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.4501113668075508,
+          "h_xx_over_h": -0.3722947785225086,
+          "log_h_z": null,
+          "V_x": -0.3600890934460407,
+          "V_xx": 0.4599160168414962,
+          "V_z": null,
+          "risk_x": -0.1575915401083034,
+          "risk_xx": 0.268231400702167,
+          "risk_z": null,
+          "u_star": 0.4501113668075508,
+          "Z": -0.3600890934460407
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.14531447354272978,
+          "h_xx_over_h": -0.12191881422820425,
+          "log_h_z": null,
+          "V_x": -0.11625157883418383,
+          "V_xx": 0.11442808835936398,
+          "V_z": null,
+          "risk_x": 0.008941640142275196,
+          "risk_xx": -0.00933714630959119,
+          "risk_z": null,
+          "u_star": 0.14531447354272978,
+          "Z": -0.11625157883418383
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.7280850104729474,
+          "h_xx_over_h": -0.30069277671257905,
+          "log_h_z": null,
+          "V_x": -0.5824680083783579,
+          "V_xx": 0.6646404473503769,
+          "V_z": null,
+          "risk_x": -0.28581545565731686,
+          "risk_xx": 0.5101362176256298,
+          "risk_z": null,
+          "u_star": 0.7280850104729474,
+          "Z": -0.5824680083783579
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.24633847865834013,
+          "h_xx_over_h": -0.20411374366818305,
+          "log_h_z": null,
+          "V_x": -0.19707078292667213,
+          "V_xx": 0.21183711178871084,
+          "V_z": null,
+          "risk_x": -0.08688021963596501,
+          "risk_xx": 0.11672803474242827,
+          "risk_z": null,
+          "u_star": 0.24633847865834013,
+          "Z": -0.19707078292667213
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.01655152119773038,
+          "controlled": 0.04046403410284881,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.019639604645287672,
+          "controlled": 0.04237182736685225,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "passive": 0.0016815092403280848,
+          "controlled": 0.003201525027335408,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.022755304681164584,
+          "controlled": 0.04909385188982289,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.02700085280272715,
+          "controlled": 0.01118757704905839,
+          "overflow": true,
+          "cost": 0.22
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "passive": 0.0023117666727277006,
+          "controlled": 0.0008244387274581666,
+          "overflow": true,
+          "cost": 0.34
+        },
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "passive": 0.002627854416751882,
+          "controlled": 0.0011163933008228898,
+          "overflow": true,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "passive": 0.0031181437158451022,
+          "controlled": 0.0011120146628334994,
+          "overflow": true,
+          "cost": 0.34
+        },
+        {
+          "counts": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "passive": 0.00026697011297131893,
+          "controlled": 7.992368449361702e-05,
+          "overflow": true,
+          "cost": 0.48000000000000004
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.027453914135663598,
+          "controlled": 0.05923095354059677,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.03257610059817602,
+          "controlled": 0.06202356719592424,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "passive": 0.002789109819623249,
+          "controlled": 0.00468636863223212,
+          "overflow": false,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0377440945387679,
+          "controlled": 0.0675092447156407,
+          "overflow": false,
+          "cost": 0.25
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.04478616107729183,
+          "controlled": 0.01538410305377839,
+          "overflow": true,
+          "cost": 0.37
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "passive": 0.003834514240507266,
+          "controlled": 0.0011336905470349223,
+          "overflow": true,
+          "cost": 0.49000000000000005
+        },
+        {
+          "counts": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "passive": 0.00435880718495067,
+          "controlled": 0.0014421484175374214,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            0,
+            1,
+            2,
+            1
+          ],
+          "passive": 0.00517204725866581,
+          "controlled": 0.0014364921261186946,
+          "overflow": true,
+          "cost": 0.54
+        },
+        {
+          "counts": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "passive": 0.0004428218089892569,
+          "controlled": 0.00010324481079496878,
+          "overflow": true,
+          "cost": 0.68
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "passive": 0.004204417356637315,
+          "controlled": 0.008005039205143717,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "passive": 0.0049888523031626315,
+          "controlled": 0.008382459801291875,
+          "overflow": false,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "passive": 0.00042713697133474744,
+          "controlled": 0.0006333608086363398,
+          "overflow": false,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            0
+          ],
+          "passive": 0.005780302415356107,
+          "controlled": 0.008571060942143056,
+          "overflow": false,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            1
+          ],
+          "passive": 0.006858756534315536,
+          "controlled": 0.001953185602498594,
+          "overflow": true,
+          "cost": 0.52
+        },
+        {
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "passive": 0.000587234962103957,
+          "controlled": 0.00014393481676616327,
+          "overflow": true,
+          "cost": 0.64
+        },
+        {
+          "counts": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "passive": 0.0006675275697331479,
+          "controlled": 0.00017200373853480075,
+          "overflow": true,
+          "cost": 0.6000000000000001
+        },
+        {
+          "counts": [
+            0,
+            2,
+            2,
+            1
+          ],
+          "passive": 0.0007920708557704304,
+          "controlled": 0.0001713291177687047,
+          "overflow": true,
+          "cost": 0.74
+        },
+        {
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "passive": 6.781574716129139e-05,
+          "controlled": 1.2313915284376049e-05,
+          "overflow": true,
+          "cost": 0.88
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.035575504479680845,
+          "controlled": 0.07675302846095738,
+          "overflow": false,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.04221296850548092,
+          "controlled": 0.08449251953575615,
+          "overflow": false,
+          "cost": 0.16
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            2
+          ],
+          "passive": 0.0036142019091344535,
+          "controlled": 0.0014975142683349499,
+          "overflow": true,
+          "cost": 0.22000000000000003
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.048909791066955206,
+          "controlled": 0.02077838206854954,
+          "overflow": true,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.05803508622339441,
+          "controlled": 0.022308846021468296,
+          "overflow": true,
+          "cost": 0.28
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            2
+          ],
+          "passive": 0.004968864471072219,
+          "controlled": 0.0017282802815683587,
+          "overflow": true,
+          "cost": 0.36000000000000004
+        },
+        {
+          "counts": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "passive": 0.005648257067025661,
+          "controlled": 0.0021175982249789773,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "passive": 0.006702074957711275,
+          "controlled": 0.0022174384835951123,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "passive": 0.0005738201544432308,
+          "controlled": 0.00016754492885903157,
+          "overflow": true,
+          "cost": 0.5
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.05900888707752138,
+          "controlled": 0.10821538869606628,
+          "overflow": false,
+          "cost": 0.23
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.07001841093130821,
+          "controlled": 0.11912742763137833,
+          "overflow": false,
+          "cost": 0.29000000000000004
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            2
+          ],
+          "passive": 0.005994856164395014,
+          "controlled": 0.002111370611365587,
+          "overflow": true,
+          "cost": 0.35000000000000003
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0811263924508377,
+          "controlled": 0.027520848893004633,
+          "overflow": true,
+          "cost": 0.38
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.09626246766075991,
+          "controlled": 0.02954793969562399,
+          "overflow": true,
+          "cost": 0.46
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "passive": 0.008241827256293034,
+          "controlled": 0.0022890974050282517,
+          "overflow": true,
+          "cost": 0.54
+        },
+        {
+          "counts": [
+            1,
+            1,
+            2,
+            0
+          ],
+          "passive": 0.009368731893690899,
+          "controlled": 0.0026348157885768956,
+          "overflow": true,
+          "cost": 0.53
+        },
+        {
+          "counts": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "passive": 0.011116693639314385,
+          "controlled": 0.002759041756767819,
+          "overflow": true,
+          "cost": 0.63
+        },
+        {
+          "counts": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "passive": 0.0009517922287141733,
+          "controlled": 0.00020846731860957798,
+          "overflow": true,
+          "cost": 0.73
+        },
+        {
+          "counts": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "passive": 0.009036889523242674,
+          "controlled": 0.014086974213515902,
+          "overflow": false,
+          "cost": 0.36
+        },
+        {
+          "counts": [
+            1,
+            2,
+            0,
+            1
+          ],
+          "passive": 0.01072293811181327,
+          "controlled": 0.015507452511018986,
+          "overflow": false,
+          "cost": 0.42000000000000004
+        },
+        {
+          "counts": [
+            1,
+            2,
+            0,
+            2
+          ],
+          "passive": 0.000918079556291195,
+          "controlled": 0.00027484837152891463,
+          "overflow": true,
+          "cost": 0.48000000000000004
+        },
+        {
+          "counts": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "passive": 0.012424064955407788,
+          "controlled": 0.003365480794615355,
+          "overflow": true,
+          "cost": 0.56
+        },
+        {
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "passive": 0.014742072399063928,
+          "controlled": 0.003613370501494671,
+          "overflow": true,
+          "cost": 0.64
+        },
+        {
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "passive": 0.0012621909355267735,
+          "controlled": 0.0002799300771417934,
+          "overflow": true,
+          "cost": 0.7200000000000001
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            0
+          ],
+          "passive": 0.001434770240369716,
+          "controlled": 0.0003026858666489902,
+          "overflow": true,
+          "cost": 0.76
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "passive": 0.00170246105726823,
+          "controlled": 0.0003169568623691459,
+          "overflow": true,
+          "cost": 0.8600000000000001
+        },
+        {
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "passive": 0.0001457617936205313,
+          "controlled": 2.394858542858991e-05,
+          "overflow": true,
+          "cost": 0.9600000000000001
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.007094430184726365,
+          "controlled": 0.013507505784894534,
+          "overflow": false,
+          "cost": 0.2
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.008418066372698528,
+          "controlled": 0.0034879552448484176,
+          "overflow": true,
+          "cost": 0.22000000000000003
+        },
+        {
+          "counts": [
+            2,
+            0,
+            0,
+            2
+          ],
+          "passive": 0.00072074039406817,
+          "controlled": 0.00029125947268546107,
+          "overflow": true,
+          "cost": 0.24000000000000002
+        },
+        {
+          "counts": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.009753539778255304,
+          "controlled": 0.003656717156567308,
+          "overflow": true,
+          "cost": 0.30000000000000004
+        },
+        {
+          "counts": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.01157329666854355,
+          "controlled": 0.004127351644295358,
+          "overflow": true,
+          "cost": 0.34
+        },
+        {
+          "counts": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "passive": 0.0009908857963637063,
+          "controlled": 0.00033614237547263854,
+          "overflow": true,
+          "cost": 0.38
+        },
+        {
+          "counts": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "passive": 0.001126369562806558,
+          "controlled": 0.0003726689467183161,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            2,
+            0,
+            2,
+            1
+          ],
+          "passive": 0.0013365208329636624,
+          "controlled": 0.00041024750283285736,
+          "overflow": true,
+          "cost": 0.46
+        },
+        {
+          "counts": [
+            2,
+            0,
+            2,
+            2
+          ],
+          "passive": 0.00011443061971507769,
+          "controlled": 3.258669961446385e-05,
+          "overflow": true,
+          "cost": 0.52
+        },
+        {
+          "counts": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.011767491024308107,
+          "controlled": 0.018343517666212002,
+          "overflow": false,
+          "cost": 0.36
+        },
+        {
+          "counts": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.013962998846056106,
+          "controlled": 0.004736727096158954,
+          "overflow": true,
+          "cost": 0.38
+        },
+        {
+          "counts": [
+            2,
+            1,
+            0,
+            2
+          ],
+          "passive": 0.0011954879951194567,
+          "controlled": 0.00039553736772277547,
+          "overflow": true,
+          "cost": 0.4
+        },
+        {
+          "counts": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0161781409933317,
+          "controlled": 0.004665040563462232,
+          "overflow": true,
+          "cost": 0.51
+        },
+        {
+          "counts": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.019196561404176252,
+          "controlled": 0.0052654504069943025,
+          "overflow": true,
+          "cost": 0.55
+        },
+        {
+          "counts": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "passive": 0.001643576638463184,
+          "controlled": 0.0004288321326308048,
+          "overflow": true,
+          "cost": 0.5900000000000001
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            0
+          ],
+          "passive": 0.001868302791803603,
+          "controlled": 0.0004466258500509502,
+          "overflow": true,
+          "cost": 0.66
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "passive": 0.0022168795091620608,
+          "controlled": 0.0004916619463399983,
+          "overflow": true,
+          "cost": 0.7200000000000001
+        },
+        {
+          "counts": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "passive": 0.00018980541852426847,
+          "controlled": 3.905359580889807e-05,
+          "overflow": true,
+          "cost": 0.78
+        },
+        {
+          "counts": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "passive": 0.0018021271306594676,
+          "controlled": 0.0022999864377916093,
+          "overflow": false,
+          "cost": 0.52
+        },
+        {
+          "counts": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "passive": 0.0021383571904890456,
+          "controlled": 0.0005939105180874153,
+          "overflow": true,
+          "cost": 0.54
+        },
+        {
+          "counts": [
+            2,
+            2,
+            0,
+            2
+          ],
+          "passive": 0.0001830824723751289,
+          "controlled": 4.95941180942553e-05,
+          "overflow": true,
+          "cost": 0.56
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            0
+          ],
+          "passive": 0.0024775941402879796,
+          "controlled": 0.0005494835205161857,
+          "overflow": true,
+          "cost": 0.72
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "passive": 0.0029398487791810735,
+          "controlled": 0.0006202043020589134,
+          "overflow": true,
+          "cost": 0.76
+        },
+        {
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "passive": 0.0002517048065194291,
+          "controlled": 5.0511069891653295e-05,
+          "overflow": true,
+          "cost": 0.8
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "passive": 0.0002861203923963957,
+          "controlled": 4.941965376325641e-05,
+          "overflow": true,
+          "cost": 0.92
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "passive": 0.00033950301730516024,
+          "controlled": 5.440294858418884e-05,
+          "overflow": true,
+          "cost": 0.9800000000000001
+        },
+        {
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passive": 2.9067665618964942e-05,
+          "controlled": 4.321324399081988e-06,
+          "overflow": true,
+          "cost": 1.04
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 81,
+        "joint_rows": 81,
+        "cavity_terms": 324,
+        "tail_derivative_rows": 8,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "four_complete_graph",
+    "problem": {
+      "id": "four_complete_graph",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 1.3,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.5,
+          "refractory": 1.25,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.25,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 1
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.7,
+          "refractory": 1.25,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 2
+        },
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.8,
+          "refractory": 1.25,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 3
+        }
+      ],
+      "hit_costs": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "pair_costs": [
+        [
+          0,
+          1,
+          -0.015
+        ],
+        [
+          0,
+          2,
+          0.015
+        ],
+        [
+          0,
+          3,
+          -0.015
+        ],
+        [
+          1,
+          2,
+          -0.015
+        ],
+        [
+          1,
+          3,
+          0.015
+        ],
+        [
+          2,
+          3,
+          -0.015
+        ]
+      ],
+      "resource_weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 2
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.5,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.6,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.7,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 0.8,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "four_complete_graph",
+      "dual": 1.2,
+      "temperature": 1.3,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "complete_event_bounds": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 2,
+      "h": 0.7228236696831463,
+      "log_h": -0.3245899735905762,
+      "unpenalized_log_h": -0.11582465124561736,
+      "unpenalized_good_log": -0.4906844519438751,
+      "unpenalized_bad_log": -1.2786095856651234,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.15303378956365898,
+      "conditional_feasible": 0.846966210436341,
+      "penalized_value": 0.4519669656677491,
+      "original_policy_value": 0.2683264181913583,
+      "unpenalized_optimal_value": 0.18057204661930257,
+      "original_objective_via_entropy": 0.2683264181913585,
+      "relative_entropy_to_passive": 0.08368981361451715,
+      "h_horizon_over_h": -0.4475710988474948,
+      "V_horizon": 0.5818424285017433,
+      "risk_horizon": 0.3057401931099603,
+      "linear_residual_ratio": 1.3877787807814457e-17,
+      "hjb_residual": 2.7755575615628914e-17,
+      "risk_martingale_residual": 2.7538735181131813e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.2304529911892928,
+          "h_xx_over_h": -0.08447352469583784,
+          "log_h_z": null,
+          "V_x": -0.2995888885460806,
+          "V_xx": 0.17885673759710913,
+          "V_z": null,
+          "risk_x": -0.15786392193982884,
+          "risk_xx": 0.13062611845742705,
+          "risk_z": null,
+          "u_star": 0.2304529911892928,
+          "Z": -0.2995888885460806
+        },
+        {
+          "kind": "active",
+          "history_count": 1,
+          "log_h_x": 0.25504537486854817,
+          "h_xx_over_h": -0.13038758044834928,
+          "log_h_z": null,
+          "V_x": -0.33155898732911265,
+          "V_xx": 0.2540664407972438,
+          "V_z": null,
+          "risk_x": -0.16072595252086985,
+          "risk_xx": 0.16415321254324883,
+          "risk_z": null,
+          "u_star": 0.25504537486854817,
+          "Z": -0.33155898732911265
+        },
+        {
+          "kind": "active",
+          "history_count": 2,
+          "log_h_x": 0.2115322440050415,
+          "h_xx_over_h": -0.13839129675563647,
+          "log_h_z": null,
+          "V_x": -0.27499191720655397,
+          "V_xx": 0.23807834311227832,
+          "V_z": null,
+          "risk_x": -0.15715369248641897,
+          "risk_xx": 0.16930122032003136,
+          "risk_z": null,
+          "u_star": 0.2115322440050415,
+          "Z": -0.27499191720655397
+        },
+        {
+          "kind": "active",
+          "history_count": 3,
+          "log_h_x": 0.21999166318859933,
+          "h_xx_over_h": -0.1750808864945733,
+          "log_h_z": null,
+          "V_x": -0.28598916214517917,
+          "V_xx": 0.29052038387717727,
+          "V_z": null,
+          "risk_x": -0.14912693800295876,
+          "risk_xx": 0.1842963932522244,
+          "risk_z": null,
+          "u_star": 0.21999166318859933,
+          "Z": -0.28598916214517917
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.052589945340845365,
+          "controlled": 0.07275625791819802,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.03718486558566989,
+          "controlled": 0.04818786363798726,
+          "overflow": false,
+          "cost": 0.085
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.04827051354761336,
+          "controlled": 0.0647569889043122,
+          "overflow": false,
+          "cost": 0.04000000000000001
+        },
+        {
+          "counts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.034130717314611446,
+          "controlled": 0.04338754285012388,
+          "overflow": false,
+          "cost": 0.11000000000000001
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.06358463210127958,
+          "controlled": 0.08051956856515109,
+          "overflow": false,
+          "cost": 0.115
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.044958898182462834,
+          "controlled": 0.05271784731126963,
+          "overflow": false,
+          "cost": 0.21500000000000002
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.05836216077754703,
+          "controlled": 0.07249846678490149,
+          "overflow": false,
+          "cost": 0.14
+        },
+        {
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.04126623615478085,
+          "controlled": 0.019076949361595114,
+          "overflow": true,
+          "cost": 0.22500000000000003
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "passive": 0.08567803457882722,
+          "controlled": 0.11231869330524924,
+          "overflow": false,
+          "cost": 0.07
+        },
+        {
+          "counts": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passive": 0.06058051931428106,
+          "controlled": 0.07525414941470378,
+          "overflow": false,
+          "cost": 0.14
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "passive": 0.07864093986152233,
+          "controlled": 0.09882282048461714,
+          "overflow": false,
+          "cost": 0.125
+        },
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "passive": 0.055604788317021876,
+          "controlled": 0.02661089798079386,
+          "overflow": true,
+          "cost": 0.18000000000000002
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "passive": 0.10359026373857547,
+          "controlled": 0.12574601125982726,
+          "overflow": false,
+          "cost": 0.17
+        },
+        {
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "passive": 0.07324575083958632,
+          "controlled": 0.0330882899405795,
+          "overflow": true,
+          "cost": 0.255
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "passive": 0.0950819628502274,
+          "controlled": 0.04446551191067223,
+          "overflow": true,
+          "cost": 0.21000000000000002
+        },
+        {
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passive": 0.06722977149514814,
+          "controlled": 0.029792140370018292,
+          "overflow": true,
+          "cost": 0.28
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 16,
+        "joint_rows": 16,
+        "cavity_terms": 64,
+        "tail_derivative_rows": 4,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "split_large_origin",
+    "problem": {
+      "id": "split_large_origin",
+      "origin_time": 9007199254740992.0,
+      "duration": 3.0,
+      "temperature": 0.8,
+      "terminal_cost": 0.03,
+      "cells": [
+        {
+          "beta": 0.2,
+          "diffusion": 0.5,
+          "coordinate": 0.6,
+          "refractory": 1.5,
+          "reset": 0.7,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.1
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.5,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.4,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.2,
+    "result": {
+      "id": "split_large_origin",
+      "dual": 1.2,
+      "temperature": 0.8,
+      "clock": {
+        "origin_time": 9007199254740992.0,
+        "duration": 3.0,
+        "elapsed": 0.5,
+        "remaining": 2.5,
+        "absolute_endpoint_exact": "9007199254740995"
+      },
+      "root_event_bounds": [
+        3
+      ],
+      "complete_event_bounds": [
+        2
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.30224712615264543,
+      "log_h": -1.1965102977122712,
+      "unpenalized_log_h": -0.14575579233366778,
+      "unpenalized_good_log": -1.9604412362573262,
+      "unpenalized_bad_log": -0.3235545581045729,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.5341683324483141,
+      "conditional_feasible": 0.465831667551686,
+      "penalized_value": 0.9872082381698171,
+      "original_policy_value": 0.34620623923184024,
+      "unpenalized_optimal_value": 0.14660463386693423,
+      "original_objective_via_entropy": 0.3462062392318401,
+      "relative_entropy_to_passive": 0.3044569318068164,
+      "h_horizon_over_h": -0.12945785829852163,
+      "V_horizon": 0.10356628663881731,
+      "risk_horizon": 0.07299416160780399,
+      "linear_residual_ratio": -1.3877787807814457e-17,
+      "hjb_residual": 2.7755575615628914e-17,
+      "risk_martingale_residual": 4.163336342344337e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 1.0193081692339803,
+          "h_xx_over_h": 0.1488075510965489,
+          "log_h_z": null,
+          "V_x": -0.8154465353871843,
+          "V_xx": 0.7121452742164638,
+          "V_z": null,
+          "risk_x": -0.7494125105510179,
+          "risk_xx": 1.3739879072567989,
+          "risk_z": null,
+          "u_star": 1.0193081692339803,
+          "Z": -0.8154465353871843
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.1407962827883916,
+          "controlled": 0.4658316675516859,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.5248407806933764,
+          "controlled": 0.3419297270327586,
+          "overflow": true,
+          "cost": 0.1
+        },
+        {
+          "counts": [
+            2
+          ],
+          "passive": 0.33436293651823196,
+          "controlled": 0.1922386054155555,
+          "overflow": true,
+          "cost": 0.2
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 3,
+        "cavity_terms": 3,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "terminal_large_dual_small_fee",
+    "problem": {
+      "id": "terminal_large_dual_small_fee",
+      "origin_time": 0.0,
+      "duration": 0.5,
+      "temperature": 1e+200,
+      "terminal_cost": 1e-12,
+      "cells": [
+        {
+          "beta": 0.5,
+          "diffusion": 0.5,
+          "coordinate": 1.0,
+          "refractory": 1.0,
+          "reset": 1.0,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        0.0
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.5,
+      "cells": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.25,
+          "added_count": 1
+        }
+      ]
+    },
+    "dual": 1e+200,
+    "result": {
+      "id": "terminal_large_dual_small_fee",
+      "dual": 1e+200,
+      "temperature": 1e+200,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.5,
+        "elapsed": 0.5,
+        "remaining": 0.0,
+        "absolute_endpoint_exact": "1/2"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        0
+      ],
+      "resource_used": 1,
+      "resource_budget": 0,
+      "h": 0.36787944117144233,
+      "log_h": -1.0,
+      "unpenalized_log_h": 0.0,
+      "unpenalized_good_log": null,
+      "unpenalized_bad_log": 0.0,
+      "structural_safe": false,
+      "structural_overflow": true,
+      "conditional_risk": 1.0,
+      "conditional_feasible": 0.0,
+      "penalized_value": 1e+200,
+      "original_policy_value": 1e-12,
+      "unpenalized_optimal_value": 1e-12,
+      "original_objective_via_entropy": 1e-12,
+      "relative_entropy_to_passive": 0.0,
+      "h_horizon_over_h": 0.0,
+      "V_horizon": -0.0,
+      "risk_horizon": 0.0,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": 0.0,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "refractory",
+          "history_count": 1,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": 0.0,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": -0.0,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": -0.0,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 1.0,
+          "controlled": 1.0,
+          "overflow": true,
+          "cost": 0.0
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 1,
+        "cavity_terms": 1,
+        "tail_derivative_rows": 0,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "near_one_positive_feasible_tail",
+    "problem": {
+      "id": "near_one_positive_feasible_tail",
+      "origin_time": 0.0,
+      "duration": 0.75,
+      "temperature": 1.0,
+      "terminal_cost": 0.0,
+      "cells": [
+        {
+          "beta": -0.12416409522578564,
+          "diffusion": 0.790491443655758,
+          "coordinate": 0.4806918106986774,
+          "refractory": 2.0,
+          "reset": 1.0,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": -0.24459879980050786,
+          "diffusion": 0.575264727202023,
+          "coordinate": 1.407136582102105,
+          "refractory": 2.0,
+          "reset": 1.0,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        -21.80761052451947,
+        -24.34532473787339
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1,
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 0.4806918106986774,
+          "added_count": 0
+        },
+        {
+          "kind": "active",
+          "coordinate": 1.407136582102105,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 2.546452542387348,
+    "result": {
+      "id": "near_one_positive_feasible_tail",
+      "dual": 2.546452542387348,
+      "temperature": 1.0,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.75,
+        "elapsed": 0.0,
+        "remaining": 0.75,
+        "absolute_endpoint_exact": "3/4"
+      },
+      "root_event_bounds": [
+        1,
+        1
+      ],
+      "complete_event_bounds": [
+        1,
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 5.222107687976612e+17,
+      "log_h": 40.79684767294252,
+      "unpenalized_log_h": 43.343300215329876,
+      "unpenalized_good_log": -1.1044516732725667,
+      "unpenalized_bad_log": 43.343300215329876,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 1.0,
+      "conditional_feasible": 6.345953848951233e-19,
+      "penalized_value": -40.79684767294252,
+      "original_policy_value": -43.34330021532987,
+      "unpenalized_optimal_value": -43.343300215329876,
+      "original_objective_via_entropy": -43.34330021532992,
+      "relative_entropy_to_passive": 2.809635036605805,
+      "h_horizon_over_h": 2.2799939457435228,
+      "V_horizon": -2.2799939457435228,
+      "risk_horizon": 1.931482812883119e-18,
+      "linear_residual_ratio": 1.304512053934559e-15,
+      "hjb_residual": -9.71445146547012e-16,
+      "risk_martingale_residual": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": -1.0891527475562337,
+          "h_xx_over_h": 0.5789865534566123,
+          "log_h_z": null,
+          "V_x": 1.0891527475562337,
+          "V_xx": 0.6072671540526806,
+          "V_z": null,
+          "risk_x": -1.887470783735539e-18,
+          "risk_xx": -3.1081207239424755e-18,
+          "risk_z": null,
+          "u_star": -1.721931855554725,
+          "Z": 1.3694695365659042
+        },
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": -2.3176300318054817,
+          "h_xx_over_h": 4.388298290331344,
+          "log_h_z": null,
+          "V_x": 2.3176300318054817,
+          "V_xx": 0.9831106739953341,
+          "V_z": null,
+          "risk_x": -1.625188533220249e-18,
+          "risk_xx": -4.455971103497759e-18,
+          "risk_z": null,
+          "u_star": -2.666501616003593,
+          "Z": 2.48595338353473
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0
+          ],
+          "passive": 0.33139254382152916,
+          "controlled": 6.345953848951216e-19,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            0,
+            1
+          ],
+          "passive": 0.034796598407636874,
+          "controlled": 1.9535335479091294e-10,
+          "overflow": true,
+          "cost": -24.34532473787339
+        },
+        {
+          "counts": [
+            1,
+            0
+          ],
+          "passive": 0.5735838894069015,
+          "controlled": 2.54545689962946e-10,
+          "overflow": true,
+          "cost": -21.80761052451947
+        },
+        {
+          "counts": [
+            1,
+            1
+          ],
+          "passive": 0.06022696836393252,
+          "controlled": 0.9999999995501021,
+          "overflow": true,
+          "cost": -46.15293526239286
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 4,
+        "joint_rows": 4,
+        "cavity_terms": 8,
+        "tail_derivative_rows": 2,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "exact_fee_dual_cancellation",
+    "problem": {
+      "id": "exact_fee_dual_cancellation",
+      "origin_time": 0.0,
+      "duration": 0.5,
+      "temperature": 1.0,
+      "terminal_cost": 0.0,
+      "cells": [
+        {
+          "beta": 0.0,
+          "diffusion": 0.5,
+          "coordinate": 1.0,
+          "refractory": 1.0,
+          "reset": 1.0,
+          "kind": "active",
+          "count": 0
+        },
+        {
+          "beta": 0.0,
+          "diffusion": 0.5,
+          "coordinate": 0.0,
+          "refractory": 1.0,
+          "reset": 1.0,
+          "kind": "refractory",
+          "count": 1
+        }
+      ],
+      "hit_costs": [
+        -1.0,
+        0.0
+      ],
+      "pair_costs": [
+        [
+          0,
+          1,
+          1e-20
+        ]
+      ],
+      "resource_weights": [
+        1,
+        0
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 1.0,
+          "added_count": 0
+        },
+        {
+          "kind": "refractory",
+          "coordinate": 0.0,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 1.0,
+    "result": {
+      "id": "exact_fee_dual_cancellation",
+      "dual": 1.0,
+      "temperature": 1.0,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.5,
+        "elapsed": 0.0,
+        "remaining": 0.5,
+        "absolute_endpoint_exact": "1/2"
+      },
+      "root_event_bounds": [
+        1,
+        0
+      ],
+      "complete_event_bounds": [
+        1,
+        0
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 1.0,
+      "log_h": -1.5729920705028516e-21,
+      "unpenalized_log_h": 0.23924078808731017,
+      "unpenalized_good_log": -0.17114331524104107,
+      "unpenalized_bad_log": -0.849605509933248,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.1572992070502852,
+      "conditional_feasible": 0.8427007929497149,
+      "penalized_value": 1.5729920705028516e-21,
+      "original_policy_value": -0.1572992070502852,
+      "unpenalized_optimal_value": -0.23924078808731017,
+      "original_objective_via_entropy": -0.15729920705028516,
+      "relative_entropy_to_passive": 6.627808325581834e-42,
+      "h_horizon_over_h": -4.1510749742059475e-21,
+      "V_horizon": 4.1510749742059475e-21,
+      "risk_horizon": 0.4151074974205948,
+      "linear_residual_ratio": -7.52316384526264e-37,
+      "hjb_residual": 7.523250002379847e-37,
+      "risk_martingale_residual": -5.551287437360198e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 4.151074974205948e-21,
+          "h_xx_over_h": -8.302149948411894e-21,
+          "log_h_z": null,
+          "V_x": -4.151074974205948e-21,
+          "V_xx": 8.302149948411894e-21,
+          "V_z": null,
+          "risk_x": -0.41510749742059483,
+          "risk_xx": 0.8302149948411894,
+          "risk_z": null,
+          "u_star": 4.151074974205948e-21,
+          "Z": -4.151074974205948e-21
+        },
+        {
+          "kind": "refractory",
+          "history_count": 1,
+          "log_h_x": null,
+          "h_xx_over_h": null,
+          "log_h_z": 0.0,
+          "V_x": null,
+          "V_xx": null,
+          "V_z": -0.0,
+          "risk_x": null,
+          "risk_xx": null,
+          "risk_z": 0.0,
+          "u_star": 0.0,
+          "Z": 0.0
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0,
+            0
+          ],
+          "passive": 0.8427007929497148,
+          "controlled": 0.8427007929497148,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1,
+            0
+          ],
+          "passive": 0.15729920705028516,
+          "controlled": 0.15729920705028516,
+          "overflow": true,
+          "cost": -1.0
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 4,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "temperature_scale_large",
+    "problem": {
+      "id": "temperature_scale_large",
+      "origin_time": 0.0,
+      "duration": 0.5,
+      "temperature": 1e+200,
+      "terminal_cost": 0.0,
+      "cells": [
+        {
+          "beta": 0.0,
+          "diffusion": 0.5,
+          "coordinate": 1.0,
+          "refractory": 1.0,
+          "reset": 1.0,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        1e+200
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 1.0,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 0.0,
+    "result": {
+      "id": "temperature_scale_large",
+      "dual": 0.0,
+      "temperature": 1e+200,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.5,
+        "elapsed": 0.0,
+        "remaining": 0.5,
+        "absolute_endpoint_exact": "1/2"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.9005679373360846,
+      "log_h": -0.10472967319624198,
+      "unpenalized_log_h": -0.10472967319624198,
+      "unpenalized_good_log": -0.17114331524104107,
+      "unpenalized_bad_log": -2.849605509933248,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.06425627871845316,
+      "conditional_feasible": 0.9357437212815469,
+      "penalized_value": 1.0472967319624197e+199,
+      "original_policy_value": 1.0472967319624197e+199,
+      "unpenalized_optimal_value": 1.0472967319624197e+199,
+      "original_objective_via_entropy": 1.0472967319624189e+199,
+      "relative_entropy_to_passive": 0.040473394477788756,
+      "h_horizon_over_h": -0.29136944850558855,
+      "V_horizon": 2.9136944850558853e+199,
+      "risk_horizon": 0.1882925486168313,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": -4.249103942534137e+183,
+      "risk_martingale_residual": -5.551115123125783e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.2913694485055886,
+          "h_xx_over_h": -0.5827388970111771,
+          "log_h_z": null,
+          "V_x": -2.9136944850558857e+199,
+          "V_xx": 6.67635052533628e+199,
+          "V_z": null,
+          "risk_x": -0.18829254861683134,
+          "risk_xx": 0.48631048933005827,
+          "risk_z": null,
+          "u_star": 0.2913694485055886,
+          "Z": -2.9136944850558857e+199
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.8427007929497148,
+          "controlled": 0.9357437212815469,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.15729920705028516,
+          "controlled": 0.06425627871845314,
+          "overflow": true,
+          "cost": 1e+200
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  },
+  {
+    "name": "temperature_scale_small",
+    "problem": {
+      "id": "temperature_scale_small",
+      "origin_time": 0.0,
+      "duration": 0.5,
+      "temperature": 1e-200,
+      "terminal_cost": 0.0,
+      "cells": [
+        {
+          "beta": 0.0,
+          "diffusion": 0.5,
+          "coordinate": 1.0,
+          "refractory": 1.0,
+          "reset": 1.0,
+          "kind": "active",
+          "count": 0
+        }
+      ],
+      "hit_costs": [
+        1e-200
+      ],
+      "pair_costs": [],
+      "resource_weights": [
+        1
+      ],
+      "resource_initial": 0,
+      "resource_budget": 0
+    },
+    "state": {
+      "elapsed": 0.0,
+      "cells": [
+        {
+          "kind": "active",
+          "coordinate": 1.0,
+          "added_count": 0
+        }
+      ]
+    },
+    "dual": 0.0,
+    "result": {
+      "id": "temperature_scale_small",
+      "dual": 0.0,
+      "temperature": 1e-200,
+      "clock": {
+        "origin_time": 0.0,
+        "duration": 0.5,
+        "elapsed": 0.0,
+        "remaining": 0.5,
+        "absolute_endpoint_exact": "1/2"
+      },
+      "root_event_bounds": [
+        1
+      ],
+      "complete_event_bounds": [
+        1
+      ],
+      "resource_used": 0,
+      "resource_budget": 0,
+      "h": 0.9005679373360846,
+      "log_h": -0.10472967319624198,
+      "unpenalized_log_h": -0.10472967319624198,
+      "unpenalized_good_log": -0.17114331524104107,
+      "unpenalized_bad_log": -2.849605509933248,
+      "structural_safe": false,
+      "structural_overflow": false,
+      "conditional_risk": 0.06425627871845316,
+      "conditional_feasible": 0.9357437212815469,
+      "penalized_value": 1.0472967319624198e-201,
+      "original_policy_value": 1.0472967319624198e-201,
+      "unpenalized_optimal_value": 1.0472967319624198e-201,
+      "original_objective_via_entropy": 1.047296731962419e-201,
+      "relative_entropy_to_passive": 0.040473394477788756,
+      "h_horizon_over_h": -0.29136944850558855,
+      "V_horizon": 2.9136944850558854e-201,
+      "risk_horizon": 0.1882925486168313,
+      "linear_residual_ratio": 0.0,
+      "hjb_residual": -9.065110999561118e-218,
+      "risk_martingale_residual": -5.551115123125783e-17,
+      "cells": [
+        {
+          "kind": "active",
+          "history_count": 0,
+          "log_h_x": 0.2913694485055886,
+          "h_xx_over_h": -0.5827388970111771,
+          "log_h_z": null,
+          "V_x": -2.9136944850558858e-201,
+          "V_xx": 6.67635052533628e-201,
+          "V_z": null,
+          "risk_x": -0.18829254861683134,
+          "risk_xx": 0.48631048933005827,
+          "risk_z": null,
+          "u_star": 0.2913694485055886,
+          "Z": -2.9136944850558858e-201
+        }
+      ],
+      "joint": [
+        {
+          "counts": [
+            0
+          ],
+          "passive": 0.8427007929497148,
+          "controlled": 0.9357437212815469,
+          "overflow": false,
+          "cost": 0.0
+        },
+        {
+          "counts": [
+            1
+          ],
+          "passive": 0.15729920705028516,
+          "controlled": 0.06425627871845314,
+          "overflow": true,
+          "cost": 1e-200
+        }
+      ],
+      "counters": {
+        "root_cost_rows": 2,
+        "joint_rows": 2,
+        "cavity_terms": 2,
+        "tail_derivative_rows": 1,
+        "time_steps": 0,
+        "sampled_paths": 0,
+        "dual_reoptimizations": 0,
+        "owner_writes": 0
+      }
+    }
+  }
+]

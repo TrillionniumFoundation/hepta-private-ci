@@ -1,0 +1,36 @@
+--- local_v1/qualify_feedback.py
++++ local_v2/qualify_feedback.py
+@@ -103,7 +103,7 @@
+     def __init__(self):
+         self.checks=0; self.max_ratio=0.; self.worst=None
+         self.calls=dict(candidate_attempts=0,candidate_successes=0,candidate_errors=0,mp_reference_calls=0,
+-                        initial_fit_calls=0,tower_candidate_calls=0)
++                        initial_fit_calls=0,initial_fit_successes=0,initial_fit_errors=0,tower_candidate_calls=0)
+         self.work={}; self.phase="panel"
+     def close(self,label,got,want,atol=3e-10,rtol=5e-9):
+         with mp.workdps(75):
+@@ -130,6 +130,15 @@
+             for k,v in result["counters"].items(): self.work[k]=self.work.get(k,0)+v
+             return result
+         candidate.evaluate_fixed_feedback=observed
++        original_fit=candidate.solve_initial_budget
++        def observed_fit(*args,**kw):
++            self.calls["initial_fit_calls"]+=1
++            try: result=original_fit(*args,**kw)
++            except Exception:
++                self.calls["initial_fit_errors"]+=1; raise
++            self.calls["initial_fit_successes"]+=1
++            return result
++        candidate.solve_initial_budget=observed_fit
+     def compare(self,name,result,expected):
+         for key in ("h","log_h","conditional_risk","conditional_feasible","penalized_value","original_policy_value","h_horizon_over_h"):
+             self.close(name+"/"+key,result[key],expected[key])
+@@ -251,7 +260,7 @@
+         a.close("temperature_control_invariance",outputs["temperature_scale_large"]["cells"][0]["u_star"],outputs["temperature_scale_small"]["cells"][0]["u_star"],1e-13,1e-12)
+         fits=[]
+         for eps in (.08,1e-8,.9):
+-            a.calls["initial_fit_calls"]+=1; p=problem("initial_fit"); fit=f.solve_initial_budget(p,eps)
++            p=problem("initial_fit"); fit=f.solve_initial_budget(p,eps)
+             a.calls["mp_reference_calls"]+=1; expected=ref.enumerate_reference(p,state(p),fit["dual"])
+             a.compare("initial_fit_"+str(eps),fit["result"],expected)
+             a.exact("fit/feasible",fit["result"]["conditional_risk"]<=eps+5e-12,True)

@@ -1,0 +1,157 @@
+{
+  "schema": "hcsn-colab-fixed-feedback-redacted-receipt-v1",
+  "source_commit": "5b068d1927e00699835ff7c5f02a4642e3a96445",
+  "provider": "colab",
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "runtime_selection": "authenticated idle CPU account; fresh task-owned runtime",
+  "private_input_files": 6,
+  "private_input_bytes": 68551,
+  "source_freeze_byte_identical_to_local_v2": true,
+  "case_inputs_identical_to_local_v2": true,
+  "science_status": "passed",
+  "science_elapsed_seconds": 1.4997074604034424,
+  "checks": 2129,
+  "positive_panel_cases": 25,
+  "actual_panel_maximum_joint_rows": 81,
+  "interface_joint_row_limit": 4096,
+  "actual_calls": {
+    "candidate_attempts": 335,
+    "candidate_successes": 320,
+    "candidate_errors": 15,
+    "mp_reference_calls": 28,
+    "initial_fit_calls": 6,
+    "initial_fit_successes": 3,
+    "initial_fit_errors": 3,
+    "tower_candidate_calls": 288
+  },
+  "actual_candidate_work": {
+    "root_cost_rows": 828,
+    "joint_rows": 677,
+    "cavity_terms": 1229,
+    "tail_derivative_rows": 198,
+    "time_steps": 0,
+    "sampled_paths": 0,
+    "dual_reoptimizations": 0,
+    "owner_writes": 0
+  },
+  "max_normalized_error": 1.511484735322619e-05,
+  "worst_check": {
+    "label": "tower48/risk",
+    "error": "3.0229694706452378597e-13",
+    "allowed": "2.0000000000000000418e-8"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "mpmath": "1.3.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "state": "COLLECTED",
+  "cloud_execution_stopped": true,
+  "missing_expected_artifacts": [],
+  "own_runtime_released": true,
+  "own_kernel_released": true,
+  "release_receipt_key_matches_request": true,
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 1,
+  "release_submit_attempts": 1,
+  "release_confirmed_at_utc": "2027-01-02T01:16:27.184684+00:00",
+  "private_child_resources": {
+    "schema": "hepta-colab-private-process-resource-cpu600-v1",
+    "code_sha256": "4d4dec4be27ce0301a1f2d91b119e2d1f773ed071a51938c49f4c53478dea236",
+    "profile": {
+      "address_space_bytes": 17179869184,
+      "affinity_count": 1,
+      "aggregate_memory_or_CPU_quota_claimed": false,
+      "cgroup_enforced": false,
+      "core_bytes": 0,
+      "cpu_hard_seconds": 560,
+      "cpu_soft_seconds": 550,
+      "file_bytes": 4194304,
+      "name": "private-cpu-process-600-as16g-v1",
+      "nice": 15,
+      "nofile": 64,
+      "scope": "scientific-child-process",
+      "wall_seconds": 600
+    },
+    "actual_rlimits": {
+      "AS": [
+        17179869184,
+        17179869184
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        550,
+        560
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "cgroup_enforced": false,
+    "source_imports_before_limits": false,
+    "python_executable": "/usr/bin/python3"
+  },
+  "scientific_artifacts": [
+    {
+      "name": "CASES.json",
+      "bytes": 141571,
+      "sha256": "959038d4c24dbab00ab8c97d88c926b1be3c1995a94f9052cf4cc075f39695ac"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 6639,
+      "sha256": "61133c7e56ae5bfd7e640a575d7f413c93e05aa11705aedd055249df767f5a23"
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "bytes": 1007,
+      "sha256": "ad8f683004653108891def5e9506b752c1a901c6637ebd65e122b07a6561ba3d"
+    }
+  ],
+  "logs": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": true
+    },
+    "stdout": {
+      "bytes": 352,
+      "sha256": "d6c6dc6889ae499d434c6e6cb751389708434e782923eb101a1851e5b572d3fe",
+      "complete": true
+    }
+  },
+  "private_receipt_hashes": {
+    "plan": "fe4d5f2d6e513d01261add387098623890b3616bb50b3075135c44ac5edde3a0",
+    "execute": "0d215ef6f0050daa7bd343edff51329cc4a2912204e0cce9bf3ef02cb5d87e17",
+    "inspect": "80272ec91fbd28ecb996bd3f9f3d702f3d90e318819ddb6e1457244f9f3db809",
+    "collect": "79e2afdf5fb37223fb371926ca4ddcf891c85f40ea09b06265d05b8a308eb71e"
+  },
+  "scope": {
+    "qualification_kind": "finite numerical panel and deterministic one-event tower",
+    "sampled_paths": 0,
+    "owner_writes": 0,
+    "native_hia_executions": 0,
+    "device_executions": 0,
+    "all_reachable_states_certified": false,
+    "fresh_holdout_scientific_result": false,
+    "counts_are_not_independent_experiments": true,
+    "tower_candidate_calls_are_included_in_candidate_attempts": true
+  },
+  "fresh_python_child_verified": true,
+  "fresh_child_evidence_file": "FRESH_CHILD_EVIDENCE.json",
+  "fresh_child_evidence_sha256": "07719cc05e17bec25c95fd9d019d1b11635fd6cc06667ddd5c310ba1d7a9cee5"
+}
