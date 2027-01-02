@@ -1,0 +1,23 @@
+--- R0/build_native.py
++++ R1/build_native.py
+@@ -20,14 +20,19 @@
+     parser.add_argument("--toolchain", type=Path, required=True)
+     parser.add_argument("--kernel", type=Path, required=True)
+     parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--execution-id", required=True)
++    parser.add_argument("--execution-site", required=True)
++    parser.add_argument("--remote-execution", action="store_true")
+     args = parser.parse_args()
+     root, output = args.hepta_root.resolve(), args.output.resolve()
+     output.mkdir(parents=True, exist_ok=False)
+     started = time.monotonic_ns()
++    pins = {}
+     record = {"schema": "hepta.research.temporal-q61.native-build.v1",
+               "status": "running", "source_tree_complete": False,
+               "product_module_inventory_build": False,
+-              "cargo_native_link_receipt": False, "remote_execution": False}
++              "cargo_native_link_receipt": False, "remote_execution": args.remote_execution,
++              "execution_id": args.execution_id, "execution_site": args.execution_site}
+     try:
+         lock_bytes = args.toolchain.read_bytes()
+         lock = json.loads(lock_bytes)
