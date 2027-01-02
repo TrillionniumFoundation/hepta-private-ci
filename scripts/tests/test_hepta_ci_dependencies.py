@@ -667,6 +667,11 @@ class RuntimeBinaryTests(unittest.TestCase):
             ("cli", "codex-cli", ["codex"]),
             ("code-mode-host", "codex-code-mode-host", ["codex-code-mode-host"]),
             (
+                "hepta-infer-worker-host",
+                "codex-hepta-infer-worker-host",
+                ["hepta-infer-worker"],
+            ),
+            (
                 "rmcp-client",
                 "codex-rmcp-client",
                 ["test_stdio_server", "test_streamable_http_server"],
@@ -674,7 +679,12 @@ class RuntimeBinaryTests(unittest.TestCase):
         ]
         consumers = [
             (name, "codex-" + name, [])
-            for name in ("core", "app-server", "tui", "hepta-infer-worker-host")
+            for name in (
+                "core",
+                "app-server",
+                "tui",
+                "hepta-agentd",
+            )
         ]
         self.folders = {name: folder for folder, name, _ in owners + consumers}
         self.fixture.write(
@@ -710,6 +720,7 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.base = self.fixture.commit()
         self.calls = []
         self.build_code = 0
+        self.build_failure_package = None
         self.corrupt = None
         self.original_run = subprocess.run
 
@@ -765,7 +776,11 @@ class RuntimeBinaryTests(unittest.TestCase):
                 if self.corrupt != "missing":
                     output.append(json.dumps(artifact))
             return subprocess.CompletedProcess(
-                command, self.build_code, "\n".join(output) + "\n"
+                command,
+                self.build_code
+                if self.build_failure_package in (None, package["name"])
+                else 0,
+                "\n".join(output) + "\n",
             )
         if command[:2] == ["just", "test"]:
             self.test_environment = kwargs["env"]
@@ -844,6 +859,91 @@ class RuntimeBinaryTests(unittest.TestCase):
                     )
         self.assertEqual(len(set(digests)), 1)
         self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_builds_both_runtime_owners_without_selecting_their_tests(self):
+        self.select("codex-hepta-agentd")
+        status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+        self.assertFalse(result["full_workspace"])
+        expected_builds = [
+            [
+                "cargo",
+                "build",
+                "--locked",
+                "-p",
+                package,
+                "--bin",
+                binary,
+                "--message-format=json-render-diagnostics",
+            ]
+            for package, binary in (
+                ("codex-cli", "codex"),
+                ("codex-hepta-infer-worker-host", "hepta-infer-worker"),
+            )
+        ]
+        self.assertEqual(
+            self.calls,
+            [
+                ["cargo", "metadata", "--no-deps", "--format-version=1", "--locked"],
+                *expected_builds,
+                ["just", "test", "--locked", "-p", "codex-hepta-agentd"],
+            ],
+        )
+        self.assertEqual(result["test_binary_builds"], expected_builds)
+        artifacts = {a["target"]: a for a in result["runtime_binary_artifacts"]}
+        self.assertEqual(set(artifacts), {"codex", "hepta-infer-worker"})
+        for name, artifact in artifacts.items():
+            self.assertEqual(
+                self.test_environment["CARGO_BIN_EXE_" + name], artifact["path"]
+            )
+        worker = artifacts["hepta-infer-worker"]
+        self.assertEqual(worker["package"], "codex-hepta-infer-worker-host")
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_hepta_infer_worker"], worker["path"]
+        )
+        self.assertEqual(
+            self.test_environment["HEPTA_TEST_LATTICE_WORKER_EXE"], worker["path"]
+        )
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_build_failure_prevents_the_selected_tests(self):
+        self.select("codex-hepta-agentd")
+        self.build_code = 79
+        status, result = self.dispatch()
+        self.assertEqual(status, 79)
+        self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+        self.assertEqual(
+            [command[:2] for command in self.calls],
+            [["cargo", "metadata"], ["cargo", "build"]],
+        )
+        self.assertNotIn("runtime_binary_artifacts", result)
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_worker_build_failure_prevents_the_selected_tests(self):
+        self.select("codex-hepta-agentd")
+        self.build_code = 79
+        self.build_failure_package = "codex-hepta-infer-worker-host"
+        status, result = self.dispatch()
+        self.assertEqual(status, 79)
+        self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+        self.assertEqual(
+            [command[:2] for command in self.calls],
+            [["cargo", "metadata"], ["cargo", "build"], ["cargo", "build"]],
+        )
+        self.assertNotIn("runtime_binary_artifacts", result)
+        self.assertFalse(hasattr(self, "test_environment"))
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_empty_shards_do_not_prepare_or_execute_the_suite(self):
+        self.select("codex-hepta-agentd")
+        for shard in range(1, 4):
+            with self.subTest(shard=shard):
+                status, result = self.dispatch(shard=shard)
+                self.assertEqual((status, self.calls), (0, []))
+                self.assertEqual(result["packages"], ["codex-hepta-agentd"])
+                self.assertEqual(result["execution_shard"]["packages"], [])
+                self.assertNotIn("test_binary_builds", result)
 
     def test_shared_consumers_build_each_target_once_without_owner_tests(self):
         plan = self.runtime.binary_plan(
@@ -1052,6 +1152,61 @@ class RuntimeBinaryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.dispatch()
         self.assertFalse(any(cmd[:2] == ["cargo", "build"] for cmd in self.calls))
+
+    def test_agentd_worker_binding_replaces_unverified_override_and_rechecks_bytes(
+        self,
+    ):
+        plan = self.runtime.binary_plan(["codex-hepta-agentd"])
+        with (
+            patch.object(subprocess, "run", side_effect=self.native),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            artifacts = self.runtime.build_binaries(self.root / "codex-rs", plan)
+        worker = next(a for a in artifacts if a["target"] == "hepta-infer-worker")
+        inherited = {
+            "HEPTA_TEST_LATTICE_WORKER_EXE": "/unverified/worker",
+            "CARGO_BIN_EXE_hepta-infer-worker": "/unverified/worker",
+            "CARGO_BIN_EXE_hepta_infer_worker": "/unverified/worker",
+            "UNRELATED": "retained",
+        }
+        environment = self.runtime.test_environment(
+            artifacts, ["codex-hepta-agentd"], inherited
+        )
+        for name in (
+            "HEPTA_TEST_LATTICE_WORKER_EXE",
+            "CARGO_BIN_EXE_hepta-infer-worker",
+            "CARGO_BIN_EXE_hepta_infer_worker",
+        ):
+            self.assertEqual(environment[name], worker["path"])
+            self.assertEqual(inherited[name], "/unverified/worker")
+        self.assertEqual(environment["UNRELATED"], "retained")
+        Path(worker["path"]).write_bytes(b"changed after build")
+        with self.assertRaisesRegex(ValueError, "changed after building"):
+            self.runtime.test_environment(artifacts, ["codex-hepta-agentd"], inherited)
+
+    def test_agentd_codex_binding_replaces_unverified_override_and_rechecks_bytes(self):
+        plan = self.runtime.binary_plan(["codex-hepta-agentd"])
+        with (
+            patch.object(subprocess, "run", side_effect=self.native),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            artifacts = self.runtime.build_binaries(self.root / "codex-rs", plan)
+        codex = next(a for a in artifacts if a["target"] == "codex")
+        inherited = {
+            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex",
+            "CARGO_BIN_EXE_codex": "/unverified/codex",
+            "UNRELATED": "retained",
+        }
+        environment = self.runtime.test_environment(
+            artifacts, ["codex-hepta-agentd"], inherited
+        )
+        for name in ("HEPTA_COGNITIVE_TEST_CODEX_EXE", "CARGO_BIN_EXE_codex"):
+            self.assertEqual(environment[name], codex["path"])
+            self.assertEqual(inherited[name], "/unverified/codex")
+        self.assertEqual(environment["UNRELATED"], "retained")
+        Path(codex["path"]).write_bytes(b"changed after build")
+        with self.assertRaisesRegex(ValueError, "changed after building"):
+            self.runtime.test_environment(artifacts, ["codex-hepta-agentd"], inherited)
 
     def test_environment_binds_hashed_build_output_and_rechecks_changes(self):
         plan = self.runtime.binary_plan(["codex-hepta-infer-worker-host"])
