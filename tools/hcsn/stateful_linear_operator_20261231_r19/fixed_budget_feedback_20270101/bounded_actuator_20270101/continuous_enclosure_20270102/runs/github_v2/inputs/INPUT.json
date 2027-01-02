@@ -1,0 +1,24 @@
+{
+  "schema": "hcsn.refined.full_field_input.v1",
+  "run_identity": "refined-full-fields-coarse-dual1p2-v1",
+  "source_freeze_sha256": "b8ab7b3bfb2170938e719ff8b4beba29d66d6ffdbb6fe15c66bef4f5faa135b1",
+  "problem": {
+    "beta": 0.2,
+    "diffusion": 0.5,
+    "horizon": 0.75,
+    "refractory": 1,
+    "start": 0.6,
+    "temperature": 0.8,
+    "hit_cost": 0.1,
+    "bound": 1
+  },
+  "grid": {
+    "extent": 9,
+    "space_steps": 225,
+    "time_steps": 260
+  },
+  "dual": 1.2,
+  "policy_kind": "optimal",
+  "return_fields": true,
+  "purpose": "Single full-time-layer export from a frozen source for independent continuous reconstruction; not a qualification replay."
+}
