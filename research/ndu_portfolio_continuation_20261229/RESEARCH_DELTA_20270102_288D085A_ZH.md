@@ -51,11 +51,11 @@ m_k=delta_k d⁸−Σ_t K^(t+1) max(fee_full,t−fee_k,t,0)/10¹⁰。
 
 门失败时完整保留旧五条；来源或旧覆盖失配则拒绝。新图第四 BIND 含新证明身份，前三项及历史 scope 仍属旧任务。下一实际步骤先测 singleton native；新 owner 采用需要共同更新 objective、typed wire、当前来源和恢复合同。不能按五路工作量比例猜一条图的费用，也不能将未定价的 host 证明成本记为零。
 
-## 5. 现有视频能力与缺失原件
+## 5. 现有视频能力与原件恢复
 
 原 V2 使用 21/7/6 个 capture、357/119/102 个重叠窗口。两颗 HCSN seed 的 test MSE 为 0.009725623137 和 0.009829453986；copy 为 0.010498451035。MLP 为 0.009559629193 和 0.009513757852。原 HCSN 在六个 capture 均优于 copy，但比 MLP 的训练梯度阶段慢约 8.8–10.1 倍。这些是固定小模型与原任务的实测，不能外推 foundation model 优势。
 
-Task B 的原 FUTURE 三文件在所查 ROG 路径缺失；原 NPZ 的三个已知 Git blob 请求返回404。原官方 DAVIS 对象刚经一次 HEAD 核对，ETag、1,958,016,855 字节和 range 支持仍与原来源一致。后继索引步骤已真实退出0：两次HTTP range共读取1,629,674字节，解析14,038个ZIP条目并精确固定136个原JPEG成员；压缩成员共17,668,882字节。后续取回及固定解码仍须三个原 FUTURE SHA256完全匹配。来源恢复、图像解码与模型质量评价分别计量，禁止借恢复过程重新选择数据。
+Task B 的[原FUTURE三文件恢复](content_conditional_control_20270101/video_future_recovery_20270102/ACTUAL_READOUT_ZH.md)已实际完成。固定34 captures的136个第4–7帧全部通过官方对象ETag/range、ZIP成员长度和CRC核对；三份RGB32输出共417,792字节，train/validation/test原SHA256逐件匹配。索引两次GET读取1,629,674字节；成员获取136次GET读取26,591,230字节，0重试；解码136帧，0模型/训练/质量评分。根级读回另核原中央目录、136个帧块和顺序；完整像素及原过程记录已私有保管，公开报告保留元数据。该输入缺口已闭合，新27路未来任务的输出、paired law和全费用资格继续推进。
 
 ## 6. 控制与 HIA 接线
 
@@ -64,3 +64,7 @@ Task B 的原 FUTURE 三文件在所查 ROG 路径缺失；原 NPZ 的三个已�
 HIA 的具体价值在固定算术、状态 codec、动作与预算、原生 ABI、来源和恢复。生成器、条件 law/critic、全局策略和外部质量锚仍须共同训练/校准。当前工作优先把已证明的小算子接成同任务的真实闭环，再扩展规模和模态。
 
 当前保留所有原负结果、UNKNOWN、复核程序失误与尚缺证据。OOF 独立读者的前两次错误是元数据断言：三项原参数比较被误写成零，以及沿用了旧 tanh ray 字段；[v3修正后81项通过](content_conditional_control_20270101/oof_output_portfolio_20270102/independent_readback/v3/INDEPENDENT_READBACK.json)，累计320个保存行聚合，不重跑原点积/模型。这些记录与科学结论分别保存。临时工作区曾离线后恢复，已完成任务不因连接变化自动重做。
+
+## 7. 图像Colab环境的实际准备结果
+
+[导入探针v2](image_law_reconstruction_20270102/import_probe_v2/README_ZH.md)在正常HeptaRuntime路由上执行一次、收集完成并释放。四原输入424,592字节前后相同；22个FP32→FP64参数张量、68,592个转换字与原绑定一致。实际Python 3.13.18 / Torch 2.14.1+cpu / NumPy 2.4.6与历史组合不同。本次0模型构造/前向/loss/逆根，仅闭合输入和导入资格；同一预测上的Torch/NumPy归约及历史producer误差桥分别待实测。探针保留原计划过期、准备失败和续计划记录，未隐去执行环境的UID/EUID0、无NPROC及aggregate cgroup限制。

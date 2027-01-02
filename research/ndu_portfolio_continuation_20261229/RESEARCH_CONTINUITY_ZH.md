@@ -35,7 +35,7 @@ rank8 拟合标准化隐表示上的 atanh-ridge 代理，再以固定经验 NDU
 
 [冻结头组合合同](content_conditional_control_20270101/theory/FROZEN_HEAD_CONVEX_NDU_CONTRACT_ZH.md)给出真实梯度、可行域内外包围、低维线性最优差上界、折回误差与一次末层成本接口。它把既有结果参数化，没有重复宣称新的全网络凸性定理。下一资格先检验零头的训练方向相关量：严格正可保证足够小的合法训练上升步；所有目录方向非正则证明零头在该指定凸域内全局最优；跨零包围明确未判定。这些结论都不自动保证 validation 或语义质量。
 
-本次保留了三个 split 的 hidden、来源 META、OOF 缓存和候选参数；e470 的固定 image 逐行 loss 未单独保存。历史 Torch atoms 的输入、行序和参数身份现已对齐，NumPy 归约次序的紧算术桥仍需实测。原二进制摘要或旧归约结果不能替代该桥。
+本次保留了三个 split 的 hidden、来源 META、OOF 缓存和候选参数；e470 的固定 image 逐行 loss 未单独保存。历史 Torch atoms 的输入、行序和参数身份现已对齐，NumPy 归约次序的紧算术桥仍需实测。原二进制摘要或旧归约结果不能替代该桥。[新Colab导入探针](image_law_reconstruction_20270102/import_probe_v2/README_ZH.md)已在实际Python 3.13.18 / Torch 2.14.1+cpu / NumPy 2.4.6上完成四输入和22参数张量身份核对，0前向与loss；该环境与历史组合不同，后续算术比较须单独绑定实际预测。
 
 原[fullfit 方向实际](content_conditional_control_20270101/frozen_head_direction_stdlib_20270102/actual_local_v2/)已取得严格正方向与 45 项独立读回；α=1 对应原已拒绝 fullfit，不重新解释为泛化成功。另一[OOF 原结果](content_conditional_control_20270101/oof_output_portfolio_20270102/actual_v1/RESULT.json)的四个方向全部严格负，81 项独立保存行复核通过；凹性与盒域单调性推出四输出非负 simplex 中零组合唯一最优。这个结论对每个固定且符合支持条件的 image law 成立，不冒充其未保存 atoms 的逐字重建。
 
@@ -56,4 +56,4 @@ HIA 可承载固定语义下的状态推进、预算、机器算术、动作授�
 
 原 Copy5 正常执行、前缀恢复与计费失败已由 243 项保存件复核确认；新[可选前缀门](content_conditional_control_20270101/copy_catalog_20270101/optional_prefix_gate_v1/README.md)已完成 22 例，四项有理 margin 合成十四条严格支配边。单计划 native 的实际成本与 owner 新绑定继续推进，不能按原五路成本做比例估计。
 
-[视频 V2](natural_inputs/video_prediction_v2/README_ZH.md)保留了两 HCSN seed 对 copy 的有限正结果及 MLP 更强基线。新未来任务依赖原三个 FUTURE 文件；恢复固定 34 captures 的第 4–7 帧后，必须逐件匹配原长度和 SHA256。数据恢复不调整候选或样本，也不等于已运行新的模型任务。
+[视频 V2](natural_inputs/video_prediction_v2/README_ZH.md)保留了两 HCSN seed 对 copy 的有限正结果及 MLP 更强基线。[原三个FUTURE文件](content_conditional_control_20270101/video_future_recovery_20270102/ACTUAL_READOUT_ZH.md)现已完整恢复：固定34 captures第4–7帧共136帧，三文件417,792字节全部匹配原长度和SHA256，136帧块与顺序独立检查通过。恢复不调整候选或样本，0模型/训练/质量评分；新27路未来任务仍须真实输出、paired law、同根成本及采用/恢复资格。

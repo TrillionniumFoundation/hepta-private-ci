@@ -58,6 +58,8 @@ Merton 的可用类比是“状态、条件随机转移、资源配置、跨期�
 
 [原 Copy5 执行复用审计](content_conditional_control_20270101/copy_catalog_20270101/existing_copy5_audit/REUSE_AND_DELTA_AUDIT_ZH.md)已独立核对 243 项，覆盖正常执行、已提交前缀恢复和计费失败；已有 native、真实工厂、owner 与输出，不再以新草稿替代这些完成件。新[可选前缀门实际结果](content_conditional_control_20270101/copy_catalog_20270101/optional_prefix_gate_v1/ACTUAL_READOUT_ZH.md)完成 22 个预声明案例，在原十 atom law 上以四条严格有理 margin 将 Copy5 进一步归约到 copy_video4；门失败保留旧五路，旧来源/覆盖失配则拒绝。此次 0 模型/native/owner/逆解，单计划 native、全成本和新 owner 接线分别待实际资格。
 
+[未来任务原输入恢复](content_conditional_control_20270101/video_future_recovery_20270102/ACTUAL_READOUT_ZH.md)已经实际完成：固定34 captures的136个第4–7帧，经原RGB32处理得到train/validation/test三份FUTURE，共417,792字节，全部长度和原SHA256完全匹配。数据成员、顺序和136个帧块另经独立读回；此次未运行模型或质量评分。Task B可据此进入新27路任务、真实persistence输出、配对未来law与费用资格；旧known-frame3任务的零copy误差不能移用。
+
 ## 5. 全局组合最优与模型能力训练是两件相连的事
 
 固定节点参数、只改变后继得分时，单层 \(U=H^{-1}(\Phi_\beta)\) 的 argmax 与 \(\Phi_\beta\) 相同，且 \(\nabla U=\nabla\Phi_\beta/H'(U)\)。若更新再乘 H'，rho/lambda 在该方向中消去。因此单层 scalar loss 的“神经效用”命名不能证明已经训练了跨期生成控制。
@@ -129,7 +131,7 @@ HIA 有用的角色是把动作、资源、观察、提交、恢复和执行回�
 
 在同一冻结 hidden 上令 W(w)=Σw_kW_k、b(w)=Σw_kb_k，并将训练 logits 约束在既有 tanh 平方损失凸域内，原固定经验 NDU 的 argmax 等于相应凹 F 的 argmax。固定 image atoms 仍进入共同均值、方差和边际权重；不能删除它们后继续称为原共同目标。候选可以由低维浮点方法提出，再用真实梯度包围及线性上界核验指定域内的最优差，最后合成一个实际末层。[完整合同](content_conditional_control_20270101/theory/FROZEN_HEAD_CONVEX_NDU_CONTRACT_ZH.md)给出原参数、mask、slab、误差、成本和失效条件。
 
-历史 Torch 图像 atoms 的 44 个初始参数、原输入及行序身份已对齐，仍需闭合 Torch 与后续 NumPy 的归约误差桥；不能把旧 atoms 直接替代 e470 未单独保存的原 image atoms。本轮已恢复最小图像输入，并继续通过 HeptaRuntime 的 Colab 进行独立环境与原 producer 资格。实际 speech 输入为 signed PCM 和有序帧，经 64→32 每帧映射、HCSN 末状态和 hidden64；当前证据未把失败归因于相位或符号丢失。
+历史 Torch 图像 atoms 的 44 个初始参数、原输入及行序身份已对齐，仍需闭合 Torch 与后续 NumPy 的归约误差桥；不能把旧 atoms 直接替代 e470 未单独保存的原 image atoms。本轮已恢复最小图像输入；[HeptaRuntime Colab 导入探针](image_law_reconstruction_20270102/import_probe_v2/README_ZH.md)实际完成并释放，四份输入与22个参数张量身份核对通过。实际环境为 Python 3.13.18 / Torch 2.14.1+cpu / NumPy 2.4.6；本次0模型构造、前向、loss及逆根，producer数值同一性仍待后续实验。实际 speech 输入为 signed PCM 和有序帧，经 64→32 每帧映射、HCSN 末状态和 hidden64；当前证据未把失败归因于相位或符号丢失。
 
 [fullfit 精确方向实际](content_conditional_control_20270101/frozen_head_direction_stdlib_20270102/actual_local_v2/)已完成原输出/权重整数点积与 45 项独立检查；image 支持 [-4,0] 下方向严格正，但 α=1 仍是原 validation 已拒绝的同一 fullfit 头。[四个 OOF 输出的实际结果](content_conditional_control_20270101/oof_output_portfolio_20270102/actual_v1/RESULT.json)则给出四个严格负方向；[独立读回](content_conditional_control_20270101/oof_output_portfolio_20270102/independent_readback/v3/INDEPENDENT_READBACK.json)81 项通过，当前聚合 256 行、连同两个保留失败共 320 行，没有重跑模型或原点积。结合[输出组合凹性](content_conditional_control_20270101/oof_output_portfolio_20270102/OUTPUT_PORTFOLIO_CONCAVITY_ZH.md)，零输出是该四输出非负 simplex 的唯一全局最优。下一有限步任务改变为有号输出族，预先固定方向、步长与验收下界；它仍须实际执行误差、PCM 量化与新独立任务证据，不能作为未见泛化结果。
 [聚焦 CI 原件与读回](cell_global_ndu_interface_20270101/focused_ci_20270101/README_ZH.md) 已发布：实际 [run 53258012931](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53258012931) 编译固定源码 `ac39908cc18c1528bc5f0b4978985f01f1593f58`，32 个指定 Cell 和 5 个 NDU identity 测试全部通过，0 重试；原 candidate/workspace/lock/source-policy、Clippy 与 Neuron 格式门全部通过。24 个原 artifact 成员、10 对执行记录/日志和精确测试名称均经独立只读核验。首次 run 53256122657 在检出全部分支/标签历史时超时，0 Rust 测试；修复为完整工作树和固定源码/直接父提交的 depth-2 检出后取得上述成功。它仍只资格化固定源码的聚焦范围，不覆盖全仓、反向消费者、HIA 原生或全局 generation solver 接线。
