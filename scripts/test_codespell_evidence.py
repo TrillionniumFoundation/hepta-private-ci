@@ -1240,10 +1240,21 @@ class HistoricalReplayTests(unittest.TestCase):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
         ledger = json.loads(data)
         files, expected, _ = gate.load_ledger(data, gate.LEDGER_DIGEST)
-        binding = ledger["current_main_changed_source_review"]["source_binding"]
+        prior_binding = ledger["current_main_changed_source_review"]["source_binding"]
+        binding = ledger["current_main_source_followup_review_20270102"][
+            "source_binding"
+        ]
         path = binding["path"]
-        old_blob = binding["prior_entry"]["blob"]
+        old_blob = prior_binding["prior_entry"]["blob"]
         current_blob = binding["new_source_blob"]
+        self.assertEqual(path, prior_binding["path"])
+        self.assertEqual(
+            binding["prior_entry"]["blob"], prior_binding["new_source_blob"]
+        )
+        self.assertEqual(binding["old_line"], prior_binding["new_line"])
+        self.assertEqual(
+            binding["diagnostic_sha256"], prior_binding["diagnostic_sha256"]
+        )
         entry = gate.HISTORICAL_REPLAY[path]
         self.assertEqual(files[path], current_blob)
         sources, bindings = gate.historical_replay_plan(files)
@@ -1270,11 +1281,16 @@ class HistoricalReplayTests(unittest.TestCase):
         self.assertEqual(old_bindings, {path: current_blob, entry["source"]: old_blob})
         original_digest = gate.LEDGER_DIGEST
         try:
-            gate.LEDGER_DIGEST = ledger["current_main_changed_source_review"][
-                "previous_ledger_sha256"
-            ]
-            with self.assertRaisesRegex(ValueError, "lacks its sealed review"):
-                gate.historical_replay_plan({path: current_blob}, {path: entry})
+            for review in (
+                "current_main_changed_source_review",
+                "current_main_source_followup_review_20270102",
+            ):
+                gate.LEDGER_DIGEST = ledger[review]["previous_ledger_sha256"]
+                with (
+                    self.subTest(review=review),
+                    self.assertRaisesRegex(ValueError, "lacks its sealed review"),
+                ):
+                    gate.historical_replay_plan({path: current_blob}, {path: entry})
         finally:
             gate.LEDGER_DIGEST = original_digest
         for changed in (

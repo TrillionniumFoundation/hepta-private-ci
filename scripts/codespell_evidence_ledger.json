@@ -1230,11 +1230,11 @@
     },
     {
       "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
-      "blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+      "blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
       "review_reason": "A hostname in the cited author-hosted publication URL.",
       "diagnostics": [
         {
-          "line": 472,
+          "line": 476,
           "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
           "count": 1
         }
@@ -1818,6 +1818,136 @@
         "name": "current_current",
         "source_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
         "source_bytes": 66420,
+        "returncode": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ],
+    "unchanged_ledger_scope": {
+      "diagnostic_files": 77,
+      "diagnostic_occurrences": 220,
+      "encoding_warning_files": 16
+    }
+  },
+  "current_main_source_followup_review_20270102": {
+    "authority": "Current task authorization to audit the repository and repair ordinary CI blockers.",
+    "review_date": "2027-01-02",
+    "review_timezone": "America/New_York",
+    "source_commit": "0e0bccdc5eab14e9865d88bf5bcc91726bf4571b",
+    "previous_ledger_sha256": "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59",
+    "review_method": "Read the complete four-line insertion and compare both full documents. Actual Codespell 2.4.3 scans from the workflow hash-pinned wheel use unchanged historical configuration and ignore bytes, disabling the later exact-line exclusion as in the original gate. Both historical scans retain the same sole publication-hostname diagnostic; current configuration yields zero diagnostics for both versions. The unchanged citation line moves from 472 to 476. No new token, scanner rule or exclusion is admitted.",
+    "review_scope": "One ordinary publication-address spelling exception on exact document bytes. This does not validate research claims, experiments, or the full-repository scan. Separate individual owner approval is not asserted. All prior review records remain unchanged.",
+    "source_binding": {
+      "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+      "prior_entry": {
+        "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+        "blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "review_reason": "A hostname in the cited author-hosted publication URL.",
+        "diagnostics": [
+          {
+            "line": 472,
+            "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+            "count": 1
+          }
+        ]
+      },
+      "old_source_sha256": "34ef62919efaac5e4c4e1ebab819c5ca2305895215b54901ef43f236d8ced5f3",
+      "old_source_bytes": 66420,
+      "new_source_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
+      "new_source_sha256": "d49a9000e1a8d16d49eaeb45b21440099dbb3cd960a00a20c60d04fb922935b2",
+      "new_source_bytes": 66989,
+      "same_citation_line_sha256_including_newline": "6f086e39a750541b3c8dd124af1434aa95d45297143187e278633234db48903d",
+      "old_line": 472,
+      "new_line": 476,
+      "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+      "diagnostic_count_before_and_after": 1,
+      "encoding_warning_count_before_and_after": 0
+    },
+    "scanner_version": "2.4.3",
+    "scanner_wheel_sha256": "af2505b335e8573dbd2d384d1c4ef498f4006f4ba2d6fceca01e55b91f52628a",
+    "historical_config_blob": "a5ead6554ef995d6561ec33f8c064f4473b72462",
+    "historical_ignore_blob": "0da447f000de188776a33e770c2d2d77b37f97ee",
+    "fresh_targeted_scans": [
+      {
+        "name": "old_historical",
+        "command": [
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "codespell_lib",
+          "--config",
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/historical.ini",
+          "--count",
+          "--ignore-words",
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/config/scripts/codespell_reviewed/.codespellignore",
+          "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md"
+        ],
+        "cwd": "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/old_tree",
+        "started_utc": "2027-01-02T13:49:17.315838+00:00",
+        "finished_utc": "2027-01-02T13:49:17.383410+00:00",
+        "returncode": 65,
+        "stdout_sha256": "75bc816d540b6dac9525e7072c2f9d6ac26fb6d4462e3f0f8156f3bc72ce8445",
+        "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "name": "old_current",
+        "command": [
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "codespell_lib",
+          "--count",
+          "--ignore-words",
+          ".codespellignore",
+          "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md"
+        ],
+        "cwd": "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/old_tree",
+        "started_utc": "2027-01-02T13:49:17.383646+00:00",
+        "finished_utc": "2027-01-02T13:49:17.458392+00:00",
+        "returncode": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "name": "current_historical",
+        "command": [
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "codespell_lib",
+          "--config",
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/historical.ini",
+          "--count",
+          "--ignore-words",
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/config/scripts/codespell_reviewed/.codespellignore",
+          "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md"
+        ],
+        "cwd": "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/current_tree",
+        "started_utc": "2027-01-02T13:49:17.459095+00:00",
+        "finished_utc": "2027-01-02T13:49:17.535549+00:00",
+        "returncode": 65,
+        "stdout_sha256": "880489099d4c7a48252d7585b1e4fb778eb0388604c04f2b715253e9d174dc08",
+        "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "name": "current_current",
+        "command": [
+          "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "codespell_lib",
+          "--count",
+          "--ignore-words",
+          ".codespellignore",
+          "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md"
+        ],
+        "cwd": "/home/qian-qi/trnm-b11-continuation-20270102-4b3df1a4/CI_CODESPELL_REVIEW/current_tree",
+        "started_utc": "2027-01-02T13:49:17.535767+00:00",
+        "finished_utc": "2027-01-02T13:49:17.609652+00:00",
         "returncode": 0,
         "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stderr_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
