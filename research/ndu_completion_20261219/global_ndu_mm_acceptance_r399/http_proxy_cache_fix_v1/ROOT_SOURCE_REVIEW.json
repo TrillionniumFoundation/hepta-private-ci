@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.async-proxy-cache.root-source-review.v1",
+  "status": "SOURCE_ACCEPTED_RUST_UNRUN",
+  "parent": "915b23bf33d62edb2371cd35c2633d3a2085d438",
+  "original_packet_blob": "eaa3684d884444ff6e3eb5dedfa0a2ac98f0523e",
+  "original_packet_bytes": 604453,
+  "original_packet_sha256": "9fb3b396510dab70dd56955d80d8c15efc5ddd2be65428831ef9501c1841250b",
+  "whole_packet_members_verified": 44,
+  "changed_source_paths": [
+    "codex-rs/http-client/src/outbound_proxy.rs",
+    "codex-rs/http-client/src/outbound_proxy_cache_contention_tests.rs"
+  ],
+  "source_changed_lines": 163,
+  "source_readback": "Original production file fetched at the exact parent equals whole reviewed before bytes and Git object 27d1a80587d2a018d6774e0c8f7aa4e59dcb7556.",
+  "rationale": "The async caller reaches the cache before its first await while the synchronous resolver can hold the same Mutex through a platform lookup. The fast path now uses try_lock; a miss returns to the original semaphore and blocking resolver path.",
+  "preserved": [
+    "Synchronous single-flight resolver and poison rejection",
+    "Native platform semaphore ownership inside the running blocking closure",
+    "Cache key, TTL and maximum entries",
+    "Original HTTP deadline and route/TLS behavior",
+    "Original 657-line tests and locked dependencies"
+  ],
+  "regression_definitions": [
+    "Current-thread runtime remains available after an actual resolver has signaled that it holds the same cache lock; release and join before assertions.",
+    "Windows/macOS public async caller waits for the original permit and cancelling that waiter leaves the actual running resolver's permit held.",
+    "An isolated poisoned cache misses the fast path but is rejected by the real slow resolver before the platform closure is called."
+  ],
+  "platform_scope": "Linux can qualify the first and third definitions. The native public-call definition requires actual Windows or macOS execution. Existing nonnative public async synchronous fallback is unchanged.",
+  "root_review_scope": "Complete diff and 148-line new tests; exact source joins for all 44 packet members; focused review of actual async, cache, slow resolver, permit and routing call sites. No new canonical audit credit.",
+  "rust_commands": 0,
+  "ast_executions": 0,
+  "ci_runs_for_this_fix": 0,
+  "model_calls": 0,
+  "canonical_new_credit": 0,
+  "normal_gate": [
+    "just test --locked -p codex-http-client",
+    "just fix --locked -p codex-http-client",
+    "just fmt --base 915b23bf33d62edb2371cd35c2633d3a2085d438"
+  ],
+  "required_existing_binary": "custom_ca_probe must be supplied by its real same-source Cargo compiler-artifact before the crate's existing ca_env tests.",
+  "outstanding": [
+    "Scoped normal Rust gate",
+    "Native Windows/macOS public async regression"
+  ]
+}

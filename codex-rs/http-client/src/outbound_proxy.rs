@@ -593,7 +593,16 @@ static SYSTEM_PROXY_CACHE: OnceLock<Mutex<HashMap<String, CachedSystemProxyDecis
 
 fn cached_system_proxy_decision(request_url: &str) -> Option<SystemProxyDecision> {
     let cache = SYSTEM_PROXY_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    let mut cache = cache.lock().ok()?;
+    cached_system_proxy_decision_with(cache, request_url)
+}
+
+fn cached_system_proxy_decision_with(
+    cache: &Mutex<HashMap<String, CachedSystemProxyDecision>>,
+    request_url: &str,
+) -> Option<SystemProxyDecision> {
+    // The async fast path must not wait for a synchronous resolver's cache lock.
+    // Poison still misses here; resolve_system_proxy_with rejects it on the slow path.
+    let mut cache = cache.try_lock().ok()?;
     let key = system_proxy_cache_key(request_url);
     cached_system_proxy_decision_from_cache(&mut cache, &key, Instant::now())
 }
@@ -879,3 +888,7 @@ mod redirect_integration_tests;
 #[cfg(test)]
 #[path = "outbound_proxy_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "outbound_proxy_cache_contention_tests.rs"]
+mod cache_contention_tests;
