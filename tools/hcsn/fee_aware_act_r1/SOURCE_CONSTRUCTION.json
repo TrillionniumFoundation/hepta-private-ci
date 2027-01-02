@@ -1,0 +1,158 @@
+{
+  "candidate_arithmetic_calls": 0,
+  "candidate_reference_imports": 0,
+  "external_input_output_work_bytes": [
+    32,
+    96,
+    0
+  ],
+  "external_output_writer": "act_publish",
+  "fixed_domain": {
+    "atanh_shift": 10,
+    "atanh_terms": 10,
+    "denominator_bits": 59,
+    "final_shift": 123,
+    "max_abs_action": 64512,
+    "output_abs_bits": 122,
+    "weighted_abs_bits": 244
+  },
+  "foreign_common_extent_planned": 97,
+  "new_functions": [
+    {
+      "blocks": 5,
+      "name": "f0",
+      "ops_and_terminators": 67
+    },
+    {
+      "blocks": 22,
+      "name": "act_core",
+      "ops_and_terminators": 212
+    },
+    {
+      "blocks": 5,
+      "name": "act_zero_test",
+      "ops_and_terminators": 17
+    },
+    {
+      "blocks": 6,
+      "name": "act_from_small",
+      "ops_and_terminators": 26
+    },
+    {
+      "blocks": 4,
+      "name": "act_increment",
+      "ops_and_terminators": 24
+    },
+    {
+      "blocks": 6,
+      "name": "act_shift_left",
+      "ops_and_terminators": 33
+    },
+    {
+      "blocks": 6,
+      "name": "act_divide_small",
+      "ops_and_terminators": 33
+    },
+    {
+      "blocks": 10,
+      "name": "act_product",
+      "ops_and_terminators": 64
+    },
+    {
+      "blocks": 6,
+      "name": "act_qproduct",
+      "ops_and_terminators": 20
+    },
+    {
+      "blocks": 7,
+      "name": "act_initial_ratio",
+      "ops_and_terminators": 44
+    },
+    {
+      "blocks": 23,
+      "name": "act_log_magnitude",
+      "ops_and_terminators": 133
+    },
+    {
+      "blocks": 20,
+      "name": "act_bracket",
+      "ops_and_terminators": 155
+    },
+    {
+      "blocks": 5,
+      "name": "act_difference",
+      "ops_and_terminators": 19
+    },
+    {
+      "blocks": 12,
+      "name": "act_round_endpoint",
+      "ops_and_terminators": 79
+    },
+    {
+      "blocks": 7,
+      "name": "act_ordered",
+      "ops_and_terminators": 19
+    },
+    {
+      "blocks": 1,
+      "name": "act_publish",
+      "ops_and_terminators": 139
+    }
+  ],
+  "new_opcodes": [
+    "bit.and",
+    "bit.or",
+    "bit.xor",
+    "bool.and",
+    "bool.or",
+    "borrow.mut",
+    "buffer.fill",
+    "buffer.len",
+    "buffer.load.u64.le",
+    "buffer.new",
+    "buffer.store.u64.le",
+    "call",
+    "compare.eq",
+    "compare.ge",
+    "compare.gt",
+    "compare.le",
+    "compare.lt",
+    "compare.ne",
+    "const",
+    "int.add.checked",
+    "int.add.wrap",
+    "int.div.checked",
+    "int.mul.checked",
+    "int.rem.checked",
+    "int.shl.checked",
+    "int.shr.checked",
+    "int.sub.checked",
+    "int.sub.wrap",
+    "loan.end",
+    "owner.drop",
+    "select"
+  ],
+  "official_parse_verify_emit_vm_native_executions": 0,
+  "owner_lifecycle": "f0 validates input, allocates exactly one private 4096-byte buffer, calls act_core, ends its unique mutable loan, drops the owner and returns the exact code.",
+  "planned_semantics_not_yet_qualified": [
+    "finite-domain fee optimum",
+    "all refusal paths preserve external output/work",
+    "independent bigint/limb equality"
+  ],
+  "private_limb_format": "u16 represented in zero-extended u64 little-endian slots",
+  "private_owned_bytes": 4096,
+  "reused_functions": [
+    "d5_zero",
+    "d5_copy",
+    "d5_get",
+    "d5_compare",
+    "d5_multiply_small",
+    "d5_add",
+    "d5_subtract"
+  ],
+  "reused_sha256": "50380b47fd66f357b401f12f35ef6faf0ccc445b053015ba756094755d94bb3c",
+  "schema": "fee-aware-act.source-construction.r1",
+  "scope": "Only deterministic source spelling and local graph/call-type checks; not an official assembler, numerical evaluator or proof of acceptance.",
+  "source_bytes": 79438,
+  "source_sha256": "243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"
+}

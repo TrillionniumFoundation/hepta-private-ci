@@ -421,3 +421,16 @@ current140 的完整 Clippy tests 检查曾发现23处测试 fixture 的 expect_
 真实seed/t1/t64下一步预测位模式分别为 `0x3fe0000000000000`、`0x3fdaaaaaaaaaaaac`、`0x3f9f0ff4d35661c3`；t64约0.0303343061，预测第65次观察但不推进状态。完整公共科学捕获有554文件、314个不同字节对象，所有对象逐字从原归档取出并完整解码回读；运行账户及完整控制原件仍保管于私密Library。
 
 本结果关闭固定面板的forecast原生资格缺口，同时确认首版费用ACT的[1/8,7/8]域不能接t64。新宽域ACT正在基于[1/128,127/128]重新推导并实现；旧统一概率epsilon只覆盖short-D5 t0..4，不能自动转成全64步误差保证。下一步是实际forecast八字节进入ACT、完整model/state/cursor一致、原owner在不同新任务使用与全部成本/风险预算闭环。当前新增observation、fit、state transition、VM、owner adoption均为0；480风险行仍HOLD，端到端RSI未闭合。
+
+
+## 16. 异构细胞增量审阅与宽域费用 ACT R1 源码
+
+会话日期按用户环境为 2026-12-31（America/New_York）；既有文件标题和原执行的 UTC 时间保持原样。本次增量审阅固定 `da321d218b4bb5444322873aa05080b9a8cb50c5`，发布准备快照为 `4c949df34c56fe6cbd03400f3c16b2f24ca917a1`，保留其后续五次并发提交。完整判断见 [主线增量审阅](MAIN_INCREMENT_REVIEW_R3_ZH.md)。
+
+当前 Mixed 有 Sparse、Temporal、TemporalV2、Program、PhaseBelief、PhasePairProgram 六个内核标签；功能细胞仍按 PERC、MEM、PRED、CTRL、ACT、VERIFY、LEARN 七族及合法角色分化。Pair 的27项定向与580项默认包资格互有重叠；Program 的53,792次 warm forward、38,432行冷重放和合同正控制36次 native 属于各自固定源码报告。Temporal V2 R2 的2806项分类检查仍是参考 API 的资格。这些数量分别记录，不能累计成最新全仓的一次通过或现实任务收益。
+
+已定位的生产接面是具体的：Gaussian 17,584 B frame 当前只实现数值 codec，未成为 CellCheckpoint，未加入 Mixed。已有 forecast_before_observation_bits 保存本帧末观测之前的预测；新因果 forecast 的19,328 B→8 B 才描述下一观察。下一步应显式绑定完整模型、原 frame、实际8字节、成本与原 owner，随后在不同任务冷使用。
+
+新 [费用 ACT R1](../../tools/hcsn/fee_aware_act_r1/THEORY_AND_BYTE_CONTRACT_R1_ZH.md) 扩展在线概率域至 [1/128,127/128]，接受五种费用，按连续凹目标的相邻两格用有向 Q192 对数区间选择动作。根审已全文读取 bigint/limb 参考、HIA 生成器与复用原语，给出 [独立数学与源码审阅](../../tools/hcsn/fee_aware_act_r1/ROOT_MATH_AND_SOURCE_REVIEW_R1_ZH.md)：概率分母2^59、最终右移123位、符号与向外舍入、整数容量、私有内存访问及正常释放路径均有明确前提。宽域源 Core 为79,438 B，SHA256 `243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174`。本次提交提供完整源和静态推导；实际官方工具链与数值资格分别绑定随后原执行回执，不能由源发布推定。
+
+同一审阅确认实际 speech 编码器逐帧64→32的实数线性投影存在不可恢复方向，但这不等于已找到合法 int16 输入的逐位碰撞。研发应依次比较固定头、末状态与完整轨迹读出、以及更充分输入通道，分别计入资源成本。下一批生产工程继续沿异构内核批执行、参数型信用与历史、父子谱系和原 owner 路由交接推进。完整 RSI 仍以跨代自主修改、独立新任务净收益与改进器效率为判据。
