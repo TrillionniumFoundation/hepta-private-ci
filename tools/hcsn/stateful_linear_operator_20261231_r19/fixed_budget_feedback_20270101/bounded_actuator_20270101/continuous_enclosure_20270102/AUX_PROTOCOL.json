@@ -1,0 +1,22 @@
+{
+  "id": "continuous_residual_auxiliary_selfcheck_v1",
+  "purpose": "Finite functional checks for exact-rational enclosure helpers; no candidate solve, no repetition of the earlier 33-reference panel.",
+  "precision": 60,
+  "manufactured_cell_points": {
+    "time": 9,
+    "space": 13
+  },
+  "planned_checks": [
+    "hidden_internal_saturation_whole_cell_bounds",
+    "specified_policy_interval_whole_cell_bounds",
+    "nonuniform_hermite_polynomial_reproduction",
+    "full_edge_join_and_broken_mixed_jet_rejection",
+    "pi_exp_root_outward_intervals",
+    "passive_killed_rectangle_density_upper",
+    "short_window_first_hit_upper_lower",
+    "holder_arithmetic_and_uniform_cap"
+  ],
+  "execution_limit_seconds": 90,
+  "scope_limit": "Finite checks do not replace the algebraic proof of Bernstein, Ito and Girsanov bounds; no full HCSN field has yet been certified.",
+  "failure_rule": "Preserve all executed source identities and failures. No changing thresholds in this protocol after execution."
+}
