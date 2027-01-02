@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 MANIFEST = Path(__file__).with_suffix(".json")
-MANIFEST_SHA256 = "105a0656c113e15faacc0e5ea567406beaa12d562d95cf96610b6cb646df42c3"
+MANIFEST_SHA256 = "d2ec14a370389a97fcb3bee4f3fd3c71da20b8213bc52c4f0873904c3a055fdf"
 SOURCE_PATHS = (
     "codex-rs/hepta-neuron/BUILD.bazel",
     "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",

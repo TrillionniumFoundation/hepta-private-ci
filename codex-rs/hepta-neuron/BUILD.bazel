@@ -58,3 +58,12 @@ exports_files(
         "//codex-rs/hepta-infer-worker-host:__pkg__",
     ],
 )
+
+exports_files(
+    [
+        "fixtures/gaussian_pairwise_v1/model.bin",
+        "fixtures/gaussian_pairwise_v1/native_seed.bin",
+        "fixtures/gaussian_pairwise_v1/native_t1.bin",
+    ],
+    visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
+)
