@@ -31,10 +31,13 @@ def main():
     protocol = json.loads((root/"PROTOCOL.json").read_text())
     freeze_bytes = (root/"SOURCE_FREEZE.json").read_bytes()
     freeze = json.loads(freeze_bytes)
-    resource.setrlimit(resource.RLIMIT_CPU, (240, 245))
+    process_limit = protocol["budgets"]["process_cpu_hard_seconds"]
+    resource.setrlimit(resource.RLIMIT_CPU, (process_limit, process_limit))
     def check(name, passed, **details):
         checks.append(dict(name=name, passed=bool(passed), details=details))
     try:
+        check("process_cpu_hard_cap", resource.getrlimit(resource.RLIMIT_CPU) == (process_limit, process_limit),
+              actual_limits=resource.getrlimit(resource.RLIMIT_CPU), declared_hard_seconds=process_limit)
         for item in freeze["files"]:
             path = root/item["path"]
             if path.parent != root or path.suffix not in (".py", ".json"):
@@ -251,6 +254,7 @@ def main():
         calls_rejected_or_failed=sum(row["status"] == "rejected_or_failed" for row in calls),
         science_cpu_seconds=time.process_time()-start_cpu, elapsed_seconds=time.monotonic()-start_wall,
         versions=versions, platform=platform.platform(),
+        actual_process_cpu_limits=resource.getrlimit(resource.RLIMIT_CPU),
         github={name:os.environ.get(name) for name in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")},
         source_scope="finite single-cell one-hit grid qualification; no owner or application adoption",
         checks=checks)

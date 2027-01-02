@@ -1,6 +1,6 @@
 {
   "schema": "hcsn.bounded_actuator.protocol.v1",
-  "label": "bounded-one-hit-actuator-20270101-v2",
+  "label": "bounded-one-hit-actuator-20270101-v3",
   "status_at_freeze": "not_executed",
   "timezone": "America/New_York",
   "purpose": "Finite-grid bounded-control qualification; separate analytic feasibility, same-dual C and same-risk J.",
@@ -84,7 +84,7 @@
   "same_risk": {
     "epsilon": 0.35,
     "grid_steps": 600,
-    "risk_tolerance": 2e-7,
+    "risk_tolerance": 2e-07,
     "max_solves": 28,
     "policies": [
       "optimal",
@@ -94,7 +94,7 @@
   "tight_budget": {
     "epsilon": 0.29,
     "grid_steps": 600,
-    "risk_tolerance": 0.000002,
+    "risk_tolerance": 2e-06,
     "max_solves": 28,
     "policy": "optimal",
     "clipped_finite_dual_limit": 20
@@ -104,10 +104,10 @@
     "constant_risk_fine_abs": 0.003,
     "constant_energy_fine_abs": 0.002,
     "constant_refinement_ratio": 0.8,
-    "grid_dominance_abs": 2e-7,
-    "forward_mass_abs": 5e-9,
-    "forward_objective_abs": 5e-9,
-    "value_decomposition_abs": 5e-9,
+    "grid_dominance_abs": 2e-07,
+    "forward_mass_abs": 5e-09,
+    "forward_objective_abs": 5e-09,
+    "value_decomposition_abs": 5e-09,
     "hamiltonian_dense_abs": 2e-10
   },
   "budgets": {
@@ -135,5 +135,6 @@
     "first": "HeptaRuntime Colab/Kaggle",
     "blocker": "direct SSH owner stopped; no automatic replacement",
     "fallback": "finite GitHub Actions path-scoped push qualification; no schedule"
-  }
+  },
+  "launch_contract_revision": "Enforce and record actual soft/hard CPU limit 240/240; preserve prior V2 configuration 240/245 and its science."
 }
