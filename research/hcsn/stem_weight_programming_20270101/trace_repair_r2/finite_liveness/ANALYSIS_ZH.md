@@ -66,6 +66,8 @@ start → candidate → no_effect → candidate。
 verified/no_effect/uncertain始终是不同标签，未知或失配回执不会变成no_effect。
 成功反馈清pending且不改attempts；revalidate只改时间；失败调用在提交前拒绝。
 该投影忘掉时间、frame、UUID、权限和反馈真值，所以它是过近似，不授予真实操作能力。
+该对应只覆盖串行调用这些方法、模型与预算参数固定、外部不直接改写Session字段的执行。
+Python对象属性本身可写；本分析不提供防篡改或多线程并发原子性保证，也不约束另建Session后的累计次数。
 metadata_or_rejected_call的out=0仅表示没有新发射/提案，不声称原owner.output被清零。
 
 对原API全部max_attempts=1..8进行了有限抽象枚举。父在每个预算下有4个可达控制节点；
