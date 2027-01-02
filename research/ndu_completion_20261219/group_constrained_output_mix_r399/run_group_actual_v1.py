@@ -62,27 +62,52 @@ def fraction(value):
     return out
 
 
+def failure(exc):
+    full = traceback.format_exc()
+    return dict(type=type(exc).__name__, message=str(exc), traceback_tail=full[-8192:],
+                traceback_complete=len(full) <= 8192, traceback_utf8=pin(full.encode("utf-8")),
+                io_state=getattr(exc, "evidence_io", None))
+
+
 def write(name, raw):
-    if len(raw) > 3 * MIB or "/" in name:
-        raise ValueError("bounded flat output")
-    fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    state = dict(path=name, bytes_written=0, file_fsync=False, directory_fsync=False,
+                 whole_readback=False, secondary_errors=[])
+    fd, parent, primary = None, None, None
     try:
-        offset = 0
-        while offset < len(raw):
-            count = os.write(fd, raw[offset:])
+        if len(raw) > 3 * MIB or "/" in name:
+            raise ValueError("bounded flat output")
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        while state["bytes_written"] < len(raw):
+            count = os.write(fd, raw[state["bytes_written"]:])
             if count <= 0:
                 raise OSError("nonprogressing write")
-            offset += count
+            state["bytes_written"] += count
         os.fsync(fd)
-    finally:
-        os.close(fd)
-    parent = os.open(".", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-    try:
+        state["file_fsync"] = True
+        parent = os.open(".", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         os.fsync(parent)
+        state["directory_fsync"] = True
+        if Path(name).read_bytes() != raw:
+            raise ValueError("whole output readback")
+        state["whole_readback"] = True
+    except BaseException as exc:
+        primary = exc
+        state["first_error"] = dict(type=type(exc).__name__, message=str(exc))
     finally:
-        os.close(parent)
-    if Path(name).read_bytes() != raw:
-        raise ValueError("whole output readback")
+        for descriptor, scope in ((parent, "parent_close"), (fd, "file_close")):
+            if descriptor is None:
+                continue
+            try:
+                os.close(descriptor)
+            except BaseException as exc:
+                row = dict(scope=scope, type=type(exc).__name__, message=str(exc))
+                state["secondary_errors"].append(row)
+                if primary is None:
+                    primary = exc
+                    state["first_error"] = row
+    if primary is not None:
+        primary.evidence_io = state
+        raise primary
     return pin(raw)
 
 
@@ -181,7 +206,7 @@ def run(config):
             endpoint_terminal_residual_bounds=dict(validation=validation_residuals,test=test_residuals))
         report.update(status="PASS", result=result)
     except BaseException as exc:
-        error = dict(type=type(exc).__name__, message=str(exc), traceback=traceback.format_exc()[-8192:])
+        error = failure(exc)
         report.update(status="FAILED", first_error=error)
     finally:
         signal.alarm(0)
@@ -212,10 +237,17 @@ def run(config):
         summary.update(archive=write("GROUP_ACTUAL.zip", memory.getvalue()),
                        full_actual=pin(entries["FULL_ACTUAL.json"]), archive_complete=True)
     except BaseException as exc:
-        retention = dict(type=type(exc).__name__, message=str(exc))
+        retention = failure(exc)
         summary.update(status="FAILED", numerical_status=report["status"],
                        retention_error=retention, first_error=error or retention)
         error = error or retention
-    write("GROUP_STATUS.json", raw_json(summary))
-    print(json.dumps(summary, sort_keys=True))
+    try:
+        write("GROUP_STATUS.json", raw_json(summary))
+    except BaseException as exc:
+        retained_error = failure(exc)
+        summary.update(status="FAILED", status_retention_error=retained_error,
+                       first_error=error or retained_error)
+        print(json.dumps(summary, sort_keys=True), flush=True)
+        return 1
+    print(json.dumps(summary, sort_keys=True), flush=True)
     return 0 if error is None else 1
