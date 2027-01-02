@@ -47,3 +47,9 @@ entropy_control、coupled_entropy_control、rate_edit 与小图 fixed_budget_fee
 固定 18e2911c 的[新增十模块补审](audit_increment_20270102/HCSN_New_Module_Semantic_Review_20270102_ZH.md)完成 53 份全文、1 份完整差分、1 份当前总表相关节、1 份历史标题扫描；56 个文本 blob 重算一致、18 个声明 pin 一致。它补齐本批新增模块的明确阅读范围，不把全部 217 模块升级为全依赖/证明验收。ACT R3 与 retention native 的有限通过已经纳入后续衔接，原失败继续按身份保留。
 
 同一 V5 冻结输入在独立 pocket4 完成 2,110 项断言；本地 Python 3.12.16、远端 3.12.14，NumPy 2.3.5 / SciPy 1.17.0 / mpmath 1.3.0 一致。9 项冻结文件及完整 10 文件输入包前后不变；102 项读回核验无失败。详细来源见[公开资格](../hcsn_fbsde_review_20261231/forest_budget_20270102/remote_readback/PUBLIC_QUALIFICATION_V5_ZH.md)。
+
+## 最终理论补充与本任务资源关闭
+
+两条件环境的共同根风险对偶已在[观察准入第 9 节](../hcsn_fbsde_review_20261231/forest_budget_20270102/OBSERVATION_ADMISSION_ZH.md)补齐二次闭式解。它要求环境行动前揭示，或所求固定对偶的条件最优反馈可共同观察实施；没有增加科学运行、任务样本或一般部分观察资格。
+
+本任务 pocket4 临时根目录已限定清理，原删除任务 succeeded/exit 0，另一次只读请求确认根目录不存在。[公开资源关闭记录](../hcsn_fbsde_review_20261231/forest_budget_20270102/remote_readback/PUBLIC_RESOURCE_CLOSURE.json)绑定删除前身份、一次删除与独立缺失读回；完整私有原件已事先保存。原历史 UNKNOWN、GitHub 排队观察及其他任务资源保持各自原状态。
