@@ -18,7 +18,7 @@ concurrency:
 jobs:
   first-hosted-session:
     # One recorded transition of this experimental PR; ordinary CI is unchanged.
-    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == 'cce60240979b8101f9aafe4dff83be95592b15c2' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == '1431fa6d73651b8681962e6f42edf3257ba54109' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -35,7 +35,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/session-python"
           "$RUNNER_TEMP/session-python/bin/python" -m pip install --only-binary=:all: --report "$RUNNER_TEMP/session-python-dependencies.json" numpy==2.3.5
-          "$RUNNER_TEMP/session-python/bin/python" -c 'import fcntl, json, platform, sys; print(json.dumps({"python": sys.version, "platform": platform.platform(), "fcntl": fcntl.__file__, "seals": {k: hasattr(fcntl, k) for k in ("F_SEAL_WRITE", "F_SEAL_GROW", "F_SEAL_SHRINK", "F_SEAL_SEAL", "F_ADD_SEALS", "F_GET_SEALS")}}))'
+          "$RUNNER_TEMP/session-python/bin/python" -c 'import fcntl, json, platform, sys; print(json.dumps({"python": sys.version, "platform": platform.platform(), "fcntl": getattr(fcntl, "__file__", None), "seals": {k: hasattr(fcntl, k) for k in ("F_SEAL_WRITE", "F_SEAL_GROW", "F_SEAL_SHRINK", "F_SEAL_SEAL", "F_ADD_SEALS", "F_GET_SEALS")}}))'
       - name: Materialize exact original images and frozen Session inputs
         run: |
           "$RUNNER_TEMP/session-python/bin/python" -B \
