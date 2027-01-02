@@ -80,3 +80,43 @@ E[(Y-f(H))²|H] = Var(Y|H)+(E[Y|H]-f(H))²
 原INPUT_MANIFEST已经声明validation_test_previously_exposed=true、heldout_kind=development_heldout、pristine_confirmation=false。本次又在选择封存后评价了原test。今后的任何方法设计都必须把这些集合当已见开发数据，不能再把它们升级成独立确认集。最终确认需要另外登记未参与历史选择的数据，并审计冻结encoder及读出训练的覆盖。
 
 这轮闭合的是原输入可恢复、真实局部读出执行、工作/资源/结果完整保全与有限候选拒绝原因；没有闭合语音优于静音、语义能力、共同语义多模态训练，或真正Cell消费绑定全局NDU求解器的路径。
+
+## 7. 已存输入、实际张量与目标含义的独立复核（2027-01-02）
+
+本节读取既存授权 Library 的输入、Actual、Handoff 三个原始 ZIP，并核其完整字节身份。14 个输入文件、36 个冻结科学源、Git 中的 RESULT/SELECTION 与原始包逐字吻合。[新只读结果](independent_review/READBACK_SAVED_INPUTS.json) 给出来源、版本和逐项结果；[追加 reader](independent_review/readback_saved_inputs.py) 复用原 [readback_speech.py](independent_review/readback_speech.py)，没有修改原 reader、科学源、候选、目标或门槛。原 reader 再次生成的 READBACK 与既有 7616 字节、SHA256 `fb45a57d1e8ee98b4fc80ff2231d848c823917412884b5434ece943d2fb8188e` 完全一致。
+
+**原始字节排除了本次可检验的单位和 mask 错误。** 对三个 split 的 192 条 int16 PCM，直接用整数平方和除以 `L*2^30`，复算每例静音 MSE。每条 PCM 的源 hash、有效长度、补零均吻合，逐例复算与保存的 silence/final 损失在绝对误差 2e-18 内相等。int16 除以 32768 的二进制缩放可被 float32 精确表示；实际两步归一化也与直接 FP64 缩放逐元素相等。没有 int16 极值裁剪。训练、验证、测试的能量差是真实原数据差异，不是本轮把验证单位改小。
+
+**实际输出确为零。** 对已保存 SELECTED.train/validation/test 的 PyTorch ZIP，完整反汇编相同张量元数据，并读取三份各 262144 个 FP64 的原存储字节；全部为零，保存长度与输入一致。没有执行 pickle、重新加载模型或生成预测。三份原输出文件 SHA256 均列于只读结果。
+
+| split | 原 PCM 平均能量 C | 推得原输出平均能量 A | 推得输出/目标 alignment | 原输出 MSE 高于静音的例数 |
+|---|---:|---:|---:|---:|
+| train | 0.004929705529560645 | 0.00007494344403950728 | 0.04743143876498733 | 49/64 |
+| validation | 0.00030650454992974256 | 0.00006687742584022889 | 0.0034534954182255185 | 64/64 |
+| test | 0.0001626565077991375 | 0.00006791105590005576 | 0.0010723816418862625 | 64/64 |
+
+这里 C 来自整数 PCM；A、B 来自已保存的 original、静音、固定 gain 输出损失的事后代数重算。若 `m1=A-2B+C`、`ma=a²A-2aB+C`，则 `A=(ma-C-a*(m1-C))/(a²-a)`、`B=(A-m1+C)/2`，alignment 为 `B/sqrt(A*C)`。没有新拟合，不能把这些由已舍入 FP64 数字推得的矩称作新的原始预测。输出能量大致保持，而跨说话人的目标相关性接近零；这支持读出迁移失败的解释，仍不能单凭观察区分表示丢失、估计过拟合和录音分布变化。逐例相对能量损失 `mean(MSE/C)` 为 1.012956、2.994055、1.517664，仅是诊断，不进入原选择器或改写任务权重。
+
+冻结 filename 按原数字命名格式解析后，三个 split 均包含十类。**任何只观察这份恒零波形的固定确定性数字分类器，只能给所有样本同一预测**；其准确率上界为 train 8/64、validation 9/64、test 10/64，balanced accuracy 为 1/10。该界排除输入、文件名、原长度、说话人及行号等旁路；若 evaluator 接收这些旁路，就不能再引用此界。这里使用的是原件元数据标签，没有新增听觉转写、ASR 或感知质量实验，尤其不能假定每条最长 4096 点前缀都完整保留原词的可懂信息。
+
+**NDU 算术与语义缺口应分别归因。** 复用原 reader 再次确认 selection 事件 436 先于首次 test 前向 437；24 个已保存标量摘要按相同图像矩与逐例语音损失重算，最大一致误差为 1.11e-16，没有新增逆求根。既有六候选仍仅 silence 通过双门。原 `common_value/choose` 使用波形损失和固定 128 原子 task-mixture，不含数字 outcome，也没有扣 candidate 相关费用；费用是外部工作账和上限。零 head 后仍执行原 HCSN 完整前向，不能给它补写未执行的计算节省。
+
+在该固定 law 上，`H'(u)=1.02+0.005*tanh(u)>0`，单原子导数为 `p_i*(1-0.1*(y_i-mean)/sqrt(1+variance))/H'(u)`。原域 `y∈[-4,0]` 使括号至少 0.6。验证与测试逐例语音损失全部下降、图像不变时，共同 U 上升符合坐标单调性；不是风险公式反常颠倒了波形结果。本轮称谓应保持“固定 task-mixture 共同 U”，不能升级为已具语义 outcome、真实费用和时钟的动态净 NDU。
+
+### 后继协议的三个必要约束（尚未执行）
+
+这些约束落实[既有原始目标](../README_ORIGINAL_GOAL_ZH.md)的任务 manifest、合法条件 law 与费用定义，以及[既有 RSI 收益/谱系条件](../../cell_system_review_20261231/RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)的独立 outcome owner、完整成本、冻结候选和原 owner 采用；不另建计划或 owner。
+
+| 约束 | 最小可证伪检验与合同落点 |
+|---|---|
+| 任务质量与可识别性 | 在候选生成前冻结数字/语音任务、标签身份、evaluator 版本、可见输入、最低质量及保持条件；由独立 outcome owner 产生结果。先验证原目标复制的正对照、silence 与标签置乱的负对照，并核前缀是否足以判定目标。输出可识别性进入任务可行性或 terminal outcome，不能只以 PCM MSE、模型自评分或“非零”作语义证明。 |
+| candidate 的实际费用 | 复用原计费 owner 对每次候选生成、失败求解、完整推理、评价、部署/恢复及 UNKNOWN 预留记账，事前固定单位和未来使用窗口。将推理/动作费用接入该任务的净 atom 与时钟，一次性研究费用另计；不得把 MAC 当完整 FLOP、重扣同一成本或认为静音 head 自动省掉 stem。 |
+| 新说话人任务块与采用 | 原 validation/test 已反复暴露，当前两组各只有一个说话人，不能把同一说话人的 64 条录音直接当 64 个独立跨说话人样本。下一确认集须在候选与评价规则冻结后登记未暴露 speaker/recording blocks，审核原 encoder 的训练覆盖；按真实独立块、全部候选和多代选择分配统计预算。通过后仍须由既有 owner 采用确切 payload，并在另一任务冷使用；HIA 数值门不能自行创造语义标签、独立性或成本证据。 |
+
+本次只读复核新增前向、拟合、梯度和逆求根均为 0。原 `quality=false`、`production_adoption_authorized=false` 及全部失败候选保持。移除唯一可行的 silence 只会使本轮没有合格候选；它不提供新的有内容语音模型。新语义协议、未见说话人确认和成本绑定均仍待实际执行。
+
+从本目录运行追加 reader，两个变量分别指向三个已保存原始 ZIP 的私有目录和一个尚不存在的审计输出文件；公开结果不含 PCM：
+
+```bash
+python3 independent_review/readback_saved_inputs.py --archives "$SPEECH_REVIEW_ARCHIVES" --results actual/results --output "$SPEECH_REVIEW_OUTPUT"
+```
