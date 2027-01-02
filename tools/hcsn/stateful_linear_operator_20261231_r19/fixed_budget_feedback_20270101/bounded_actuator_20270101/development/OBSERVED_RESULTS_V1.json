@@ -1,0 +1,166 @@
+{
+  "schema": "hcsn.bounded_actuator.development_observations.v1",
+  "date": "2027-01-01",
+  "timezone": "America/New_York",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "git_blob": "80af4f8e0474dd64c90700b1faa81def73470a4a",
+    "sha256": "72cc3efef17b29c37678ce96894cc145b819b13afc357379f27328105a95babe",
+    "bytes": 14774
+  },
+  "status": "observed_development_stdout_not_frozen_qualification",
+  "original_json_artifacts": "Written in /tmp; exec host went offline before recovery. This document transcribes retained tool stdout; it is not their original bytes.",
+  "problem": {
+    "beta": 0.2,
+    "diffusion": 0.5,
+    "horizon": 0.75,
+    "refractory": 1,
+    "start": 0.6,
+    "temperature": 0.8,
+    "hit_cost": 0.1,
+    "bound": 1
+  },
+  "analytic_floor_fp64": 0.27437477315901104,
+  "grid_refinements": [
+    {
+      "space_steps": 300,
+      "time_steps": 300,
+      "policy": "clipped_free",
+      "dual": 1.2,
+      "risk": 0.3126109442969623,
+      "original_value": 0.1342700520186363,
+      "penalized_value": 0.5094031851749908
+    },
+    {
+      "space_steps": 300,
+      "time_steps": 300,
+      "policy": "optimal",
+      "dual": 1.2,
+      "risk": 0.3067785302735342,
+      "original_value": 0.1407181784184476,
+      "penalized_value": 0.5088524147466885
+    },
+    {
+      "space_steps": 600,
+      "time_steps": 600,
+      "policy": "clipped_free",
+      "dual": 1.2,
+      "risk": 0.30976573255316436,
+      "original_value": 0.13454342792513507,
+      "penalized_value": 0.5062623069889278
+    },
+    {
+      "space_steps": 600,
+      "time_steps": 600,
+      "policy": "optimal",
+      "dual": 1.2,
+      "risk": 0.30326389063681736,
+      "original_value": 0.14168878214665565,
+      "penalized_value": 0.5056054509108313
+    },
+    {
+      "space_steps": 1200,
+      "time_steps": 1200,
+      "policy": "clipped_free",
+      "dual": 1.2,
+      "risk": 0.3083209220359168,
+      "original_value": 0.1346888070317182,
+      "penalized_value": 0.5046739134748132
+    },
+    {
+      "space_steps": 1200,
+      "time_steps": 1200,
+      "policy": "optimal",
+      "dual": 1.2,
+      "risk": 0.30148500431020453,
+      "original_value": 0.14217300871268593,
+      "penalized_value": 0.5039550138849256
+    }
+  ],
+  "same_risk_grid": {
+    "extent": 9,
+    "space_steps": 600,
+    "time_steps": 600,
+    "epsilon": 0.35,
+    "tolerance": 2e-7,
+    "observations": [
+      {
+        "policy": "clipped_free",
+        "dual": 0.640232849121094,
+        "risk": 0.3499998491846382,
+        "original_value": 0.10178882410379445,
+        "solver_calls": 21
+      },
+      {
+        "policy": "optimal",
+        "dual": 0.6412239074707033,
+        "risk": 0.349999908200379,
+        "original_value": 0.10176187962710703,
+        "solver_calls": 22
+      }
+    ],
+    "development_process_cpu_seconds": 29.893891308
+  },
+  "tight_penalty_grid": {
+    "extent": 9,
+    "space_steps": 600,
+    "time_steps": 600,
+    "observations": [
+      {
+        "dual": 2.4,
+        "policy": "clipped_free",
+        "risk": 0.2979426609209706,
+        "original_value": 0.148741569367183
+      },
+      {
+        "dual": 2.4,
+        "policy": "optimal",
+        "risk": 0.28624565519666734,
+        "original_value": 0.16914668758732573
+      },
+      {
+        "dual": 4.8,
+        "policy": "clipped_free",
+        "risk": 0.29595756639824317,
+        "original_value": 0.151581953843574
+      },
+      {
+        "dual": 4.8,
+        "policy": "optimal",
+        "risk": 0.2808353641917135,
+        "original_value": 0.1867747170921718
+      },
+      {
+        "dual": 9.6,
+        "policy": "clipped_free",
+        "risk": 0.29586291475384563,
+        "original_value": 0.15172205120735954
+      },
+      {
+        "dual": 9.6,
+        "policy": "optimal",
+        "risk": 0.2788997700845251,
+        "original_value": 0.1994373301040714
+      },
+      {
+        "dual": 20,
+        "policy": "clipped_free",
+        "risk": 0.2958626805944425,
+        "original_value": 0.15172239833041942
+      },
+      {
+        "dual": 20,
+        "policy": "optimal",
+        "risk": 0.2781428086681276,
+        "original_value": 0.20952800469255756
+      }
+    ]
+  },
+  "interpretation": [
+    "Finite-grid numerical results, not rigorous continuous error bounds.",
+    "Same fixed dual changes both risk and original business cost.",
+    "The same-risk benefit is small and excludes solver, observation, waiting, failure and rollback costs.",
+    "Original source includes a statically found last-solve budget acceptance bug. The corrected source is a distinct unexecuted candidate until a new run finishes.",
+    "No HIA, NPU, live owner, independent application generalization or universal capability qualification."
+  ]
+}
