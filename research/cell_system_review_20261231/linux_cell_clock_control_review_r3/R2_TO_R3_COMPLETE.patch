@@ -1,0 +1,1205 @@
+--- R2/BINDING.json
++++ R3/BINDING.json
+@@ -5,8 +5,8 @@
+   "operation_key": null,
+   "production_revision": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
+   "production_tree": "08d234ac86c313f14be117a427052af5ea646658",
+-  "reason": "R70 production parents and full source metadata are reconciled. Unique original publication binding and root final review still required.",
+-  "schema": "hepta.clock4.qualification-binding.draft.r2",
++  "reason": "R70 source is reconciled; fixed CPython3.12.16 is a new future environment. Unique fresh publication binding and final root review still required.",
++  "schema": "hepta.clock4.qualification-binding.draft.r3",
+   "sole_marker": "[LINUX-CELL-CLOCK-R0-ONCE]",
+   "source_capsule": {
+     "bytes": 47983,
+--- R2/CAPSULE_MANIFEST.json
++++ R3/CAPSULE_MANIFEST.json
+@@ -1,8 +1,8 @@
+ {
+   "files": {
+     "BINDING.json": {
+-      "bytes": 893,
+-      "sha256": "5666680513b4e7088a09dc55394b1207806abb74b99948d4523a9ff0d2329df5"
++      "bytes": 902,
++      "sha256": "8cff633defd14fd704a786f54b9f64d419e7e166b04666d56b25b1ea5ab5150b"
+     },
+     "CONTROL_SCOPE_R1_ZH.md": {
+       "bytes": 6371,
+@@ -12,9 +12,13 @@
+       "bytes": 2951,
+       "sha256": "b6ed1d790076d6fe3f60051550976a995f22d9512556ebd5ac97629b461b9b5f"
+     },
++    "CONTROL_SCOPE_R3_ZH.md": {
++      "bytes": 6784,
++      "sha256": "b4498c2c45194af9a943736bef71a2adbcf502f9156e3ada372de5ba3fbe7dd1"
++    },
+     "PROTOCOL.json": {
+-      "bytes": 17002,
+-      "sha256": "bdfbf944312d73262bd937bd062b40e46b6cec5b26aa6247df70e6154a1cd4f7"
++      "bytes": 18891,
++      "sha256": "60495ff43986159e9a2fe2e8ed6bacd164e74f4f487d5be46e39fc370b6099f0"
+     },
+     "controls/archive_stream.py": {
+       "bytes": 7636,
+@@ -53,12 +57,12 @@
+       "sha256": "612d8d046959e33629f16534e1ab1afd0dca2a475762e26c593ae568a07ae245"
+     },
+     "controls/prepare.py": {
+-      "bytes": 17429,
+-      "sha256": "1a0897ee0df4803fb07c47b5d2b071775e4a0e1906b6b7c596cc11f4cd9c3f6c"
++      "bytes": 20631,
++      "sha256": "8d829ee59eab115ce3959f715d317837b9aeca4bbaaf0ced031a2c2b2d00990f"
+     },
+     "controls/read_saved.py": {
+-      "bytes": 9043,
+-      "sha256": "6e8402eaaa8e9539c95bfc0aee3893a76c81a86b10d6185e62b79a45ef7d37c8"
++      "bytes": 9825,
++      "sha256": "2d7747198c8846bbb3065a4298a3e375fc53f1f1dbcba31e3d4cfd1073f16769"
+     },
+     "controls/retained_service.py": {
+       "bytes": 14510,
+@@ -104,6 +108,10 @@
+       "bytes": 66879,
+       "sha256": "7a4ed59afbda3329c4003c7425750b569ccd9513650cda961121023aa7afff6f"
+     },
++    "reference/CONTROL_FUNCTION_REUSE_R3.json": {
++      "bytes": 5925,
++      "sha256": "91e1b87ee0a38632cf1147f5780412605601e872b8e490ae3c8fbfee3ae57fe7"
++    },
+     "reference/CURRENT_PRODUCTION_BINDING_R1.json": {
+       "bytes": 1623,
+       "sha256": "5c312ab2b91572ace73b3361f844e2ca64c374d6aeb35828d96ac04bbf592e23"
+@@ -124,9 +132,17 @@
+       "bytes": 1874,
+       "sha256": "21be1bb8669afbd59b3007cfb2b35221356691d4a2fe00b64c682011053892a4"
+     },
++    "reference/FIXED_PYTHON_SOURCE_PROVENANCE_R3.json": {
++      "bytes": 1092,
++      "sha256": "6a176b4f08f6e130ebc650caa4ff1df85e5ffa35fa685c1c9485e9890eed2a01"
++    },
+     "reference/ORIGINAL_AGENTS.md": {
+       "bytes": 22519,
+       "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
++    },
++    "reference/ORIGINAL_FIXED_PYTHON_WORKFLOW.yml": {
++      "bytes": 7559,
++      "sha256": "be2ab6066bb3e36be940d19feaa59431c80728943c7566ca2315013921a047b1"
+     },
+     "reference/PLAN_R0_ZH.md": {
+       "bytes": 12974,
+@@ -136,10 +152,14 @@
+       "bytes": 85229,
+       "sha256": "a7728282bfe12b0815f30e42209a32387ca204b2c37691a86b70b7be79fdd8db"
+     },
++    "reference/SETUP_PYTHON_FIND_SOURCE.original.ts": {
++      "bytes": 9735,
++      "sha256": "102695df9949e7d68acf9a4e0f2527b8ac56c2feb1b4ddc6feb0a19ccc05f511"
++    },
+     "reference/SOURCE_READBACK_INDEX_R0.json": {
+       "bytes": 59695,
+       "sha256": "167bb90b814da1a5bc1bef3ce3ffcba0f651d67ec758c8fea219df1d62e5172b"
+     }
+   },
+-  "schema": "hepta.clock4.source-capsule.r2"
++  "schema": "hepta.clock4.source-capsule.r3"
+ }
+--- R2/CONTROL_SCOPE_R3_ZH.md
++++ R3/CONTROL_SCOPE_R3_ZH.md
+@@ -0,0 +1,59 @@
++# Clock4 R3：固定解释器与失败保管的独立控制修订
++
++## 1. 状态与不变范围
++
++本文件描述尚未派发的控制修订。四份 clock Rust 候选、两份真实父像、七个指定测试、Cargo 特征、Bazel 门槛、14 个 worker 阶段及全部 CPU、墙钟、磁盘和原件预算均保留 R2 身份。生产来源仍为 R70 commit `4ef693bc37ca94730c9626cc913f6c5f910d0e20`；完整生产树及依赖元数据的实际只读核对记录仍是 `R70_SOURCE_RECONCILIATION_R2.json`。
++
++R3 保持 `execution_enabled=false`、`status=UNBOUND`，工作流条件仍为 false。没有启动新的 Python 环境 probe、Cargo、Rust、Bazel、systemd 服务、HIA、模型或 CI。源码作者只做字节复制、明确的文本替换、JSON/AST 解析和完整身份比较，不导入候选模块。
++
++## 2. 为什么需要新的解释器环境
++
++另一个已闭合的 ACT environment-only 原任务实际使用系统 CPython 3.12.3；其完整扫描遇到 `/usr/lib/python3.12/sitecustomize.py` 的 32 字节链接对象，按既定 ordinary-file 守卫正确拒绝。该原任务还保留了独立 shell 退出码保管缺口。这个新观察不能倒填更早缺少触发路径的 ACT 失败原因。
++
++原 Clock R2 没有选择独立 Python，只调用 PATH 上的 `python3`。因此 R2 不应被激活后寄望于得到不同的系统 stdlib。R3 改用已在另一个实际原件中观察到的固定版本选择方式：
++
++- `actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1`；
++- CPython `3.12.16`，`x64`，`check-latest=false`，`allow-prereleases=false`；
++- 原来源工作流 commit `71e645f82782bb8ea7dcb3ed016405d93f763e12`、blob `222eb19f6a800b3bb457c814945623fec29fc617`。
++
++原工作流与固定 action 的 `src/find-python.ts` 全文一起纳入新 source capsule。这里只复用固定选择方法。新 runner 上的实际解释器、共享库、stdlib、工具和内核身份仍须本次真实取得；既往 native78 原件或其外部读者状态不构成 Clock 的资格。
++
++## 3. admission 在安装之前，实际解释器贯穿所有阶段
++
++工作流顺序是：原身份 bootstrap、固定控制 checkout、严格 UNBOUND admission、固定 Python 选择、生产 checkout、磁盘策略、source preflight、工具准备、完整环境冻结、唯一原服务、原件保管。
++
++前两个元数据 Python 用途及 admission 可以使用 runner 初始 Python；它们不编译或测试候选。UNBOUND 必须在 setup-python 之前拒绝。固定解释器选择之后，磁盘策略、preflight、environment、launch、collect 均显式调用 action 的 `python-path` 输出，不猜测安装路径。
++
++preflight 新保存 `FIXED_PYTHON_PREFLIGHT.private.json`，检查实际 `pythonLocation` 与 `sys.base_prefix`、无 virtualenv、setup 输出与正在执行的 ELF、CPython 3.12.16 final、64 位小端。这些新值在完整 environment freeze 中再次比较，并传入原 systemd 独立环境。worker 前后 audit 再核同一实际解释器和共享库的完整字节身份；保存件读者只比较已保存身份，不在读者环境重新执行测试。
++
++## 4. 共享库路径必须明确保留
++
++固定 action 的 Linux 实现会设置所选 installation 下的 `lib` 为 `LD_LIBRARY_PATH` 前缀。原 Clock 的 `env -i` 服务环境不会自动保留它。R3 因而明确验证并传递这个单一目录，拒绝额外的 inherited suffix。
++
++这不是扩大搜索路径白名单：允许值恰为本次实际选定 installation 的 `lib`。实际 `INSTSONAME` 必须是单一文件名，对应普通文件，其全部 bytes/SHA 在 preflight、环境冻结和前后 audit 中固定。若 runner 不满足这个窄合同，就保存真实失败；没有自动删掉 suffix、修文件或重试。
++
++解释器工具选择按既有规则解析入口符号链接来定位真实 ELF。这个操作与 stdlib 文件扫描是不同对象：原 stdlib walker、192 MiB 聚合上限、4096 件上限、O_NOFOLLOW、普通祖先、读取前后身份以及错误前完整 prefix 保存均逐字不变。既定扫描域中的任何链接仍直接拒绝；R3 没有跟随或跳过 `sitecustomize.py`。
++
++## 5. 失败保管与 GitHub shell 语义
++
++Clock 原工作流没有“运行可能失败的命令，然后在下一行赋 rc=$?”的序列；受限 Python 调用本身是其步骤最后一个命令。R3 仍不使用 `continue-on-error`。由此不能借 API conclusion 的转换把失败包装成通过。
++
++固定 Python 选择失败时，不尝试用未知或回退的解释器运行 collector：只保留 bootstrap 和原 GitHub job 日志，资格失败。选择成功之后的任何失败，独立 always collector 可以在原预算内尝试保留已存在的原件；没有完整 archive/receipt/终态就不能接受。
++
++`STATUS_BEFORE_UPLOAD.json` 新记录当时完整 step outcome/结论/输出观察，但明确这些字段不是完整 collection 的证明。末尾 require 分别要求 binding、Python selection、preflight、environment、qualification、custody 和 upload 的实际 outcome 成功。外部读者仍要求真实原 run/job/attempt1、全部 17 个必需步骤、API artifact 身份及原完整 byte/CRC/SHA 链；未得到的退出码或归档不按预期补造。
++
++本轮仅做源码静查；不把这种静查称为 root 另一个原 shell-mode 机械回归的执行结果。
++
++## 6. 未执行发布作者的状态字符串勘误
++
++R2 `author_publication_r2.py` 输出 `status=BOUND_FOR_ROOT_REVIEWED_PUBLICATION`；原 entry 要求的精确字符串是 `root-reviewed-bound`。这是一处尚未进入任何实际运行的作者与入口不一致。
++
++R3 作者仅将其输出对齐为 `root-reviewed-bound`。原 entry 全文件不改，严格布尔、manifest、完整路径、fresh-parent、source identity 与 marker 检查不放宽。R2 作者原件保留，不称它已经能派发或通过。
++
++最终作者仍必须由 root 用实际 fresh parent 和完整 changed-path 集合调用；它只生成供 root 审查/CAS 的字节，不执行网络、编译、测试或 dispatch。不能通过改 UNBOUND 字段替代最终源审查。
++
++## 7. 静态交付边界
++
++R3 的运行时修改仅在 `prepare.py` 和 `read_saved.py`。其余 15 个控制 Python 文件完整相同，包括所有进程监督、source namespace、流式原件、失败清理、资源限额、源码差分、Cargo 图和测试结果解析。
++
++新字段和文件只增加解释器选择的可检查证据与原 R2 不一致的明确勘误。完整 R2→R3 差分、函数逐字复用清单、实际作者终态及全 source manifest 一并交付。原 R1/R2、ACT 的各次失败与所有原数学或 native 结果均不改写。新环境尚未观察，Clock 的实际编译与七项执行数仍为零。
+--- R2/PROTOCOL.json
++++ R3/PROTOCOL.json
+@@ -34,8 +34,8 @@
+     "operation_key": null,
+     "production_revision": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
+     "production_tree": "08d234ac86c313f14be117a427052af5ea646658",
+-    "reason": "R70 production parents and full source metadata are reconciled. Unique original publication binding and root final review still required.",
+-    "schema": "hepta.clock4.qualification-binding.draft.r2",
++    "reason": "R70 source is reconciled; fixed CPython3.12.16 is a new future environment. Unique fresh publication binding and final root review still required.",
++    "schema": "hepta.clock4.qualification-binding.draft.r3",
+     "sole_marker": "[LINUX-CELL-CLOCK-R0-ONCE]",
+     "source_capsule": {
+       "bytes": 47983,
+@@ -57,14 +57,30 @@
+     "success_terminal_not_relaxed": true,
+     "unblock_alarm_and_cpu": true
+   },
+-  "control_revision": "R70-source-binding-r2",
++  "control_revision": "fixed-python-environment-r3",
+   "environment_policy": {
+     "actual_same_Python_ELF_required": true,
+     "failure_before_rejection": "actual path/type/stat, used/remaining quota, complete pinned prefix and distinct code",
++    "fixed_interpreter": {
++      "LD_LIBRARY_PATH": "exact actual selected installation/lib, reject any suffix",
++      "action": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
++      "actual_setup_output_required": true,
++      "allow_prereleases": false,
++      "architecture": "x64",
++      "check_latest": false,
++      "frozen_environment_passes_same_values_to_original_systemd_service": true,
++      "full_actual_binary_and_shared_library_pins": true,
++      "implementation": "CPython",
++      "old_R4_observation_is_not_a_new_environment_identity": true,
++      "setup_after_UNBOUND_admission": true,
++      "version": "3.12.16",
++      "workflow_step_seconds": 180
++    },
+     "freeze_and_reaudits_use_same_helper": true,
+     "full_stdlib_roots_and_files": true,
+     "kernel_scope": "real boot UUID, held time namespace and both exact offsets; no clock/namespace mutation",
+     "limits_not_relaxed": true,
++    "old_system_Python_observation": "CPython3.12.3 stdlib sitecustomize.py symlink caused a different environment-only run to reject; no old ACT cause is backfilled.",
+     "strict_diagnostic_helper_reused": "five exact ACT stdlib R0 functions, original36 mechanical cases not repeated"
+   },
+   "expected_tests": {
+@@ -92,6 +108,15 @@
+       "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+       "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+     ]
++  },
++  "failure_capture_policy": {
++    "each_bounded_Python_command_is_the_terminal_command_of_its_shell_step": true,
++    "no_continue_on_error_conversion": true,
++    "no_missing_code_or_archive_inferred": true,
++    "no_post_failure_rc_assignment_dependent_on_disabled_errexit": true,
++    "post_setup_failure": "always attempt original collector under original budget; incomplete remains failure",
++    "setup_failure": "retain bootstrap and original job logs; collector skipped; qualification rejected",
++    "status_preserves_actual_steps_outcomes_before_upload": true
+   },
+   "not_claimed": [
+     "Bazel compilation of clock feature",
+@@ -268,12 +293,20 @@
+     "worker_latest_capture_finish_seconds": 7175
+   },
+   "production_reconciliation": {
+-    "all_runtime_functions_identical_to_R1": true,
+-    "current_scope": "CONTROL_SCOPE_R2_ZH.md",
+-    "no_resource_or_guard_relaxation": true,
+-    "only_runtime_source_edit": "source_guard.SOURCE_REVISION literal",
+-    "original_R1_control_scope_retained": "CONTROL_SCOPE_R1_ZH.md",
+-    "report": "reference/R70_SOURCE_RECONCILIATION_R2.json"
++    "R1_and_R2_scopes_retained": true,
++    "current_scope": "CONTROL_SCOPE_R3_ZH.md",
++    "no_Rust_candidate_test_guard_or_resource_change": true,
++    "production_revision_unchanged": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
++    "report": "reference/R70_SOURCE_RECONCILIATION_R2.json",
++    "runtime_changes": "fixed interpreter preflight/freeze/reaudit, plus saved-byte identity consistency only",
++    "source_guard_all_bytes_identical_to_R2": true
++  },
++  "publication_author_correction": {
++    "entry_acceptance_predicate_relaxed": false,
++    "new_author_output": "root-reviewed-bound",
++    "old_R2_dispatches": 0,
++    "old_unexecuted_author_output": "BOUND_FOR_ROOT_REVIEWED_PUBLICATION",
++    "unchanged_entry_requires": "root-reviewed-bound"
+   },
+   "qualification_claims": {
+     "HIA_or_B3_builds": 0,
+@@ -296,6 +329,7 @@
+     "Record original attempt",
+     "Checkout exact reviewed capsule",
+     "Reject every unbound production parent",
++    "Select the fixed interpreter version",
+     "Checkout exact production parent",
+     "Apply fixed repository runner disk policy",
+     "Bind complete source and clock feature overlay",
+@@ -356,7 +390,7 @@
+     "selected_nextest_retries": 0,
+     "workflow_run_attempt": 1
+   },
+-  "schema": "hepta.clock4.qualification-protocol.draft.r2",
++  "schema": "hepta.clock4.qualification-protocol.draft.r3",
+   "scope": {
+     "clock": [
+       "linux-cell-clock"
+--- R2/author_publication.py
++++ R3/author_publication.py
+@@ -7,7 +7,7 @@
+ from pathlib import Path, PurePosixPath
+ import stat
+ 
+-MANIFEST_SHA="bd04f7779435a77461e92a5beb39471bfee61ae6ec33b9da8ec0b4d0dc12a196"
++MANIFEST_SHA="04b01cbb10ea7a6b2d22ddf51047c2e62f85d11c5a1dc40348a5b1dfeadc509e"
+ PRODUCTION="4ef693bc37ca94730c9626cc913f6c5f910d0e20"
+ PREFIX="research/cell_system_review_20261231/linux_cell_clock_qualification_r0"
+ WORKFLOW=".github/workflows/hepta-linux-cell-clock-r0.yml"
+@@ -75,7 +75,7 @@
+     capsule=root/"capsule";raw=read(capsule/"CAPSULE_MANIFEST.json")
+     need(pin(raw)["sha256"]==MANIFEST_SHA,"exact reviewed R70 manifest")
+     manifest=strict(raw);rows=manifest["files"]
+-    need(type(rows) is dict and len(rows)==35 and namespace(capsule)==set(rows)|{"CAPSULE_MANIFEST.json"},"complete reviewed capsule namespace")
++    need(type(rows) is dict and len(rows)==40 and namespace(capsule)==set(rows)|{"CAPSULE_MANIFEST.json"},"complete reviewed capsule namespace")
+     files={}
+     for n,wanted in rows.items():
+         relative(n);b=read(capsule/n);need({k:v for k,v in pin(b).items() if k!="git_blob"}==wanted,"complete reviewed source "+n);files[n]=b
+@@ -86,7 +86,7 @@
+     binding=strict(files["BINDING.json"]);protocol=strict(files["PROTOCOL.json"])
+     need(binding["execution_enabled"] is False and binding["trigger_parent"] is None and binding["operation_key"] is None,"original unbound input")
+     need(binding["production_revision"]==PRODUCTION and protocol["binding"]==binding,"original R70 production binding")
+-    binding.update(execution_enabled=True,status="BOUND_FOR_ROOT_REVIEWED_PUBLICATION",
++    binding.update(execution_enabled=True,status="root-reviewed-bound",
+         trigger_parent=a.trigger_parent,operation_key=a.operation_key,trigger_changed_paths=sorted(paths),
+         reason="Original user task plus root final review; exact source and single fresh push identity. No execution by this author.")
+     protocol["binding"]=binding
+@@ -106,13 +106,13 @@
+         if n.endswith(".py"):ast.parse(b,filename=n)
+     need(namespace(capsule)==set(rows)|{"CAPSULE_MANIFEST.json"},"input namespace unchanged")
+     for n,wanted in rows.items():need({k:v for k,v in pin(read(capsule/n)).items() if k!="git_blob"}==wanted,"input source unchanged")
+-    metadata={"schema":"hepta.clock4.publication-binding-author.r2","production":PRODUCTION,
++    metadata={"schema":"hepta.clock4.publication-binding-author.r3","production":PRODUCTION,
+         "trigger_parent":a.trigger_parent,"changed_paths":sorted(paths),"sole_key":a.operation_key,
+         "old_reviewed_manifest":pin(raw),"new_manifest":pin(newraw),"workflow":pin(workflow),
+         "changes_only":["BINDING.json","PROTOCOL.json","CAPSULE_MANIFEST.json","workflow enabling condition and manifest literal"],
+-        "all33_nonbinding_payloads_byte_identical":True,"execution_calls":0,"CI_dispatches":0,
++        "all38_nonbinding_payloads_byte_identical":True,"execution_calls":0,"CI_dispatches":0,
+         "scope":"Constructed activated workflow bytes for root review/CAS, no network/subprocess/import of any candidate."}
+-    write(out/"PUBLICATION_BINDING_RESULT_R2.json",encode(metadata))
++    write(out/"PUBLICATION_BINDING_RESULT_R3.json",encode(metadata))
+     print(json.dumps(metadata,separators=(",",":")))
+ 
+ if __name__=="__main__":main()
+--- R2/controls/prepare.py
++++ R3/controls/prepare.py
+@@ -21,6 +21,44 @@
+     with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+         f.write('production_parent_commit='+binding['production_revision']+'\n');f.flush();os.fsync(f.fileno())
+ 
++def fixed_python_identity():
++    """Bind the setup output, actual interpreter and its single library path.
++
++    Resolving the selected executable is the existing tool-selection contract.
++    The full stdlib walker remains no-follow and rejects every link object.
++    No old run's interpreter hash is reused as a claim about this new runner.
++    """
++    selected=os.environ.get('CLOCK_SETUP_PYTHON_PATH','')
++    location=os.environ.get('pythonLocation','')
++    C.need(type(selected) is str and selected and Path(selected).is_absolute() and
++           type(location) is str and location and Path(location).is_absolute(),
++           'explicit actual setup-python output and installation root')
++    prefix=Path(location)
++    C.need(stat.S_ISDIR(prefix.lstat().st_mode) and prefix==Path(sys.base_prefix) and
++           sys.prefix==sys.base_prefix and Path(selected)==prefix/'bin/python',
++           'one ordinary actual CPython installation, no virtual environment')
++    executable=Path(selected).resolve(strict=True)
++    C.need(executable==Path(sys.executable).resolve(strict=True) and
++           executable.parent==prefix/'bin' and stat.S_ISREG(executable.lstat().st_mode),
++           'setup output resolves to the executing ordinary interpreter')
++    C.need(sys.implementation.name=='cpython' and platform.python_implementation()=='CPython' and
++           tuple(sys.version_info)==(3,12,16,'final',0) and sys.maxsize==(1<<63)-1 and sys.byteorder=='little',
++           'exact CPython3.12.16 final x64 little-endian')
++    library_dir=prefix/'lib'
++    C.need(stat.S_ISDIR(library_dir.lstat().st_mode) and
++           os.environ.get('LD_LIBRARY_PATH')==str(library_dir),
++           'only the fixed Python library directory; no inherited loader suffix')
++    soname=sysconfig.get_config_var('INSTSONAME')
++    C.need(type(soname) is str and soname and Path(soname).name==soname and '/' not in soname,
++           'actual single Python shared-library soname')
++    library=library_dir/soname
++    C.need(stat.S_ISREG(library.lstat().st_mode),'ordinary actual Python shared library')
++    return {'schema':'hepta.clock4.fixed-python-identity.r3','implementation':'CPython',
++            'version':[3,12,16,'final',0],'setup_output_path':selected,'installation_root':str(prefix),
++            'executable':{'path':str(executable),**Q.stream_pin(executable,192*C.MiB)},
++            'shared_library':{'path':str(library),**Q.stream_pin(library,192*C.MiB)},
++            'LD_LIBRARY_PATH':str(library_dir),'byteorder':sys.byteorder,'pointer_bits':64}
++
+ def preflight(capsule,msha):
+     capsule,_,binding,protocol=K.load_capsule(capsule,msha);a=K.actions(binding);work=work_for(a,binding)
+     work.mkdir(mode=0o700)
+@@ -28,6 +66,7 @@
+               'resources/bin','resources/tools','resources/tmp','resources/bazel-cache','cargo','target','products'):
+         (work/n).mkdir(parents=True,mode=0o700)
+     e=work/'evidence';K.free_guard(work,start=True);source=Path(sys.argv[4]).resolve(strict=True)
++    selected_python=fixed_python_identity();C.save(e/'FIXED_PYTHON_PREFLIGHT.private.json',selected_python)
+     C.need(source==Path(os.environ['GITHUB_WORKSPACE']).resolve(strict=True)/'source' and
+            source not in work.parents and work not in source.parents,'separate exact source checkout')
+     env={'PATH':os.environ['PATH'],'HOME':os.environ['HOME'],'LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
+@@ -79,7 +118,9 @@
+       'BAZEL_REPOSITORY_CACHE':str(work/'resources/bazel-cache/repositories'),'BAZEL_DISK_CACHE':str(work/'resources/bazel-cache/disk'),
+       'DOTSLASH_CACHE':str(work/'resources/dotslash-cache'),'TMPDIR':str(work/'resources/tmp'),'TMP':str(work/'resources/tmp'),'TEMP':str(work/'resources/tmp'),
+       'CARGO_BUILD_JOBS':'2','CARGO_NET_RETRY':'0','CARGO_HTTP_TIMEOUT':'60','CARGO_PROFILE_DEV_DEBUG':'0','CARGO_PROFILE_TEST_DEBUG':'0',
+-      'CARGO_INCREMENTAL':'0','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','RUSTUP_TOOLCHAIN':'1.96.0','GIT_OPTIONAL_LOCKS':'0','NEXTEST_PROFILE':'local'}
++      'CARGO_INCREMENTAL':'0','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','RUSTUP_TOOLCHAIN':'1.96.0','GIT_OPTIONAL_LOCKS':'0','NEXTEST_PROFILE':'local',
++      'CLOCK_SETUP_PYTHON_PATH':selected_python['setup_output_path'],
++      'pythonLocation':selected_python['installation_root'],'LD_LIBRARY_PATH':selected_python['LD_LIBRARY_PATH']}
+     C.save(e/'PREPARATION_VALUES.private.json',values)
+     with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as f:
+         for k,v in values.items():C.need('\n' not in v,'single-line environment');f.write(k+'='+v+'\n')
+@@ -184,6 +225,8 @@
+     path=str(work/'cargo/bin')+os.pathsep+str(work/'resources/bin')+os.pathsep+os.environ['PATH']
+     env={k:os.environ[k] for k in ('HOME','RUSTUP_HOME') if k in os.environ};env.update(values)
+     env.update(PATH=path,LANG='C.UTF-8',LC_ALL='C.UTF-8',RUST_BACKTRACE='1',RUST_MIN_STACK='8388608')
++    selected_python=fixed_python_identity()
++    C.need(selected_python==C.strict(C.read(e/'FIXED_PYTHON_PREFLIGHT.private.json')),'same selected Python since preflight')
+     tools=Q.tool_inventory(TOOLS,path);versions={}
+     C.need(str(Path(sys.executable).resolve(strict=True))==tools['python3']['path'],'same observed Python executable')
+     for name,argv,token in (('rustc',['-vV'],'release: 1.96.0'),('cargo',['--version'],'cargo 1.96.0'),
+@@ -199,7 +242,7 @@
+     roots=sorted({str(Path(sysconfig.get_path(k)).resolve()) for k in ('stdlib','platstdlib')})
+     frozen={'schema':'hepta.clock4.actual-environment.r0','actions':a,'environment':env,'tools':tools,
+             'actual_rust_toolchain_executables':rust,'versions':versions,'Bazel_real':bazel,'stdlib_roots':roots,
+-            'stdlib':[],'python_version':sys.version,
++            'stdlib':[],'python_version':sys.version,'fixed_python':selected_python,
+             'uname':dict(zip(('system','node','release','version','machine'),os.uname())),
+             'machine':os.uname().machine,'byteorder':sys.byteorder,'affinity':sorted(os.sched_getaffinity(0)),
+             'kernel_readiness':kernel_observation(),'Rust_compiler_library_closure_claimed':False,
+@@ -213,6 +256,8 @@
+            'Rust_candidate_builds':0,'clock_test_calls':0,'HIA_B3_builds':0})
+ 
+ def audit_environment(frozen):
++    selected_python=fixed_python_identity()
++    C.need(selected_python==frozen["fixed_python"],"same exact selected interpreter and Python library")
+     Q.verify_tools(frozen["tools"])
+     actual=stdlib_inventory(frozen["stdlib_roots"],Path(os.environ["CLOCK_EVIDENCE"]),"frozen_audit")
+     if actual!=frozen["stdlib"]:
+@@ -235,4 +280,4 @@
+     for k in ('boot_id_hex','time_namespace_link','namespace_dev','namespace_ino','offsets_original_hex','offsets'):
+         C.need(now[k]==before[k],'retained kernel domain '+k)
+     return {'tools':len(frozen['tools']),'stdlib_files':len(actual),'stdlib_bytes':sum(r['bytes'] for r in actual),
+-            'actual_rust_tools':4,'HIA_B3_builds':0,'kernel_domain_unchanged':True}
++            'actual_rust_tools':4,'HIA_B3_builds':0,'kernel_domain_unchanged':True,'fixed_python':selected_python}
+--- R2/controls/read_saved.py
++++ R3/controls/read_saved.py
+@@ -54,6 +54,15 @@
+         C.need(rev['changes']==[] and rev['files']==source['files'],'full intermediate source snapshot')
+     before=C.strict(C.read(root/'ENVIRONMENT_BEFORE.json'));after=C.strict(C.read(root/'ENVIRONMENT_AFTER.json'))
+     C.need(before==after and before['kernel_domain_unchanged'] is True,'same environment scope')
++    frozen=C.strict(C.read(root/'FROZEN_ENVIRONMENT.private.json',4*C.MiB))
++    selected=C.strict(C.read(root/'FIXED_PYTHON_PREFLIGHT.private.json'))
++    C.need(selected==frozen['fixed_python']==before['fixed_python'] and
++           selected['implementation']=='CPython' and selected['version']==[3,12,16,'final',0] and
++           selected['pointer_bits']==64 and selected['byteorder']=='little' and
++           selected['executable']=={k:frozen['tools']['python3'][k] for k in ('path','bytes','sha256')} and
++           frozen['environment']['LD_LIBRARY_PATH']==selected['LD_LIBRARY_PATH'] and
++           frozen['environment']['CLOCK_SETUP_PYTHON_PATH']==selected['setup_output_path'],
++           'saved fixed interpreter and loader path across source, service and terminal audits')
+     for mode in ('clock','default'):
+         g=C.strict(C.read(root/'graphs'/('ACTUAL_GRAPH_'+mode.upper()+'.json'),32*C.MiB))
+         C.need(g['status']=='passed' and g['mode']==mode and g['unexpected_HIA_or_V8'] is False and
+--- R2/reference/CONTROL_FUNCTION_REUSE_R3.json
++++ R3/reference/CONTROL_FUNCTION_REUSE_R3.json
+@@ -0,0 +1,146 @@
++{
++  "functions": {
++    "added": [
++      "controls/prepare.py:fixed_python_identity"
++    ],
++    "identical": [
++      "controls/archive_stream.py:deadline",
++      "controls/archive_stream.py:free_guard",
++      "controls/archive_stream.py:identity",
++      "controls/archive_stream.py:member_pin",
++      "controls/archive_stream.py:read_small_member",
++      "controls/archive_stream.py:seal_tree",
++      "controls/archive_stream.py:stream_pin",
++      "controls/archive_stream.py:verify_zip",
++      "controls/bazel_entry.py:require",
++      "controls/clock_common.py:actions",
++      "controls/clock_common.py:changed_proposal",
++      "controls/clock_common.py:failure_source_capture",
++      "controls/clock_common.py:free_guard",
++      "controls/clock_common.py:hex40",
++      "controls/clock_common.py:load_capsule",
++      "controls/clock_common.py:log_bounds",
++      "controls/clock_common.py:product_copy",
++      "controls/clock_common.py:source_inventory_after",
++      "controls/clock_common.py:work_for",
++      "controls/collect.py:main",
++      "controls/collect.py:verified_products",
++      "controls/custody.py:check_namespace",
++      "controls/custody.py:control_stream_bound",
++      "controls/custody.py:encode",
++      "controls/custody.py:fsync_dir",
++      "controls/custody.py:namespace",
++      "controls/custody.py:need",
++      "controls/custody.py:pidfd_ready",
++      "controls/custody.py:pin",
++      "controls/custody.py:read",
++      "controls/custody.py:read_kernel",
++      "controls/custody.py:relative",
++      "controls/custody.py:run_control",
++      "controls/custody.py:save",
++      "controls/custody.py:signature",
++      "controls/custody.py:strict",
++      "controls/custody.py:write_new",
++      "controls/entry.py:bounded_read",
++      "controls/entry.py:main",
++      "controls/entry.py:strict",
++      "controls/graph_guard.py:audit",
++      "controls/graph_guard.py:forbidden",
++      "controls/graph_guard.py:git_source",
++      "controls/graph_guard.py:parse_selected_tree",
++      "controls/graph_guard.py:recheck_saved_sources",
++      "controls/graph_guard.py:registry_source",
++      "controls/held_commands.py:cleanup_original",
++      "controls/held_commands.py:exited_without_reap",
++      "controls/held_commands.py:group_snapshot",
++      "controls/held_commands.py:monitor",
++      "controls/held_commands.py:observer_alarm",
++      "controls/held_commands.py:process_stat",
++      "controls/held_commands.py:read",
++      "controls/held_commands.py:reap_only_after_observed_empty",
++      "controls/held_commands.py:require",
++      "controls/held_commands.py:run",
++      "controls/held_commands.py:save",
++      "controls/held_commands.py:sha",
++      "controls/held_commands.py:signal_original_group",
++      "controls/held_commands.py:summary_matches",
++      "controls/launch.py:main",
++      "controls/prepare.py:admit",
++      "controls/prepare.py:kernel_observation",
++      "controls/prepare.py:stdlib_failure",
++      "controls/prepare.py:stdlib_inventory",
++      "controls/prepare.py:stdlib_lstat_record",
++      "controls/prepare.py:work_for",
++      "controls/read_saved.py:after_source_sha",
++      "controls/read_saved.py:main",
++      "controls/read_saved.py:phase_receipts",
++      "controls/retained_service.py:capture_original_cgroup",
++      "controls/retained_service.py:command",
++      "controls/retained_service.py:directory_info",
++      "controls/retained_service.py:directory_key",
++      "controls/retained_service.py:group_events",
++      "controls/retained_service.py:group_limits",
++      "controls/retained_service.py:group_root",
++      "controls/retained_service.py:identity",
++      "controls/retained_service.py:original_failed_terminal",
++      "controls/retained_service.py:show",
++      "controls/retained_service.py:stop_original",
++      "controls/retained_service.py:tool",
++      "controls/retained_service.py:usec",
++      "controls/saved_results.py:default_library_artifacts",
++      "controls/saved_results.py:junit_and_logs",
++      "controls/saved_results.py:listing",
++      "controls/source_guard.py:control",
++      "controls/source_guard.py:recheck_inventory",
++      "controls/source_guard.py:source_link_rows",
++      "controls/source_guard.py:source_member_pin",
++      "controls/source_guard.py:source_namespace",
++      "controls/source_guard.py:source_object_identity",
++      "controls/source_guard.py:source_symlink_pin",
++      "controls/source_guard.py:stream_pin",
++      "controls/source_guard.py:tool_inventory",
++      "controls/source_guard.py:tracked_inventory",
++      "controls/source_guard.py:tree_size",
++      "controls/source_guard.py:verify_tools",
++      "controls/stage_entry.py:main",
++      "controls/verify_download.py:authenticate",
++      "controls/verify_download.py:authority",
++      "controls/verify_download.py:copy_member",
++      "controls/verify_download.py:main",
++      "controls/verify_download.py:original_zip",
++      "controls/verify_download.py:service_identity",
++      "controls/verify_download.py:strict_bootstrap",
++      "controls/worker.py:main"
++    ],
++    "modified": [
++      "controls/prepare.py:audit_environment",
++      "controls/prepare.py:environment",
++      "controls/prepare.py:preflight",
++      "controls/read_saved.py:audit"
++    ],
++    "removed": []
++  },
++  "new_Rust_Bazel_Cargo_service_or_candidate_execution": 0,
++  "schema": "hepta.clock4.r2-to-r3-control-reuse.r3",
++  "whole_files_changed": [
++    "controls/prepare.py",
++    "controls/read_saved.py"
++  ],
++  "whole_files_unchanged": [
++    "controls/archive_stream.py",
++    "controls/bazel_entry.py",
++    "controls/clock_common.py",
++    "controls/collect.py",
++    "controls/custody.py",
++    "controls/entry.py",
++    "controls/graph_guard.py",
++    "controls/held_commands.py",
++    "controls/launch.py",
++    "controls/retained_service.py",
++    "controls/saved_results.py",
++    "controls/source_guard.py",
++    "controls/stage_entry.py",
++    "controls/verify_download.py",
++    "controls/worker.py"
++  ]
++}
+--- R2/reference/FIXED_PYTHON_SOURCE_PROVENANCE_R3.json
++++ R3/reference/FIXED_PYTHON_SOURCE_PROVENANCE_R3.json
+@@ -0,0 +1,27 @@
++{
++  "new_runtime_probe_or_candidate_execution": 0,
++  "original_workflow": {
++    "bytes": 7559,
++    "commit": "71e645f82782bb8ea7dcb3ed016405d93f763e12",
++    "git_blob": "222eb19f6a800b3bb457c814945623fec29fc617",
++    "path": ".github/workflows/hepta-gaussian-prior-native-r4.yml",
++    "repository": "TrillionniumFoundation/hepta-private-ci",
++    "sha256": "be2ab6066bb3e36be940d19feaa59431c80728943c7566ca2315013921a047b1"
++  },
++  "reused_selection": {
++    "allow_prereleases": false,
++    "architecture": "x64",
++    "check_latest": false,
++    "version": "3.12.16"
++  },
++  "schema": "hepta.clock4.fixed-python-source-provenance.r3",
++  "scope": "Only the fixed selection and source behavior are reused. No original native78 or environment acceptance is transferred.",
++  "setup_implementation": {
++    "bytes": 9735,
++    "commit": "ece7cb06caefa5fff74198d8649806c4678c61a1",
++    "git_blob": "99c6a7f260a719ec1ff46bd0c8b4e5aa0601ff19",
++    "path": "src/find-python.ts",
++    "repository": "actions/setup-python",
++    "sha256": "102695df9949e7d68acf9a4e0f2527b8ac56c2feb1b4ddc6feb0a19ccc05f511"
++  }
++}
+--- R2/reference/ORIGINAL_FIXED_PYTHON_WORKFLOW.yml
++++ R3/reference/ORIGINAL_FIXED_PYTHON_WORKFLOW.yml
+@@ -0,0 +1,180 @@
++name: Gaussian prior one-edit native78 R4
++
++"on":
++  push:
++    branches: [main]
++    paths:
++      - ".github/workflows/hepta-gaussian-prior-native-r4.yml"
++      - "research/cell_system_review_20261231/gaussian_prior_native78_github_r1/**"
++
++permissions:
++  contents: read
++  actions: read
++
++concurrency:
++  group: hepta-gaussian-prior-native-r4
++  cancel-in-progress: false
++
++jobs:
++  qualification:
++    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[PRIOR-NATIVE-R4-ONCE]')
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    env:
++      QUALIFICATION_PHASE: "native"
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_prior_native78_github_r1
++      CAPSULE_SHA256: "6cd213b0b2a0d2a5d92e8f0af4adf4be3c33c8cc5713d6a7b426731609c140d4"
++      PYTHONDONTWRITEBYTECODE: "1"
++    steps:
++      - name: Record original Actions identity
++        id: identity
++        shell: bash
++        run: |
++          set -euo pipefail
++          evidence="$RUNNER_TEMP/hepta-gaussian-prior-native-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
++          mkdir -m 700 "$evidence"
++          printf '{"repository":"%s","sha":"%s","run_id":"%s","run_attempt":"%s","event_name":"%s","native_calls":0}\n' \
++            "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_EVENT_NAME" > "$evidence/START.json"
++
++      - name: Checkout the exact reviewed capsule and workflow
++        id: capsule
++        timeout-minutes: 3
++        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          ref: ${{ github.sha }}
++          fetch-depth: 1
++          persist-credentials: false
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /research/cell_system_review_20261231/gaussian_prior_native78_github_r1/
++            /.github/workflows/hepta-gaussian-prior-native-r4.yml
++
++      - name: Checkout only fixed official compiler inputs
++        id: official
++        timeout-minutes: 3
++        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          repository: TrillionniumFoundation/Hepta
++          ref: dc7c2d68440cc030426054e19665b6f20a85290a
++          path: official
++          fetch-depth: 1
++          persist-credentials: false
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /hepta/
++            /docs/HIA_BYTE_WRAPPER_ABI.json
++            /docs/HIA_CORE_EMITTER_ABI.json
++            /docs/HIA_CORE_LOWERING_ABI.json
++            /docs/HIA_MACHINE_OBJECT_ABI.json
++            /pyproject.toml
++
++      - name: Select the fixed interpreter version
++        id: python
++        timeout-minutes: 3
++        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
++        with:
++          python-version: "3.12.16"
++          architecture: "x64"
++          check-latest: false
++          allow-prereleases: false
++
++      - name: Download the one independently accepted original reference artifact
++        id: reference_input
++        timeout-minutes: 2
++        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
++        with:
++          repository: TrillionniumFoundation/hepta-private-ci
++          run-id: 53295324661
++          name: gaussian-prior-reference-r2-0294711298298ee0b8916fffa9efc39633e600d2-53295324661-1
++          path: ${{ runner.temp }}/hepta-gaussian-prior-native-r4-${{ github.run_id }}-1-input
++          github-token: ${{ github.token }}
++
++      - name: Freeze actual environment and exact single-run request
++        id: prepare
++        timeout-minutes: 2
++        shell: bash
++        run: |
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          python -I -S -B -c 'import ast,sys; from pathlib import Path; root=Path(sys.argv[1]); names=sorted(root.rglob("*.py")); assert len(names)==26; [ast.parse(p.read_bytes(), filename=str(p)) for p in names]' "$GITHUB_WORKSPACE/$CAPSULE_REL"
++          python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/prepare_actions.py" \
++            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256" "$GITHUB_WORKSPACE/official" \
++            "$RUNNER_TEMP/hepta-gaussian-prior-native-r4-$GITHUB_RUN_ID-1-input"
++
++      - name: Compile once and execute the frozen 78 native calls once
++        id: native
++        timeout-minutes: 11
++        shell: bash
++        run: |
++          set -euo pipefail
++          python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/launch_actions.py" \
++            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256"
++
++      - name: Preserve original complete or partial evidence
++        id: custody
++        if: always() && steps.capsule.outcome == 'success' && steps.python.outcome == 'success'
++        timeout-minutes: 2
++        shell: bash
++        run: |
++          set -euo pipefail
++          python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/collect_artifact.py" \
++            "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256"
++
++      - name: Record status before immutable upload
++        id: status
++        if: always()
++        shell: bash
++        env:
++          OBSERVED_JOB_STATUS: ${{ job.status }}
++        run: |
++          python3 -I -S -B - <<'PY'
++          import json, os
++          from pathlib import Path
++          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-gaussian-prior-native-r4-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
++          path.mkdir(mode=0o700, exist_ok=True)
++          with (path / "STATUS_BEFORE_UPLOAD.json").open("x") as stream:
++              json.dump({"status_before_upload": os.environ["OBSERVED_JOB_STATUS"],
++                         "sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
++                         "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
++                         "requires_external_final_run_job_and_artifact_acceptance": True}, stream, sort_keys=True)
++              stream.write("\n")
++              stream.flush()
++              os.fsync(stream.fileno())
++          PY
++
++      - name: Upload immutable original evidence even after failure
++        id: upload
++        if: always()
++        timeout-minutes: 3
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: gaussian-prior-native-r4-${{ github.sha }}-${{ github.run_id }}-1
++          path: |
++            ${{ runner.temp }}/hepta-gaussian-prior-native-r4-${{ github.run_id }}-1-bootstrap/
++            ${{ runner.temp }}/hepta-gaussian-prior-native-r4-${{ github.run_id }}-1-artifact/
++          overwrite: false
++          compression-level: 0
++          include-hidden-files: false
++          if-no-files-found: error
++          retention-days: 14
++
++      - name: Require every original qualification and custody step
++        if: always()
++        shell: bash
++        env:
++          REFERENCE_TRANSPORT_OUTCOME: ${{ steps.reference_input.outcome }}
++          PREPARATION_OUTCOME: ${{ steps.prepare.outcome }}
++          NATIVE_OUTCOME: ${{ steps.native.outcome }}
++          CUSTODY_OUTCOME: ${{ steps.custody.outcome }}
++          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
++          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
++          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
++        run: |
++          set -euo pipefail
++          test "$REFERENCE_TRANSPORT_OUTCOME" = success
++          test "$PREPARATION_OUTCOME" = success
++          test "$NATIVE_OUTCOME" = success
++          test "$CUSTODY_OUTCOME" = success
++          test "$UPLOAD_OUTCOME" = success
++          test -n "$ARTIFACT_ID"
++          test -n "$ARTIFACT_DIGEST"
+--- R2/reference/SETUP_PYTHON_FIND_SOURCE.original.ts
++++ R3/reference/SETUP_PYTHON_FIND_SOURCE.original.ts
+@@ -0,0 +1,291 @@
++import * as os from 'os';
++import * as path from 'path';
++import {IS_WINDOWS, IS_LINUX, getOSInfo} from './utils';
++
++import * as semver from 'semver';
++
++import * as installer from './install-python';
++
++import * as core from '@actions/core';
++import * as tc from '@actions/tool-cache';
++import * as exec from '@actions/exec';
++
++// Python has "scripts" or "bin" directories where command-line tools that come with packages are installed.
++// This is where pip is, along with anything that pip installs.
++// There is a separate directory for `pip install --user`.
++//
++// For reference, these directories are as follows:
++//   macOS / Linux:
++//      <sys.prefix>/bin (by default /usr/local/bin, but not on hosted agents -- see the `else`)
++//      (--user) ~/.local/bin
++//   Windows:
++//      <Python installation dir>\Scripts
++//      (--user) %APPDATA%\Python\PythonXY\Scripts
++// See https://docs.python.org/3/library/sysconfig.html
++
++function binDir(installDir: string): string {
++  if (IS_WINDOWS) {
++    return path.join(installDir, 'Scripts');
++  } else {
++    return path.join(installDir, 'bin');
++  }
++}
++
++async function installPip(pythonLocation: string) {
++  const pipVersion = core.getInput('pip-version');
++
++  // Validate pip-version format: major[.minor][.patch]
++  const versionRegex = /^\d+(\.\d+)?(\.\d+)?$/;
++  if (pipVersion && !versionRegex.test(pipVersion)) {
++    throw new Error(
++      `Invalid pip-version "${pipVersion}". Please specify a version in the format major[.minor][.patch].`
++    );
++  }
++
++  if (pipVersion) {
++    core.info(
++      `pip-version input is specified. Installing pip version ${pipVersion}`
++    );
++    await exec.exec(
++      `${pythonLocation}/python -m pip install --upgrade pip==${pipVersion} --disable-pip-version-check --no-warn-script-location`
++    );
++  }
++}
++
++export async function useCpythonVersion(
++  version: string,
++  architecture: string,
++  updateEnvironment: boolean,
++  checkLatest: boolean,
++  allowPreReleases: boolean,
++  freethreaded: boolean
++): Promise<InstalledVersion> {
++  let manifest: tc.IToolRelease[] | null = null;
++  const {version: desugaredVersionSpec, freethreaded: versionFreethreaded} =
++    desugarVersion(version);
++  let semanticVersionSpec = pythonVersionToSemantic(
++    desugaredVersionSpec,
++    allowPreReleases
++  );
++  if (versionFreethreaded) {
++    // Use the freethreaded version if it was specified in the input, e.g., 3.13t
++    freethreaded = true;
++  }
++
++  core.debug(`Semantic version spec of ${version} is ${semanticVersionSpec}`);
++  if (freethreaded) {
++    // Free threaded versions use an architecture suffix like `x64-freethreaded`
++    core.debug(`Using freethreaded version of ${semanticVersionSpec}`);
++    architecture += '-freethreaded';
++  }
++
++  if (checkLatest) {
++    manifest = await installer.getManifest();
++    const resolvedVersion = (
++      await installer.findReleaseFromManifest(
++        semanticVersionSpec,
++        architecture,
++        manifest
++      )
++    )?.version;
++
++    if (resolvedVersion) {
++      semanticVersionSpec = resolvedVersion;
++      core.info(`Resolved as '${semanticVersionSpec}'`);
++    } else {
++      core.info(
++        `Failed to resolve version ${semanticVersionSpec} from manifest`
++      );
++    }
++  }
++
++  let installDir: string | null = tc.find(
++    'Python',
++    semanticVersionSpec,
++    architecture
++  );
++  if (!installDir) {
++    core.info(
++      `Version ${semanticVersionSpec} was not found in the local cache`
++    );
++    const foundRelease = await installer.findReleaseFromManifest(
++      semanticVersionSpec,
++      architecture,
++      manifest
++    );
++
++    if (foundRelease && foundRelease.files && foundRelease.files.length > 0) {
++      core.info(`Version ${semanticVersionSpec} is available for downloading`);
++      await installer.installCpythonFromRelease(foundRelease);
++
++      installDir = tc.find('Python', semanticVersionSpec, architecture);
++    }
++  }
++
++  if (!installDir) {
++    const osInfo = await getOSInfo();
++    const msg = [
++      `The version '${version}' with architecture '${architecture}' was not found for ${
++        osInfo
++          ? `${osInfo.osName} ${osInfo.osVersion}`
++          : 'this operating system'
++      }.`
++    ];
++    if (freethreaded) {
++      msg.push(
++        `Free threaded versions are only available for Python 3.13.0 and later.`
++      );
++    }
++    msg.push(
++      `The list of all available versions can be found here: ${installer.MANIFEST_URL}`
++    );
++    throw new Error(msg.join(os.EOL));
++  }
++
++  const _binDir = binDir(installDir);
++  const binaryExtension = IS_WINDOWS ? '.exe' : '';
++  const pythonPath = path.join(
++    IS_WINDOWS ? installDir : _binDir,
++    `python${binaryExtension}`
++  );
++  if (updateEnvironment) {
++    core.exportVariable('pythonLocation', installDir);
++    core.exportVariable('PKG_CONFIG_PATH', installDir + '/lib/pkgconfig');
++    core.exportVariable('pythonLocation', installDir);
++    // https://cmake.org/cmake/help/latest/module/FindPython.html#module:FindPython
++    core.exportVariable('Python_ROOT_DIR', installDir);
++    // https://cmake.org/cmake/help/latest/module/FindPython2.html#module:FindPython2
++    core.exportVariable('Python2_ROOT_DIR', installDir);
++    // https://cmake.org/cmake/help/latest/module/FindPython3.html#module:FindPython3
++    core.exportVariable('Python3_ROOT_DIR', installDir);
++    core.exportVariable('PKG_CONFIG_PATH', installDir + '/lib/pkgconfig');
++
++    if (IS_LINUX) {
++      const libPath = process.env.LD_LIBRARY_PATH
++        ? `:${process.env.LD_LIBRARY_PATH}`
++        : '';
++      const pyLibPath = path.join(installDir, 'lib');
++
++      if (!libPath.split(':').includes(pyLibPath)) {
++        core.exportVariable('LD_LIBRARY_PATH', pyLibPath + libPath);
++      }
++    }
++    core.addPath(installDir);
++    core.addPath(_binDir);
++
++    if (IS_WINDOWS) {
++      // Add --user directory
++      // `installDir` from tool cache should look like $RUNNER_TOOL_CACHE/Python/<semantic version>/x64/
++      // Extract version details
++      const version = path.basename(path.dirname(installDir));
++      const major = semver.major(version);
++      const minor = semver.minor(version);
++
++      const basePath = process.env['APPDATA'] || '';
++      let versionSuffix = `${major}${minor}`;
++      // Append '-32' for x86 architecture if Python version is >= 3.10
++      if (
++        architecture === 'x86' &&
++        (major > 3 || (major === 3 && minor >= 10))
++      ) {
++        versionSuffix += '-32';
++      } else if (architecture === 'arm64') {
++        versionSuffix += '-arm64';
++      }
++      // Append 't' for freethreaded builds
++      if (freethreaded) {
++        versionSuffix += 't';
++        if (architecture === 'x86-freethreaded') {
++          versionSuffix += '-32';
++        } else if (architecture === 'arm64-freethreaded') {
++          versionSuffix += '-arm64';
++        }
++      }
++      // Add user Scripts path
++      const userScriptsDir = path.join(
++        basePath,
++        'Python',
++        `Python${versionSuffix}`,
++        'Scripts'
++      );
++      core.addPath(userScriptsDir);
++    }
++    // On Linux and macOS, pip will create the --user directory and add it to PATH as needed.
++  }
++
++  const installed = versionFromPath(installDir);
++  let pythonVersion = installed;
++  if (freethreaded) {
++    // Add the freethreaded suffix to the version (e.g., 3.13.1t)
++    pythonVersion += 't';
++  }
++  core.setOutput('python-version', pythonVersion);
++  core.setOutput('python-path', pythonPath);
++
++  const binaryPath = IS_WINDOWS ? installDir : _binDir;
++  await installPip(binaryPath);
++
++  return {impl: 'CPython', version: pythonVersion};
++}
++
++/* Desugar free threaded and dev versions */
++export function desugarVersion(versionSpec: string) {
++  const {version, freethreaded} = desugarFreeThreadedVersion(versionSpec);
++  return {version: desugarDevVersion(version), freethreaded};
++}
++
++/* Identify freethreaded versions like, 3.13t, 3.13.1t, 3.13t-dev.
++ * Returns the version without the `t` and the architectures suffix, if freethreaded */
++function desugarFreeThreadedVersion(versionSpec: string) {
++  const majorMinor = /^(\d+\.\d+(\.\d+)?)(t)$/;
++  if (majorMinor.test(versionSpec)) {
++    return {version: versionSpec.replace(majorMinor, '$1'), freethreaded: true};
++  }
++  const devVersion = /^(\d+\.\d+)(t)(-dev)$/;
++  if (devVersion.test(versionSpec)) {
++    return {
++      version: versionSpec.replace(devVersion, '$1$3'),
++      freethreaded: true
++    };
++  }
++  return {version: versionSpec, freethreaded: false};
++}
++
++/** Convert versions like `3.8-dev` to a version like `~3.8.0-0`. */
++function desugarDevVersion(versionSpec: string) {
++  const devVersion = /^(\d+)\.(\d+)-dev$/;
++  return versionSpec.replace(devVersion, '~$1.$2.0-0');
++}
++
++/** Extracts python version from install path from hosted tool cache as described in README.md */
++function versionFromPath(installDir: string) {
++  const parts = installDir.split(path.sep);
++  const idx = parts.findIndex(part => part === 'PyPy' || part === 'Python');
++
++  return parts[idx + 1] || '';
++}
++
++interface InstalledVersion {
++  impl: string;
++  version: string;
++}
++
++/**
++ * Python's prelease versions look like `3.7.0b2`.
++ * This is the one part of Python versioning that does not look like semantic versioning, which specifies `3.7.0-b2`.
++ * If the version spec contains prerelease versions, we need to convert them to the semantic version equivalent.
++ *
++ * For easier use of the action, we also map 'x.y' to allow pre-release before 'x.y.0' release if allowPreReleases is true
++ */
++export function pythonVersionToSemantic(
++  versionSpec: string,
++  allowPreReleases: boolean
++) {
++  const prereleaseVersion = /(\d+\.\d+\.\d+)((?:a|b|rc)\d*)/g;
++  const majorMinor = /^(\d+)\.(\d+)$/;
++  let result = versionSpec.replace(prereleaseVersion, '$1-$2');
++  if (allowPreReleases) {
++    result = result.replace(majorMinor, '~$1.$2.0-0');
++  }
++  return result;
++}
+--- R2/workflow.yml.disabled
++++ R3/workflow.yml.disabled
+@@ -1,4 +1,4 @@
+-name: Linux clock4 complete bounded qualification DRAFT
++name: Linux clock4 bounded qualification R3 controls DRAFT
+ 
+ "on":
+   push:
+@@ -60,6 +60,16 @@
+           python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" admit \
+             "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+ 
++      - name: Select the fixed interpreter version
++        id: python
++        timeout-minutes: 3
++        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
++        with:
++          python-version: "3.12.16"
++          architecture: "x64"
++          check-latest: false
++          allow-prereleases: false
++
+       - name: Checkout exact production parent
+         id: production
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+@@ -74,15 +84,17 @@
+         timeout-minutes: 10
+         run: |
+           set -euo pipefail
+-          python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
++          "${{ steps.python.outputs.python-path }}" -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+             --output "$RUNNER_TEMP/hepta-linux-cell-clock-r0-$GITHUB_RUN_ID-1-bootstrap/DISK_PREPARE.json"
+ 
+       - name: Bind complete source and clock feature overlay
+         id: preflight
+         timeout-minutes: 11
+-        run: |
+-          set -euo pipefail
+-          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" preflight \
++        env:
++          CLOCK_SETUP_PYTHON_PATH: ${{ steps.python.outputs.python-path }}
++        run: |
++          set -euo pipefail
++          "${{ steps.python.outputs.python-path }}" -I -S -B "control/$CAPSULE_REL/controls/entry.py" preflight \
+             "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256" \
+             "$GITHUB_WORKSPACE/source"
+ 
+@@ -140,7 +152,7 @@
+         timeout-minutes: 4
+         run: |
+           set -euo pipefail
+-          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" environment \
++          "${{ steps.python.outputs.python-path }}" -I -S -B "control/$CAPSULE_REL/controls/entry.py" environment \
+             "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+ 
+       - name: Run original clock preparation lib and seven tests
+@@ -148,16 +160,16 @@
+         timeout-minutes: 122
+         run: |
+           set -euo pipefail
+-          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" launch \
++          "${{ steps.python.outputs.python-path }}" -I -S -B "control/$CAPSULE_REL/controls/entry.py" launch \
+             "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+ 
+       - name: Preserve complete or failed original evidence
+         id: custody
+-        if: always() && steps.binding.outcome == 'success'
++        if: always() && steps.binding.outcome == 'success' && steps.python.outcome == 'success'
+         timeout-minutes: 5
+         run: |
+           set -euo pipefail
+-          python3 -I -S -B "control/$CAPSULE_REL/controls/entry.py" collect \
++          "${{ steps.python.outputs.python-path }}" -I -S -B "control/$CAPSULE_REL/controls/entry.py" collect \
+             "$GITHUB_WORKSPACE/control/$CAPSULE_REL" "$CAPSULE_SHA256"
+ 
+       - name: Record original status before upload
+@@ -165,6 +177,7 @@
+         if: always()
+         env:
+           OBSERVED_STATUS: ${{ job.status }}
++          ORIGINAL_STEP_OBSERVATIONS: ${{ toJSON(steps) }}
+         run: |
+           python3 -I -S -B - <<'PY'
+           import json,os
+@@ -174,6 +187,8 @@
+           with (root/'STATUS_BEFORE_UPLOAD.json').open('x') as f:
+               json.dump({'status':os.environ['OBSERVED_STATUS'],'run':os.environ['GITHUB_RUN_ID'],
+                   'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'head':os.environ['GITHUB_SHA'],
++                  'observed_steps':json.loads(os.environ['ORIGINAL_STEP_OBSERVATIONS']),
++                  'steps_are_outcomes_not_proof_of_complete_collection':True,
+                   'final_original_run_job_and_upload_required':True},f,sort_keys=True)
+               f.write('\n');f.flush();os.fsync(f.fileno())
+           PY
+@@ -198,6 +213,10 @@
+         id: require
+         if: always()
+         env:
++          BINDING: ${{ steps.binding.outcome }}
++          PYTHON_SELECTION: ${{ steps.python.outcome }}
++          PREFLIGHT: ${{ steps.preflight.outcome }}
++          ENVIRONMENT: ${{ steps.environment.outcome }}
+           QUALIFICATION: ${{ steps.qualification.outcome }}
+           CUSTODY: ${{ steps.custody.outcome }}
+           UPLOAD: ${{ steps.upload.outcome }}
+@@ -205,6 +224,10 @@
+           ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+         run: |
+           set -euo pipefail
++          test "$BINDING" = success
++          test "$PYTHON_SELECTION" = success
++          test "$PREFLIGHT" = success
++          test "$ENVIRONMENT" = success
+           test "$QUALIFICATION" = success
+           test "$CUSTODY" = success
+           test "$UPLOAD" = success

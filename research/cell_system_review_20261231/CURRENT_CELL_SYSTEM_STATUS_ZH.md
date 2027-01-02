@@ -1,6 +1,8 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** 固定Gaussian成功/失败owner接线、combined19与Selection20实际五源已晋升。最新migration48 R1原run53312152658的13命令、52精确测试、完整24,080,192B测试ELF和48件末态已独立验收；根核当前依赖子树不变，R70晋升37实际增量，11context保留。它是featureless结构及Unissued File/witness资格，真实prior worker采用另验。native78 R4原run53314664500的78次调用与完整原件已由独立reader R1接受：29797检查、原28成功/50拒绝及两service终态闭合；R3科学失败和reader R0日志单LF失败保留。ACT preparation R1原失败保留；R70新环境探针定位系统Python的sitecustomize.py符号链接拒绝，原collector因继承Bash -e丢失退出码而未闭合。R72修复退出码捕获，10次有限shell控制通过；原192MiB/4096守卫不变，未重跑原探针。PRED→CTRL新增精确有理控制头资格：1080向量、2520坐标、12拒绝，明确V_p与scaled-Z整体组合后限幅。真实Ledger/Artifact/CURRENT生命周期14候选/19含上下文固定R70；R71原run53322086336已进入fmt/库构建/37测试步骤，最终结果待接受。后验曲率恢复原2640矩阵、7920修正、366核扰动和22拒绝经独立数学/源码审阅；完整矩阵下界与受限动作乘积分别表述，机器数值后继另验。最新Colab共享静态漂移918项及独立1771项结果、同源QVI成本推导和NDU有号小步的PCM16交付限制已纳入审阅。历史小节保留当时事实；本段、第4节与R72审阅为最新状态。
+**会话日期：2026-12-31，America/New_York。最新发布：R73。** 时钟四源的固定 R70 资格入口已完成根源码审阅和 fresh-parent 绑定，本次发布唯一一次原 push 验证；成功仍须实际原 run、完整产品与外部读回。控制使用 admission 后的固定 CPython 3.12.16，并明确绑定共享库路径；四份 Rust、七个测试、资源和全部原守卫保持不变，生产 Rust 晋升为零。[R73 审阅](publication_r73/ROOT_CLOCK_QUALIFICATION_REVIEW_R73_ZH.md)记录精确范围。
+
+R70 migration48 的 37 个实际生产增量、R69 Selection20 五源及原 Gaussian owner 接线资格继续有效。R72 已独立接受原生 78 项原结果，并修复已观察的 Bash 退出码捕获缺口；未重跑旧环境探针。R71 原生命周期任务 53322086336 仍在步骤 13 的格式、库构建与 37 项测试阶段，最终接受待原件。后验曲率精确有理方法与独立数学审阅已闭合，后继 HIA 数值实现、A4 真实 worker、正式 B3／194 同源构建和原 owner prior 采用继续推进。fresh parent 新增 QVI 成本研究保留，其新原件尚未列为本次独立接受。历史各节保留原执行事实，本文最新状态以本段与 R73 审阅为准。
 
 ## 1. 三个核心判断
 

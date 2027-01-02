@@ -1,0 +1,568 @@
+{
+  "actual_dependency_gate": {
+    "HIA_V8_unknown_source_or_unreviewed_features": "reject before compilation, no automatic repair",
+    "before_any_Rust_candidate_build": true,
+    "clock_arguments": [
+      "--no-default-features",
+      "--features",
+      "linux-cell-clock"
+    ],
+    "default_arguments": [],
+    "git_tree_explicit_cap_bytes": 16777216,
+    "metadata_full_not_no_deps": true,
+    "modes": [
+      "clock",
+      "default"
+    ],
+    "other_control_responses_cap_bytes": 4194304,
+    "root_feature_sets": {
+      "clock": [
+        "linux-cell-clock"
+      ],
+      "default": [
+        "default"
+      ]
+    },
+    "selected_external_source_files_hashed_again_after_build": true,
+    "tree_edges_clock": "normal,build,dev",
+    "tree_edges_default": "normal,build"
+  },
+  "binding": {
+    "artifact_prefix": "linux-cell-clock-r0",
+    "codex_tree": "022fe35662772b313c134d01af571769340aa054",
+    "execution_enabled": true,
+    "operation_key": "hepta-linux-clock-r0-a77714-r73-original",
+    "production_revision": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
+    "production_tree": "08d234ac86c313f14be117a427052af5ea646658",
+    "reason": "Original user task plus root final review; exact source and single fresh push identity. No execution by this author.",
+    "schema": "hepta.clock4.qualification-binding.draft.r3",
+    "sole_marker": "[LINUX-CELL-CLOCK-R0-ONCE]",
+    "source_capsule": {
+      "bytes": 47983,
+      "git_blob": "e566d91ab176200a6ed8cc41e392ddd6d75be729",
+      "sha256": "30d178007fd1896077dccf64419e4bb125700e0200b5b1eceacfa10db1cd5648"
+    },
+    "status": "root-reviewed-bound",
+    "trigger_changed_paths": [
+      ".github/workflows/hepta-linux-cell-clock-r0.yml",
+      "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_control_review_r3/DELIVERY_AND_BINDING_R3_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_control_review_r3/DELIVERY_R3.json",
+      "research/cell_system_review_20261231/linux_cell_clock_control_review_r3/R2_TO_R3_COMPLETE.patch",
+      "research/cell_system_review_20261231/linux_cell_clock_control_review_r3/SETUP_PYTHON_LICENSE.txt",
+      "research/cell_system_review_20261231/linux_cell_clock_control_review_r3/STATIC_RESULT_R3.json",
+      "research/cell_system_review_20261231/linux_cell_clock_control_review_r3/author_publication_r3.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/BINDING.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/CAPSULE_MANIFEST.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/CONTROL_SCOPE_R1_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/CONTROL_SCOPE_R2_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/CONTROL_SCOPE_R3_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/PROTOCOL.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/archive_stream.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/bazel_entry.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/clock_common.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/collect.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/custody.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/entry.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/graph_guard.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/held_commands.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/launch.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/prepare.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/read_saved.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/retained_service.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/saved_results.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/source_guard.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/stage_entry.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/verify_download.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/controls/worker.py",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/inputs/Cargo.lock.original",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/inputs/SOURCE_CAPSULE_R1.original.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/inputs/STATIC_LOCK_UPPER_CLOSURE_R0.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/inputs/STATIC_MANIFEST_CLOSURE_R0.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/CONTROL_FUNCTION_REUSE_R1.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/CONTROL_FUNCTION_REUSE_R3.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/CURRENT_PRODUCTION_BINDING_R1.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/CURRENT_PRODUCTION_BINDING_R2.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/DEPENDENCY_AUDIT_R0_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/DIAGNOSTIC_SOURCE_REUSE_R1.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/EXPECTED_TESTS_R0.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/FIXED_PYTHON_SOURCE_PROVENANCE_R3.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/ORIGINAL_AGENTS.md",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/ORIGINAL_FIXED_PYTHON_WORKFLOW.yml",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/PLAN_R0_ZH.md",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/R70_SOURCE_RECONCILIATION_R2.json",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/SETUP_PYTHON_FIND_SOURCE.original.ts",
+      "research/cell_system_review_20261231/linux_cell_clock_qualification_r0/reference/SOURCE_READBACK_INDEX_R0.json",
+      "research/cell_system_review_20261231/publication_r73/PUBLICATION_BINDING_RESULT_R3.json",
+      "research/cell_system_review_20261231/publication_r73/PUBLICATION_MANIFEST_R73.json",
+      "research/cell_system_review_20261231/publication_r73/ROOT_CLOCK_QUALIFICATION_REVIEW_R73_ZH.md",
+      "research/cell_system_review_20261231/publication_r73/ROOT_SOURCE_REVIEW_R73.json"
+    ],
+    "trigger_parent": "27d671a82052fd2d30c3c901cbf18006ad17e54d",
+    "workflow_path": ".github/workflows/hepta-linux-cell-clock-r0.yml"
+  },
+  "control_policy": {
+    "WNOWAIT_group_before_reap": true,
+    "closed_archive_requires_receipt_and_full_validation": true,
+    "failed_terminal_cleanup_only": true,
+    "original_unit_identity_required": true,
+    "pidfd_and_held_cgroup_required": true,
+    "reuse_from_commit": "fdfff2da823549ec86fc0f7765e8daddda47caba",
+    "success_terminal_not_relaxed": true,
+    "unblock_alarm_and_cpu": true
+  },
+  "control_revision": "fixed-python-environment-r3",
+  "environment_policy": {
+    "actual_same_Python_ELF_required": true,
+    "failure_before_rejection": "actual path/type/stat, used/remaining quota, complete pinned prefix and distinct code",
+    "fixed_interpreter": {
+      "LD_LIBRARY_PATH": "exact actual selected installation/lib, reject any suffix",
+      "action": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "actual_setup_output_required": true,
+      "allow_prereleases": false,
+      "architecture": "x64",
+      "check_latest": false,
+      "frozen_environment_passes_same_values_to_original_systemd_service": true,
+      "full_actual_binary_and_shared_library_pins": true,
+      "implementation": "CPython",
+      "old_R4_observation_is_not_a_new_environment_identity": true,
+      "setup_after_UNBOUND_admission": true,
+      "version": "3.12.16",
+      "workflow_step_seconds": 180
+    },
+    "freeze_and_reaudits_use_same_helper": true,
+    "full_stdlib_roots_and_files": true,
+    "kernel_scope": "real boot UUID, held time namespace and both exact offsets; no clock/namespace mutation",
+    "limits_not_relaxed": true,
+    "old_system_Python_observation": "CPython3.12.3 stdlib sitecustomize.py symlink caused a different environment-only run to reject; no old ACT cause is backfilled.",
+    "strict_diagnostic_helper_reused": "five exact ACT stdlib R0 functions, original36 mechanical cases not repeated"
+  },
+  "expected_tests": {
+    "allow_ignored": false,
+    "allow_skip": false,
+    "expected_count": 7,
+    "feature": "linux-cell-clock",
+    "filter": "test(=linux_cell_clock::tests::offsets_preserve_negative_seconds_and_refuse_ambiguous_domains) | test(=linux_cell_clock::tests::boot_identity_requires_complete_kernel_uuid_bytes) | test(=linux_cell_clock::tests::integer_time_conversion_never_wraps_or_invents_strict_progress) | test(=linux_cell_clock::tests::canonical_record_distinguishes_boot_namespace_and_both_offsets) | test(=linux_cell_clock::tests::ordinary_file_cannot_supply_namespace_or_proc_identity) | test(=linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers) | test(=linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace)",
+    "lib_target": "codex_hepta_infer_worker_host",
+    "package": "codex-hepta-infer-worker-host",
+    "real_linux_tests": [
+      "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+      "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+    ],
+    "retries": 0,
+    "schema": "hepta.linux-cell-clock.expected-tests.r0",
+    "target": "x86_64-unknown-linux-gnu",
+    "test_threads": 1,
+    "tests": [
+      "linux_cell_clock::tests::offsets_preserve_negative_seconds_and_refuse_ambiguous_domains",
+      "linux_cell_clock::tests::boot_identity_requires_complete_kernel_uuid_bytes",
+      "linux_cell_clock::tests::integer_time_conversion_never_wraps_or_invents_strict_progress",
+      "linux_cell_clock::tests::canonical_record_distinguishes_boot_namespace_and_both_offsets",
+      "linux_cell_clock::tests::ordinary_file_cannot_supply_namespace_or_proc_identity",
+      "linux_cell_clock::tests::actual_linux_domain_is_stable_across_independent_observers",
+      "linux_cell_clock::tests::actual_observer_refuses_a_different_retained_boot_or_namespace"
+    ]
+  },
+  "failure_capture_policy": {
+    "each_bounded_Python_command_is_the_terminal_command_of_its_shell_step": true,
+    "no_continue_on_error_conversion": true,
+    "no_missing_code_or_archive_inferred": true,
+    "no_post_failure_rc_assignment_dependent_on_disabled_errexit": true,
+    "post_setup_failure": "always attempt original collector under original budget; incomplete remains failure",
+    "setup_failure": "retain bootstrap and original job logs; collector skipped; qualification rejected",
+    "status_preserves_actual_steps_outcomes_before_upload": true
+  },
+  "not_claimed": [
+    "Bazel compilation of clock feature",
+    "full default tests",
+    "HIA/native/B3 qualification",
+    "model observations",
+    "worker dispatch",
+    "owner adoption",
+    "in-job blessing of edits",
+    "earlier missing environment trigger"
+  ],
+  "not_executed": [
+    "clock candidates",
+    "cargo",
+    "build scripts",
+    "Rust tests",
+    "HIA",
+    "B3",
+    "model",
+    "worker",
+    "owner"
+  ],
+  "operation_mode": "clock4-qualification",
+  "phases": [
+    {
+      "AS_bytes": 536870912,
+      "CPU_soft_hard": [
+        10,
+        12
+      ],
+      "FSIZE_bytes": 4194304,
+      "also_limited_by_global_remaining": false,
+      "name": "admission",
+      "retries": 0,
+      "wall_seconds": 30
+    },
+    {
+      "AS_bytes": 2147483648,
+      "CPU_soft_hard": [
+        300,
+        360
+      ],
+      "FSIZE_bytes": 67108864,
+      "also_limited_by_global_remaining": false,
+      "name": "source_preflight",
+      "retries": 0,
+      "wall_seconds": 600
+    },
+    {
+      "AS_bytes": 1073741824,
+      "CPU_soft_hard": [
+        120,
+        140
+      ],
+      "FSIZE_bytes": 16777216,
+      "also_limited_by_global_remaining": false,
+      "name": "actual_environment",
+      "retries": 0,
+      "wall_seconds": 180
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "dependency_graph_clock",
+      "retries": 0,
+      "wall_seconds": 300
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "dependency_graph_default",
+      "retries": 0,
+      "wall_seconds": 300
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "scoped_fix",
+      "retries": 0,
+      "wall_seconds": 2400
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "changed_fmt",
+      "retries": 0,
+      "wall_seconds": 600
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "bazel_lock_update",
+      "retries": 0,
+      "wall_seconds": 900
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "changed_fmt_check",
+      "retries": 0,
+      "wall_seconds": 600
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "bazel_lock_check",
+      "retries": 0,
+      "wall_seconds": 300
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "ordinary_default_lib_build",
+      "retries": 0,
+      "wall_seconds": 1800
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "clock_clippy",
+      "retries": 0,
+      "wall_seconds": 1800
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "nextest_exact_list",
+      "retries": 0,
+      "wall_seconds": 1800
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "nextest_exact_run",
+      "retries": 0,
+      "wall_seconds": 600
+    },
+    {
+      "also_limited_by_global_remaining": true,
+      "name": "saved_reader",
+      "retries": 0,
+      "wall_seconds": 180
+    },
+    {
+      "AS_bytes": 536870912,
+      "CPU_soft_hard": [
+        180,
+        190
+      ],
+      "FSIZE_bytes": 3238002688,
+      "also_limited_by_global_remaining": false,
+      "name": "collector",
+      "retries": 0,
+      "wall_seconds": 240
+    },
+    {
+      "AS_bytes": 536870912,
+      "CPU_soft_hard": [
+        120,
+        125
+      ],
+      "FSIZE_bytes": 3238002688,
+      "also_limited_by_global_remaining": false,
+      "name": "external_saved_reader",
+      "retries": 0,
+      "wall_seconds": 180
+    }
+  ],
+  "preparation_result_policy": {
+    "failed_stage_capture": "six declared source/lock images first, then attempt full tracked snapshot inside original time/bytes/8GiB floor",
+    "failed_stage_capture_seconds": 220,
+    "fix_format_Bazel_changes": "preserve full actual bytes/diff, stop before default lib/list/tests; new root review required",
+    "log_scope": "complete evidence recursion: each32MiB, aggregate256MiB; lstat limits do not replace stable terminal hashes",
+    "mutable_paths": [
+      "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/linux_cell_clock.rs",
+      "codex-rs/hepta-infer-worker-host/src/linux_cell_clock_tests.rs",
+      "codex-rs/Cargo.lock",
+      "MODULE.bazel.lock"
+    ],
+    "no_follow_source_ancestry": true,
+    "partial_capture_is_not_complete": true,
+    "source_namespace_scan_errors_reject": true,
+    "worker_latest_capture_finish_seconds": 7175
+  },
+  "production_reconciliation": {
+    "R1_and_R2_scopes_retained": true,
+    "current_scope": "CONTROL_SCOPE_R3_ZH.md",
+    "no_Rust_candidate_test_guard_or_resource_change": true,
+    "production_revision_unchanged": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
+    "report": "reference/R70_SOURCE_RECONCILIATION_R2.json",
+    "runtime_changes": "fixed interpreter preflight/freeze/reaudit, plus saved-byte identity consistency only",
+    "source_guard_all_bytes_identical_to_R2": true
+  },
+  "publication_author_correction": {
+    "entry_acceptance_predicate_relaxed": false,
+    "new_author_output": "root-reviewed-bound",
+    "old_R2_dispatches": 0,
+    "old_unexecuted_author_output": "BOUND_FOR_ROOT_REVIEWED_PUBLICATION",
+    "unchanged_entry_requires": "root-reviewed-bound"
+  },
+  "publication_binding_author": {
+    "command_execution_count": 0,
+    "qualification_dispatches": 0,
+    "reviewed_manifest_sha256": "04b01cbb10ea7a6b2d22ddf51047c2e62f85d11c5a1dc40348a5b1dfeadc509e",
+    "source_runtime_changed": false
+  },
+  "qualification_claims": {
+    "HIA_or_B3_builds": 0,
+    "actual_os_tests": 2,
+    "application_forecast_ACT_or_prior_calls": 0,
+    "clock_tests": 7,
+    "ordinary_default_library_builds": 1,
+    "owner_adoptions": 0,
+    "worker_dispatches": 0
+  },
+  "readiness_gate": {
+    "actual_cargo_graph_required": true,
+    "linux_only": true,
+    "missing_os_support": "FAIL_NOT_SKIP",
+    "proc_namespace_support_required": true,
+    "target": "x86_64-unknown-linux-gnu",
+    "unexpected_HIA_or_V8": "STOP_BEFORE_COMPILE"
+  },
+  "required_GitHub_step_names": [
+    "Record original attempt",
+    "Checkout exact reviewed capsule",
+    "Reject every unbound production parent",
+    "Select the fixed interpreter version",
+    "Checkout exact production parent",
+    "Apply fixed repository runner disk policy",
+    "Bind complete source and clock feature overlay",
+    "Install exact Rust release",
+    "Install exact command tools",
+    "Install Linux prerequisites once",
+    "Install pinned DotSlash and Bazel",
+    "Freeze actual complete environment",
+    "Run original clock preparation lib and seven tests",
+    "Preserve complete or failed original evidence",
+    "Record original status before upload",
+    "Upload original artifact without overwrite",
+    "Require all original clock and custody steps"
+  ],
+  "resources": {
+    "all_logs_bytes": 268435456,
+    "bazel_cache_bytes": 4294967296,
+    "cargo_cache_bytes": 6442450944,
+    "cargo_jobs": 2,
+    "cgroup_memory_bytes": 12884901888,
+    "collected_evidence_zip_bytes": 3221225472,
+    "controller_wall_seconds": 7250,
+    "cpu_quota_percent": 200,
+    "custody_reserve_seconds": 240,
+    "default_control_response_bytes": 4194304,
+    "each_changed_source_bytes": 16777216,
+    "each_source_change_snapshot_bytes": 67108864,
+    "each_stdout_or_stderr_bytes": 33554432,
+    "evidence_bytes": 3238002688,
+    "external_reader_minimum_free_each_phase_bytes": 8589934592,
+    "git_tree_response_bytes": 16777216,
+    "initial_tracked_source_bytes": 2147483648,
+    "minimum_free_remaining_bytes": 8589934592,
+    "minimum_free_start_bytes": 64424509440,
+    "nextest_threads": 1,
+    "original_workflow_logs_raw_bytes": 536870912,
+    "original_workflow_logs_zip_bytes": 268435456,
+    "outer_artifact_bytes": 3238002688,
+    "product_archive_bytes": 2164260864,
+    "product_raw_including_manifest_bytes": 2147483648,
+    "resource_tree_bytes": 8589934592,
+    "service_wall_seconds": 7200,
+    "single_test_elf_bytes": 1073741824,
+    "source_bytes": 4294967296,
+    "source_inventory_bytes": 33554432,
+    "stdlib_aggregate_bytes": 201326592,
+    "stdlib_files": 4096,
+    "stream_buffer_bytes": 1048576,
+    "target_bytes": 51539607552,
+    "tasks_max": 4096,
+    "worker_wall_seconds": 7185,
+    "workflow_minutes": 240
+  },
+  "retry_scope": {
+    "installation_action_internal_retry_count": "not claimed; pinned action source and original logs required",
+    "original_capture_or_reader_retries": 0,
+    "qualification_phase_retries": 0,
+    "selected_nextest_retries": 0,
+    "workflow_run_attempt": 1
+  },
+  "schema": "hepta.clock4.qualification-protocol.draft.r3",
+  "scope": {
+    "clock": [
+      "linux-cell-clock"
+    ],
+    "default": false,
+    "ordinary_library_default": true,
+    "root": "codex-hepta-infer-worker-host",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "source_policy": {
+    "allow_changes_before_final_snapshot": [
+      "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "codex-rs/hepta-infer-worker-host/src/linux_cell_clock.rs",
+      "codex-rs/hepta-infer-worker-host/src/linux_cell_clock_tests.rs",
+      "codex-rs/Cargo.lock",
+      "MODULE.bazel.lock"
+    ],
+    "candidate_files": [
+      {
+        "bytes": 3039,
+        "git_blob": "c120f19a36e53201417d4562791e0e7bc532341c",
+        "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "sha256": "73c652b816f69ed3e6295dfe6f4392c8ee93a28d0a449b835c4ef1c6871e67f4"
+      },
+      {
+        "bytes": 12157,
+        "git_blob": "fa14571552ae961ee0f8d24316096096189a8743",
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "sha256": "df657607ab4842cff258c1135714c05af8efda0c5fffec58e6d29dd9d66e9580"
+      },
+      {
+        "bytes": 10273,
+        "git_blob": "86b27c13633440e06e1ee7f92b0e098eb25c979b",
+        "path": "codex-rs/hepta-infer-worker-host/src/linux_cell_clock.rs",
+        "sha256": "662bfc5d0edb74fef8875551de53165192704580586b04100aca31499044682a"
+      },
+      {
+        "bytes": 3812,
+        "git_blob": "8a98c59a7fe4ea28cc47697399c96d0eb4efec2c",
+        "path": "codex-rs/hepta-infer-worker-host/src/linux_cell_clock_tests.rs",
+        "sha256": "853187914885b9152245927fd1cfce59cd5531780faaa27b702f13312ae2b3f3"
+      }
+    ],
+    "dependency_or_semantic_change_requires_new_review": true,
+    "parent_files": [
+      {
+        "bytes": 2929,
+        "git_blob": "5ab68056ee52cf8ad7f6e2e872c21c9e7e3a1737",
+        "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "sha256": "cf85139e0168500e66eaecf876b959a2d17f60886dc18bf367f9f2e65051334c"
+      },
+      {
+        "bytes": 11956,
+        "git_blob": "29c0815257c00086f0da8e5a119cf3b018e73034",
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "sha256": "59391c866ca9237b2b932e53dfbc9000cde6ef90be616688e5ae148c6a9ade37"
+      }
+    ],
+    "post_snapshot_changes_allowed": false,
+    "source_only_production_promotion": false,
+    "unique_paths_required": true
+  },
+  "source_review_stop": "Any actual candidate/lock edit after fix/fmt/Bazel is fully preserved and stops before lib/list/tests; fresh reviewed source identity required.",
+  "stage_CPU_contract": {
+    "aggregate_service_CPU_seconds": 14400,
+    "default_soft_hard": [
+      1800,
+      1900
+    ],
+    "graph_metadata_and_tree_each_soft_hard": [
+      300,
+      310
+    ],
+    "saved_reader_soft_hard": [
+      120,
+      125
+    ],
+    "scope": "Per-process inherited RLIMIT values; original two-CPU cgroup and7200s service bound aggregate descendants.",
+    "selected_test_phase_soft_hard": [
+      120,
+      125
+    ],
+    "stage_file_bytes": 1073741824
+  },
+  "state": "FROZEN_PENDING_ORIGINAL_ATTEMPT",
+  "success_requires": [
+    "exact reviewed source/control, original push parent/changed paths/attempt1",
+    "all setup/environment steps and actual complete tool/stdlib/kernel observations",
+    "both selected Cargo graphs and exact dependency files before build",
+    "all14 phase receipts, held original group closed before reap, returncode0",
+    "fix/fmt/Bazel finished with reviewed source and locks unchanged",
+    "ordinary default lib and complete actual test ELF retained",
+    "seven exact names/PASS/JUnit, no selected skip/retry; both actual Linux tests executed",
+    "original systemd invocation/pidfd/cgroup success and closure; failed cleanup is not success",
+    "raw/ZIP caps and full SHA/CRC, source/environment before/after, complete log bounds",
+    "in-job reader plus original Actions run/job/upload success and post-download authority/byte reader"
+  ],
+  "worker_phase_names": [
+    "graph_clock_metadata",
+    "graph_clock_tree",
+    "graph_default_metadata",
+    "graph_default_tree",
+    "scoped_fix",
+    "changed_fmt",
+    "bazel_lock_update",
+    "changed_fmt_check",
+    "bazel_lock_check",
+    "ordinary_default_lib_build",
+    "clock_clippy",
+    "nextest_exact_list",
+    "nextest_exact_run",
+    "saved_reader"
+  ]
+}
