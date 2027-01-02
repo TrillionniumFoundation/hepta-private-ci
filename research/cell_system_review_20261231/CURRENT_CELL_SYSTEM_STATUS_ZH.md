@@ -471,3 +471,32 @@ current140 的完整 Clippy tests 检查曾发现23处测试 fixture 的 expect_
 Gaussian完整state journal候选沿用原owner、File/witness和单写者。R1补上正常Observe提交后完整checkpoint/cursor推进、冷重开及下一request从新帧构造的回归。旧FIRST夹具与当前seed的nonce不一致已定位；R1只在明确标注的结构夹具副本中重绑回显，原捕获件不变。该源码11项测试目前仅已编写，Rust/worker/native执行为0。原worker迟到/取消时已正常返回的完整帧保管、实际invocation绑定和同journal可信端口继续接线。
 
 当前120候选的最小4+1工程门正在准备独立GitHub cold-build封套。原h操作尚无可确认终态，继续按原身份观察。全局CI另有旧codespell源身份过期及并发main更新后的取消，不能写当前main全绿。既有2395分层资格、后来的定向资格及新候选各自绑定源码。下一个完整闭合点仍是原worker真实完成→同一journal接纳→forecast/有费动作→原学习owner独立选择→不同新任务实际采用。维持7族/11角色/17合法绑定和当前6个Mixed核，按实际状态差异、负迁移与净成本决定新增分化类型。
+
+
+## 20. 持久化修复、有限网格可塑性与新的原生保持算子
+
+本节延续上述固定版本，不把不同运行合并为一次全仓通过。当前仍采用7功能族／11角色／17合法绑定与6个Mixed内核；Gaussian新接线是待同源Rust资格的候选，尚未成为生产Mixed的第七内核。
+
+### 20.1 两个具体研究存储缺口
+
+[独立重试同步profile](composite_retry_profile_r0/PROFILE_ENTRY_REVIEW_ZH.md)与完整30件工具目录已发布。修复的是状态replace成功、目录fsync失败后，精确重试过早返回原ACK的问题；新路径在原锁内再次同步目录，不重写状态或重做模型调用。原两个真实EIO回归分别保留基线失败与候选通过，新增实际CLI create/snapshot均返回0，旧冻结profile原字节保留。
+
+[完整产物V2合同](composite_artifact_binding_v2_r1/F2_COMPLETE_ARTIFACT_BINDING_REVIEW_ZH.md)修复未来FINAL只绑定协议／决策、未绑定完整原产物集合的问题。新增helper将18件完整产物的有序路径、长度和摘要绑定到新FINAL，消费者复用同批已核字节。12项完整性测试和3个明确无模型生产器夹具实际通过；原总门outer1源于保存件reader的tar父目录表示，独立R2只读核对19件后outer0，原失败保留。V2真实科学生产、新consumer profile冻结及采用仍未执行。原私密生产器和科学归档保存在原私密仓与Library，公开仓只交付通用代码、测试及脱敏合同。
+
+### 20.2 约束动作保持与可塑性阈值
+
+[含费净收益保持R0](net_return_retention_r0/RESULT_AND_SCOPE_ZH.md)已有实际精确参考：225区间、2025完整投影记录、4050投影调用、516100完整网格可行性检查和12非法输入拒绝。原数值全文通过压缩运输和Library保管；这不产生新统计样本或采用权限。
+
+进一步证明并[完整枚举](net_return_finite_grid_r0/PROOF_ZH.md)：当前K网格、五费率和β=(d−1)/d合同下，d≥130378时所有父动作只能保持原动作。645125个父动作／费率组合与1290240个合法有向邻格均核对；这限制本动作保护算子的可采用变化，不等于内部学习停止。控制器应显式记录允许变化的范围，而非不断收紧预算后仍声称持续采用改进。
+
+同一推导得到无二分紧端点：用N₀−floor(N₀/d)改写阈值，再分段线性反演，固定4次整数除法。新的[精确参考](net_return_closed_form_r0/RESULT.json)比较原225区间，并检查全网格在各父动作最大非平凡d与下一d的两侧，共1290475个区间、6452273项检查，原返回成功。算法操作数不替代原生计时或端到端成本。
+
+对应新HIA为8636B、5函数／9块／186操作及终结。唯一原生执行已实际outer0，官方dc7 hosted direct路线完成assemble1/build1/emit2/compile1/verify6；4095次调用包含4052成功、31Core拒绝、12ABI拒绝、2025选中动作幂等和2相邻区间。22216B原镜像SHA256为2e8ef0c84aca05f06177340a8af4ab96581c20e1a31836a1b40ab9e612e9c984。完整32成员原件已在持久目录与Library保存，原工具终态还携带完整压缩字节；独立保存件reader在本节写入时仍未完成，故本节不把原进程返回成功写成全部资格闭合。该执行没有模型、训练、owner采用、新任务样本或B3资格。
+
+### 20.3 保留两项原失败与当前工程门
+
+[宽域ACT原生R0](fee_act_native_r0/CUSTODY_LOSS_R0.json)实际终态为0，程序报告8633次完成且未见unexpected/uncertain；但执行器重置前未完成原大归档上传，原始缓冲记录丢失，独立reader执行数为0。因此整体qualification_accepted=false。现有终态原文、源／协议／执行环境和丢失事实分别保管；不由数学期望重造原机器输出。新的Actions存储修订须另立运行身份。
+
+Current120 GitHub原R0在just版本启动时ENOENT，HIA构建和五项Rust测试都没有开始。全部原43件与完整日志已保管。R1修订只把实际独立CARGO_HOME/bin补入原PATH，并逐字记录四个工具身份；120源、整个qualifier、五项验收和全部资源限制不变。新commit55b05c53f17cdedb61f1c78bfde5c7cd0e12eb15触发独立run53257250874；本节写入时实际进入有界HIA／Rust执行门，整体仍in_progress。各阶段结果须以原终态、日志和artifact判定，不能从step名称推定已通过。
+
+当前最关键的下一链仍是同源worker→原journal完整状态→因果forecast／同费用动作→独立学习选择→不同新任务采用与全部成本。局部数学正确、ABI正确、存储完整和代码编译是不同必要条件；现有结果还没有给出无条件递归自我改进或全面超越现存Agent的证明。
