@@ -22,12 +22,13 @@ use tokio::sync::oneshot;
 use tracing::warn;
 
 pub(crate) type OutgoingJsonRpcMessage = JsonRpcMessage<CustomRequest, Value, CustomNotification>;
+pub(crate) type OutgoingRequestResult = Result<Value, ErrorData>;
 
 /// Sends messages to the client and manages request callbacks.
 pub(crate) struct OutgoingMessageSender {
     next_request_id: AtomicI64,
     sender: mpsc::UnboundedSender<OutgoingMessage>,
-    request_id_to_callback: Mutex<HashMap<RequestId, oneshot::Sender<Value>>>,
+    request_id_to_callback: Mutex<HashMap<RequestId, oneshot::Sender<OutgoingRequestResult>>>,
 }
 
 impl OutgoingMessageSender {
@@ -43,25 +44,40 @@ impl OutgoingMessageSender {
         &self,
         method: &str,
         params: Option<serde_json::Value>,
-    ) -> oneshot::Receiver<Value> {
+    ) -> oneshot::Receiver<OutgoingRequestResult> {
         let id = RequestId::Number(self.next_request_id.fetch_add(1, Ordering::Relaxed));
-        let outgoing_message_id = id.clone();
         let (tx_approve, rx_approve) = oneshot::channel();
-        {
-            let mut request_id_to_callback = self.request_id_to_callback.lock().await;
-            request_id_to_callback.insert(id, tx_approve);
-        }
-
         let outgoing_message = OutgoingMessage::Request(OutgoingRequest {
-            id: outgoing_message_id,
+            id: id.clone(),
             method: method.to_string(),
             params,
         });
-        let _ = self.sender.send(outgoing_message);
+
+        // Registration and failed-send retirement have no intervening await.
+        let mut callbacks = self.request_id_to_callback.lock().await;
+        callbacks.insert(id.clone(), tx_approve);
+        if self.sender.send(outgoing_message).is_err()
+            && let Some(sender) = callbacks.remove(&id)
+        {
+            let _ = sender.send(Err(ErrorData::internal_error(
+                "outgoing message queue closed",
+                /*data*/ None,
+            )));
+        }
         rx_approve
     }
 
     pub(crate) async fn notify_client_response(&self, id: RequestId, result: Value) {
+        self.notify_client_result(id, Ok(result)).await;
+    }
+
+    pub(crate) async fn notify_client_error(&self, error: JsonRpcError) {
+        if let Some(id) = error.id {
+            self.notify_client_result(id, Err(error.error)).await;
+        }
+    }
+
+    async fn notify_client_result(&self, id: RequestId, result: OutgoingRequestResult) {
         let entry = {
             let mut request_id_to_callback = self.request_id_to_callback.lock().await;
             request_id_to_callback.remove_entry(&id)
@@ -490,3 +506,7 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "request_completion_tests.rs"]
+mod request_completion_tests;

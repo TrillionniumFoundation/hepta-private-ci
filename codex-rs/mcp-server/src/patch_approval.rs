@@ -100,38 +100,31 @@ pub(crate) async fn handle_patch_approval_request(
 
 pub(crate) async fn on_patch_approval_response(
     approval_id: String,
-    receiver: tokio::sync::oneshot::Receiver<serde_json::Value>,
+    receiver: tokio::sync::oneshot::Receiver<crate::outgoing_message::OutgoingRequestResult>,
     codex: Arc<CodexThread>,
 ) {
-    let response = receiver.await;
-    let value = match response {
-        Ok(value) => value,
+    let decision = match receiver.await {
+        Ok(Ok(value)) => match serde_json::from_value::<PatchApprovalResponse>(value) {
+            Ok(response) => response.decision,
+            Err(err) => {
+                error!("failed to deserialize PatchApprovalResponse: {err}");
+                ReviewDecision::denied("approval request failed")
+            }
+        },
+        Ok(Err(err)) => {
+            error!("approval request failed: {err:?}");
+            ReviewDecision::denied("approval request failed")
+        }
         Err(err) => {
             error!("request failed: {err:?}");
-            if let Err(submit_err) = codex
-                .submit(Op::PatchApproval {
-                    id: approval_id.clone(),
-                    decision: ReviewDecision::denied("approval request failed"),
-                })
-                .await
-            {
-                error!("failed to submit denied PatchApproval after request failure: {submit_err}");
-            }
-            return;
+            ReviewDecision::denied("approval request failed")
         }
     };
-
-    let response = serde_json::from_value::<PatchApprovalResponse>(value).unwrap_or_else(|err| {
-        error!("failed to deserialize PatchApprovalResponse: {err}");
-        PatchApprovalResponse {
-            decision: ReviewDecision::denied("approval request failed"),
-        }
-    });
 
     if let Err(err) = codex
         .submit(Op::PatchApproval {
             id: approval_id,
-            decision: response.decision,
+            decision,
         })
         .await
     {

@@ -110,33 +110,32 @@ pub(crate) async fn handle_exec_approval_request(
 async fn on_exec_approval_response(
     approval_id: String,
     event_id: String,
-    receiver: tokio::sync::oneshot::Receiver<serde_json::Value>,
+    receiver: tokio::sync::oneshot::Receiver<crate::outgoing_message::OutgoingRequestResult>,
     codex: Arc<CodexThread>,
 ) {
-    let response = receiver.await;
-    let value = match response {
-        Ok(value) => value,
+    let decision = match receiver.await {
+        Ok(Ok(value)) => match serde_json::from_value::<ExecApprovalResponse>(value) {
+            Ok(response) => response.decision,
+            Err(err) => {
+                error!("failed to deserialize ExecApprovalResponse: {err}");
+                ReviewDecision::denied("approval request failed")
+            }
+        },
+        Ok(Err(err)) => {
+            error!("approval request failed: {err:?}");
+            ReviewDecision::denied("approval request failed")
+        }
         Err(err) => {
             error!("request failed: {err:?}");
-            return;
+            ReviewDecision::denied("approval request failed")
         }
     };
-
-    // Try to deserialize `value` and then make the appropriate call to `codex`.
-    let response = serde_json::from_value::<ExecApprovalResponse>(value).unwrap_or_else(|err| {
-        error!("failed to deserialize ExecApprovalResponse: {err}");
-        // If we cannot deserialize the response, we deny the request to be
-        // conservative.
-        ExecApprovalResponse {
-            decision: ReviewDecision::denied("approval request failed"),
-        }
-    });
 
     if let Err(err) = codex
         .submit(Op::ExecApproval {
             id: approval_id,
             turn_id: Some(event_id),
-            decision: response.decision,
+            decision,
         })
         .await
     {

@@ -16,6 +16,7 @@ use codex_protocol::protocol::FileChange;
 use codex_protocol::protocol::ReviewDecision;
 use codex_shell_command::parse_command;
 use pretty_assertions::assert_eq;
+use rmcp::model::ErrorData;
 use rmcp::model::JsonRpcResponse;
 use rmcp::model::JsonRpcVersion2_0;
 use rmcp::model::RequestId;
@@ -41,6 +42,12 @@ use mcp_test_support::format_with_current_shell;
 // mock model request is sent.
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60);
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ApprovalReply {
+    Normal,
+    ClientError,
+}
+
 /// Test that an explicitly escalated exec command triggers MCP elicitation and
 /// that approving the request runs the command.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
@@ -54,12 +61,22 @@ async fn test_exec_command_approval_triggers_elicitation() {
 
     // Apparently `#[tokio::test]` must return `()`, so we create a helper
     // function that returns `Result` so we can use `?` in favor of `unwrap`.
-    exec_command_approval_triggers_elicitation()
+    exec_command_approval_triggers_elicitation(ApprovalReply::Normal)
         .await
         .expect("exec command approval should trigger elicitation");
 }
 
-async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn test_exec_client_error_denies_and_completes_turn() {
+    skip_if_no_network!();
+    exec_command_approval_triggers_elicitation(ApprovalReply::ClientError)
+        .await
+        .expect("exec client error should deny and complete the turn");
+}
+
+async fn exec_command_approval_triggers_elicitation(
+    approval_reply: ApprovalReply,
+) -> anyhow::Result<()> {
     // Use a command that creates a file so we can observe its side effect.
     let workdir_for_shell_function_call = TempDir::new()?;
     let created_filename = "created_by_shell_tool.txt";
@@ -89,9 +106,13 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
     let expected_shell_command =
         format_with_current_shell(&shlex::try_join(shell_command.iter().map(String::as_str))?);
 
+    let final_message = match approval_reply {
+        ApprovalReply::Normal => "File created!",
+        ApprovalReply::ClientError => "Command was not run.",
+    };
     let McpHandle {
         process: mut mcp_process,
-        server: _server,
+        server,
         dir: _dir,
     } = create_mcp_process(vec![
         create_command_execution_sse_response(
@@ -100,7 +121,7 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
             Some(timeout_ms),
             "call1234",
         )?,
-        create_final_assistant_message_sse_response("File created!")?,
+        create_final_assistant_message_sse_response(final_message)?,
     ])
     .await?;
 
@@ -148,15 +169,15 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
 
     assert!(!created_file.exists(), "command ran before approval");
 
-    // Approve the file-creation command by responding to the elicitation.
-    mcp_process
-        .send_response(
-            elicitation_request_id,
-            serde_json::to_value(ExecApprovalResponse {
-                decision: ReviewDecision::Approved,
-            })?,
-        )
-        .await?;
+    send_approval_reply(
+        &mut mcp_process,
+        elicitation_request_id,
+        serde_json::to_value(ExecApprovalResponse {
+            decision: ReviewDecision::Approved,
+        })?,
+        approval_reply,
+    )
+    .await?;
 
     // Verify task_complete notification arrives before the tool call completes.
     let _task_complete = timeout(
@@ -167,7 +188,7 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
     .expect("task_complete_notification timeout")
     .expect("task_complete_notification resp");
 
-    // Verify the original `codex` tool call completes and that the file was created.
+    // Verify the original `codex` tool call completes after the approval terminal.
     let codex_response = timeout(
         DEFAULT_READ_TIMEOUT,
         mcp_process.read_stream_until_response_message(RequestId::Number(codex_request_id)),
@@ -180,23 +201,31 @@ async fn exec_command_approval_triggers_elicitation() -> anyhow::Result<()> {
             result: json!({
                 "content": [
                     {
-                        "text": "File created!",
+                        "text": final_message,
                         "type": "text"
                     }
                 ],
                 "structuredContent": {
                     "threadId": params.thread_id,
-                    "content": "File created!"
+                    "content": final_message
                 }
             }),
         },
         codex_response
     );
 
-    // The mock can finish the turn after exec_command yields a live process,
-    // before that approved process has created the file.
-    let created_file = fs_wait::wait_for_path_exists(created_file, DEFAULT_READ_TIMEOUT).await?;
-    assert!(created_file.is_file(), "created path should be a file");
+    match approval_reply {
+        ApprovalReply::Normal => {
+            // The mock can finish before the approved process creates the file.
+            let created_file =
+                fs_wait::wait_for_path_exists(created_file, DEFAULT_READ_TIMEOUT).await?;
+            assert!(created_file.is_file(), "created path should be a file");
+        }
+        ApprovalReply::ClientError => {
+            assert!(!created_file.exists(), "client error must not approve execution");
+            assert_approval_failure_returned(&server).await?;
+        }
+    }
 
     Ok(())
 }
@@ -240,12 +269,22 @@ async fn test_patch_approval_triggers_elicitation() {
         return;
     }
 
-    patch_approval_triggers_elicitation()
+    patch_approval_triggers_elicitation(ApprovalReply::Normal)
         .await
         .expect("patch approval should trigger elicitation");
 }
 
-async fn patch_approval_triggers_elicitation() -> anyhow::Result<()> {
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn test_patch_client_error_denies_and_completes_turn() {
+    skip_if_no_network!();
+    patch_approval_triggers_elicitation(ApprovalReply::ClientError)
+        .await
+        .expect("patch client error should deny and complete the turn");
+}
+
+async fn patch_approval_triggers_elicitation(
+    approval_reply: ApprovalReply,
+) -> anyhow::Result<()> {
     if cfg!(windows) {
         // powershell apply_patch shell calls are not parsed into apply patch approvals
 
@@ -266,7 +305,7 @@ async fn patch_approval_triggers_elicitation() -> anyhow::Result<()> {
 
     let McpHandle {
         process: mut mcp_process,
-        server: _server,
+        server,
         dir: _dir,
     } = create_mcp_process(vec![
         create_apply_patch_sse_response(&patch_content, "call1234")?,
@@ -326,15 +365,16 @@ async fn patch_approval_triggers_elicitation() -> anyhow::Result<()> {
         )?)
     );
 
-    // Deny the patch approval request so this test does not require the Linux sandbox helper.
-    mcp_process
-        .send_response(
-            elicitation_request_id,
-            serde_json::to_value(PatchApprovalResponse {
-                decision: ReviewDecision::denied("rejected by test"),
-            })?,
-        )
-        .await?;
+    // Both terminals deny the patch without requiring the Linux sandbox helper.
+    send_approval_reply(
+        &mut mcp_process,
+        elicitation_request_id,
+        serde_json::to_value(PatchApprovalResponse {
+            decision: ReviewDecision::denied("rejected by test"),
+        })?,
+        approval_reply,
+    )
+    .await?;
 
     // Verify the original `codex` tool call completes
     let codex_response = timeout(
@@ -363,6 +403,9 @@ async fn patch_approval_triggers_elicitation() -> anyhow::Result<()> {
     );
 
     assert!(!test_file.exists());
+    if approval_reply == ApprovalReply::ClientError {
+        assert_approval_failure_returned(&server).await?;
+    }
 
     Ok(())
 }
@@ -682,4 +725,54 @@ stream_max_retries = 0
 "#
         ),
     )
+}
+
+async fn send_approval_reply(
+    process: &mut McpProcess,
+    id: RequestId,
+    normal: serde_json::Value,
+    reply: ApprovalReply,
+) -> anyhow::Result<()> {
+    match reply {
+        ApprovalReply::Normal => process.send_response(id, normal).await,
+        ApprovalReply::ClientError => {
+            process
+                .send_error(
+                    id,
+                    ErrorData::internal_error(
+                        "client approval unavailable",
+                        Some(json!({"origin": "approval regression"})),
+                    ),
+                )
+                .await
+        }
+    }
+}
+
+async fn assert_approval_failure_returned(server: &MockServer) -> anyhow::Result<()> {
+    let requests = server
+        .received_requests()
+        .await
+        .ok_or_else(|| anyhow::anyhow!("mock requests must be recorded"))?;
+    let responses: Vec<_> = requests
+        .iter()
+        .filter(|request| request.url.path() == "/v1/responses")
+        .collect();
+    assert_eq!(responses.len(), 2);
+    let body = responses[1].body_json::<serde_json::Value>()?;
+    let input = body["input"]
+        .as_array()
+        .ok_or_else(|| anyhow::anyhow!("model request must include input"))?;
+    let output = input
+        .iter()
+        .find(|item| {
+            item["type"] == "function_call_output" && item["call_id"] == "call1234"
+        })
+        .and_then(|item| item.get("output"))
+        .ok_or_else(|| anyhow::anyhow!("approval denial must reach the model"))?;
+    assert!(
+        output.to_string().contains("approval request failed"),
+        "expected denied approval feedback, got {output}"
+    );
+    Ok(())
 }

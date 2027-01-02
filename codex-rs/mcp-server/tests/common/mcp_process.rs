@@ -19,9 +19,11 @@ use rmcp::model::ClientCapabilities;
 use rmcp::model::CustomNotification;
 use rmcp::model::CustomRequest;
 use rmcp::model::ElicitationCapability;
+use rmcp::model::ErrorData;
 use rmcp::model::FormElicitationCapability;
 use rmcp::model::Implementation;
 use rmcp::model::InitializeRequestParams;
+use rmcp::model::JsonRpcError;
 use rmcp::model::JsonRpcMessage;
 use rmcp::model::JsonRpcNotification;
 use rmcp::model::JsonRpcRequest;
@@ -226,6 +228,11 @@ impl McpProcess {
             result,
         }))
         .await
+    }
+
+    pub async fn send_error(&mut self, id: RequestId, error: ErrorData) -> anyhow::Result<()> {
+        self.send_jsonrpc_message(JsonRpcMessage::Error(JsonRpcError::new(Some(id), error)))
+            .await
     }
 
     async fn send_jsonrpc_message(

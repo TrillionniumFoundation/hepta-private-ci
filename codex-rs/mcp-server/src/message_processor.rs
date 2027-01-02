@@ -253,8 +253,9 @@ impl MessageProcessor {
         }
     }
 
-    pub(crate) fn process_error(&mut self, err: JsonRpcError) {
+    pub(crate) async fn process_error(&mut self, err: JsonRpcError) {
         tracing::error!("<- error: {:?}", err);
+        self.outgoing.notify_client_error(err).await;
     }
 
     async fn handle_initialize(
