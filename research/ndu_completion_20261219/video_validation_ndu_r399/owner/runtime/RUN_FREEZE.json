@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.video.validation-ndu.native-freeze.v1",
+  "operation_key": "ndu-video-validation-ndu34-282018-r399-v1",
+  "execution_root": "/home/agent/ndu-video-validation-ndu34-282018-r399-v1",
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "files": {
+    "RUN_ONCE.py": {
+      "bytes": 9150,
+      "sha256": "f97ab10711f518cedc7b5b93f630bff7ce9db4ead09fb9ecc30ee41607506a49"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 14160,
+      "sha256": "b25f5a51a0c048570ca7736e51819c8d4bf64980a85fbcc492ff809913dc70b7"
+    },
+    "inputs/ABC_RESULT.original.json": {
+      "bytes": 286956,
+      "sha256": "9ffc2534b347472c5ea64eb648d3577a837249ad1dbb1a27d1e115417ff07925"
+    },
+    "inputs/ABC_SUCCESS_PACKET.original.json": {
+      "bytes": 339304,
+      "sha256": "960758aea06dd4d69806a664693739c1a779c6b9844f30def4073be71b43779c"
+    },
+    "inputs/INPUT_CONTRACT.json": {
+      "bytes": 3001,
+      "sha256": "4ab41f011dc6fa6e915c41b0674f6f8cf01b9cfd0eedfc26a007fd9a15997128"
+    },
+    "source/output_mixture_optimizer.py": {
+      "bytes": 11033,
+      "sha256": "4e780b9476a11f02c300b5aaa64cb29e95899c6934ddfa865f1f4b783073ace8"
+    },
+    "source/video_saved_task.py": {
+      "bytes": 16872,
+      "sha256": "2e3a1017f864476b2aac8e7798e97771635dedbc259cd07fabaa8fce7f07f35c"
+    },
+    "source/video_validation_ndu.py": {
+      "bytes": 15163,
+      "sha256": "1e6fb7447d6a4023b3c8abe5604e461f34d2b0733831fad43347dae15d3dd5f7"
+    }
+  },
+  "file_roles": {
+    "RUN_ONCE.py": "source",
+    "RUN_OWNER.py": "source",
+    "inputs/ABC_RESULT.original.json": "input",
+    "inputs/ABC_SUCCESS_PACKET.original.json": "input",
+    "inputs/INPUT_CONTRACT.json": "input",
+    "source/output_mixture_optimizer.py": "source",
+    "source/video_saved_task.py": "source",
+    "source/video_validation_ndu.py": "source"
+  },
+  "module_order": [
+    "output_mixture_optimizer",
+    "video_validation_ndu",
+    "video_saved_task"
+  ],
+  "objective_family": "global_terminal_empirical_quality",
+  "H36_recursive_improvement_claimed": false,
+  "numerical_entry": "video_saved_task.run_saved_video",
+  "entry_calls": 1,
+  "source_only": true,
+  "old_experiments_replayed": 0,
+  "model_calls": 0,
+  "test_reads": 0,
+  "ordinary_ref_changes": 0,
+  "limits": {
+    "worker_cpu_soft_seconds": 100,
+    "worker_cpu_hard_seconds": 110,
+    "worker_wall_seconds": 120,
+    "parent_wall_seconds": 135,
+    "cleanup_wait_seconds": 5,
+    "worker_address_space_bytes": 268435456,
+    "file_size_limit_bytes": 67108864,
+    "result_cap_bytes": 8388608,
+    "source_or_input_read_cap_bytes": 1048576,
+    "fd_limit": 64,
+    "core_bytes": 0,
+    "affinity_count": 1,
+    "nice_at_least": 15,
+    "available_disk_floor_bytes": 268435456
+  }
+}
