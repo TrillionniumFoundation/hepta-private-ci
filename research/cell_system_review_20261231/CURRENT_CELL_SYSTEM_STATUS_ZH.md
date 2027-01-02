@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** GitHub 和原执行记录中的 UTC 时间保留；部分原件时间为 2027-01-02。本文重整此前 20 段滚动追加内容，使当前状态只有一套表述。完整历史保留在[原版本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/877d36426a16b8c628fa87870e252856cfdd88ac/research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md)。本次状态依据截至提交 `22a11d1567bc80d9c00bbc765c79de57885efbd8` 的已发布结果及下述明确标识的原运行；每个结果依然绑定自己的源码和原回执。
+**会话日期：2026-12-31，America/New_York。** GitHub 和原执行记录中的 UTC 时间保留；部分原件时间为 2027-01-02。本文维护一套当前状态，完整历史保留在 Git。研究读取截止提交 `3a17a043393dd6f9612f8a1f7d9f85effc7ec86b`；本次同时把下述已资格化的 Gaussian 43 件最终源码合入生产路径。每项结果绑定自己的源码、范围和原回执，不按最新提交重新计实验。
 
 ## 1. 三个核心判断
 
@@ -18,13 +18,13 @@
 
 目前维持 **PERC、MEM、PRED、CTRL、ACT、VERIFY、LEARN 七族**。CTRL 的主角色为 Value、Decision、Planner、Router，其余六族各一主角色；Communication 可附于七族，合计 11 种角色、17 个合法 family-role 绑定。这是现有协议分类，不能解读成七个已训练完成的基础模型。[角色逐源审计](CELL_RUNTIME_AUDIT.md)
 
-当前 Mixed 的版本标签为 **Sparse、Temporal、TemporalV2、Program、PhaseBelief、PhasePairProgram 六个**。版本标签不等于生物细胞类型；Temporal/V2 不能重复计为两种功能族。Gaussian 的新 typed checkpoint／worker-owner 接线仍在独立资格流程，尚未作为生产 Mixed 第七核通过。
+当前 Mixed 的版本标签为 **Sparse、Temporal、TemporalV2、Program、PhaseBelief、PhasePairProgram 六个**。版本标签不等于生物细胞类型；Temporal/V2 不能重复计为两种功能族。Gaussian 已以独立的 `CellGaussianKernelV1`、完整 checkpoint 和原 worker-owner 接线完成固定资格并进入生产源码；它有自己的异步执行路径，没有改成 Mixed 的第七个枚举标签。
 
 | 功能族 | 当前实现与原证据 | 下一项实际能力／HIA 工作 |
 | --- | --- | --- |
 | PERC／感知 | 单次 shared encoder、不可变特征共享、有界投影 | 冻结真实多模态 encoder，比较共享底座加专用 head 与独立 encoder；测缺失模态、容量、跨域与完整成本 |
 | MEM／记忆 | HMCELL3 整数 readout、冷加载与引用绑定 | 测真实查询容量、干扰、撤销及长期保持；现有零预测字段不能充作预测能力 |
-| PRED／预测 | 六类 mixed 状态语义；Gaussian 连续历史、因果 forecast、概率转换的独立数值资格 | 完整 Gaussian checkpoint 接原 owner；参数型 eligibility；T64 后有界迁移及新轨迹校准 |
+| PRED／预测 | 六类 mixed 状态语义；Gaussian 完整 owner/checkpoint、因果 forecast、概率转换及 hazard-prior 有限数值资格 | 原失败终态；prior 编辑后的同历史迁移与采用；T64 后有界迁移及新轨迹校准 |
 | CTRL／控制 | native router、弃权、选中 child 执行、有限决策 oracle、NDU 接口 | 同预算选择性计算与多步查询；将预测、风险、费用和全部搜索成本统一到真实决策 |
 | ACT／行动 | prepare/infer/decide/commit、原截止时间和 durable receipt；收益保持整数算子 | 原行动 owner 的 FinalUse 与真实终态；宽域含费 ACT 原生资格后接同模型、同预测、同费用 |
 | VERIFY／验证 | 角色／metric profile、结构检查、独立评价和实际原件读回 | 冻结候选与测试口径，完整保持集和新任务集；评价规则与候选编辑面分离 |
@@ -48,6 +48,10 @@ R0 的 just ENOENT 失败仍保留，R1 只修隔离 PATH 与工具绑定。这�
 
 ### 3.2 Gaussian 因果 forecast 与概率转换：分别通过
 
+**完整状态接入 owner 已有实际工程资格。** 原 run `53261957837` / attempt 1 / job `164942795927` 成功，19 条原命令全部退出 0，4 项注册检查和 28 项精确选择测试通过。正式 B1/B2/B3 的编译器字节一致，原构建为 **193 模块＋2 平台组件**。792 是完整测试清单数，实际选择并通过的是 28 项，不把被过滤或 ignored 的用例计为通过。
+
+独立保存件 reader 完成 6,128 项检查，读取原 176 成员归档、2,370 件产品的完整 SHA／CRC、12 份源码守卫、5 份编译器守卫、全部原命令和 JUnit。最终 43 源的所有字节及 26 个旧文件前身另经 root 核对；此次合入 **17 新增、26 修改**。完整模型 1,712 B 与联合状态 17,584 B 一起进入 19,512 B Cell checkpoint，保持原 scope／objective／generation、请求身份、原 wait 及冷恢复。成功、迟到、取消和 lost-ACK 路径由这些固定用例覆盖；非零进程终态的 durable tag9 扩展单独推进。细节见[生产合入与资格](gaussian_owner_production_integration_r1/README_ZH.md)。
+
 Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使用上一真实输出，T64 后明确拒绝继续。独立科学面板涵盖 12 条固定结构轨迹、每条 64 步，两实现共 1,524 个 Fraction 比较、48 项拒绝和 1,560 个完整状态帧；它们是有限结构面板。
 
 [因果 forecast 原生资格](gaussian_causal_forecast_r2/actual_native_r0/ACTUAL_NATIVE_QUALIFICATION_R0_ZH.md)的 **46 次 native 调用**包括 12 成功、33 输入拒绝、1 数值拒绝。输入完整模型＋原状态，19,328 B→8 B，cursor 不推进；seed、t1、t64 三份真实状态的下一观察概率进入后续固定面板。它与旧字段 `forecast_before_observation_bits` 的时间语义不同，不能混用。
@@ -68,7 +72,9 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 
 [F1 原锁内重试同步](composite_retry_profile_r0/PROFILE_ENTRY_REVIEW_ZH.md)修复 replace 成功、目录 fsync 失败后的过早 ACK。两个真实 EIO 回归保留基线失败与候选通过；实际 CLI create/snapshot 通过。精确重试在原 flock 内再次同步目录，不重写状态或重复模型调用。
 
-[F2 完整产物合同](composite_artifact_binding_v2_r1/F2_COMPLETE_ARTIFACT_BINDING_REVIEW_ZH.md)把 18 件完整原产物纳入 FINAL V2：消费者语义检查与清单核对复用同一批已读字节，保留无跟随符号链接、前后 fstat、单件／总量上限。12 项测试和 3 个 NO_MODEL 夹具通过；原 reader tar 根表示失败被单独只读 R2 修正并保留历史。**真实科学生产→新 V2 消费者→原 owner 采用尚未执行通过**，当前准备冻结复用旧 12,000 种子的机械链验证，不计为新增独立样本。
+[F2 完整产物合同](composite_artifact_binding_v2_r1/F2_COMPLETE_ARTIFACT_BINDING_REVIEW_ZH.md)把 18 件完整原产物纳入 FINAL V2：消费者语义检查与清单核对复用同一批已读字节，保留无跟随符号链接、前后 fstat、单件／总量上限。12 项测试和 3 个 NO_MODEL 夹具通过；原 reader tar 根表示失败被单独只读 R2 修正并保留历史。**真实科学生产→新 V2 消费者→原研究 owner 采用尚未执行通过**，当前准备冻结复用旧 12,000 种子的机械链验证，不计为新增独立样本。
+
+真实 V2 运行的 49 件源码已经审读：一轮生产、完整 18 产物绑定、创建、冷读、两项拒绝、采用、再冷读、重试、撤回与撤回后重试，共 11 个命令。HeptaRuntime 优先发现的 Kaggle 路由返回 401，Colab 当前可用封套不能满足该固定 720 秒／2 GiB／Tasks64 合同，尚未为本片提交云科学。后备独立环境已实际安装并核对 NumPy 2.3.5／SciPy 1.17.0，独立准备单元的 Tasks64 自限通过；这属于运行准备，科学和采用结果另计。
 
 ### 3.5 新并发 HCSN 结果：因果 belief、局部记忆与连续反馈
 
@@ -78,19 +84,43 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 
 连续有界反馈 V4 在固定单 Cell、全观测、单事件窗口内完成 2,584 格精确包络；报告的首达风险区间约 [0.27662,0.32432]，上界低于原 0.35 门。它给出该固定反馈的连续可行性与费用区间；多 reset、多 Cell 共享预算、部分观测和端侧执行仍需新资格。该报告还保留了优先 Colab 路由不可提交、Kaggle 401 与后继同源 CI 成功的不同事实，不能把其他原 allocation 的状态归给本轮操作。
 
+### 3.6 可学习 prior 已有原生信号和精确选择器，剩余是组合采用
+
+[Hazard-prior R1](hazard_prior_native_r1/RESULT_ZH.md)已经完成 402 次原生调用：390 完整状态帧、6 个 T64 耗尽拒绝及 6 个换模型拒绝，384 次使用上一实际输出。三种固定权重与两条事前固定历史覆盖 849,420 个联合质量槽和 4,290 个连续精确标量；原保存件另有 5,454 项核对。单参数密度为 `gλ(h)=2(1−λ)(1−2h)+4λh`，p 仍均匀。完整 joint 下的前后 component responsibility 之差给出 prior-logit NLL score；目前 score 与 Q24 编码在 host 读取，并非新增 HIA 学习指令。
+
+[完整 episode 精确拟合](hazard_prior_exact_fit_r0/RESULT_ZH.md)证明并检验 λ 坐标下的凸目标和有限网格全局选择。[D5 原生选择器](hazard_d5_native_qualification/ACTUAL_RESULTS_AND_SCOPE_ZH.md)已实际完成 **138 次 native：110 正例＋28 拒绝**，全部 752-limb 目标乘积保留，独立保存件核对 14,976 项。它支持 `D5=7,372,800` 的短历史数值域，不能当一般 T64 精确选择器。原数值进程及外层均退出 0；provider 因把仅失败时生成的两个文件误声明为必需产物而仍是 `artifact_contract_failed`，该失败记录保留，未靠重跑改写。
+
+这些资格不能再写成只有设想，也不能写成已学习成功。下一真实缺口是：从已绑定完整 episode 得到候选权重；产生完整新模型字节；按同一历史迁移全部联合质量；由原 owner 采用、撤回和冷使用；最后在不同未来任务验证收益。两基只有 **1 个可编辑参数维度**，并不需要把 1,089 个求积节点硬塞进 256 维 Sparse eligibility。将全部重叠前缀分别当独立 episode 拟合会改变目标，已有反例使最优端点从 3/4 变成 1/4；条件 NLL 和 logit 坐标也不能继承完整 episode 的凸性。
+
+### 3.7 全局 NDU 需要保留根目标与完整策略可行性
+
+最新[有限策略前沿原结果](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/finite_policy_frontier_20270101/ACTUAL_READOUT_ZH.md)及[独审](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/finite_policy_frontier_20270101/INDEPENDENT_ACTUAL_READOUT_ZH.md)给出 5 个固定夹具、20 组合，其中 2 个共享 decision-key 冲突先拒绝；18 个有效提议及完整区间包围通过。根目标可能选择局部价值更低的 child，精确同分的方向导数取活动分支最大值，binary64 相同也可能掩盖真实严格次序。只保留局部最佳 child 或以浮点相等当数学同分，会丢失正确的全策略选择。
+
+这项结果支持固定根目标的有限预承诺策略比较。要接入多 Cell 执行，必须保留原根目标上下文、共享决策键、同一概率律、费用和承诺范围；不能自动改述为局部 Bellman 时间一致性。此处读取已发布原件报告，没有重跑其 251 项独立检查，也没有新增 HIA、模型或采用。
+
+### 3.8 语音 rank‑8 的实际负结果改变下一阶段的重点
+
+最新[真实语音读出](../ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/actual/ACTUAL_READOUT_ZH.md)和[独审](../ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/actual/RANK8_INDEPENDENT_READOUT_ZH.md)确认：固定四折只用训练信息选择 λ=1000，重拟合后训练 MSE 比静音低约 1.949e−6，验证 MSE 却高约 3.602e−9，约为原容差的 1,747 倍。候选被原验证门拒绝，最终输出仍是静音；未采用 rank‑8 的 test 分数不存在。
+
+原执行实际完成 72 个 B8 前向、5 个 PCA、589 次分组求解、17 次参数折回，反向传播为 0。这个结果说明“直接编辑无需 BP”本身不保证新任务收益。当前 head 使用末状态后的 64 维隐藏量，再压为 8 维；尚未区分表示压缩、时间／相位信息、样本量、分布尺度与代理拟合目标的因果贡献。已暴露开发集不能重新称未见确认集。
+
+后续[真实 NDU 末层合同](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/theory/FROZEN_HEAD_CONVEX_NDU_CONTRACT_ZH.md)把兼容头限定在同一冻结表示上，用原 tanh 输出和 MSE 直接定义低维凸域，最后折回一个真实末层。该理论存在可核的最优差界，但新优化、缺失图像 atom 统计量、实际折回误差与验证收益尚未闭合。系数按实际 `F64(1.02)` 绑定，不把它与精确实数 `1+F64(.02)` 混同。
+
 ## 4. 当前尚在执行或待实测的具体项
 
 | 工作 | 可确认的当前状态 | 闭合条件 |
 | --- | --- | --- |
-| Gaussian 43 件 owner 接线 | 提交 `983150711b9ee3e90d1979c84b885a0370cac68e`，原 run `53261957837` attempt1；最近读到前 14 步成功、正式有界构建／28 测试步骤 in_progress | 原完整终态、全部 28 项实际用例、fmt/fix 后精确源码和 artifact 独立读回 |
-| Gaussian 失败终态扩展 | 独立 17 件增量，11 修改＋6 新增，合成 49；root 已全文审查 60,814 B patch，静态逐字重建通过；Rust/native 测试为 0 | 先读取原 43 CI 末态，精确合并；验证原 Child 实际 wait 后，同 journal 记录 tag9、保留 checkpoint、成本未知不补零，持久化后才释放 |
-| 宽域含费 ACT | 数学原件 8,633 行分阶段通过；旧 native R0 原缓冲归档丢失，仍不接受整体资格。Actions R1 `53263515116` 在环境 probe 退出 1，native 步骤跳过 | Python 静态库清单的单文件读取改为有界分块哈希，完成机械回归后新 R2 身份；原数值源、8,633 面板、native 资源门保持 |
+| Gaussian 43 件 owner 接线 | 原 run `53261957837` attempt1 成功；28 选择测试、4 注册测试、19 原命令及 6,128 项独立保存件检查通过；最终源码已在本次合入生产路径 | 这一固定工程接线已闭合；部署、非零失败终态及学习迁移另列 |
+| Gaussian 失败终态扩展 | 独立 17 件增量，11 修改＋6 新增，合成 49；root 已全文审查 60,814 B patch，静态逐字重建通过；此扩展 Rust/native 测试为 0 | 基于已合入的 43 最终源码重绑定；验证原 Child 实际 wait 后，同 journal 记录 tag9、保留 checkpoint、成本未知不补零，持久化后才释放 |
+| 宽域含费 ACT | R1 静态库读取缺口已修；R2 `53267954381` 的原 native FINAL 记录 8,633 次完成，整体工作流因 terminal cgroup 身份判断失败；saved reader 未执行 | 对原终态字段做最小修复、完整原件保管与快照回归，再以独立新身份执行既定数值复核；不把 R2 failure 改成 pass |
 | F2 真实科学消费者 | 新 V2 源码与机械合同已发布；真实消费者链尚未资格化 | 固定完整源与旧种子、保留所有输出和失败成本、原消费者实际接纳及下一任务读取 |
-| 非 Sparse 学习接面 | Gaussian 节点 1,089，与旧 eligibility 上限 256 不匹配；有解析 score 及四基连续 prior 参考 | 参数型维度、完整 joint／history、独立保持集、迁移、真实采用 |
+| 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native 状态／score 资格，D5 候选选择器已有 138 native；四基连续 prior 有独立精确参考 | 以可编辑参数为维度的 typed 信号；完整 joint／history 迁移；独立保持集、真实采用与新任务使用 |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
 
 ACT R1 的原失败保管完整：artifact 3,021,424 B、75 成员；probe 实际 exit1、stderr 1,341 B。失败位于标准库 `libpython3.12.a` 的 32 MiB 单文件守卫，原件未保存该文件确切长度。已经发生官方 Python 模块导入及一次 probe，未进入 assemble／compile／native。新修订不能声称旧 run 成功，也不能预言总额检查一定通过。
+
+ACT R2 已保管原 artifact 26,980,930 B、123 成员以及内部原 ZIP 22,477,234 B。其 native FINAL 记录 8,591 成功＋39 Core 拒绝＋2 extent 拒绝＋1 alias 拒绝，unexpected／uncertain 为 0；这是原执行记录，独立数值 reader 尚未运行。具体 controller 失败是原 unit 已处于同 InvocationID 的 `active/exited` 成功终态，MainPID 归零而 ExecMainPID 保留，systemd 清空了终态 ControlGroup 字段；旧身份判断仍要求运行时路径。新修复必须同时核原 invocation、原主进程身份及原捕获 cgroup 真正为空或已移除，不能放宽运行中缺失、不可读或被替换单元。
 
 ## 5. 最新计算神经科学怎样影响研发
 
@@ -104,9 +134,9 @@ ACT R1 的原失败保管完整：artifact 3,021,424 B、75 成员；probe 实�
 
 1. **原始执行事实闭合。** 先完成 Gaussian 同源 owner 的成功、迟到、取消及失败终态；保留原 invocation、request、完整状态、真实 wait 与成本。所有 UNKNOWN 只按原 operation 对账，避免重复派发。
 2. **纯数值接线。** 因果 forecast→概率域转换→同费用 ACT→收益保持，各步绑定同模型、同历史 cursor 和精确原字节。单独通过的算子接起来后仍要验证完整顺序与拒绝路径。
-3. **参数型学习。** 定义有量纲、版本及维度的 eligibility／credit；四基连续 prior 作为可审查的小参数面，迁移保留完整历史含义。参数编辑与状态变换同时验证。
+3. **参数型学习。** 先接已资格化的一维 hazard prior 与 D5 候选接口，绑定完整 episode、参数坐标和原 outcome；迁移保留完整历史含义。相关四基 prior 再作为下一版本，具有 3 个自由参数及新的 34×33 joint 数值形状，不能继承当前 33×33 接口。参数编辑与状态变换同时验证。
 4. **原 owner 的独立选择与采用。** 候选生成、保持集与新任务评价分开；采用后必须让另一不同任务冷读新内容。所有搜索、失败、评价、部署、恢复与通信成本纳入目标。
-5. **可测的多代改进。** 固定基线、预算、任务分布和评价期；比较第 g 代改进器与第 g−1 代发现有效改进的收益和成本，再判断是否产生递归改进。
+5. **可测的多代改进。** 固定基线、预算、任务分布和评价期；比较第 g 代改进器与第 g−1 代发现有效改进的收益和成本，再判断是否产生递归改进。多 Cell NDU 必须沿用同一根目标与策略可行性合同，局部自评改进不自动汇总成全局改进。
 
 HIA 适合实现可独立审查的数值内核、状态 codec、原生 ABI 和受限迁移。当前固定构建门的 B1/B2/B3 成功属于其准确源码与模块集合；整套 Rust host／编排仍存在，不能据此宣布全量 HIA 替换完成。运行时发现合同本身也不等于执行或采用许可。
 
@@ -119,5 +149,6 @@ HIA 适合实现可独立审查的数值内核、状态 codec、原生 ABI 和�
 一个可检验的净收益定义是独立任务上效用差的保守估计，减去搜索、训练／编辑、评价、部署、通信、恢复和失败成本。成本缺失保留未知；不能以局部 NLL、动作一致、单个 benchmark 或一次构建通过替代该目标。保持历史能力与获得新能力分别评价；IID、突变、多模态、延迟反馈及跨来源任务分层保留，负向结果用于改进设计。
 
 本次的审计覆盖包含固定全树／分支清单、相关核心源全文审阅、实际构建和定向回归。早期树清单 55,836 路径／6,092 分支与本次不同基线的 56,493 件预期源码并非同一时间切片；清单覆盖也不等于逐文件形式证明。当前工作未擅自删除 HIA 分支，未以定时续研替代执行，所有已发布修改按原回执记录。持续推进以上具体闭合点，完成一项即更新实际状态。
+
 
 

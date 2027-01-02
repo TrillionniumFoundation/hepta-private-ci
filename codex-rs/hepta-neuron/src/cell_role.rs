@@ -136,6 +136,11 @@ impl<K: CellKernelV1> CellDefinitionV1<K> {
         role: CellDefinitionV2,
         profile: CellRoleMetricProfileV1,
     ) -> Result<CellDefinitionV1<CellRoleKernelV1<K>>, CellExecutionError> {
+        if self.native.gaussian_worker_binding().is_some() {
+            // This numeric-only family has no role-decision receipt adapter yet.
+            // Do not hide its required external-worker route in a legacy wrapper.
+            return Err(CellExecutionError::IncompatibleBundle);
+        }
         let original = self.semantic_digest()?;
         let typed = role
             .content_digest()

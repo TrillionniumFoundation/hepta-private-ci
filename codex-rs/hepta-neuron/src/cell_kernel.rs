@@ -71,6 +71,36 @@ pub struct CellKernelSignalV1 {
 pub trait CellKernelV1: sealed::Kernel + Clone + Debug + Eq {
     type Checkpoint: CellCheckpointV1;
 
+    /// Only the explicit Gaussian family accepts this complete worker-frame
+    /// domain. Other sealed kernels reject it before intent or replay.
+    fn gaussian_worker_binding(&self) -> Option<crate::CellGaussianWorkerBindingV1> {
+        None
+    }
+
+    /// Construct immutable model/state input without numerical work. The
+    /// original journal witnesses it before issuing a fresh dispatch handle.
+    fn gaussian_request(
+        &self,
+        _frontier: &CellKernelFrontierV1,
+        _transition: crate::CellGaussianTransitionV1,
+        _previous: Option<&Self::Checkpoint>,
+    ) -> Result<crate::GaussianPairwiseRequestV1, CellExecutionError> {
+        Err(CellExecutionError::IncompatibleBundle)
+    }
+
+    /// Bind complete original output to its retained input, with no arithmetic
+    /// rerun. Live provenance and cold witness checks belong to the journal.
+    fn gaussian_checkpoint(
+        &self,
+        _frontier: &CellKernelFrontierV1,
+        _input_digest: Digest32,
+        _transition: crate::CellGaussianTransitionV1,
+        _previous: Option<&Self::Checkpoint>,
+        _output: &[u8],
+    ) -> Result<Self::Checkpoint, CellExecutionError> {
+        Err(CellExecutionError::IncompatibleBundle)
+    }
+
     fn validate_runtime(&self, runtime: &NeuronRuntimeConfigV1) -> Result<(), CellExecutionError>;
 
     fn validate_frontier(

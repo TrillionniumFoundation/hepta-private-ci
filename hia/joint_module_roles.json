@@ -6410,6 +6410,38 @@
       "owner_qualification_required": true,
       "whole_product_qualified": false,
       "allocator_failure_recovery_qualified": false
+    },
+    {
+      "module": "gaussian_pairwise_forecast",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "allocator_profile": "libc-calloc-free-v1",
+      "hia_source": "hia/gaussian_pairwise_forecast.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The independent gaussian-pairwise-forecast-native feature selects the exact read-only 19328/8/0 byte profile and its closed B3 calloc/free static linker. This source registration does not transfer research ET_DYN qualification, create an admitted Cell checkpoint, or authorize owner use; formal build and consumer qualification are still required.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "route_kind": "gaussian-pairwise-owned-opt-in-v1",
+          "feature": "gaussian-pairwise-forecast-native",
+          "link_feature": "gaussian-pairwise-forecast"
+        }
+      ],
+      "source_git_blob": "2b1cf9e30a11e991fb7268c5be00b37f8639a49b",
+      "source_sha256": "38bd7789bd7da5d87bab0ffbfd2486f977bca6d0b74ccfa57a6d5ada6394a0a0",
+      "authored_from_revision": "680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf",
+      "historical_qualification_transferred": false,
+      "performance_qualified": false,
+      "production_owner_linked": false,
+      "static_native_qualification_required": true,
+      "owner_qualification_required": true,
+      "whole_product_qualified": false,
+      "allocator_failure_recovery_qualified": false
     }
   ],
   "platform_components": [

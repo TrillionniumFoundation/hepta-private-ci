@@ -17,8 +17,12 @@ const OWNED_FIELDS: &[&str] = &[
 /// Validate the new lock, fixed-point build and bounded allocator object, then
 /// link its captured archive. This does not authorize a business observation.
 pub fn link_owned_native(module: &str) {
-    assert_eq!(module, "gaussian_pairwise_frame", "allocator module scope");
-    assert!(std::env::var_os("CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME").is_some());
+    let feature = match module {
+        "gaussian_pairwise_frame" => "CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME",
+        "gaussian_pairwise_forecast" => "CARGO_FEATURE_GAUSSIAN_PAIRWISE_FORECAST",
+        _ => panic!("allocator module scope"),
+    };
+    assert!(std::env::var_os(feature).is_some());
     assert!(std::env::var_os("CARGO_FEATURE_HIA_NATIVE").is_some());
     for (key, value) in [
         ("CARGO_CFG_TARGET_OS", "linux"),
@@ -177,6 +181,12 @@ pub fn link_owned_native(module: &str) {
         std::fs::read(&staged).unwrap_or_else(|_| panic!("read staged allocator archive")),
         archive
     );
+    if module == "gaussian_pairwise_forecast" {
+        println!(
+            "cargo:rustc-env=CODEX_HIA_GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256={}",
+            get("archive_sha256")
+        );
+    }
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static={symbol}");
     println!("cargo:rustc-link-lib=dylib=c");

@@ -322,3 +322,126 @@ async fn public_execute_drop_after_child_spawn_retains_original_cleanup_once() {
         attempt.observation()
     );
 }
+
+struct ResumeReturnOnDrop(Arc<ReturnTestEvents>);
+
+impl Drop for ResumeReturnOnDrop {
+    fn drop(&mut self) {
+        self.0.resume_publication.notify_one();
+    }
+}
+
+fn observe_normal_return(worker: &mut GaussianPairwiseWorkerV1) -> Arc<ReturnTestEvents> {
+    let events = Arc::new(ReturnTestEvents::default());
+    Arc::get_mut(&mut worker.prepared)
+        .expect("new prepared handle is unique")
+        .return_test_events = Some(Arc::clone(&events));
+    events
+}
+
+#[tokio::test]
+async fn public_execute_drop_after_normal_capture_retains_complete_original_frame() {
+    let mut worker = worker();
+    let events = observe_normal_return(&mut worker);
+    let request = seed_request();
+    let cancellation = CancellationToken::new();
+    let release = ResumeReturnOnDrop(Arc::clone(&events));
+    let mut future = Box::pin(worker.execute(
+        &request,
+        GaussianPairwiseLocalPurposeV1::FreshTransition,
+        Instant::now() + MAX_WALL,
+        &cancellation,
+    ));
+    tokio::time::timeout(MAX_WALL, async {
+        tokio::select! {
+            _ = events.captured.notified() => {}
+            attempt = &mut future => {
+                panic!("execute returned before complete normal capture: {attempt:?}");
+            }
+        }
+    })
+    .await
+    .expect("original complete normal capture");
+    assert_eq!(events.captured_count.load(Ordering::SeqCst), 1);
+    drop(future);
+    drop(release);
+    tokio::time::timeout(CLEANUP_WALL, events.stored.notified())
+        .await
+        .expect("same task publishes its retained original return");
+    let attempt = worker
+        .take_completed()
+        .await
+        .expect("retained original completion");
+    assert!(matches!(
+        attempt.frame(),
+        Err(GaussianPairwiseWorkerErrorV1::Cancelled)
+    ));
+    let normal = attempt
+        .normal_return()
+        .expect("normal frame survives denied delivery");
+    assert_eq!(normal.frame().as_bytes(), SEED);
+    assert_eq!(
+        request.decode_output(normal.frame().as_bytes()).as_ref(),
+        Ok(normal.frame())
+    );
+    assert_eq!(
+        attempt.observation().request_digest,
+        Digest32::of_bytes(request.as_bytes())
+    );
+    assert_eq!(attempt.observation().stdout_digest, normal.frame().digest());
+    assert_eq!(attempt.observation().exit_code, Some(0));
+    assert!(attempt.observation().reaped);
+    assert!(!attempt.observation().cleanup_signal_sent);
+    assert!(!cancellation.is_cancelled());
+    assert_eq!(events.captured_count.load(Ordering::SeqCst), 1);
+    assert!(worker.take_completed().await.is_none());
+}
+
+#[tokio::test]
+async fn normal_capture_survives_absolute_deadline_before_public_delivery() {
+    let mut worker = worker();
+    let events = observe_normal_return(&mut worker);
+    let request = seed_request();
+    let cancellation = CancellationToken::new();
+    let deadline = Instant::now() + MAX_WALL;
+    let release = ResumeReturnOnDrop(Arc::clone(&events));
+    let mut future = Box::pin(worker.execute(
+        &request,
+        GaussianPairwiseLocalPurposeV1::FreshTransition,
+        deadline,
+        &cancellation,
+    ));
+    tokio::time::timeout(MAX_WALL, async {
+        tokio::select! {
+            _ = events.captured.notified() => {}
+            attempt = &mut future => {
+                panic!("execute returned before complete normal capture: {attempt:?}");
+            }
+        }
+    })
+    .await
+    .expect("original complete normal capture");
+    // The original child has already completed and is held at a deterministic
+    // test event. Waiting for the exact D does not race native execution.
+    tokio::time::sleep_until(deadline.into()).await;
+    drop(release);
+    let attempt = tokio::time::timeout(CLEANUP_WALL, &mut future)
+        .await
+        .expect("same public execute finishes");
+    assert!(matches!(
+        attempt.frame(),
+        Err(GaussianPairwiseWorkerErrorV1::Deadline)
+    ));
+    let normal = attempt
+        .normal_return()
+        .expect("normal frame survives deadline");
+    assert_eq!(normal.frame().as_bytes(), SEED);
+    assert!(normal.observed_at() < deadline);
+    assert_eq!(attempt.observation().stdout_digest, normal.frame().digest());
+    assert_eq!(attempt.observation().exit_code, Some(0));
+    assert!(attempt.observation().reaped);
+    assert!(!attempt.observation().cleanup_signal_sent);
+    assert_eq!(events.captured_count.load(Ordering::SeqCst), 1);
+    drop(future);
+    assert!(worker.take_completed().await.is_none());
+}
