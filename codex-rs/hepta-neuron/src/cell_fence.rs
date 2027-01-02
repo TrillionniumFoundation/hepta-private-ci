@@ -60,6 +60,12 @@ pub(crate) struct RetainedParentFenceV1 {
     pub(crate) frame_anchor: JournalAnchor,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub(crate) enum RetainedCellFenceV1 {
+    Ordinary(RetainedParentFenceV1),
+    Gaussian(crate::cell_gaussian_fence::RetainedGaussianSourceFenceV1),
+}
+
 impl RetainedParentFenceV1 {
     pub(crate) fn receipt(&self, scope: &CellScopeV1) -> CellParentFenceReceiptV1 {
         let record = &self.record;

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/hepta_resume",
+  "scope": "Independent read-only source review",
+  "baseline": "0b10cf70589530865d672874602627adaac27800",
+  "patch_sha256": "546438b8aa4fed530812abc53904ee9dc2805978fcf908a22252706ca3fe5a6b",
+  "manifest_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_fence.rs",
+      "sha256": "6309b1773300feee78b79670d939cb8928ef2587b62fc2e5cd959ee829081667",
+      "expected": "6309b1773300feee78b79670d939cb8928ef2587b62fc2e5cd959ee829081667"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_fence.rs",
+      "sha256": "0b66ba38f508a8b53214ce9db3f18e5078210ee5fb5ecd10505545783d6e76ce",
+      "expected": "0b66ba38f508a8b53214ce9db3f18e5078210ee5fb5ecd10505545783d6e76ce"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_fence_transition_tests.rs",
+      "sha256": "47a681b81e929dcf04ed344a169d603f3c0f155c03aa3d44b0a9b1debb6ecb7d",
+      "expected": "47a681b81e929dcf04ed344a169d603f3c0f155c03aa3d44b0a9b1debb6ecb7d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "sha256": "1990e86d3741efdae171865a490c961fef8cc473f0a69cecb5d42e35b2914ee0",
+      "expected": "1990e86d3741efdae171865a490c961fef8cc473f0a69cecb5d42e35b2914ee0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_parent_fence_tests.rs",
+      "sha256": "9e62f371d8b2d143aff94302b3d7111f1e59b48e0ec638c76d8b293129a0a617",
+      "expected": "9e62f371d8b2d143aff94302b3d7111f1e59b48e0ec638c76d8b293129a0a617"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "sha256": "70f5a363e3b94da88ab8d2ca4b9f2fdffc37531dbb7b8bcfdd31f77613846e4c",
+      "expected": "70f5a363e3b94da88ab8d2ca4b9f2fdffc37531dbb7b8bcfdd31f77613846e4c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_export.rs",
+      "sha256": "6215679e3de490992830f4963427381330f4f823d63d0714e35efdc3ce7a80dd",
+      "expected": "6215679e3de490992830f4963427381330f4f823d63d0714e35efdc3ce7a80dd"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence.rs",
+      "sha256": "efb0349f2d7a77ca4231c9a6a3d5294e10fe478ff7f036e4f012230022bce08d",
+      "expected": "efb0349f2d7a77ca4231c9a6a3d5294e10fe478ff7f036e4f012230022bce08d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_gaussian_fence_codec.rs",
+      "sha256": "7fe5bcff818f0f349ba2a94fce5ab26657869eb04fb68da4253808297ca5d3ff",
+      "expected": "7fe5bcff818f0f349ba2a94fce5ab26657869eb04fb68da4253808297ca5d3ff"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "sha256": "cf3e81b7baf15cf04f41f438d5bbab87f7d2fe240dd9c22130d7cf84c9ac23f0",
+      "expected": "cf3e81b7baf15cf04f41f438d5bbab87f7d2fe240dd9c22130d7cf84c9ac23f0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+      "sha256": "5646b4273dada6fbc070d6c90df82f3954606e18a0a2e1a44f89acedf708425d",
+      "expected": "5646b4273dada6fbc070d6c90df82f3954606e18a0a2e1a44f89acedf708425d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs",
+      "sha256": "ea9de4803509da05d8308b98e50dbb1a8726a6cd52e8055b7efe53e4f4989c74",
+      "expected": "ea9de4803509da05d8308b98e50dbb1a8726a6cd52e8055b7efe53e4f4989c74"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "ef2b74c596d85bd81dcc92058786aae267394c4b5a5d5d87259997fc0678ef0f",
+      "expected": "ef2b74c596d85bd81dcc92058786aae267394c4b5a5d5d87259997fc0678ef0f"
+    }
+  ],
+  "conclusion": "NO_SOURCE_BLOCKER_FOUND",
+  "reviewed_boundaries": [
+    "Ordinary and Gaussian receipt domains stay separate; old tag 6 codec unchanged.",
+    "One partition fence enum; require_writable rejects either branch; genesis, Gaussian return and tag 9 failure installation explicitly reject any fence.",
+    "Export requires current full checkpoint with original Committed Gaussian receipt, model/definition match, no pending, and final independent witness match.",
+    "FreshSeed validates complete target through original definition admission and binds source/target/plan identities; it installs no target and transfers no posterior.",
+    "Pre-append and cold replay share typed source validation; tag 10/domain reject malformed or wrong-domain records.",
+    "Capacity, durable append/fsync/witness CAS, uncertain-write recovery, and exact cold retries preserve original owner semantics."
+  ],
+  "reviewer_native_runs": 0,
+  "peer_execution_not_independently_rerun": "WSP reported Native005 573 passed / 1 skipped; this is not reviewer execution evidence.",
+  "limitations": [
+    "FreshSeed source fence does not implement posterior/state migration, target adoption, route switching, or contribution forgetting.",
+    "Public exports and fence receipt remain observations/DENY_ALL; downstream current permissions and withdrawal checks are required."
+  ]
+}

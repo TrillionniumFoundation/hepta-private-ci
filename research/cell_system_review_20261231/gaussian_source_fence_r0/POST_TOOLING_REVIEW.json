@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.gaussian-source-fence.post-tooling-review.v1",
+  "production_review": "Read complete production TOOLING_ONLY diff. Changes are line wrapping, trailing commas, and module/use declaration ordering. No source checks, bindings, codec values, behavior, or authority changed.",
+  "fix_source_changes": [],
+  "test_lexical_review": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_fence_transition_tests.rs",
+      "pre_sha256": "47a681b81e929dcf04ed344a169d603f3c0f155c03aa3d44b0a9b1debb6ecb7d",
+      "post_sha256": "09ee63f3bc64a65e4ab5dbd3bf9bba14c8df14113d19e7dda9dda85c22c768e5",
+      "token_order_equal_after_recorded_block_wrapper_ignoring_comments_whitespace_and_commas": true,
+      "recorded_block_wrapper": "rustfmt wrapped this single assignment match-arm expression in a block; value/effects unchanged"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_parent_fence_tests.rs",
+      "pre_sha256": "9e62f371d8b2d143aff94302b3d7111f1e59b48e0ec638c76d8b293129a0a617",
+      "post_sha256": "5fc2eae18a13457dc827524291436b77a2b2a40ebf481c0c773d451d2dc7fdf8",
+      "token_order_equal_after_recorded_block_wrapper_ignoring_comments_whitespace_and_commas": true,
+      "recorded_block_wrapper": null
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs",
+      "pre_sha256": "1990e86d3741efdae171865a490c961fef8cc473f0a69cecb5d42e35b2914ee0",
+      "post_sha256": "1990e86d3741efdae171865a490c961fef8cc473f0a69cecb5d42e35b2914ee0",
+      "token_order_equal_after_recorded_block_wrapper_ignoring_comments_whitespace_and_commas": true,
+      "recorded_block_wrapper": null
+    }
+  ],
+  "lexical_limit": "This lexical check supplements manual review; it is not a Rust AST proof. Commas/comments are ignored and one explicit assignment-arm block wrapper is recorded. No tests ran after fix/fmt.",
+  "final_manifest": "FINAL_SOURCE_MANIFEST.json",
+  "final_patch_sha256": "7e7fbd84e1bd448a26c247b98c38c486d01856f4e8ce2407e95624983587ac12",
+  "tooling_patch_sha256": "0a1a4ce997eb0b7e136cee227a359f1b3a6a0aeb0b7a859cfa6d9c3a8d904a39",
+  "native_qualification": "573 passed,1 skipped on pre-tooling candidate002, source before/after identical.",
+  "tooling_receipt_sha256": "043ca53b2ec2756125bc44227ed9f43525ddfba51c10da5d200d0651264466f5"
+}
