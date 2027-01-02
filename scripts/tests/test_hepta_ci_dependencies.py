@@ -737,7 +737,9 @@ class RuntimeBinaryTests(unittest.TestCase):
             return self.original_run(command, **kwargs)
         self.calls.append(command)
         self.assertEqual(kwargs["cwd"], self.root / "codex-rs")
+        record_output = None
         if command[0] == sys.executable:
+            record_output = Path(command[command.index("--output") + 1])
             self.assertEqual(Path(command[1]).name, "hepta_ci_exec.py")
             command = command[command.index("--") + 1 :]
         if command[:2] == ["cargo", "metadata"]:
@@ -776,9 +778,44 @@ class RuntimeBinaryTests(unittest.TestCase):
                     artifact["profile"]["test"] = True
                 if self.corrupt != "missing":
                     output.append(json.dumps(artifact))
-            return subprocess.CompletedProcess(
-                command, self.build_code, "\n".join(output) + "\n"
-            )
+            build_output = "\n".join(output) + "\n"
+            if record_output and self.build_code == 0:
+                # Match the real executor: its console stays empty; artifacts
+                # live in the complete log named and hashed by its receipt.
+                log = record_output.with_name(
+                    record_output.name + f".{len(self.calls):032x}.log"
+                )
+                log.write_bytes(build_output.encode("utf-8"))
+                identity = {
+                    "commit": self.fixture.git("rev-parse", "HEAD"),
+                    "tree": self.fixture.git("rev-parse", "HEAD^{tree}"),
+                    "parents": self.fixture.git("log", "-1", "--format=%P").split(),
+                    "dirty": False,
+                }
+                record_output.write_text(
+                    json.dumps(
+                        {
+                            "schema_version": 1,
+                            "status": "passed",
+                            "command_exit_code": 0,
+                            "exit_code": 0,
+                            "returncode": 0,
+                            "timed_out": False,
+                            "output_limit_exceeded": False,
+                            "command": command,
+                            "working_directory": str(kwargs["cwd"].resolve()),
+                            "before": identity,
+                            "after": identity,
+                            "tested_sha": identity["commit"],
+                            "log_file": log.name,
+                            "log_bytes": log.stat().st_size,
+                            "log_sha256": self.runtime.file_digest(log),
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                build_output = ""
+            return subprocess.CompletedProcess(command, self.build_code, build_output)
         if command[:2] == ["just", "test"]:
             self.test_environment = kwargs["env"]
         return subprocess.CompletedProcess(command, 0, "")

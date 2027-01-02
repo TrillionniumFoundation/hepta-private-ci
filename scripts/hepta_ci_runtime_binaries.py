@@ -2,6 +2,9 @@
 
 import hashlib
 import json
+import os
+import re
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -82,6 +85,80 @@ def file_digest(path):
     return digest.hexdigest()
 
 
+def read_regular_file(path, maximum_bytes):
+    """Read one bounded regular result without following a replacement link."""
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_size > maximum_bytes:
+        raise ValueError("runtime build result is not a bounded regular file")
+    with os.fdopen(os.open(path, flags), "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        if (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino):
+            raise ValueError("runtime build result changed while opening")
+        data = stream.read(maximum_bytes + 1)
+        after = os.fstat(stream.fileno())
+    current = path.lstat()
+    fields = ("st_mode", "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+    if len(data) > maximum_bytes or any(
+        getattr(before, field) != getattr(observed, field)
+        for observed in (opened, after, current)
+        for field in fields
+    ):
+        raise ValueError("runtime build result changed while reading")
+    return data
+
+
+def recorded_build_output(output, workspace, command):
+    """Consume the executor's retained log, bound to this successful command.
+
+    hepta_ci_exec deliberately keeps command output off its console pipe so a
+    blocked reader cannot suspend process cleanup or deadlines. Its durable
+    receipt and exact log are the result channel for recorded runtime builds.
+    """
+    record = json.loads(read_regular_file(output, 65536))
+    if (
+        not isinstance(record, dict)
+        or type(record.get("schema_version")) is not int
+        or record["schema_version"] != 1
+        or record.get("status") != "passed"
+        or any(
+            type(record.get(key)) is not int or record[key] != 0
+            for key in ("command_exit_code", "exit_code", "returncode")
+        )
+        or record.get("timed_out") is not False
+        or record.get("output_limit_exceeded") is not False
+        or record.get("command") != command
+        or record.get("working_directory") != str(workspace.resolve())
+    ):
+        raise ValueError("runtime build record does not match a successful command")
+    before = record.get("before")
+    if (
+        not isinstance(before, dict)
+        or before.get("dirty") is not False
+        or before != record.get("after")
+        or not isinstance(record.get("tested_sha"), str)
+        or re.fullmatch(r"[0-9a-f]{40}", record["tested_sha"]) is None
+        or before.get("commit") != record["tested_sha"]
+    ):
+        raise ValueError("runtime build record has no unchanged source identity")
+    name = record.get("log_file")
+    count = record.get("log_bytes")
+    digest = record.get("log_sha256")
+    if (
+        not isinstance(name, str)
+        or re.fullmatch(re.escape(output.name) + r"\.[0-9a-f]{32}\.log", name) is None
+        or type(count) is not int
+        or not 0 <= count <= 64 * 1024 * 1024
+        or not isinstance(digest, str)
+        or re.fullmatch(r"[0-9a-f]{64}", digest) is None
+    ):
+        raise ValueError("runtime build record has an invalid log binding")
+    data = read_regular_file(output.parent / name, count)
+    if len(data) != count or hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("runtime build log does not match its record")
+    return data.decode("utf-8")
+
+
 def build_binaries(workspace, plan, record_output=None):
     metadata = subprocess.run(
         ["cargo", "metadata", "--no-deps", "--format-version=1", "--locked"],
@@ -123,6 +200,7 @@ def build_binaries(workspace, plan, record_output=None):
             raise ValueError(
                 f"runtime binary target is absent from Cargo metadata: {entry['package']}"
             )
+        original_command = command
         if record_output:
             output = record_output.resolve()
             output = output.with_name(output.name + f".runtime-build-{index}")
@@ -137,13 +215,19 @@ def build_binaries(workspace, plan, record_output=None):
         result = subprocess.run(
             command, cwd=workspace, stdout=subprocess.PIPE, text=True, check=False
         )
-        print(result.stdout, end="", flush=True)
+        if not record_output:
+            print(result.stdout, end="", flush=True)
         if result.returncode:
             raise SystemExit(
                 result.returncode if result.returncode >= 0 else 128 - result.returncode
             )
+        build_output = (
+            recorded_build_output(output, workspace, original_command)
+            if record_output
+            else result.stdout
+        )
         found = {}
-        for line in result.stdout.splitlines():
+        for line in build_output.splitlines():
             try:
                 artifact = json.loads(line)
             except ValueError:
