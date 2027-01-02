@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.rsi.finite-edit.independent-protocol.v2",
+  "baseline_commit": "ff7a0dc462821bdfc168728f29168cc189846fab",
+  "purpose": "Independently certify one finite integer transition edit and its exact protection domain before fresh-task adoption.",
+  "knowledge_disclosure": "The reviewer previously read the old explicit recovery edit and published xcalc aggregates. This is not an outcome-blind discovery claim. The new candidate is not read before protocol/source freeze; the old four-coordinate diff is not an oracle.",
+  "input_contract": {
+    "parent": "canonical hepta.object-task.model.v1 bytes",
+    "candidate": "canonical hepta.object-task.model.v1 bytes",
+    "numeric_dimensions": [4, 9, 6],
+    "rule_count": "1..26 subject to n+o+2r<=63; equal in parent and candidate",
+    "required_bindings": ["base_commit", "parent_model_id", "parent_program_id", "parent_model_sha256", "point_sha256", "evidence_sha256", "trace_sha256"],
+    "target": {"state": "four true integer bits", "event": "integer 0..8", "next_state": "four true integer bits", "output": "six true integer bits"},
+    "protection": "all_other_binary_state_event_pairs",
+    "editable_domain": "active_rule_update_and_output",
+    "max_changed_coordinates": 10,
+    "max_l1": 14,
+    "adoption": "fresh_session_only"
+  },
+  "frozen_checks": [
+    "Reject duplicate keys, noncanonical JSON, noninteger bits, nonfinite F32 heads, shape/range/identity mismatches and missing contract identities.",
+    "Interpret canonical guard weights as Boolean conjunctions and first-match priority from artifact data, without importing numeric.py, compiler.py, Model, repair.py, the candidate pipeline, selector or device adapter.",
+    "Enumerate all 16 states times 9 events. Derive the active editable rule from the parent target input; reject an unmatched target rather than alter guards.",
+    "Protect dimensions, initial state, guards, biases, point bytes and every update/output coordinate outside the selected rule column.",
+    "Require target next-state/output exactly; require entire Step including guards and active equal to parent for every other input.",
+    "Independently enumerate every one-column stored assignment: 3^4 update tuples times 2^6 output tuples. Check every input selecting that column against target/protection; minimize entrywise L1 from parent. Accept any minimum, with no expected diff or solver tie-break constant.",
+    "Reject behaviorally feasible candidates above the independent minimum, even if finite task outputs pass.",
+    "Check actual model/program/point hashes and input bytes before/after; explicitly refuse an empty feasible set.",
+    "Record source/protocol hashes and all failures in create-only output directories. Never rewrite original models, trace, contracts or receipts.",
+    "Validate failure evidence by exact raw TRACE line indices and hashes, parent transition, proposal/frame bindings and independently read suppressed-dispatch/later-observation records; desired transition remains an external declared obligation."
+  ],
+  "oracle_controls": [
+    "Synthetic one-rule feasible edit constructed without production compiler or solver.",
+    "Behaviorally equivalent nonminimal update rejected.",
+    "Already-met target accepted at zero minimum distance.",
+    "Broad active guard causing conflict between target and protected output is infeasible.",
+    "Unmatched target rejected.",
+    "Protected initial/guard/point or unowned-column mutation rejected.",
+    "Bad identity, duplicate JSON, Boolean coefficient, parent binding and insufficient budget rejected."
+  ],
+  "composition_test_plan": {
+    "runner_owner": "integration runner; this oracle does not run applications",
+    "arms": ["frozen parent", "new solved candidate", "independent direct recovery reference"],
+    "freeze": "Freeze composition generators, seeds, target truth, faults, attempt accounting, scoring and source identities before candidate output is inspected.",
+    "measure": ["completed task contracts", "all attempts including suppression", "actual effects and no-effect evidence", "whole trajectories/pending state", "native calls", "cost and identity"],
+    "scope": "143 local equalities do not prove universal trajectory or quality retention after a state divergence.",
+    "adoption": "Only distinct new task boundaries; never reset an ongoing task, erase unresolved effects, duplicate prior resources or replenish its budget.",
+    "fairness": "Same task draws and sensor/action truth for all arms. Direct control cannot import the solver or selected weights.",
+    "stopping": "Run the frozen finite matrix once. Keep all failures and negative gains. Failed gates imply NoUpdate for that scope."
+  },
+  "exclusions": ["universal retention", "live Rust owner weight migration", "device authority", "whole-model HIA execution", "general foundation knowledge", "unbounded RSI success", "unknown-glyph perception"]
+}
