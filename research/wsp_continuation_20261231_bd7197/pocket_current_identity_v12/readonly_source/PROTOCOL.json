@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.pocket.current-identity-readonly-protocol.v1",
+  "status": "SOURCE_ONLY_ROOT_DISPATCH_REQUIRED",
+  "source": {
+    "bytes": 7764,
+    "sha256": "395a7303900b08d941e20f44495b464d3e1dc2323090d5526593f2d80d3789e2"
+  },
+  "scope": [
+    "current PID3370 bound to previously observed boot and start identity",
+    "four exact saved checkpoint files byte hashes and stat metadata",
+    "selected candidate JSON metadata only",
+    "one fixed completed job log final 64KiB"
+  ],
+  "limits": {
+    "provider_wall_s": 15,
+    "process_alarm_direct_exit_s": 10,
+    "cpu_soft_hard_s": [
+      5,
+      6
+    ],
+    "as_bytes": 134217728,
+    "read_bytes": 524288,
+    "stdout_bytes": 131072,
+    "max_main_thread_children": 32
+  },
+  "zero_actions": [
+    "H process dispatch by this agent",
+    "model loads",
+    "tensor decodes",
+    "training",
+    "forward",
+    "gradient",
+    "RNG",
+    "SDK",
+    "subprocess",
+    "service mutations",
+    "file writes on Pocket"
+  ],
+  "failure": "Original identity change or cap failure is retained; no retry or alternative PID. Process alarm direct exit may omit JSON; preserve external raw output/status.",
+  "output_private": [
+    "process argv",
+    "saved task log tail",
+    "filesystem identities",
+    "all timestamps"
+  ],
+  "publication": "Only allowlisted summary and file hashes; full raw stdout remains private.",
+  "limitations": [
+    "not an all-thread process census",
+    "no atomic multi-file snapshot",
+    "no independent service cgroup activity count",
+    "cannot establish live serving checkpoint or successful financial policy credit"
+  ],
+  "root_dispatch_admitted": false
+}

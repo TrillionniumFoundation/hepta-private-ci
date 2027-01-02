@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.guard48-finite.plan.v1",
+  "source_only": true,
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v1",
+  "phases": [
+    "separate_source_generation",
+    "derived_core_static_review",
+    "fresh_metadata",
+    "one_qualification"
+  ],
+  "fixed_cases": {
+    "row": 28,
+    "parent_budget": 20,
+    "arithmetic_complete": 26,
+    "format_sentinel": 6,
+    "unsupported_discard": 16,
+    "overflow_return_3": 0,
+    "host_packet_rejects": 8
+  },
+  "qualification_counts": {
+    "target_compile": 2,
+    "VM_batches": 2,
+    "native_batches": 2,
+    "VM_calls": 96,
+    "native_calls": 96,
+    "warmup": 0,
+    "repetitions": 1,
+    "adopt": 0,
+    "leases": 0,
+    "parameter_transactions": 0
+  },
+  "independent_evidence": {
+    "full_expected_output_checks": 128,
+    "input_hash_checks": 192,
+    "VM_native_buffer_pair_checks": 192,
+    "unsupported_discard_observations": 64,
+    "raw_actual_output_bytes": false
+  },
+  "limits": {
+    "generation": {
+      "success_wall_s": 10,
+      "author_vm_timeout_ms": 8000,
+      "provider_wall_s": 15,
+      "cpu_quota": 100,
+      "physical_memory_bytes": 268435456,
+      "node_heap_MiB": 128
+    },
+    "metadata": {
+      "wall_s": 45,
+      "provider_wall_s": 50,
+      "cpu_soft": 30,
+      "cpu_hard": 31,
+      "AS_bytes": 268435456
+    },
+    "qualification": {
+      "success_wall_s": 240,
+      "cleanup_hard_extension_s": 4,
+      "provider_wall_s": 245,
+      "worker_CPU_soft": 200,
+      "worker_CPU_hard": 241,
+      "owner_CPU_soft": 5,
+      "physical_memory_bytes": 1073741824,
+      "worker_virtual_AS_bytes": 4294967296,
+      "SDK_context_native_wall_ms": 10000,
+      "SDK_context_memory_bytes": 536870912
+    },
+    "evidence": {
+      "file_bytes": 8388608,
+      "total_bytes": 67108864,
+      "files": 4096,
+      "stdout_bytes": 65536,
+      "stderr_bytes": 65536
+    }
+  },
+  "forbidden": [
+    "real field inputs",
+    "model",
+    "RNG",
+    "score",
+    "gradient",
+    "checkpoint",
+    "old store",
+    "old request replay",
+    "profile editing",
+    "reference-as-native substitution"
+  ],
+  "readiness": {
+    "Node_identity_bound": false,
+    "Core_generated": false,
+    "derived_Core_review_pass": false,
+    "fresh_metadata_pass": false,
+    "qualification_source_peer_review_pass": false,
+    "Root_scientific_admission": false
+  },
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false
+}

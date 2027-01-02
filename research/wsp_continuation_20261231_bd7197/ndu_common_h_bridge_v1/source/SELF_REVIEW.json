@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.ndu-common-h-bridge.self-review.v1",
+  "scope": "Independent analytic derivation and manuscript checks only",
+  "mathematical_claims_ready_for_peer_review": true,
+  "scientific_execution_admitted": false,
+  "checks": [
+    {
+      "id": "H_INVERSE",
+      "result": "PROVED",
+      "basis": "Positive derivative bounds, unbounded tails, inverse derivative formulas."
+    },
+    {
+      "id": "SIGNED_INTERVAL",
+      "result": "PROVED",
+      "basis": "Order of negative division retained; piecewise increasing lower/upper maps cover intervals crossing zero."
+    },
+    {
+      "id": "ROBUST_INF",
+      "result": "PROVED_WITH_SCOPE",
+      "basis": "Nonempty law family, common continuous increasing K. Finite robust values for a difference; no worst-law attainment required."
+    },
+    {
+      "id": "STATIONARY_LOCATIONS",
+      "result": "COUNTEREXAMPLE",
+      "basis": "Fixed fair law, affine g0=t,g1=t+1+tX gives old unique interior maximum0; transformed maximum lies in(-1,0). Does not prove a particular new >3 stationary-point count."
+    },
+    {
+      "id": "UNIT_TRANSFORM",
+      "result": "PROVED_WITH_SCOPE",
+      "basis": "alpha>0, beta/alpha, alpha^2 Delta, and full conjugacy of H. Recursive terminal/cost/continuation transforms still required."
+    },
+    {
+      "id": "STANDARD_FORM_CLOSURE",
+      "result": "PROVED",
+      "basis": "Unique fixed point excludes nonzero translation for h>0; asymptotic slopes and second derivative exclude nontrivial scale for h lambda>0. Linear/identity exceptions retained."
+    },
+    {
+      "id": "CONCAVITY",
+      "result": "PROVED_WITH_SCOPE",
+      "basis": "Hilbert norm of affine payoff; K increasing concave; convex post-cost. Fixed law/profile/convex real domain."
+    },
+    {
+      "id": "KKT",
+      "result": "PROVED_WITH_SCOPE",
+      "basis": "gradF-H'(U)gradC in outward normal cone; ordinary gradient requires differentiability. Multiplier representation and nonsmooth variants need appropriate qualifications."
+    },
+    {
+      "id": "MAX_BRANCH",
+      "result": "COUNTEREXAMPLE",
+      "basis": "max(K(w),K(-w))=K(abs(w)) violates midpoint concavity."
+    },
+    {
+      "id": "COST_POSITION",
+      "result": "COUNTEREXAMPLE",
+      "basis": "On[0,1],F=w,C=w/2,H'=3+tanh gives post-cost argmax0 but F-C/pre-inverse argmax1."
+    },
+    {
+      "id": "INVERSE_RESIDUAL",
+      "result": "PROVED_WITH_SCOPE",
+      "basis": "Triangle inequality and d_minus lower slope; actual F/H/residual error bounds must be independently certified."
+    }
+  ],
+  "critical_limits": [
+    "The scalar inequalities alone do not certify a fixed goal/preference/law for a controller.",
+    "Random costs must keep their joint law; do not move them outside J or count them twice.",
+    "Affine head scores do not establish affine full financial payoff.",
+    "No convex-domain KKT certification for a quantized F32 grid without additional work.",
+    "No existing repository floating solver or historical test result has been rerun or newly admitted."
+  ],
+  "execution_ledger": {
+    "numerical_case_evaluations": 0,
+    "reference_function_calls": 0,
+    "proof_assistant_checks": 0,
+    "target_parse_compile": 0,
+    "model_actor_score_rng": 0,
+    "sdk_core_vm_native": 0,
+    "h_calls": 0,
+    "git_ref_updates": 0
+  }
+}

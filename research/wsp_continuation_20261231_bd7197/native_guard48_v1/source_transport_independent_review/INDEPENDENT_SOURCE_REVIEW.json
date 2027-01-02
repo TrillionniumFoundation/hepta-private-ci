@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.guard48.byte-recovery-source-review.v1",
+  "review_pass": true,
+  "source_only": true,
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "reviewed_tree": "5530a24eefac45906d35d966041ad7412ae91cdf",
+  "source_freeze_sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf",
+  "bindings": {
+    "wrapper": {
+      "blob": "b0f8f7790a9178f6a76a598a31e3c3fae998a061",
+      "bytes": 10554,
+      "sha256": "5f4c32d7a26c365e0564a8132423571df0ff2ce2d4e4a57c4f3bdc78af304a8e"
+    },
+    "request": {
+      "blob": "7e708ba2f31dae3ae4b1604942a7de4eda6c4a33",
+      "bytes": 11221,
+      "sha256": "1a5699bee406bdb8ab725149edf60a51aeba88a3bbd504d248a892632904f6f9"
+    },
+    "original_materializer": {
+      "blob": "67cb772e04268e286c248656cfb15ce9f1e65d20",
+      "bytes": 5840,
+      "sha256": "9fb9b05da46160f65b1e51fb3a468e4071c7a2b707200c3e74219bcdb3ed783a"
+    },
+    "compressed_file_declared": {
+      "bytes": 137664,
+      "sha256": "8640f2c802ca316e653bff452719bc06222238fe0a93c7d78a4af224c29e44df",
+      "reviewer_remote_read_performed": false,
+      "runtime_exact_byte_check_required": true
+    },
+    "transport": {
+      "bytes": 745108,
+      "sha256": "ef714f1cabef421953a403cbc1e63e8e316aefd4763f1f1b8ceeb8360391f2e2"
+    },
+    "prior_independent_source_review_tree": "bfc518f724d81a0790474b2343e782148ee11aff"
+  },
+  "checks": {
+    "all_five_tree_members_read": true,
+    "all_four_manifest_content_hashes_match": true,
+    "embedded_materializer_base64_decoded_as_bytes_only": true,
+    "decoded_materializer_full_text_exact_prior_original": true,
+    "request_args_wrapper_exact_no_stdin_large_payload": true,
+    "canonical_regular_compressed_path_O_NOFOLLOW": true,
+    "prepost_compressed_file_identity_and_size_checked": true,
+    "compressed_sha_exact": true,
+    "decompressed_output_maximum": 745109,
+    "decompressed_required_bytes": 745108,
+    "eof_required": true,
+    "unused_data_rejected": true,
+    "unconsumed_tail_rejected": true,
+    "no_unbounded_flush": true,
+    "transport_sha_exact": true,
+    "binary_stdin_preserves_original_transport_bytes": true,
+    "argv_original_freeze_and_transport_hashes_unchanged": true,
+    "source_root_mkdir_exclusive": true,
+    "original_file_writes_O_EXCL_O_NOFOLLOW": true,
+    "original_31_source_bytes_AST_and_readback_rules_unchanged": true,
+    "SDK_author_reference_model_VM_native_calls": 0
+  },
+  "lifecycle": {
+    "one_new_H_request_identity": "wsp-bd719729-guard48-finite-byte-recovery-v1",
+    "original_identity_not_replayed": true,
+    "wrapper_pre_materializer_elapsed_check_seconds": 5,
+    "original_materializer_timer_seconds": 20,
+    "provider_request_wall_seconds": 25,
+    "cpu_soft_hard_seconds": [
+      15,
+      16
+    ],
+    "address_space_bytes": 268435456,
+    "provider_memory_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "processes_spawned_by_wrapper": 0,
+    "external_terminal_required": true,
+    "internal_20_seconds_is_stage_timer_not_full_process_hard_bound": true,
+    "provider_25_seconds_covers_interpreter_startup_decode_compile_and_materialization": true,
+    "exception_or_timeout_requires_raw_prefix_preservation_and_no_retry": true
+  },
+  "history": {
+    "old_job_id": "1a2d42ec047-5600-3789",
+    "old_historical_execution_outcome": "unknown",
+    "future_original_launch_fenced": true,
+    "current_process_quiescence_verified": false,
+    "business_effects_reverted": false,
+    "retirement_plan_equals_supplied_public_retirement_record": true,
+    "retirement_evidence_source": "Supplied Root retirement projection, not a new retirement tool call by reviewer",
+    "old_partial_root_possible": true,
+    "existing_source_root_refused_not_repaired_or_overwritten": true,
+    "exclusive_root_creation_does_not_relabel_original_unknown": true,
+    "old_local_zero_byte_source_failure_retained_in_plan": true
+  },
+  "scope_limits": [
+    "PASS covers the fixed byte-recovery wrapper/request and unchanged metadata materializer only.",
+    "No new author generation, Core parse/VM/native qualification or scientific admission is granted.",
+    "The compressed host file is independently checked by the exact wrapper at runtime; this review did not reread it remotely.",
+    "The 31-source materialization is a new byte-publication attempt with an exclusive-root gate, not an inferred replay or historical cleanup.",
+    "Success requires actual external exit 0 plus original receipt and exact source readback; source review alone is not execution."
+  ],
+  "actual_review_activity": {
+    "Git_reads_only": true,
+    "V8_byte_decode_and_SHA_only": true,
+    "Python_AST_or_compile": false,
+    "target_imports": 0,
+    "H_process_starts": 0,
+    "H_file_reads": 0,
+    "author_calls": 0,
+    "SDK_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "refs_mutated": false
+  },
+  "blockers": []
+}

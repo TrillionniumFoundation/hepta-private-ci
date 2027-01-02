@@ -1,0 +1,70 @@
+{
+  "dispatch_admitted": false,
+  "execution_id": "wsp-bd719729-primary12-hcsn-fixed-kkt-f32-path-v1",
+  "metadata_argv": [
+    "REVIEWED_TIMEOUT_ABSOLUTE",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "REVIEWED_PYTHON_ABSOLUTE",
+    "-I",
+    "-B",
+    "SOURCE_ROOT/source/outer_once.py",
+    "--mode",
+    "metadata",
+    "--root",
+    "SOURCE_ROOT",
+    "--freeze-sha256",
+    "FINAL_FREEZE_SHA256",
+    "--config",
+    "ACTUAL_INPUT_CONFIG_PATH",
+    "--config-sha256",
+    "ACTUAL_CONFIG_SHA256"
+  ],
+  "no_cli_or_H_dispatched": true,
+  "provider_selected": false,
+  "requirements": [
+    "Root binds actual interpreter and external owner bytes/environment",
+    "source and inputs materialized create-only",
+    "source review PASS then metadata real external0",
+    "Root binds metadata result/outer receipt and source review SHA",
+    "one science attempt only, preserve partial/failed/unknown; never automatically replay",
+    "source/failure directories and complete prefix retained even without ZIP"
+  ],
+  "root_only_dispatch": true,
+  "schema": "hepta.primary12-hcsn.f32-path.root-requests.v1",
+  "science_argv": [
+    "REVIEWED_TIMEOUT_ABSOLUTE",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "REVIEWED_PYTHON_ABSOLUTE",
+    "-I",
+    "-B",
+    "SOURCE_ROOT/source/outer_once.py",
+    "--mode",
+    "science",
+    "--root",
+    "SOURCE_ROOT",
+    "--freeze-sha256",
+    "FINAL_FREEZE_SHA256",
+    "--config",
+    "ACTUAL_INPUT_CONFIG_PATH",
+    "--config-sha256",
+    "ACTUAL_CONFIG_SHA256",
+    "--admission",
+    "ACTUAL_ROOT_ADMISSION_PATH",
+    "--admission-sha256",
+    "ACTUAL_ADMISSION_SHA256"
+  ],
+  "stage_outputs": {
+    "metadata": [
+      "metadata_once",
+      "metadata_outer"
+    ],
+    "science": [
+      "actual_once",
+      "science_outer"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.ndu-common-h-bridge.independent-mathematical-review.v1",
+  "reviewer": "/root/pocket_resume",
+  "review_pass": true,
+  "source_design_pass": true,
+  "subject": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "ee6af61bea1b15e1c5c13f1c6e0bc1a51e8bf8fb",
+    "main_blob": "91bbc1e63ab9549d7a17c8c4cf95b9361685ab38",
+    "main_bytes": 16460,
+    "main_sha256": "f6ed0f39863e097d91c7f6aa83d0f0ef4fb22161721e7254a444391a1ddbe635"
+  },
+  "read_scope": {
+    "subject_files": 6,
+    "context_files": 3,
+    "all_full_text_read": true,
+    "exact_local_byte_and_git_blob_checks": 9,
+    "input_readback_sha256": "a179470c98b196839d557c7f6c77ea2762e76007b4a08e67d5b117e956f27b0c",
+    "historical_python_model_source_reaudited": false,
+    "historical_test_results_reexecuted_or_independently_readback": false
+  },
+  "profile": {
+    "beta": "finite >=0",
+    "Delta": "finite >0",
+    "h": "finite >=0",
+    "rho": "finite > lambda",
+    "lambda": "finite >=0",
+    "payoff": "complete square-integrable random payoff under the declared law",
+    "common_function": "the same H across compared candidates/laws, and the same H across optimization parameters where claimed"
+  },
+  "findings": [
+    {
+      "id": "H01",
+      "status": "PASS",
+      "topic": "Global inverse and concavity",
+      "finding": "H' lies in [d_minus,d_plus], with d_minus=1+h(rho-lambda)>0. Integrating the lower slope establishes both unbounded tails. K is a global increasing inverse; K''=-H''/(H')^3 <=0. Strict concavity holds exactly in the stated nonlinear case h*lambda>0; h=0 and lambda=0 are retained."
+    },
+    {
+      "id": "H02",
+      "status": "PASS",
+      "topic": "Signed paired gap and sharp uniform constants",
+      "finding": "For D>=0 the bounds are D/d_plus and D/d_minus; their order reverses for D<0. The piecewise lower and upper maps m and M are increasing, so [L,R] transfers even when it crosses zero. Their constants are optimal on the unrestricted real absolute-value domain by common translations to the two tails; this is not a finite machine-domain attainment claim."
+    },
+    {
+      "id": "H03",
+      "status": "PASS",
+      "topic": "Common-H robust inf",
+      "finding": "Continuity and monotonicity yield inf_P K(F_P)=K(inf_P F_P) without worst-law attainment. Differences require finite robust values. A uniform paired gap transfers to a difference of two robust values, but neither a paired infimum nor applying K directly to a gap is interchangeable with that difference."
+    },
+    {
+      "id": "H04",
+      "status": "PASS",
+      "topic": "Argmax and changing law sets",
+      "finding": "At each w the infimum exchange is pointwise. A fixed increasing K preserves the argmax of the resulting scalar function even if the admissible law set depends on w. The separate robust concavity conclusion requires a fixed law family; the manuscript and contract explicitly distinguish these quantifiers."
+    },
+    {
+      "id": "H05",
+      "status": "PASS",
+      "topic": "Paired stationary-point counterexample",
+      "finding": "For the stated fair two-point law, F0=t and F1=t+2-sqrt(1+t^2). The raw gap has its unique maximum at zero. The transformed gap has positive derivative at -1 and negative derivative on [0,1], hence a global maximum strictly inside (-1,0). It disproves transfer of the old candidate locations, not a claimed universal numerical bound on a new number of stationary points."
+    },
+    {
+      "id": "H06",
+      "status": "PASS",
+      "topic": "Common-profile necessity",
+      "finding": "The two legal linear choices H0(u)=u and H1(u)=2u turn equal raw values into a nonzero transformed gap. Thus common-H is a substantive binding condition, not optional notation."
+    },
+    {
+      "id": "H07",
+      "status": "PASS",
+      "topic": "Positive affine units",
+      "finding": "The payoff scaling beta'=beta/alpha and Delta'=alpha^2 Delta gives F'=alpha F+c. To obtain U'=alpha U+c for every F, the necessary and sufficient full function transform is H_tilde(u')=alpha H((u'-c)/alpha)+c. Running, event, terminal and continuation terms must transform at their actual positions."
+    },
+    {
+      "id": "H08",
+      "status": "PASS",
+      "topic": "Failure of standard-family closure",
+      "finding": "For h>0 the unique fixed point is zero, ruling out a nonzero translated fixed point in the original unshifted family. With zero translation and h*lambda>0, matching both derivative tails and the second derivative at zero forces alpha=1. The h=0 and linear lambda=0 exceptions, including the nonzero intercept after translation, are correctly separated."
+    },
+    {
+      "id": "H09",
+      "status": "PASS",
+      "topic": "Fixed-law affine payoff concavity",
+      "finding": "F is an affine mean minus a nonnegative multiple of the Hilbert norm of (sqrt(Delta),centered affine payoff). Therefore F is concave. An increasing concave K preserves concavity; subtracting a convex post-inverse cost does too. Fixed-family infima retain concavity. A maximum over action branches need not be concave, as K(|w|) demonstrates."
+    },
+    {
+      "id": "H10",
+      "status": "PASS",
+      "topic": "Post-inverse cost first-order condition",
+      "finding": "For differentiable F,C on the stated convex real domain, grad V=grad F/H'(U)-grad C. The outward normal-cone maximum condition is equivalent to grad F-H'(U)grad C in N_D. The sign and positive scaling are correct. Multiplier forms require constraint qualifications; nonsmooth/robust cases require their own qualified calculus."
+    },
+    {
+      "id": "H11",
+      "status": "PASS",
+      "topic": "Cost-position counterexample and source match",
+      "finding": "For F(w)=w and C(w)=w/2 on [0,1] with H'=3+tanh, K(F)-C is strictly decreasing while F-C and K(F-C) are strictly increasing. The referenced S1 operator places running cost before K and event fees inside the joint payoff law. The new proof does not silently move or double count them."
+    },
+    {
+      "id": "H12",
+      "status": "PASS",
+      "topic": "Inverse residual error interface",
+      "finding": "The triangle inequality bounds |H(Uhat)-F| by epsilon_F+epsilon_H+r; the lower slope d_minus converts it to an absolute U error. Candidate errors add for a difference. A binary64 residual or finite passing examples alone do not establish any of the required true-function error bounds."
+    }
+  ],
+  "blocking_findings": [],
+  "requested_source_changes": [],
+  "scope_limits": [
+    "Mathematical and documentary source review only; no claim of literature novelty.",
+    "The six subject files contain proof and interface declarations, not a newly implemented inverse solver.",
+    "S1 defines the unscaled Delta=1 Phi. General-Delta bridge results do not automatically inherit all S1 time-discretization or continuous-limit constants.",
+    "Referenced S2/S3 implementation/test narratives were read for definition and fee-placement context only. Their historical Python implementations and numerical tests were not newly qualified here.",
+    "Full financial payoff, law, costs, controller semantics, actual units, and a same-H issuer are not bound by these identities.",
+    "Fixed-law affine payoff is distinct from a linearly edited head followed by action, stopping, costs, or a changing path law.",
+    "F32 grids are not convex real domains; no machine global optimizer, root-isolation routine, or HIA/Core/VM/native admission follows.",
+    "An interval inherited from statistical evidence must retain its original simultaneous event and selection scope; no new coverage is introduced.",
+    "Production adoption and scientific execution remain unadmitted."
+  ],
+  "execution_ledger": {
+    "new_numerical_case_evaluations": 0,
+    "Fraction_or_reference_function_calls": 0,
+    "solver_calls": 0,
+    "model_or_forward_or_consumer_calls": 0,
+    "RNG_calls": 0,
+    "SDK_Core_VM_native_calls": 0,
+    "H_processes": 0,
+    "git_ref_updates": 0,
+    "target_import_parse_compile": 0,
+    "source_and_artifact_hashing_only": true
+  },
+  "scientific_execution_admitted": false,
+  "actual_financial_payoff_bound": false,
+  "production_adoption": false
+}

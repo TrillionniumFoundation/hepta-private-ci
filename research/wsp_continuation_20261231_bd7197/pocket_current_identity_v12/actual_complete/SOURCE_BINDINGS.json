@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.pocket.current-identity.source-bindings.v1",
+  "current_observer": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "48f050932998532edf06902fbe90ddd4f8d9b829",
+    "source_blob": "921f696b702d4b422434b4568db2e12543ce0048",
+    "source_sha256": "395a7303900b08d941e20f44495b464d3e1dc2323090d5526593f2d80d3789e2",
+    "request_blob": "3645435723d6108590284aa252444b65b8d7bc7b",
+    "request_sha256": "650bfe48b82615142348d7005d61bb60264af18c95f5fb02508c8c784e664f3f"
+  },
+  "historical_sources": {
+    "repository": "TrillionniumFoundation/heptatrader",
+    "commit": "96fc6a2477232a926e070a5233702273fca10ea6",
+    "v9_tree": "ff771f2762d763a2dca671fd62b58fa022376d40",
+    "v11_tree": "1b6d99f6ea55443370948791649f308772a1acbf",
+    "files": [
+      {
+        "path": "read_only_chain_v9/audited_sources/resident.py",
+        "blob": "fb2c0d62d08aed10cc7f440036449778128ea483",
+        "bytes": 53781,
+        "sha256": "d22c7401fc4f22e350eb38f2334f1f8f7db690e2ebd3d9091e2adb80c8a546c7",
+        "read_scope": "Selected scheduler, job/log publication and reward publication blocks; not a new complete source audit"
+      },
+      {
+        "path": "read_only_chain_v9/ACTUAL_OBSERVATION.public.json",
+        "blob": "7ad48f278fdce3bec1a5efd261722efb03af2b60",
+        "bytes": 14582,
+        "read_scope": "Historical source identity and checkpoint baseline only"
+      },
+      {
+        "path": "read_only_chain_v9/SOURCE_BINDINGS.json",
+        "blob": "43d9f44e006bd8f40e655f6c95d36819300e4423",
+        "bytes": 4100
+      },
+      {
+        "path": "read_only_chain_v11/FINDINGS_ZH.md",
+        "blob": "1467cd72fef089c5d19e529dc2b3de7e46d2e62d",
+        "bytes": 4665,
+        "read_scope": "Historical endpoint observation, not a fresh trainer observation"
+      }
+    ]
+  },
+  "not_claimed": [
+    "Historical source review is not new deployed runtime attestation.",
+    "Latest registered child is not automatically live serving model.",
+    "Published resident counters are not an independent replay of ledger or training."
+  ],
+  "privacy": "Public files include file/digest identity and allowlisted aggregates only; raw process argv, opaque versions, account/command values and private log tail remain in Library."
+}

@@ -1,8 +1,10 @@
-# Hepta Neuron / HeptaTrader Weight-Space Programming — 当前结果 R30
+# Hepta Neuron / HeptaTrader Weight-Space Programming — 当前结果 R31
 
-本轮已经完成四项实际执行与保存结果的独立复核：两个 HCSN 连续解的精确 KKT 验收、18 个混合律反例与正例、22 个尖锐共同盒边界例，以及公开 ALTER 复现的保存算术复核。原 checkpoint 的八组固定权重已完成远端逐字节预置、create-only staging 和当前运行环境元数据检查；5632 次原 C.score 消费者实验尚未派发。
+本轮完成了八个固定字段的 5632 次原 C.score 消费者执行与完整保存输出复核，完成 Pocket4 当前进程、模型身份与日志的只读核验，补齐共同 H 逆变换下的 NDU 排序、单位、凹性和成本定理，并实际生成了新的 19 函数 HIA guard Core。两条 HCSN KKT → F32 固定路径产生了可保存的候选，但运行整体在最终运行时一致性检查失败，原 FAILED 完整保留。
 
-这些进展关闭了明确的数学和执行子问题。完整金融收益、First-Passage/Reset 的实际状态与费用合同、动态 NDU 消费者、匹配的 48 维 BP 对照、新确认集和通用原生规划器仍在推进。全部项目 blocker 及实际持续 20 小时完成状态均未登记为关闭。生产采用和真实交易调用为 0。
+消费者结果没有证明统一能力提升：两种表示均为 TRAIN 324→346，IID 原联合流 20→22，高风险原联合流却为 24→22；恢复字段与当前非负残差字段的分类决策完全一致。新 KKT 的两份 F32 payload 尚未进入该消费者实验，不能混同为这组质量结果。
+
+以下逐项区分数学结论、真实执行、保存字节和模型质量。金融全成本与动态 NDU、First-Passage/Reset 的真实状态合同、同域同目标 BP 对照、新确认集和通用原生规划器仍在推进。全部 blocker 和实际持续 20 小时完成状态均未登记为关闭；生产采用与真实交易调用为 0。用户显示日期使用 America/New_York，本报告日期为 2027-01-01。
 
 ## 1. 原目标的当前定位
 
@@ -17,13 +19,19 @@
 
 当前工作不把函数值正确、域内可行、连续最优、F32 可行、固定消费者改善和新任务净收益混成一个验收结论。每一层都保存自己的输入、输出、工作量与失败记录。
 
-## 2. 实际 checkpoint 与 Pocket4 的观察范围
+## 2. 实际 checkpoint 与 Pocket4 当前状态
 
-本轮连续解验证使用原 Stage-A 保存数据及原保护多面体，保持 checkpoint 与域身份。两个表示原来的固定 tau=1/2 恢复结果已经在上一轮复现原六个 payload / NPY / NPZ 内容身份，通过 708 条完整保护行和两个原 parent 预算；该结果没有因工作区重连而重跑。
+纽约时间 **2027-01-01 21:31:50** 的只读核验确认：trainer 服务 active，但 PID 3370 实际运行 historical_training.resident_resource_guard，状态为 sleeping、1 个线程、主线程 children 为空；进程起始身份前后相同。控制器为 **RUNNING=0 / HOLD_NEW_TRAINING_FORWARD_WINDOW**。这次没有收集新训练数据，mature / new-mature 行数仍未知。
 
-最近保留的 Pocket4 训练状态是 2027-01-01 20:29:07 UTC：114 个 completed、2 个 failed、0 个 running，处于前向窗口日历等待，成熟样本字段未提供。最近保留的服务检查是同日 21:18:58 UTC：58 个 catchup-invalid、8 个 gateway readiness timeout，数据流仍未提供可用的新 cohort。这些是有时间戳的历史现场观察，不能写成当前时刻又取得了新训练或新权重。
+配置父模型与最新登记 child 的四份 candidate / adapter 文件均与研究固定原件 SHA256 一致。父模型创建于 **2026-10-06 22:11:42 EDT**，child 创建于 **2026-11-04 17:17:07 EST**，分别约 87 天和 58 天 4 小时 14 分钟以前；旧训练日志的完成标记也在 child 的该完成时刻。服务 active 不能转写为正在产生新模型。保留的 NO_FORWARD_TRIAL 回执 future observations=0，也不能转写为测出了新性能失败。
 
-原 Pocket r5 小对照仍完整保留：parent Brier 0.7949825836913207，direct 0.7949743680855335，BP 0.7949813768438904；三者命中数同为 9，40 条 ACT 仍全部 ESCALATE。更完整的已暴露消费者检查也曾出现 child Brier 0.79900158、差于 parent 0.7989988。单一小幅指标改善没有关闭端到端收益问题。
+当前收益快照中的 2 条 PnL 是 5 条 execution 的子集；五条均非 Laya on-policy，均不允许 policy gradient，behavior ID 均不对应本次固定父或 child。整体费用闭包尚未完成。feed 为 16 次失败、0 条报价、CAPTURE_UNAVAILABLE。没有解除训练 hold、改动生产模型或执行交易。
+
+只读任务实际打开 11 个文件、读取 322675 B；保存完整 stdout 92979 B，以及原 327716 B 日志中的最后 65536 B，未冒称完整日志。完整原件与此前 16 次 purpose-tool 返回已合并保管。
+
+原 Pocket r5 小对照仍保留：parent Brier 0.7949825836913207，direct 0.7949743680855335，BP 0.7949813768438904；命中数同为 9，40 条 ACT 全部 ESCALATE。更完整的已暴露消费者曾出现 child Brier 0.79900158、差于 parent 0.7989988。这些历史诊断没有关闭端到端收益问题。
+
+证据：[当前身份与完整只读复核](pocket_current_identity_v12/actual_complete/)；[原只读源码](pocket_current_identity_v12/readonly_source/)。
 
 ## 3. 最新公开 Weight-Space Programming 方法与复现范围
 
@@ -101,9 +109,13 @@ a(\tau)=(1-\tau)a^0+\tau a^\ast
 
 新有限协议逐目标固定尝试 \(1,1/2,\ldots,2^{-62}\)，再原字回退；选各自第一个完整通过者，不根据消费者质量选择目标或步长。原 old24 两行共 48 个 F32 字保持不变；最终物理 payload 重新独立解码，重验全部 379 行和原预算 4。半字未变时保留原四字，包括 ±0。有限探测耗尽不等于全 F32 域无解。
 
-当前这是完整数学与固定协议，科学 owner 正在实现，尚无新的候选生成或通过结果。最高预定工作量为 128 次候选探测、1512 次 RNE、46872 次二分比较、50407 次行检查；这些是源义上界，不是实际已用时间或已完成次数。
+该协议现已实际运行 r2 一次。两目标均在 τ=1 未通过、τ=1/2 首次通过；L1 / L2 分别改变 28 / 32 个物理 F32 字、对应 7 / 8 个有效系数，原 48 个旧字保持不变。两保存 payload 在内部最终检查均通过全部 379 行。实际完成 4 次候选探测、48 次 RNE、1488 次 RNE 搜索比较、3411 次行检查，观测有理数最大位数为 2965。直接子进程已收回，外层完成耗时 2.605474 秒，worker CPU 2.065610 秒。
 
-证据：[完整证明与固定计划](primary12_private_colab_v1/hcsn_kkt_f32_path_plan_v1/)。
+**整体结果仍是 FAILED，权威外部退出码 1，失败门为 RUNTIME_AFTER_UNCHANGED。** 原进程未保存 after-runtime 对象。后续隔离的元数据诊断只读取固定 ZIP 的中央目录，观察到延迟加载 encodings.cp437，说明预加载缺漏可重现；它不能还原原失败进程的完整差分，也不覆盖原失败。
+
+两份 payload 与完整失败前缀已经保管。下一步独立检查保存物理字、原 379 约束、原预算和预先指定的线性 L1 / 二次 L2 成本 readout，不重放路径、RNE 或 solver。原目标是权重成本；L2 目标等于物理后验加权平方范数的一半。此运行没有计算新成本值，没有模型质量消费者，没有 F32 离散全局最优或 NDU 改善结论。
+
+证据：[完整证明与固定计划](primary12_private_colab_v1/hcsn_kkt_f32_path_plan_v1/)；[实际失败与完整保管](primary12_private_colab_v1/hcsn_kkt_f32_path_owner_v1/first_actual_failure/)；[r2 源与独审](primary12_private_colab_v1/hcsn_kkt_f32_path_owner_v1/source_r2/)。
 
 ## 6. NDU 混合律、尖锐共同盒与有限候选结构
 
@@ -171,26 +183,52 @@ G''=\frac{k}{4}
 
 证据：[共同盒](ndu_common_box_order_v1/source/)；[fixed22 实际](ndu_common_box_order_v1/fixed22_actual/)；[fixed18 实际](ndu_mixture_log_bridge_v2/reference_component/fixed18_actual_owner/)；[配对曲率](ndu_paired_mixture_critical_points_v1/)；[单位协变](ndu_common_box_order_v1/unit_covariance/)。
 
-## 7. 真实消费者对照已经准备到哪一步
+### 6.5 共同 H 逆变换、控制目标和费用
 
-八个固定字段是 HCSN 与 EWMA 各自的 parent、mixed-sign control、nonnegative residual 和 fixed recovered。原协议拟执行：
+对 \(H_h(u)=u+h[\rho u+\lambda\log\cosh u]\)，假设 \(\rho>\lambda\ge0,h\ge0\)，记 \(K=H_h^{-1}\)、\(d_\pm=1+h(\rho\pm\lambda)\)。固定同一个 K 时，单一目标的 argmax 保持，且单调连续逆变换与 inf 交换。若同一对结果的 F 差有下界 L，则 U 差的下界在 L≥0 时为 \(L/d_+\)，L<0 时为 \(L/d_-\)。
 
-| 工作 | 固定数量 |
+这不意味着配对差的驻点保持。完整证明给出了原差最大点在 0、逆变换后最大点严格移入 (-1,0) 的解析反例；前节固定两律差的驻点上界不能直接移植到逆变换后的差。
+
+单位变换 \(g'=\alpha g+c,\beta'=\beta/\alpha,\Delta'=\alpha^2\Delta\) 必须同时使用完整共轭 \(\widetilde H(v)=\alpha H((v-c)/\alpha)+c\)。标准 log-cosh 参数族通常不对平移或非平凡缩放封闭。只改 payoff 和 β/Δ 并不足以保持整个 NDU 方程。
+
+固定 law、仿射 payoff 和凸控制域时，F 凹、K 单调且凹，因此 U 凹；固定 ambiguity set 的逐 law inf 保持凹性，动作 max 一般不保持。若成本在 U 之后扣除，最大化 \(K(F)-C\) 的驻点条件是 \(\nabla F-H'(U)\nabla C\) 配合相应约束，而不是直接优化 F-C。证明包含 F=w、C=w/2、H'=3+tanh 的反例，两个最优端点相反。
+
+上述定理及逆变换残差误差界已经完成全文独立复核。实际金融 payoff / law、First-Passage、reset、联合 mark 与费用、续接策略和执行成本仍需原消费者绑定；不能仅凭抽象定理宣告全局 NDU 已接通。
+
+证据：[完整证明](ndu_common_h_bridge_v1/source/)；[独立证明复核](ndu_common_h_bridge_v1/independent_review/)。
+
+## 7. 八字段原消费者：实际结果与公平对照约束
+
+一次固定执行已完成，权威外部 exit 0、输出完整且持久、直接子进程收回。外层耗时 2.602348 秒；24 份原输出合计 2032198 B 已完整保存。八字段为 HCSN 与 EWMA 各自的 parent、mixed-sign control、nonnegative residual / current、fixed recovered。这里的 recovered 是上一轮原 τ=1/2 恢复字段，**不是第 5 节新 KKT 的 L1/L2 payload**。
+
+| 实际工作 | 完成数量 |
 |---|---:|
 | TRAIN 原 C.score | 3072 = 8 × 384 |
 | 暴露流原 C.score | 2560 = 8 × 64 × 5 |
-| 总原消费者调用 | 5632 |
-| 原保存输出逐位比较 | 1920 |
-| TRAIN 原保护动作一致性 | 708 |
-| 语义标签 | 448，在分数表密封后才解码 |
+| C.score 总调用（进入=返回） | 5632 |
+| F64 行点积 | 11264 |
+| 原保存输出逐位比较 | 1920，全通过 |
+| TRAIN 原保护动作一致性 | 708，全通过 |
+| 语义标签 | 448，预测密封后才解码 |
 
-原 Python 3.12.3 / NumPy 2.3.5 环境必须精确匹配，当前元数据检查已经返回成功；完整 ENVIRONMENT 原件为 774192 B，SHA256 3068326edcd278d733e3dbe65245553f52542f6ac25d96afda5f19b66364478a。该检查只核运行时字节、路径、版本与 AST，没有数值库导入、模型或标签解码。
+原始 C.score 没有再运行。独立复核仅从保存输出重新计数 5632 个 payoff、8 个 TRAIN 总计、80 个 family × method 总计及 32 对镜像，全部匹配。
 
-八个远端输入/源码叶经 7 次 binary write、40 次 chunk、1 次 commit 与 8 次最终 file_info 核对，总 3443517 B；没有重试或 UNKNOWN。staging exit0，科学调用为 0；输入冻结 SHA 为 fbdc977f1ae464f1d535f7e2997687eb54f4f90950613d0c560e499ec921a75f。
+两种表示的以下命中数相同：
 
-当前尚未科学派发。64 条暴露流来自 32 对依赖镜像，不是未暴露确认集；mixed-sign control 不是 BP；raw score 不是概率，不能未经声明计算 Brier/NLL。48 维同预算 BP 与金融 NDU 价值比较仍待完成。
+| 固定字段 | TRAIN /384 | 高风险 ORIGINAL_JOINT /32 | IID ORIGINAL_JOINT /32 |
+|---|---:|---:|---:|
+| parent | 324 | 24 | 20 |
+| mixed-sign control | 348 | 24 | 22 |
+| nonnegative residual / current | 346 | 22 | 22 |
+| fixed recovered | 346 | 22 | 22 |
 
-证据：[源码](fixed_field_consumer_v1/source_owner/)；[科学复核](fixed_field_consumer_v1/independent_scientific_review/)；[控制复核](fixed_field_consumer_v1/independent_control_review/)；[实际字节预置](fixed_field_consumer_v1/byte_preposition_actual/)。
+recovered 相对 current 的分类动作改变、修复、退化均为 0。相对 parent，高风险为 0 修复 / 2 退化，IID 为 2 修复 / 0 退化。保护的 354 行以 current 为动作锚，recovered 命中 332；其余 30 行命中 14。预算参照则是 zero-q parent，两个参照不能混用。
+
+64 条暴露流为 32 对依赖镜像、每个 family 16 对，仍不是未暴露确认集。raw score 不是概率；本结果是终端 Z 分类，不是 ACT / ESCALATE 决策、完整金融 payoff 或全局动态 NDU，未报告 Brier / NLL 校准或统一净收益改善。
+
+**同域同目标 direct / BP 设计继续推进。** 原物理 head 为 2×48；固定旧 48 个物理字并保持四字反对称模板后，只有 12 个自由系数。放松 q 对的等幅条件而保留符号与两行中心化可得到 24 个物理系数；全 48 自由维度需要释放旧列，属于另一任务。原 q(h,z) 是联合质量，每对和为随历史变化的 P(h)，不能误写为 1。若保存输入、保护约束和权重成本严格镜像对称，凸目标的 24 域最优点可能落回 12 子域；先做保存输入对称性核验，再封存最终对照。两组 KKT 的权重成本最优不等于监督任务最优。
+
+证据：[完整实际摘要与独立保存输出复核](fixed_field_consumer_v1/actual_complete_v1/)；[源码](fixed_field_consumer_v1/source_owner/)；[科学复核](fixed_field_consumer_v1/independent_scientific_review/)。
 
 ## 8. 最新 main 的研究进展如何改变诊断
 
@@ -211,13 +249,19 @@ Root 另读了固定 main 的费用、NDU 训练目标和全模态进展报告�
 
 这些是仓内已有实际结果和新有限模型定理的来源审计，未在本轮重跑那些训练或全部仓库测试。代码增量的独立依据见 [a613 六路径审查](upstream_main_a613_source_review_v1/)；相关主线资料位于 research/ndu_portfolio_continuation_20261229/marked_event_cost_closure_20270101 和 research/cell_system_review_20261231。
 
-## 9. 原生 HIA WSP 的实现边界
+## 9. 原生 HIA WSP：已实际生成新 guard Core
 
-已经完成的保存候选 install / restore 与 full-norm 工作仍有效：587 事务路径、582 个范数条目及独立的 591104 配对检查具有原始证据。它们关闭的是那个保存候选的原生事务与范数子域。
+此前保存候选的 587 install / restore 事务路径、582 个范数条目与 591104 个独立配对检查仍有效，其范围是该保存候选的原生事务与范数子域。
 
-新的 raw48 dyadic / u512 方案把 96 个 F32 与 48 个 F64 的解码、整性、量级和 RMS 门留在 HIA 内，host 只搬运原始字。有限资格 owner 源已形成，预定两次编译、96 次 VM 与 96 次 native，对应 48 个固定例及 8 个 host 拒绝。生成器、派生 Core 审查、当前 SDK 元数据和实际资格仍需按序执行，不能从已有整数核或源审查转授。
+新的 raw48 dyadic / u512 方案把 96 个 F32 与 48 个 F64 的解码、整性、量级和 RMS 门留在 HIA 内，host 仅搬运原始字。有限资格源码和全文独审已完成；48 个固定例包含 28 个行检查、20 个原 parent 预算检查，其中 26 个完整算术例、6 个格式拒绝例、16 个 unsupported/discard 例，另有 8 个 host 包格式拒绝。预定两次目标编译、96 次 VM、96 次 native；这些仍是资格计划，尚未计为实际执行。
 
-完整子系统应以真实冻结对象为中心：参数/输入身份 → 解析域与可识别电路映射 → 固定目标规划 → 精确存储验收 → 原消费者和完整成本比较 → 原 owner 原子安装/回滚。Agent 负责提出与规划，实际采用由已绑定的独立数值、语义和事务条件决定。
+原源码预置启动曾返回 UNKNOWN，随后通过正式 retirement 管理接口封闭该原身份的未来启动。历史结果仍未知，未证明旧进程当前静止，也未把未知历史改写为无效果。新审查的有界字节传输用独占目录完成 31 份源码物化并逐字核对，外部 exit 0。
+
+实际 Node 身份为 /usr/bin/node、v22.23.3，原文件前后哈希相等。原 author 随后只调用一次，外部 exit 0，生成 **331253 B、19 函数**的 Core，SHA256 **2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d**；生成器确认原 9 helper 值一致、无 exports。尚未调用 SDK、编译器、VM 或 native。派生 Core 独审、当前 SDK 元数据及实际有限资格正在按依赖顺序推进。
+
+完整子系统沿同一冻结对象连接：参数与输入身份 → 解析域 / 电路映射 → 固定目标规划 → 存储字验收 → 原消费者与完整成本比较 → 原 owner 安装和回滚。Agent 提出编辑方案，采用必须通过已绑定的数值、语义和事务条件。
+
+证据：[有限源码](native_guard48_v1/finite_source_owner/)；[独立源码复核](native_guard48_v1/finite_independent_review/)；[实际物化与一次生成](native_guard48_v1/source_generation_actual/)。
 
 ## 10. 原 EWMA Colab 失败已经定位到准备阶段
 
@@ -231,34 +275,36 @@ Root 只对原账号、原 provision key、原 adapter job 发出一次正常 ca
 
 证据：[原阶段与源码控制流](primary12_ewma_private_colab_v1/original_phase_capture/)；[正常操作观察](primary12_ewma_private_colab_v1/root_normal_observations/)。
 
-## 11. 仍需推进的明确 blocker
+## 11. 继续推进的 blocker 与已关闭子项
 
 | Blocker | 当前状态 | 下一项实际闭合条件 |
 |---|---|---|
-| 原 C.score 消费者质量 | staging / metadata 通过 | 八字段一次固定执行、旧输出复现、全部质量结果及失败前缀 |
-| primary12 可存储编辑 | 两个连续 HCSN 点独立精确通过 | 新源独审后，固定 dyadic 协议与最终物理字验收 |
-| EWMA 原云任务 | 本地准备异常已定位，远端状态未知 | 原身份终态/停止依据；后续研究不能覆盖历史未知 |
-| 原金融 NDU 合同 | 有限数学与错误边界已推进 | 同一实际 payoff/law/费用/偏好/后续策略的可用消费者 |
-| 新数据与 BP 对照 | 未闭合 | 未暴露确认集、48 维匹配目标和完整物理费用比较 |
-| 原生通用 WSP | 保存候选事务已过，新增 guard 源待资格 | 新 Core、VM/native、实际域及 owner 共同验收 |
-| REA 完整作者复现 | 公开机制与 ALTER 实际对照已推进 | 可获得的完整 agent 会话/checkpoint/同任务评测 |
-| 真实跨任务净收益 | 未闭合 | 校准条件律、全成本、保持约束和长期独立任务结果 |
+| 八字段原 C.score 执行与保管 | 完成；5632 返回、1920 逐位复现、708 保护通过 | 质量出现跨分布取舍，不能关闭能力提升 |
+| primary12 可存储编辑 | 两保存 F32 候选内部通过；整体运行 FAILED | 保存物理字独立核验、原成本 readout、随后原 F64 消费者 |
+| 同域同目标 direct / BP | 域与镜像退化风险已明确 | 保存输入对称性核验、相同目标约束与总成本的实际对照 |
+| 原金融 NDU 合同 | 共同 H / 单位 / 凹性 / 后扣成本证明完成 | 同一实际 payoff/law/费用/偏好/续接策略的可用消费者 |
+| 新 Pocket 数据 | 当前 controller RUNNING=0、hold、feed 0 报价 | 可用未暴露确认集和完整行为/费用记录 |
+| 原生通用 WSP | 新 Core 实际生成；保存候选事务此前通过 | 派生 Core 独审、SDK 元数据、VM/native 与实际 708 行及 owner 联合验收 |
+| EWMA 原云任务 | 原本地准备异常已定位，原远端状态仍未知 | 原身份终态或停止依据；不以新任务覆盖未知历史 |
+| REA 完整作者复现 | 公开机制、ALTER 实际对照及算术复核已推进 | 可获得的完整 agent 会话 / checkpoint / 同任务评测 |
+| 真实跨任务净收益 | 未闭合 | 校准条件律、全成本、保持约束与长期独立任务结果 |
 
-源审查通过、toy 例通过与失败原因定位都按具体范围入账，不修改原先失败数据或暴露确认集的性质。
+源审通过、有限例通过、失败原因定位均按具体范围记录。原失败数据、已暴露样本属性和金融任务边界不因后续工程通过而改变。
 
 ## 12. 完整原件与交付索引
 
-| 原件 | 字节 / 成员 | 当前保存身份 |
-|---|---|---|
-| PRIMARY12_HCSN_Saved_KKT_Actual_Complete_v2.private.zip | 2125431 / 65 | Library 433cd642…，v0 |
-| NDU_Mixed_Law_Fixed18_Complete_v2.private.zip | 71807 / 41 | Library 4a8ce441…，v1 |
-| NDU_Common_Box_Fixed22_Complete_v1.private.zip | 70154 / 44 | Library 4b7b7891…，v0 |
-| ALTER_Normal_Public_Complete_v2.zip | 313460 / 101 | Library f7e3fb92…，v1 |
-| Consumer_Byte_Preposition_Complete_v2.private.zip | 3944366 / 178 | Library 86059b33…，v0 |
-| EWMA_Original_Job_Observation_Custody_v1.private.zip | 58265 / 44 | Library c16cecfe…，v0 |
+| 原件 | 字节 / 成员 | Library 当前版本 |
+|---|---:|---|
+| Fixed_Field_Consumer_Complete_Actual_v1.private.zip | 904624 / 156 | 8eb95f70…，v0 |
+| HCSN_F32_Path_First_Actual_Failure_Complete_v1.private.zip | 2173145 / 83 | 1d3c2f29…，v0 |
+| Pocket4 当前身份与完整只读复核私包 | 137330 / 36 | 18a0149b…，v1 |
+| 共同 H 完整证明独审包 | 38492 | 14687172…，v0 |
+| PRIMARY12_HCSN_Saved_KKT_Actual_Complete_v2.private.zip | 2125431 / 65 | 433cd642…，v0 |
+| NDU_Mixed_Law_Fixed18_Complete_v2.private.zip | 71807 / 41 | 4a8ce441…，v1 |
+| NDU_Common_Box_Fixed22_Complete_v1.private.zip | 70154 / 44 | 4b7b7891…，v0 |
+| ALTER_Normal_Public_Complete_v2.zip | 313460 / 101 | f7e3fb92…，v1 |
+| EWMA_Original_Job_Observation_Custody_v1.private.zip | 58265 / 44 | c16cecfe…，v0 |
 
-完整 Library ID、SHA256 与版本保存在各目录的 custody receipt 和 CURRENT_EVIDENCE_STATUS.json 中。原科学失败包、fixed tau 恢复包和之前的原生验收包保持原身份。
+完整 Library ID、SHA256、版本以及原请求 / 终态保存在各组件 custody receipt 和 CURRENT_EVIDENCE_STATUS.json。消费者完整包包含全部 24 个实际原输出及传输前缀；F32 完整包保留失败与两个已保存字段，不把归档完成视为科学成功。
 
-控制运行时与临时内存盘曾在重连时丢失；上述实际原件此前已完成保存，Git 不可变对象仍在。恢复只重建控制与字节缓存，没有重新派发已经完成的科学实验。旧临时绝对路径不被继续声明为当前存在。持久工作区因空间不足，只在逐成员核对 80 个原件均已包含在 101 成员新包之后，删除了一个冗余本地旧 ALTER 压缩包；保留的新包与 Library 原件均未改变。
-
-R29 及更早完整历史可从父提交 7a5f7128c6f027b55ae0295c2c1da1fcd116f963 读取。当前结构化状态保留历史字段，并新增 R30 分项结果；ARTIFACT_MANIFEST.json 绑定本研究目录中的完整叶节点身份。
+持久工作区曾反复 ENOSPC，临时内存盘也曾因重连丢失；只从已保存原件恢复控制与字节缓存，未重跑已完成科学。原源码预置 UNKNOWN、本地传输失败及先前实验失败均保留。R30 及更早历史可从父提交 **9cb107bf87d1f0c6de85a3c67825f225feb25a26** 读取；当前状态保留历史字段并新增 R31 结果。ARTIFACT_MANIFEST.json 绑定本研究目录的完整叶节点。

@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.guard48-finite.independent-source-review.v1",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "source_freeze_sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf",
+  "source_tree": "26f10da97a73a12a311f31cccf4238d9224659b2",
+  "delivery_tree": "0165a989dee54104bfc95080c696224f4b907a38",
+  "scope": "STATIC_SOURCE_AND_FIXED_FINITE_PROTOCOL_ONLY",
+  "source_materialization_eligible": true,
+  "source_generation_design_eligible": true,
+  "generation_execution_admitted": false,
+  "derived_Core_review_pass": false,
+  "metadata_design_eligible": true,
+  "actual_metadata_pass": false,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "blocking_findings": [],
+  "bindings": {
+    "source_freeze": {
+      "blob": "021213a56e0a99025f31fbf24ee26acdaf23f2d2",
+      "bytes": 5251,
+      "sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf"
+    },
+    "delivery_manifest": {
+      "blob": "2a179431bc423e252f50dbc588ac3c69ca2237cc",
+      "bytes": 7146,
+      "sha256": "e58b0bd2d036d349253df3e5e0d8cfdcb75f64b906ec0395b1d44eaa09b01b70"
+    },
+    "materialize_request": {
+      "path": "MATERIALIZE_REQUEST.root_only.json",
+      "blob": "57a8fdc9c3fc43a9b0d272699ea3f6e5f7b32e81",
+      "bytes": 752427,
+      "sha256": "527849499f33d2077149efd0a9955d0bff596769ea9f822d38b8e11e61ccffff"
+    },
+    "transport": {
+      "path": "SOURCE_TRANSPORT.json",
+      "blob": "5d5e59a8b3d3465eb476848e6f4c234d9be1c088",
+      "bytes": 745108,
+      "sha256": "ef714f1cabef421953a403cbc1e63e8e316aefd4763f1f1b8ceeb8360391f2e2"
+    },
+    "original_author": {
+      "blob": "be2e67d7cb960f87c490ae52445f44878964bd5c",
+      "bytes": 19660,
+      "sha256": "89c8365897aa6ab575d2a4e119924d217ea42de0c4801959cc4068e00b7512c3"
+    },
+    "original_author_review": {
+      "blob": "ff5d36f4f3de9a0603a340c51b89f2a9db42c964",
+      "bytes": 13438,
+      "sha256": "4c6d0995ab195dd9a062eafbf332f1392ecafff173e0f4814fb84c1b1272e7a7"
+    },
+    "original_nine_helper_Core": {
+      "blob": "84a2081b01a2148afb46fb0fbed3aa7e59961653",
+      "bytes": 292299,
+      "sha256": "bf363eb7326bf4539264d692232a25ea76f539b378c01e14a0cf4adbf0850b49"
+    },
+    "official_runner": {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "blob": "c9baec938d93ff7408229f31eb7288cfac1a036f",
+      "bytes": 22432,
+      "sha256": "9fed1cd0b443723cf4dd9de28c966ed04929180b665d0abe343a814fdb2d5091"
+    },
+    "official_Session": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "91c67d79e3e652726ad594087263c25e149c91e6",
+      "bytes": 23367,
+      "sha256": "8662766865f7efbd97801bdf7037c3c253d7db4d0c80e640322737822bd159ce"
+    }
+  },
+  "byte_review": {
+    "source_files": 31,
+    "source_total_bytes": 555357,
+    "freeze_bindings": 30,
+    "freeze_bound_bytes": 550106,
+    "source_file_hashes_rechecked": true,
+    "delivery_extra_files": 4,
+    "all_transport_base64_equals_original_utf8_bytes": true,
+    "exact_stage_argv_and_stdin": true
+  },
+  "findings": [
+    {
+      "id": "FIXED_CASE_SCOPE",
+      "pass": true,
+      "statement": "48 handwritten target cases are fixed as 28 row and 20 parent-budget cases. Status populations are 26 arithmetic-complete, 6 format rejection with unchanged sentinel, 16 unsupported-output-discard, and zero overflow-3 cases. Eight packet type/extent rejections are host-only."
+    },
+    {
+      "id": "INDEPENDENT_FULL_OUTPUT",
+      "pass": true,
+      "statement": "Supported outputs use independent Fraction/integer equations plus the complete 1024-byte ABI, including the final-column decoded records and nonzero scratch state. It does not assume all scratch tails are zero. The first 8 u64 header words, twelve u512 registers, five triples, and final unused zero bytes are specified."
+    },
+    {
+      "id": "UNSUPPORTED_EXPECTATION",
+      "pass": true,
+      "statement": "The pinned official runner compares expected as a whole object. Status-2 cases correctly omit that whole expected object; external checking requires return 2, unchanged input and VM/native buffer-hash parity, then discards the output. No complete arithmetic/output oracle or actual raw-native-output custody is claimed for them."
+    },
+    {
+      "id": "COUNTS",
+      "pass": true,
+      "statement": "One emitted artifact is used as both baseline and candidate, with one encoding recompile, two 48-case VM batches and two 48-case native batches. Planned target counts are 2 compile, 96 VM and 96 native, with zero warmup and one repetition. There are 128 complete independent output hashes, 192 input hashes, and 96 role-case pairs times 2 buffers = 192 VM/native buffer comparisons; 64 unsupported observations are discarded."
+    },
+    {
+      "id": "PATH_AND_SOURCE_AUTHORITY",
+      "pass": true,
+      "statement": "The open guard inherits the original audit method directly, preserving its caller depth. The only artifact extension names the two new frozen Core/workload leaves and retains original CodeType, descriptor-parent, flags and file-identity checks. It does not wrap os.open, scan the stack, broaden relative paths, or modify the pinned SDK."
+    },
+    {
+      "id": "RUNTIME_AND_ADMISSIONS",
+      "pass": true,
+      "statement": "The exact 329f compiler closure, 198 original resource memberships, separately bound original pyproject marker, 92 original runtime keys and GNU linker are rechecked. Actual Node identity, one successful generation, an independent derived-Core review, successful fresh metadata and a separate Root qualification admission remain required."
+    },
+    {
+      "id": "SINGLE_CHILD_CLEANUP",
+      "pass": true,
+      "statement": "The owner masks SIGALRM/SIGXCPU/SIGTERM across Popen and PID/PGID registration; child_setup restores the mask and sets PDEATHSIG; worker installs handlers and unblocks the three signals. WNOWAIT retains the leader until one owned-group kill and direct reap. Partial Boundary construction remains reachable for cleanup."
+    },
+    {
+      "id": "FINAL_LIMITS",
+      "pass": true,
+      "statement": "Success includes worker exit 0, closed store, input postcheck, final log checks, manifest publication and a final stat-only inventory including manifest and terminal. The 240-second success gate and 244-second cleanup target are subordinate to the required actual 245-second provider bound. A caught SIGALRM alone is not an independently guaranteed process-kill deadline."
+    },
+    {
+      "id": "FAILURE_EVIDENCE",
+      "pass": true,
+      "statement": "Entries, returned tuples, terminal runner observations, active frames, constructor attempts/completions and raw journal records are distinct. Missing or interrupted observations remain lower bounds/UNKNOWN; they do not imply zero native work and do not authorize retry."
+    },
+    {
+      "id": "TRANSPORT",
+      "pass": true,
+      "statement": "The exact 745108-byte stdin contains exactly the 31 frozen sources. The 752427-byte stage request includes the unmodified materializer and exact freeze/transport SHA values, with create-only fresh root and a source-only AST stage. Neither request was dispatched by this review."
+    }
+  ],
+  "limits": {
+    "source_stage": {
+      "worker_wall_trigger_s": 20,
+      "provider_wall_s": 25,
+      "CPU_soft_hard_s": [
+        15,
+        16
+      ],
+      "AS_bytes": 268435456
+    },
+    "generation": {
+      "success_wall_s": 10,
+      "author_VM_timeout_ms": 8000,
+      "provider_wall_s": 15,
+      "heap_MiB": 128,
+      "physical_memory_bytes": 268435456
+    },
+    "metadata": {
+      "worker_wall_trigger_s": 45,
+      "provider_wall_s": 50,
+      "CPU_soft_hard_s": [
+        30,
+        31
+      ],
+      "AS_bytes": 268435456
+    },
+    "qualification": {
+      "success_wall_s": 240,
+      "cleanup_target_s": 244,
+      "provider_wall_s": 245,
+      "owner_CPU_soft_hard_s": [
+        5,
+        241
+      ],
+      "worker_CPU_soft_hard_s": [
+        200,
+        241
+      ],
+      "owner_AS_soft_hard_bytes": [
+        268435456,
+        4294967296
+      ],
+      "worker_AS_bytes": 4294967296,
+      "physical_cgroup_memory_bytes": 1073741824,
+      "cgroup_CPU_cores_at_most": 1,
+      "nice_at_least": 15
+    },
+    "evidence": {
+      "file_bytes": 8388608,
+      "total_bytes": 67108864,
+      "file_count": 4096,
+      "stdout_bytes": 65536,
+      "stderr_bytes": 65536
+    }
+  },
+  "qualifications": [
+    "This is a source review, not successful Core generation, parsing, compilation, VM execution, native execution, or real-field acceptance.",
+    "The constructor has built-in discovery parsing/verification/rendering/assembly work; the two target _compile counts do not claim all SDK internal operations are zero or exhaustively counted.",
+    "The runtime keys are a bounded recorded file set, not a complete OS or all late-loaded-library closure.",
+    "Pre/post hashes and the task audit guard assume the stated non-adversarial filesystem/process contract; they are not an OS sandbox or atomic defense against concurrent malicious replacement.",
+    "Finite equality on 48 cases does not prove universal backend refinement. Real 708 rows, field checkpoints, optimization, score, model, RNG, gradient, adoption, lease and parameter-owner operations are outside scope.",
+    "Actual external exit 0 and terminal-confirmed provider evidence must be combined with successful saved receipts; an internally written planned exit 0 is insufficient."
+  ],
+  "actual_review_operations": {
+    "Git_source_read_and_byte_hash": true,
+    "metadata_JSON_decode": true,
+    "Python_AST_on_target_sources": 0,
+    "source_imports": 0,
+    "fixture_builds": 0,
+    "Fraction_reference_calls": 0,
+    "author_calls": 0,
+    "Node_generation": 0,
+    "H_process_calls": 0,
+    "SDK_calls": 0,
+    "HIA_parse_verify_compile": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "models": 0,
+    "RNG": 0,
+    "refs_changed": 0
+  }
+}

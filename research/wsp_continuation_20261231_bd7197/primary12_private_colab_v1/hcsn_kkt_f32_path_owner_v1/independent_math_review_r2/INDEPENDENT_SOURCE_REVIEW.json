@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.primary12-hcsn.f32-path.source-review.v1",
+  "execution_id": "wsp-bd719729-primary12-hcsn-fixed-kkt-f32-path-v1",
+  "revision": "r2",
+  "review_pass": true,
+  "source_eligible": true,
+  "owner_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "source_freeze_sha256": "e071ee8d77668f7924010867a0906240801bb21928f29e51195a7cd3c58acd75",
+  "worker_source_sha256": "89fbf296b35f320a90d9f37b6d9c2be7963c2f9da1f05b92065f4a9899480039",
+  "source_tree": "e73879e34da27857d7a786ece32683b7a53945ea",
+  "reviewer_scope": "Independent mathematical wiring, finite path, input custody, bit bounds and r2 signal fix; source only.",
+  "bindings": {
+    "public_leaves": 31,
+    "public_bytes": 171824,
+    "freeze_leaves": 29,
+    "all_bytes_sha256_git_blob_checked": true,
+    "ported_definition_bodies_text_and_sha_checked": 4,
+    "six_math_sources_and_shared_unchanged": true
+  },
+  "blockers": [],
+  "findings": [
+    {
+      "id": "SAVED_INPUT_CHAIN",
+      "verdict": "PASS_SOURCE",
+      "detail": "Six fixed input descriptors total 3229535B. Original 29-member failure archive and nested20 are CRC/hash-checked; 223 original records and1186 prior independent-audit records retain separate schemas, source identities, chains and actual external success/failure roles. No TRAIN reconstruction or original program execution."
+    },
+    {
+      "id": "DOMAIN_AND_PARENT",
+      "verdict": "PASS_SOURCE",
+      "detail": "379 ordered rows =12 nonnegative+1 original-parent L1 budget+354 protected TRAIN+12 finite hull. Parent posterior is checked zero, old48 current words stay bit-equal; budget never rebases to the current interpolation anchor. Effective upper bound remains(2^24-1)*2^105."
+    },
+    {
+      "id": "FIXED_TARGETS",
+      "verdict": "PASS_SOURCE",
+      "detail": "L1/L2 endpoints come only from original terminal/summary ordinals115/118 and213/216. 37 settings+379*13 row entries+24 target coordinates=4988 parsed reduced rationals. Exactly three full379 preflights match saved slack strings. Prior KKT multipliers/objectives are not recomputed."
+    },
+    {
+      "id": "FINITE_PATH",
+      "verdict": "PASS_SOURCE",
+      "detail": "For each fixed target, half-values use tau=2^-k,k=0..62, then slot63 is exact original raw fallback. First full379-pass point is returned, including unchanged-word plateaus. No quality-based selection or alternate targets. Convex real feasibility does not remove the need to recheck every rounded point."
+    },
+    {
+      "id": "RNE_AND_WORDS",
+      "verdict": "PASS_SOURCE",
+      "detail": "Pinned exact decoder and nearest-even bodies unchanged. Domain rejects negative/above-largest-finite half-values; 31 binary comparisons and at most35 internal decodes per RNE. Numeric zero does not normalize unchanged signed-zero words. Changed coordinates alone use[-w,+w;+w,-w]."
+    },
+    {
+      "id": "PHYSICAL_RECHECK",
+      "verdict": "PASS_SOURCE",
+      "detail": "Independent96-word sign/exponent/mantissa decode and reverse-order exact12-term accumulation verify both final payloads, all379 slacks, original old48 bytes, centered rows, edit mask and effective coefficients. Same-half coordinates preserve all four original words; no-edit result equals all384 original bytes."
+    },
+    {
+      "id": "BIT_BOUNDS",
+      "verdict": "PASS_ANALYTIC",
+      "detail": "Input rational components <=4096 bits; target/2 <=4097. Twelve4096x4096 products plus one4096-bit constant give denominator bound102400 and numerator bound102404; both below131072. F32 mixed expressions are smaller. Guards apply after explicit operations; bounded inputs justify intermediate arithmetic. This is not a wall-time guarantee over every allowed4096-bit input."
+    },
+    {
+      "id": "COUNTS",
+      "verdict": "PASS_ANALYTIC",
+      "detail": "At most2*63*12=1512 RNE;46872 returned comparisons;52920 inner decodes.1137 preflight+48512 trial+758 final=50407 rows;604884 products and655291 additions.384 original/final physical decodes,5 selected CRC reads and2 NPY headers. Logical maxima exclude Fraction gcd and interpreter internals; interrupted inflight work stays UNKNOWN."
+    },
+    {
+      "id": "SIGTERM_R2",
+      "verdict": "FIXED",
+      "detail": "v1 omitted TERM from two registration masks. r2 outer is exactly the original plus TERM in Popen/CHILD and waitpid/REAPED masks. Worker changes only TERM handler/143 exit and matching unblock after resource initialization. Original masks restored in parent finally; no algorithm or budget widening."
+    },
+    {
+      "id": "RESOURCE_AND_CUSTODY",
+      "verdict": "PASS_SOURCE_WITH_ACTUAL_GATES",
+      "detail": "One child, no early poll/reap; WNOWAIT-held leader cleaned by PGID then directly reaped. Final log/source/manifest gates and raw+STORE-ZIP+receipt3MiB total retained. Parent1/2CPU+child39/40CPU,128+384MiB, oneCPU; worker50s work/52s trigger and real external55+1 remain required. Failure may have only a prefix; complete raw directories must still be collected."
+    }
+  ],
+  "actual_prerequisites": [
+    "Root create-only materialization of final source and six pinned inputs.",
+    "Fresh metadata actual exit0 with source/input/runtime checks.",
+    "Root binds exact metadata/review/config bytes and external55s TERM+1s KILL supervision.",
+    "Actual external exit0 and complete output custody; earlier internal success alone is insufficient."
+  ],
+  "scope_limits": [
+    "No private input values, actual environment or candidate were read/executed in this review.",
+    "Stored379-domain budget is inherited from pinned prior construction/audit; no new RMS/TRAIN construction.",
+    "No discrete global optimality, F64-consumer equality, Brier/ACT/PnL/NDU improvement or production authority.",
+    "Original failed run remains failed; r1/r2 are source revisions and no target execution was performed here."
+  ],
+  "execution_ledger": {
+    "byte_hash_metadata_only_python_commands": 6,
+    "target_parse_compile_import": 0,
+    "Fraction_RNE_solver_model_score_RNG": 0,
+    "saved_array_decode": 0,
+    "SDK_Core_VM_native": 0,
+    "H_calls": 0,
+    "git_ref_updates": 0
+  }
+}

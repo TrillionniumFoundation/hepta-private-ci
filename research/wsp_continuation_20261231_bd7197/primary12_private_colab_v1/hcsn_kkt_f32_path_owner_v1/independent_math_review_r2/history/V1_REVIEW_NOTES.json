@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.primary12-hcsn.f32-path.review-notes.v1",
+  "status": "MATHEMATICAL_SOURCE_SCOPE_PASS_CONTROL_BLOCKER_PENDING_REVISION",
+  "source_tree": "4ee43cf69e266a7fd55a791b6646ec6fb2383732",
+  "source_freeze_sha256": "9e5d076b4d5c346f7e3c28fe2d3e3a207f089cc78a009f8b1f8b965151e59806",
+  "review_pass": false,
+  "scientific_execution_admitted": false,
+  "bindings_verified": {
+    "public_leaves": 27,
+    "total_public_bytes": 154366,
+    "freeze_leaves": 25,
+    "ported_function_bodies_text_identical": 4
+  },
+  "control_blocker": {
+    "source": "source/outer_once.py",
+    "predicate": "Popen/CHILD and waitpid/REAPED critical sections block ALRM/XCPU but omit installed SIGTERM handler.",
+    "required_fix": "Block SIGTERM in both registration windows, restore parent mask, ensure worker does not retain inherited TERM blocking. Same algorithms/budget.",
+    "actual_execution_observed": false
+  },
+  "mathematical_checks": [
+    "Original failed archive and saved audit chain are pinned separately. No completion upgrade for the original failed science.",
+    "379 rows retain 12 nonnegative + original-parent budget + 354 TRAIN protection + 12 finite-hull constraints.",
+    "4988 original rationals:37 settings+4927 row entries+24 fixed target coordinates.",
+    "Each fixed target uses tau=2^-k,k0..62 then exact original raw fallback; no quality selection.",
+    "Independent96-word decoder verifies centering, original old48 bits, four-word template and reverse-order full379 rows.",
+    "Input4096-bit/half4097-bit and dense13-term bound<=102404 bits fit explicit131072-bit limit; no claim all such inputs complete within wall budget.",
+    "RNE domain is finite nonnegative only,31 comparisons/35 inner decodes maximum; signed-zero unchanged coordinates preserve original four words.",
+    "50407 total rows,604884 dense products,655291 dense additions are explicit logical maximums; Fraction internals not counted."
+  ],
+  "limitations": [
+    "No private input bytes, actual runtime, current readout or new numerical target execution observed by this review.",
+    "Stored-domain budget checked, not freshly recomputed RMS/TRAIN construction.",
+    "No discrete global optimality, quality/Brier/ACT/PnL/NDU or production conclusion."
+  ]
+}

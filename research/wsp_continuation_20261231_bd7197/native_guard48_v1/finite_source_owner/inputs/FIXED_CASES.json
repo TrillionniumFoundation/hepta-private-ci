@@ -1,0 +1,2018 @@
+{
+  "schema": "hepta.guard48.finite-handwritten-cases.v1",
+  "status": "SOURCE_ONLY_NOT_EVALUATED",
+  "fixed_cases": 48,
+  "arithmetic_returns": 26,
+  "format_rejections": 6,
+  "unsupported_rejections": 16,
+  "overflow_return_3_planned": 0,
+  "host_packet_rejection_cases": 8,
+  "cases": [
+    {
+      "id": "R01",
+      "title": "zero ideal and zero margin still reject exact positive TINY",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 0,
+        "P": {
+          "n": "0",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "0",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        },
+        "scaled_N_before_TINY": "0"
+      }
+    },
+    {
+      "id": "R02",
+      "title": "positive centered field",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            47
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "P": {
+          "n": "2",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "2",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "title": "original sign flips positive score",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": -1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 0,
+        "P": {
+          "n": "0",
+          "k": 0
+        },
+        "Q": {
+          "n": "2",
+          "k": 0
+        },
+        "V": {
+          "n": "2",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "title": "negative feature with negative original sign",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "-1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": -1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "P": {
+          "n": "2",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "2",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "title": "zero pre-roundoff margin with nonzero absolute scale",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "1",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 1,
+        "P": {
+          "n": "1",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "1",
+          "k": 0
+        },
+        "mu": {
+          "n": "1",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "title": "small positive exact margin",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "1099511627775",
+        "k": 40
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 40,
+        "P": {
+          "n": "1",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "1",
+          "k": 0
+        },
+        "mu": {
+          "n": "1099511627775",
+          "k": 40
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "title": "tight exact scaled N equals one",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "2638472508964504",
+            "k": 432
+          }
+        }
+      ],
+      "mu": {
+        "n": "2638472508964475",
+        "k": 432
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 432,
+        "P": {
+          "n": "2638472508964504",
+          "k": 432
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "2638472508964504",
+          "k": 432
+        },
+        "mu": {
+          "n": "2638472508964475",
+          "k": 432
+        },
+        "scaled_N_before_TINY": "1"
+      }
+    },
+    {
+      "id": "R08",
+      "title": "raw positive and negative zero preserved",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "word_hex": "80000000"
+          },
+          "row1": {
+            "word_hex": "00000000"
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            47
+          ],
+          "value": {
+            "word_hex": "8000000000000000"
+          }
+        }
+      ],
+      "mu": {
+        "word_hex": "8000000000000000"
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 0,
+        "P": {
+          "n": "0",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "0",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "title": "minimum F32 subnormal with ordinary feature",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 149
+          },
+          "row1": {
+            "n": "1",
+            "k": 149
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 149,
+        "P": {
+          "n": "1",
+          "k": 148
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "1",
+          "k": 148
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "title": "minimum F64 subnormal times zero needs no product grid",
+      "entry": "row",
+      "field": [],
+      "features": [
+        {
+          "indices": [
+            47
+          ],
+          "value": {
+            "n": "1",
+            "k": 1074
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 0,
+        "P": {
+          "n": "0",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "0",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "title": "nonzero product exactly at grid 432",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 149
+          },
+          "row1": {
+            "n": "1",
+            "k": 149
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 283
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 432,
+        "P": {
+          "n": "2",
+          "k": 432
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "2",
+          "k": 432
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "title": "nonzero product grid 433 unsupported",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 149
+          },
+          "row1": {
+            "n": "1",
+            "k": 149
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 284
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "PRODUCT_GRID"
+      }
+    },
+    {
+      "id": "R13",
+      "title": "original F64 feature boundary fraction 9007",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "4503599627379503",
+            "k": 52
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 53,
+        "P": {
+          "n": "4503599627379503",
+          "k": 52
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "4503599627379503",
+          "k": 52
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "title": "next F64 feature beyond original range",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "4503599627379504",
+            "k": 52
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "FEATURE_DOMAIN"
+      }
+    },
+    {
+      "id": "R15",
+      "title": "negative posterior coordinate rejected even for zero field",
+      "entry": "row",
+      "field": [],
+      "features": [
+        {
+          "indices": [
+            24
+          ],
+          "value": {
+            "n": "-1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "FEATURE_DOMAIN"
+      }
+    },
+    {
+      "id": "R16",
+      "title": "NaN feature rejected",
+      "entry": "row",
+      "field": [],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "word_hex": "7ff8000000000001"
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "NONFINITE"
+      }
+    },
+    {
+      "id": "R17",
+      "title": "infinite weight rejected",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "word_hex": "ff800000"
+          },
+          "row1": {
+            "word_hex": "7f800000"
+          }
+        }
+      ],
+      "features": [],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "NONFINITE"
+      }
+    },
+    {
+      "id": "R18",
+      "title": "noncentered field rejected",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "0",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "CENTERED_FIELD"
+      }
+    },
+    {
+      "id": "R19",
+      "title": "negative required margin rejected",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "-1",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "MU_SIGN_OR_MAGNITUDE"
+      }
+    },
+    {
+      "id": "R20",
+      "title": "required margin grid 433 rejected",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "1",
+        "k": 433
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "MU_GRID"
+      }
+    },
+    {
+      "id": "R21",
+      "title": "48 maximal admitted columns including last word exercise high limbs",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "row0": {
+            "n": "-65536",
+            "k": 0
+          },
+          "row1": {
+            "n": "65536",
+            "k": 0
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "P": {
+          "n": "6291456",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "6291456",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R22",
+      "title": "next F32 magnitude above 65536 rejected",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "word_hex": "c7800001"
+          },
+          "row1": {
+            "word_hex": "47800001"
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 2,
+        "reason": "FIELD_MAGNITUDE"
+      }
+    },
+    {
+      "id": "R23",
+      "title": "reserved header word rejects before any output write",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 1,
+        "reason": "FORMAT"
+      },
+      "packet_overrides": [
+        {
+          "offset": 24,
+          "u64": "1"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "title": "short exclusive output remains sentinel",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 1,
+        "reason": "FORMAT"
+      },
+      "output_bytes": 1016
+    },
+    {
+      "id": "R25",
+      "title": "negative zero margin accepted as zero",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "mu": {
+        "word_hex": "8000000000000000"
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "P": {
+          "n": "2",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "2",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R26",
+      "title": "negative zero posterior is nonnegative canonical zero",
+      "entry": "row",
+      "field": [
+        {
+          "indices": [
+            24
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "features": [
+        {
+          "indices": [
+            24
+          ],
+          "value": {
+            "word_hex": "8000000000000000"
+          }
+        }
+      ],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 0,
+        "P": {
+          "n": "0",
+          "k": 0
+        },
+        "Q": {
+          "n": "0",
+          "k": 0
+        },
+        "V": {
+          "n": "0",
+          "k": 0
+        },
+        "mu": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "R27",
+      "title": "wire sign bit two is format failure",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 1,
+        "reason": "FORMAT"
+      },
+      "packet_overrides": [
+        {
+          "offset": 808,
+          "u64": "2"
+        }
+      ]
+    },
+    {
+      "id": "R28",
+      "title": "short row input rejects before reading header",
+      "entry": "row",
+      "field": [],
+      "features": [],
+      "mu": {
+        "n": "0",
+        "k": 0
+      },
+      "sign": 1,
+      "expected": {
+        "return_code": 1,
+        "reason": "FORMAT"
+      },
+      "input_bytes": 808
+    },
+    {
+      "id": "B01",
+      "title": "identical zero selected and parent",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "cost": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "title": "exact original-parent budget four",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-2",
+            "k": 0
+          },
+          "row1": {
+            "n": "2",
+            "k": 0
+          }
+        }
+      ],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "cost": {
+          "n": "4",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B03",
+      "title": "nearest F32 below budget endpoint",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-16777215",
+            "k": 23
+          },
+          "row1": {
+            "n": "16777215",
+            "k": 23
+          }
+        }
+      ],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 23,
+        "cost": {
+          "n": "16777215",
+          "k": 22
+        }
+      }
+    },
+    {
+      "id": "B04",
+      "title": "nearest F32 above budget endpoint",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-8388609",
+            "k": 22
+          },
+          "row1": {
+            "n": "8388609",
+            "k": 22
+          }
+        }
+      ],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 22,
+        "cost": {
+          "n": "8388609",
+          "k": 21
+        }
+      }
+    },
+    {
+      "id": "B05",
+      "title": "opposite selected and original-parent signs",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "parent": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "1",
+            "k": 0
+          },
+          "row1": {
+            "n": "-1",
+            "k": 0
+          }
+        }
+      ],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "cost": {
+          "n": "4",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B06",
+      "title": "original-parent magnitude larger than selected",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 1
+          },
+          "row1": {
+            "n": "1",
+            "k": 1
+          }
+        }
+      ],
+      "parent": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 1,
+        "cost": {
+          "n": "1",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B07",
+      "title": "negative same-sign selected difference",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "1",
+            "k": 0
+          },
+          "row1": {
+            "n": "-1",
+            "k": 0
+          }
+        }
+      ],
+      "parent": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "1",
+            "k": 1
+          },
+          "row1": {
+            "n": "-1",
+            "k": 1
+          }
+        }
+      ],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 1,
+        "cost": {
+          "n": "1",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B08",
+      "title": "F32 subnormal cost",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 149
+          },
+          "row1": {
+            "n": "1",
+            "k": 149
+          }
+        }
+      ],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 149,
+        "cost": {
+          "n": "1",
+          "k": 148
+        }
+      }
+    },
+    {
+      "id": "B09",
+      "title": "parent cost product at grid 432",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            47
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 149
+          },
+          "row1": {
+            "n": "1",
+            "k": 149
+          }
+        }
+      ],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            47
+          ],
+          "value": {
+            "n": "1",
+            "k": 283
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 432,
+        "cost": {
+          "n": "1",
+          "k": 431
+        }
+      }
+    },
+    {
+      "id": "B10",
+      "title": "parent cost grid 433 rejected",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "-1",
+            "k": 149
+          },
+          "row1": {
+            "n": "1",
+            "k": 149
+          }
+        }
+      ],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "1",
+            "k": 284
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 2,
+        "reason": "PARENT_COST_GRID"
+      }
+    },
+    {
+      "id": "B11",
+      "title": "strictly positive minimum F64 RMS with zero difference",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            47
+          ],
+          "value": {
+            "n": "1",
+            "k": 1074
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 0,
+        "math_pass": true,
+        "max_term_grid": 0,
+        "cost": {
+          "n": "0",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B12",
+      "title": "positive zero RMS rejected",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "0",
+            "k": 0
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 2,
+        "reason": "RMS_POSITIVE_MAGNITUDE"
+      }
+    },
+    {
+      "id": "B13",
+      "title": "negative zero RMS rejected",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "word_hex": "8000000000000000"
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 2,
+        "reason": "RMS_POSITIVE_MAGNITUDE"
+      }
+    },
+    {
+      "id": "B14",
+      "title": "noncentered original parent rejected",
+      "entry": "budget",
+      "field": [],
+      "parent": [
+        {
+          "indices": [
+            0
+          ],
+          "row0": {
+            "n": "0",
+            "k": 0
+          },
+          "row1": {
+            "n": "1",
+            "k": 0
+          }
+        }
+      ],
+      "rms": [],
+      "expected": {
+        "return_code": 2,
+        "reason": "CENTERED_FIELD_OR_PARENT"
+      }
+    },
+    {
+      "id": "B15",
+      "title": "maximum admitted magnitudes stay in u512 but fail budget",
+      "entry": "budget",
+      "field": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "row0": {
+            "n": "-65536",
+            "k": 0
+          },
+          "row1": {
+            "n": "65536",
+            "k": 0
+          }
+        }
+      ],
+      "parent": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "row0": {
+            "n": "65536",
+            "k": 0
+          },
+          "row1": {
+            "n": "-65536",
+            "k": 0
+          }
+        }
+      ],
+      "rms": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "value": {
+            "n": "65536",
+            "k": 0
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 0,
+        "math_pass": false,
+        "max_term_grid": 0,
+        "cost": {
+          "n": "824633720832",
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": "B16",
+      "title": "wrong budget header magic",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 1,
+        "reason": "FORMAT"
+      },
+      "packet_overrides": [
+        {
+          "offset": 0,
+          "u64": "0"
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "title": "negative RMS rejected",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "-1",
+            "k": 0
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 2,
+        "reason": "RMS_POSITIVE_MAGNITUDE"
+      }
+    },
+    {
+      "id": "B18",
+      "title": "NaN RMS rejected",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "word_hex": "7ff8000000000001"
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 2,
+        "reason": "NONFINITE"
+      }
+    },
+    {
+      "id": "B19",
+      "title": "next F64 RMS above 65536 rejected",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [
+        {
+          "indices": [
+            0
+          ],
+          "value": {
+            "n": "4503599627370497",
+            "k": 36
+          }
+        }
+      ],
+      "expected": {
+        "return_code": 2,
+        "reason": "RMS_POSITIVE_MAGNITUDE"
+      }
+    },
+    {
+      "id": "B20",
+      "title": "short parent-budget input",
+      "entry": "budget",
+      "field": [],
+      "parent": [],
+      "rms": [],
+      "expected": {
+        "return_code": 1,
+        "reason": "FORMAT"
+      },
+      "input_bytes": 1180
+    }
+  ],
+  "host_rejections": [
+    "row_field_383_bytes",
+    "row_features_376_bytes",
+    "row_mu_4_bytes",
+    "row_sign_boolean",
+    "row_sign_zero",
+    "budget_parent_383_bytes",
+    "budget_RMS_376_bytes",
+    "row_bytearray_field"
+  ],
+  "source_revision": "Full scratch algebra permits nonzero last-column boundary fixtures; status populations unchanged; no fixture executed."
+}
