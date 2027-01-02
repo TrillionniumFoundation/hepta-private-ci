@@ -1,0 +1,236 @@
+{
+  "actual_consumer_use": "not-observed",
+  "additional_consensus_credit": 0,
+  "audit": {
+    "assigned_call_ids": 664,
+    "audit_faults": [],
+    "counts": {
+      "producer.WaterfillError.to_record": {
+        "attempts": 35,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 31,
+        "original_invocations": 35,
+        "original_raises": 0,
+        "original_returns": 35,
+        "origins": {
+          "audit_refusal_capture": 31,
+          "test": 4
+        },
+        "wrapper_returns": 35
+      },
+      "producer._solve": {
+        "attempts": 271,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 271,
+        "original_invocations": 271,
+        "original_raises": 6,
+        "original_returns": 265,
+        "origins": {
+          "test": 271
+        },
+        "wrapper_returns": 265
+      },
+      "producer.probability_step": {
+        "attempts": 15,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 0,
+        "original_invocations": 15,
+        "original_raises": 10,
+        "original_returns": 5,
+        "origins": {
+          "test": 15
+        },
+        "wrapper_returns": 5
+      },
+      "producer.solve_row": {
+        "attempts": 20,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 0,
+        "original_invocations": 20,
+        "original_raises": 14,
+        "original_returns": 6,
+        "origins": {
+          "test": 20
+        },
+        "wrapper_returns": 6
+      },
+      "producer.to_record": {
+        "attempts": 11,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 0,
+        "original_invocations": 11,
+        "original_raises": 1,
+        "original_returns": 10,
+        "origins": {
+          "test": 11
+        },
+        "wrapper_returns": 10
+      },
+      "verifier.VerificationError.to_record": {
+        "attempts": 19,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 19,
+        "original_invocations": 19,
+        "original_raises": 0,
+        "original_returns": 19,
+        "origins": {
+          "audit_refusal_capture": 19
+        },
+        "wrapper_returns": 19
+      },
+      "verifier.row_check": {
+        "attempts": 272,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 272,
+        "original_invocations": 272,
+        "original_raises": 8,
+        "original_returns": 264,
+        "origins": {
+          "test": 272
+        },
+        "wrapper_returns": 264
+      },
+      "verifier.verify_row": {
+        "attempts": 13,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 0,
+        "original_invocations": 13,
+        "original_raises": 8,
+        "original_returns": 5,
+        "origins": {
+          "test": 13
+        },
+        "wrapper_returns": 5
+      },
+      "verifier.verify_step": {
+        "attempts": 8,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "nested_attempts": 0,
+        "original_invocations": 8,
+        "original_raises": 3,
+        "original_returns": 5,
+        "origins": {
+          "test": 8
+        },
+        "wrapper_returns": 5
+      }
+    },
+    "counts_are_not_utility_or_payment_proof": true,
+    "emergency_bytes": 0,
+    "incomplete_call_ids": [],
+    "managed_bytes_submitted": 2044072,
+    "nested_intervals_must_not_be_summed": true,
+    "phases": {
+      "event_io": {
+        "attempts": 2759,
+        "cpu_ns": 275397649,
+        "wall_ns": 87400328407
+      },
+      "result_storage": {
+        "attempts": 664,
+        "cpu_ns": 113245765,
+        "wall_ns": 16711224176
+      },
+      "serialization": {
+        "attempts": 664,
+        "cpu_ns": 16393732,
+        "wall_ns": 77069493
+      }
+    },
+    "producer_and_verifier_share_fraction_infrastructure": true
+  },
+  "authorizes_consensus_weight": false,
+  "authorizes_native_adoption": false,
+  "automatic_retry": false,
+  "global_convergence_verified": false,
+  "model_quality_evaluated": false,
+  "model_training_runs": 0,
+  "native_payment": "not-observed",
+  "neural_backward_calls": 0,
+  "new_labels_read": 0,
+  "numerical_profile_changed": false,
+  "peak_rss_kib": 25960,
+  "phases": {
+    "audit_import": {
+      "cpu_ns": 3095013,
+      "returned": true,
+      "wall_ns": 4995455
+    },
+    "producer_import": {
+      "cpu_ns": 2299813,
+      "returned": true,
+      "wall_ns": 2973810
+    },
+    "source_validation": {
+      "cpu_ns": 234429,
+      "returned": true,
+      "wall_ns": 681125
+    },
+    "stdlib_imports": {
+      "cpu_ns": 24109966,
+      "wall_ns": 24118667
+    },
+    "suite_including_audit_overhead": {
+      "cpu_ns": 577476086,
+      "wall_ns": 104394611605
+    },
+    "test_import": {
+      "cpu_ns": 2000070,
+      "returned": true,
+      "wall_ns": 1466607
+    },
+    "verifier_import": {
+      "cpu_ns": 2000130,
+      "returned": true,
+      "wall_ns": 2255885
+    }
+  },
+  "runtime": {
+    "fraction_module_path": "/usr/lib/python3.14/fractions.py",
+    "fraction_source_sha256": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6",
+    "platform": "linux",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "shared_fraction_infrastructure": true,
+    "source_modules_loaded_from_verified_bytes": true,
+    "uname": [
+      "Linux",
+      "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+      "7.0.0-48-generic",
+      "#48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026",
+      "x86_64"
+    ]
+  },
+  "schema": "hepta.waterfill-once-run-result.v1",
+  "scope": "original-six-synthetic-groups-only",
+  "status": "passed",
+  "test_methods": [
+    "test_01_unconstrained_zero_floor_and_tie",
+    "test_02_active_floors",
+    "test_03_probability_scaled_counts_and_zero_row",
+    "test_04_retention_after_floor_redistribution",
+    "test_05_invalid_domains_and_budget_refusals",
+    "test_06_independent_certificate_controls"
+  ],
+  "unittest": {
+    "errors": [],
+    "expected_failures": [],
+    "failures": [],
+    "skipped": [],
+    "tests_run": 6,
+    "unexpected_successes": []
+  },
+  "worker_before_final_receipt": {
+    "cpu_ns": 614036477,
+    "wall_ns": 104498054916
+  },
+  "worker_totals_exclude_own_final_receipt_persistence": true
+}
