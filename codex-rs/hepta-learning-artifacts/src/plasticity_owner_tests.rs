@@ -228,7 +228,6 @@ fn failed_payload_does_not_commit_registry_and_producer_cannot_evaluate() {
     let _ = std::fs::remove_dir_all(root);
 }
 
-
 fn materialized_for_evaluation(
     generation: u64,
 ) -> (
@@ -333,7 +332,13 @@ fn evaluation_fixture(
     use codex_hepta_types::CellRoleV1;
 
     let predecessor = registry
-        .manifest(owner.manifest.predecessor_id.as_ref().expect("predecessor id"))
+        .manifest(
+            owner
+                .manifest
+                .predecessor_id
+                .as_ref()
+                .expect("predecessor id"),
+        )
         .expect("actual predecessor manifest");
     let profile = CellRoleMetricProfileV1::standard_for_role(
         CellRoleV1::Plasticity,
@@ -540,7 +545,10 @@ fn exact_evaluation_keeps_original_retain_quarantine_and_rollback_path() {
     let quarantined = owner
         .quarantine_evaluated(&mut registry, &negative, &failed)
         .expect("quarantine");
-    assert_eq!(quarantined.disposition, PlasticityCandidatePhaseV1::Quarantined);
+    assert_eq!(
+        quarantined.disposition,
+        PlasticityCandidatePhaseV1::Quarantined
+    );
     assert_eq!(quarantined.evidence_digest, negative.qualification_digest);
     let rollback = owner.rollback(&registry).expect("original rollback");
     assert_eq!(rollback.predecessor_id, parent().artifact_id);

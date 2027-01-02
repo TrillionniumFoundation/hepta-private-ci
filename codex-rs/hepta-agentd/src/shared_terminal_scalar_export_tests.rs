@@ -146,7 +146,7 @@ fn request(fixture: &Fixture, names: &[&str], unit: Digest32) -> OwnedScalarExpo
 fn durable_bytes(fixture: &Fixture) -> (Vec<u8>, Vec<u8>) {
     fixture
         .learning
-        .with_writer(|writer| writer.durable_bytes_for_qualification())
+        .with_writer(codex_hepta_learning_ledger::LedgerWriter::durable_bytes_for_qualification)
         .expect("original owner")
         .expect("same-descriptor ledger and witness read")
 }
@@ -215,7 +215,8 @@ async fn export_keeps_all_four_states_and_complete_original_records_without_appe
         };
         assert_eq!(&decision.episode_id, row.episode_id());
         if let Some(index) = row.outcome_record_index() {
-            let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &export.source_records()[index].event
+            let LedgerEvent::AuthenticatedOutcomeV2(outcome) =
+                &export.source_records()[index].event
             else {
                 panic!("index must refer to original Outcome")
             };
@@ -235,7 +236,13 @@ async fn export_rejects_missing_and_duplicate_episode_ids_without_writes() {
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
     let unit = digest("native-reward-units");
-    append_episode(&fixture, "a", FixtureObservation::Observed(FixedQ32::ONE), unit).await;
+    append_episode(
+        &fixture,
+        "a",
+        FixtureObservation::Observed(FixedQ32::ONE),
+        unit,
+    )
+    .await;
     append_episode(&fixture, "b", FixtureObservation::Unknown, unit).await;
     let original = request(&fixture, &["a", "b"], unit);
     let before = durable_bytes(&fixture);
@@ -272,7 +279,13 @@ async fn export_rejects_two_actually_signed_different_units_without_conversion()
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
     let unit = digest("native-reward-units");
-    append_episode(&fixture, "a", FixtureObservation::Observed(FixedQ32::ONE), unit).await;
+    append_episode(
+        &fixture,
+        "a",
+        FixtureObservation::Observed(FixedQ32::ONE),
+        unit,
+    )
+    .await;
     append_episode(
         &fixture,
         "b",
@@ -313,7 +326,13 @@ async fn signed_withdrawal_invalidates_old_freeze_and_fresh_export_keeps_unknown
     let task = fixture.start();
     let unit = digest("native-reward-units");
     for name in ["a", "b"] {
-        append_episode(&fixture, name, FixtureObservation::Observed(FixedQ32::ONE), unit).await;
+        append_episode(
+            &fixture,
+            name,
+            FixtureObservation::Observed(FixedQ32::ONE),
+            unit,
+        )
+        .await;
     }
     let original = request(&fixture, &["a", "b"], unit);
     let Reply::OwnedScalars(old) = fixture
@@ -395,10 +414,12 @@ async fn signed_withdrawal_invalidates_old_freeze_and_fresh_export_keeps_unknown
         fresh.dataset().revocation_cut_digest,
         old.dataset().revocation_cut_digest
     );
-    assert!(fresh
-        .source_records()
-        .iter()
-        .all(|record| record.event.record_id() != &id("a.outcome-record")));
+    assert!(
+        fresh
+            .source_records()
+            .iter()
+            .all(|record| record.event.record_id() != &id("a.outcome-record"))
+    );
     assert!(matches!(
         old.episodes()[0].observation(),
         Observation::UnclassifiedObservedScalar { .. }
