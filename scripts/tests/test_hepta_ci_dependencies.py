@@ -780,7 +780,7 @@ class RuntimeBinaryTests(unittest.TestCase):
                 self.build_code
                 if self.build_failure_package in (None, package["name"])
                 else 0,
-                "\n".join(output) + "\n"
+                "\n".join(output) + "\n",
             )
         if command[:2] == ["just", "test"]:
             self.test_environment = kwargs["env"]
@@ -1153,7 +1153,9 @@ class RuntimeBinaryTests(unittest.TestCase):
             self.dispatch()
         self.assertFalse(any(cmd[:2] == ["cargo", "build"] for cmd in self.calls))
 
-    def test_agentd_worker_binding_replaces_unverified_override_and_rechecks_bytes(self):
+    def test_agentd_worker_binding_replaces_unverified_override_and_rechecks_bytes(
+        self,
+    ):
         plan = self.runtime.binary_plan(["codex-hepta-agentd"])
         with (
             patch.object(subprocess, "run", side_effect=self.native),
@@ -1181,7 +1183,6 @@ class RuntimeBinaryTests(unittest.TestCase):
         Path(worker["path"]).write_bytes(b"changed after build")
         with self.assertRaisesRegex(ValueError, "changed after building"):
             self.runtime.test_environment(artifacts, ["codex-hepta-agentd"], inherited)
-
 
     def test_agentd_codex_binding_replaces_unverified_override_and_rechecks_bytes(self):
         plan = self.runtime.binary_plan(["codex-hepta-agentd"])
