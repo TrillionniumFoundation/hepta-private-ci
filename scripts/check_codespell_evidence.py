@@ -1931,6 +1931,93 @@ def load_count_posterior_capsule_review(data, expected_digest):
     )
 
 
+FROZEN_JANUARY_CAPSULE_REVIEW_PATH = (
+    "scripts/codespell_frozen_january_capsule_review.json"
+)
+FROZEN_JANUARY_CAPSULE_REVIEW_DIGEST = (
+    "ad691c609605f55caef40189d85bf0dc446ce075bee8b6ac2def9d5e737bae3e"
+)
+FROZEN_JANUARY_CAPSULE_COMMIT = "c5ea6bb869e09dcfd936946ecccd9ced6b5cfd71"
+FROZEN_JANUARY_CAPSULE_TREE = "a67cb22162739e0d00e5468bada872eeaee9f9b5"
+FROZEN_JANUARY_CAPSULE_BINDINGS = {
+    "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/optimizer_pocket4_v1/RUN_FROZEN_V1.py": "b0952d62d27b5e60ac338d5381444363560b90fd",
+    "research/cell_system_review_20261231/gaussian_prior_native78_github_r0_review/PUBLIC_FULL_SOURCE_R3.json": "2b1cc30b0debb3a0104a590e91e6470ccce0b6f6",
+    "research/cell_system_review_20261231/gaussian_prior_native78_github_r0/prototype/FIXTURE_SOURCE_R0.json": "33d17feadcbfdf93a11709294c05bc6ae0fa18c4",
+    "codex-rs/hepta-neuron/fixtures/gaussian_pairwise_v1/model.bin": "ee654f4d0ab071fda1925f762a987d242ba570b2",
+    "codex-rs/hepta-neuron/fixtures/gaussian_pairwise_v1/native_seed.bin": "b29028ab0e0ec6fb7565cc638a3aa3ed2b0e2366",
+    "codex-rs/hepta-neuron/fixtures/gaussian_pairwise_v1/native_t1.bin": "97fbb6d518d28109aed5458f4aecc06fbaf3efef",
+    "codex-rs/hepta-neuron/fixtures/gaussian_pairwise_v1/native_t64.bin": "c98ae56b2c228a73589a67bbcb4fc4b5a5086a57",
+}
+FROZEN_JANUARY_CAPSULE_CONFIGURATION = {
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+}
+FROZEN_JANUARY_CAPSULE_ENTRIES_SHA256 = (
+    "afe4458fb02246290fec6919a3eac6798f98336ea3ea83fcbd45178a9522d8d3"
+)
+FROZEN_JANUARY_CAPSULE_EVIDENCE_SHA256 = (
+    "84a24eaae20ab7ccaaefa9d7dbabb087200b376b1a396e72dc2df3165fb2afa1"
+)
+
+
+def load_frozen_january_capsule_review(data, expected_digest):
+    """Bind three reports to the preserved source capsules and decoded inputs."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("frozen January capsule review changed")
+    review = json.loads(data)
+    if (
+        not isinstance(review, dict)
+        or set(review)
+        != {
+            "schema",
+            "review_state",
+            "scanner_version",
+            "source_commit",
+            "source_tree",
+            "prior_review_sha256",
+            "configuration",
+            "entries",
+            "existing_encoding_warnings",
+            "source_bindings",
+            "review_evidence",
+        }
+        or review.get("source_commit") != FROZEN_JANUARY_CAPSULE_COMMIT
+        or review.get("source_tree") != FROZEN_JANUARY_CAPSULE_TREE
+        or review.get("prior_review_sha256")
+        != {COUNT_POSTERIOR_CAPSULE_REVIEW_PATH: COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST}
+        or review.get("source_bindings") != FROZEN_JANUARY_CAPSULE_BINDINGS
+        or review.get("configuration") != FROZEN_JANUARY_CAPSULE_CONFIGURATION
+        or review.get("existing_encoding_warnings") != []
+        or hashlib.sha256(
+            json.dumps(
+                review.get("entries"),
+                ensure_ascii=True,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest()
+        != FROZEN_JANUARY_CAPSULE_ENTRIES_SHA256
+        or hashlib.sha256(
+            json.dumps(
+                review.get("review_evidence"),
+                ensure_ascii=True,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest()
+        != FROZEN_JANUARY_CAPSULE_EVIDENCE_SHA256
+    ):
+        raise ValueError("frozen January capsule proof or source changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-frozen-january-capsule-review",
+        (3, 3, 0),
+        {"encoded source payload"},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -2082,6 +2169,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), count_capsule
         )
+        january_path = root / FROZEN_JANUARY_CAPSULE_REVIEW_PATH
+        january_review = load_frozen_january_capsule_review(
+            january_path.read_bytes(), FROZEN_JANUARY_CAPSULE_REVIEW_DIGEST
+        )
+        january_blob = actual_blob(root, FROZEN_JANUARY_CAPSULE_REVIEW_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), january_review
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -2091,6 +2186,7 @@ def main():
         verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
         verify_files(root, MAIN_FIXTURE_COPY_BINDINGS)
         verify_files(root, COUNT_POSTERIOR_CAPSULE_BINDINGS)
+        verify_files(root, FROZEN_JANUARY_CAPSULE_BINDINGS)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
@@ -2194,6 +2290,8 @@ def main():
             raise ValueError("main research followup review changed during scan")
         if actual_blob(root, COUNT_POSTERIOR_CAPSULE_REVIEW_PATH) != count_capsule_blob:
             raise ValueError("count posterior capsule review changed during scan")
+        if actual_blob(root, FROZEN_JANUARY_CAPSULE_REVIEW_PATH) != january_blob:
+            raise ValueError("frozen January capsule review changed during scan")
         if actual_blob(root, HISTORICAL_EVOLUTION_PATH) != evolution_blob:
             raise ValueError("historical source evolution review changed during scan")
         load_historical_source_evolution(
@@ -2205,6 +2303,7 @@ def main():
         verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
         verify_files(root, MAIN_FIXTURE_COPY_BINDINGS)
         verify_files(root, COUNT_POSTERIOR_CAPSULE_BINDINGS)
+        verify_files(root, FROZEN_JANUARY_CAPSULE_BINDINGS)
         load_main_transport_review(
             main_transport_path.read_bytes(), CURRENT_MAIN_TRANSPORT_DIGEST
         )
@@ -2246,6 +2345,9 @@ def main():
             count_capsule_path.read_bytes(), COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST
         )
         verify_frozen_bindings(root, addendum)
+        load_frozen_january_capsule_review(
+            january_path.read_bytes(), FROZEN_JANUARY_CAPSULE_REVIEW_DIGEST
+        )
         verify_findings(findings, current_expected)
         print(
             "The original 220 diagnostics and 16 encoding warnings match their "
@@ -2300,9 +2402,14 @@ def main():
         print(
             "The separate count posterior capsule review adds exactly 63 findings "
             "in 1 unchanged encoded source file and no encoding warnings. Its six "
-            "decoded source inputs remain byte-bound. The complete current scan "
-            "matches exactly 1381 findings and 17 warnings, with every earlier "
+            "decoded source inputs remain byte-bound. The preceding reviewed union "
+            "contains exactly 1381 findings and 17 warnings, with every earlier "
             "partition and all configuration unchanged."
+        )
+        print(
+            "The frozen January capsule review adds exactly 3 reports in "
+            "3 unchanged source carriers. The full current scan matches "
+            "1384 findings and 17 warnings; all prior partitions are retained."
         )
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as error:

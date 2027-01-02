@@ -1785,7 +1785,10 @@ class ResearchContinuationReviewTests(unittest.TestCase):
         self.extra = gate.load_research_continuation_review(
             self.data, gate.CURRENT_RESEARCH_CONTINUATION_DIGEST
         )
-        read = lambda path: (self.root / path).read_bytes()
+
+        def read(path):
+            return (self.root / path).read_bytes()
+
         self.prior = gate.combine_current_reviews(
             gate.combine_current_reviews(
                 gate.load_current_review(
@@ -3171,7 +3174,9 @@ class MainSourceCustodyReviewTests(unittest.TestCase):
         return gate.load_main_custody_review(data, hashlib.sha256(data).hexdigest())
 
     def earlier(self):
-        read = lambda path: (self.root / path).read_bytes()
+        def read(path):
+            return (self.root / path).read_bytes()
+
         result = gate.load_current_review(
             read(gate.CURRENT_REVIEW_PATH), gate.CURRENT_REVIEW_DIGEST
         )
@@ -3697,6 +3702,117 @@ class CountPosteriorCapsuleReviewTests(unittest.TestCase):
         value["review_evidence"]["members"][0]["sha256"] = "0" * 64
         with self.assertRaises(ValueError):
             self.changed(value)
+
+
+class FrozenJanuaryCapsuleReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.data = (self.root / gate.FROZEN_JANUARY_CAPSULE_REVIEW_PATH).read_bytes()
+        self.review = gate.load_frozen_january_capsule_review(
+            self.data, gate.FROZEN_JANUARY_CAPSULE_REVIEW_DIGEST
+        )
+
+    def test_all_prior_findings_and_warnings_remain_exact(self):
+        prior = gate.combine_current_reviews(
+            CountPosteriorCapsuleReviewTests.earlier(self),
+            gate.load_count_posterior_capsule_review(
+                (self.root / gate.COUNT_POSTERIOR_CAPSULE_REVIEW_PATH).read_bytes(),
+                gate.COUNT_POSTERIOR_CAPSULE_REVIEW_DIGEST,
+            ),
+        )
+        before = tuple(dict(part) for part in prior)
+        combined = gate.combine_current_reviews(prior, self.review)
+        self.assertEqual(sum(prior[1].values()), 1381)
+        self.assertEqual(sum(combined[1].values()), 1384)
+        self.assertEqual(sum(combined[2].values()), 17)
+        self.assertEqual(combined[1] - prior[1], self.review[1])
+        self.assertFalse(prior[1] - combined[1])
+        self.assertEqual(tuple(dict(part) for part in prior), before)
+
+    def test_changed_proof_or_diagnostic_is_rejected_even_with_a_new_digest(self):
+        variants = []
+        for field in (
+            "source_commit",
+            "source_tree",
+            "prior_review_sha256",
+            "source_bindings",
+            "review_evidence",
+            "configuration",
+        ):
+            changed = json.loads(self.data)
+            changed[field] = {}
+            variants.append(changed)
+        for field, value in (
+            ("line", 999),
+            ("count", 2),
+            ("diagnostic_sha256", "0" * 64),
+        ):
+            changed = json.loads(self.data)
+            changed["entries"][0]["diagnostics"][0][field] = value
+            variants.append(changed)
+        changed = json.loads(self.data)
+        changed["review_evidence"]["science_executed"] = True
+        variants.append(changed)
+        for value in variants:
+            raw = json.dumps(value).encode()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.load_frozen_january_capsule_review(
+                    raw, hashlib.sha256(raw).hexdigest()
+                )
+        with self.assertRaises(ValueError):
+            gate.load_frozen_january_capsule_review(
+                self.data + b" ", gate.FROZEN_JANUARY_CAPSULE_REVIEW_DIGEST
+            )
+
+    def test_only_the_three_exact_reports_are_admitted(self):
+        entries = json.loads(self.data)["entries"]
+        findings = [
+            (entries[0]["path"], 21, "tn" + "E", "the"),
+            (entries[1]["path"], 190, "U" + "e", "Use, Due"),
+            (entries[2]["path"], 25, "U" + "e", "Use, Due"),
+        ]
+        gate.verify_findings(findings, self.review[1])
+        for changed in (
+            findings[:-1],
+            findings + findings[:1],
+            [("unknown.py", *findings[0][1:]), *findings[1:]],
+            [(findings[0][0], 22, *findings[0][2:]), *findings[1:]],
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.verify_findings(changed, self.review[1])
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(self.review, self.review)
+
+    def test_all_seven_actual_source_bindings_reject_staged_and_unstaged_drift(self):
+        bindings = gate.FROZEN_JANUARY_CAPSULE_BINDINGS
+        self.assertEqual(len(bindings), 7)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            for path in bindings:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((self.root / path).read_bytes())
+            subprocess.run(["git", "add", "--all"], cwd=root, check=True)
+            gate.verify_files(root, bindings)
+            for path in bindings:
+                target = root / path
+                original = target.read_bytes()
+                target.write_bytes(original + b" ")
+                with (
+                    self.subTest(path=path, staged=False),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_files(root, bindings)
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                with (
+                    self.subTest(path=path, staged=True),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_files(root, bindings)
+                target.write_bytes(original)
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            gate.verify_files(root, bindings)
 
 
 if __name__ == "__main__":
