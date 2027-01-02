@@ -1,0 +1,2204 @@
+{
+  "ELF_calls": 0,
+  "assertions": 99,
+  "cleanup_double_calls": 10,
+  "controls": [
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "write_attempted": 3,
+            "write_bytes_returned": 12,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": true,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": null,
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 12,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 4,
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "write_attempted": 3,
+              "write_bytes_returned": 12,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": true,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": true,
+            "terminal_and_owned_cost_complete": true
+          },
+          "complete": true,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "d50d6e62272017c77c79823ed9b825758390142a1b39ed2dd9265ff8c1121eeb",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/complete_known_negative_terminal/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "cc16c75bb79c84196878cd31abfeb3ad031722b1676a77f24188630a0f9423d8",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/complete_known_negative_terminal/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "0b69849fcca990813d3dccb1c63db956914c31c399d096a771bb592258531acf",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/complete_known_negative_terminal/artifacts/b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78.bin",
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": true
+        },
+        "raw_retention_complete": true,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": true,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": true,
+      "expected_stream_capture_complete": true,
+      "faults_observed": [],
+      "name": "complete_known_negative_terminal",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [
+            {
+              "message": "Held helper wire rejected",
+              "message_truncated": false,
+              "phase": "capture_stdout",
+              "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_io.py\", line 98, in pump\n    sink.append(raw)\n    ~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 258, in append\n    self._append(raw)\n    ~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 284, in _append\n    need(not overflow, 'WRITE_CAP')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 17, in need\n    _need(ok, code, 'Held helper wire rejected')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/errors.py\", line 19, in need\n    raise WeightError(code, message, details)\nweight_runtime.errors.WeightError: Held helper wire rejected\n",
+              "traceback_truncated": false,
+              "type": "WeightError"
+            }
+          ],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "overflows": [
+              {
+                "bytes_beyond_cap_observed": 1,
+                "observed_chunk": {
+                  "bytes": 3,
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                },
+                "path": "helper.stdout.raw"
+              }
+            ],
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "sink_append_failed": 1,
+            "write_attempted": 3,
+            "write_bytes_returned": 11,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": false,
+              "bytes": 2,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": {
+          "code": "WRITE_CAP",
+          "message": "Held helper wire rejected",
+          "message_truncated": false,
+          "phase": "synthetic_raw_retention_control",
+          "type": "WeightError"
+        },
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 11,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [
+              {
+                "message": "Held helper wire rejected",
+                "message_truncated": false,
+                "phase": "capture_stdout",
+                "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_io.py\", line 98, in pump\n    sink.append(raw)\n    ~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 258, in append\n    self._append(raw)\n    ~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 284, in _append\n    need(not overflow, 'WRITE_CAP')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 17, in need\n    _need(ok, code, 'Held helper wire rejected')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/errors.py\", line 19, in need\n    raise WeightError(code, message, details)\nweight_runtime.errors.WeightError: Held helper wire rejected\n",
+                "traceback_truncated": false,
+                "type": "WeightError"
+              }
+            ],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 4,
+              "overflows": [
+                {
+                  "bytes_beyond_cap_observed": 1,
+                  "observed_chunk": {
+                    "bytes": 3,
+                    "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                  },
+                  "path": "helper.stdout.raw"
+                }
+              ],
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "sink_append_failed": 1,
+              "write_attempted": 3,
+              "write_bytes_returned": 11,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": true,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": false,
+                "bytes": 2,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": true
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "2203788593aa40d84f5a7145ae5da84329a1f97644093a7f50704dd47dc2328b",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdout_overflow/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "46836d18d92f1a87a5b31cee73c415fc9dd79b19171f94264312c50b5555aad8",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdout_overflow/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 2,
+              "chunks": [
+                {
+                  "artifact_id": "4b283c65ff356fcec8289d76609c6c53f7eecf5d5a1d89236cd75097256a1d36",
+                  "byte_length": 2,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 2,
+                      "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdout_overflow/artifacts/38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153.bin",
+                  "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [
+        {
+          "code": "WRITE_CAP",
+          "errno": null,
+          "stage": "stdout_pump"
+        }
+      ],
+      "name": "stdout_overflow",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [
+            {
+              "message": "[Errno 5] injected stdout partial write",
+              "message_truncated": false,
+              "phase": "capture_stdout",
+              "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_io.py\", line 98, in pump\n    sink.append(raw)\n    ~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 258, in append\n    self._append(raw)\n    ~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 276, in _append\n    n = os.write(self.fd, raw[offset:])\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/controls/check_raw_retention_v2.py\", line 163, in output_partial_write\n    raise OSError(errno.EIO,\"injected stdout partial write\")\nOSError: [Errno 5] injected stdout partial write\n",
+              "traceback_truncated": false,
+              "type": "OSError"
+            }
+          ],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "sink_append_failed": 1,
+            "write_attempted": 4,
+            "write_bytes_returned": 10,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": false,
+              "bytes": 1,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": {
+          "code": null,
+          "message": "[Errno 5] injected stdout partial write",
+          "message_truncated": false,
+          "phase": "synthetic_raw_retention_control",
+          "type": "OSError"
+        },
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 10,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [
+              {
+                "message": "[Errno 5] injected stdout partial write",
+                "message_truncated": false,
+                "phase": "capture_stdout",
+                "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_io.py\", line 98, in pump\n    sink.append(raw)\n    ~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 258, in append\n    self._append(raw)\n    ~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py\", line 276, in _append\n    n = os.write(self.fd, raw[offset:])\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/controls/check_raw_retention_v2.py\", line 163, in output_partial_write\n    raise OSError(errno.EIO,\"injected stdout partial write\")\nOSError: [Errno 5] injected stdout partial write\n",
+                "traceback_truncated": false,
+                "type": "OSError"
+              }
+            ],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 4,
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "sink_append_failed": 1,
+              "write_attempted": 4,
+              "write_bytes_returned": 10,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": true,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": false,
+                "bytes": 1,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": true
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "75633778f5e439eea436a4516cf521f35d84a56702c49b98086b1306665a587a",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdout_partial_write_error/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "5f1d9d7a182b1fd54dd8839622c60bc4ddbd97a0ade2c6a6ec87fac0d115cd6a",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdout_partial_write_error/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 1,
+              "chunks": [
+                {
+                  "artifact_id": "05d30683c2e93d69bfc688d7919e3d391ab4193db4b6f128cb2b29f9308d31e2",
+                  "byte_length": 1,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 1,
+                      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdout_partial_write_error/artifacts/559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd.bin",
+                  "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [
+        {
+          "code": null,
+          "errno": 5,
+          "stage": "stdout_pump"
+        }
+      ],
+      "name": "stdout_partial_write_error",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "sink_append_failed": 1,
+            "write_attempted": 4,
+            "write_bytes_returned": 7,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": false,
+              "bytes": 1,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": {
+          "code": null,
+          "message": "[Errno 5] injected stdin partial write",
+          "message_truncated": false,
+          "phase": "synthetic_raw_retention_control",
+          "type": "OSError"
+        },
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 7,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 4,
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "sink_append_failed": 1,
+              "write_attempted": 4,
+              "write_bytes_returned": 7,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": false,
+                "bytes": 1,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": true
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "4792d70096dc7f1c374c9486aab81ef519e0a28baeb46f9fc738ae1c5b4adae2",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdin_partial_write_error/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 1,
+              "chunks": [
+                {
+                  "artifact_id": "9e629c8687da2e954e321cc83a41562bd680b43fcd9ac5d9ff9d7d0fc571e9ec",
+                  "byte_length": 1,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 1,
+                      "sha256": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdin_partial_write_error/artifacts/de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7.bin",
+                  "sha256": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7"
+            },
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "f66a6af19abba538c796887d5cf930bc8e35a6e584b92757df66da59aa991ba7",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdin_partial_write_error/artifacts/b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78.bin",
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [
+        {
+          "errno": 5,
+          "stage": "stdin_append"
+        }
+      ],
+      "name": "stdin_partial_write_error",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 3,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "sink_fsync_failed": 1,
+            "write_attempted": 3,
+            "write_bytes_returned": 12,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": false,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": {
+          "code": null,
+          "message": "[Errno 5] injected stdin fsync failure",
+          "message_truncated": false,
+          "phase": "synthetic_raw_retention_control",
+          "type": "OSError"
+        },
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 12,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 3,
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "sink_fsync_failed": 1,
+              "write_attempted": 3,
+              "write_bytes_returned": 12,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": false,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": true
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "64627dac11d759461ab0bf3572b367977157818ba7d30014c596368a889a8844",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdin_fsync_error_sticky/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "88932698f83e8d712ac4c81f2372dfa343bd5624ca8cc2b2ace03a19ba1bc848",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdin_fsync_error_sticky/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "8e5e62d1944912ee366d03638245bf41fb858a62a7462994ac46e80c7b8277e9",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/stdin_fsync_error_sticky/artifacts/b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78.bin",
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [
+        {
+          "errno": 5,
+          "stage": "stdin_sync"
+        }
+      ],
+      "name": "stdin_fsync_error_sticky",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "write_attempted": 3,
+            "write_bytes_returned": 12,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [
+            {
+              "type": "InjectedCleanupError"
+            }
+          ],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": false
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": null,
+        "process": {
+          "cleanup_errors": [
+            {
+              "type": "InjectedCleanupError"
+            }
+          ],
+          "complete_owned_cost_available": false,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 12,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 4,
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "write_attempted": 3,
+              "write_bytes_returned": 12,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [
+              {
+                "type": "InjectedCleanupError"
+              }
+            ],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": true,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": false
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "ccc783038c6a626d85956b39dbd48b00ea2f1d9d2f4a5ab8a545b12a9acb79fc",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/cleanup_reported_error/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "2e448416e481149e440961c1dfab1cc3670270714b44c7df592b4d1c921f6adc",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/cleanup_reported_error/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "0224f7d4fc83de194a74934fc5f90e1d499a09134e899396159bc15f36f6621b",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/cleanup_reported_error/artifacts/b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78.bin",
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [],
+      "name": "cleanup_reported_error",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [
+            {
+              "code": null,
+              "message": "[Errno 5] injected cleanup failure",
+              "message_truncated": false,
+              "phase": "abort_owned_cleanup",
+              "type": "OSError"
+            }
+          ],
+          "capture_errors": [],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "write_attempted": 3,
+            "write_bytes_returned": 12,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [
+            {
+              "type": "InjectedCleanupError"
+            }
+          ],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": false
+        },
+        "cleanup_errors": [
+          {
+            "code": null,
+            "message": "[Errno 5] injected cleanup failure",
+            "message_truncated": false,
+            "phase": "abort_owned_cleanup",
+            "type": "OSError"
+          }
+        ],
+        "observed_file_inventory_complete": true,
+        "primary_error": null,
+        "process": {
+          "cleanup_errors": [
+            {
+              "type": "InjectedCleanupError"
+            }
+          ],
+          "complete_owned_cost_available": false,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 12,
+          "capture": {
+            "abort_cleanup_errors": [
+              {
+                "code": null,
+                "message": "[Errno 5] injected cleanup failure",
+                "message_truncated": false,
+                "phase": "abort_owned_cleanup",
+                "type": "OSError"
+              }
+            ],
+            "capture_errors": [],
+            "capture_finished": true,
+            "io_cutoff": {
+              "file_fsync_attempted": 4,
+              "file_fsync_returned": 4,
+              "pipe_read_attempted": 4,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 4,
+              "write_attempted": 3,
+              "write_bytes_returned": 12,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [
+              "stderr",
+              "stdout"
+            ],
+            "owned_cleanup_errors": [
+              {
+                "type": "InjectedCleanupError"
+              }
+            ],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": true,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": false
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "0a33e5232b97f70b03382e1400f2724ee0e4f81b9f0aae2489ad8b6730878477",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/cleanup_raised_error/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "bc0c01bdf8362a974a8b502752573cbe4ebbb90cb3071b3c39be5583c2c853cc",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/cleanup_raised_error/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "f41b729542d1bcbafb85f773f7bae320b9f61951db6dfb166eec8e5e7095ad06",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/cleanup_raised_error/artifacts/b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78.bin",
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [],
+      "name": "cleanup_raised_error",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [
+            {
+              "code": "PIPE_EOF_NOT_OBSERVED",
+              "message": "Held helper wire rejected",
+              "message_truncated": false,
+              "phase": "abort_cleanup",
+              "type": "WeightError"
+            }
+          ],
+          "capture_errors": [],
+          "capture_finished": false,
+          "io_cutoff": {
+            "file_fsync_attempted": 1,
+            "file_fsync_returned": 1,
+            "pipe_read_attempted": 2,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 2,
+            "write_attempted": 3,
+            "write_bytes_returned": 12,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [
+          {
+            "code": "PIPE_EOF_NOT_OBSERVED",
+            "message": "Held helper wire rejected",
+            "message_truncated": false,
+            "phase": "abort_cleanup",
+            "type": "WeightError"
+          }
+        ],
+        "observed_file_inventory_complete": true,
+        "primary_error": null,
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 12,
+          "capture": {
+            "abort_cleanup_errors": [
+              {
+                "code": "PIPE_EOF_NOT_OBSERVED",
+                "message": "Held helper wire rejected",
+                "message_truncated": false,
+                "phase": "abort_cleanup",
+                "type": "WeightError"
+              }
+            ],
+            "capture_errors": [],
+            "capture_finished": false,
+            "io_cutoff": {
+              "file_fsync_attempted": 1,
+              "file_fsync_returned": 1,
+              "pipe_read_attempted": 2,
+              "pipe_read_bytes_returned": 6,
+              "pipe_read_returned": 2,
+              "write_attempted": 3,
+              "write_bytes_returned": 12,
+              "write_open_attempted": 3,
+              "write_open_returned": 3,
+              "write_returned": 3
+            },
+            "no_helper_started": false,
+            "output_eof_observed": [],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": true,
+            "read_counts": {
+              "stderr": 3,
+              "stdout": 3
+            },
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {
+              "stderr": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stderr.raw",
+                "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+              },
+              "stdin": {
+                "all_observed_bytes_retained": true,
+                "bytes": 6,
+                "fd_closed": true,
+                "file": "helper.stdin.raw",
+                "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+              },
+              "stdout": {
+                "all_observed_bytes_retained": true,
+                "bytes": 3,
+                "fd_closed": true,
+                "file": "helper.stdout.raw",
+                "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+              }
+            },
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": true
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "91b49d8002fc2cac20b4c1a2afae3bb13fd51c60d4793ad0429bac70585ab2e0",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stderr.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/output_eof_missing/artifacts/d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f.bin",
+                  "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+                }
+              ],
+              "path": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            {
+              "bytes": 6,
+              "chunks": [
+                {
+                  "artifact_id": "c1f0b5d4db642bf0428f2adc0805fb34ce36fd62b050fdf94a65855e6373ea02",
+                  "byte_length": 6,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 6,
+                      "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdin.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/output_eof_missing/artifacts/282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922.bin",
+                  "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+                }
+              ],
+              "path": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            {
+              "bytes": 3,
+              "chunks": [
+                {
+                  "artifact_id": "88157a35df489fb9a9932ef67c3e6d738b0878008c511a7242a14878e178019b",
+                  "byte_length": 3,
+                  "kind": "held-native-original-byte-chunk",
+                  "metadata": {
+                    "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+                    "file": {
+                      "bytes": 3,
+                      "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                    },
+                    "generation": "2",
+                    "offset": 0,
+                    "relative_path": "helper.stdout.raw"
+                  },
+                  "path": "/home/runner/work/_temp/pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/output_eof_missing/artifacts/b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78.bin",
+                  "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+                }
+              ],
+              "path": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          ],
+          "live_process_may_append": false,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [],
+      "injection": "Only this control passes an expired capture deadline; production budget unchanged",
+      "name": "output_eof_missing",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [],
+          "capture_finished": false,
+          "io_cutoff": {},
+          "no_helper_started": false,
+          "output_eof_observed": [],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": false,
+          "read_counts": {},
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {},
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": false,
+          "terminal_and_owned_cost_complete": false
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": true,
+        "primary_error": null,
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": false,
+          "handle_returned": false,
+          "owned_tree_empty": true,
+          "primary_exit_code": null,
+          "primary_terminal_received": false,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": true,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw": {
+          "bytes": 0,
+          "capture": {
+            "abort_cleanup_errors": [],
+            "capture_errors": [],
+            "capture_finished": false,
+            "io_cutoff": {},
+            "no_helper_started": false,
+            "output_eof_observed": [],
+            "owned_cleanup_errors": [],
+            "pipe_owner_created": false,
+            "read_counts": {},
+            "schema": "hepta.weight.held-stream-capture-evidence.v2",
+            "sinks": {},
+            "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+            "stream_capture_complete": false,
+            "terminal_and_owned_cost_complete": false
+          },
+          "complete": false,
+          "cutoff": "Before final generation seal/abort record; that record is a separate artifact",
+          "files": [],
+          "live_process_may_append": true,
+          "observed_file_inventory_complete": true,
+          "schema": "hepta.weight.held-raw-custody.v2",
+          "stream_capture_complete": false
+        },
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": false,
+        "terminal_unknown": true,
+        "termination_confirmed": false
+      },
+      "expected_file_inventory_complete": true,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": false,
+      "faults_observed": [],
+      "name": "no_handle_unknown",
+      "pass": true,
+      "synthetic_process_identity": true
+    },
+    {
+      "abort_result": {
+        "accepted_queries": 0,
+        "binding_id": "3333333333333333333333333333333333333333333333333333333333333333",
+        "capture": {
+          "abort_cleanup_errors": [],
+          "capture_errors": [],
+          "capture_finished": true,
+          "io_cutoff": {
+            "file_fsync_attempted": 4,
+            "file_fsync_returned": 4,
+            "pipe_read_attempted": 4,
+            "pipe_read_bytes_returned": 6,
+            "pipe_read_returned": 4,
+            "write_attempted": 3,
+            "write_bytes_returned": 12,
+            "write_open_attempted": 3,
+            "write_open_returned": 3,
+            "write_returned": 3
+          },
+          "no_helper_started": false,
+          "output_eof_observed": [
+            "stderr",
+            "stdout"
+          ],
+          "owned_cleanup_errors": [],
+          "pipe_owner_created": true,
+          "read_counts": {
+            "stderr": 3,
+            "stdout": 3
+          },
+          "schema": "hepta.weight.held-stream-capture-evidence.v2",
+          "sinks": {
+            "stderr": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stderr.raw",
+              "sha256": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f"
+            },
+            "stdin": {
+              "all_observed_bytes_retained": true,
+              "bytes": 6,
+              "fd_closed": true,
+              "file": "helper.stdin.raw",
+              "sha256": "282bcbc3f0a34a8a4ac6f00c276fcf66cf3757a3332e83d92208e5079af46922"
+            },
+            "stdout": {
+              "all_observed_bytes_retained": true,
+              "bytes": 3,
+              "fd_closed": true,
+              "file": "helper.stdout.raw",
+              "sha256": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78"
+            }
+          },
+          "stdin_scope": "Durable prepared intentions; pipe-write counters separately record delivered bytes",
+          "stream_capture_complete": true,
+          "terminal_and_owned_cost_complete": true
+        },
+        "cleanup_errors": [],
+        "observed_file_inventory_complete": false,
+        "primary_error": null,
+        "process": {
+          "cleanup_errors": [],
+          "complete_owned_cost_available": true,
+          "handle_returned": true,
+          "owned_tree_empty": true,
+          "primary_exit_code": 1,
+          "primary_terminal_received": true,
+          "start_attempted": true,
+          "synthetic_terminal_record": true,
+          "terminal_unknown": false,
+          "wait4": []
+        },
+        "provisional_queries": 0,
+        "raw_retention_complete": false,
+        "reason": "synthetic_raw_retention_control",
+        "retention_error": {
+          "code": "HELD_RAW_FILE",
+          "message": "Raw custody entry is not an owned regular file",
+          "message_truncated": false,
+          "phase": "abort_raw_retention",
+          "type": "WeightError"
+        },
+        "retry_allowed": false,
+        "schema": "hepta.weight.held-generation-abort.v2",
+        "stream_capture_complete": true,
+        "terminal_unknown": false,
+        "termination_confirmed": true
+      },
+      "expected_file_inventory_complete": false,
+      "expected_raw_complete": false,
+      "expected_stream_capture_complete": true,
+      "faults_observed": [],
+      "name": "raw_inventory_refusal",
+      "pass": true,
+      "synthetic_process_identity": true
+    }
+  ],
+  "errors": [],
+  "geometry_queries": 0,
+  "helper_calls": 0,
+  "model_calls": 0,
+  "original_24_controls_executed_here": false,
+  "passed": 10,
+  "planned": 10,
+  "process_launches": 0,
+  "schema": "pft.held-raw-retention-controls.v2",
+  "scope": "Actual files, Sink, PipeOwner capture, abort and ArtifactStore; synthetic terminal records",
+  "status": "raw_retention_controls_passed",
+  "wait4_observations": 0
+}

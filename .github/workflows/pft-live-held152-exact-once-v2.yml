@@ -1,0 +1,105 @@
+name: PFT live held152 exact environment once V2
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/MODEL_ACTIONS_ADMISSION_V2.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-runtime-held-live152-actions-v2
+  cancel-in-progress: false
+jobs:
+  held152_once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+      PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+      PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+    steps:
+      - name: Sparse checkout new held152 and unchanged exact supplier closure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_acceptance_v2/
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/
+            /research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/source/
+            /research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1/vendor/Hepta/
+          sparse-checkout-cone-mode: false
+      - name: Set up fixed official CPython 3.13.18
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Supply exact environment then run one owned live held152 acceptance
+        id: model
+        timeout-minutes: 32
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          umask 077
+          case "$GITHUB_RUN_ID" in ''|*[!0-9]*) exit 2;; esac
+          logdir="$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID"
+          mkdir -m 700 -- "$logdir"
+          set +e
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_live152_once.py" \
+            --admission "$PACKAGE/MODEL_ACTIONS_ADMISSION_V2.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+            > "$logdir/entry.stdout" 2> "$logdir/entry.stderr"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$logdir/entry.exit"
+          cat -- "$logdir/entry.stdout"
+          cat -- "$logdir/entry.stderr" >&2
+          exit "$rc"
+      - name: Seal known-terminal byte custody without importing model or supplier
+        id: seal
+        if: ${{ always() && steps.python.outcome == 'success' }}
+        timeout-minutes: 2
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          umask 077
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/seal_live152_delivery.py" \
+            --out "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-$GITHUB_RUN_ID" \
+            --launcher "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID"
+      - name: Retain complete known-terminal scientific archive and source evidence
+        if: ${{ always() && steps.seal.outputs.upload_artifacts == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 3
+        with:
+          name: pft971240-live-held152-v2-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-held-live152-actions-v2-${{ github.run_id }}/artifacts/
+            ${{ runner.temp }}/pft971240-runtime-held-live152-actions-v2-${{ github.run_id }}/delivery/
+          retention-days: 30
+          compression-level: 0
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Retain shell exit and all available early-failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-live-held152-launcher-v2-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-held-live152-actions-v2-launcher-${{ github.run_id }}/
+            ${{ runner.temp }}/pft971240-runtime-held-live152-actions-v2-${{ github.run_id }}/delivery/
+          retention-days: 30
+          compression-level: 0
+          include-hidden-files: true
+          if-no-files-found: warn

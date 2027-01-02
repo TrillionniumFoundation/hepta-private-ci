@@ -1,0 +1,20 @@
+{
+  "schema": "pft.exact-original-zip-gzip-base64.v1",
+  "encoding": "base64(gzip(original ZIP)), trailing LF",
+  "encoded_file": "ORIGINAL_ZIP.gzip.base64.txt",
+  "encoded": {
+    "bytes": 103277,
+    "sha256": "f986d6960823291a5b6c9b4f7faef27374f1d69580ecf79c40b17de59959ba0a"
+  },
+  "gzip": {
+    "bytes": 77456,
+    "sha256": "5669d87348804908df7e3bdb0b5a0fe857a88515b810fd7679dd77e7ce04b1a7"
+  },
+  "decoded_file": "PFT_Held34_Controls_53221554900_Original.zip",
+  "decoded": {
+    "bytes": 691423,
+    "sha256": "5898974f115611d5b026a0f3c38efa2b584bf9c2dec81173e8c489433e7093b8"
+  },
+  "restoration": "base64.b64decode text, gzip.decompress; require decoded bytes and SHA256 before opening original ZIP.",
+  "no_scientific_recomputation": true
+}

@@ -26,7 +26,7 @@ R2唯一实机执行完成88个已保存请求、176份退出后快照和单help
 
 R1首query发送前的SEND_DEADLINE失败保留。R2将一秒通信窗放在持久准备之后，准备/验证仍受115秒全程预算；新局部时长不是旧端到端窗口的同指标。14组字面控制、7个AST及全文回读先通过，随后唯一实机成功。
 
-外部Runtime generation lease与adoption仍未实现，R2输入仍为已保存query。新[held generation研究接口源码](../runtime_weight_held_generation_v1/README_ZH.md)已基于固定hepta-runtime main准备：真实Session/Dispatcher、单helper逐条hidden、完整输出、provisional回复、最后seal.done确认持久化后提交。61件V1源码/基线/协议已保全。原控制launch在解释器文件身份检查处失败，尚未启动owner或控制；独立诊断已取得官方Python文件0777的具体观察。V2另修abort的流捕获完整性声明，保留原24控制并另加10项，合34项，目前34控制及真实152/2032接线尚未执行。[诊断原件与具体范围](../runtime_weight_held24_runtime_stat_actual_v1/ACTUAL_RESULT_ZH.md)，[V2源码与协议](../runtime_weight_held_generation_v2/README_V2_ZH.md)。该候选使用显式新provider，不改旧布尔HIA协议；旧profiles的done.counts增加provider_budget:null，旧journal不宣称逐字节不变。
+外部Runtime generation lease与adoption仍未实现，R2输入仍为已保存query。新[held generation研究接口源码](../runtime_weight_held_generation_v1/README_ZH.md)已基于固定hepta-runtime main准备：真实Session/Dispatcher、单helper逐条hidden、完整输出、provisional回复、最后seal.done确认持久化后提交。61件V1源码/基线/协议已保全。原控制launch在解释器文件身份检查处失败，尚未启动owner或控制；独立诊断已取得官方Python文件0777的具体观察。V2另修abort的流捕获完整性声明，保留原24控制并另加10项，合34项。新Actions运行53221554900已完成34项控制、已知exit0与完整原件，独立保存字节审阅5390项通过；[实际结果与可重建原件](../runtime_weight_held34_actual_v2/ACTUAL_RESULT_ZH.md)。真实live152/2032/88接线源码和独立审阅已完成，新的实际模型执行仍待单独验收。[诊断原件与具体范围](../runtime_weight_held24_runtime_stat_actual_v1/ACTUAL_RESULT_ZH.md)，[V2源码与协议](../runtime_weight_held_generation_v2/README_V2_ZH.md)。该候选使用显式新provider，不改旧布尔HIA协议；旧profiles的done.counts增加provider_budget:null，旧journal不宣称逐字节不变。
 
 ## 已完成：同一运行时的逐条与批量原生路由对照
 
@@ -75,7 +75,7 @@ Actions V1 在 HIA 安装 roster 对资源文件的检查处失败，0 模型/EL
 | 存储后的真实模型编辑 | Native176当前12Cell完整词表与递归效果通过 | 原生算术图的全域形式证明；历史逐位漂移保持失败 |
 | HIA可用性 | indexed13、Variable24、Indexed152联合运行和已保存88查询的逐条/批量原生对照通过 | 生产调用、全输入机器语义、多平台资格及真实body接入后的端到端成本比较 |
 | 完整F32输出持久保存 | F32 raw sidecar V2原锁offline构建、12父控制和4个受控SIGKILL恢复通过 | 真正checkpoint/lease/驻留tensor生产闭环、断电情形 |
-| Runtime接口 | 原接口控制及Indexed152实际模型后端、持久Session与76参数恢复通过；新held接线源码已固定 | 新held V2的34故障控制与真实152/2032接线、外部checkpoint/lease、崩溃恢复与多运营商闭环 |
+| Runtime接口 | 原接口控制及Indexed152实际模型后端、持久Session与76参数恢复通过；新held接线源码已固定 | 34控制已通过；真实held152/2032/88接线、外部checkpoint/lease、崩溃恢复与多运营商闭环 |
 | 去中心化权重编辑 | 本地四分块精确合并通过；四台同一用户主机的保存分布精确归约已核验 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
 | 高效训练与净效用 | 已有具体构造/执行成本，私有NDU逐代完整Actor验收及正负结果 | 匹配任务强基线、净效用转正、独立轨迹与跨来源收益 |
 

@@ -1,0 +1,214 @@
+{
+  "schema": "pft.held152-actions-deployment-and-cost.v2",
+  "status": "SOURCE_ONLY_NEW_EXECUTION_NOT_AUTHORIZED",
+  "namespace": "pft971240-runtime-held-live152-actions-v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/pft-joint-transport-20261229-9712",
+  "model_package": {
+    "tree": "8764c1c6b748db9acf5ae4b4cf030e42166b4873",
+    "files": 17,
+    "unchanged": true,
+    "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_acceptance_v2",
+    "owner_freeze": {
+      "bytes": 959,
+      "sha256": "ef75b3cb5322592a181eb0702d2b4509b654f01a2e2e5ddc44365d1bfc8c278f"
+    }
+  },
+  "held_candidate": {
+    "commit": "6e491f9dcb875b516266c7b34b1031f8d5779074",
+    "tree": "9340ab648072ba3ca6b62beec6cc4e12ec3a3c62",
+    "unchanged": true,
+    "freeze": {
+      "bytes": 8687,
+      "sha256": "2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f"
+    },
+    "worker_package_sha256": "49075b81aaa54ed74591090d212dfc4369c3996f5021f236e8117fd93f6cf185"
+  },
+  "actions": {
+    "checkout": "11d5960a326750d5838078e36cf38b85af677262",
+    "setup_python": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+    "python_mirror_commit": "955bee08215d4a64ebeed41119915bb55c1af231",
+    "upload": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "permissions": {
+      "contents": "read"
+    },
+    "run_attempt": 1,
+    "schedule": false,
+    "workflow_dispatch": false,
+    "job_minutes": 45
+  },
+  "runtime": {
+    "os": "ubuntu-24.04",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "base_executable": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13",
+    "base_bytes": 17752,
+    "base_sha256": "5d782b88e6d48cc376d3e4b890539876ccaf7235acb1a265b7880ba471432cba",
+    "leaf_normalization": "Only exact same-euid regular nlink1 pinned executable: 0777 -> 0755 or already0755. No directories or science files chmod. Full stat/hash before and after.",
+    "parent_directory_attested": false,
+    "managed_runner_trust_required": true,
+    "strict_workspace_and_RUNNER_TEMP_guard": true,
+    "copied_venv_required": true,
+    "proc_subreaper_pidfd_guard_unchanged": true
+  },
+  "total": {
+    "parent_alarm_seconds": 1800,
+    "hard_second_alarm_after_seconds": 5,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "parent_cpu_soft": 240,
+    "parent_cpu_hard": 900,
+    "parent_AS_bytes": 8589934592,
+    "parent_FSIZE_bytes": 1073741824,
+    "minimum_free_disk_bytes": 6442450944,
+    "free_disk_is_reservation": false,
+    "workdir_byte_gate": 4294967296,
+    "disk_poll_seconds": 1,
+    "workdir_gate_is_kernel_quota": false
+  },
+  "phases": [
+    {
+      "name": "A",
+      "max_wall_seconds": 600,
+      "CPU": [
+        60,
+        90
+      ],
+      "AS": 536870912,
+      "FSIZE": 209715200,
+      "downloads": 44,
+      "total_declared_bytes": 306218450
+    },
+    {
+      "name": "B",
+      "max_wall_seconds": 60,
+      "CPU": [
+        30,
+        45
+      ],
+      "AS": 536870912,
+      "FSIZE": 1073741824,
+      "downloads": 0
+    },
+    {
+      "name": "venv",
+      "shared_install_wall_seconds": 180,
+      "CPU": [
+        120,
+        150
+      ],
+      "AS": 2147483648,
+      "FSIZE": 1073741824
+    },
+    {
+      "name": "install",
+      "shared_install_wall_seconds": 180,
+      "CPU": [
+        120,
+        150
+      ],
+      "AS": 2147483648,
+      "FSIZE": 1073741824
+    },
+    {
+      "name": "pip_check",
+      "shared_install_wall_seconds": 180,
+      "CPU": [
+        120,
+        150
+      ],
+      "AS": 2147483648,
+      "FSIZE": 1073741824
+    },
+    {
+      "name": "installed",
+      "shared_install_wall_seconds": 180,
+      "CPU": [
+        120,
+        150
+      ],
+      "AS": 2147483648,
+      "FSIZE": 1073741824
+    },
+    {
+      "name": "held_model",
+      "max_observation_wall_seconds": 710,
+      "CPU": [
+        600,
+        650
+      ],
+      "AS": 8589934592,
+      "FSIZE": 167772160,
+      "poll_cap": 15000
+    }
+  ],
+  "model_owner": {
+    "wall_seconds": 700,
+    "cleanup_seconds": 5,
+    "owner_cpu_soft": 30,
+    "owner_cpu_hard": 40,
+    "worker_cpu_soft": 500,
+    "worker_cpu_hard": 550,
+    "owner_as_bytes": 536870912,
+    "worker_as_bytes": 8589934592,
+    "file_bytes": 16777216,
+    "output_bytes": 167772160,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 2097152,
+    "result_bytes": 2097152,
+    "owner_result_bytes": 2097152,
+    "max_output_files": 8192,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "model_probes": 152,
+    "token_positions": 2032,
+    "field_queries": 88,
+    "parent_counterfactuals": 64,
+    "RPC_operations": 155
+  },
+  "model_wall_relation": "Owner700 plus shared cleanup5 is nested inside parent710 observation and total1800 alarm. Blocking durability operations remain charged; reaching a global stop never implies accepted result.",
+  "output": {
+    "artifact_total_bytes": 167772160,
+    "model_archive_cap_bytes": 160432128,
+    "model_archive_manifest_cap_bytes": 2097152,
+    "actions_receipt_bytes": 524288,
+    "model_owner_stdout_bytes": 2097152,
+    "model_owner_stderr_bytes": 1048576,
+    "supplier_log_total_cap_bytes": 4194304,
+    "sealer_max_CPU": [
+      20,
+      25
+    ],
+    "sealer_AS_bytes": 536870912,
+    "sealer_result_bytes": 65536,
+    "launcher_scan_bytes": 8388608,
+    "launcher_files": 3,
+    "duplicate_seal_reserve_bytes": 131072,
+    "retention_days": 30,
+    "compression_level": 0,
+    "include_hidden_files": true
+  },
+  "costs": {
+    "seven_phase_wait4_are_disjoint": true,
+    "model_phase_contains_model_owner_worker_and_helper": true,
+    "do_not_add_nested_wait4_CPU": true,
+    "setup_python_action_CPU_RSS_and_download_cost": null,
+    "query_CPU_RSS": null,
+    "owner_prefix_exclusions": "Imports, final encoding/write and external setup-python are excluded from that particular prefix metric; outer phase wait4 has a different whole-child scope.",
+    "HIA_Q16": "Native routing executes actual Q16 decoding and quantization. Candidate construction and new candidate storage RNE remain zero."
+  },
+  "normal_provider_scope": {
+    "HeptaRuntime": "No new readiness/authentication calls here. Previously observed task-ownership refusal and missing exact-runtime admission do not prove every host/provider unavailable.",
+    "Colab": "Prior request rejected before scientific dispatch because selected runtime was not task-owned. No retry; no global-unavailability claim.",
+    "Kaggle": "Prior normal readiness/evaluate recorded 401/not-ready and retained remote_effect_unknown. No authentication replay, account/profile mutation or new task here.",
+    "Actions": "Fresh push-only namespace and Root admission; previous Actions admissions unchanged. Not represented as the previous Colab/Kaggle environment."
+  },
+  "execution": {
+    "new_model": false,
+    "new_controls": false,
+    "new_H": false,
+    "new_native": false,
+    "ref_updates": false,
+    "old_UNKNOWN_replayed": false
+  }
+}

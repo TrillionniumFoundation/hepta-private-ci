@@ -1,0 +1,92 @@
+{
+  "schema": "pft.held152-source-provenance.v2",
+  "status": "SOURCE_ONLY",
+  "new_sources": [
+    {
+      "path": "source/acceptance_common.py",
+      "bytes": 6449,
+      "sha256": "bd9a2c8184394bd408d449aedb3f6ebfe49c25fda6e2cf8376663d141abb1543"
+    },
+    {
+      "path": "source/owned_children.py",
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"
+    },
+    {
+      "path": "source/run_held_fixture152.py",
+      "bytes": 20446,
+      "sha256": "db3f353dc8d6163544eadcfe52aaecb1fa099ac0d32fc481a8f1d3aa2ba5d4ff"
+    },
+    {
+      "path": "source/model_owner_once.py",
+      "bytes": 29263,
+      "sha256": "fd8410d02d7e81b7fa05b9586c47b23503dc3af4b382c03f19efb5b9bd4c14c1"
+    },
+    {
+      "path": "source/FIXTURES_V1.json",
+      "bytes": 42643,
+      "sha256": "35e297322206ee9d06a7d71463650114695c4eeb77694de2cfeef7ea2ba7c274"
+    }
+  ],
+  "reuse": {
+    "common": {
+      "blob": "c3ea3e42f4854b7b1902dc889da73e6943c64345",
+      "byte_identical": true
+    },
+    "owned": {
+      "blob": "2cde49422c1768e83831891ead2dd4c1b86a07a9",
+      "byte_identical": true
+    },
+    "fixture": {
+      "blob": "564e0df9684c3a012769bb3cddbc2bab43ea536a",
+      "byte_identical": true
+    }
+  },
+  "prior_control_owner": {
+    "blob": "0bbd60cc530e7ecf2a1a1dee142323a0a571dda2",
+    "bytes": 17090,
+    "sha256": "fc82e2e71ce254c141663135199cb9d9c52356dd595524043d483b23dbbc109c",
+    "unchanged_original": true,
+    "diff_semantics": "Comparison of reused owning scaffold to the new model-owner file; do not apply the new file over control_owner_once.py."
+  },
+  "held_candidate": {
+    "tree": "9340ab648072ba3ca6b62beec6cc4e12ec3a3c62",
+    "public_commit": "6e491f9dcb875b516266c7b34b1031f8d5779074",
+    "candidate_files": 38,
+    "total_files": 50,
+    "freeze": {
+      "blob": "7dbb78b1ed933caf0cbd007af53e102ce9cb39a3",
+      "bytes": 8687,
+      "sha256": "2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f"
+    },
+    "worker_package_sha256": "49075b81aaa54ed74591090d212dfc4369c3996f5021f236e8117fd93f6cf185",
+    "modified_in_this_package": 0
+  },
+  "preview": {
+    "tree": "527d790c93b08cf3cd6d71a0c0c83cb55c81bc31",
+    "files": 6,
+    "full_text_readbacks": 6,
+    "owner_blob": "a941b7a9e1d0b4419d9d66253ba4d385f9b29156",
+    "owner_bytes": 29095,
+    "owner_sha256": "3339d5e674f4648f1ef1f83ed52fdfdf494dcd40cc077016e39e31d11c0c5fe5",
+    "final_owner_delta": "One hunk samples live directory at most once per second; wait/stream polling remains50ms and final complete hash/cap checks remain unchanged.",
+    "old_preview_is_preserved": true
+  },
+  "scope": {
+    "code_execution": 0,
+    "model_forwards": 0,
+    "native_calls": 0,
+    "controls": 0,
+    "source_import_or_AST": 0,
+    "tools_used": "Only V8 text/JSON/hash/diff and Git object operations. Candidate Python never evaluated.",
+    "branch_updates": 0,
+    "Library_save": "Not performed here. Root may materialize project files and save the complete prepared package; do not claim an invented Library receipt."
+  },
+  "failure_history_preserved": [
+    "Original held24 Actions composite interpreter guard refusal before owner/controls",
+    "Independent stat actual identifies mode0777 only on its own runner, not retroactive old-run stat",
+    "Original heldV1 raw-retention predicate issue and V2 correction remain separate",
+    "Original Indexed152 R1/race and later R2 result unchanged",
+    "Pure text-diff helper invocation error and metadata descriptor count correction are retained in PREPARATION_METADATA_V2.json, not called scientific failures"
+  ]
+}

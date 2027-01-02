@@ -1,0 +1,214 @@
+{
+  "controls": [
+    {
+      "name": "fresh_live_index_no_saved_expected",
+      "pass": true,
+      "returned": true,
+      "value": {
+        "core_u32": 12,
+        "elapsed_ns": 7,
+        "reason": "cell_hit",
+        "route": 12
+      }
+    },
+    {
+      "name": "miss_zero",
+      "pass": true,
+      "returned": true,
+      "value": {
+        "core_u32": 0,
+        "elapsed_ns": 7,
+        "reason": "miss",
+        "route": 0
+      }
+    },
+    {
+      "name": "domain_refusal_maps_parent_only",
+      "pass": true,
+      "returned": true,
+      "value": {
+        "core_u32": 2147483648,
+        "elapsed_ns": 7,
+        "reason": "invalid_query_domain_parent",
+        "route": 0
+      }
+    },
+    {
+      "error": {
+        "code": "NATIVE_ABI_HIGH_WORD",
+        "details": {},
+        "message": "Held helper wire rejected"
+      },
+      "name": "high_word_not_truncated",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "error": {
+        "code": "NATIVE_CORE_ERROR",
+        "details": {},
+        "message": "Held helper wire rejected"
+      },
+      "name": "body_refusal_not_parent",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "error": {
+        "code": "REPLY_READBUF",
+        "details": {},
+        "message": "Held helper wire rejected"
+      },
+      "name": "complete_readbuf_identity",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "error": {
+        "code": "PREMATURE_TERMINAL_CLAIM",
+        "details": {},
+        "message": "Held helper wire rejected"
+      },
+      "name": "no_premature_terminal",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "error": {
+        "code": "WIRE_ENVELOPE",
+        "details": {},
+        "message": "Held helper wire rejected"
+      },
+      "name": "generation_fence",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "name": "explicit_dynamic_finish_prefixes",
+      "pass": true,
+      "returned": true,
+      "value": [
+        0,
+        1,
+        88
+      ]
+    },
+    {
+      "error": {
+        "code": "FINISH_COUNT",
+        "details": {},
+        "message": "Held helper wire rejected"
+      },
+      "name": "finish_count_mismatch",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "name": "sticky_abort_budget",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "error": {
+        "code": "HELD_RETAINED_FENCE_CONFLICT",
+        "details": {},
+        "message": "Conflicting terminal generation records"
+      },
+      "name": "terminal_fence_conflict",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "error": {
+        "code": "HELD_RECOVERY_ONLY",
+        "details": {},
+        "message": "Existing held intent is evidence-only; never reload and resume"
+      },
+      "name": "existing_intent_blocks_before_model_import",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "error": {
+        "code": "HELD_SEAL_STATE",
+        "details": {},
+        "message": "No acceptance before helper and model finalization"
+      },
+      "name": "provisional_object_cannot_commit",
+      "pass": true,
+      "returned": false
+    },
+    {
+      "name": "pending_before_publish",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "pending_after_publish",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "done_before_publish",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "done_after_publish",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "response_encoding_poison",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "session_evidence_after_probe_context_failure",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "eligible_does_not_commit_without_done",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "seal_send_failure_never_recomputes",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "all_probes_need_durable_done_including_parent",
+      "pass": true,
+      "returned": true,
+      "value": true
+    },
+    {
+      "name": "full_output_bytes_required_for_seal",
+      "pass": true,
+      "returned": true,
+      "value": true
+    }
+  ],
+  "external_lease_claim": false,
+  "geometry_queries": 0,
+  "helper_launches": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "passed": 24,
+  "planned": 24,
+  "returned": 15,
+  "schema": "hepta.weight.held-interface-controls.v1",
+  "scope": "Pure protocol plus fresh temporary filesystem; lifecycle object doubles are explicit",
+  "status": "controls_passed"
+}

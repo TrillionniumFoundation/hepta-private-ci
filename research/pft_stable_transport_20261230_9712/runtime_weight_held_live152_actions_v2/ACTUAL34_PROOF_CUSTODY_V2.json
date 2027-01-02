@@ -1,0 +1,100 @@
+{
+  "schema": "pft.held152-actual34-public-proof-custody.v2",
+  "status": "EXACT_PRIOR_ACTUAL_BYTES_NOT_NEW_MODEL_ADMISSION",
+  "prior_run_id": "53221554900",
+  "prior_launch_commit": "4d5e241075827be98510dd3c1d0f1f236c02aeec",
+  "original_archive": {
+    "bytes": 691423,
+    "sha256": "5898974f115611d5b026a0f3c38efa2b584bf9c2dec81173e8c489433e7093b8"
+  },
+  "original_central_members": 222,
+  "selected_members": [
+    {
+      "role": "owner_result",
+      "path": "proofs/owner_result.json",
+      "identity": {
+        "bytes": 63464,
+        "sha256": "dec9c8b1d019656b07804c3ab97b96f7f0d79320ef2deaeb985f83c2e9d8d24c"
+      },
+      "archive_member": "pft971240-held34-actions-v2-53221554900/actual/OWNER_RESULT.json",
+      "zip_method": 0,
+      "zip_crc32": 3288205200
+    },
+    {
+      "role": "shell_exit",
+      "path": "proofs/shell_exit.txt",
+      "identity": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "archive_member": "pft971240-held34-actions-v2-launcher-53221554900/ENTRY_EXIT_CODE.txt",
+      "zip_method": 0,
+      "zip_crc32": 2118831378
+    },
+    {
+      "role": "combined_result",
+      "path": "proofs/combined_result.json",
+      "identity": {
+        "bytes": 1435,
+        "sha256": "a53be521bd314b17b0fa16676cdc28cf6a291bb0195c64bc4354da105b1e4b05"
+      },
+      "archive_member": "pft971240-held34-actions-v2-53221554900/actual/controls/CONTROLS_V2.json",
+      "zip_method": 0,
+      "zip_crc32": 1750221659
+    },
+    {
+      "role": "original24_result",
+      "path": "proofs/original24_result.json",
+      "identity": {
+        "bytes": 4782,
+        "sha256": "710069f19ca71ee3d819840c730cfb9f8c1f9e0ecb277c2832b7cb551b96324d"
+      },
+      "archive_member": "pft971240-held34-actions-v2-53221554900/actual/controls/original24/CONTROLS.json",
+      "zip_method": 0,
+      "zip_crc32": 1849983004
+    },
+    {
+      "role": "raw10_result",
+      "path": "proofs/raw10_result.json",
+      "identity": {
+        "bytes": 94478,
+        "sha256": "e00c58a9648329188b57e746e9560cd7232834bf15546fe7cc55b3757522209d"
+      },
+      "archive_member": "pft971240-held34-actions-v2-53221554900/actual/controls/raw_retention10/RAW_RETENTION_CONTROLS.json",
+      "zip_method": 0,
+      "zip_crc32": 1971284144
+    },
+    {
+      "role": "original24_details",
+      "path": "proofs/original24_details.json",
+      "identity": {
+        "bytes": 9051,
+        "sha256": "fe9dd0808b957eca08837a6bc94df52eb7d644f5bcdacd906c88510a3a5bfa1c"
+      },
+      "archive_member": "pft971240-held34-actions-v2-53221554900/actual/controls/original24/DELIVERY_DETAILS.json",
+      "zip_method": 0,
+      "zip_crc32": 1698809271
+    }
+  ],
+  "recovery": "The already preserved original control ZIP was recovered by base64/gzip byte decoding. Its complete691423-byte SHA256 was checked before reading ZIP central/local headers. Only the six specified original members were selected; all length/CRC32/SHA256 and UTF8 round-trip checks matched. No control source was imported or executed.",
+  "new_controls": 0,
+  "new_model": 0,
+  "new_native": 0,
+  "independent_prior_review": {
+    "reported_checks": 5390,
+    "status": "PASS",
+    "scope": "Peer prior saved-byte review, not new execution by this author."
+  },
+  "public_scope": {
+    "files": 6,
+    "source": "Only the authorized public synthetic controls34 evidence",
+    "NDU_or_private_experiment_files_copied": 0,
+    "credential_indicator_matches": 0,
+    "NDU_indicator_matches": 0,
+    "observed_absolute_path_prefixes": [
+      "/home/runner/work",
+      "/opt/hostedtoolcache/Python"
+    ],
+    "limit": "Byte/token scans supplement the explicit six-member allowlist; no claim to universal secret detection. Original proof bytes are unmodified."
+  }
+}

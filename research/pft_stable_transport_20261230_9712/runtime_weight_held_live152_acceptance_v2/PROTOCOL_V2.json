@@ -1,0 +1,197 @@
+{
+  "schema": "pft.held-live152-acceptance-protocol.v2",
+  "status": "SOURCE_ONLY",
+  "author_executed": {
+    "python_imports": 0,
+    "AST": 0,
+    "controls": 0,
+    "model_forwards": 0,
+    "helper_or_ELF_calls": 0,
+    "H_calls": 0,
+    "CI_dispatches": 0,
+    "ref_updates": 0
+  },
+  "source": {
+    "package": "runtime_weight_held_live152_acceptance_v2",
+    "new_code": [
+      "source/run_held_fixture152.py",
+      "source/model_owner_once.py"
+    ],
+    "unchanged_reuse": [
+      "source/acceptance_common.py",
+      "source/owned_children.py",
+      "source/FIXTURES_V1.json"
+    ],
+    "held_candidate_public_commit": "6e491f9dcb875b516266c7b34b1031f8d5779074",
+    "held_candidate_tree": "9340ab648072ba3ca6b62beec6cc4e12ec3a3c62",
+    "held_freeze": {
+      "bytes": 8687,
+      "sha256": "2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f"
+    },
+    "runtime_compatibility_parent": "837d0b1b78c1230b6953dcc6a35a738799961df7",
+    "changes_to_existing_held_sources": 0
+  },
+  "admission": {
+    "sole_dispatcher_and_ref_writer": "Root",
+    "model_authorized_in_template": false,
+    "prerequisites": [
+      "Root full source review and frozen owner/source identities",
+      "Known exit0 and full retained actual34 owner plus exact six proof files; pending/failed/absent controls cannot admit a model",
+      "Fresh create-only output directory, unique session, no old UNKNOWN restart",
+      "Exact software and full class gates; all seven assets and all339 Hepta files match fixed bytes",
+      "Real Linux subreaper/proc/pidfd support and one CPU; no local-proc guard bypass"
+    ],
+    "control_gate_source": "controls_gate in model_owner_once.py, before model Popen",
+    "known_controls_status_when_prepared": "Root reported the unique34 Actions execution succeeded and222 original files were received; Root's saved-record review and exact six-pin handoff were still in progress. This author did not execute or independently audit that actual.",
+    "actual_evidence_placeholders_must_be_filled": true,
+    "successful_control_run_does_not_establish_model_or_ELF_integration": true
+  },
+  "fixture": {
+    "original_blob": "564e0df9684c3a012769bb3cddbc2bab43ea536a",
+    "bytes": 42643,
+    "sha256": "35e297322206ee9d06a7d71463650114695c4eeb77694de2cfeef7ea2ba7c274",
+    "original_schema": "pft.indexed12-combination-fixtures.v1",
+    "changed_fixture_bytes": 0,
+    "exposed_development_fixture": true,
+    "fresh_holdout": false,
+    "order": [
+      "12 typed teacher field probes",
+      "64 fixed protective prefixes, each immediate parent_counterfactual followed by field",
+      "4 greedy recursive sequences, at most3 actual outputs each; append actual argmax and stop at actual EOS"
+    ],
+    "golden_use": "Historical hashes and labels are checked only after a real current probe; helper receives only live hidden/body/generation, never labels or saved output.",
+    "recursive_prefix_rule": "A mismatched output changes the actual next prefix. No teacher substitution, no prebatching future hidden, no padding early EOS.",
+    "positive": {
+      "teacher_probes": 12,
+      "parent_counterfactuals": 64,
+      "protection_field_probes": 64,
+      "recursive_probes": 12,
+      "model_probes": 152,
+      "positions": 2032,
+      "field_queries": 88,
+      "helper_processes": 1,
+      "operations": 155
+    },
+    "known_completed_negative": {
+      "model_probes_min": 144,
+      "model_probes_max": 152,
+      "field_queries_min": 80,
+      "field_queries_max": 88,
+      "positions_max": 2032,
+      "seal_counts": "actual completed prefix only"
+    },
+    "position_arithmetic": {
+      "teacher": 120,
+      "parent64": 896,
+      "field64": 896,
+      "recursive_positive": 120
+    }
+  },
+  "scientific_acceptance": {
+    "teacher": "All12 full-vocabulary target margins >=1 in exact saved-F32 dyadic units and expected cell indices",
+    "protection": "All64 same-process matched hidden and complete50304-logit parent/field byte equality; independently full50304 exact max difference<=1/5000 and argmax equality; route0",
+    "recursive": "All4 actual greedy sequences match fixed3-token sequences including EOS; routes checked whenever actual prefix is a teacher prefix",
+    "head": "One real body plus original full50304x128 head per probe, no three-row surrogate",
+    "state": "All76 fields fully restored and byte-hashed every probe plus final seal/close; actual full-state artifacts retained",
+    "held": "Probes/done remain provisional; final acceptance requires complete probe custody, helper wait4/EOF/rawV2 and actual seal.done durable response",
+    "history": "Historical hidden/logit hash equality remains separate; it neither substitutes current paired comparisons nor disappears",
+    "weights": "Load fixed18432-byte twelve-patch bundle; no new solving, stored-weight rounding, training or construction",
+    "native_integer_work": "Actual native helper still executes Q16 decoding/rounding and distance work; only new stored-weight construction/RNE is zero",
+    "external_authority": false
+  },
+  "limits": {
+    "wall_seconds": 700,
+    "cleanup_seconds": 5,
+    "owner_cpu_soft": 30,
+    "owner_cpu_hard": 40,
+    "worker_cpu_soft": 500,
+    "worker_cpu_hard": 550,
+    "owner_as_bytes": 536870912,
+    "worker_as_bytes": 8589934592,
+    "file_bytes": 16777216,
+    "output_bytes": 167772160,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 2097152,
+    "result_bytes": 2097152,
+    "owner_result_bytes": 2097152,
+    "max_output_files": 8192,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "model_probes": 152,
+    "token_positions": 2032,
+    "field_queries": 88,
+    "parent_counterfactuals": 64,
+    "RPC_operations": 155
+  },
+  "limits_scopes": {
+    "worker_CPU": "Per-process RLIMIT_CPU500/550, not a cgroup tree-CPU enforcement. Helper retains25s; its waited cost is included in whole-worker wait4.",
+    "helper": "Frozen profile600s generation,5s bootstrap,1s pipe-query window,5s finish,5s cleanup,CPU25,AS256MiB,raw16MiB.",
+    "owner_CPU": "Soft30/hard40 after child launch. Before fork soft30/hard550 only to permit child CPU500/550; parent ASsoft512MiB/hard8GiB before fork, then hard512MiB; child hard8GiB.",
+    "wall": "700s covers owner preparation, hashes, process lifetime, evidence/done and final custody. Cleanup shares705s absolute endpoint. Second alarm or blocked syscall may leave no receipt.",
+    "input_IO": "Both full seven-asset/339-source owner passes are counted; loader/helper preserve separate I/O. Held closure-check scope change is explicit, not zero-cost equivalence.",
+    "model_state_cost": "Three76-field observations per successful probe plus engine load/final-seal/close:459 engine observations for full152, before separate loader hashes. Every probe physically restores76 fields.",
+    "output": "160MiB owner directory admission cap,128MiB Session artifact store,16MiB helper raw inside the store. Possible failure prefixes are not guaranteed to fit a success archive. Live directory sampling is at most once per second with full final validation; this is not a kernel disk quota. Wait/stream polling remains50ms.",
+    "file_count": "8192 observed regular files, each fully hashed after known terminal. File inventory and original stream completeness remain separate.",
+    "logs": "Worker stdout64KiB,stderr2MiB; complete worker result2MiB and owner receipt2MiB. All actual row bytes retained as artifacts, not stdout summaries.",
+    "setup": "Supply/setup/normalization are separate phases and costs, never folded into reported model-only timing.",
+    "fsync": "Blocked durability syscalls are under alarm policy but not promised interruptible; outside observed process terminal remains authoritative."
+  },
+  "owner": {
+    "entry": [
+      "<EXACT_VENV_PYTHON>",
+      "-I",
+      "-B",
+      "<PACKAGE>/source/model_owner_once.py",
+      "--admission",
+      "<ROOT_MODEL_ADMISSION.json>"
+    ],
+    "worker_entry": [
+      "<SAME_EXACT_VENV_PYTHON>",
+      "-I",
+      "-B",
+      "<PACKAGE>/source/run_held_fixture152.py",
+      "<ACTUAL>/WORKER_ADMISSION.json"
+    ],
+    "why_no_S": "Model owner/worker use installed Torch/Transformers; scientific helper separately retains -I -B -S.",
+    "processes": "One direct model-worker Popen, and at most one fixed helper inside worker. Worker audit forbids network, alternative commands and extra forks.",
+    "known_exit": "Owner receipt says pending_outer_exit. Actual exit0 plus full immutable receipt and artifacts are necessary; seal.done alone is insufficient.",
+    "failed_launch": "Popen attempted without returned handle remains UNKNOWN; no replacement launch even if later child enumeration is empty.",
+    "extra_children": "Owner accepts one own wait4 for worker, no orphan cost; Runtime separately requires one helper wait4.",
+    "partial_custody": "All available failed-prefix files/logs retained when possible. Inventory never asserts unobserved/unwritten stream data exists.",
+    "stdout": "Same already encoded bytes for owner file/stdout. IO snapshot excludes own final write/fsync/stdout.",
+    "new_request_replay": "Consumed/unknown generation never restarted. Same-ID durable outcome is read-only; new-ID computation is not recovery."
+  },
+  "retained": {
+    "raw_for_each_probe": [
+      "201216-byte complete F32 logits",
+      "512-byte actual hidden",
+      "original Session outputs/evidence",
+      "generation provisional receipt",
+      "request pending/done and encoded request/response"
+    ],
+    "native": [
+      "Complete u64 high32 ABI status/low32 result",
+      "512-byte live query readbuf and6272-byte fixedbody identity",
+      "original helper stdin/stdout/stderr and per-query snapshots",
+      "helper wait4/EOF/source/runtime/parameter checks"
+    ],
+    "final": [
+      "HELD152_RESULT.json",
+      "OWNER_RESULT.json",
+      "REQUESTS.jsonl and RESPONSES.jsonl",
+      "seal.done and candidate/custody refs",
+      "before/after fullsource/input/executable identity",
+      "outer stdout/stderr/exit and whole-worker wait4"
+    ],
+    "per_query_CPU_RSS": null,
+    "whole_worker_cost": "One owner wait4 includes its waited helper. Never add helper CPU again. Owner prefix is separate and excludes imports/final write.",
+    "artifact_postprocess": "Byte custody only, no model/ELF/new RNE. Incomplete archive remains custody failure."
+  },
+  "compatibility": {
+    "old_profiles_preserved": true,
+    "old_journal_byte_identity_claim": false,
+    "old_done_note": "Held transport also adds provider_budget:null to old-profile done.counts; no assertion of unchanged journal bytes.",
+    "source_only_integration": "Research candidate against fixed Runtime main, not deployed production.",
+    "lease": "Same-worker request RLock plus local helper/output generation fence; external Rust promotion authority, multi-host lease and production adoption remain false."
+  }
+}

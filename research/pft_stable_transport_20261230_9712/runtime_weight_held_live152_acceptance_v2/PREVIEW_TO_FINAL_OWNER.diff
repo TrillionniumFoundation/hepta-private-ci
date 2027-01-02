@@ -1,0 +1,22 @@
+--- a/source/model_owner_once.py
++++ b/source/model_owner_once.py
+@@ -361,13 +361,17 @@
+         resource.setrlimit(resource.RLIMIT_CPU,
+             (LIMITS["owner_cpu_soft"], LIMITS["owner_cpu_hard"]))
+         resource.setrlimit(resource.RLIMIT_AS, (LIMITS["owner_as_bytes"],) * 2)
++        last_inventory = 0.0
+         while not report["primary_terminal_received"]:
+             need(time.monotonic() < deadline, "MODEL_WORKER_WALL_DEADLINE")
+             need(os.fstat(stdout.fileno()).st_size <= LIMITS["stdout_bytes"] and
+                  os.fstat(stderr.fileno()).st_size <= LIMITS["stderr_bytes"],
+                  "WORKER_STREAM_CAP")
+-            tree_inventory(out, LIMITS["output_bytes"], report["io"],
+-                           max_files=LIMITS["max_output_files"])
++            observed = time.monotonic()
++            if observed - last_inventory >= 1.0:
++                tree_inventory(out, LIMITS["output_bytes"], report["io"],
++                               max_files=LIMITS["max_output_files"])
++                last_inventory = observed
+             waited = os.wait4(process.pid, os.WNOHANG)
+             if waited[0]:
+                 owned.retain_wait(report, waited, "whole_model_worker")

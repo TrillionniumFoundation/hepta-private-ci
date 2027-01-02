@@ -1,0 +1,95 @@
+{
+  "schema": "pft.held152-text-metadata-checks.v2",
+  "checks": [
+    {
+      "name": "fixture_original_identity",
+      "pass": true
+    },
+    {
+      "name": "teacher12",
+      "pass": true
+    },
+    {
+      "name": "protection64",
+      "pass": true
+    },
+    {
+      "name": "recursive4",
+      "pass": true
+    },
+    {
+      "name": "teacher_positions120",
+      "pass": true
+    },
+    {
+      "name": "protection_one_side_positions896",
+      "pass": true
+    },
+    {
+      "name": "recursive_positive_positions120",
+      "pass": true
+    },
+    {
+      "name": "typed_fixed_ids",
+      "pass": true
+    },
+    {
+      "name": "three_step_EOS",
+      "pass": true
+    },
+    {
+      "name": "reuse_common_exact",
+      "pass": true
+    },
+    {
+      "name": "reuse_owned_exact",
+      "pass": true
+    },
+    {
+      "name": "authoritative_34_gate_no_model_at_source",
+      "pass": true
+    },
+    {
+      "name": "one_text_Popen_in_owner",
+      "pass": true
+    },
+    {
+      "name": "no_model_authorization_in_template",
+      "pass": true
+    },
+    {
+      "name": "model_owner_freeze_exact5",
+      "pass": true
+    },
+    {
+      "name": "preview_delta_one_hunk",
+      "pass": true
+    },
+    {
+      "name": "positive_arithmetic",
+      "pass": true
+    }
+  ],
+  "executed_source": false,
+  "python_import_or_AST": false,
+  "scientific_or_F32_execution": false,
+  "prior_preparation_metadata_errors": [
+    {
+      "stage": "pure_V8_text_diff",
+      "error": "TypeError: build.unified is not a function",
+      "source_or_scientific_execution": false,
+      "explanation": "The existing helper exports functions through its factory; inspect the exact return contract before use."
+    },
+    {
+      "field": "profile.full_head_identities",
+      "initial_unfrozen_value": 4,
+      "corrected": "Use the actual full_head_identities.count=13 and retain its derivation/observed-route scope; four was the number of keys in the descriptor, not head identities.",
+      "scientific_execution": false
+    }
+  ],
+  "diffs": {
+    "control_owner_to_model_owner_hunks": 3,
+    "preview_to_final_owner_hunks": 1,
+    "full_text_independent_reconstruction": true
+  }
+}

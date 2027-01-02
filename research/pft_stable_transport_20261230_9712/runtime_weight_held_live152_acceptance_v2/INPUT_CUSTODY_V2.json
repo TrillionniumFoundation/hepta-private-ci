@@ -1,0 +1,214 @@
+{
+  "schema": "pft.held152-input-custody.v2",
+  "status": "SOURCE_ONLY_NO_ASSET_DOWNLOAD_OR_MODEL_EXECUTION",
+  "fixture": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "f873bf1ae030622870f32acbdafccd514e309aef",
+    "path": "research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1/FIXTURES_V1.json",
+    "blob": "564e0df9684c3a012769bb3cddbc2bab43ea536a",
+    "bytes": 42643,
+    "sha256": "35e297322206ee9d06a7d71463650114695c4eeb77694de2cfeef7ea2ba7c274",
+    "included_copy": "source/FIXTURES_V1.json",
+    "full_UTF8_readback_observed": true,
+    "source_derived_metadata": {
+      "teacher": 12,
+      "protect": 64,
+      "recursive": 4,
+      "teacher_positions": 120,
+      "protect_positions": 896,
+      "recursive_positive_positions": 120
+    }
+  },
+  "profile": {
+    "blob": "67bc2e50b827fe39c223228c8a00d3411be2b771",
+    "bytes": 25560,
+    "sha256": "9845ae0c5af26a2e704e1d46e25bfef05184393094425ddd64a7e734d7bde570",
+    "parent_state_fields": 76,
+    "full_head_identities": {
+      "count": 13,
+      "derivation": "Before the first forward, splice each fixed 1536-byte row block into the fully verified 25755648-byte parent head and hash all bytes. Persist every identity. No matmul, solver, RNE or weight update construction is used.",
+      "historically_observed_routes": [
+        0,
+        12
+      ],
+      "other_routes_claimed_observed": false
+    },
+    "generation": "2",
+    "software": {
+      "machine": "x86_64",
+      "official_class_source_sha256": {
+        "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2",
+        "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+        "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      },
+      "packages": {
+        "numpy": "2.4.6",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1"
+      },
+      "python": "3.13.18",
+      "requested_official_aliases": {
+        "transformers.GPTNeoXConfig": {
+          "resolved_class": "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig",
+          "source_sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+        },
+        "transformers.GPTNeoXForCausalLM": {
+          "resolved_class": "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM",
+          "source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+        },
+        "transformers.GPTNeoXTokenizerFast": {
+          "resolved_class": "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer",
+          "source_sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+        }
+      }
+    },
+    "full_head_identity_count": 13
+  },
+  "assets": {
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "tokenizer.json": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+    },
+    "tokenizer_config.json": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "model.safetensors": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "geometry.bin": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+    },
+    "candidate_rows.bin": {
+      "bytes": 18432,
+      "sha256": "b7b9ad7b51183facad448d451d29adc5bbbc4b47ac9f0f72e030af43eded924a"
+    },
+    "router.so": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    }
+  },
+  "artifact_copies_in_successful_supply_source": {
+    "commit": "21ecb6eff887aa0091902bf52ab273bdabc69cf6",
+    "subtree": "ac6959bf128a9c6d6e60c46eb77841bf0c94117c",
+    "path": "research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/source",
+    "files": {
+      "ENVIRONMENT_SUPPLY_LOCK_V1.json": {
+        "blob": "fbaf96a66bd9dbd5e408b93ed4a6a6f9a6709eb6",
+        "bytes": 65707
+      },
+      "INDEXED_SOURCE_BINDING_V1.json": {
+        "blob": "90b124d4a2c56a7abd1951d3d0939fe8d9f1084e",
+        "bytes": 6039
+      },
+      "REQUIREMENTS_LOCK_V1.txt": {
+        "blob": "8cb153a0b705547a0515fd8c67a30cf32a4896e2",
+        "bytes": 3745
+      },
+      "SOFTWARE_LOCK_ORIGINAL.json": {
+        "blob": "8a398b5f83aaf0986ca23bb643cdf9398d6e1361",
+        "bytes": 1399
+      },
+      "SOURCE_FREEZE_ACTIONS_V1.json": {
+        "blob": "5fae90b306227a3aa246b15bf0bf667e9e9dc8f0",
+        "bytes": 3091
+      },
+      "actions_metadata.py": {
+        "blob": "5bae330108ac540bd60a178671ab09f6b69e2bf6",
+        "bytes": 11544
+      },
+      "actions_once.py": {
+        "blob": "03829f952defb031baf3fc9ccf9cae6532520a03",
+        "bytes": 55993
+      },
+      "actions_owned_children.py": {
+        "blob": "2cde49422c1768e83831891ead2dd4c1b86a07a9",
+        "bytes": 5784
+      },
+      "assets/candidate_rows.bin": {
+        "blob": "3ae306247bca68d061f4f74450dbefbdcb2bf55b",
+        "bytes": 18432
+      },
+      "assets/geometry.bin": {
+        "blob": "3b4c6e313755c533244d5a57871878f2e600de91",
+        "bytes": 6528
+      },
+      "assets/router.so": {
+        "blob": "c58c86760a43fbaf142b01b919343562e051caee",
+        "bytes": 22224
+      },
+      "env_supply_worker.py": {
+        "blob": "ec04b83d28743b249dd7ce1898818393aeb714a4",
+        "bytes": 41514
+      },
+      "seal_delivery.py": {
+        "blob": "5d56ae5b3f27e4199e420f0b28411c31c6eb5713",
+        "bytes": 7276
+      }
+    }
+  },
+  "hepta_closure": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+    "manifest_blob": "faa63d3ea2f37eaa6098e0aa5a9bf231c241484d",
+    "manifest_bytes": 76439,
+    "manifest_sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7",
+    "files": 339,
+    "python_files": 337,
+    "other_resources": 2,
+    "total_bytes": 5242035,
+    "full_mirrored_tree": "749dc432fd430f3a9a9ab9146d4f3cf74e721955",
+    "full_mirror_commit": "f873bf1ae030622870f32acbdafccd514e309aef",
+    "full_mirror_path": "research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1/vendor/Hepta/hepta",
+    "restore": "Read original Git bytes by their339 manifest identities, never recreate resource text or omit the two exact .hepta resources.",
+    "observed_in_this_preparation": "Complete tree/manifest/source text metadata; no new local339-file restoration or import was performed"
+  },
+  "body": {
+    "source_geometry_bytes": 6528,
+    "packed_body_bytes": 6272,
+    "packed_body_sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac",
+    "each_new_load_still_counts_actual_packing": true,
+    "new_candidate_construction": false
+  },
+  "availability": {
+    "in_current_local_environment": "Not asserted. The environment was replaced; no local path probe or restoration in this SOURCE_ONLY turn.",
+    "model4": "Fixed original supplier URLs and bytes/SHA in the65707-byte lock. No new fetch or checkpoint discovery.",
+    "candidate_geometry_ELF": "Already published original opaque bytes at fixed source Git locators; no binary fetch performed for this new fixture package.",
+    "controls34": "Root reported successful unique34 execution and complete222-file collection. Exact six proof-file paths/pins not yet supplied; admission remains false.",
+    "blocking_before_new_execution": [
+      "Root reviewed and authorized newmodel admission",
+      "Actual34 six-proof handoff/fullhash check",
+      "Exact3.13.18 managed runtime and original full package/class verification",
+      "Create-only materialization/hash of sevenassets and339sourcefiles",
+      "Real Linux/proc/pidfd and sufficient disk/output custody"
+    ],
+    "old_unknowns": "No old H/Colab/Kaggle request or authentication replay."
+  },
+  "prior_actual": {
+    "public_commit": "533fa7f9b502dca831bdbe88ff2e2ae2c8a38204",
+    "original_run": "53173533283",
+    "prior_forward_and_query_actual": "152/2032/88 under original per-query process provider; not a held-session result",
+    "archive_library_identity": {
+      "filename": "PFT_Indexed152_R2_Complete_Actual_Custody_V1.private.zip",
+      "bytes": 30856654,
+      "sha256": "5e9a5844917758098ffd99739abf0e0f8e37786dbb4fe38907df93ae9831f1c5"
+    },
+    "prior_archive_contains_all_model_assets": false,
+    "private_download_config_must_not_be_read_or_published": true
+  },
+  "derivation": "Only fixed JSON/path/byte identities and typed-prefix counts were inspected. No F32/tensor loading, native query, numerical candidate construction or solver was run.",
+  "preparation_metadata_correction": {
+    "field": "profile.full_head_identities",
+    "initial_unfrozen_value": 4,
+    "corrected": "Use the actual full_head_identities.count=13 and retain its derivation/observed-route scope; four was the number of keys in the descriptor, not head identities.",
+    "scientific_execution": false
+  }
+}
