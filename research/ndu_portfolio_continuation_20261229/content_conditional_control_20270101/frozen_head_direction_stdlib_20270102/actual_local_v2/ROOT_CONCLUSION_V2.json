@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.zerohead-root-conclusion.v2",
+  "actual_result_sha256": "ffc88154c9beafc9bec34294b42100e347f0d3bfc693ed22b3e62605abb3b577",
+  "source_freeze_sha256": "e66f06baa6fb3596b5e6eae2ebd1b215b8710dc594069578223e7de154f6ab38",
+  "readback": {
+    "bytes": 10112,
+    "sha256": "43ea4c3af02a5459002d6e835957f9cfa28ed1545943ff8ee3ad7138adcbe0cd",
+    "checks": 45,
+    "passed": true
+  },
+  "supports": [
+    {
+      "support": "original_common_value_guard",
+      "decision": "STRICTLY_POSITIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "F_direction_interval_approx": [
+        3.9625167953391734e-07,
+        4.937403367762195e-07
+      ],
+      "U_direction_interval_approx": [
+        3.86587004423334e-07,
+        4.864436815529256e-07
+      ],
+      "A_approx": 4.87443837509761e-07,
+      "L_approx": 1.30246825425085e-09,
+      "alpha": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "F_gain_lower_approx": 1.9812583976695867e-07,
+      "U_gain_lower_approx": 1.93293502211667e-07,
+      "mean_train_MSE_decrease_lower_approx": 9.74887675019522e-07
+    },
+    {
+      "support": "bounded_sigmoid_MSE_mathematical_contract",
+      "decision": "STRICTLY_POSITIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "F_direction_interval_approx": [
+        4.632751313880001e-07,
+        4.876472956985756e-07
+      ],
+      "U_direction_interval_approx": [
+        4.5197573793951226e-07,
+        4.804406854173159e-07
+      ],
+      "A_approx": 4.87443837509761e-07,
+      "L_approx": 1.30246825425085e-09,
+      "alpha": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "F_gain_lower_approx": 2.3163756569400004e-07,
+      "U_gain_lower_approx": 2.2598786896975613e-07,
+      "mean_train_MSE_decrease_lower_approx": 9.74887675019522e-07
+    }
+  ],
+  "actual_work": {
+    "exact_dot_terms_completed": 14062272,
+    "exact_dot_terms_scheduled_upper": 14062272,
+    "float_words_attempted": 270336,
+    "float_words_completed": 270336,
+    "integer_rescalings_attempted": 270336,
+    "integer_rescalings_completed": 270336,
+    "interval_quotients_attempted": 16,
+    "interval_quotients_completed": 16,
+    "logit_square_terms_attempted": 219723,
+    "logit_square_terms_completed": 219723,
+    "quadratic_points_attempted": 16,
+    "quadratic_points_completed": 16,
+    "saved_hidden_logit_coordinates_attempted": 219723,
+    "saved_hidden_logit_coordinates_completed": 219723,
+    "step_certificates_attempted": 2,
+    "step_certificates_completed": 2,
+    "support_reports_attempted": 2,
+    "support_reports_completed": 2,
+    "target_moment_coordinates_attempted": 219723,
+    "target_moment_coordinates_completed": 219723,
+    "train_rows_attempted": 64,
+    "train_rows_completed": 64
+  },
+  "science_seconds": 9.071337369998218,
+  "finite_weight_edit_performed": false,
+  "alpha_one_is_existing_rejected_rank8_fullfit": true,
+  "new_model_calls": 0,
+  "numpy_imported": false,
+  "torch_imported": false,
+  "narrow_support_actual_qualification_enabled": false,
+  "next_concrete_gap": "cross-speaker OOF direction and separately bound rounded execution, with original negative development result retained"
+}
