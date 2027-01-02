@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 MANIFEST = Path(__file__).with_suffix(".json")
-MANIFEST_SHA256 = "e91abe58f42928b34bfdcfb5bba8c343c9c783a16765b684244781b96689dd66"
+MANIFEST_SHA256 = "755738cfd8b02fb105c9b96f43bc16363b5ba49017891ee381fe29c173251bfe"
 SOURCE_PATHS = (
     "codex-rs/hepta-neuron/BUILD.bazel",
     "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
@@ -30,6 +30,7 @@ SOURCE_PATHS = (
     "hia/platform_manifest.py",
     "hia/toolchain.json",
     "hia/joint_module_roles.json",
+    "hia/tests/test_network_host_abi.py",
 )
 QUALIFICATION_FIELDS = (
     "historical_qualification_transferred",

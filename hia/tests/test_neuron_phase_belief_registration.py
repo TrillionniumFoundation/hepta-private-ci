@@ -84,7 +84,10 @@ def inverse_gaussian_helper(raw):
 
 
 def inverse_gaussian_native_reader(raw):
-    assert type(raw) is str and pin(raw.encode()) == GAUSSIAN_NATIVE_AFTER
+    assert type(raw) is str
+    raw = API.project_reviewed_cfg_source(
+        "hia/tests/test_network_host_abi.py", raw.encode()).decode()
+    assert pin(raw.encode()) == GAUSSIAN_NATIVE_AFTER
     for operation in reversed(GAUSSIAN_NATIVE_OPERATIONS):
         assert raw.count(operation["current_text"]) == 1
         raw = raw.replace(operation["current_text"], operation["previous_text"], 1)

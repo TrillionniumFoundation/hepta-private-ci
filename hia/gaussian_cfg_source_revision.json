@@ -368,11 +368,16 @@
         "git_blob": "df0b8fc51d37687c60c1dabf69c4e89e55764b94"
       },
       "current_identity": {
-        "bytes": 112640,
-        "sha256": "5a97b112bd80faca4642217de09c7309907aacc2314f632d2b2cfbe6bf540ad0",
-        "git_blob": "ab6d2ef66f067af212d50f994d1b6497d5b8cc90"
+        "bytes": 112759,
+        "sha256": "b4992b05736e96112e75059955d004d2f50db77492450fd10289de38868299a3",
+        "git_blob": "372e78afd52afd1c1eeb8be1862b06cbe5849715"
       },
       "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "def inverse_gaussian_native_reader(raw):\n    assert type(raw) is str\n    raw = API.project_reviewed_cfg_source(\n        \"hia/tests/test_network_host_abi.py\", raw.encode()).decode()\n    assert pin(raw.encode()) == GAUSSIAN_NATIVE_AFTER\n",
+          "previous_text": "def inverse_gaussian_native_reader(raw):\n    assert type(raw) is str and pin(raw.encode()) == GAUSSIAN_NATIVE_AFTER\n"
+        },
         {
           "occurrences": 1,
           "current_text": "def inverse_gaussian_helper(raw):\n    assert type(raw) is str\n    raw = API.project_reviewed_cfg_source(\n        \"hia/memory_projection_digest_composition.py\", raw.encode()).decode()\n    assert pin(raw.encode()) == GAUSSIAN_HELPER_AFTER\n    begin = \"\\n# BEGIN EXACT GAUSSIAN192 REGISTRATION\\n\"\n",
@@ -627,6 +632,56 @@
           "occurrences": 1,
           "current_text": "      \"owner_qualification_required\": true,\n      \"whole_product_qualified\": false,\n      \"allocator_failure_recovery_qualified\": false\n    },\n    {\n      \"module\": \"gaussian_pairwise_forecast\",\n      \"role\": \"current_opt_in_production\",\n      \"production_protocol_superseded\": false,\n      \"replacement\": null,\n      \"entry_profile\": \"borrowed-buffers-u32-v1\",\n      \"allocator_profile\": \"libc-calloc-free-v1\",\n      \"hia_source\": \"hia/gaussian_pairwise_forecast.hepta\",\n      \"production_link_sites\": [\n        \"codex-rs/utils/hia-native/build.rs\"\n      ],\n      \"production_entry\": \"The independent gaussian-pairwise-forecast-native feature selects the exact read-only 19328/8/0 byte profile and its closed B3 calloc/free static linker. This source registration does not transfer research ET_DYN qualification, create an admitted Cell checkpoint, or authorize owner use; formal build and consumer qualification are still required.\",\n      \"consumer_packages\": [\n        {\n          \"package\": \"codex-hepta-neuron\",\n          \"path\": \"codex-rs/hepta-neuron\",\n          \"route_kind\": \"gaussian-pairwise-owned-opt-in-v1\",\n          \"feature\": \"gaussian-pairwise-forecast-native\",\n          \"link_feature\": \"gaussian-pairwise-forecast\"\n        }\n      ],\n      \"source_git_blob\": \"2b1cf9e30a11e991fb7268c5be00b37f8639a49b\",\n      \"source_sha256\": \"38bd7789bd7da5d87bab0ffbfd2486f977bca6d0b74ccfa57a6d5ada6394a0a0\",\n      \"authored_from_revision\": \"680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf\",\n      \"historical_qualification_transferred\": false,\n      \"performance_qualified\": false,\n      \"production_owner_linked\": false,\n      \"static_native_qualification_required\": true,\n      \"owner_qualification_required\": true,\n      \"whole_product_qualified\": false,\n      \"allocator_failure_recovery_qualified\": false\n    }\n  ],\n  \"platform_components\": [\n",
           "previous_text": "      \"owner_qualification_required\": true,\n      \"whole_product_qualified\": false,\n      \"allocator_failure_recovery_qualified\": false\n    }\n  ],\n  \"platform_components\": [\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "previous_identity": {
+        "bytes": 35853,
+        "sha256": "4effeb4282e58c3f224a1103704ab1c0983b3cbcb7444832c4627c0ded9be33e",
+        "git_blob": "2a095f40cdce8cb67cff67915f90ab2eded7e0a3"
+      },
+      "current_identity": {
+        "bytes": 36366,
+        "sha256": "dfc3ecfe098874995be8e612416e59a60ce3cff95c41de82a5e0c7e86ba48d03",
+        "git_blob": "75a510165cb87343f6d8677a27aeb42a7df066dd"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "# BEGIN EXACT GAUSSIAN OWNED ARTIFACT ADMISSION\nGAUSSIAN_OWNED_MODULES = (\"gaussian_pairwise_frame\", \"gaussian_pairwise_forecast\")\n\n\n",
+          "previous_text": "# BEGIN EXACT GAUSSIAN OWNED ARTIFACT ADMISSION\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    \"\"\"Bind the two explicit owned modules without changing pure admission.\"\"\"\n    import importlib.util\n    field = \"gaussian_pairwise_allocator_profile\"\n    if not any(name in lock[\"modules\"] for name in GAUSSIAN_OWNED_MODULES):\n",
+          "previous_text": "    \"\"\"Bind the one owned profile without changing the pure-module admission.\"\"\"\n    import importlib.util\n    module = \"gaussian_pairwise_frame\"\n    field = \"gaussian_pairwise_allocator_profile\"\n    if module not in lock[\"modules\"]:\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    if (api.MODULE != GAUSSIAN_OWNED_MODULES[0]\n            or api.MODULES != GAUSSIAN_OWNED_MODULES\n            or api.PROFILE != \"libc-calloc-free-v1\"\n",
+          "previous_text": "    if (api.MODULE != module or api.PROFILE != \"libc-calloc-free-v1\"\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    if (api.MODULES != GAUSSIAN_OWNED_MODULES\n            or name not in GAUSSIAN_OWNED_MODULES\n            or module.get(\"allocator_profile\") != api.PROFILE):\n        raise RuntimeError(\"allocator artifacts require an exact explicit module\")\n",
+          "previous_text": "    if name != api.MODULE or module.get(\"allocator_profile\") != api.PROFILE:\n        raise RuntimeError(\"allocator artifacts require their sole explicit module\")\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    domain = ({\n        \"maximum_live_payload_bytes\": 62984,\n        \"maximum_seed_allocations\": 3,\n        \"maximum_step_allocations\": 4,\n        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\",\n    } if name == GAUSSIAN_OWNED_MODULES[0] else {\n        \"maximum_live_payload_bytes\": 36720,\n        \"maximum_forecast_allocations\": 3,\n        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\",\n    })\n",
+          "previous_text": "    domain = {\n        \"maximum_live_payload_bytes\": 62984,\n        \"maximum_seed_allocations\": 3,\n        \"maximum_step_allocations\": 4,\n        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\",\n    }\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        if profile == 'current-locked':\n            for name in GAUSSIAN_OWNED_MODULES:\n                if name in modules:\n                    entry_profiles[name] = 'borrowed-buffers-u32-v1'\n",
+          "previous_text": "        if profile == 'current-locked' and 'gaussian_pairwise_frame' in modules:\n            entry_profiles['gaussian_pairwise_frame'] = 'borrowed-buffers-u32-v1'\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            owned = owned_api is not None and name in GAUSSIAN_OWNED_MODULES\n",
+          "previous_text": "            owned = owned_api is not None and name == owned_api.MODULE\n"
         }
       ]
     }

@@ -17,9 +17,9 @@ ERRORS = (AssertionError, KeyError, TypeError, ValueError, OSError, RuntimeError
 
 
 class GaussianCfgSourceRevisionTests(unittest.TestCase):
-    def test_twenty_one_complete_images_and_unchanged_unknown_paths(self):
+    def test_twenty_two_complete_images_and_unchanged_unknown_paths(self):
         layer = REVISION.layer()
-        self.assertEqual(len(layer["sources"]), 21)
+        self.assertEqual(len(layer["sources"]), 22)
         before = {}
         for row in layer["sources"]:
             path = row["path"]
