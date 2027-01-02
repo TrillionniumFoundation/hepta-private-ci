@@ -411,6 +411,8 @@ impl PlasticityCandidateOwnerV1 {
             .map_err(|_| PlasticityCandidateOwnerErrorV1::QualificationBinding)?;
         if qualification.candidate_id != self.manifest.artifact_id
             || qualification.candidate_snapshot_digest != self.manifest.content_digest
+            || qualification.candidate_generation != self.manifest.generation
+            || qualification.proposer_id != self.producer_id
             || qualification.evaluator_id != self.evaluator_id
             || qualification.candidate_artifact_receipt_digest.is_zero()
         {
@@ -424,10 +426,13 @@ impl PlasticityCandidateOwnerV1 {
         let predecessor = registry
             .manifest(predecessor_id)
             .ok_or(PlasticityCandidateOwnerErrorV1::CandidateUnavailable)?;
-        if qualification.rollback_predecessor_digest != predecessor.content_digest {
+        if qualification.rollback_predecessor_digest != predecessor.content_digest
+            || qualification.baseline_generation != predecessor.generation
+        {
             return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
         }
-        if decision.metric_receipt_digest != qualification.metric_receipt_digest
+        if decision.cell_id != qualification.cell_id
+            || decision.metric_receipt_digest != qualification.metric_receipt_digest
             || decision.profile_digest != qualification.metric_profile_digest
             || decision.generation != qualification.candidate_generation
             || decision.role != codex_hepta_types::CellRoleV1::Plasticity
