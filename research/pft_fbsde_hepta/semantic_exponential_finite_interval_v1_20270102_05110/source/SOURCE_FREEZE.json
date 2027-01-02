@@ -1,0 +1,200 @@
+{
+  "format": "finite-interval-source-freeze-v1",
+  "profile": "semantic-exponential-finite-interval-v1",
+  "status": "source_prepared_before_first_scientific_execution",
+  "scientific_modules_imported": 0,
+  "scientific_api_calls": 0,
+  "tests_executed": 0,
+  "files": [
+    {
+      "path": "FINITE_INTERVAL_PROFILE_SPEC_V1_ZH.md",
+      "bytes": 12979,
+      "lines": 216,
+      "sha256": "5e22e3c5f12ea4050020c1df7aad0f1e4908325d6fdc25196273611acae8350d"
+    },
+    {
+      "path": "PREPARATION_RECEIPT.json",
+      "bytes": 1306,
+      "lines": 34,
+      "sha256": "5d56fa25686a42911e00cbcaf7318948ac3f44fb005df542500fed27aefe8fa9"
+    },
+    {
+      "path": "SEMANTIC_EXPONENTIAL_FINITE_INTERVAL_ALGORITHM_ZH.md",
+      "bytes": 19221,
+      "lines": 469,
+      "sha256": "8d64d1049f816edf5dd63b9a6c7252acfe70179d3d527faf07811cfc27e45f78"
+    },
+    {
+      "path": "STATIC_PARSE.json",
+      "bytes": 5289,
+      "lines": 203,
+      "sha256": "8b73bc5ba739ca2567daafdc25c73178c6cfecf0c5a04451e530cad50817fd55"
+    },
+    {
+      "path": "finite_common.py",
+      "bytes": 9577,
+      "lines": 292,
+      "sha256": "13035c5229cfa781f274af239ca43677ec043466b15db8625167968d26c15721"
+    },
+    {
+      "path": "finite_exponential.py",
+      "bytes": 2030,
+      "lines": 39,
+      "sha256": "f53206a6769ea7e1b1cb10e1059e89c7a75d5415b8d9d7f24fc2c7b77989fa01"
+    },
+    {
+      "path": "finite_fixtures.py",
+      "bytes": 1691,
+      "lines": 47,
+      "sha256": "909273fd0cdfc1ae4c5017e387218c6215104affed11be29b53f660d97bcb910"
+    },
+    {
+      "path": "finite_inputs.py",
+      "bytes": 3958,
+      "lines": 89,
+      "sha256": "2f321ae28960b6407d74624e4502bebe1f10a567b0c8f7b0318c2952fa007321"
+    },
+    {
+      "path": "finite_merit.py",
+      "bytes": 1895,
+      "lines": 45,
+      "sha256": "3f8b26a3b701cc5c75346ae013d737c924ac1025edf52678c2edc75eaa8af514"
+    },
+    {
+      "path": "finite_plan.py",
+      "bytes": 5002,
+      "lines": 101,
+      "sha256": "404f9e75dbaab08ae4d1aad12263b29dd2a23c2db6329cb3ff9f41242a035bd1"
+    },
+    {
+      "path": "finite_producer.py",
+      "bytes": 3235,
+      "lines": 73,
+      "sha256": "8a9c4cda02f05e3945765445568d2a123c9d50447ce6e725092ea2ac9fcac322"
+    },
+    {
+      "path": "finite_reader.py",
+      "bytes": 9531,
+      "lines": 182,
+      "sha256": "5cb540e2a52bd3354adcf51f26cd4a4e302bf19a5e8c1b9b4b164d8364f224bf"
+    },
+    {
+      "path": "finite_statistics.py",
+      "bytes": 3637,
+      "lines": 78,
+      "sha256": "19cc786fb40ffaa4c510c422a62af8599f46c6aee3068951e26d6827e6e95026"
+    },
+    {
+      "path": "finite_storage.py",
+      "bytes": 7279,
+      "lines": 178,
+      "sha256": "c98fc0cd9f0ee80bb356663780630560ce008738d2af06b1ea870ba867006363"
+    },
+    {
+      "path": "finite_training.py",
+      "bytes": 7383,
+      "lines": 148,
+      "sha256": "8a21a077b5d04023c0b218dd898f9a60be93a4fd969de8ecb02687eb1f1e079a"
+    },
+    {
+      "path": "test_finite_interval.py",
+      "bytes": 11401,
+      "lines": 201,
+      "sha256": "3908daf7a6d3d0f4d83ad6c75b43f29a0384537918af6524d5293cd3d3bd2f34"
+    }
+  ],
+  "test_class": "test_finite_interval.FiniteIntervalTests",
+  "test_order": [
+    "test_01_plan_and_midpoint_proposal",
+    "test_02_bytes_and_independent_reader",
+    "test_03_complete_stop_and_explicit_cap",
+    "test_04_stop_zero_weight_and_single_class",
+    "test_05_exponential_enclosure_and_admission",
+    "test_06_strict_bytes_and_input_refusals",
+    "test_07_reader_uses_current_task_rows"
+  ],
+  "fixture_output_environment": "PFT_FINITE_TEST_OUTPUT",
+  "public_apis": [
+    {
+      "module": "finite_plan",
+      "function": "build_plan",
+      "budget_position": 2
+    },
+    {
+      "module": "finite_exponential",
+      "function": "exp_negative_bounds",
+      "budget_position": 2
+    },
+    {
+      "module": "finite_statistics",
+      "function": "enclose_parent",
+      "budget_position": 3
+    },
+    {
+      "module": "finite_producer",
+      "function": "propose_candidate",
+      "budget_position": 3
+    },
+    {
+      "module": "finite_storage",
+      "function": "write_field_bytes",
+      "budget_position": 1
+    },
+    {
+      "module": "finite_storage",
+      "function": "read_field_bytes",
+      "budget_position": 1
+    },
+    {
+      "module": "finite_reader",
+      "function": "verify_stop",
+      "budget_position": 3
+    },
+    {
+      "module": "finite_reader",
+      "function": "verify_candidate",
+      "budget_position": 4
+    },
+    {
+      "module": "finite_training",
+      "function": "train_once",
+      "budget_position": 4
+    }
+  ],
+  "dependencies": "Python standard library and the exact source files in this freeze; no old scientific source imported",
+  "finite_limits": {
+    "K": 8,
+    "V": 8,
+    "d": 8,
+    "rows": 16,
+    "input_bits": 256,
+    "saved_bits": 4096,
+    "working_bits": 65536,
+    "temporary_predicted_bits": 131074,
+    "grid_bits": 2048,
+    "series_terms": 4096,
+    "maximum_explicit_work": 2000000,
+    "maximum_update_cap": 64,
+    "field_bytes": 1048576,
+    "total_bytes_admission": 16777216
+  },
+  "first_run_fixtures": {
+    "practical_step_cap": 1,
+    "complete_stop_cap": 16,
+    "maximum_bytes_negative": 1048577,
+    "parameter_search": false,
+    "actual_result_known": false
+  },
+  "audit_contract": {
+    "outer_owner": "root",
+    "global_once_lock_required": true,
+    "complete_lossless_capture_required": true,
+    "source_and_fixture_freeze_required": true,
+    "metadata_checker_must_not_rerun_science": true,
+    "trainer_owns_actual_field_write_readback": true,
+    "duplicate_legacy_writer_hook_forbidden": true,
+    "integer_and_fraction_hex_capture_recommended": true,
+    "unknown_suffix_is_not_completion": true
+  },
+  "git_refs_updated": false
+}

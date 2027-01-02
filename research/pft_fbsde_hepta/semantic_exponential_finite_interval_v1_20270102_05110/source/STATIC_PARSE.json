@@ -1,0 +1,203 @@
+{
+  "operation": "byte_hash_and_ast_only",
+  "scientific_modules_imported": 0,
+  "scientific_functions_executed": 0,
+  "tests_executed": 0,
+  "test_order": [
+    "test_01_plan_and_midpoint_proposal",
+    "test_02_bytes_and_independent_reader",
+    "test_03_complete_stop_and_explicit_cap",
+    "test_04_stop_zero_weight_and_single_class",
+    "test_05_exponential_enclosure_and_admission",
+    "test_06_strict_bytes_and_input_refusals",
+    "test_07_reader_uses_current_task_rows"
+  ],
+  "entries": [
+    {
+      "path": "FINITE_INTERVAL_PROFILE_SPEC_V1_ZH.md",
+      "bytes": 12979,
+      "lines": 216,
+      "sha256": "5e22e3c5f12ea4050020c1df7aad0f1e4908325d6fdc25196273611acae8350d"
+    },
+    {
+      "path": "SEMANTIC_EXPONENTIAL_FINITE_INTERVAL_ALGORITHM_ZH.md",
+      "bytes": 19221,
+      "lines": 469,
+      "sha256": "8d64d1049f816edf5dd63b9a6c7252acfe70179d3d527faf07811cfc27e45f78"
+    },
+    {
+      "path": "finite_common.py",
+      "bytes": 9577,
+      "lines": 292,
+      "sha256": "13035c5229cfa781f274af239ca43677ec043466b15db8625167968d26c15721",
+      "ast_parse": "passed",
+      "imports": [
+        "dataclasses",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_exponential.py",
+      "bytes": 2030,
+      "lines": 39,
+      "sha256": "f53206a6769ea7e1b1cb10e1059e89c7a75d5415b8d9d7f24fc2c7b77989fa01",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_fixtures.py",
+      "bytes": 1691,
+      "lines": 47,
+      "sha256": "909273fd0cdfc1ae4c5017e387218c6215104affed11be29b53f660d97bcb910",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_inputs.py",
+      "bytes": 3958,
+      "lines": 89,
+      "sha256": "2f321ae28960b6407d74624e4502bebe1f10a567b0c8f7b0318c2952fa007321",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_merit.py",
+      "bytes": 1895,
+      "lines": 45,
+      "sha256": "3f8b26a3b701cc5c75346ae013d737c924ac1025edf52678c2edc75eaa8af514",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_plan.py",
+      "bytes": 5002,
+      "lines": 101,
+      "sha256": "404f9e75dbaab08ae4d1aad12263b29dd2a23c2db6329cb3ff9f41242a035bd1",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "finite_inputs",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_producer.py",
+      "bytes": 3235,
+      "lines": 73,
+      "sha256": "8a9c4cda02f05e3945765445568d2a123c9d50447ce6e725092ea2ac9fcac322",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "finite_merit",
+        "finite_statistics",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_reader.py",
+      "bytes": 9531,
+      "lines": 182,
+      "sha256": "5cb540e2a52bd3354adcf51f26cd4a4e302bf19a5e8c1b9b4b164d8364f224bf",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "finite_exponential",
+        "finite_inputs",
+        "finite_merit",
+        "finite_plan",
+        "finite_storage",
+        "fractions",
+        "hashlib"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_statistics.py",
+      "bytes": 3637,
+      "lines": 78,
+      "sha256": "19cc786fb40ffaa4c510c422a62af8599f46c6aee3068951e26d6827e6e95026",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "finite_exponential",
+        "finite_inputs",
+        "finite_plan",
+        "fractions"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_storage.py",
+      "bytes": 7279,
+      "lines": 178,
+      "sha256": "c98fc0cd9f0ee80bb356663780630560ce008738d2af06b1ea870ba867006363",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "finite_inputs",
+        "json"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "finite_training.py",
+      "bytes": 7383,
+      "lines": 148,
+      "sha256": "8a21a077b5d04023c0b218dd898f9a60be93a4fd969de8ecb02687eb1f1e079a",
+      "ast_parse": "passed",
+      "imports": [
+        "finite_common",
+        "finite_plan",
+        "finite_producer",
+        "finite_reader",
+        "finite_storage",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib"
+      ],
+      "no_future_import": true
+    },
+    {
+      "path": "test_finite_interval.py",
+      "bytes": 11401,
+      "lines": 201,
+      "sha256": "3908daf7a6d3d0f4d83ad6c75b43f29a0384537918af6524d5293cd3d3bd2f34",
+      "ast_parse": "passed",
+      "imports": [
+        "dataclasses",
+        "finite_common",
+        "finite_exponential",
+        "finite_fixtures",
+        "finite_producer",
+        "finite_reader",
+        "finite_storage",
+        "finite_training",
+        "fractions",
+        "os",
+        "pathlib",
+        "unittest"
+      ],
+      "no_future_import": true
+    }
+  ]
+}
