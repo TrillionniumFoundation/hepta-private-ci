@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.information-partition.resource-and-menu.source.v1",
+  "state": "SOURCE_ONLY_UNRUN",
+  "original_core_unchanged": {
+    "git_blob": "e794f2888901e088dd6d03d7b705d2129dd5a4b9",
+    "bytes": 17505,
+    "sha256": "9e7061985d7877b0fcbe4c476b379992276378b1a6d0162bbe4581a14f9eb044",
+    "max_nodes": 32,
+    "max_actions_per_branch": 4,
+    "max_edges": 96,
+    "max_fraction_bits": 256,
+    "max_checked_arithmetic_per_instance": 250000
+  },
+  "new_declared_limits": {
+    "max_information_id_characters": 64,
+    "max_policies_per_problem": 256,
+    "max_started_queries_per_instance": 16,
+    "max_call_records_before_failed_state": 17,
+    "max_total_policy_evaluations_per_instance": 1024
+  },
+  "fixed_menu": {
+    "input_file": "INFORMATION_INPUTS.json",
+    "bytes": 14597,
+    "sha256": "0729607040f78950cce451f6e686a0954d416f006be2530ada6f198895261549",
+    "ids": [
+      "HIDDEN_LABEL_ALIGNED",
+      "VISIBLE_SINGLETON_INFORMATION",
+      "ACTION_LABEL_MISMATCH",
+      "REPEATED_INFORMATION_VISIT",
+      "FORGOTTEN_OWN_ACTION",
+      "POLICY_COUNT_CAP",
+      "WORK_CAP_AFTER_ONE_COMPLETE_CALL"
+    ],
+    "expected_counts": {
+      "constructor_attempts": 7,
+      "constructor_returns": 3,
+      "admission_refusals": 4,
+      "oracle_attempts": 10,
+      "oracle_returns": 9,
+      "work_refusals": 1,
+      "policy_evaluations_returned": 26,
+      "old_solve_calls": 0,
+      "old_bellman_calls": 0,
+      "root_calls": 0,
+      "model_calls": 0,
+      "reference_moment_calls": 26,
+      "reference_center_calls": 8
+    },
+    "new_instances": 7,
+    "max_checked_candidate_arithmetic_all_instances": 1750000,
+    "successful_instance_policy_evaluation_budgets": [
+      8,
+      16,
+      2
+    ],
+    "admission_refusals_have_no_policy_evaluation": true
+  },
+  "entry": {
+    "module": "qualify_information_partition",
+    "function": "qualify",
+    "arguments": [
+      "parsed fixed INFORMATION_INPUTS.json",
+      "fresh caller-owned report dict"
+    ],
+    "return": "the same report dict with status COMPLETE after all checks; exceptions retain report and are re-raised",
+    "side_effects": "caller-owned in-memory journal/report only",
+    "physical_owner": "NOT_PREPARED_OR_EXECUTED"
+  },
+  "retention": {
+    "input_before_constructor": true,
+    "result_before_assertions": true,
+    "errors_before_expectation_checks": true,
+    "all_policy_assignments_choices_laws_retained": true,
+    "first_error_and_prefix_preserved": true,
+    "partial_extremum_not_returned_as_exact": true
+  },
+  "not_claimed": {
+    "physical_information_verified": false,
+    "physical_net_terminal_verified": false,
+    "paid_cost_verified": false,
+    "model_or_generation_executed": false,
+    "old_seven_replayed": false,
+    "large_POMDP_efficiency": false,
+    "fully_observed_core_changed": false
+  }
+}
