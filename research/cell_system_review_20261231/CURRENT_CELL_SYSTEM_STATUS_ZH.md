@@ -458,3 +458,16 @@ current140 的完整 Clippy tests 检查曾发现23处测试 fixture 的 expect_
 窄域参考实际5,011行通过，其中4,984数值、27拒绝；另含幂等复核，共9,995次窄域参考和4,984次原通用参考，wall约3.20361s。全部输入前后相同，最大观测比较数109；完整3,055,356 B记录已保管。官方HIA/VM/native、模型和owner调用仍为0。这一源与参考资格不替代正式机器接入。
 
 已读并保留主干safe_binary_blend的独立浮点补数合同。两种guard不保证相同边界，不移用16输入对/174断言。生产接入仍须经完整state/model/cursor、CellJournal epoch/revision/fence、机器ABI、全成本和独立新任务采用门。
+
+
+## 19. 保持算子原生完成与宽域费用 ACT 数学面板补齐
+
+[Retention完整原生结果](retention_native_r0/ACTUAL_NATIVE_RESULT_ZH.md)把第18节同一9,051字节HIA源推进到官方dc7c2d hosted direct x86-64路线。实际assemble1、build1、emit2、compile1、verify6，原进程exit0。总计**10,009 entered/completed：9,970 success、27 Core拒绝、12 ABI拒绝**，包括全部4,984次选择值幂等检查与2次相邻非重叠区间检查。5,011条BASE完整记录逐字节等于执行前参考。独立原件读取完成139,873项检查，其中4,984个成功输出的两标签保持不等式及binary64端点紧性均用精确有理数核验；读取没有再执行候选。完整公开记录、原镜像及私密环境/命令/封套已分别保管。
+
+父进程RESULT写入前wall为4.955560952992528秒、CPU为3.9654399350000005秒，子进程CPU为0.797922759秒。这些范围不包含全部研发与部署成本。原生固定面板通过未完成整个worker自举、通用机器精化、业务采用或RSI净收益。
+
+[ACT实际数学资格](fee_aware_act_wide_r1_math_r2/ACTUAL_QUALIFICATION_R2_ZH.md)保留原R0在150秒墙时边界退出1的结果，仅对缺少的197条执行独立R2后缀，后缀exit0。另一原件读取器合并前缀/后缀，得到**8,633条唯一连续原记录：8,591数值成功、39 Core拒绝、2 ABI extent、1 ABI alias、不确定0**。8,525个既有动作全部保持；三份实际causal forecast在五档费用下形成15个额外成功输入。合并报告写出前345,297项检查，包含ZIP回读后的终态为345,305项。原R0额外开始但未完整结束的limb调用及失败成本保留，不能称一次新跑的8,633项全绿。本数学阶段native调用为0，同源原生封套另行推进。
+
+Gaussian完整state journal候选沿用原owner、File/witness和单写者。R1补上正常Observe提交后完整checkpoint/cursor推进、冷重开及下一request从新帧构造的回归。旧FIRST夹具与当前seed的nonce不一致已定位；R1只在明确标注的结构夹具副本中重绑回显，原捕获件不变。该源码11项测试目前仅已编写，Rust/worker/native执行为0。原worker迟到/取消时已正常返回的完整帧保管、实际invocation绑定和同journal可信端口继续接线。
+
+当前120候选的最小4+1工程门正在准备独立GitHub cold-build封套。原h操作尚无可确认终态，继续按原身份观察。全局CI另有旧codespell源身份过期及并发main更新后的取消，不能写当前main全绿。既有2395分层资格、后来的定向资格及新候选各自绑定源码。下一个完整闭合点仍是原worker真实完成→同一journal接纳→forecast/有费动作→原学习owner独立选择→不同新任务实际采用。维持7族/11角色/17合法绑定和当前6个Mixed核，按实际状态差异、负迁移与净成本决定新增分化类型。
