@@ -31,7 +31,6 @@ jobs:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
-      OUT: ${{ runner.temp }}/quadratic-full-originals
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -52,19 +51,19 @@ jobs:
           import os, resource, runpy, sys
           resource.setrlimit(resource.RLIMIT_CPU, (480, 480))
           sys.path.insert(0, os.getcwd())
-          sys.argv = ["qualify.py", "--output", os.environ["OUT"], "--replay", "full"]
+          sys.argv = ["qualify.py", "--output", os.path.join(os.environ["RUNNER_TEMP"], "quadratic-full-originals"), "--replay", "full"]
           runpy.run_path("qualify.py", run_name="__main__")
           PY
       - name: Preserve exact originals as Git blobs without moving refs
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$OUT"
+        run: python tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$RUNNER_TEMP/quadratic-full-originals"
       - name: Retain all originals including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hcsn-quadratic-readout-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.OUT }}
+          path: ${{ runner.temp }}/quadratic-full-originals
           if-no-files-found: error
           retention-days: 30
