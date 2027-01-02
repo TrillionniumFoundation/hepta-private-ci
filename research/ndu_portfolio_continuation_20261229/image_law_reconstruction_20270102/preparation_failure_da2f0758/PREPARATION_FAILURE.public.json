@@ -1,0 +1,252 @@
+{
+  "schema": "hepta.image-law-preparation-failure-public.v1",
+  "request_id": "ndu-image-law-reconstruction-288d085a-20270102-v1",
+  "scientific_freeze": {
+    "sha256": "da2f07584faacd20e93edf20fdeb5fdeace3dfc958610822732949087472c97d",
+    "members": 20,
+    "member_bytes": 171045,
+    "cloud_entry_bytes": 195100,
+    "cloud_entry_sha256": "52244984eb48f373c0363dc62a5aaf7b6940e1fa3c43d721e0684f6f68516dcb",
+    "source_commits": [
+      "083cc8f02cb42310f598325f41c41fca85a15097",
+      "909389cbf88945e123493b0a9ba6c4f2a61a6e8e"
+    ]
+  },
+  "original_operator": {
+    "exit_code": 0,
+    "stdout_bytes": 17159,
+    "stdout_sha256": "5ccedfd333081bccb9fad550b0333ea3e99d42483cbb7fd563741620c1b6168c",
+    "output_complete": true,
+    "output_durable": true
+  },
+  "remote_authority": {
+    "router_state": "RECONCILIATION_REQUIRED",
+    "adapter_state": "unknown",
+    "submit_attempts": 1,
+    "cloud_execution_stopped": false,
+    "runtime_release_confirmed": false,
+    "scientific_terminal_receipt_available": false,
+    "scientific_success_claimed": false
+  },
+  "source_bound_failure": {
+    "phase": "prepare_execute",
+    "error": {
+      "module": "builtins",
+      "class": "RuntimeError"
+    },
+    "later_status_read_error": {
+      "module": "builtins",
+      "class": "FileNotFoundError"
+    },
+    "exception_message_or_stack_retained": false,
+    "phase_raw_bytes": 25052,
+    "phase_raw_sha256": "6094cce71f030c8f922b53a9245b32f4a55d49829a9e2d7e729460506c6644cc",
+    "phase_rows": 18,
+    "canonical_chain_valid": true,
+    "all_enter_calls_closed": true,
+    "payload_and_original_ledger_binding_verified": true,
+    "source_files": {
+      "hepta_colab.py": {
+        "bytes": 66082,
+        "sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756"
+      },
+      "stage_phase_receipts.py": {
+        "bytes": 14626,
+        "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+      },
+      "remote_runner.py": {
+        "bytes": 42920,
+        "sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3"
+      },
+      "colab_private_cpu600.py": {
+        "bytes": 16064,
+        "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+      }
+    },
+    "scientific_wrapper_not_reached_by_this_original_invocation": true,
+    "proof_scope": "exact original adapter control flow plus its complete source-bound failure chain",
+    "preparation_remote_partial_effects": "unknown",
+    "iopub_file_observed_exists": false
+  },
+  "scientific_work_of_this_original_invocation": {
+    "model_constructions": 0,
+    "model_forwards": 0,
+    "image_batches": 0,
+    "image_predictions": 0,
+    "loss_computations": 0,
+    "exact_image_atom_computations": 0,
+    "backwards": 0,
+    "ndu_roots": 0,
+    "scientific_result_and_nine_arrays_produced": false,
+    "does_not_claim_no_work_by_any_other_task": true
+  },
+  "phase_projection": [
+    {
+      "sequence": 1,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 2,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "details": {}
+    },
+    {
+      "sequence": 3,
+      "phase": "local_dispatch_claimed",
+      "transition": "OBSERVED",
+      "details": {
+        "submit_attempts": 1
+      }
+    },
+    {
+      "sequence": 4,
+      "phase": "claim_absence_check",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 5,
+      "phase": "claim_absence_check",
+      "transition": "RETURN",
+      "details": {}
+    },
+    {
+      "sequence": 6,
+      "phase": "prepare_execute",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 7,
+      "phase": "prepare_execute",
+      "transition": "RAISE",
+      "details": {
+        "error": {
+          "class": "RuntimeError",
+          "module": "builtins"
+        }
+      }
+    },
+    {
+      "sequence": 8,
+      "phase": "refresh_error_observed",
+      "transition": "OBSERVED",
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      }
+    },
+    {
+      "sequence": 9,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 10,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "details": {}
+    },
+    {
+      "sequence": 11,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 12,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "details": {}
+    },
+    {
+      "sequence": 13,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 14,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "details": {}
+    },
+    {
+      "sequence": 15,
+      "phase": "provider_open",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 16,
+      "phase": "provider_open",
+      "transition": "RETURN",
+      "details": {}
+    },
+    {
+      "sequence": 17,
+      "phase": "provider_disconnect",
+      "transition": "ENTER",
+      "details": {}
+    },
+    {
+      "sequence": 18,
+      "phase": "provider_disconnect",
+      "transition": "RETURN",
+      "details": {}
+    }
+  ],
+  "formal_close_plan": {
+    "operator_exit_code": 2,
+    "router_error": "CPU600_MAINTENANCE_INCOMPLETE",
+    "router_primary_error": "MANAGER_PLAN_NOT_COMPLETE",
+    "manager_primary_error": "ORIGINAL_SOURCE_CHANGED",
+    "provider_calls": 0,
+    "scientific_state_unchanged": "unknown",
+    "runtime_released": false,
+    "router_raw": {
+      "bytes": 3556,
+      "sha256": "9743e0bbaab70544368c838678225909c41e650218908a49bf327e6cd23ed2d5"
+    },
+    "manager_raw": {
+      "bytes": 4820,
+      "sha256": "192d21e44f6f57e855cf16d1e810c920a615a9560f79c63e69f208e9c4de2973"
+    },
+    "operation_raw": {
+      "bytes": 2927,
+      "sha256": "0a704abb0d824b0a449b955a912afbd4daab96c0b84f8206c003f8c1608804e8"
+    }
+  },
+  "diagnostic_error_preserved": {
+    "first_forensic_operator_exit_code": 1,
+    "error": "sqlite3.OperationalError: no such table: events",
+    "cause": "SQLite URI omitted file: prefix and created a separate 0-byte filename containing ?mode=ro",
+    "original_jobs_database_written": false,
+    "accidental_file_bytes": 0,
+    "accidental_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "creation_time_bound_to_first_diagnostic": true,
+    "empty_file_moved_to_private_failure_evidence": true,
+    "corrected_forensic_exit_code": 0,
+    "corrected_uri": "Path.as_uri() + ?mode=ro",
+    "provider_calls": 0
+  },
+  "replay_or_adoption": {
+    "same_scientific_request_replay_permitted": false,
+    "automatic_science_retry": false,
+    "source_or_policy_pins_modified": false,
+    "production_adoption_authorized": false
+  },
+  "private_original_archive": {
+    "bytes": 131044,
+    "sha256": "7d2e73e5b0957f3c95cef68c7ee53796d75ec3bcc99da8c4a703cf942a4e9c7e",
+    "members": 13,
+    "version_pinned_transfer": true,
+    "crc_and_all_member_hashes_verified": true
+  }
+}

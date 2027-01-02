@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.image-law-kaggle-normal-evaluation-public.v1",
+  "observed_at": "2027-01-02T15:39:15.372722+00:00",
+  "elapsed_seconds": 2.878,
+  "operator_exit_code": 0,
+  "normal_route": "hepta-compute evaluate --provider kaggle --accelerator cpu --timeout 60",
+  "configured_accounts_checked": 3,
+  "candidates": [
+    {
+      "account_label": "configured_account_1",
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "observed_at": "2027-01-02T15:39:12.495134+00:00",
+      "completed_at": "2027-01-02T15:39:15.353385+00:00"
+    },
+    {
+      "account_label": "configured_account_2",
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "observed_at": "2027-01-02T15:39:12.495349+00:00",
+      "completed_at": "2027-01-02T15:39:15.372480+00:00"
+    },
+    {
+      "account_label": "configured_account_3",
+      "provider": "kaggle",
+      "authenticated": false,
+      "ready": false,
+      "resource": {
+        "accelerator": "cpu"
+      },
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "observed_at": "2027-01-02T15:39:12.495493+00:00",
+      "completed_at": "2027-01-02T15:39:14.888384+00:00"
+    }
+  ],
+  "automatic_account_rotation": false,
+  "quota_is_allocation_guarantee": false,
+  "new_plan_count": 0,
+  "new_allocate_count": 0,
+  "new_scientific_submission_count": 0,
+  "remote_effect_unknown_scope": "The field is retained exactly for the authentication refresh RPC; it is not evidence of an allocated scientific runtime.",
+  "source_profile_compatibility_qualified": false
+}
