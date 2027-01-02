@@ -11,6 +11,7 @@ use std::sync::Arc;
 use codex_hepta_agentd::NativeTerminalCaptureBindingV1;
 use codex_hepta_agentd::NativeTerminalSignedOutcomeWireV1;
 use codex_hepta_agentd::SignedNativeTerminalOutcomeV1;
+#[cfg(test)]
 use codex_hepta_agentd::native_terminal_outcome_relation_payload_v1;
 use codex_hepta_infer_core::durable_control::capture::MAX_CAPTURE_REQUEST_BYTES_V1;
 use codex_hepta_neuron::AnchorWitnessStore;
@@ -46,6 +47,18 @@ pub trait NativeObservedOutcomeAuthorityV1: Send + Sync {
         payload: &NativeObserverPayloadV1,
         observed: &NativeObservedTurnV1,
     ) -> impl Future<Output = Result<SignedNativeTerminalOutcomeV1>> + Send;
+
+    /// Explicit typed-profile opt-in. The implementation checks current owner
+    /// authority and independently signs the complete V3 relation and Outcome.
+    /// Existing authorities reject this profile without manufacturing a label.
+    fn observe_typed_retrieval(
+        &self,
+        _request: &NativeObserverRequestV1,
+        _payload: &NativeTypedRetrievalObserverPayloadV3,
+        _observed: &NativeObservedTurnV1,
+    ) -> impl Future<Output = Result<SignedNativeTerminalOutcomeV1>> + Send {
+        async { Err("typed retrieval Observer authority is not configured".into()) }
+    }
 }
 
 /// Original private journal plus an independently durable host-owned frontier.
@@ -178,6 +191,17 @@ impl<A: NativeObservedOutcomeAuthorityV1> UnixNativeTerminalObserverServerV1<A> 
         }
         let (payload, binding) = decode_submission(&request, self.endpoint)?;
         let observed = &binding.observation;
+        let (output, support) = match &payload {
+            VersionedNativeObserverPayload::Native(value) => {
+                (&value.output, binding.outcome_support_digest()?)
+            }
+            VersionedNativeObserverPayload::TypedRetrieval(value) => {
+                (&value.output, value.binding()?.outcome_support_digest()?)
+            }
+            VersionedNativeObserverPayload::Retrieval(_) => {
+                return Err("unsupported Observer listener profile".into());
+            }
+        };
         if !self.store.begin(request.clone())? {
             return Ok(self
                 .store
@@ -211,7 +235,7 @@ impl<A: NativeObservedOutcomeAuthorityV1> UnixNativeTerminalObserverServerV1<A> 
             || physical.source_admission_digest != observed.native_payload_digest
             || physical.source_admission_digest != observed.source_admission_digest
             || codex_request_digest(intent) != observed.codex_request_digest
-            || captured.output_payload() != serde_json::to_vec(&payload.output)?
+            || captured.output_payload() != serde_json::to_vec(output)?
         {
             return self
                 .store
@@ -219,7 +243,29 @@ impl<A: NativeObservedOutcomeAuthorityV1> UnixNativeTerminalObserverServerV1<A> 
                     reason: "submitted capture differs from the original observed turn".into(),
                 }));
         }
-        let signed = match self.authority.observe(&request, &payload, &captured).await {
+        if let VersionedNativeObserverPayload::TypedRetrieval(value) = &payload
+            && value.require_observed_context(&captured).is_err()
+        {
+            return self
+                .store
+                .finish(response(NativeObserverResponseStateV1::Refused {
+                    reason: "typed capture differs from original observed Context bytes".into(),
+                }));
+        }
+        let result = match &payload {
+            VersionedNativeObserverPayload::Native(value) => {
+                self.authority.observe(&request, value, &captured).await
+            }
+            VersionedNativeObserverPayload::TypedRetrieval(value) => {
+                self.authority
+                    .observe_typed_retrieval(&request, value, &captured)
+                    .await
+            }
+            VersionedNativeObserverPayload::Retrieval(_) => {
+                return Err("unsupported Observer listener profile".into());
+            }
+        };
+        let signed = match result {
             Ok(signed) => signed,
             Err(_) => {
                 return Ok(serde_json::to_string(&response(
@@ -229,15 +275,12 @@ impl<A: NativeObservedOutcomeAuthorityV1> UnixNativeTerminalObserverServerV1<A> 
         };
         let principal = &self.config.principal_id;
         if signed.outcome.episode_id != observed.run_id
-            || signed.outcome.support_digest != binding.outcome_support_digest()?
+            || signed.outcome.support_digest != support
             || &signed.outcome.observer.principal_id != principal
             || &signed.outcome_evidence.principal_id != principal
             || &signed.relation_evidence.principal_id != principal
             || signed.relation_evidence.payload_digest
-                != Digest32::of_bytes(&native_terminal_outcome_relation_payload_v1(
-                    &binding,
-                    &signed.outcome,
-                )?)
+                != Digest32::of_bytes(&payload.relation_payload(&signed)?)
         {
             return Err("Observer authority returned an unrelated signed outcome".into());
         }
@@ -266,7 +309,10 @@ fn validate_identity(request: &NativeObserverRequestV1) -> Result<()> {
 fn decode_submission(
     request: &NativeObserverRequestV1,
     endpoint: Digest32,
-) -> Result<(NativeObserverPayloadV1, NativeTerminalCaptureBindingV1)> {
+) -> Result<(
+    VersionedNativeObserverPayload,
+    NativeTerminalCaptureBindingV1,
+)> {
     validate_identity(request)?;
     if request.operation != NativeObserverOperationV1::Submit {
         return Err("Observer attempt must begin with Submit".into());
@@ -281,18 +327,36 @@ fn decode_submission(
     {
         return Err("Observer payload size or digest mismatch".into());
     }
-    let payload: NativeObserverPayloadV1 = serde_json::from_str(body)?;
-    let binding = payload.binding()?;
+    let payload = VersionedNativeObserverPayload::decode(body)?;
+    let (binding, physical, ledger, observer, predecessor) = match &payload {
+        VersionedNativeObserverPayload::Native(value) => (
+            value.binding()?,
+            &value.native_record_digest,
+            &value.ledger_binding_digest,
+            &value.observer_endpoint_digest,
+            &value.expected_predecessor,
+        ),
+        VersionedNativeObserverPayload::TypedRetrieval(value) => (
+            value.binding()?.terminal,
+            &value.native_record_digest,
+            &value.ledger_binding_digest,
+            &value.observer_endpoint_digest,
+            &value.expected_predecessor,
+        ),
+        VersionedNativeObserverPayload::Retrieval(_) => {
+            return Err("unsupported Observer listener profile".into());
+        }
+    };
     let identity = serde_json::to_vec(&(
         binding.observation.operation_id.as_str(),
-        &payload.native_record_digest,
-        &payload.ledger_binding_digest,
-        &payload.observer_endpoint_digest,
-        &payload.expected_predecessor,
+        physical,
+        ledger,
+        observer,
+        predecessor,
         &request.request_digest,
         body,
     ))?;
-    if payload.observer_endpoint_digest != endpoint.to_string()
+    if observer != &endpoint.to_string()
         || Digest32::of_parts(&[b"hepta.native-capture.attempt.v1\0", &identity]).to_string()
             != request.attempt_id
     {
