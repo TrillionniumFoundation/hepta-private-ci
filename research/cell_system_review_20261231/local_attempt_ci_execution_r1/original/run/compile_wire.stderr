@@ -1,0 +1,113 @@
+warning: constant `MAX_ATTEMPTS` is never used
+ --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:7:11
+  |
+7 | pub const MAX_ATTEMPTS: usize = 128;
+  |           ^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `ContextMismatch`, `IntentConflict`, `UnknownIntent`, `ObservationConflict`, `AttemptLimit`, and `Arithmetic` are never constructed
+  --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:12:5
+   |
+10 | pub enum Error {
+   |          ----- variants in this enum
+11 |     MissingIdentity,
+12 |     ContextMismatch,
+   |     ^^^^^^^^^^^^^^^
+13 |     IntentConflict,
+   |     ^^^^^^^^^^^^^^
+14 |     UnknownIntent,
+   |     ^^^^^^^^^^^^^
+15 |     ObservationConflict,
+   |     ^^^^^^^^^^^^^^^^^^^
+16 |     AttemptLimit,
+   |     ^^^^^^^^^^^^
+17 |     Arithmetic,
+   |     ^^^^^^^^^^
+   |
+   = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: struct `Key` is never constructed
+  --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:80:12
+   |
+80 | pub struct Key {
+   |            ^^^
+
+warning: method `key` is never used
+  --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:87:12
+   |
+86 | impl LocalAttemptIntentV1 {
+   | ------------------------- method in this implementation
+87 |     pub fn key(&self) -> Key {
+   |            ^^^
+
+warning: enum `Metric` is never used
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:116:10
+    |
+116 | pub enum Metric {
+    |          ^^^^^^
+
+warning: constant `METRICS` is never used
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:125:11
+    |
+125 | pub const METRICS: [Metric; 6] = [Metric::WallNanos, Metric::CpuNanos,
+    |           ^^^^^^^
+
+warning: enum `Recorded` is never used
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:163:10
+    |
+163 | pub enum Recorded {
+    |          ^^^^^^^^
+
+warning: struct `Entry` is never constructed
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:169:12
+    |
+169 | pub struct Entry {
+    |            ^^^^^
+
+warning: enum `Aggregation` is never used
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:175:10
+    |
+175 | pub enum Aggregation {
+    |          ^^^^^^^^^^^
+
+warning: struct `Summary` is never constructed
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:181:12
+    |
+181 | pub struct Summary {
+    |            ^^^^^^^
+
+warning: method `complete` is never used
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:190:12
+    |
+188 | impl Summary {
+    | ------------ method in this implementation
+189 |     /// Unknown or pending is never reported as a complete measured zero.
+190 |     pub fn complete(&self) -> Measurement {
+    |            ^^^^^^^^
+
+warning: struct `LocalAttemptLedgerV1` is never constructed
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:202:12
+    |
+202 | pub struct LocalAttemptLedgerV1 {
+    |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `record`, `entries`, and `summary` are never used
+   --> /home/runner/work/_temp/local-attempt-53252209988-1/run/local_attempt.rs:210:12
+    |
+209 | impl LocalAttemptLedgerV1 {
+    | ------------------------- associated items in this implementation
+210 |     pub fn new(scope: Digest, owner_epoch: Digest, accounting_manifest: Digest) -> Result<Self, Error> {
+    |            ^^^
+...
+217 |     pub fn record(&mut self, record: Record) -> Result<Recorded, Error> {
+    |            ^^^^^^
+...
+247 |     pub fn entries(&self) -> impl Iterator<Item = &Entry> { self.entries.values() }
+    |            ^^^^^^^
+248 |
+249 |     pub fn summary(&self, metric: Metric) -> Result<Summary, Error> {
+    |            ^^^^^^^
+
+warning: 13 warnings emitted
+
