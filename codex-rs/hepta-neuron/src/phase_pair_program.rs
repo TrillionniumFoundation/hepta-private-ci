@@ -72,6 +72,11 @@ impl PhasePairProgramConfigV1 {
         })
     }
 
+    /// Identity of the monotonic clock domain; this getter grants no authority.
+    pub fn clock_epoch(&self) -> Digest32 {
+        self.clock_epoch
+    }
+
     pub fn model_digest(&self) -> Digest32 {
         self.model_digest
     }
@@ -109,6 +114,11 @@ pub struct PhasePairProgramCheckpointV1 {
 }
 
 impl PhasePairProgramCheckpointV1 {
+    /// Configuration committed into this opaque checkpoint.
+    pub fn config_digest(&self) -> Digest32 {
+        self.config
+    }
+
     pub fn probability_bits(&self) -> &[u64; 16] {
         &self.probability_bits
     }
