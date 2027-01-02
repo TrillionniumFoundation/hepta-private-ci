@@ -337,10 +337,10 @@ jobs:
           trap 'rm -f "$query_targets"' EXIT
           ./.github/scripts/run-bazel-query-ci.sh --output=label -- "${bazel_test_query}" \
             | LC_ALL=C sort > "$query_targets"
-          mapfile -t bazel_targets < "$query_targets"
-
+          bazel_target_count=0
           selected_targets=()
-          for bazel_target in "${bazel_targets[@]}"; do
+          while IFS= read -r bazel_target || [[ -n "${bazel_target}" ]]; do
+            bazel_target_count=$((bazel_target_count + 1))
             target_bucket="$(
               printf '%s\n' "${bazel_target}" \
                 | cksum \
@@ -349,14 +349,14 @@ jobs:
             if [[ "${target_bucket}" == "${BAZEL_TEST_SHARD}" ]]; then
               selected_targets+=("${bazel_target}")
             fi
-          done
+          done < "$query_targets"
 
           if [[ ${#selected_targets[@]} -eq 0 ]]; then
             echo "No Bazel test targets selected for Windows shard ${BAZEL_TEST_SHARD}/${BAZEL_TEST_SHARD_COUNT}." >&2
             exit 1
           fi
 
-          echo "Selected ${#selected_targets[@]} of ${#bazel_targets[@]} Bazel test targets for Windows shard ${BAZEL_TEST_SHARD}/${BAZEL_TEST_SHARD_COUNT}."
+          echo "Selected ${#selected_targets[@]} of ${bazel_target_count} Bazel test targets for Windows shard ${BAZEL_TEST_SHARD}/${BAZEL_TEST_SHARD_COUNT}."
 
           bazel_test_args=(
             test
