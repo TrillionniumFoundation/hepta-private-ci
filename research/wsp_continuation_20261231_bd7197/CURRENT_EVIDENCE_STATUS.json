@@ -1,13 +1,13 @@
 {
-  "schema": "hepta.wsp.current-evidence-status.r39",
-  "revision": "R39",
+  "schema": "hepta.wsp.current-evidence-status.r40",
+  "revision": "R40",
   "timezone_for_user": "America/New_York",
   "historical_status": {
     "commit": "b16cf4f034fb422453d6751b27ba4113c2708f7d",
     "path": "research/wsp_continuation_20261231_bd7197/CURRENT_EVIDENCE_STATUS.json",
     "study_tree": "12053959c7fb9d0b1d78c66a7ec2ec8679dfb561"
   },
-  "publication_main_pin": "8065b452c18e6ae08a15252757164abd695996c0",
+  "publication_main_pin": "5ff9d72a20db53c7d804d389ab172c98e8522f5e",
   "interface_deep_review_pin": "ff7a0dc462821bdfc168728f29168cc189846fab",
   "all_requested_blockers_closed": false,
   "continuous_twenty_hour_research_completed": false,
@@ -195,7 +195,24 @@
       "source_stage_partial_intent_saved": true,
       "source_stage_stdout_bytes": 0,
       "source_stage_stderr_bytes": 0,
-      "original_science_budget_unchanged": true
+      "original_science_budget_unchanged": true,
+      "source_completion_r2": {
+        "job": "1a2d5bf9baf-2493-100a",
+        "state": "COMPLETED_SOURCE_ONLY",
+        "external_exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "source_files": 91,
+        "all_intended_files": 102,
+        "new_original_members": 101,
+        "original_failed_prefix_files": 1,
+        "receipt_bytes": 16227,
+        "receipt_sha256": "e8bce63c108bb3d82f8b87c415cb023ec3a931ebf26f5dc6768ca3affaa17729",
+        "elapsed_before_receipt_seconds": 20.81827216000238,
+        "metadata_job": "1a2d5c22500-2493-104e",
+        "metadata_state": "DISPATCHED_NOT_YET_REVIEWED",
+        "scientific_execution_admitted": false
+      }
     }
   },
   "interval_consumer": {
@@ -365,8 +382,8 @@
     "clone_history_size_reduction_claimed": false,
     "CI_rules_changed": false,
     "review_tree": "8aff6490f15bdad153a6aea9fec69840c55471be",
-    "actual_final_CI": "a507 has actual NDU bridge and native owner failures; prepared narrow fixes plus fixed-main integration not yet applied in R39",
-    "r39_source_only_repairs": true,
+    "actual_final_CI": "Reviewed fixes applied with pinned main merge; actual merged-head CI pending",
+    "r39_source_only_repairs": false,
     "local_candidate_checks": {
       "codespell_unit_discovery_exit0": true,
       "ndu_metadata_12_tests_exit0": true,
@@ -377,12 +394,28 @@
       "remaining_reason": "merge-only temporal_secant check absent on a507; exact file present in main and in existing review",
       "new_main_owned_module_requirement": "frame and forecast",
       "complete_CI_green": false
+    },
+    "main_integration": {
+      "main": "5ff9d72a20db53c7d804d389ab172c98e8522f5e",
+      "base": "8065b452c18e6ae08a15252757164abd695996c0",
+      "previous_head": "fb6b1af886fd994b72dd5356ad0fc115bfe7eed7",
+      "exact_subtree_three_way_merge": true,
+      "shared_existing_leaf": "hia/cargo_owned_object.rs",
+      "retained_main_current_status_body": true,
+      "owned_modules": [
+        "gaussian_pairwise_frame",
+        "gaussian_pairwise_forecast"
+      ],
+      "synthetic_metadata_tests": 18,
+      "synthetic_metadata_tests_exit0": true,
+      "whole_CI_pass": false,
+      "review_tree": "8a58110b4ebb1f692d69cbb4a759b650b06f822a"
     }
   },
   "user_date": "2027-01-01",
   "previous_status": {
-    "commit": "a5078eea979cd1de7a67044d495a855c4f8968af",
-    "schema": "hepta.wsp.current-evidence-status.r38"
+    "commit": "fb6b1af886fd994b72dd5356ad0fc115bfe7eed7",
+    "schema": "hepta.wsp.current-evidence-status.r39"
   },
   "latest_scoped_repository_read": {
     "commit": "554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1",

@@ -1,14 +1,16 @@
 //! Concrete durable learning-ledger sink for retrieval assignment evidence.
 //!
-//! This adapter owns one host-authorized DurableLedger handle. Agentd never
-//! invents a parallel file format or treats an in-memory callback as durable
-//! causal evidence.
+//! This adapter uses the original host-authorized writer through the intuition
+//! learning sink. Standalone construction moves one writer into that sink;
+//! shared composition borrows the same Arc without opening another Ledger.
 //!
-//! Reads that are never acknowledged, expire, or are evicted from the serving
-//! lease registry produce no assignment event. Their absence is unknown exposure,
-//! not a negative outcome or a complete sample of retrieval requests. An
-//! acknowledged empty/abstaining response is recorded with no exposed context.
+//! The publication-selector route records only its explicit response ACK.
+//! Typed operation V2 separately retains initial assignment preparation receipts.
+//! Neither an absent record nor an append proves physical context/model exposure;
+//! the two identity domains are not converted into one another.
 
+use std::sync::Arc;
+#[cfg(test)]
 use std::sync::Mutex;
 #[cfg(test)]
 use std::sync::atomic::AtomicUsize;
@@ -33,7 +35,7 @@ mod selector;
 pub(crate) use selector::RetainedRetrievalAssignmentReceiptV1;
 
 pub struct CognitiveRetrievalLearningSink {
-    writer: Mutex<LedgerWriter>,
+    learning: Arc<crate::IntuitionPolicyLearningSink>,
     #[cfg(test)]
     append_attempts: AtomicUsize,
     #[cfg(test)]
@@ -57,8 +59,12 @@ pub(crate) struct RetrievalAppendPauseControl {
 impl CognitiveRetrievalLearningSink {
     #[must_use]
     pub fn new(writer: LedgerWriter) -> Self {
+        Self::from_shared(Arc::new(crate::IntuitionPolicyLearningSink::new(writer)))
+    }
+
+    pub(crate) fn from_shared(learning: Arc<crate::IntuitionPolicyLearningSink>) -> Self {
         Self {
-            writer: Mutex::new(writer),
+            learning,
             #[cfg(test)]
             append_attempts: AtomicUsize::new(0),
             #[cfg(test)]
@@ -72,11 +78,9 @@ impl CognitiveRetrievalLearningSink {
         &self,
         operation: impl FnOnce(&LedgerWriter) -> T,
     ) -> Result<T, String> {
-        let writer = self
-            .writer
-            .lock()
-            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())?;
-        Ok(operation(&writer))
+        self.learning
+            .with_writer(|writer| operation(writer))
+            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())
     }
 
     // Historical fixture compatibility only. Production always records the
@@ -170,15 +174,15 @@ impl CognitiveRetrievalLearningSink {
                 .map_err(|_| "append test release deadline exceeded".to_string())?;
         }
         let result = self
-            .writer
-            .lock()
-            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())
-            .and_then(|mut writer| {
+            .learning
+            .with_writer(|writer| {
                 let receipt = writer
                     .append_retrieval_assignment_current(assignment.clone())
                     .map_err(|error| error.to_string())?;
-                RetainedRetrievalAssignmentReceiptV1::from_owner(&writer, &assignment, receipt)
-            });
+                RetainedRetrievalAssignmentReceiptV1::from_owner(writer, &assignment, receipt)
+            })
+            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())
+            .and_then(std::convert::identity);
         #[cfg(test)]
         if let Some(pause) = pause {
             let _ = pause.completed.send(());
@@ -225,6 +229,18 @@ impl CognitiveRetrievalLearningSink {
             .map(|retained| retained.append_receipt().clone())
     }
 }
+
+#[path = "cognitive_retrieval_recording.rs"]
+mod recording;
+#[path = "cognitive_retrieval_wire.rs"]
+pub(crate) mod wire;
+pub(crate) use recording::RetrievalAppendIntentV2;
+pub(crate) use recording::RetrievalCommitProgressV2;
+#[path = "cognitive_retrieval_identity.rs"]
+mod identity;
+pub(crate) use identity::RetrievalCommitQueryV2;
+pub(crate) use recording::RetrievalCommitStateV2;
+pub(crate) use recording::RetrievalRecordingErrorV2;
 
 #[cfg(test)]
 #[path = "cognitive_retrieval_learning_tests.rs"]

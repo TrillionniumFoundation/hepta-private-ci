@@ -1,0 +1,142 @@
+{
+  "protocol": "continuous_residual_exact_algebra_reuse_v4",
+  "status": "Exact algebraic equivalence qualification passed; complete V4 continuous-risk panel has not executed.",
+  "files": [
+    {
+      "name": "certify_export.py",
+      "git_blob": "33f607c1f3098eb8f22a7dbb5c92df1feac7374d"
+    },
+    {
+      "name": "exact_cell_bounds.py",
+      "git_blob": "f70079e1e65fa916349e9e725f671b78d9217a46"
+    },
+    {
+      "name": "continuous_panel_support.py",
+      "git_blob": "8e0f863fd5eeaaaa5d645b5dbf54a05dd5c3957c"
+    },
+    {
+      "name": "rigorous_weight_bounds.py",
+      "git_blob": "d6e58d35c216483f86b7f441e28c6a5992249456"
+    },
+    {
+      "name": "PANEL_PROTOCOL.json",
+      "git_blob": "f73a556c4388cf9ce83a5c33a180e4548ebc0d36"
+    },
+    {
+      "name": "reference_panel_support_v3.py",
+      "git_blob": "99d7034bf3181de1ed6310ab225a2e9ab551fa14"
+    },
+    {
+      "name": "qualify_exact_reuse.py",
+      "git_blob": "57164d65f240034fd7838ee0b51884a61df0f9ec"
+    },
+    {
+      "name": "REUSE_PROTOCOL.json",
+      "git_blob": "df4bf6e68422a069f9f5f0424e868ec51ec015f7"
+    },
+    {
+      "name": "V4_EXACT_REUSE_PROOF_ZH.md",
+      "git_blob": "7a093c82683fdc618d33927c9f584f9c3ff670e6"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "FIELDS.npz",
+      "bytes": 1818750,
+      "sha256": "93617b6480b38ca27c03e20ca89bea24d40817e72c49a27379dcb9a445b3ff60"
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 669,
+      "sha256": "eeecbe8b35ea87454c2eb49360638609fb05929cdbb98c021fd1bf98707797ec",
+      "git_blob": "f3b0b8983a5fbadb101f8ef92338ab39a4a6d8c3"
+    },
+    {
+      "name": "RECONSTRUCTION.npz",
+      "bytes": 38778,
+      "sha256": "ac13e48106ffbe72b9c47c796cb6aebda32d9f4c597e0eccbf78f694c767f688",
+      "git_blob": "e29335df0d327c425cb232be7d662c3c81720e8f"
+    }
+  ],
+  "run": {
+    "steps": [
+      "A fresh child: python3 qualify_exact_reuse.py",
+      "On success, a separate fresh child: python3 certify_export.py \"$HEPTA_PRIVATE_INPUT_ROOT\""
+    ],
+    "auxiliary_cpu_limit_seconds": 45,
+    "panel_cpu_limit_seconds": 120,
+    "source_work_directory_must_be_writable": true,
+    "private_inputs_read_only": true
+  },
+  "geometry_unchanged": {
+    "residual_cells": 2584,
+    "time_slabs": 34,
+    "initial_trace_cells": 176,
+    "original_full_interface_checks": 2127,
+    "internal_restriction_interface_checks": 9384
+  },
+  "outputs": {
+    "raw_residual_cells": "17 immutable PANEL_CELL_BLOCK_000..016.json.gz, each at most 3.5 MiB; indexed by PANEL_CELLS_MANIFEST.json. No monolithic raw cell file.",
+    "initial_trace_cells": "PANEL_INITIAL_CELLS.json.gz, 176 records; hash/count in result.",
+    "ordinary_outputs": [
+      "PANEL_SOURCE.json",
+      "PANEL_PARTIAL.json",
+      "PANEL_PROGRESS.json",
+      "PANEL_RESULT.json",
+      "PANEL_CELLS_MANIFEST.json",
+      "RECONSTRUCTION.npz"
+    ],
+    "optional_auxiliary_outputs": [
+      "REUSE_SOURCE.json",
+      "REUSE_CASES.json",
+      "REUSE_RESULT.json"
+    ],
+    "maximum_count": 27
+  },
+  "actual_local_equivalence": {
+    "checks": 1474,
+    "passed": 1474,
+    "exact_scalar_comparisons": 8487,
+    "elapsed_seconds": 1.7826388370012864,
+    "cpu_seconds": 1.742674754,
+    "operation_cpu_seconds": {
+      "old_restriction": 0.39333614699999875,
+      "new_restriction": 0.10540395400000038,
+      "old_bernstein": 0.06943041399999955,
+      "new_bernstein": 0.07950557800000024,
+      "old_hull": 0.7062177060000016,
+      "new_hull": 0.2872015059999999
+    },
+    "scope": "Algebraic operators only; no HCSN PDE/dual/trajectory/panel execution."
+  },
+  "preserved_auxiliary_originals": [
+    {
+      "name": "REUSE_SOURCE.json",
+      "bytes": 1193,
+      "sha256": "68a4ff710fb6e26920fc1150ce60d025840343981c372f993ddcbf9505e0c5a0",
+      "git_blob": "e44a6f3e3b4cb63357257841f1462bbeb579728a"
+    },
+    {
+      "name": "REUSE_CASES.json",
+      "bytes": 50521,
+      "sha256": "72a26384f8e87f914777ad92f8c14f3d468333a18fe94224b273f3520a1ea6fc",
+      "git_blob": "61f73a1f00839f7b27ab7f14dc3567ba2235e094"
+    },
+    {
+      "name": "REUSE_RESULT.json",
+      "bytes": 214413,
+      "sha256": "eb11d0b40c449ec62ee1880bcda45166fc8b502c0660a7431a25419a33251371",
+      "git_blob": "a634e30a3b5bc162d69b932303d8955b79e6194f"
+    }
+  ],
+  "previous_panel": {
+    "protocol_blob": "3b3ad994c9277e4519f408fe47a7279748dbf1a8",
+    "completed_cells": 1368,
+    "planned_cells": 2584,
+    "final_result_present": false,
+    "receipt_sha256": "1e48e5ea533c034c9ee292940d6675da75314ca057d6846956f9c96fc75c590f"
+  },
+  "warning": "Standalone Bernstein conversion was slightly slower in the finite mixed-degree local check set. The aggregate algebraic ratio is not a Colab full-panel speed guarantee.",
+  "continuous_risk_verified": null,
+  "matched_risk_newton_gain_verified": false
+}

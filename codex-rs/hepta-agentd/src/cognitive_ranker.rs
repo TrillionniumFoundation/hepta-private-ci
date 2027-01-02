@@ -30,6 +30,10 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[path = "cognitive_ranker_dataset.rs"]
+mod dataset;
+use dataset::CognitiveDatasetBindingV1;
+
 #[path = "memory_context_value.rs"]
 mod context_value;
 pub use context_value::MemoryContextValueCalibrationPinV1;
@@ -247,6 +251,7 @@ pub struct PinnedCognitiveRanker {
     current: Arc<dyn CurrentCognitiveRegistry>,
     cache: Mutex<Option<RevalidatingCandidate>>,
     selection: Option<CurrentCognitiveSelectionV1>,
+    dataset: CognitiveDatasetBindingV1,
     metrics: CognitiveRankerCountersV1,
     #[cfg(all(test, feature = "hia-native"))]
     ordering_test_invoke: Option<learned_order_native::TestOrderingInvoker>,
@@ -283,7 +288,7 @@ pub fn cognitive_action_id(item: &CognitiveContextItem) -> Result<StableId, Stri
 
 impl PinnedCognitiveRanker {
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn load(
+    fn load_with_dataset(
         owner: AgentId,
         body_generation: u64,
         snapshot: File,
@@ -291,16 +296,17 @@ impl PinnedCognitiveRanker {
         selected: PinnedCandidateSpec,
         model_pin: TabularPayloadPinV1,
         current: Arc<dyn CurrentCognitiveRegistry>,
+        dataset: CognitiveDatasetBindingV1,
     ) -> Result<Self, String> {
         if selected.manifest.kind != codex_hepta_learning_artifacts::ArtifactKind::Policy
             || body_generation == 0
             || selected.manifest.content_digest != model_pin.payload_digest
             || selected.manifest.objective_digest != model_pin.objective_digest
-            || selected.manifest.support_digest != model_pin.dataset_digest
             || selected.manifest.generation != model_pin.generation
         {
             return Err("ranker owner/model pin binding mismatch".to_string());
         }
+        dataset.require_pin(&selected, &model_pin)?;
         let candidate = load_pinned_candidate(snapshot, payload, selected)
             .map_err(|error| error.to_string())?;
         let model = LoadedTabularOperatorV1::from_pinned_payload(candidate.bytes(), &model_pin)
@@ -317,6 +323,7 @@ impl PinnedCognitiveRanker {
             current,
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
             selection: None,
+            dataset,
             metrics: CognitiveRankerCountersV1::default(),
             #[cfg(all(test, feature = "hia-native"))]
             ordering_test_invoke: None,
@@ -485,19 +492,30 @@ impl PinnedCognitiveRanker {
                 return Err(error);
             }
         };
-        let result = match candidate.with_current(current, |_| {
-            if let Some(selection) = &self.selection
-                && let Err(error) = selection.require_current()
-            {
-                self.metrics
-                    .revalidation_failures
-                    .fetch_add(1, Ordering::Relaxed);
-                // Do not restore the taken cache after current-trust or
-                // expiry failure. Retaining an old Arc cannot revive it.
-                return Err(error);
+        let checked = match &self.dataset {
+            CognitiveDatasetBindingV1::LegacySupport => candidate.with_current(current, |_| {
+                self.require_selection_current()?;
+                consume()
+            }),
+            CognitiveDatasetBindingV1::OriginalOwner(binding) => {
+                self.require_selection_current()?;
+                // Read the actual millisecond clock after the selection's IO.
+                // No actor callback runs while the original Artifact read
+                // guard covers the bounded model use below.
+                binding.with_current_with_clock(current, || {
+                    codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::from_system_time(
+                        std::time::SystemTime::now(),
+                    ).map(codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::ledger_unix_millis)
+                        .map_err(|_| codex_hepta_learning_artifacts::ArtifactOwnerHostError::CurrentHeadContext)
+                }, |current| {
+                    candidate.with_current(current, |_| consume())
+                }).map_err(|error| {
+                    self.metrics.revalidation_failures.fetch_add(1, Ordering::Relaxed);
+                    error.to_string()
+                })?
             }
-            consume()
-        }) {
+        };
+        let result = match checked {
             Ok(result) => result?,
             Err(error) => {
                 self.metrics

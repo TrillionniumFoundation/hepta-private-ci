@@ -1680,5 +1680,184 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
             )
 
 
+class PostmergeReviewTests(unittest.TestCase):
+    def data(self):
+        name = Path(gate.CURRENT_POSTMERGE_PATH).name
+        return Path(__file__).with_name(name).read_bytes()
+
+    def fixture(self):
+        return json.loads(self.data())
+
+    def load_changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_postmerge_review(data, hashlib.sha256(data).hexdigest())
+
+    def test_exact_scope_and_preservation(self):
+        files, expected, warnings = gate.load_postmerge_review(
+            self.data(), gate.CURRENT_POSTMERGE_DIGEST
+        )
+        self.assertEqual(len(files), 22)
+        self.assertEqual(len({key[0] for key in expected}), 18)
+        self.assertEqual(sum(expected.values()), 138)
+        self.assertEqual(warnings, Counter())
+        pin = gate.POSTMERGE_RETAINED_COMMENT
+        self.assertEqual(files[pin["path"]], pin["blob"])
+        self.assertEqual(files[pin["member_path"]], pin["member_blob"])
+        key = (pin["member_path"], pin["line"], pin["diagnostic_sha256"])
+        self.assertEqual(expected[key], 1)
+
+    def test_original_six_review_scopes_stay_disjoint(self):
+        names = [
+            ("CURRENT_REVIEW", gate.load_current_review),
+            ("CURRENT_SUPPLEMENT", gate.load_current_supplement),
+            ("CURRENT_INTEGRATION", gate.load_integration_review),
+            ("CURRENT_MAIN_SYNC", gate.load_main_sync_review),
+            ("CURRENT_MAIN_CONTINUATION", gate.load_main_continuation_review),
+            ("CURRENT_SOURCE_CAPSULE", gate.load_source_capsule_review),
+        ]
+        loaded = []
+        for name, loader in names:
+            path = getattr(gate, name + "_PATH")
+            digest = getattr(gate, name + "_DIGEST")
+            data = Path(__file__).with_name(Path(path).name).read_bytes()
+            loaded.append(loader(data, digest))
+        current = gate.combine_current_reviews(loaded[0], loaded[1])
+        current = gate.combine_current_reviews(current, loaded[2])
+        current = gate.combine_main_sync_review(current, loaded[3])
+        current = gate.combine_current_reviews(current, loaded[4])
+        current = gate.combine_current_reviews(current, loaded[5])
+        self.assertEqual(sum(current[1].values()), 875)
+        saved = (dict(current[0]), Counter(current[1]), Counter(current[2]))
+        extra = gate.load_postmerge_review(self.data(), gate.CURRENT_POSTMERGE_DIGEST)
+        combined = gate.combine_current_reviews(current, extra)
+        self.assertEqual(sum(combined[1].values()), 1013)
+        self.assertEqual(current, saved)
+        self.assertEqual(combined[2], current[2])
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(combined, extra)
+
+    def test_digest_and_source_identity(self):
+        with self.assertRaises(ValueError):
+            gate.load_postmerge_review(
+                self.data() + b" ", gate.CURRENT_POSTMERGE_DIGEST
+            )
+        fields = {
+            "source_commit": "0" * 40,
+            "source_tree": "0" * 40,
+            "source_parents": list(reversed(self.fixture()["source_parents"])),
+            "review_state": "proposal",
+            "scanner_version": "0.0.0",
+        }
+        for key, replacement in fields.items():
+            changed = self.fixture()
+            changed[key] = replacement
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.load_changed(changed)
+
+    def test_each_prior_review_identity(self):
+        for key in self.fixture()["prior_review_sha256"]:
+            changed = self.fixture()
+            changed["prior_review_sha256"][key] = "0" * 64
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.load_changed(changed)
+
+    def test_original_comment_freeze_and_exact_diagnostic(self):
+        for key in ("member_path", "member_blob", "member_sha256", "path", "blob"):
+            changed = self.fixture()
+            changed["retained_comment"][key] += "changed"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.load_changed(changed)
+        changes = [
+            ("line", 112),
+            ("line", True),
+            ("count", 2),
+            ("diagnostic_sha256", "0" * 64),
+        ]
+        for field, value in changes:
+            changed = self.fixture()
+            entry = next(
+                row
+                for row in changed["entries"]
+                if row["review_basis"] == "immutable source comment"
+            )
+            entry["diagnostics"][0][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.load_changed(changed)
+
+    def test_comment_not_reclassified_or_extended(self):
+        for mode in ("remove", "second", "reclassify", "changed_blob"):
+            changed = self.fixture()
+            retained = next(
+                row
+                for row in changed["entries"]
+                if row["review_basis"] == "immutable source comment"
+            )
+            if mode == "remove":
+                changed["entries"].remove(retained)
+            elif mode == "second":
+                changed["entries"][0]["review_basis"] = "immutable source comment"
+            elif mode == "reclassify":
+                retained["review_basis"] = "program identifier"
+            else:
+                retained["blob"] = "0" * 40
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                self.load_changed(changed)
+
+    def test_context_and_closed_review_basis(self):
+        fields = [
+            ("review_note", ""),
+            ("review_note", " "),
+            ("review_note", None),
+            ("review_basis", "any source spelling"),
+        ]
+        for key, value in fields:
+            changed = self.fixture()
+            changed["entries"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                self.load_changed(changed)
+
+    def test_count_line_duplicate_and_warning_scope(self):
+        for mode in ("remove", "duplicate", "count", "boolean_line", "warning"):
+            changed = self.fixture()
+            if mode == "remove":
+                changed["entries"].pop(0)
+            elif mode == "duplicate":
+                changed["entries"].append(changed["entries"][0])
+            elif mode == "count":
+                changed["entries"][0]["diagnostics"][0]["count"] += 1
+            elif mode == "boolean_line":
+                changed["entries"][0]["diagnostics"][0]["line"] = True
+            else:
+                changed["existing_encoding_warnings"].append(
+                    {
+                        "path": "new.bin",
+                        "blob": "0" * 40,
+                        "count": 1,
+                        "from_encoding": "utf-8",
+                        "to_encoding": "iso-8859-1",
+                    }
+                )
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                self.load_changed(changed)
+
+    def test_other_or_duplicate_comment_diagnostic(self):
+        pin = gate.POSTMERGE_RETAINED_COMMENT
+        word = "un" + "parseable"
+        finding = (pin["member_path"], pin["line"], word, "unparsable")
+        expected = Counter(
+            {(pin["member_path"], pin["line"], pin["diagnostic_sha256"]): 1}
+        )
+        gate.verify_findings([finding], expected)
+        observations = [
+            [],
+            [finding, finding],
+            [(pin["member_path"], pin["line"] + 1, word, "unparsable")],
+            [(pin["member_path"], pin["line"], word, "different")],
+        ]
+        for observed in observations:
+            with self.subTest(observed=observed), self.assertRaises(ValueError):
+                gate.verify_findings(observed, expected)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,317 @@
+{
+  "artifact": {
+    "bytes": 76685,
+    "sha256": "312697c4bb0b6f3f8b8b4eb6821bd3c647a58ea9c42825b07330703e6bb4d971"
+  },
+  "base_sha": "48bfa1eef76b2f5717d80290bd9580c688ab91e8",
+  "cell_passed": 32,
+  "exact_test_names": {
+    "cell_tests": [
+      "cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple",
+      "cell::tests::actual_over_budget_inference_is_recorded_and_abstains",
+      "cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission",
+      "cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch",
+      "cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell",
+      "cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced",
+      "cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win",
+      "cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary",
+      "cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch",
+      "cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation",
+      "cell::tests::incomplete_microbatch_cannot_publish_any_state",
+      "cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request",
+      "cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision",
+      "cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests",
+      "cell::tests::state_and_exact_operation_identity_are_partitioned_by_run",
+      "cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference",
+      "cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state",
+      "cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence",
+      "cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity",
+      "cell_evidence::tests::evidence_fences_cell_and_head_binding",
+      "cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair",
+      "cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit",
+      "cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending",
+      "cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time",
+      "cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation",
+      "cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs",
+      "cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back",
+      "cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history",
+      "cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result",
+      "cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer",
+      "cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts",
+      "cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact"
+    ],
+    "ndu_identity_tests": [
+      "runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat",
+      "runtime::tests::tick_input_original_tests::actual_runtime_tick_refuses_invalid_input_before_model_and_commit",
+      "runtime::tests::tick_input_original_tests::tick_input_keeps_original_unsigned_signed_and_optional_boundaries",
+      "runtime::tests::tick_input_original_tests::tick_input_preserves_invalid_input_before_feature_digest_error",
+      "sparse::tests::changed_scope_or_objective_is_rejected"
+    ]
+  },
+  "global_ndu_integration_qualification": false,
+  "members": {
+    "REQUEST.json": {
+      "bytes": 792,
+      "sha256": "37cbe113d09891543b7d06aee4cd5fd2198ee0565c979f25413cae8b22a8e57d"
+    },
+    "RESULT.json": {
+      "bytes": 1168,
+      "sha256": "b76c793377c143b3e17982ce1a3a42c0e80e9b7324e5cc0e8d41c3bb67434b31"
+    },
+    "SOURCE_BINDING.json": {
+      "bytes": 1925,
+      "sha256": "89561790a5cde354c47c5d37b3d7b2a6fb3316dd3f01866f7c6c639e9aec1dfb"
+    },
+    "TOOLS.json": {
+      "bytes": 673,
+      "sha256": "5b072423ee35fce381f86bb0331db6fd7c0b671769830105b3f5503a76b2bf67"
+    },
+    "candidate.json": {
+      "bytes": 1661,
+      "sha256": "9bd0260ef0b6045e33a97b029ce1b4e61aedc7e505c1753f552507f4d2a8b811"
+    },
+    "candidate.json.c59d78fd574049daa7b48e0355528328.log": {
+      "bytes": 409,
+      "sha256": "11d83cf6c0b09d84329501c78f3657fddb1bbc532f394fdfab0b362556ab43d0"
+    },
+    "cell_tests.json": {
+      "bytes": 4470,
+      "sha256": "e7ddf7cc32c1e72d9946c200e7135ce196fbec6a95784448f9d41c56b0c002cb"
+    },
+    "cell_tests.json.e938674a5e7141239f7126df79e0dc8b.log": {
+      "bytes": 43194,
+      "sha256": "cd6be056259259c2872217a951bc8267af98322ce85bfe0e5c93b1b27e6f6911"
+    },
+    "clippy.json": {
+      "bytes": 1636,
+      "sha256": "dbfa6f96579e694e5b15e313a25ff5606e5dba98aae4b533875dcada8c2816b4"
+    },
+    "clippy.json.df42005257bf4fac9567077bc321198a.log": {
+      "bytes": 2684,
+      "sha256": "76ac3032af0e06583c88fe1eaf11a62d8b43c146523079a54b443f7811055507"
+    },
+    "compile.json": {
+      "bytes": 1493,
+      "sha256": "e2be96e63b9ef0a1050168b4ca752e16f0217be2423cdc9ebe9c2c7cd7ac38d5"
+    },
+    "compile.json.443913285514458693f43bfcf02ad097.log": {
+      "bytes": 5995,
+      "sha256": "e510392cfda0a39b2c529fb1b4cc7ebbc7bd1f69b635235045f0fa7a1292474d"
+    },
+    "fmt.json": {
+      "bytes": 1482,
+      "sha256": "40830616258a1625370c8ef663b2a8d4bef2d6acc10903e8fb860d5bc2972f62"
+    },
+    "fmt.json.22072900cc444b4386174ea0f2fac867.log": {
+      "bytes": 1484,
+      "sha256": "54d4cd68bfda130f641c4534898158535bf3f23f3c9d12554b90b2a27cca9517"
+    },
+    "lock.json": {
+      "bytes": 1431,
+      "sha256": "5a709b7823c6a2db8ce89cb5a29f2a462bc3ba34c627f7b691cf06225c726695"
+    },
+    "lock.json.85025e28967a440a95b2da040057d474.log": {
+      "bytes": 120,
+      "sha256": "b010bb163cc388e4ec6005feee3a77cb3a3c7637482d35159fd141a5ccce4690"
+    },
+    "metadata.json": {
+      "bytes": 1487,
+      "sha256": "657c6fd1f2f0024cbc9eaa3eb9424ef917a931d43e52fe9f6609741e4d2dde8c"
+    },
+    "metadata.json.8b527f27e9c24a94bb06744d2ba06404.log": {
+      "bytes": 1031339,
+      "sha256": "4916b05ff0ed8a88fa5f083e3a26c619299ffee9b346701d4a8ba3797a3d192d"
+    },
+    "ndu_identity_tests.json": {
+      "bytes": 2093,
+      "sha256": "9b6020f8bdc43d0e2258854ef3e07ac1a393afeb26c526edf2ee4409c6791e70"
+    },
+    "ndu_identity_tests.json.8c74d9e38be0499597a0bd4c65109749.log": {
+      "bytes": 2176,
+      "sha256": "5773e58c2f4f74b67e24c640b15d46409cc7697e3b2a247c2b1fa201bdbbd996"
+    },
+    "ndu_source_policy.json": {
+      "bytes": 1449,
+      "sha256": "2c10f7f53556aff43574f3098ca8a0e45caa6b4566ba890d37c56a34cb865ec6"
+    },
+    "ndu_source_policy.json.0b96f0a8c64d4daca1ba9d4c0ddcc126.log": {
+      "bytes": 30,
+      "sha256": "03b7e8b1a6670cc7697f4890cddf260c84e27de524ba4af9b497f4dccb2880b4"
+    },
+    "workspace.json": {
+      "bytes": 1434,
+      "sha256": "b89e462a922994ea31894759274893240c90d63e2eaf128c520de5e1dd5ec148"
+    },
+    "workspace.json.bf0aaa24a9024703aef9edeb4184149e.log": {
+      "bytes": 76,
+      "sha256": "cd6684ea7397220e41686e7d2cd8f74b86d1f27f1423823c3cd9b30c58b351a1"
+    }
+  },
+  "ndu_identity_passed": 5,
+  "new_compilations": 0,
+  "new_model_calls": 0,
+  "new_rust_tests": 0,
+  "original_job_id": 164930274248,
+  "original_run_id": 53258012931,
+  "passed": true,
+  "record_count": 10,
+  "records": {
+    "candidate": {
+      "command": [
+        "python3",
+        "scripts/hepta_ci_candidate.py",
+        "--source",
+        "ac39908cc18c1528bc5f0b4978985f01f1593f58",
+        "--tested",
+        "ac39908cc18c1528bc5f0b4978985f01f1593f58",
+        "--base",
+        "48bfa1eef76b2f5717d80290bd9580c688ab91e8",
+        "--lane",
+        "source-head"
+      ],
+      "elapsed_seconds": 0.3826507539999966,
+      "log": "candidate.json.c59d78fd574049daa7b48e0355528328.log",
+      "status": "passed"
+    },
+    "cell_tests": {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "-E",
+        "test(=cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary) | test(=cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win) | test(=cell::tests::state_and_exact_operation_identity_are_partitioned_by_run) | test(=cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced) | test(=cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch) | test(=cell::tests::actual_over_budget_inference_is_recorded_and_abstains) | test(=cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests) | test(=cell::tests::incomplete_microbatch_cannot_publish_any_state) | test(=cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference) | test(=cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state) | test(=cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation) | test(=cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request) | test(=cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple) | test(=cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell) | test(=cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision) | test(=cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch) | test(=cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission) | test(=cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history) | test(=cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts) | test(=cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back) | test(=cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair) | test(=cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation) | test(=cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer) | test(=cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs) | test(=cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result) | test(=cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact) | test(=cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit) | test(=cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending) | test(=cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time) | test(=cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence) | test(=cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity) | test(=cell_evidence::tests::evidence_fences_cell_and_head_binding)"
+      ],
+      "elapsed_seconds": 31.681444204,
+      "log": "cell_tests.json.e938674a5e7141239f7126df79e0dc8b.log",
+      "status": "passed"
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--all-targets",
+        "--",
+        "-D",
+        "clippy::correctness",
+        "-D",
+        "clippy::await_holding_lock",
+        "-D",
+        "clippy::await_holding_invalid_type"
+      ],
+      "elapsed_seconds": 17.581883389000012,
+      "log": "clippy.json.df42005257bf4fac9567077bc321198a.log",
+      "status": "passed"
+    },
+    "compile": {
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--all-targets"
+      ],
+      "elapsed_seconds": 25.868350125000006,
+      "log": "compile.json.443913285514458693f43bfcf02ad097.log",
+      "status": "passed"
+    },
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--package",
+        "codex-hepta-neuron",
+        "--",
+        "--check"
+      ],
+      "elapsed_seconds": 1.1092939639999884,
+      "log": "fmt.json.22072900cc444b4386174ea0f2fac867.log",
+      "status": "passed"
+    },
+    "lock": {
+      "command": [
+        "python3",
+        "scripts/verify_cargo_lock.py"
+      ],
+      "elapsed_seconds": 0.413015098999999,
+      "log": "lock.json.85025e28967a440a95b2da040057d474.log",
+      "status": "passed"
+    },
+    "metadata": {
+      "command": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version=1"
+      ],
+      "elapsed_seconds": 0.49601227200000153,
+      "log": "metadata.json.8b527f27e9c24a94bb06744d2ba06404.log",
+      "status": "passed"
+    },
+    "ndu_identity_tests": {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "-E",
+        "test(=runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat) | test(=runtime::tests::tick_input_original_tests::tick_input_preserves_invalid_input_before_feature_digest_error) | test(=runtime::tests::tick_input_original_tests::actual_runtime_tick_refuses_invalid_input_before_model_and_commit) | test(=runtime::tests::tick_input_original_tests::tick_input_keeps_original_unsigned_signed_and_optional_boundaries) | test(=sparse::tests::changed_scope_or_objective_is_rejected)"
+      ],
+      "elapsed_seconds": 2.0541428169999847,
+      "log": "ndu_identity_tests.json.8c74d9e38be0499597a0bd4c65109749.log",
+      "status": "passed"
+    },
+    "ndu_source_policy": {
+      "command": [
+        "python3",
+        "scripts/hepta-ndu-source-policy.py"
+      ],
+      "elapsed_seconds": 2.881472969000008,
+      "log": "ndu_source_policy.json.0b96f0a8c64d4daca1ba9d4c0ddcc126.log",
+      "status": "passed"
+    },
+    "workspace": {
+      "command": [
+        "python3",
+        "scripts/hepta_workspace.py"
+      ],
+      "elapsed_seconds": 0.7631710339999955,
+      "log": "workspace.json.bf0aaa24a9024703aef9edeb4184149e.log",
+      "status": "passed"
+    }
+  },
+  "schema": "hepta.focused-ci-independent-readback.v1",
+  "source_sha": "ac39908cc18c1528bc5f0b4978985f01f1593f58",
+  "tools": {
+    "active_toolchain": "1.96.0-x86_64-unknown-linux-gnu (overridden by '/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/rust-toolchain.toml')",
+    "build_jobs": 2,
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "job_timeout_minutes": 35,
+    "just": "just 1.51.0",
+    "kernel_cpu_or_memory_limit_claimed": false,
+    "nextest": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu",
+    "python": "3.12.3",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "test_threads": 2
+  },
+  "whole_workspace_qualification": false,
+  "workflow_sha": "07e5265b02853da34c97aed44e2bdeeb85c1831d"
+}

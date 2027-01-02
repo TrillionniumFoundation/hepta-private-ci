@@ -1,0 +1,1555 @@
+{
+  "checks": [
+    {
+      "name": "A_zero_B_positive.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "A_zero_B_positive.decision",
+      "passed": true
+    },
+    {
+      "name": "A_zero_B_negative.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "A_zero_B_negative.decision",
+      "passed": true
+    },
+    {
+      "name": "A_positive.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "A_positive.decision",
+      "passed": true
+    },
+    {
+      "name": "A_negative.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "A_negative.decision",
+      "passed": true
+    },
+    {
+      "name": "ratio_nonpositive.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "ratio_nonpositive.decision",
+      "passed": true
+    },
+    {
+      "name": "unseparated.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "unseparated.decision",
+      "passed": true
+    },
+    {
+      "name": "exact_zero.closed_A_B",
+      "passed": true
+    },
+    {
+      "name": "exact_zero.decision",
+      "passed": true
+    },
+    {
+      "name": "narrow_unseparated",
+      "passed": true
+    },
+    {
+      "name": "unknown_negative_witness",
+      "passed": true
+    },
+    {
+      "name": "unknown_positive_witness",
+      "passed": true
+    },
+    {
+      "name": "R_nonpositive_branch",
+      "passed": true
+    },
+    {
+      "name": "A_zero_never_divides",
+      "passed": true
+    },
+    {
+      "name": "nonpositive_not_unique_label",
+      "passed": true
+    },
+    {
+      "name": "quadratic_closed_0",
+      "passed": true
+    },
+    {
+      "name": "quadratic_closed_1",
+      "passed": true
+    },
+    {
+      "name": "quadratic_closed_2",
+      "passed": true
+    },
+    {
+      "name": "quadratic_closed_3",
+      "passed": true
+    },
+    {
+      "name": "quadratic_closed_4",
+      "passed": true
+    },
+    {
+      "name": "quadratic_closed_5",
+      "passed": true
+    },
+    {
+      "name": "step_exact_alpha",
+      "passed": true
+    },
+    {
+      "name": "step_exact_F_MSE",
+      "passed": true
+    },
+    {
+      "name": "step_exact_U",
+      "passed": true
+    },
+    {
+      "name": "zero_Q_zero_gain",
+      "passed": true
+    },
+    {
+      "name": "NDU_does_not_imply_MSE",
+      "passed": true
+    },
+    {
+      "name": "no_binary64_step",
+      "passed": true
+    },
+    {
+      "name": "inconsistent_zero_Q_denied",
+      "passed": true
+    },
+    {
+      "name": "exact_ray_y_dy",
+      "passed": true
+    },
+    {
+      "name": "exact_ray_cap",
+      "passed": true
+    },
+    {
+      "name": "exact_ray_Q",
+      "passed": true
+    },
+    {
+      "name": "exact_ray_work",
+      "passed": true
+    },
+    {
+      "name": "exact_proof_work",
+      "passed": true
+    },
+    {
+      "name": "source_unchanged",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.8980790009954944,
+  "exact_ray": {
+    "alpha_cap_exact": {
+      "denominator": "9",
+      "numerator": "4"
+    },
+    "backbone_model_calls": 0,
+    "evaluation_rows": "original fixed sixty-four training rows; not OOF",
+    "finite_alpha_selected": false,
+    "fullfit_inside_this_inner_slab": false,
+    "head": "pinned eta_fit=1000 full-training-refit CANDIDATE; not SELECTED",
+    "hidden_dyadic_exponent": 0,
+    "image_forward_calls": 0,
+    "maximum_absolute_valid_logit_exact": {
+      "denominator": "4",
+      "numerator": "3"
+    },
+    "new_head_fitting_or_optimizer_calls": 0,
+    "positive_derivative_is_not_a_validation_guarantee": true,
+    "saved_hidden_affine_arithmetic_is_counted": true,
+    "slab": "abs(alpha*z) <= 1/3 < log(2)/2",
+    "speech_weighted_logit_square_mean": {
+      "denominator": "32",
+      "numerator": "9"
+    },
+    "tanh_calls": 0,
+    "weight_bias_dyadic_exponent": 2
+  },
+  "expected_denials": 1,
+  "natural_input_reads": 0,
+  "natural_model_calls": 0,
+  "new_inverse_roots": 0,
+  "optimizer_calls": 0,
+  "passed": true,
+  "ray_work": {
+    "exact_dot_terms_completed": 4096,
+    "exact_dot_terms_scheduled_upper": 4096,
+    "float_words_attempted": 270336,
+    "float_words_completed": 270336,
+    "integer_rescalings_attempted": 270336,
+    "integer_rescalings_completed": 270336,
+    "logit_square_terms_attempted": 64,
+    "logit_square_terms_completed": 64,
+    "saved_hidden_logit_coordinates_attempted": 64,
+    "saved_hidden_logit_coordinates_completed": 64,
+    "target_moment_coordinates_attempted": 64,
+    "target_moment_coordinates_completed": 64,
+    "train_rows_attempted": 64,
+    "train_rows_completed": 64
+  },
+  "reports": {
+    "A_negative": {
+      "A": {
+        "denominator": "2",
+        "numerator": "-1"
+      },
+      "B": {
+        "denominator": "16",
+        "numerator": "3"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "-587269391409112679"
+        },
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "-471977240948427975"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "1170215327175949701",
+          "numerator": "-587269391409112679"
+        },
+        {
+          "denominator": "1181744542222018171",
+          "numerator": "-471977240948427975"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "-587269391409112679"
+        },
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "-471977240948427975"
+        }
+      ],
+      "decision": "STRICTLY_NEGATIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "16",
+          "numerator": "-35"
+        },
+        {
+          "denominator": "16",
+          "numerator": "-3"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "argmin": {
+          "denominator": "8",
+          "numerator": "-3"
+        },
+        "argmin_is_outer_support_only": true,
+        "minimum": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "polynomial": [
+          {
+            "denominator": "5192296858534827628530496329220096",
+            "numerator": "1285093472487369836620145960723415"
+          },
+          {
+            "denominator": "20769187434139310514121985316880384",
+            "numerator": "3855280417462109509860437882170245"
+          },
+          {
+            "denominator": "332306998946228968225951765070086144",
+            "numerator": "343872840198615296755533078716596879"
+          }
+        ],
+        "positive_bracket_lower": {
+          "denominator": "1115450204627236242081",
+          "numerator": "147573952589676412928"
+        },
+        "positive_ratio_domain": [
+          {
+            "denominator": "1",
+            "numerator": "-4"
+          },
+          {
+            "denominator": "8",
+            "numerator": "-3"
+          }
+        ],
+        "ratio_range": [
+          {
+            "denominator": "16",
+            "numerator": "-3"
+          },
+          {
+            "denominator": "16",
+            "numerator": "29"
+          }
+        ],
+        "status": "STRICT_SAME_SIGN_AS_A"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "8",
+        "numerator": "-3"
+      },
+      "speech_variance": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        {
+          "denominator": "256",
+          "numerator": "681"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "128",
+          "numerator": "425"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": true
+    },
+    "A_positive": {
+      "A": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "B": {
+        "denominator": "16",
+        "numerator": "-3"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "471977240948427975"
+        },
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "587269391409112679"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "1181744542222018171",
+          "numerator": "471977240948427975"
+        },
+        {
+          "denominator": "1170215327175949701",
+          "numerator": "587269391409112679"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "471977240948427975"
+        },
+        {
+          "denominator": "1152921504606846976",
+          "numerator": "587269391409112679"
+        }
+      ],
+      "decision": "STRICTLY_POSITIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "16",
+          "numerator": "-35"
+        },
+        {
+          "denominator": "16",
+          "numerator": "-3"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "argmin": {
+          "denominator": "8",
+          "numerator": "-3"
+        },
+        "argmin_is_outer_support_only": true,
+        "minimum": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "polynomial": [
+          {
+            "denominator": "5192296858534827628530496329220096",
+            "numerator": "1285093472487369836620145960723415"
+          },
+          {
+            "denominator": "20769187434139310514121985316880384",
+            "numerator": "3855280417462109509860437882170245"
+          },
+          {
+            "denominator": "332306998946228968225951765070086144",
+            "numerator": "343872840198615296755533078716596879"
+          }
+        ],
+        "positive_bracket_lower": {
+          "denominator": "1115450204627236242081",
+          "numerator": "147573952589676412928"
+        },
+        "positive_ratio_domain": [
+          {
+            "denominator": "1",
+            "numerator": "-4"
+          },
+          {
+            "denominator": "8",
+            "numerator": "-3"
+          }
+        ],
+        "ratio_range": [
+          {
+            "denominator": "16",
+            "numerator": "-3"
+          },
+          {
+            "denominator": "16",
+            "numerator": "29"
+          }
+        ],
+        "status": "STRICT_SAME_SIGN_AS_A"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "8",
+        "numerator": "-3"
+      },
+      "speech_variance": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        {
+          "denominator": "256",
+          "numerator": "681"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "128",
+          "numerator": "425"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": false
+    },
+    "A_zero_B_negative": {
+      "A": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "B": {
+        "denominator": "32",
+        "numerator": "-3"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "970525719698341888",
+          "numerator": "3602879701896397"
+        },
+        {
+          "denominator": "1201344207800334548992",
+          "numerator": "11165324196176934303"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "509331897697689831701",
+          "numerator": "1844674407370955264"
+        },
+        {
+          "denominator": "406454790305779862814",
+          "numerator": "3721774732058978101"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "970525719698341888",
+          "numerator": "3602879701896397"
+        },
+        {
+          "denominator": "1201344207800334548992",
+          "numerator": "11165324196176934303"
+        }
+      ],
+      "decision": "STRICTLY_POSITIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "32",
+          "numerator": "-73"
+        },
+        {
+          "denominator": "32",
+          "numerator": "-9"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "status": "A_ZERO_EXACT_DIRECT_BRANCH"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "16",
+        "numerator": "-9"
+      },
+      "speech_variance": {
+        "denominator": "256",
+        "numerator": "9"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1033",
+          "numerator": "1042"
+        },
+        {
+          "denominator": "512",
+          "numerator": "1293"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "512",
+          "numerator": "9"
+        },
+        {
+          "denominator": "256",
+          "numerator": "781"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": false
+    },
+    "A_zero_B_positive": {
+      "A": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "B": {
+        "denominator": "32",
+        "numerator": "3"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "1201344207800334548992",
+          "numerator": "-11165324196176934303"
+        },
+        {
+          "denominator": "970525719698341888",
+          "numerator": "-3602879701896397"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "406454790305779862814",
+          "numerator": "-3721774732058978101"
+        },
+        {
+          "denominator": "509331897697689831701",
+          "numerator": "-1844674407370955264"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "1201344207800334548992",
+          "numerator": "-11165324196176934303"
+        },
+        {
+          "denominator": "970525719698341888",
+          "numerator": "-3602879701896397"
+        }
+      ],
+      "decision": "STRICTLY_NEGATIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "32",
+          "numerator": "-73"
+        },
+        {
+          "denominator": "32",
+          "numerator": "-9"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "status": "A_ZERO_EXACT_DIRECT_BRANCH"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "16",
+        "numerator": "-9"
+      },
+      "speech_variance": {
+        "denominator": "256",
+        "numerator": "9"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1033",
+          "numerator": "1042"
+        },
+        {
+          "denominator": "512",
+          "numerator": "1293"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "512",
+          "numerator": "9"
+        },
+        {
+          "denominator": "256",
+          "numerator": "781"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": true
+    },
+    "exact_zero": {
+      "A": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "B": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "decision": "EXACT_ZERO_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "16",
+          "numerator": "-35"
+        },
+        {
+          "denominator": "16",
+          "numerator": "-3"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "status": "A_ZERO_EXACT_DIRECT_BRANCH"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "8",
+        "numerator": "-3"
+      },
+      "speech_variance": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        {
+          "denominator": "256",
+          "numerator": "681"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "128",
+          "numerator": "425"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": true
+    },
+    "ratio_nonpositive": {
+      "A": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "B": {
+        "denominator": "32",
+        "numerator": "-21"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "11646308636380102656",
+          "numerator": "2951208835815886031"
+        },
+        {
+          "denominator": "4805376831201338195968",
+          "numerator": "1480477312704757906567"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "1527995693093069495103",
+          "numerator": "377754730984433411968"
+        },
+        {
+          "denominator": "4877457483669358353768",
+          "numerator": "1480477312704757906567"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "11646308636380102656",
+          "numerator": "2951208835815886031"
+        },
+        {
+          "denominator": "4805376831201338195968",
+          "numerator": "1480477312704757906567"
+        }
+      ],
+      "decision": "STRICTLY_POSITIVE_FOR_ALL_IMAGE_ATOMS_IN_THIS_SUPPORT",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "32",
+          "numerator": "-73"
+        },
+        {
+          "denominator": "32",
+          "numerator": "-9"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "ratio_range": [
+          {
+            "denominator": "32",
+            "numerator": "-75"
+          },
+          {
+            "denominator": "32",
+            "numerator": "-11"
+          }
+        ],
+        "status": "C_OVER_A_NONPOSITIVE_ON_ALL_SUPPORT"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "16",
+        "numerator": "-9"
+      },
+      "speech_variance": {
+        "denominator": "256",
+        "numerator": "9"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1033",
+          "numerator": "1042"
+        },
+        {
+          "denominator": "512",
+          "numerator": "1293"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "512",
+          "numerator": "9"
+        },
+        {
+          "denominator": "256",
+          "numerator": "781"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": false
+    },
+    "unseparated": {
+      "A": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "B": {
+        "denominator": "16",
+        "numerator": "39"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "4805376831201338195968",
+          "numerator": "-231539064042372019893"
+        },
+        {
+          "denominator": "3882102878793367552",
+          "numerator": "585017591595427409"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "180646573469235494584",
+          "numerator": "-8575520890458222959"
+        },
+        {
+          "denominator": "504362806012834321131",
+          "numerator": "74882251724214708352"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "4805376831201338195968",
+          "numerator": "-231539064042372019893"
+        },
+        {
+          "denominator": "3882102878793367552",
+          "numerator": "585017591595427409"
+        }
+      ],
+      "decision": "UNDETERMINED_NO_ADOPTION_OR_STEP",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "1",
+          "numerator": "-4"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "32",
+          "numerator": "-73"
+        },
+        {
+          "denominator": "32",
+          "numerator": "-9"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "argmin": {
+          "denominator": "124615124604835862944983850736816",
+          "numerator": "-96057491882894313931509659202677"
+        },
+        "argmin_is_outer_support_only": true,
+        "minimum": {
+          "denominator": "3987683987354747614239483223578112",
+          "numerator": "-225864913346265481971743482313399"
+        },
+        "polynomial": [
+          {
+            "denominator": "5192296858534827628530496329220096",
+            "numerator": "1285093472487369836620145960723415"
+          },
+          {
+            "denominator": "41538374868278621028243970633760768",
+            "numerator": "15849486160677561798699093768441705"
+          },
+          {
+            "denominator": "1329227995784915872903807060280344576",
+            "numerator": "120188691532934774033678718537968983"
+          }
+        ],
+        "positive_ratio_domain": [
+          {
+            "denominator": "1",
+            "numerator": "-4"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        "ratio_range": [
+          {
+            "denominator": "32",
+            "numerator": "321"
+          },
+          {
+            "denominator": "32",
+            "numerator": "385"
+          }
+        ],
+        "status": "POLYNOMIAL_NOT_STRICTLY_POSITIVE"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "16",
+        "numerator": "-9"
+      },
+      "speech_variance": {
+        "denominator": "256",
+        "numerator": "9"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1033",
+          "numerator": "1042"
+        },
+        {
+          "denominator": "512",
+          "numerator": "1293"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "original_common_value_guard",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "512",
+          "numerator": "9"
+        },
+        {
+          "denominator": "256",
+          "numerator": "781"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": false
+    },
+    "unseparated_narrow": {
+      "A": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "B": {
+        "denominator": "16",
+        "numerator": "39"
+      },
+      "F_direction_interval": [
+        {
+          "denominator": "4805376831201338195968",
+          "numerator": "-67780975831776983449"
+        },
+        {
+          "denominator": "4980981187871768576",
+          "numerator": "74309393851613119"
+        }
+      ],
+      "OOF_derivative_computed": false,
+      "U_direction_interval": [
+        {
+          "denominator": "4877457483669358353768",
+          "numerator": "-67780975831776983449"
+        },
+        {
+          "denominator": "647129075928300184653",
+          "numerator": "9511602413006479232"
+        }
+      ],
+      "a_H_word_exact": {
+        "denominator": "2251799813685248",
+        "numerator": "2296835809958953"
+      },
+      "beta_word_exact": {
+        "denominator": "36028797018963968",
+        "numerator": "3602879701896397"
+      },
+      "coarse_F_direction": [
+        {
+          "denominator": "4805376831201338195968",
+          "numerator": "-67780975831776983449"
+        },
+        {
+          "denominator": "4980981187871768576",
+          "numerator": "74309393851613119"
+        }
+      ],
+      "decision": "UNDETERMINED_NO_ADOPTION_OR_STEP",
+      "finite_step_selected": false,
+      "image_atoms_observed": false,
+      "image_conditional_mean_support": [
+        {
+          "denominator": "4",
+          "numerator": "-5"
+        },
+        {
+          "denominator": "4",
+          "numerator": "-1"
+        }
+      ],
+      "image_mass": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "image_support": [
+        {
+          "denominator": "4",
+          "numerator": "-5"
+        },
+        {
+          "denominator": "4",
+          "numerator": "-1"
+        }
+      ],
+      "image_variance_constraint": "0 <= v_image <= (b-r)*(r-a)",
+      "lambda_word_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "mu_interval": [
+        {
+          "denominator": "32",
+          "numerator": "-29"
+        },
+        {
+          "denominator": "32",
+          "numerator": "-13"
+        }
+      ],
+      "ndu_roots": 0,
+      "optimizer_calls": 0,
+      "original_image_moments_reconstructed": false,
+      "polynomial_refinement": {
+        "argmin": {
+          "denominator": "124615124604835862944983850736816",
+          "numerator": "-96057491882894313931509659202677"
+        },
+        "argmin_is_outer_support_only": true,
+        "minimum": {
+          "denominator": "3987683987354747614239483223578112",
+          "numerator": "-225864913346265481971743482313399"
+        },
+        "polynomial": [
+          {
+            "denominator": "5192296858534827628530496329220096",
+            "numerator": "1285093472487369836620145960723415"
+          },
+          {
+            "denominator": "41538374868278621028243970633760768",
+            "numerator": "15849486160677561798699093768441705"
+          },
+          {
+            "denominator": "1329227995784915872903807060280344576",
+            "numerator": "120188691532934774033678718537968983"
+          }
+        ],
+        "positive_ratio_domain": [
+          {
+            "denominator": "4",
+            "numerator": "-5"
+          },
+          {
+            "denominator": "4",
+            "numerator": "-1"
+          }
+        ],
+        "ratio_range": [
+          {
+            "denominator": "32",
+            "numerator": "325"
+          },
+          {
+            "denominator": "32",
+            "numerator": "341"
+          }
+        ],
+        "status": "POLYNOMIAL_NOT_STRICTLY_POSITIVE"
+      },
+      "scope": "one fixed fullfit head; train zero-point derivative only",
+      "speech_mean": {
+        "denominator": "16",
+        "numerator": "-9"
+      },
+      "speech_variance": {
+        "denominator": "256",
+        "numerator": "9"
+      },
+      "sqrt_interval_rational": [
+        {
+          "denominator": "1033",
+          "numerator": "1042"
+        },
+        {
+          "denominator": "512",
+          "numerator": "553"
+        }
+      ],
+      "sqrt_or_isqrt_calls": 0,
+      "support_key": "bounded_sigmoid_MSE_mathematical_contract",
+      "tanh_or_exp_calls": 0,
+      "uniform_atoms": 128,
+      "unique_maximum_claimed": false,
+      "validation_guaranteed": false,
+      "variance_interval": [
+        {
+          "denominator": "512",
+          "numerator": "9"
+        },
+        {
+          "denominator": "256",
+          "numerator": "41"
+        }
+      ],
+      "zero_is_global_max_on_declared_ray": false
+    }
+  },
+  "schema": "hepta.frozen-head-direction-synthetic-controls.v1",
+  "source_after": {
+    "exact_train_ray.py": {
+      "bytes": 6611,
+      "sha256": "4070c9ec9f6aa83ff2e8698cb5780a883a646f36a63711d601e5da66f1996774"
+    },
+    "qualify_direction.py": {
+      "bytes": 9137,
+      "sha256": "d152f8b61ca6b7ff2d6942d90201f443976cceb707ab7b832cd920ae7adfce51"
+    },
+    "robust_direction_math.py": {
+      "bytes": 10082,
+      "sha256": "d8a91ab5f0df9ee9a88984b15d3ac773b3a52c41c76fc86505da040a57a6b2d8"
+    }
+  },
+  "source_before": {
+    "exact_train_ray.py": {
+      "bytes": 6611,
+      "sha256": "4070c9ec9f6aa83ff2e8698cb5780a883a646f36a63711d601e5da66f1996774"
+    },
+    "qualify_direction.py": {
+      "bytes": 9137,
+      "sha256": "d152f8b61ca6b7ff2d6942d90201f443976cceb707ab7b832cd920ae7adfce51"
+    },
+    "robust_direction_math.py": {
+      "bytes": 10082,
+      "sha256": "d8a91ab5f0df9ee9a88984b15d3ac773b3a52c41c76fc86505da040a57a6b2d8"
+    }
+  },
+  "sqrt_or_isqrt_calls": 0,
+  "step": {
+    "A_exact": {
+      "denominator": "4",
+      "numerator": "1"
+    },
+    "L_exact": {
+      "denominator": "9007199254740992",
+      "numerator": "20416318310746249"
+    },
+    "M_fixed": {
+      "denominator": "1",
+      "numerator": "4"
+    },
+    "actual_weight_edit_allowed": false,
+    "alpha_ceiling_exact": {
+      "denominator": "20416318310746249",
+      "numerator": "1125899906842624"
+    },
+    "alpha_exact": {
+      "denominator": "32",
+      "numerator": "1"
+    },
+    "applies_only_if_this_support_contract_is_valid": true,
+    "binary64_alpha_representable": true,
+    "delta_F_lower": {
+      "denominator": "512",
+      "numerator": "1"
+    },
+    "delta_U_lower": {
+      "denominator": "1181744542222018171",
+      "numerator": "2251799813685248"
+    },
+    "folded_weight_roundoff_certified": false,
+    "g0_robust_lower": {
+      "denominator": "8",
+      "numerator": "1"
+    },
+    "mean_MSE_step_cap": {
+      "denominator": "16",
+      "numerator": "3"
+    },
+    "mean_train_MSE_decrease_lower": {
+      "denominator": "64",
+      "numerator": "1"
+    },
+    "proposed_dyadic_exponent": 5,
+    "status": "REAL_FUNCTION_TRAIN_GAIN_CERTIFICATE_ONLY",
+    "validation_or_OOF_improvement_claimed": false
+  },
+  "work": {
+    "interval_quotients_attempted": 64,
+    "interval_quotients_completed": 64,
+    "quadratic_points_attempted": 71,
+    "quadratic_points_completed": 71,
+    "step_certificates_attempted": 5,
+    "step_certificates_completed": 4,
+    "support_reports_attempted": 8,
+    "support_reports_completed": 8
+  }
+}

@@ -83,7 +83,29 @@ struct Registry {
     ticket: art::SignedArtifactSelectionV1,
 }
 
+struct RegistryPayload {
+    content_digest: Digest32,
+    encoded_size_bytes: u64,
+    compatibility_digest: Digest32,
+}
+
 fn registry(dir: &Path, selector: &SigningKey) -> Result<Registry> {
+    registry_with_payload(
+        dir,
+        selector,
+        RegistryPayload {
+            content_digest: digest("payload"),
+            encoded_size_bytes: 7,
+            compatibility_digest: digest("compatibility"),
+        },
+    )
+}
+
+fn registry_with_payload(
+    dir: &Path,
+    selector: &SigningKey,
+    payload: RegistryPayload,
+) -> Result<Registry> {
     let key = SigningKey::from_bytes(&[42; 32]);
     let signer = art::TrustedArtifactSignerV1 {
         signer_id: id("registry-owner"),
@@ -108,12 +130,12 @@ fn registry(dir: &Path, selector: &SigningKey) -> Result<Registry> {
         kind: art::ArtifactKind::Model,
         generation: Generation::new(/*value*/ 1)?,
         predecessor_id: None,
-        content_digest: digest("payload"),
+        content_digest: payload.content_digest,
         objective_digest: digest("objective"),
         support_digest: digest("support"),
         producer_id: id("producer"),
-        compatibility_digest: digest("compatibility"),
-        encoded_size_bytes: 7,
+        compatibility_digest: payload.compatibility_digest,
+        encoded_size_bytes: payload.encoded_size_bytes,
     };
     let mut registry = art::ArtifactRegistry::new();
     registry.append(art::ArtifactEvent::Register {
@@ -640,3 +662,6 @@ fn fresh_digest_principal_stops_at_the_original_retained_selection() -> Result<(
     eprintln!("B04_FRESH_SELECTION {fixture}");
     Ok(())
 }
+
+#[path = "gaussian_retained_adoption_tests.rs"]
+mod gaussian;

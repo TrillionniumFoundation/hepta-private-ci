@@ -41,6 +41,9 @@ const COGNITIVE_CONTROL_UNAVAILABLE_MESSAGE: &str =
     "this Agent's private cognitive control storage is unavailable";
 const COGNITIVE_READ_UNAVAILABLE_CODE: &str = "cognitive_read_unavailable";
 
+#[path = "state_cognitive_learning.rs"]
+mod cognitive_learning;
+
 impl AgentdState {
     pub(crate) async fn response(
         &self,
@@ -48,6 +51,31 @@ impl AgentdState {
         spawn_generation: u64,
         method: crate::AgentdMethod,
     ) -> Result<AgentdResponse, AgentdError> {
+        let method = match method {
+            crate::AgentdMethod::CognitiveContextWithLearningV2 {
+                operation_id,
+                query,
+                limit,
+                expected_ledger_binding_digest,
+            } => {
+                return self
+                    .cognitive_context_with_learning_v2(
+                        request_id,
+                        spawn_generation,
+                        operation_id,
+                        query,
+                        limit,
+                        expected_ledger_binding_digest,
+                    )
+                    .await;
+            }
+            crate::AgentdMethod::CognitiveRetrievalCommitStatusV2 { query } => {
+                return self
+                    .cognitive_retrieval_commit_status_v2(request_id, spawn_generation, query)
+                    .await;
+            }
+            other => other,
+        };
         self.response_with_retrieval_context(
             request_id,
             spawn_generation,
@@ -392,6 +420,12 @@ impl AgentdState {
                 AgentdPayload::KernelEvidenceResult(
                     crate::evidence_host::verify(self, request).await?,
                 )
+            }
+            crate::AgentdMethod::CognitiveContextWithLearningV2 { .. }
+            | crate::AgentdMethod::CognitiveRetrievalCommitStatusV2 { .. } => {
+                return Err(AgentdError::Protocol(
+                    "typed retrieval dispatch was not routed".into(),
+                ));
             }
             crate::AgentdMethod::CognitiveCandidatesForObjectiveV1 {
                 objective_id,

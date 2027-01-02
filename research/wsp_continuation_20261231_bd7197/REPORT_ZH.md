@@ -1,4 +1,4 @@
-# Hepta Neuron / HeptaTrader Weight-Space Programming — R39
+# Hepta Neuron / HeptaTrader Weight-Space Programming — R40
 
 日期：2027-01-01（America/New_York）。这是持续研究中的可核验增量；生产采用和真实下单均为0。
 
@@ -41,7 +41,7 @@
 
 新Schur/token实际已有权威外层exit0、完整持久日志与worker回收。DIRECT完成，CPU6.888824011秒、墙钟24.854586121秒；BP在原240秒门下完成60/128投影、61次反向传播，返回INCOMPLETE_IDENTITY / ARM_ACCEPTANCE_DEADLINE，CPU28.412691秒、墙钟240.384312799秒。owner最终墙钟285.6773302359943秒。共61次完整KKT（含DIRECT）、3,508,486次BP有理数运算、15次因子构建、122次复用、137方向。外层收尾成功不等于两条优化路径完成，回退字段不参与质量排名。
 
-CPU与墙钟差距要求区分I/O、调度和运算，尚不能认定fsync就是全部原因。新record-flush源码将token持久化合并到每条规范记录首次引用之前，保留逐引用完整读回、每条完成记录持久性、重构检查和写前完整预算扣账；另记各阶段CPU/墙钟、write/fsync/readback计数。原379/128、240秒和20MiB门均不变。91件新源码及独立终审通过；首次源文件部署在20秒内部时限下exit124，仅保存部署intent，未启动metadata或科学计算。正在按原冻结字节保全并补齐源文件；科学预算不变。尚不预先保证提速或完成128步。
+CPU与墙钟差距要求区分I/O、调度和运算，尚不能认定fsync就是全部原因。新record-flush源码将token持久化合并到每条规范记录首次引用之前，保留逐引用完整读回、每条完成记录持久性、重构检查和写前完整预算扣账；另记各阶段CPU/墙钟、write/fsync/readback计数。原379/128、240秒和20MiB门均不变。91件新源码及独立终审通过；首次源文件部署在20秒内部时限下exit124，仅保存部署intent，未启动metadata或科学计算。新R2补全已经实际exit0：保留原1件失败前缀，精确新建101件缺失文件，全部91件源码和102件原意图文件完整；收据前墙钟20.818秒。新metadata已派发；科学预算不变，128步完成和提速仍待实际实验。
 
 原实际完整字节已由一次新collector核对，并保存在ROG的3,489,574字节包中；SHA225b1a125da04b95ba84b900b3ecc68d5284b0c0bc5f17e3e0c55c4c607f8db3。完整Library接收尚在进行。
 
@@ -177,8 +177,8 @@ Guard48真实原任务已完成完整原记录保管和独立保存审计：48�
 | 新盲样本、真实净收益及全局NDU提升 | 未完成 |
 | HIA一般权重编辑、验证、owner回滚 | 379检查器源独审通过；首次生成收尾超时，无实际资格 |
 | 云端原任务及Kaggle认证 | 未关闭 |
-| Git CI | 候选补丁的单元、格式和文档门通过；a507真实CI仍失败，main兼容整合与新CI待执行 |
+| Git CI | 已整合固定main及窄范围修复；18项元数据测试通过，合入后完整CI待实际结果 |
 
-CI修复源与审查同时保存。本次R39先提交已完成科学结果；运行时CI补丁尚未应用。完整拼写检查在a507缺少main独有的temporal_secant原文件，不能通过删除该检查规避；新main还增加forecast owned模块，custody检查须与frame一起显式覆盖。已准备最小整合，完整CI结论以合入后实际运行计。
+R40将固定main 5ff9d72a合入R39，按完整子树身份执行三方合并，共同修改的既有文件只有hia/cargo_owned_object.rs，采用已核验的无冲突合并结果。保留main的新CURRENT正文，只改一处旧链接；将main原temporal_secant文件带入，保留其精确拼写审查项。NDU构建恢复仓库已声明的B3/GNU路径，并显式检查frame与forecast两个owned模块。18项合成元数据测试实际通过；完整原生构建、Rust协议与整体CI仍以合入后的实际结果判定。原完整77/220/16拼写证据不变，新增138项是逐条绑定原源字节的审查，未扩大跳过规则。
 
 历史4015文件、94,745,713字节仍留在固定commit原tree中，未重写历史或删除失败。当前索引见ARTIFACT_MANIFEST.json，逐项机器状态见CURRENT_EVIDENCE_STATUS.json。每次结果和失败均按实际状态提交；未声明连续研究已满20小时或所有blocker已关闭。

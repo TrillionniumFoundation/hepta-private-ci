@@ -35,6 +35,28 @@ pub(super) async fn retain_acknowledged_selector(
         .transpose()
 }
 
+/// The explicit typed retrieval route already retained its original assignment
+/// ACK under its own operation identity. Its serving lease has no legacy
+/// publication-learning input, so this final-use ACK must not return a legacy
+/// selector. Never translate that selector into the typed delivery proof.
+pub(super) async fn acknowledge_typed_context(
+    owner: &AgentdClient,
+    snapshot: &CognitiveContextSnapshot,
+) -> Result<()> {
+    let acknowledgment = owner.acknowledge_cognitive_context_v1(snapshot).await?;
+    validate_typed_acknowledgment(snapshot, acknowledgment)
+}
+
+fn validate_typed_acknowledgment(
+    snapshot: &CognitiveContextSnapshot,
+    acknowledgment: CognitiveContextAcknowledgmentV1,
+) -> Result<()> {
+    if validated_selector(snapshot, acknowledgment)?.is_some() {
+        return Err("typed retrieval Context returned a legacy publication selector".into());
+    }
+    Ok(())
+}
+
 fn validated_selector(
     snapshot: &CognitiveContextSnapshot,
     acknowledgment: CognitiveContextAcknowledgmentV1,

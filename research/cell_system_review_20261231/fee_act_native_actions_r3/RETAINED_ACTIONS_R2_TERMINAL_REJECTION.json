@@ -1,0 +1,66 @@
+{
+  "schema": "fee-act.actions-R2-terminal-failure-public.r0",
+  "source_commit": "9d4a7524815ae7bf734bd77dde6b6b1d0745d0fa",
+  "run_conclusion": "failure",
+  "native_step": "failure",
+  "environment_probe_exit_code": 0,
+  "native_reported_exit_code": 0,
+  "native_reported_calls": 8633,
+  "native_counts": {
+    "abi_alias": 1,
+    "abi_extent": 2,
+    "completed": 8633,
+    "core_refusal": 39,
+    "entered": 8633,
+    "success": 8591,
+    "uncertain": 0,
+    "unexpected": 0
+  },
+  "saved_reader_dispatches": 0,
+  "qualification_accepted": false,
+  "original_artifact": {
+    "bytes": 26980930,
+    "sha256": "85b32ae36a670fb85c826fc6e1392f813be87b06533ba4dab65a98bb6fb93044"
+  },
+  "original_native_archive": {
+    "bytes": 22477234,
+    "sha256": "b7db32cbbb579bea0c5100790d2d9640cf26bf16718bcb2e2d71b17ba86d8066"
+  },
+  "complete_artifact_and_inner_ZIP_CRC_SHA_verified": true,
+  "numerical_saved_buffer_reaudit_not_performed": true,
+  "failure": "Post-native terminal identity incorrectly required the original nonempty ControlGroup property after systemd had cleared it.",
+  "actual_running_and_terminal_Id_Description_InvocationID_match": true,
+  "actual_terminal_ExecMainPID_matches_original_MainPID": true,
+  "actual_terminal": {
+    "MainPID": 0,
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "RemainAfterExit": "yes",
+    "ExecMainCode": 1,
+    "ExecMainStatus": 0,
+    "Result": "success",
+    "ControlGroup": ""
+  },
+  "original_pidfd_exit_observed": true,
+  "original_stop_command_issued": false,
+  "original_cgroup_directory_fd_or_removal_observation_not_recorded": true,
+  "unchanged_original_failure_preserved": true,
+  "source_scope": "Sanitized facts from original immutable controls and complete artifact. Exact raw host/process/service identifiers remain private.",
+  "original_snapshot_pins": {
+    "running": {
+      "bytes": 639,
+      "sha256": "dcfd2880a6ba17b97258f7d0bf8e3e159ecc8d9aa791238ddf3b9631fce438d7"
+    },
+    "terminal": {
+      "bytes": 594,
+      "sha256": "cfc5a94232f49036111d5b196351753404c24e57034772b96ae0b89b9fc44bc2"
+    }
+  },
+  "original_FINAL": {
+    "bytes": 857,
+    "sha256": "12dee3b36fcc62a5bb7f5066e5250bf62c67867fc521153b2c7d1ef7baae1e83"
+  },
+  "no_retrospective_cgroup_evidence": true,
+  "new_R3_native_dispatches": 0
+}

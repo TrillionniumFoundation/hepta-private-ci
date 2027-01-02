@@ -85,37 +85,26 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential binutils pkg-config
-      - name: Prepare the pinned native source CLI from cold sources
+      - name: Check the default selfhost custody contract
         run: |
-          python3 -B hia/native_source_preparation.py \
-            --hepta-root "$GITHUB_WORKSPACE/compiler" \
-            --output "$RUNNER_TEMP/hia-ndu-preparation"
-      - name: Build and admit the current HIA native artifacts
+          python3 -B -m unittest discover -s hia/tests \
+            -p test_ndu_bridge_selfhost_custody.py
+      - name: Build and admit the declared B3 and GNU native artifacts
+        shell: bash
         run: |
+          set -euo pipefail
+          # The locked allocator profile admits this default route only.
+          # No selected source CLI, archive, ELF or layout selector is requested.
           python3 -B hia/build.py \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
             --output "$RUNNER_TEMP/hia-ndu-native" \
-            --native-source-producer "$RUNNER_TEMP/hia-ndu-preparation/selection.json" \
-            --native-source-layout hia/native_source_layout.selection.json \
-            --native-archive hia/native_archive.selection.json \
-            --native-elf-naming hia/native_elf_naming.selection.json \
-            --native-elf-shared hia/native_elf_shared.selection.json
-          python3 -B - <<'PY'
-          import json, os, sys
-          from pathlib import Path
-          sys.path.insert(0, str(Path("hia").resolve()))
-          import native_source_preparation as preparation
-          temporary = Path(os.environ["RUNNER_TEMP"])
-          compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
-          prepared = temporary / "hia-ndu-preparation"
-          native = temporary / "hia-ndu-native"
-          report, _ = preparation.capture(
-              prepared, prepared / "selection.json", compiler, native,
-              temporary / "hia-ndu-custody")
-          (temporary / "hia-ndu-native-custody.json").write_text(json.dumps(report, indent=2) + "\n")
-          with open(os.environ["GITHUB_ENV"], "a") as output:
-              print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
-          PY
+            2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-build.log"
+          python3 -B hia/ndu_bridge_selfhost_custody.py \
+            --hepta-root "$GITHUB_WORKSPACE/compiler" \
+            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
+            --output "$RUNNER_TEMP/hia-ndu-custody" \
+            2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-custody.log"
+          echo "CODEX_HIA_NATIVE_LIB_DIR=$RUNNER_TEMP/hia-ndu-native" >> "$GITHUB_ENV"
       - name: Bind actual source and compiler identity
         shell: bash
         run: |
@@ -277,7 +266,6 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-ndu-*.json
             ${{ runner.temp }}/hia-ndu-*.log
-            ${{ runner.temp }}/hia-ndu-preparation/**
             ${{ runner.temp }}/hia-ndu-native/**
             ${{ runner.temp }}/hia-ndu-custody/**
           if-no-files-found: error

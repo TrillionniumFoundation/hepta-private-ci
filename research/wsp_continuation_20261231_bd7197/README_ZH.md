@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming：当前研究入口
 
-当前修订R39，日期2027-01-01（America/New_York）。
+当前修订R40，日期2027-01-01（America/New_York）。
 
 - [研究报告](REPORT_ZH.md)：实际F32近最优编辑、三臂代理/动作分离、Schur/BP与全局NDU。
 - [机器状态](CURRENT_EVIDENCE_STATUS.json)：实际完成、失败前缀、来源与未闭合项。

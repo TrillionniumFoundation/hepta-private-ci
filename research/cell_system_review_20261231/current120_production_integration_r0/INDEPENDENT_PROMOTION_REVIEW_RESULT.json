@@ -1,0 +1,58 @@
+{
+  "actions": {
+    "add": 75,
+    "modify": 45
+  },
+  "crates": {
+    "hepta-agent-protocol": 3,
+    "hepta-agentd": 66,
+    "hepta-infer-core": 19,
+    "hepta-infer-worker-host": 11,
+    "hepta-learning-artifacts": 16,
+    "hepta-learning-ledger": 5
+  },
+  "current120_actual": {
+    "all_13_commands_returned_zero": true,
+    "full_source_unchanged": true,
+    "neuron_passed": 4,
+    "old_2395_reexecuted": false,
+    "physical_passed": 1,
+    "required_neuron_tests": [
+      "cell_journal::tests::phase_pair::mixed::phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints",
+      "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions",
+      "cell_journal::tests::phase_pair::exact_clone::recovery::phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes",
+      "phase_pair_gate_value::tests::phase_pair_gate_rejects_stale_config_clock_and_altered_advice"
+    ],
+    "required_physical_tests": [
+      "original_retrieval_ack_reaches_one_real_turn_and_cold_history_cannot_send_again"
+    ],
+    "status": "passed"
+  },
+  "exact_manifest_rows_checked": 120,
+  "fixed_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+  "fixed_source_commit": "da321d218b4bb5444322873aa05080b9a8cb50c5",
+  "gaussian_path_intersections": {
+    "gaussian43_paths": [],
+    "gaussian49_paths": []
+  },
+  "new_candidate_build_test_native_calls": 0,
+  "prior140_result": {
+    "actual_source_sha256": "6fcdb4f1803e6f08060bbb9690b39260ebb442bf940c35e8d0e5c43108df448c",
+    "bytes": 180775,
+    "new_lib_passed": 14,
+    "new_physical_passed": 1,
+    "old_results_reclassified": false,
+    "original134_R1_failures": 12,
+    "original134_R1_passes": 2383,
+    "original134_R2_failed_only_passes": 12,
+    "sha256": "344880f54b35fc541960b7c680d4aa6463c5f030b8dd2b67eb6e2e299cff1026"
+  },
+  "public_manifest_git_blob": "1483966e3085be9e8dfceb83b3dffb23a4866d37",
+  "qualification_opinion": "Sufficient for exact 120-source promotion against the unchanged engineering baseline, subject to fresh parent CAS and preservation of all unlisted paths. No additional concrete mandatory test identified. Not a 2395-case rerun, service deployment, positive Gaussian adoption, or qualification of the subsequent 43/49-source candidate.",
+  "schema": "hepta.current120.production-promotion.saved-scope-review.r0",
+  "source_capsule": {
+    "bytes": 1763815,
+    "sha256": "b1864a256d3bbf390c23c4ff63e9a24b9290c88b7b2377d0ef4cece12866bf88"
+  },
+  "status": "passed"
+}

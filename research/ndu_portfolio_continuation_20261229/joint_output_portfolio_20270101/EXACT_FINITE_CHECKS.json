@@ -1,0 +1,116 @@
+{
+  "arithmetic": "Fraction original rational fixtures and 256-bit integer-square-root bounds",
+  "checks": [
+    "anticorrelated: direct paired law equals covariance quadratic",
+    "anticorrelated: random routing keeps original marginal risk",
+    "correlated: direct paired law equals covariance quadratic",
+    "correlated: random routing keeps original marginal risk",
+    "independent: direct paired law equals covariance quadratic",
+    "independent: random routing keeps original marginal risk",
+    "strict score order distinguishes identical marginals with different coupling",
+    "six rational weights satisfy the unique-midpoint variance formula",
+    "joint gain is strictly enclosed between 0.118 and 0.119",
+    "unequal means: pure-first has strict outward KKT inequality",
+    "unequal means: strict pure improvement is below midpoint global-gap upper bound",
+    "additional joint-delivery cost can reverse the unpriced diversification gain"
+  ],
+  "checks_count": 12,
+  "elapsed_seconds": 0.003329821993247606,
+  "joint_gain_interval": [
+    "13667402158364200144740633838406704465866313921844667863604694859049668284053/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "6833701079182100072370316919203352232933156960922333931802347429524834142027/57896044618658097711785492504343953926634992332820282019728792003956564819968"
+  ],
+  "model_calls": 0,
+  "ndu_inverse_solves": 0,
+  "owner_or_hia_calls": 0,
+  "paired_fixtures": {
+    "anticorrelated": {
+      "covariance": [
+        [
+          "1/4",
+          "-1/4"
+        ],
+        [
+          "-1/4",
+          "1/4"
+        ]
+      ],
+      "mean_variance": [
+        "-1/2",
+        "0"
+      ],
+      "score_interval": [
+        "-57896044618658097711785492504343953926634992332820282019728792003956564819969/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "-1/2"
+      ]
+    },
+    "correlated": {
+      "covariance": [
+        [
+          "1/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "mean_variance": [
+        "-1/2",
+        "1/4"
+      ],
+      "score_interval": [
+        "-35781723388511148928263063171375329196250653127332474941666743431503116552011/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "-71563446777022297856526126342750658392501306254664949883333486863006233104021/115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      ]
+    },
+    "independent": {
+      "covariance": [
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "0",
+          "1/4"
+        ]
+      ],
+      "mean_variance": [
+        "-1/2",
+        "1/8"
+      ],
+      "score_interval": [
+        "-2028750395079315428579415931566421516707067386688892924156374637411830229805/3618502788666131106986593281521497120414687020801267626233049500247285301248",
+        "-64920012642538093714541309810125488534626156374044573573003988397178567353759/115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      ]
+    }
+  },
+  "real_multimodal_quality_claimed": false,
+  "schema": "hepta.joint-output-portfolio.exact-finite-checks.v1",
+  "source_sha256": "ca933a911999a57b03ed6847d94416921e72797ad19fc88616c30659b5bced9a",
+  "source_unchanged": true,
+  "status": "passed",
+  "training_updates": 0,
+  "unequal_fixture": {
+    "covariance": [
+      [
+        "3/16",
+        "-3/16"
+      ],
+      [
+        "-3/16",
+        "3/16"
+      ]
+    ],
+    "means": [
+      "-1/4",
+      "-3/4"
+    ],
+    "midpoint_gap_upper": "1/4",
+    "pure_KKT_gradient_difference_lower": "9834359233434773395422087885204497218097233729977943592017314385515099776147/63090751930863120074683295148666959881170711709571098698831222773997623167270",
+    "pure_score_interval": [
+      "-39337436933739093581688351540817988872388934919911774368069257542060399104589/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "-9834359233434773395422087885204497218097233729977943592017314385515099776147/28948022309329048855892746252171976963317496166410141009864396001978282409984"
+    ]
+  }
+}

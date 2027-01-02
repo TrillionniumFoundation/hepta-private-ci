@@ -1,0 +1,429 @@
+{
+  "actual_gate_accepted": true,
+  "candidates": [
+    {
+      "name": "original",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_ndu": -0.27971150055182703,
+        "excess": 1.728358094949846e-05,
+        "mse": 0.004946989110510143,
+        "retained": false,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_ndu": -0.2776546185708927,
+        "excess": 6.588853781716098e-05,
+        "mse": 0.00037239308774690354,
+        "retained": false,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "silence",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_ndu": -0.27970727488485514,
+        "excess": 0.0,
+        "mse": 0.004929705529560645,
+        "retained": true,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_ndu": -0.2776385009710258,
+        "excess": 0.0,
+        "mse": 0.00030650454992974256,
+        "retained": true,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "rank8",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_ndu": -0.2797067980572019,
+        "excess": -1.9486260814573914e-06,
+        "mse": 0.0049277569034791874,
+        "retained": true,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_ndu": -0.2776385018521682,
+        "excess": 3.6019913720545388e-09,
+        "mse": 0.0003065081519211146,
+        "retained": false,
+        "tolerance": 2.0613009099859483e-12
+      }
+    }
+  ],
+  "checks": 2218,
+  "counters": {
+    "backward_calls": 0,
+    "dense_macs_attempted": 608744768,
+    "dense_macs_completed": 608744768,
+    "fold_calls_attempted": 17,
+    "fold_calls_completed": 17,
+    "fold_dense_macs_attempted": 40108032,
+    "fold_dense_macs_completed": 40108032,
+    "head_calls_attempted": 18,
+    "head_calls_completed": 18,
+    "head_dense_macs_attempted": 113442816,
+    "head_dense_macs_completed": 113442816,
+    "head_rows_attempted": 384,
+    "head_rows_completed": 384,
+    "model_batches_attempted": 72,
+    "model_batches_completed": 72,
+    "model_dense_macs_attempted": 415531008,
+    "model_dense_macs_completed": 415531008,
+    "model_rows_attempted": 576,
+    "model_rows_completed": 576,
+    "ndu_bisections_attempted": 1200,
+    "ndu_bisections_completed": 1200,
+    "ndu_roots_attempted": 15,
+    "ndu_roots_completed": 15,
+    "pca_calls_attempted": 5,
+    "pca_calls_completed": 5,
+    "pca_dense_macs_attempted": 1003520,
+    "pca_dense_macs_completed": 1003520,
+    "ridge_dense_macs_attempted": 38659392,
+    "ridge_dense_macs_completed": 38659392,
+    "ridge_solves_attempted": 589,
+    "ridge_solves_completed": 589
+  },
+  "event_counts": {
+    "computation.finished": 1,
+    "cv_selection.committed": 1,
+    "fold.begin": 17,
+    "fold.end": 17,
+    "head.begin": 18,
+    "head.end": 18,
+    "model.begin": 72,
+    "model.end": 72,
+    "ndu.begin": 15,
+    "ndu.end": 15,
+    "pca.begin": 5,
+    "pca.end": 5,
+    "ridge.begin": 589,
+    "ridge.end": 589,
+    "selection.committed": 1
+  },
+  "failed_checks": [],
+  "identity_records": {
+    "bytes": 12666,
+    "sha256": "5322909a186147dc5214480c15b883346d3261f6f09174e1d29b760d6e456e22"
+  },
+  "new_fit_calls": 0,
+  "new_model_calls": 0,
+  "new_pca_calls": 0,
+  "new_root_solves": 0,
+  "oof": [
+    {
+      "common_ndu": -0.2800458146582627,
+      "mse": 0.006313167022258664,
+      "ridge": 1e-06
+    },
+    {
+      "common_ndu": -0.2800406461162549,
+      "mse": 0.006292052286907823,
+      "ridge": 0.001
+    },
+    {
+      "common_ndu": -0.2797956505310448,
+      "mse": 0.00529093487505161,
+      "ridge": 1.0
+    },
+    {
+      "common_ndu": -0.27970727654378613,
+      "mse": 0.0049297123251464976,
+      "ridge": 1000.0
+    }
+  ],
+  "passed": true,
+  "public_pins": {
+    "CV_SELECTION.json": {
+      "bytes": 165534,
+      "sha256": "9bb306e16a0a4a3e745fb36e2ee99203fbb2165574742fb304a6158d712d3ff3"
+    },
+    "EVENTS.jsonl": {
+      "bytes": 290385,
+      "sha256": "dbb74e92079af325ede638ffd396291b2aa7723aefe950d9988ab23c9f553932"
+    },
+    "RESULT.json": {
+      "bytes": 87269,
+      "sha256": "16cb14c779dc1c69e96eecaa6d952d90a01680631f041ed821ecd774c1b74d92"
+    },
+    "SELECTION.json": {
+      "bytes": 15980,
+      "sha256": "3d19fbd8425b4f6928f2cc0638fd387b1df5f98b2006dd70e669c0571b895197"
+    }
+  },
+  "retained_identity_records_only_not_new_private_input_reads": true,
+  "schema": "hepta.rank8-independent-retained-evidence-readback.v1",
+  "scope": "Source identities and retained evidence arithmetic only; no private hidden arrays or model weights loaded; original F64 common-NDU values not upgraded to real interval-optimality.",
+  "selected": "silence",
+  "selection_sequences": {
+    "cv": 1204,
+    "first_test": 1344,
+    "first_validation": 1303,
+    "selected": 1343
+  },
+  "source_freeze_sha256": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4",
+  "source_identities": [
+    {
+      "bytes": 5709,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/analytic_speech_readout_20270101/readout_math.py",
+      "sha256": "b2b6146d90382a54464cedd4c77fa161d554a383ff607e5b87635e2bf2fa8d48"
+    },
+    {
+      "bytes": 6145,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/analytic_speech_readout_20270101/readout_runtime.py",
+      "sha256": "8de82c52db543321e79a44b35432db15a4260721d0eb264742448a880e27a507"
+    },
+    {
+      "bytes": 14137,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/analytic_speech_readout_20270101/run_readout.py",
+      "sha256": "f3c91f698e55db6f03c43f4037814580c1c30d0c1f0031649e8297e658aa9c5c"
+    },
+    {
+      "bytes": 9525,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/model_data.py",
+      "sha256": "3f3ab30e8e742d250adef25088c5c2fedd372f9dbbedd885fed424fab4d30dcd"
+    },
+    {
+      "bytes": 10526,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/content_ndu_gradient_v1/prepare_train_batch4.py",
+      "sha256": "5732dca24f57058982d5115efeb585e7d06a48d975dca5f7665c5b0adc07684d"
+    },
+    {
+      "bytes": 5647,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/METHOD_AND_PROOFS_V1_ZH.md",
+      "sha256": "263f83bc1d54da9949507239b1e090514371d07b498a4e83f54d523e8c6024f7"
+    },
+    {
+      "bytes": 6411,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/PRE_RUN_PROTOCOL_V1_ZH.md",
+      "sha256": "67c4f534fbf93d3b96123938cb317f88508ee6b14453224e74d7e873e17f0379"
+    },
+    {
+      "bytes": 12478,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/context_stream.py",
+      "sha256": "6de4820634392621a6a8192baaa65345174ee99865b89622f62bfbd8411021f1"
+    },
+    {
+      "bytes": 2813,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py",
+      "sha256": "ffe852b8fec6b93490956e756c61470c27b18ee591f51c51f6a3f41a77959cd2"
+    },
+    {
+      "bytes": 8635,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/finite_law_cotangents64.py",
+      "sha256": "ef926648041d4103c2ec5f47b843d79b8424c03a878c1151150c98c59ff784bc"
+    },
+    {
+      "bytes": 6398,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/qualified_implicit_ndu64.py",
+      "sha256": "74919dc251b441193f877a6b427ad8e4fbe705b445126327033c7d9b87f52535"
+    },
+    {
+      "bytes": 5017,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_experiment.py",
+      "sha256": "f9273071a83c9dffae4040fbd5895d91aa5d1fc48a272e190fa0a974a4264452"
+    },
+    {
+      "bytes": 8598,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_models.py",
+      "sha256": "497a844edc22298ad364ec92aca6e08fc4de99cc4ebb2c0577b9c198c67224d5"
+    },
+    {
+      "bytes": 4869,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_loader_fix_v1/training_runner.py",
+      "sha256": "a06a7b8d9be0f42ce10cb888b4bbe5cf7b9a0fbe48ebdd53f78fb90becf5fa4d"
+    },
+    {
+      "bytes": 5370,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/source_history/single_step_scale_v1/METHOD_AND_PROOFS_V1_ZH.md",
+      "sha256": "899d561bb4d0509cdf65915a4ae972622fbdee6f50bea2dc5dfcbc09285b2e99"
+    },
+    {
+      "bytes": 2103,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_baselines.py",
+      "sha256": "b9ff6832aaab6ef677e87b95771ba72f295b571d1348559d27b5a4a6b8f305d4"
+    },
+    {
+      "bytes": 8679,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_cotangents.py",
+      "sha256": "5b34805ecb0f59b5dff313c3ac183d7a8d51b65c53b425848ad47bef8f18b205"
+    },
+    {
+      "bytes": 7533,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_data.py",
+      "sha256": "d4067bb522a4633dd9835bb40ab6fbc6b56c4690670161dff5cccee470c7ef9a"
+    },
+    {
+      "bytes": 4243,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py",
+      "sha256": "ddf11f1441c5a445489db484de04c500d3a71a1470fdca8c4348f5c2ecfb1cf5"
+    },
+    {
+      "bytes": 1610,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evaluate.py",
+      "sha256": "e2c1feac722528e32d3f80099380e86dd8adb765b614714ec88fcb0da1e20670"
+    },
+    {
+      "bytes": 6100,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_evidence.py",
+      "sha256": "b339c235833317d7422f864c22a959183aff6b8af7f549c98a2612c66e064431"
+    },
+    {
+      "bytes": 5150,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py",
+      "sha256": "4a5a277a5c4566fd8d657d5a89639c6b173b8c7188d9266b8e99e169f1aed9aa"
+    },
+    {
+      "bytes": 6473,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py",
+      "sha256": "b74950b89cdd5c33861a2c9a80058d53cc1acd85b141270022c54376c145aa7f"
+    },
+    {
+      "bytes": 5339,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_law.py",
+      "sha256": "ee7afe662a652da78a572a2f752867a5b3e1c7cf82e86c9a978aa596baefe45f"
+    },
+    {
+      "bytes": 8286,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_meter.py",
+      "sha256": "edaae1871fd692e7b7a21b5937aefefd780271e4bb21a84040ee9f64f1e09557"
+    },
+    {
+      "bytes": 8586,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_models.py",
+      "sha256": "815c5c6cbb34422069b2c81c035b26d57b80ba40ae96cebd6a987dac181b85a8"
+    },
+    {
+      "bytes": 5611,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_passes.py",
+      "sha256": "230a6336dbb26fe6f57ab97108d7c2b5c53cc77ea8815de5ec22b6374b6738de"
+    },
+    {
+      "bytes": 1439,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_run_helpers.py",
+      "sha256": "5d07f79ca368fabcb3cc22af37f856b9c554d7c649f8979fa3869e97a2c3f2c9"
+    },
+    {
+      "bytes": 4885,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py",
+      "sha256": "786bc48e7acc0e5ba1a27b46ef0cdf97e64e91c772f744ba5e7906566cd2bed9"
+    },
+    {
+      "bytes": 2291,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_update_utils.py",
+      "sha256": "6a6a1a18c8fbe246cb3476a0c58893ac1442d8b0b241a51fc8711be4afa0549d"
+    },
+    {
+      "bytes": 5697,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py",
+      "sha256": "53c6f7942178a554103696344d5dbc7429bab5ecbb4c16967196c3ee3b02b647"
+    },
+    {
+      "bytes": 5773,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/image_reconstruction/image_models.py",
+      "sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+    },
+    {
+      "bytes": 4981,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py",
+      "sha256": "704a024374942aacacaeaa26940291b6e363a587f12d8748d9052ae25317a344"
+    },
+    {
+      "bytes": 2994,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/text_models.py",
+      "sha256": "a2f3f7593ef6db19eb5e5da38350c163e1d6111eb28fdd8ff3ddebe044b5d699"
+    },
+    {
+      "bytes": 9117,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/BASIS_SOURCE_FREEZE.json",
+      "sha256": "9915839bf3ce1bb8ac491863471ef4de5962fa853928d27b72334f088e941474"
+    },
+    {
+      "bytes": 11311,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/PROTOCOL_ZH.md",
+      "sha256": "9c289db1eb239c863d2e4355e0ff2ea43b85eeab272dd6505bf2f9efb29f351e"
+    },
+    {
+      "bytes": 10709,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/qualify_rank8.py",
+      "sha256": "67c36f687abd00b2c47c64ea5f554bdb0d38dd9827fe8cac51ba7bedb5a06919"
+    },
+    {
+      "bytes": 13639,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/rank8_math.py",
+      "sha256": "e2fc7e66d9f7fc3a88d6b1ea8582371bafef9d1164342811b71d61d61493ca57"
+    },
+    {
+      "bytes": 12210,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/rank8_runtime.py",
+      "sha256": "9999ed5d9a9e9359b0ee334f9c1a2cca929098d751da323534107fb5848afccc"
+    },
+    {
+      "bytes": 25098,
+      "passed": true,
+      "path": "research/ndu_portfolio_continuation_20261229/speech_speakerfold_rank8_20270101/run_rank8.py",
+      "sha256": "4d3537d074197b23b3bd4eff975f121ae858f3464d73c2de61720c48122bc175"
+    },
+    {
+      "bytes": 4854,
+      "passed": true,
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    {
+      "bytes": 13012,
+      "passed": true,
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  ],
+  "strict_quality": false
+}

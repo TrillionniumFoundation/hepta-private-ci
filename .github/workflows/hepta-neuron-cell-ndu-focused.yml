@@ -1,0 +1,399 @@
+name: Hepta Neuron Cell and NDU identity (focused, read-only)
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/hepta-neuron-cell-ndu-focused.yml]
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact 40-hex source commit to compile and test
+        required: true
+        type: string
+      base_sha:
+        description: Exact 40-hex ancestor commit; no inferred or empty BASE
+        required: true
+        type: string
+      workflow_sha:
+        description: Exact reviewed commit containing this workflow; must match dispatch ref
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-neuron-cell-ndu-focused-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: ${{ github.event_name == 'push' && 'ac39908cc18c1528bc5f0b4978985f01f1593f58' || inputs.source_sha }}
+  BASE_SHA: ${{ github.event_name == 'push' && '48bfa1eef76b2f5717d80290bd9580c688ab91e8' || inputs.base_sha }}
+  TESTED_SHA: ${{ github.event_name == 'push' && 'ac39908cc18c1528bc5f0b4978985f01f1593f58' || inputs.source_sha }}
+  EXPECTED_WORKFLOW_SHA: ${{ github.event_name == 'push' && github.sha || inputs.workflow_sha }}
+  WORKFLOW_SHA: ${{ github.workflow_sha }}
+  HEPTA_CI_LANE: source-head
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  GIT_NO_REPLACE_OBJECTS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  focused:
+    name: Neuron default-feature compilation, Cell and NDU identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Bind the exact request and reviewed workflow before checkout
+        id: request
+        run: |
+          set -euo pipefail
+          export HEPTA_RECORD_DIR="$RUNNER_TEMP/hepta-neuron-cell-ndu-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/hepta-neuron-cell-ndu-target-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf 'HEPTA_RECORD_DIR=%s\nCARGO_TARGET_DIR=%s\n' "$HEPTA_RECORD_DIR" "$CARGO_TARGET_DIR" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          
+          record_dir = Path(os.environ["HEPTA_RECORD_DIR"])
+          record_dir.mkdir(parents=True, exist_ok=False)
+          fields = ("SOURCE_SHA", "BASE_SHA", "EXPECTED_WORKFLOW_SHA", "WORKFLOW_SHA", "GITHUB_SHA")
+          values = {key: os.environ.get(key, "") for key in fields}
+          errors = []
+          for key, value in values.items():
+              if re.fullmatch(r"[0-9a-f]{40}", value) is None or value == "0" * 40:
+                  errors.append("invalid exact SHA: " + key)
+          if values["SOURCE_SHA"] == values["BASE_SHA"]:
+              errors.append("SOURCE_SHA and BASE_SHA must differ")
+          if values["EXPECTED_WORKFLOW_SHA"] != values["WORKFLOW_SHA"]:
+              errors.append("workflow definition differs from the reviewed SHA")
+          if values["WORKFLOW_SHA"] != values["GITHUB_SHA"]:
+              errors.append("event ref and workflow definition differ")
+          event = os.environ.get("GITHUB_EVENT_NAME")
+          if event == "push":
+              if os.environ.get("GITHUB_REF") != "refs/heads/main":
+                  errors.append("push execution requires the main branch")
+              if values["SOURCE_SHA"] != "ac39908cc18c1528bc5f0b4978985f01f1593f58" or values["BASE_SHA"] != "48bfa1eef76b2f5717d80290bd9580c688ab91e8":
+                  errors.append("push execution differs from the reviewed source and base")
+          elif event != "workflow_dispatch":
+              errors.append("only manual dispatch or the narrowly filtered workflow push is supported")
+          if os.environ.get("GITHUB_REPOSITORY") != "TrillionniumFoundation/hepta-private-ci":
+              errors.append("repository identity differs")
+          record = {
+              "schema": "hepta.neuron-cell-ndu-focused.request.v2",
+              "event": event,
+              "ref": os.environ.get("GITHUB_REF"),
+              "status": "rejected" if errors else "bound",
+              "identities": {key: value[:64] for key, value in values.items()},
+              "repository": os.environ.get("GITHUB_REPOSITORY"),
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "errors": errors,
+              "scope": "source-head/default-feature-neuron/32-cell-and-5-ndu-identity-tests",
+              "production_activation_authorized": False,
+              "release_authorized": False,
+              "global_ndu_solver_qualified": False,
+          }
+          with (record_dir / "REQUEST.json").open("x", encoding="utf-8") as stream:
+              json.dump(record, stream, indent=2, sort_keys=True)
+              stream.write("\n")
+          if errors:
+              raise SystemExit("; ".join(errors))
+          PY
+
+      - name: Check out the complete exact source without retained credentials
+        id: checkout
+        timeout-minutes: 8
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 2
+          persist-credentials: false
+          # Complete working tree is required by the original NDU source policy.
+          # The reviewed BASE is the direct parent; retain two commits, not all refs.
+          # This does not request a workspace build or workspace test run.
+
+      - name: Bind exact source, ancestor BASE and reviewed policy/tool bytes
+        id: binding
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          
+          PINS = {
+              "scripts/hepta_ci_exec.py": "c9434b3a4afb31f80e323d543936386a2fa738de",
+              "scripts/hepta_ci_candidate.py": "5149fc59370a12d18a367a9c7cefd15fb738fc00",
+              "scripts/hepta_workspace.py": "a8294ebb54654363faaa7c862ca89f195bdd6734",
+              "scripts/verify_cargo_lock.py": "e9d615718d6e070e7bfb34bb50a99b0463512e89",
+              "scripts/hepta-ndu-source-policy.py": "f158e3740e04251115314ce9d9b25eef95307445",
+              "scripts/run-nextest.py": "d6c66d5de62b45279bd88ba1f58b4fcdf6e7ef9d",
+              "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+              "justfile": "619dd8663edee70e2511edbaddcee80ebd811145",
+              "codex-rs/rust-toolchain.toml": "917d2492264a35bc9c0feaef41878d8825870866",
+              "codex-rs/.config/nextest.toml": "96ebcbadd2172c31acd047ed8c2b092ffb4c8b79",
+              "codex-rs/hepta-neuron/Cargo.toml": "62d6ca4e6c45ba40849093031affea9e603788e2",
+              "codex-rs/hepta-infer-core/Cargo.toml": "3ffb3a988f3feb92cfa1a6dbb22aec0af11b5ead",
+              "codex-rs/hepta-types/Cargo.toml": "3950f02ac7451ba56c3a867de0884f6c56e7123b"
+          }
+          root = Path.cwd().resolve()
+          record = {"schema": "hepta.neuron-cell-ndu-focused.source-binding.v1", "status": "rejected"}
+          def git(*args):
+              return subprocess.check_output(
+                  ["git", "--no-replace-objects", *args],
+                  text=True, stderr=subprocess.PIPE, timeout=30,
+              ).strip()
+          
+          try:
+              if root != Path(os.environ["GITHUB_WORKSPACE"]).resolve():
+                  raise ValueError("checkout is not the expected workspace")
+              source = os.environ["SOURCE_SHA"]
+              base = os.environ["BASE_SHA"]
+              if git("cat-file", "-t", source) != "commit" or git("cat-file", "-t", base) != "commit":
+                  raise ValueError("source and base must both name commit objects")
+              if git("rev-parse", "HEAD") != source:
+                  raise ValueError("checkout does not match the requested source")
+              subprocess.run(
+                  ["git", "--no-replace-objects", "merge-base", "--is-ancestor", base, source],
+                  check=True, timeout=30,
+              )
+              if git("status", "--porcelain", "--untracked-files=normal"):
+                  raise ValueError("source checkout is not clean")
+              for name, expected in PINS.items():
+                  path = root / name
+                  if path.is_symlink() or not path.is_file():
+                      raise ValueError("missing regular source gate: " + name)
+                  if git("rev-parse", "HEAD:" + name) != expected or git("hash-object", "--", name) != expected:
+                      raise ValueError("reviewed gate or tool contract changed: " + name)
+              record.update({
+                  "status": "bound", "source_sha": source, "tested_sha": source, "base_sha": base,
+                  "source_tree": git("rev-parse", "HEAD^{tree}"),
+                  "base_tree": git("rev-parse", base + "^{tree}"),
+                  "source_parents": git("show", "-s", "--format=%P", source).split(),
+                  "workflow_sha": os.environ["WORKFLOW_SHA"],
+                  "lane": "source-head", "gate_blobs": PINS,
+                  "base_is_ancestor": True, "complete_checkout_required": True,
+                  "complete_working_tree_required": True, "history_fetch_depth": 2,
+                  "reverse_consumer_qualification": False, "merge_qualification": False,
+                  "hia_native_qualification": False, "global_ndu_solver_qualified": False,
+                  "production_activation_authorized": False,
+              })
+          except (OSError, ValueError, subprocess.SubprocessError) as error:
+              record["error"] = str(error)
+          finally:
+              with (Path(os.environ["HEPTA_RECORD_DIR"]) / "SOURCE_BINDING.json").open("x", encoding="utf-8") as stream:
+                  json.dump(record, stream, indent=2, sort_keys=True)
+                  stream.write("\n")
+          if record["status"] != "bound":
+              raise SystemExit(record.get("error", "source binding rejected"))
+          PY
+
+      - name: Preserve original candidate and repository policy gates
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/candidate.json" --timeout-seconds 60 -- python3 scripts/hepta_ci_candidate.py --source "$SOURCE_SHA" --tested "$TESTED_SHA" --base "$BASE_SHA" --lane source-head
+          python3 scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/workspace.json" --timeout-seconds 120 -- python3 scripts/hepta_workspace.py
+          python3 scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/lock.json" --timeout-seconds 120 -- python3 scripts/verify_cargo_lock.py
+          python3 scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/ndu_source_policy.json" --timeout-seconds 120 -- python3 scripts/hepta-ndu-source-policy.py
+
+      - name: Install the repository's pinned test tools
+        id: test_tools
+        timeout-minutes: 8
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Install and record the exact repository Rust toolchain
+        id: toolchain
+        timeout-minutes: 8
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.96.0 --profile minimal --component clippy --component rustfmt --component rust-src
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import subprocess
+          versions = {}
+          for key, command in (("rustc", ["rustc", "--version"]), ("cargo", ["cargo", "--version"]), ("just", ["just", "--version"]), ("nextest", ["cargo", "nextest", "--version"]), ("active_toolchain", ["rustup", "show", "active-toolchain"])):
+              versions[key] = subprocess.check_output(command, text=True, timeout=30).strip()
+          if versions["rustc"].split()[:2] != ["rustc", "1.96.0"]:
+              raise SystemExit("Rust version differs; no fallback toolchain")
+          if versions["just"].split()[:2] != ["just", "1.51.0"] or versions["nextest"].split()[:2] != ["cargo-nextest", "0.9.103"]:
+              raise SystemExit("test tool versions differ")
+          versions.update({"python": platform.python_version(), "system": platform.platform(), "build_jobs": 2, "test_threads": 2, "job_timeout_minutes": 35, "kernel_cpu_or_memory_limit_claimed": False})
+          with (Path(os.environ["HEPTA_RECORD_DIR"]) / "TOOLS.json").open("x", encoding="utf-8") as stream:
+              json.dump(versions, stream, indent=2, sort_keys=True)
+              stream.write("\n")
+          PY
+
+      - name: Read locked package metadata without workspace compilation
+        timeout-minutes: 4
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/metadata.json" --timeout-seconds 180 -- cargo metadata --locked --no-deps --format-version=1
+
+      - name: Compile only Neuron targets and required dependencies
+        timeout-minutes: 13
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/compile.json" --timeout-seconds 720 -- cargo check --locked -p codex-hepta-neuron --all-targets
+
+      - name: Run the 32 named Cell commit, recovery and evidence tests once
+        timeout-minutes: 6
+        working-directory: codex-rs
+        env:
+          CELL_FILTER: >-
+            test(=cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary)
+            | test(=cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win)
+            | test(=cell::tests::state_and_exact_operation_identity_are_partitioned_by_run)
+            | test(=cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced)
+            | test(=cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch)
+            | test(=cell::tests::actual_over_budget_inference_is_recorded_and_abstains)
+            | test(=cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests)
+            | test(=cell::tests::incomplete_microbatch_cannot_publish_any_state)
+            | test(=cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference)
+            | test(=cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state)
+            | test(=cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation)
+            | test(=cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request)
+            | test(=cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple)
+            | test(=cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell)
+            | test(=cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision)
+            | test(=cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch)
+            | test(=cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission)
+            | test(=cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history)
+            | test(=cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts)
+            | test(=cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back)
+            | test(=cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair)
+            | test(=cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation)
+            | test(=cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer)
+            | test(=cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs)
+            | test(=cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result)
+            | test(=cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact)
+            | test(=cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit)
+            | test(=cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending)
+            | test(=cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time)
+            | test(=cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence)
+            | test(=cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity)
+            | test(=cell_evidence::tests::evidence_fences_cell_and_head_binding)
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/cell_tests.json" --minimum-tests 32 --timeout-seconds 300 -- just test --locked -p codex-hepta-neuron --lib --retries 0 --test-threads 2 -E "$CELL_FILTER"
+
+      - name: Run the 5 named NDU identity and invalid-input tests once
+        timeout-minutes: 4
+        working-directory: codex-rs
+        env:
+          NDU_IDENTITY_FILTER: >-
+            test(=runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat)
+            | test(=runtime::tests::tick_input_original_tests::tick_input_preserves_invalid_input_before_feature_digest_error)
+            | test(=runtime::tests::tick_input_original_tests::actual_runtime_tick_refuses_invalid_input_before_model_and_commit)
+            | test(=runtime::tests::tick_input_original_tests::tick_input_keeps_original_unsigned_signed_and_optional_boundaries)
+            | test(=sparse::tests::changed_scope_or_objective_is_rejected)
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/ndu_identity_tests.json" --minimum-tests 5 --timeout-seconds 180 -- just test --locked -p codex-hepta-neuron --lib --retries 0 --test-threads 2 -E "$NDU_IDENTITY_FILTER"
+
+      - name: Preserve Neuron correctness and lock-holding Clippy gates
+        timeout-minutes: 7
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/clippy.json" --timeout-seconds 360 -- cargo clippy --locked -p codex-hepta-neuron --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+
+      - name: Check Neuron formatting without changing source
+        if: always() && steps.binding.outcome == 'success' && steps.toolchain.outcome == 'success'
+        timeout-minutes: 3
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$HEPTA_RECORD_DIR/fmt.json" --timeout-seconds 120 -- cargo fmt --package codex-hepta-neuron -- --check
+
+      - name: Record final source identity and require every scoped result
+        if: always() && steps.request.outcome == 'success'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          
+          directory = Path(os.environ["HEPTA_RECORD_DIR"])
+          names = ("candidate", "workspace", "lock", "ndu_source_policy", "metadata", "compile", "cell_tests", "ndu_identity_tests", "clippy", "fmt")
+          records = {}
+          errors = []
+          for name in names:
+              path = directory / (name + ".json")
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  records[name] = data
+                  if data.get("status") != "passed" or data.get("exit_code") != 0:
+                      errors.append(name + ": no passing original execution record")
+                  if data.get("source_sha") != os.environ["SOURCE_SHA"] or data.get("tested_sha") != os.environ["SOURCE_SHA"] or data.get("base_sha") != os.environ["BASE_SHA"] or data.get("lane") != "source-head":
+                      errors.append(name + ": execution identity differs")
+                  required = {"cell_tests": 32, "ndu_identity_tests": 5}.get(name, 0)
+                  if data.get("observed_passed_tests", -1) < required or data.get("observed_failed_tests", 1) != 0:
+                      errors.append(name + ": required test results not observed")
+              except (OSError, ValueError, TypeError) as error:
+                  errors.append(name + ": " + str(error))
+          after = {"status": "unverified"}
+          try:
+              binding = json.loads((directory / "SOURCE_BINDING.json").read_text(encoding="utf-8"))
+              def git(*args):
+                  return subprocess.check_output(["git", "--no-replace-objects", *args], text=True, stderr=subprocess.PIPE, timeout=30).strip()
+              after.update({"source_sha": git("rev-parse", "HEAD"), "source_tree": git("rev-parse", "HEAD^{tree}"), "dirty": bool(git("status", "--porcelain", "--untracked-files=normal"))})
+              subprocess.run(["git", "--no-replace-objects", "diff", "--check"], check=True, timeout=30)
+              if binding.get("status") != "bound" or after["source_sha"] != binding["source_sha"] or after["source_tree"] != binding["source_tree"] or after["dirty"]:
+                  raise ValueError("final source does not match the clean bound source")
+              after["status"] = "unchanged"
+          except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+              after["error"] = str(error)
+              errors.append("final source: " + str(error))
+          summary = {
+              "schema": "hepta.neuron-cell-ndu-focused.result.v1",
+              "status": "failed_or_incomplete" if errors else "passed_focused_scope",
+              "source_sha": os.environ["SOURCE_SHA"], "base_sha": os.environ["BASE_SHA"],
+              "workflow_sha": os.environ["WORKFLOW_SHA"], "after": after,
+              "record_statuses": {name: row.get("status") for name, row in records.items()},
+              "cell_passed": records.get("cell_tests", {}).get("observed_passed_tests"),
+              "ndu_identity_passed": records.get("ndu_identity_tests", {}).get("observed_passed_tests"),
+              "errors": errors, "requested_package": "codex-hepta-neuron",
+              "scope": "default-feature package compilation and 37 named unit tests",
+              "reverse_consumers_tested": False, "prospective_merge_tested": False,
+              "hia_native_qualified": False, "global_ndu_solver_qualified": False,
+              "production_activation_authorized": False, "release_authorized": False,
+          }
+          with (directory / "RESULT.json").open("x", encoding="utf-8") as stream:
+              json.dump(summary, stream, indent=2, sort_keys=True)
+              stream.write("\n")
+          if errors:
+              raise SystemExit("; ".join(errors))
+          PY
+
+      - name: Retain exact requests, command receipts and raw failure logs
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-neuron-cell-ndu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HEPTA_RECORD_DIR }}
+          if-no-files-found: error
+          retention-days: 7

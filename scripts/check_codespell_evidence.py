@@ -122,6 +122,33 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
+CURRENT_POSTMERGE_PATH = "scripts/codespell_postmerge_scan_review.json"
+CURRENT_POSTMERGE_DIGEST = (
+    "36304a57ff64630526f40f91c0261167596489e20920ea04769cda88cfb0df15"
+)
+CURRENT_POSTMERGE_COMMIT = "1a4d833e4c2b29b48a47e41c5da4038f69772814"
+CURRENT_POSTMERGE_TREE = "71574146ddb4a61a66bcfb08150b3a352527166d"
+POSTMERGE_FROZEN_PREFIX = (
+    "research/ndu_portfolio_continuation_20261229/"
+    "content_conditional_control_20270101/implementation_r5/"
+    "rog_first_execution_wrapper_20270101/"
+)
+POSTMERGE_RETAINED_COMMENT = {
+    "path": POSTMERGE_FROZEN_PREFIX + "WRAPPER_FREEZE.json",
+    "blob": "d6ce935a4820894c30e78119450ff293106b1907",
+    "bytes": 1583,
+    "sha256": "eb555f4fb3ba4db360e806962089861d645b0cbb44942eed3293b99e68a53298",
+    "member": "collect_evidence.py",
+    "member_bytes": 7881,
+    "member_sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
+    "member_path": POSTMERGE_FROZEN_PREFIX + "collect_evidence.py",
+    "member_blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
+    "line": 111,
+    "diagnostic_sha256": (
+        "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19"
+    ),
+    "count": 1,
+}
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -603,6 +630,72 @@ def load_source_capsule_review(data, expected_digest):
     )
 
 
+def load_postmerge_review(data, expected_digest):
+    """Bind eighteen reviewed files and one preserved source-comment spelling."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("post-merge scan review changed")
+    review = json.loads(data)
+    prior = {
+        "original": CURRENT_REVIEW_DIGEST,
+        "supplement": CURRENT_SUPPLEMENT_DIGEST,
+        "integration": CURRENT_INTEGRATION_DIGEST,
+        "main_sync": CURRENT_MAIN_SYNC_DIGEST,
+        "main_continuation": CURRENT_MAIN_CONTINUATION_DIGEST,
+        "fixed_capsule": CURRENT_SOURCE_CAPSULE_DIGEST,
+    }
+    if (
+        type(review) is not dict
+        or review.get("source_commit") != CURRENT_POSTMERGE_COMMIT
+        or review.get("source_tree") != CURRENT_POSTMERGE_TREE
+        or review.get("source_parents")
+        != [
+            "7793fef9df928a396c66a1069e90c6e85d68b4f3",
+            "ae40d9945b37e907a894d39ce4db3cb89e0c78a4",
+        ]
+        or review.get("prior_review_sha256") != prior
+        or review.get("retained_comment") != POSTMERGE_RETAINED_COMMENT
+        or type(review.get("entries")) is not list
+        or any(
+            type(entry) is not dict
+            or not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("post-merge source, prior reviews or preservation changed")
+    retained = [
+        entry
+        for entry in review["entries"]
+        if entry.get("review_basis") == "immutable source comment"
+    ]
+    pin = POSTMERGE_RETAINED_COMMENT
+    diagnostic = {
+        "line": pin["line"],
+        "diagnostic_sha256": pin["diagnostic_sha256"],
+        "count": pin["count"],
+    }
+    if (
+        len(retained) != 1
+        or retained[0].get("path") != pin["member_path"]
+        or retained[0].get("blob") != pin["member_blob"]
+        or retained[0].get("bytes") != pin["member_bytes"]
+        or retained[0].get("sha256") != pin["member_sha256"]
+        or retained[0].get("diagnostics") != [diagnostic]
+    ):
+        raise ValueError("preserved comment is outside its exact single scope")
+    files, expected, warnings = _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-postmerge-scan-review",
+        (18, 138, 0),
+        CURRENT_REVIEW_BASES | {"program identifier", "immutable source comment"},
+    )
+    if pin["path"] in files:
+        raise ValueError("preservation source conflicts with diagnostic inputs")
+    files[pin["path"]] = pin["blob"]
+    return files, expected, warnings
+
+
 def combine_main_sync_review(current, main_review):
     """Count an identically bound shared source once; reject other overlap."""
     current_files, current_expected, current_warnings = current
@@ -980,6 +1073,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
         )
+        postmerge_path = root / CURRENT_POSTMERGE_PATH
+        postmerge = load_postmerge_review(
+            postmerge_path.read_bytes(), CURRENT_POSTMERGE_DIGEST
+        )
+        postmerge_blob = actual_blob(root, CURRENT_POSTMERGE_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), postmerge
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -1070,6 +1171,8 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, CURRENT_POSTMERGE_PATH) != postmerge_blob:
+            raise ValueError("post-merge review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -1086,6 +1189,7 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_postmerge_review(postmerge_path.read_bytes(), CURRENT_POSTMERGE_DIGEST)
         load_historical_transition(
             transition_path.read_bytes(), HISTORICAL_TRANSITION_DIGEST
         )
@@ -1105,6 +1209,9 @@ def main():
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
             "and no encoding warnings. "
+            "The post-merge review adds exactly 138 diagnostics in 18 files "
+            "and no encoding warnings, including one explicitly acknowledged "
+            "comment spelling retained with its original source freeze. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "The appended source transition retains the complete historical replay "

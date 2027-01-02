@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen>/source/probe_environment.py", line 110, in <module>
+    main()
+  File "<frozen>/source/probe_environment.py", line 70, in main
+    standard = C.stdlib_inventory()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "<frozen>/source/native_common.py", line 243, in stdlib_inventory
+    files[resolved] = file_pin(path, 32 * MiB)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen>/source/native_common.py", line 95, in file_pin
+    return pin(read_regular(path, cap))
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen>/source/native_common.py", line 80, in read_regular
+    need(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= cap,
+  File "<frozen>/source/native_common.py", line 45, in need
+    raise ValueError(message)
+ValueError: bounded ordinary file required: <stdlib>/config-3.12-x86_64-linux-gnu/libpython3.12.a

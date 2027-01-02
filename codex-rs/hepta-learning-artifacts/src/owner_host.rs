@@ -62,6 +62,14 @@ pub(crate) use retained_fence::RetainedArtifactOwnerFence;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_live_authority.rs"]
+mod live_authority;
+pub(crate) use live_authority::OriginalArtifactReadAuthorityV1;
+
+#[path = "owner_withdrawal_frontier.rs"]
+mod withdrawal_frontier;
+pub use withdrawal_frontier::SignedDatasetWithdrawalFrontierV1;
+
 #[path = "owner_revocation_records.rs"]
 mod revocation_records;
 
@@ -427,7 +435,10 @@ impl LearningArtifactOwnerHost {
         lease: SignedArtifactWriterLeaseV1,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
-        Self::open_internal(root, trust, lease, /*required_current_head*/ None, now)
+        let host =
+            Self::open_internal(root, trust, lease, /*required_current_head*/ None, now)?;
+        host.reject_activated_withdrawal_frontier()?;
+        Ok(host)
     }
 
     /// Open with an independently retained signed current-head floor.
@@ -444,6 +455,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
         let host = Self::open_internal(root, trust, lease, Some(required_current_head), now)?;
+        host.reject_activated_withdrawal_frontier()?;
         host.discover_current_head(now)?;
         Ok(host)
     }
@@ -968,31 +980,7 @@ impl LearningArtifactOwnerHost {
         view: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<(), ArtifactOwnerHostError> {
-        let signed = view.signed_head();
-        if view.trust_digest() != self.verifier.trust_digest()
-            || signed.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
-            || signed.binding != view.receipt().binding
-            || signed.witness.head_digest != view.receipt().head_digest
-        {
-            return Err(ArtifactOwnerHostError::CurrentHeadContext);
-        }
-        let signer = self
-            .verifier
-            .head_signers
-            .get(&signed.witness.signer_id)
-            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
-        verify_signer_context(
-            signer,
-            signed.witness.signing_key_digest,
-            signed.witness.authority_epoch,
-            signed.witness.issued_at,
-            now,
-            /*require_current*/ true,
-        )?;
-        if now > signed.witness.expires_at {
-            return Err(ArtifactOwnerHostError::CurrentHeadExpired);
-        }
-        Ok(())
+        live_authority::revalidate_retained_current_view(&self.verifier, view, now)
     }
 
     pub fn recover_current_registry(
@@ -1626,6 +1614,9 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    WithdrawalFrontierRequired,
+    WithdrawalFrontierConflict,
+    WithdrawalFrontierUnsupportedPlatform,
     RegistryPredecessorMismatch,
     CurrentHeadContext,
     CurrentHeadConflict,

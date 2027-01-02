@@ -1,5 +1,7 @@
 use super::*;
 
+use std::assert_eq;
+
 use std::fs::File;
 use std::fs::OpenOptions;
 
@@ -252,11 +254,14 @@ impl LedgerFileProbes {
     pub(crate) fn bytes(&self, sink: &CognitiveRetrievalLearningSink) -> (Vec<u8>, Vec<u8>) {
         // The probes share the original owners' file positions. Serialize each
         // full read with the writer and restore both positions before release.
-        let _writer = sink.writer.lock().expect("test writer");
-        (
-            Self::file_bytes(&self.ledger),
-            Self::file_bytes(&self.witness),
-        )
+        sink.learning
+            .with_writer(|_writer| {
+                (
+                    Self::file_bytes(&self.ledger),
+                    Self::file_bytes(&self.witness),
+                )
+            })
+            .expect("test writer")
     }
 
     fn file_bytes(mut file: &File) -> Vec<u8> {
@@ -277,18 +282,16 @@ impl LedgerFileProbes {
 
 impl CognitiveRetrievalLearningSink {
     pub(crate) fn durable_bytes_for_test(&self) -> (Vec<u8>, Vec<u8>) {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(codex_hepta_learning_ledger::LedgerWriter::durable_bytes_for_qualification)
             .expect("original retrieval writer")
-            .durable_bytes_for_qualification()
             .expect("actual locked retrieval owner bytes")
     }
 
     pub(crate) fn truncate_witness_for_test(&self, length: u64) {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(|writer| writer.truncate_witness_for_qualification(length))
             .expect("original retrieval writer")
-            .truncate_witness_for_qualification(length)
             .expect("inject actual short witness through its owner");
     }
 
@@ -297,18 +300,16 @@ impl CognitiveRetrievalLearningSink {
     }
 
     pub(crate) fn snapshot_for_test(&self) -> codex_hepta_learning_ledger::LedgerSnapshot {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(|writer| writer.snapshot())
             .expect("test writer")
-            .snapshot()
             .expect("test ledger snapshot")
     }
 
     pub(crate) fn witness_for_test(&self) -> codex_hepta_learning_ledger::LedgerWitnessFrontier {
-        self.writer
-            .lock()
+        self.learning
+            .with_writer(|writer| writer.witness_frontier())
             .expect("test writer")
-            .witness_frontier()
             .expect("test witness")
     }
 
@@ -343,10 +344,9 @@ fn same_rpc_and_observation_replays_idempotently() {
     assert_eq!(second.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(first.event_digest, second.event_digest);
     let snapshot = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.snapshot())
         .expect("lock")
-        .snapshot()
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 1);
 }
@@ -361,10 +361,9 @@ fn same_rpc_with_different_assignment_is_identity_conflict() {
             .is_err()
     );
     let snapshot = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.snapshot())
         .expect("lock")
-        .snapshot()
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 1);
 }
@@ -376,10 +375,9 @@ fn different_rpc_ids_create_distinct_assignment_records() {
     sink.append(&owner(), 1, 1, &observation).expect("first");
     sink.append(&owner(), 1, 2, &observation).expect("second");
     let snapshot = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.snapshot())
         .expect("lock")
-        .snapshot()
         .expect("snapshot");
     assert_eq!(snapshot.records().len(), 2);
 }
@@ -394,10 +392,9 @@ fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() 
             .expect("later");
     }
     let before = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.witness_frontier())
         .expect("lock")
-        .witness_frontier()
         .expect("frontier");
     let retry = sink
         .append(&owner(), 1, 1, &observation)
@@ -406,9 +403,12 @@ fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() 
     assert_eq!(retry.sequence, first.sequence);
     assert_eq!(retry.event_digest, first.event_digest);
     assert_eq!(retry.chain_digest, first.chain_digest);
-    let writer = sink.writer.lock().expect("lock");
-    assert_eq!(writer.witness_frontier().expect("frontier"), before);
-    assert_eq!(writer.snapshot().expect("snapshot").records().len(), 64);
+    sink.learning
+        .with_writer(|writer| {
+            assert_eq!(writer.witness_frontier().expect("frontier"), before);
+            assert_eq!(writer.snapshot().expect("snapshot").records().len(), 64);
+        })
+        .expect("lock");
 }
 
 #[test]
@@ -419,16 +419,163 @@ fn indexed_historical_identity_does_not_accept_changed_assignment() {
     sink.append(&owner(), 1, 2, &observation("packet-b"))
         .expect("later");
     let before = sink
-        .writer
-        .lock()
+        .learning
+        .with_writer(|writer| writer.witness_frontier())
         .expect("lock")
-        .witness_frontier()
         .expect("frontier");
     assert!(
         sink.append(&owner(), 1, 1, &observation("replacement"))
             .is_err()
     );
-    let writer = sink.writer.lock().expect("lock");
-    assert_eq!(writer.witness_frontier().expect("frontier"), before);
-    assert_eq!(writer.snapshot().expect("snapshot").records().len(), 2);
+    sink.learning
+        .with_writer(|writer| {
+            assert_eq!(writer.witness_frontier().expect("frontier"), before);
+            assert_eq!(writer.snapshot().expect("snapshot").records().len(), 2);
+        })
+        .expect("lock");
 }
+
+#[tokio::test]
+async fn shared_adapter_replays_exact_assignment_after_signed_owner_progress() {
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::decision;
+
+    let fixture = Fixture::new(WitnessMode::Writable).await;
+    let sink = CognitiveRetrievalLearningSink::from_shared(Arc::clone(&fixture.learning));
+    assert!(Arc::ptr_eq(&sink.learning, &fixture.learning));
+    let observation = observation("shared-original");
+    let first = sink
+        .append(&fixture.identity.agent_id, 1, 77, &observation)
+        .expect("shared assignment");
+    let later = decision("shared-owner-later");
+    let evidence = fixture.signing.sign(
+        LearningEvidenceRoleV1::Generator,
+        &codex_hepta_learning_ledger::decision_signing_payload_v2(&later).expect("payload"),
+    );
+    fixture
+        .learning
+        .with_writer(|writer| {
+            writer.append_decision(first.chain_digest, later, &evidence, fixture.signing.now)
+        })
+        .expect("original sink")
+        .expect("original signed Decision");
+    let before = fixture
+        .learning
+        .with_writer(|writer| {
+            (
+                writer.snapshot().expect("snapshot"),
+                writer.witness_frontier().expect("witness"),
+            )
+        })
+        .expect("original writer");
+    let bytes_before = ["ledger", "witness"].map(|name| {
+        std::fs::read(fixture.root.path().join("learning").join(name)).expect("original bytes")
+    });
+    let replay = sink
+        .append(&fixture.identity.agent_id, 1, 77, &observation)
+        .expect("exact replay");
+    assert_eq!(
+        replay,
+        AppendReceipt {
+            disposition: AppendDisposition::IdempotentReplay,
+            ..first
+        }
+    );
+    assert!(
+        sink.append(
+            &fixture.identity.agent_id,
+            1,
+            77,
+            &self::observation("changed")
+        )
+        .is_err()
+    );
+    assert_eq!(
+        fixture
+            .learning
+            .with_writer(|writer| (
+                writer.snapshot().expect("snapshot"),
+                writer.witness_frontier().expect("witness"),
+            ))
+            .expect("original writer"),
+        before
+    );
+    assert_eq!(
+        ["ledger", "witness"].map(|name| std::fs::read(
+            fixture.root.path().join("learning").join(name)
+        )
+        .expect("unchanged bytes")),
+        bytes_before
+    );
+}
+
+#[tokio::test]
+async fn shared_adapter_error_does_not_erase_record_after_real_witness_failure() {
+    use crate::SharedTerminalRuntimeReplyV1 as Reply;
+    use crate::SharedTerminalRuntimeRequestV1 as Request;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
+    use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
+
+    let mut fixture = Fixture::new(WitnessMode::ReadOnly).await;
+    let sink = CognitiveRetrievalLearningSink::from_shared(Arc::clone(&fixture.learning));
+    let original = observation("witness-failure");
+    let witness_before =
+        std::fs::read(fixture.root.path().join("learning/witness")).expect("original witness");
+    // The legacy String deliberately remains an error, not a no-commit claim
+    // or a structured ACK. Inspect the original writer and actual files below.
+    assert!(
+        sink.append(&fixture.identity.agent_id, 1, 78, &original)
+            .is_err()
+    );
+    let stored = fixture
+        .learning
+        .with_writer(|writer| writer.snapshot())
+        .expect("original writer")
+        .expect("actual durable record");
+    assert_eq!(stored.records().len(), 1);
+    assert!(matches!(
+        &stored.records()[0].event,
+        LedgerEvent::RetrievalAssignment(_)
+    ));
+    assert!(
+        fixture
+            .learning
+            .with_writer(|writer| writer.witness_frontier())
+            .expect("original writer")
+            .is_err()
+    );
+    let ledger_after =
+        std::fs::read(fixture.root.path().join("learning/ledger")).expect("committed ledger bytes");
+    assert_eq!(
+        std::fs::read(fixture.root.path().join("learning/witness")).expect("unadvanced witness"),
+        witness_before
+    );
+    assert!(
+        sink.append(&fixture.identity.agent_id, 1, 78, &original)
+            .is_err()
+    );
+    assert_eq!(
+        std::fs::read(fixture.root.path().join("learning/ledger")).expect("no second record"),
+        ledger_after
+    );
+    fixture
+        .state
+        .mark_app_server_ready()
+        .expect("fixture readiness");
+    let task = fixture.start();
+    let Reply::Snapshot(observed) = fixture
+        .handle
+        .call(Request::Snapshot)
+        .await
+        .expect("same native owner readback")
+    else {
+        panic!("snapshot");
+    };
+    assert_eq!(*observed, stored);
+    fixture.cancellation.cancel();
+    task.await.expect("join owner").expect("clean exit");
+}
+
+#[path = "cognitive_retrieval_recording_tests.rs"]
+mod recording;

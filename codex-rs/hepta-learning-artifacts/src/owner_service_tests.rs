@@ -704,3 +704,10 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+#[path = "owner_live_dataset_tests.rs"]
+mod live_dataset;
+
+#[cfg(unix)]
+#[path = "owner_withdrawal_frontier_tests.rs"]
+mod withdrawal_frontier;

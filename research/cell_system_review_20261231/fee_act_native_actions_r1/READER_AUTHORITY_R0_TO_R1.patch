@@ -1,0 +1,183 @@
+--- R0/source/review_saved.py
++++ R1/source/review_saved.py
+@@ -1,4 +1,9 @@
+-"""Independent saved-byte audit of one ACT batch; no candidate imports/calls."""
++"""Independent saved ACT bytes under original Actions/systemd authority.
++
++The mathematical and complete-buffer checks are unchanged from the local R0
++reader. A successful result remains conditional on the external GitHub job and
++immutable artifact upload/download checks; no unified-exec receipt is invented.
++"""
+ import time
+ START = time.monotonic()
+ import hashlib
+@@ -7,7 +12,6 @@
+ import os
+ from pathlib import Path
+ import resource
+-import shlex
+ import signal
+ import struct
+ import sys
+@@ -170,20 +174,103 @@
+     request_raw = bounded(sys.argv[1], 4 << 20)
+     need(hashlib.sha256(request_raw).hexdigest() == sys.argv[2], "reader request pin")
+     request = strict(request_raw)
+-    need(request["schema"] == "fee-act.native-saved-review-request.r0", "reader request scope")
++    need(request["schema"] == "fee-act.native-actions-saved-review-request.r1", "reader request scope")
+     OUT = Path(request["output"])
+     OUT.mkdir(mode=0o700)
+     control_raw = bounded(request["original_control"], 4 << 20)
+     need(pin(control_raw) == request["original_control_pin"], "original execution control bytes")
+     control = strict(control_raw)
+-    terminal = control["original_tool_terminal"]
+-    need(type(terminal["exit_code"]) is int and terminal["exit_code"] == 0,
+-         "actual original local outer zero exit")
+-    if control["original_tool_start"].get("session_id") is not None:
+-        need(control["original_session_id"] == control["original_tool_start"]["session_id"],
+-             "original exec session identity")
+-        if terminal.get("session_id") is not None:
+-            need(terminal["session_id"] == control["original_session_id"], "terminal same session")
++    need(control["schema"] == "fee-act.actions-original-native-control.r1",
++         "real Actions/systemd authority; no synthesized local tool receipt")
++    context = control["actions"]
++    need(context["repository"] == "TrillionniumFoundation/hepta-private-ci" and
++         context["ref"] == "refs/heads/main" and context["event_name"] == "push" and
++         context["run_attempt"] == "1" and context["run_id"].isascii() and
++         context["run_id"].isdecimal() and
++         len(context["sha"]) == 40 and
++         all(c in "0123456789abcdef" for c in context["sha"]),
++         "original Actions run identity and sole attempt")
++    unit = "hepta-fee-act-r1-" + context["run_id"] + "-1"
++    before, after = control["unit_before"], control["unit_after_main"]
++    invocation = before["InvocationID"]
++    need(len(invocation) == 32 and all(c in "0123456789abcdef" for c in invocation),
++         "actual retained systemd invocation")
++    need(before["Id"] == after["Id"] == unit + ".service" and
++         after["InvocationID"] == invocation and
++         before["ControlGroup"] == after["ControlGroup"] ==
++         "/system.slice/" + unit + ".service",
++         "same original service and cgroup")
++    need(before["MainPID"].isdecimal() and int(before["MainPID"]) > 0 and
++         after["ExecMainPID"] == before["MainPID"] and after["MainPID"] == "0" and
++         after["ActiveState"] == "active" and after["SubState"] == "exited" and
++         after["Result"] == "success" and after["ExecMainCode"] == "1" and
++         after["ExecMainStatus"] == "0" and control["main_pidfd_exited"] is True,
++         "retained original main process exited zero")
++    need(control["stop_returncode"] == 0 and control["cgroup_observed_empty"] is True and
++         control["systemd_scope_closed"] is True,
++         "original service stopped and original cgroup empty")
++    limits = control["cgroup_limits"]
++    need(limits == {"memory.max": "2147483648", "memory.swap.max": "0",
++                    "pids.max": "64", "cpu.max": "200000 100000"},
++         "actual aggregate memory/task/CPU-rate limits")
++    need(control["native_stderr_text"] == "" and
++         pin(control["native_stdout_text"].encode()) == control["native_stdout_pin"] and
++         pin(control["native_stderr_text"].encode()) == control["native_stderr_pin"],
++         "complete original parent standard streams")
++    need(context["job"] == "native" and context["workflow_sha"] == context["sha"] and
++         context["workflow_ref"] ==
++         "TrillionniumFoundation/hepta-private-ci/.github/workflows/"
++         "hepta-fee-act-native-actions-r1.yml@refs/heads/main",
++         "exact reviewed Actions workflow")
++    need(control.get("native_control_error") is None and
++         control.get("service_cleanup_error") is None and
++         control["service_start_result"]["exit_code"] == 0 and
++         control["unit_before_creation"]["LoadState"] == "not-found" and
++         control["unit_before_creation"]["MainPID"] == "0" and
++         control["unit_before_creation"]["InvocationID"] == "",
++         "one original service, no prior invocation or failed control")
++    observations = {row["label"]: row for row in control["systemd_observations"]}
++    need(len(observations) == len(control["systemd_observations"]),
++         "unique original observation labels")
++    for label, expected in (
++            ("original_running_identity", before),
++            (control["terminal_observation_label"], after),
++            ("pre_stop_identity", control["unit_before_stop"]),
++            ("after_stop_identity", control["unit_after_stop"])):
++        row = observations[label]
++        need(row["terminal"]["exit_code"] == 0 and row["terminal"]["error"] is None and
++             row["terminal"]["original_leader_reaped"] is True and
++             row["stderr_text"] == "" and
++             pin(row["stdout_text"].encode()) == row["terminal"]["stdout"] and
++             pin(row["stderr_text"].encode()) == row["terminal"]["stderr"],
++             "original complete systemctl command receipt")
++        parsed = {}
++        for line in row["stdout_text"].splitlines():
++            key, separator, value = line.partition("=")
++            need(separator and key not in parsed, "original systemd property encoding")
++            parsed[key] = value
++        need(parsed == row["properties"] == expected, "raw systemd observation matches fields")
++    pid_lines = [line.split(":", 1)[1].strip()
++                 for line in control["pidfd_fdinfo_before"].splitlines()
++                 if line.startswith("Pid:")]
++    need(pid_lines == [before["MainPID"]] and
++         control["native_process_cgroup"].splitlines() == ["0::" + before["ControlGroup"]],
++         "original kernel task and exact cgroup membership")
++    populated = control["cgroup_before_stop"]
++    need(dict(line.split() for line in populated["raw"].splitlines()) == populated["values"] and
++         populated["values"]["populated"] == "0", "successful main left no native descendants")
++    stopped = control["unit_after_stop"]
++    need(stopped["Id"] == before["Id"] and stopped["ActiveState"] == "inactive" and
++         stopped["MainPID"] == "0" and stopped["InvocationID"] in ("", invocation) and
++         stopped["LoadState"] in ("loaded", "not-found"), "same service stopped")
++    after_group = control["cgroup_after_stop"]
++    if "raw" in after_group:
++        need(dict(line.split() for line in after_group["raw"].splitlines()) ==
++             after_group["values"] and after_group["values"]["populated"] == "0",
++             "actual final cgroup empty")
++    else:
++        need(after_group == {"original_path_absent_after_bound_stop": True},
++             "original cgroup removal only after bound stop")
+     final_raw = bounded(request["original_final"], 4 << 20)
+     need(pin(final_raw) == request["original_final_pin"], "original FINAL raw bytes")
+     final = strict(final_raw)
+@@ -274,15 +361,15 @@
+                 env["observation"]["python"]["path"], "-I", "-S", "-B",
+                 str(Path(p["frozen_root"]) / "source/run_native_once.py"),
+                 p["frozen_root"], pin(p_raw)["sha256"]]
+-        command = " ".join(shlex.quote(x) for x in argv)
+-        need(execution["schema"] == "fee-act.native-execution-request.r0" and
++        need(execution["schema"] == "fee-act.actions-native-process-request.r1" and
+              execution["operation_key"] == p["operation_key"] and
+-             execution["protocol"] == pin(p_raw), "original unique request binding")
+-        need(execution["tool_arguments"] == {
+-             "cmd": command, "workdir": p["execution_cwd"], "shell": "/bin/bash",
+-             "login": False, "yield_time_ms": 1000, "max_output_tokens": 5000},
+-             "exact original local execution argv and tool fields")
+-        need(encode(strict(terminal["output"])) == encode(final), "original parent stdout FINAL")
++             execution["protocol"] == pin(p_raw), "original unique Actions request binding")
++        need(execution["native_argv"] == argv and execution["cwd"] == p["execution_cwd"] and
++             execution["actions"] == context == p["actions"] and
++             execution["environment"] == p["native_process_environment"],
++             "exact original native process argv, cwd, run and environment")
++        need(encode(strict(control["native_stdout_text"])) == encode(final),
++             "actual original parent stdout FINAL")
+         compiler_calls = strict(archive.read("COMPILER_CALLS.json"))
+         counts = {"assemble_program": 1, "verify_program": 5,
+                   "emit_program_machine": 2, "compile_program_machine": 1,
+@@ -465,8 +552,11 @@
+                          for k in ("intent", "return") for i in range(17)}
+         all_expected.add("ARCHIVE_MANIFEST.json")
+         need(set(names) == all_expected, "complete actual corpus; no unaccounted artifacts")
+-        summary = {"schema": "fee-act.native-independent-saved-review.r0", "status": "passed",
+-                   "checks": CHECKS, "original_outer_exit_code": 0,
++        summary = {"schema": "fee-act.native-actions-independent-saved-review.r1", "status": "passed",
++                   "checks": CHECKS, "original_native_service_exit_code": 0,
++                   "actions": context, "original_systemd_invocation": invocation,
++                   "prior_native_R0_raw_custody_lost": True,
++                   "requires_external_Actions_job_and_artifact_acceptance": True,
+                    "original_archive": pin(raw), "original_final": pin(final_raw),
+                    "original_control": pin(control_raw),
+                    "original_native_calls": actual_counts, "groups": groups,
+@@ -482,8 +572,8 @@
+     summary["reader_wall_seconds"] = time.monotonic() - START
+     summary["reader_CPU_seconds"] = time.process_time()
+     summary["maximum_reader_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+-    result_pin = save(OUT / "SAVED_REVIEW_RESULT_R0.json", summary)
+-    save(OUT / "CLOSED.json", {"schema": "fee-act.native-saved-review-closed.r0",
++    result_pin = save(OUT / "SAVED_REVIEW_RESULT_R1.json", summary)
++    save(OUT / "CLOSED.json", {"schema": "fee-act.native-actions-saved-review-closed.r1",
+                               "result": result_pin, "candidate_calls": 0})
+     fd = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY)
+     try:

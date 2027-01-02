@@ -1,0 +1,485 @@
+﻿2027-01-02T06:52:21.5060869Z Current runner version: '2.338.2'
+2027-01-02T06:52:21.5080369Z ##[group]Runner Image Provisioner
+2027-01-02T06:52:21.5081179Z Hosted Compute Agent
+2027-01-02T06:52:21.5081692Z Version: 20261111.635
+2027-01-02T06:52:21.5082418Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T06:52:21.5083204Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T06:52:21.5083771Z Worker ID: {0869988b-4daf-4ab5-a2cd-76bad078c071}
+2027-01-02T06:52:21.5084352Z Region: eastus2
+2027-01-02T06:52:21.5084835Z Cloud: Azure
+2027-01-02T06:52:21.5085319Z ##[endgroup]
+2027-01-02T06:52:21.5086447Z ##[group]Operating System
+2027-01-02T06:52:21.5087204Z Ubuntu
+2027-01-02T06:52:21.5087654Z 24.04.5
+2027-01-02T06:52:21.5088108Z LTS
+2027-01-02T06:52:21.5088529Z ##[endgroup]
+2027-01-02T06:52:21.5088998Z ##[group]Runner Image
+2027-01-02T06:52:21.5089488Z Image: ubuntu-24.04
+2027-01-02T06:52:21.5089938Z Version: 20261129.29.1
+2027-01-02T06:52:21.5091046Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T06:52:21.5092310Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T06:52:21.5093091Z ##[endgroup]
+2027-01-02T06:52:21.5094047Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T06:52:21.5095856Z Contents: write
+2027-01-02T06:52:21.5096369Z Metadata: read
+2027-01-02T06:52:21.5097213Z ##[endgroup]
+2027-01-02T06:52:21.5098896Z Secret source: Actions
+2027-01-02T06:52:21.5099684Z Cache mode: write
+2027-01-02T06:52:21.5100476Z Prepare workflow directory
+2027-01-02T06:52:21.5514345Z Prepare all required actions
+2027-01-02T06:52:21.5595731Z Getting action download info
+2027-01-02T06:52:21.8762296Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2027-01-02T06:52:22.0212478Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2027-01-02T06:52:22.1397290Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T06:52:22.4030118Z Complete job name: qualification
+2027-01-02T06:52:22.4832452Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2027-01-02T06:52:22.4834456Z with:
+2027-01-02T06:52:22.4835369Z   ref: 9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e
+2027-01-02T06:52:22.4836945Z   persist-credentials: false
+2027-01-02T06:52:22.4839408Z   sparse-checkout: tools/hcsn/causal_belief_readout_20270101
+tools/hcsn/quadratic_readout_fp32_20270101
+tools/hcsn/terminal_projected_readout_20270101
+tools/hcsn/qualification_io_20270101
+
+2027-01-02T06:52:22.4843548Z   repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T06:52:22.4851141Z   token: ***
+2027-01-02T06:52:22.4852650Z   ssh-strict: true
+2027-01-02T06:52:22.4853449Z   ssh-user: git
+2027-01-02T06:52:22.4854245Z   clean: true
+2027-01-02T06:52:22.4855055Z   sparse-checkout-cone-mode: true
+2027-01-02T06:52:22.4856026Z   fetch-depth: 1
+2027-01-02T06:52:22.4857129Z   fetch-tags: false
+2027-01-02T06:52:22.4857950Z   show-progress: true
+2027-01-02T06:52:22.4859187Z   lfs: false
+2027-01-02T06:52:22.4860029Z   submodules: false
+2027-01-02T06:52:22.4860883Z   set-safe-directory: true
+2027-01-02T06:52:22.4862176Z env:
+2027-01-02T06:52:22.4862995Z   OMP_NUM_THREADS: 1
+2027-01-02T06:52:22.4863991Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:52:22.4864858Z   MKL_NUM_THREADS: 1
+2027-01-02T06:52:22.4865704Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:52:22.4866799Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:52:22.4867772Z ##[endgroup]
+2027-01-02T06:52:22.7073584Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T06:52:22.7076196Z ##[group]Getting Git version info
+2027-01-02T06:52:22.7077814Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-02T06:52:22.7080159Z [command]/usr/bin/git version
+2027-01-02T06:52:22.7126301Z git version 2.56.1
+2027-01-02T06:52:22.7149535Z ##[endgroup]
+2027-01-02T06:52:22.7164420Z Temporarily overriding HOME='/home/runner/work/_temp/fe8cd5e7-058c-4670-b8f9-59344e736752' before making global git config changes
+2027-01-02T06:52:22.7168543Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T06:52:22.7172155Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T06:52:22.7224760Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-02T06:52:22.7229166Z ##[group]Initializing the repository
+2027-01-02T06:52:22.7231659Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T06:52:22.7355513Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T06:52:22.7358350Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T06:52:22.7361064Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T06:52:22.7362989Z hint: call:
+2027-01-02T06:52:22.7364243Z hint:
+2027-01-02T06:52:22.7366194Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T06:52:22.7368426Z hint:
+2027-01-02T06:52:22.7370310Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T06:52:22.7372766Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T06:52:22.7375221Z hint:
+2027-01-02T06:52:22.7376768Z hint: 	git branch -m <name>
+2027-01-02T06:52:22.7378253Z hint:
+2027-01-02T06:52:22.7380154Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T06:52:22.7383229Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2027-01-02T06:52:22.7388729Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T06:52:22.7436983Z ##[endgroup]
+2027-01-02T06:52:22.7438850Z ##[group]Disabling automatic garbage collection
+2027-01-02T06:52:22.7449207Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T06:52:22.7483104Z ##[endgroup]
+2027-01-02T06:52:22.7484890Z ##[group]Setting up auth
+2027-01-02T06:52:22.7486050Z Removing SSH command configuration
+2027-01-02T06:52:22.7490039Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T06:52:22.7537101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T06:52:22.7842676Z Removing HTTP extra header
+2027-01-02T06:52:22.7848284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T06:52:22.7892523Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T06:52:22.8101737Z Removing includeIf entries pointing to credentials config files
+2027-01-02T06:52:22.8104692Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T06:52:22.8134031Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T06:52:22.8296822Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T06:52:22.8332640Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:22.8357975Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:22.8390775Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:22.8426004Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:22.8450019Z ##[endgroup]
+2027-01-02T06:52:22.8451723Z ##[group]Fetching the repository
+2027-01-02T06:52:22.8458283Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e
+2027-01-02T06:52:23.2854178Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T06:52:23.2856401Z  * branch            9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e -> FETCH_HEAD
+2027-01-02T06:52:23.2865305Z [command]/usr/bin/git rev-parse --verify --quiet 9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e^{object}
+2027-01-02T06:52:23.2891103Z 9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e
+2027-01-02T06:52:23.2893957Z ##[endgroup]
+2027-01-02T06:52:23.2894758Z ##[group]Determining the checkout info
+2027-01-02T06:52:23.2895502Z ##[endgroup]
+2027-01-02T06:52:23.2896295Z ##[group]Setting up sparse checkout
+2027-01-02T06:52:23.2900123Z [command]/usr/bin/git sparse-checkout set tools/hcsn/causal_belief_readout_20270101 tools/hcsn/quadratic_readout_fp32_20270101 tools/hcsn/terminal_projected_readout_20270101 tools/hcsn/qualification_io_20270101
+2027-01-02T06:52:23.2949177Z ##[endgroup]
+2027-01-02T06:52:23.2949964Z ##[group]Checking out the ref
+2027-01-02T06:52:23.2952483Z [command]/usr/bin/git checkout --progress --force 9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e
+2027-01-02T06:52:24.9703928Z Updating files:   0% (1/163)
+2027-01-02T06:52:24.9712497Z Updating files:   1% (2/163)
+2027-01-02T06:52:24.9713335Z Updating files:   2% (4/163)
+2027-01-02T06:52:24.9714556Z Updating files:   3% (5/163)
+2027-01-02T06:52:24.9715297Z Updating files:   4% (7/163)
+2027-01-02T06:52:24.9715860Z Updating files:   5% (9/163)
+2027-01-02T06:52:24.9716321Z Updating files:   6% (10/163)
+2027-01-02T06:52:24.9717154Z Updating files:   7% (12/163)
+2027-01-02T06:52:24.9719270Z Updating files:   8% (14/163)
+2027-01-02T06:52:24.9719775Z Updating files:   9% (15/163)
+2027-01-02T06:52:24.9720174Z Updating files:  10% (17/163)
+2027-01-02T06:52:24.9765215Z Updating files:  11% (18/163)
+2027-01-02T06:52:24.9765801Z Updating files:  12% (20/163)
+2027-01-02T06:52:24.9766295Z Updating files:  13% (22/163)
+2027-01-02T06:52:24.9768596Z Updating files:  14% (23/163)
+2027-01-02T06:52:24.9769156Z Updating files:  15% (25/163)
+2027-01-02T06:52:24.9770117Z Updating files:  16% (27/163)
+2027-01-02T06:52:24.9777792Z Updating files:  17% (28/163)
+2027-01-02T06:52:24.9778286Z Updating files:  18% (30/163)
+2027-01-02T06:52:24.9782121Z Updating files:  19% (31/163)
+2027-01-02T06:52:24.9782820Z Updating files:  20% (33/163)
+2027-01-02T06:52:24.9783497Z Updating files:  21% (35/163)
+2027-01-02T06:52:24.9785094Z Updating files:  22% (36/163)
+2027-01-02T06:52:24.9787705Z Updating files:  23% (38/163)
+2027-01-02T06:52:24.9789532Z Updating files:  24% (40/163)
+2027-01-02T06:52:24.9789992Z Updating files:  25% (41/163)
+2027-01-02T06:52:24.9790533Z Updating files:  26% (43/163)
+2027-01-02T06:52:24.9792690Z Updating files:  27% (45/163)
+2027-01-02T06:52:24.9870542Z Updating files:  28% (46/163)
+2027-01-02T06:52:24.9871626Z Updating files:  29% (48/163)
+2027-01-02T06:52:24.9872376Z Updating files:  30% (49/163)
+2027-01-02T06:52:24.9873078Z Updating files:  31% (51/163)
+2027-01-02T06:52:24.9874002Z Updating files:  32% (53/163)
+2027-01-02T06:52:24.9874887Z Updating files:  33% (54/163)
+2027-01-02T06:52:24.9875807Z Updating files:  34% (56/163)
+2027-01-02T06:52:24.9876301Z Updating files:  35% (58/163)
+2027-01-02T06:52:24.9878131Z Updating files:  36% (59/163)
+2027-01-02T06:52:24.9879171Z Updating files:  37% (61/163)
+2027-01-02T06:52:24.9879811Z Updating files:  38% (62/163)
+2027-01-02T06:52:24.9880670Z Updating files:  39% (64/163)
+2027-01-02T06:52:24.9881979Z Updating files:  40% (66/163)
+2027-01-02T06:52:24.9883039Z Updating files:  41% (67/163)
+2027-01-02T06:52:24.9884366Z Updating files:  42% (69/163)
+2027-01-02T06:52:24.9885074Z Updating files:  43% (71/163)
+2027-01-02T06:52:24.9886069Z Updating files:  44% (72/163)
+2027-01-02T06:52:24.9894606Z Updating files:  45% (74/163)
+2027-01-02T06:52:24.9896980Z Updating files:  46% (75/163)
+2027-01-02T06:52:24.9897654Z Updating files:  47% (77/163)
+2027-01-02T06:52:24.9994073Z Updating files:  48% (79/163)
+2027-01-02T06:52:24.9995941Z Updating files:  49% (80/163)
+2027-01-02T06:52:24.9997761Z Updating files:  50% (82/163)
+2027-01-02T06:52:24.9998790Z Updating files:  51% (84/163)
+2027-01-02T06:52:25.0000702Z Updating files:  52% (85/163)
+2027-01-02T06:52:25.0004374Z Updating files:  53% (87/163)
+2027-01-02T06:52:25.0005290Z Updating files:  54% (89/163)
+2027-01-02T06:52:25.0007652Z Updating files:  55% (90/163)
+2027-01-02T06:52:25.0008581Z Updating files:  56% (92/163)
+2027-01-02T06:52:25.0010995Z Updating files:  57% (93/163)
+2027-01-02T06:52:25.0012459Z Updating files:  58% (95/163)
+2027-01-02T06:52:25.0013237Z Updating files:  59% (97/163)
+2027-01-02T06:52:25.0014196Z Updating files:  60% (98/163)
+2027-01-02T06:52:25.0014996Z Updating files:  61% (100/163)
+2027-01-02T06:52:25.0254046Z Updating files:  62% (102/163)
+2027-01-02T06:52:25.0254861Z Updating files:  63% (103/163)
+2027-01-02T06:52:25.0255381Z Updating files:  64% (105/163)
+2027-01-02T06:52:25.0260987Z Updating files:  65% (106/163)
+2027-01-02T06:52:25.0262559Z Updating files:  66% (108/163)
+2027-01-02T06:52:25.0262984Z Updating files:  67% (110/163)
+2027-01-02T06:52:25.0275405Z Updating files:  68% (111/163)
+2027-01-02T06:52:25.0578478Z Updating files:  69% (113/163)
+2027-01-02T06:52:25.0579071Z Updating files:  70% (115/163)
+2027-01-02T06:52:25.0579709Z Updating files:  71% (116/163)
+2027-01-02T06:52:25.0580261Z Updating files:  72% (118/163)
+2027-01-02T06:52:25.0582065Z Updating files:  73% (119/163)
+2027-01-02T06:52:25.0583381Z Updating files:  74% (121/163)
+2027-01-02T06:52:25.0584980Z Updating files:  75% (123/163)
+2027-01-02T06:52:25.0586029Z Updating files:  76% (124/163)
+2027-01-02T06:52:25.0608154Z Updating files:  77% (126/163)
+2027-01-02T06:52:25.0608656Z Updating files:  78% (128/163)
+2027-01-02T06:52:25.0609068Z Updating files:  79% (129/163)
+2027-01-02T06:52:25.0609482Z Updating files:  80% (131/163)
+2027-01-02T06:52:25.0664682Z Updating files:  81% (133/163)
+2027-01-02T06:52:25.0665660Z Updating files:  82% (134/163)
+2027-01-02T06:52:25.0666243Z Updating files:  83% (136/163)
+2027-01-02T06:52:25.0681010Z Updating files:  84% (137/163)
+2027-01-02T06:52:25.0682443Z Updating files:  85% (139/163)
+2027-01-02T06:52:25.0683000Z Updating files:  86% (141/163)
+2027-01-02T06:52:25.0683642Z Updating files:  87% (142/163)
+2027-01-02T06:52:25.0684192Z Updating files:  88% (144/163)
+2027-01-02T06:52:25.0685070Z Updating files:  89% (146/163)
+2027-01-02T06:52:25.0979460Z Updating files:  90% (147/163)
+2027-01-02T06:52:25.0980263Z Updating files:  91% (149/163)
+2027-01-02T06:52:25.0981545Z Updating files:  92% (150/163)
+2027-01-02T06:52:25.0982778Z Updating files:  93% (152/163)
+2027-01-02T06:52:25.0983514Z Updating files:  94% (154/163)
+2027-01-02T06:52:25.1031093Z Updating files:  95% (155/163)
+2027-01-02T06:52:25.1047541Z Updating files:  96% (157/163)
+2027-01-02T06:52:25.1048248Z Updating files:  97% (159/163)
+2027-01-02T06:52:25.1050806Z Updating files:  98% (160/163)
+2027-01-02T06:52:25.1051232Z Updating files:  99% (162/163)
+2027-01-02T06:52:25.1051644Z Updating files: 100% (163/163)
+2027-01-02T06:52:25.1052127Z Updating files: 100% (163/163), done.
+2027-01-02T06:52:25.1551825Z Note: switching to '9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e'.
+2027-01-02T06:52:25.1552481Z 
+2027-01-02T06:52:25.1552829Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T06:52:25.1553624Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T06:52:25.1554339Z state without impacting any branches by switching back to a branch.
+2027-01-02T06:52:25.1554981Z 
+2027-01-02T06:52:25.1555299Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T06:52:25.1555934Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T06:52:25.1556253Z 
+2027-01-02T06:52:25.1556805Z   git switch -c <new-branch-name>
+2027-01-02T06:52:25.1557061Z 
+2027-01-02T06:52:25.1557259Z Or undo this operation with:
+2027-01-02T06:52:25.1557528Z 
+2027-01-02T06:52:25.1557647Z   git switch -
+2027-01-02T06:52:25.1557904Z 
+2027-01-02T06:52:25.1558216Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T06:52:25.1558642Z 
+2027-01-02T06:52:25.1559025Z HEAD is now at 9eb9fcd research(hcsn): freeze causal belief and bounded local-memory readout qualification
+2027-01-02T06:52:25.1571023Z ##[endgroup]
+2027-01-02T06:52:25.1609826Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T06:52:25.1632867Z 9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e
+2027-01-02T06:52:25.1640793Z ##[group]Removing auth
+2027-01-02T06:52:25.1641288Z Removing SSH command configuration
+2027-01-02T06:52:25.1644075Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T06:52:25.1672175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T06:52:25.1936935Z Removing HTTP extra header
+2027-01-02T06:52:25.1941207Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T06:52:25.1970585Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T06:52:25.2214859Z Removing includeIf entries pointing to credentials config files
+2027-01-02T06:52:25.2215688Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T06:52:25.2236231Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2027-01-02T06:52:25.2237738Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2027-01-02T06:52:25.2238937Z includeif.gitdir:/github/workspace/.git.path
+2027-01-02T06:52:25.2239870Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T06:52:25.2245326Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2027-01-02T06:52:25.2264148Z /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2274461Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2304302Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2027-01-02T06:52:25.2323887Z /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2331310Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2360245Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2027-01-02T06:52:25.2387503Z /github/runner_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2395341Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2418533Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T06:52:25.2437596Z /github/runner_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2444238Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config
+2027-01-02T06:52:25.2471138Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T06:52:25.2720014Z Removing credentials config '/home/runner/work/_temp/git-credentials-eafde430-3159-4a4f-a6e5-0092675d4d6c.config'
+2027-01-02T06:52:25.2725642Z ##[endgroup]
+2027-01-02T06:52:25.2933933Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2027-01-02T06:52:25.2934418Z with:
+2027-01-02T06:52:25.2934730Z   python-version: 3.12
+2027-01-02T06:52:25.2935002Z   check-latest: false
+2027-01-02T06:52:25.2937274Z   token: ***
+2027-01-02T06:52:25.2937541Z   update-environment: true
+2027-01-02T06:52:25.2937833Z   allow-prereleases: false
+2027-01-02T06:52:25.2938150Z   freethreaded: false
+2027-01-02T06:52:25.2938411Z env:
+2027-01-02T06:52:25.2938654Z   OMP_NUM_THREADS: 1
+2027-01-02T06:52:25.2938929Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:52:25.2939223Z   MKL_NUM_THREADS: 1
+2027-01-02T06:52:25.2939534Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:52:25.2939810Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:52:25.2940084Z ##[endgroup]
+2027-01-02T06:52:25.4043775Z ##[group]Installed versions
+2027-01-02T06:52:25.4119419Z (node:2149) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T06:52:25.4120589Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T06:52:25.4121169Z Successfully set up CPython (3.12.16)
+2027-01-02T06:52:25.4121925Z ##[endgroup]
+2027-01-02T06:52:25.4253109Z ##[group]Run python - <<'PY'
+2027-01-02T06:52:25.4253585Z [36;1mpython - <<'PY'[0m
+2027-01-02T06:52:25.4254092Z [36;1mimport hashlib[0m
+2027-01-02T06:52:25.4254474Z [36;1mfrom pathlib import Path[0m
+2027-01-02T06:52:25.4254928Z [36;1mexpected = {[0m
+2027-01-02T06:52:25.4255771Z [36;1m    "tools/hcsn/causal_belief_readout_20270101/SOURCE_BINDING.json": "cbe8d193c88d1b97a1b2072709034e4206092dfe",[0m
+2027-01-02T06:52:25.4257604Z [36;1m    "tools/hcsn/qualification_io_20270101/publish_run_blobs.py": "2e15ca9724e8ae48ab05818de72debd0641fdef4",[0m
+2027-01-02T06:52:25.4258883Z [36;1m}[0m
+2027-01-02T06:52:25.4259487Z [36;1mfor name, sha in expected.items():[0m
+2027-01-02T06:52:25.4260309Z [36;1m    raw = Path(name).read_bytes()[0m
+2027-01-02T06:52:25.4261176Z [36;1m    actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()[0m
+2027-01-02T06:52:25.4261842Z [36;1m    if actual != sha:[0m
+2027-01-02T06:52:25.4262489Z [36;1m        raise ValueError("frozen CI input differs: " + name)[0m
+2027-01-02T06:52:25.4262993Z [36;1mPY[0m
+2027-01-02T06:52:25.4323895Z shell: /usr/bin/bash -e {0}
+2027-01-02T06:52:25.4324368Z env:
+2027-01-02T06:52:25.4324831Z   OMP_NUM_THREADS: 1
+2027-01-02T06:52:25.4325202Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:52:25.4325580Z   MKL_NUM_THREADS: 1
+2027-01-02T06:52:25.4326005Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:52:25.4326414Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:52:25.4327121Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4327743Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T06:52:25.4328354Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4328913Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4329492Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4330066Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T06:52:25.4330600Z ##[endgroup]
+2027-01-02T06:52:25.4945920Z ##[group]Run python -m pip install -r tools/hcsn/causal_belief_readout_20270101/requirements.txt
+2027-01-02T06:52:25.4946818Z [36;1mpython -m pip install -r tools/hcsn/causal_belief_readout_20270101/requirements.txt[0m
+2027-01-02T06:52:25.4969869Z shell: /usr/bin/bash -e {0}
+2027-01-02T06:52:25.4970203Z env:
+2027-01-02T06:52:25.4970472Z   OMP_NUM_THREADS: 1
+2027-01-02T06:52:25.4970772Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:52:25.4971063Z   MKL_NUM_THREADS: 1
+2027-01-02T06:52:25.4971360Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:52:25.4971644Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:52:25.4971994Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4972442Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T06:52:25.4972878Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4973264Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4973764Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:25.4974171Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T06:52:25.4974496Z ##[endgroup]
+2027-01-02T06:52:26.3197819Z Collecting numpy==2.3.5 (from -r tools/hcsn/causal_belief_readout_20270101/requirements.txt (line 1))
+2027-01-02T06:52:26.3831627Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2027-01-02T06:52:26.5035817Z Collecting scipy==1.17.0 (from -r tools/hcsn/causal_belief_readout_20270101/requirements.txt (line 2))
+2027-01-02T06:52:26.5101089Z   Downloading scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2027-01-02T06:52:26.5336003Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2027-01-02T06:52:26.9183255Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 45.0 MB/s  0:00:00
+2027-01-02T06:52:26.9252063Z Downloading scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.0 MB)
+2027-01-02T06:52:27.2295976Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.0/35.0 MB 115.0 MB/s  0:00:00
+2027-01-02T06:52:27.3532405Z Installing collected packages: numpy, scipy
+2027-01-02T06:52:31.9128016Z 
+2027-01-02T06:52:31.9137978Z Successfully installed numpy-2.3.5 scipy-1.17.0
+2027-01-02T06:52:31.9146597Z 
+2027-01-02T06:52:31.9147101Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2027-01-02T06:52:31.9147752Z [notice] To update, run: pip install --upgrade pip
+2027-01-02T06:52:31.9751845Z ##[group]Run timeout --signal=TERM --kill-after=15s 600s python - <<'PY'
+2027-01-02T06:52:31.9752407Z [36;1mtimeout --signal=TERM --kill-after=15s 600s python - <<'PY'[0m
+2027-01-02T06:52:31.9752831Z [36;1mimport os, resource, runpy, sys[0m
+2027-01-02T06:52:31.9753219Z [36;1mresource.setrlimit(resource.RLIMIT_CPU, (550, 560))[0m
+2027-01-02T06:52:31.9753702Z [36;1mresource.setrlimit(resource.RLIMIT_FSIZE, (4 * 1024**2, 4 * 1024**2))[0m
+2027-01-02T06:52:31.9754183Z [36;1mresource.setrlimit(resource.RLIMIT_AS, (16 * 1024**3, 16 * 1024**3))[0m
+2027-01-02T06:52:31.9754639Z [36;1msys.path.insert(0, os.getcwd())[0m
+2027-01-02T06:52:31.9755007Z [36;1msys.argv = ["run_bounded.py", "--output",[0m
+2027-01-02T06:52:31.9755441Z [36;1m            os.path.join(os.environ["RUNNER_TEMP"], "causal-belief-originals"),[0m
+2027-01-02T06:52:31.9756002Z [36;1m            "--artifacts", os.path.join(os.environ["RUNNER_TEMP"], "causal-belief-export")][0m
+2027-01-02T06:52:31.9756797Z [36;1mrunpy.run_path("run_bounded.py", run_name="__main__")[0m
+2027-01-02T06:52:31.9757327Z [36;1mPY[0m
+2027-01-02T06:52:31.9783915Z shell: /usr/bin/bash -e {0}
+2027-01-02T06:52:31.9784299Z env:
+2027-01-02T06:52:31.9784572Z   OMP_NUM_THREADS: 1
+2027-01-02T06:52:31.9785001Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:52:31.9785372Z   MKL_NUM_THREADS: 1
+2027-01-02T06:52:31.9785700Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:52:31.9786028Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:52:31.9786409Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:31.9787278Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T06:52:31.9787781Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:31.9788359Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:31.9788812Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:52:31.9789283Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T06:52:31.9789739Z ##[endgroup]
+2027-01-02T06:52:39.6180144Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 65}
+2027-01-02T06:52:42.1389254Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 8385}
+2027-01-02T06:52:44.6724520Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 16705}
+2027-01-02T06:52:47.1892455Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 25025}
+2027-01-02T06:52:49.7258032Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 33345}
+2027-01-02T06:52:52.2745778Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 41665}
+2027-01-02T06:52:54.8057616Z {"panel": "frozen_old768_plus_cold", "completed_receipts": 49985}
+2027-01-02T06:52:55.1353149Z {"panel": "preregistered_pairs512_543", "completed_receipts": 65}
+2027-01-02T06:52:57.6527401Z {"panel": "preregistered_pairs512_543", "completed_receipts": 8385}
+2027-01-02T06:53:00.3821368Z {"actual_model_calls": 62465, "new192_gain": true, "old_panel_qualified": true}
+2027-01-02T06:53:00.4180089Z ##[group]Run python tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$RUNNER_TEMP/causal-belief-export"
+2027-01-02T06:53:00.4180832Z [36;1mpython tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$RUNNER_TEMP/causal-belief-export"[0m
+2027-01-02T06:53:00.4204966Z shell: /usr/bin/bash -e {0}
+2027-01-02T06:53:00.4205301Z env:
+2027-01-02T06:53:00.4205542Z   OMP_NUM_THREADS: 1
+2027-01-02T06:53:00.4205802Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:53:00.4206132Z   MKL_NUM_THREADS: 1
+2027-01-02T06:53:00.4206394Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:53:00.4206823Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:53:00.4207169Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:00.4207608Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T06:53:00.4208088Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:00.4208579Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:00.4209005Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:00.4209378Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T06:53:00.4211844Z   GH_TOKEN: ***
+2027-01-02T06:53:00.4212110Z ##[endgroup]
+2027-01-02T06:53:01.7304582Z HCSN_GIT_ORIGINAL {"bytes": 3670016, "git_blob": "d2e38c03410a5c55531e9a6445926c0af79e5729", "path": "ARTIFACTS.part00", "sha256": "f3349c3164ed1ece2bdf6ad3c4dbbc503e724730494f8ed17ee79866f4d3fd00"}
+2027-01-02T06:53:03.4008151Z HCSN_GIT_ORIGINAL {"bytes": 3670016, "git_blob": "1bd34b332760018c79e8cb06bd1c603094c57150", "path": "ARTIFACTS.part01", "sha256": "08594eecf04fa6beb6dd87f9aec88519137e2d220f279379573e600b56372436"}
+2027-01-02T06:53:04.5468295Z HCSN_GIT_ORIGINAL {"bytes": 2819537, "git_blob": "8138afde21ac5f48606859338f29a93ba14dda98", "path": "ARTIFACTS.part02", "sha256": "2720365fa0f52b6127b03dba2eda11ca487bc21578ad20247a95632316eb3154"}
+2027-01-02T06:53:04.9998429Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part03", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:05.4025322Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part04", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:05.7896902Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part05", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:06.2204557Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part06", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:06.6304894Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part07", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:07.0352179Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part08", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:07.4363019Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part09", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:07.8267092Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part10", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:08.2138570Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part11", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:08.6180972Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part12", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:08.9945066Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part13", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:09.3985505Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part14", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:09.7915987Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part15", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:10.2190935Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part16", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:10.6747633Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part17", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:11.0825803Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part18", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:11.4560181Z HCSN_GIT_ORIGINAL {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part19", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2027-01-02T06:53:11.8703790Z HCSN_GIT_ORIGINAL {"bytes": 7746, "git_blob": "82e19e69d0f327c7141512359393b4b7a66294c6", "path": "INDEX.json", "sha256": "93fba0e48d5bf23b341b9b68d9ecd32aadba50a0bd17929059cd61b46fb26d68"}
+2027-01-02T06:53:12.2756170Z HCSN_GIT_ORIGINAL {"bytes": 469, "git_blob": "74e795da4292c1f13cdbb844631a0ab8a5588504", "path": "STATUS.json", "sha256": "3a6f1e1681b056a4d4258875c780748330a55e289ae6c4196aebee7cace84e18"}
+2027-01-02T06:53:12.2776197Z HCSN_GIT_ORIGINALS_MANIFEST {"branch_updated": false, "bytes": 10167784, "files": [{"bytes": 3670016, "git_blob": "d2e38c03410a5c55531e9a6445926c0af79e5729", "path": "ARTIFACTS.part00", "sha256": "f3349c3164ed1ece2bdf6ad3c4dbbc503e724730494f8ed17ee79866f4d3fd00"}, {"bytes": 3670016, "git_blob": "1bd34b332760018c79e8cb06bd1c603094c57150", "path": "ARTIFACTS.part01", "sha256": "08594eecf04fa6beb6dd87f9aec88519137e2d220f279379573e600b56372436"}, {"bytes": 2819537, "git_blob": "8138afde21ac5f48606859338f29a93ba14dda98", "path": "ARTIFACTS.part02", "sha256": "2720365fa0f52b6127b03dba2eda11ca487bc21578ad20247a95632316eb3154"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part03", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part04", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part05", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part06", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part07", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part08", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part09", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part10", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part11", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part12", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part13", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part14", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part15", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part16", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part17", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part18", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 0, "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", "path": "ARTIFACTS.part19", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"bytes": 7746, "git_blob": "82e19e69d0f327c7141512359393b4b7a66294c6", "path": "INDEX.json", "sha256": "93fba0e48d5bf23b341b9b68d9ecd32aadba50a0bd17929059cd61b46fb26d68"}, {"bytes": 469, "git_blob": "74e795da4292c1f13cdbb844631a0ab8a5588504", "path": "STATUS.json", "sha256": "3a6f1e1681b056a4d4258875c780748330a55e289ae6c4196aebee7cace84e18"}], "repository": "TrillionniumFoundation/hepta-private-ci", "run_attempt": 1, "run_id": "53262601137", "schema": "hcsn.qualification.git-originals.v1", "source_commit": "9eb9fcdec4849dc40b50d3f82997d7a2f0d91d3e"}
+2027-01-02T06:53:12.2937188Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T06:53:12.2937615Z with:
+2027-01-02T06:53:12.2937872Z   name: hcsn-causal-belief-53262601137-1
+2027-01-02T06:53:12.2938226Z   path: /home/runner/work/_temp/causal-belief-export
+2027-01-02T06:53:12.2938563Z   if-no-files-found: error
+2027-01-02T06:53:12.2938822Z   retention-days: 30
+2027-01-02T06:53:12.2939104Z   compression-level: 6
+2027-01-02T06:53:12.2939347Z   overwrite: false
+2027-01-02T06:53:12.2939620Z   include-hidden-files: false
+2027-01-02T06:53:12.2939996Z env:
+2027-01-02T06:53:12.2940224Z   OMP_NUM_THREADS: 1
+2027-01-02T06:53:12.2940492Z   OPENBLAS_NUM_THREADS: 1
+2027-01-02T06:53:12.2940739Z   MKL_NUM_THREADS: 1
+2027-01-02T06:53:12.2940991Z   NUMEXPR_NUM_THREADS: 1
+2027-01-02T06:53:12.2941274Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T06:53:12.2941596Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:12.2942422Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2027-01-02T06:53:12.2942848Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:12.2943251Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:12.2943628Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2027-01-02T06:53:12.2943993Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2027-01-02T06:53:12.2944342Z ##[endgroup]
+2027-01-02T06:53:12.4348201Z (node:2223) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T06:53:12.4348861Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T06:53:12.4442546Z With the provided path, there will be 23 files uploaded
+2027-01-02T06:53:12.4443375Z Artifact name is valid!
+2027-01-02T06:53:12.4443789Z Root directory input is valid!
+2027-01-02T06:53:12.6910138Z Beginning upload of artifact content to blob storage
+2027-01-02T06:53:12.9316965Z (node:2223) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T06:53:13.1311566Z Uploaded bytes 8388608
+2027-01-02T06:53:13.2056155Z Uploaded bytes 10168373
+2027-01-02T06:53:13.2236881Z Finished uploading artifact content to blob storage!
+2027-01-02T06:53:13.2237846Z SHA256 digest of uploaded artifact zip is eaca7c71627ccec0eae9562f3ccb353e0e65910f33075da1f072a12486e8f0f3
+2027-01-02T06:53:13.2238882Z Finalizing artifact upload
+2027-01-02T06:53:13.5310047Z Artifact hcsn-causal-belief-53262601137-1.zip successfully finalized. Artifact ID 18450399743
+2027-01-02T06:53:13.5311529Z Artifact hcsn-causal-belief-53262601137-1 has been successfully uploaded! Final size is 10168373 bytes. Artifact ID is 18450399743
+2027-01-02T06:53:13.5315999Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53262601137/artifacts/18450399743
+2027-01-02T06:53:13.5479221Z Post job cleanup.
+2027-01-02T06:53:13.6463759Z (node:2236) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T06:53:13.6464491Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T06:53:13.6626954Z Post job cleanup.
+2027-01-02T06:53:13.7371621Z [command]/usr/bin/git version
+2027-01-02T06:53:13.7406956Z git version 2.56.1
+2027-01-02T06:53:13.7447022Z Temporarily overriding HOME='/home/runner/work/_temp/af6d1f6e-e54d-4a09-866d-b8edbc122dbf' before making global git config changes
+2027-01-02T06:53:13.7448313Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T06:53:13.7453225Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T06:53:13.7489087Z Removing SSH command configuration
+2027-01-02T06:53:13.7496172Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T06:53:13.7531821Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T06:53:13.7908347Z Removing HTTP extra header
+2027-01-02T06:53:13.7913820Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T06:53:13.7981064Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T06:53:13.8300405Z Removing includeIf entries pointing to credentials config files
+2027-01-02T06:53:13.8307480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T06:53:13.8338267Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T06:53:13.8675021Z Cleaning up orphan processes
+2027-01-02T06:53:13.8960763Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

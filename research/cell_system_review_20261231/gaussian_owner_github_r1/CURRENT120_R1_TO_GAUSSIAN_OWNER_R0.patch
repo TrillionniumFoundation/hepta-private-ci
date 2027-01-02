@@ -1,0 +1,2010 @@
+--- a/current120_github_r1/current120_source_guard.py
++++ b/gaussian_owner_github_r0/source_guard.py
+@@ -122,48 +122,71 @@
+     raw = read(capsule_file, 4 * 1024**2)
+     require(sha(raw) == capsule_sha, "frozen capsule digest")
+     capsule = strict_json(raw)
+-    require(capsule["schema"] == "hepta.current120.github-source-capsule.v1" and capsule["count"] == 120,
+-            "capsule schema/count")
+-    require(git(base, "rev-parse", "HEAD").decode().strip() == capsule["fixed_source_commit"], "fixed commit")
+-    require(git(base, "rev-parse", "HEAD:codex-rs").decode().strip() == capsule["fixed_codex_tree"], "fixed Rust tree")
+-    require(not git(base, "status", "--porcelain", "--untracked-files=normal"), "clean complete original checkout")
++    require(capsule["schema"] == "hepta.gaussian.original-owner-worker.combined-source.r0",
++            "original combined capsule schema")
++    require(capsule["base_revision"] == "680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf",
++            "fixed original baseline")
++    require(git(base, "rev-parse", "HEAD").decode().strip() == capsule["base_revision"], "fixed commit")
++    require(git(base, "rev-parse", "HEAD:codex-rs").decode().strip() ==
++            "bc6bfdf1f5be91ebd688dc77a025228402d74afb", "fixed Rust tree")
++    require(not git(base, "status", "--porcelain", "--untracked-files=normal"),
++            "clean complete original checkout")
+     original = fixed_tree(base)
+     before = inventory(base, original)
+     save(output / "SOURCE_BASELINE.json", before)
++    save(output / "INPUT_SOURCE_CAPSULE.json", raw)
+     expected = {row["path"]: row for row in before}
++    parents = {}
++    for row in capsule["before_files"]:
++        relative = row["path"]
++        require(relative not in parents, "unique full parent")
++        data = row["content"].encode()
++        require(len(data) == row["bytes"] and sha(data) == row["sha256"]
++                and blob(data) == row["git_blob"], "full saved parent content")
++        parents[relative] = {k: row[k] for k in ("bytes", "sha256", "git_blob")}
++    require(len(parents) == 26, "exact 26 complete original parents")
+     paths = []
+     for row in capsule["files"]:
+         relative = row["path"]
+-        require(relative.startswith("codex-rs/") and relative not in paths, "unique overlay scope")
++        require(relative.startswith(("codex-rs/", "hia/")) and relative not in paths,
++                "unique original 43 overlay scope")
+         paths.append(relative)
+         path = canonical_path(base, relative)
+         predecessor = row["before"]
+         if predecessor is None:
+-            require(relative not in original and not path.exists() and not path.is_symlink(), "new path absent")
++            require(relative not in original and relative not in parents
++                    and not path.exists() and not path.is_symlink(), "new source absent")
+         else:
+-            require(file_row(base, relative) == {"path": relative, **predecessor}, "full exact parent")
++            actual = file_row(base, relative)
++            require(parents.get(relative) == predecessor
++                    and all(actual[k] == v for k, v in predecessor.items()), "exact earliest full parent")
++            require(actual["mode"] in ("100644", "100755"), "regular original overlay")
+         data = row["content"].encode()
+         candidate = row["candidate"]
+-        require(candidate["mode"] in ("100644", "100755") and len(data) == candidate["bytes"]
+-                and sha(data) == candidate["sha256"] and blob(data) == candidate["git_blob"], "full candidate identity")
+-    require(len(paths) == 120 and paths == sorted(paths), "canonical complete overlay")
++        require(len(data) == candidate["bytes"] and sha(data) == candidate["sha256"]
++                and blob(data) == candidate["git_blob"], "full candidate identity")
++    require(len(paths) == 43 and paths == sorted(paths), "canonical exact 43 overlay")
++    require(set(parents) == {r["path"] for r in capsule["files"] if r["before"] is not None},
++            "complete before namespace")
+     for row in capsule["files"]:
+         path = canonical_path(base, row["path"])
+         path.parent.mkdir(parents=True, exist_ok=True)
++        mode = expected[row["path"]]["mode"] if row["before"] is not None else "100644"
+         with path.open("wb" if row["before"] else "xb") as stream:
+             stream.write(row["content"].encode())
+             stream.flush()
+             os.fsync(stream.fileno())
+-        path.chmod(int(row["candidate"]["mode"], 8) & 0o777)
+-        expected[row["path"]] = {"path": row["path"], **row["candidate"]}
++        path.chmod(int(mode, 8) & 0o777)
++        expected[row["path"]] = {"path": row["path"], "mode": mode, **row["candidate"]}
+     after = inventory(base, expected)
+     save(output / "SOURCE_EXPECTED.json", after)
+     save(output / "SOURCE_BINDING.json", {
+-        "schema": "hepta.current120.github-source-binding.v1", "capsule_sha256": sha(raw),
+-        "fixed_commit": capsule["fixed_source_commit"], "fixed_codex_tree": capsule["fixed_codex_tree"],
+-        "source_file_count": len(after), "overlay_count": 120,
++        "schema": "hepta.gaussian.owner.github-source-binding.v1", "capsule_sha256": sha(raw),
++        "fixed_commit": capsule["base_revision"],
++        "fixed_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
++        "source_file_count": len(after), "initial_overlay_count": 43, "full_parent_count": 26,
+         "source_bytes": sum(row["bytes"] for row in after),
+         "all_unlisted_tracked_paths_preserved": True,
+-        "scientific_model_calls": 0, "cargo_builds": 0, "tests": 0,
++        "Rust_builds": 0, "tests": 0, "formal_B3_builds": 0,
+     })
+     return after
+--- a/current120_github_r1/current120_prepare_ci.py
++++ b/gaussian_owner_github_r0/prepare_ci.py
+@@ -11,14 +11,14 @@
+ plan = guard.strict_json(guard.read(PACKAGE / 'PROTOCOL.json', 1024**2))
+ base = Path(sys.argv[1]).resolve(strict=True)
+ compiler = Path(sys.argv[2]).resolve(strict=True)
+-root = Path(os.environ['RUNNER_TEMP']) / ('current120-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
++root = Path(os.environ['RUNNER_TEMP']) / ('gaussian-owner-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'fresh first attempt only')
+ guard.require(platform.system() == 'Linux' and platform.machine() == 'x86_64', 'Linux x86-64')
+ guard.require(not root.exists(), 'create-only CI root')
+ root.mkdir(mode=0o700)
+ evidence = root / 'evidence'
+ evidence.mkdir(mode=0o700)
+-for name in ('target', 'cargo-home', 'tmp', 'dotslash-cache'):
++for name in ('target', 'cargo-home', 'tmp', 'dotslash-cache', 'bazel-cache', 'bin', 'tools', 'native-builds'):
+     (root / name).mkdir(mode=0o700)
+ try:
+     manifest = guard.strict_json(guard.read(PACKAGE / 'DELIVERY_MANIFEST.json', 1024**2))
+@@ -27,8 +27,11 @@
+         guard.require(len(raw) == row['bytes'] and guard.sha(raw) == row['sha256'], 'delivery file identity')
+     guard.save(evidence / 'DELIVERY_MANIFEST.json', (PACKAGE / 'DELIVERY_MANIFEST.json').read_bytes())
+     guard.save(evidence / 'PROTOCOL.json', (PACKAGE / 'PROTOCOL.json').read_bytes())
++    guard.require(os.environ.get('EXPECTED_CONTROL_SHA') == os.environ['GITHUB_SHA'], 'explicit approved control commit')
++    guard.require(os.environ.get('QUALIFICATION_KEY') == plan['qualification_key'], 'fixed qualification identity')
+     guard.require(guard.git(compiler, 'rev-parse', 'HEAD').decode().strip() == plan['tools']['compiler_revision'], 'exact compiler commit')
+     guard.require(not guard.git(compiler, 'status', '--porcelain', '--untracked-files=normal'), 'clean compiler checkout')
++    guard.save(evidence / 'COMPILER_SOURCE_BASELINE.json', guard.inventory(compiler, guard.fixed_tree(compiler)))
+     disk = {label: shutil.disk_usage(path)._asdict() for label, path in [('workspace', base), ('resources', root)]}
+     guard.save(evidence / 'INITIAL_DISK.json', disk)
+     guard.require(all(x['free'] >= plan['new_CI_cold_profile']['initial_min_free_bytes'] for x in disk.values()),
+@@ -43,16 +46,22 @@
+       'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'old_remote_task_reused': False})
+     guard.prepare(base, PACKAGE / 'SOURCE_CAPSULE.json', plan['source_capsule_sha256'], evidence)
+     env = {
+-      'CURRENT120_BASE': str(base), 'CURRENT120_COMPILER': str(compiler),
+-      'CURRENT120_EVIDENCE': str(evidence), 'CURRENT120_RESOURCE_ROOT': str(root),
++      'GAUSSIAN_OWNER_BASE': str(base), 'GAUSSIAN_OWNER_COMPILER': str(compiler),
++      'GAUSSIAN_OWNER_EVIDENCE': str(evidence), 'GAUSSIAN_OWNER_RESOURCE_ROOT': str(root),
+       'CARGO_HOME': str(root / 'cargo-home'), 'CARGO_TARGET_DIR': str(root / 'target'),
+-      'CODEX_HIA_NATIVE_LIB_DIR': str(root / 'native'),
++      'CODEX_HIA_NATIVE_LIB_DIR': str(root / 'native-builds' / 'initial'),
+       'CODEX_HIA_TOOLCHAIN_JSON': str(base / 'hia/toolchain.json'),
+       'DOTSLASH_CACHE': str(root / 'dotslash-cache'),
++      'GAUSSIAN_REAL_BAZEL': str(root / 'tools' / 'bazel-real'),
++      'BAZEL_OUTPUT_USER_ROOT': str(root / 'bazel-cache' / 'output'),
++      'BAZEL_REPO_CONTENTS_CACHE': str(root / 'bazel-cache' / 'contents'),
++      'BAZEL_REPOSITORY_CACHE': str(root / 'bazel-cache' / 'repositories'),
++      'BAZEL_DISK_CACHE': str(root / 'bazel-cache' / 'disk'),
+       'TMPDIR': str(root / 'tmp'), 'TMP': str(root / 'tmp'), 'TEMP': str(root / 'tmp'),
+       'HEPTA_NEXTTEST_FULL_METADATA': '1', 'CARGO_BUILD_JOBS': '2', 'CARGO_NET_RETRY': '0',
+       'CARGO_PROFILE_DEV_DEBUG': '0', 'CARGO_PROFILE_TEST_DEBUG': '0', 'CARGO_INCREMENTAL': '0',
+-      'PYTHONDONTWRITEBYTECODE': '1', 'RUSTUP_TOOLCHAIN': '1.96.0', 'NEXTEST_PROFILE': 'local',
++      'PYTHONDONTWRITEBYTECODE': '1', 'GIT_OPTIONAL_LOCKS': '0',
++      'CARGO_HTTP_TIMEOUT': '60', 'RUSTUP_TOOLCHAIN': '1.96.0', 'NEXTEST_PROFILE': 'local',
+     }
+     guard.save(evidence / 'ENVIRONMENT_PLAN.json', env)
+     with Path(os.environ['GITHUB_ENV']).open('a') as stream:
+--- a/current120_github_r1/current120_launch_ci.py
++++ b/gaussian_owner_github_r0/launch_ci.py
+@@ -31,29 +31,50 @@
+ 
+ 
+ package = Path(__file__).resolve().parent
+-evidence = Path(os.environ['CURRENT120_EVIDENCE']).resolve(strict=True)
+-unit = 'hepta-current120-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
++evidence = Path(os.environ['GAUSSIAN_OWNER_EVIDENCE']).resolve(strict=True)
++unit = 'hepta-gaussian-owner-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'single attempt')
+ guard.require(os.environ['GITHUB_RUN_ID'].isdecimal(), 'numeric original GitHub run identity')
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+ env_names = ('HOME', 'PATH', 'RUSTUP_HOME', 'RUSTUP_TOOLCHAIN', 'CARGO_HOME', 'CARGO_TARGET_DIR',
+  'CARGO_BUILD_JOBS', 'CARGO_NET_RETRY', 'CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG',
+- 'CARGO_INCREMENTAL', 'CURRENT120_BASE', 'CURRENT120_COMPILER', 'CURRENT120_EVIDENCE',
+- 'CURRENT120_RESOURCE_ROOT', 'CODEX_HIA_NATIVE_LIB_DIR', 'CODEX_HIA_TOOLCHAIN_JSON',
++ 'CARGO_INCREMENTAL', 'GAUSSIAN_OWNER_BASE', 'GAUSSIAN_OWNER_COMPILER', 'GAUSSIAN_OWNER_EVIDENCE',
++ 'GAUSSIAN_OWNER_RESOURCE_ROOT', 'CODEX_HIA_NATIVE_LIB_DIR', 'CODEX_HIA_TOOLCHAIN_JSON',
+  'DOTSLASH_CACHE', 'TMPDIR', 'TMP', 'TEMP', 'PYTHONDONTWRITEBYTECODE',
++ 'GAUSSIAN_REAL_BAZEL', 'BAZEL_OUTPUT_USER_ROOT', 'BAZEL_REPO_CONTENTS_CACHE',
++ 'BAZEL_REPOSITORY_CACHE', 'BAZEL_DISK_CACHE', 'GIT_OPTIONAL_LOCKS', 'CARGO_HTTP_TIMEOUT',
++ 'EXPECTED_CONTROL_SHA', 'QUALIFICATION_KEY',
+  'HEPTA_NEXTTEST_FULL_METADATA', 'NEXTEST_PROFILE', 'RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH',
+  'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_ACTIONS', 'RUNNER_OS', 'RUNNER_ENVIRONMENT')
+ env = {key: os.environ[key] for key in env_names if key in os.environ}
+-env.update(CARGO_NET_OFFLINE='true', RUST_BACKTRACE='1', LANG='C.UTF-8')
++env.update(CARGO_NET_OFFLINE='true', RUST_BACKTRACE='1', LANG='C.UTF-8', LC_ALL='C.UTF-8')
+ env, tool_binding = bind_command_path(env)
+ guard.save(evidence / 'TOOL_PATH_BINDINGS.json', tool_binding)
++additional = []
++for name in ('python3', 'ld', 'ar', 'objcopy', 'cc', 'dotslash', 'bazel'):
++    selected = shutil.which(name, path=env['PATH'])
++    guard.require(selected is not None, 'required existing tool: ' + name)
++    path = Path(selected).resolve(strict=True)
++    if name in ('dotslash', 'bazel'):
++        guard.require(path == Path(env['GAUSSIAN_OWNER_RESOURCE_ROOT']) / 'bin' / name,
++                      'private pinned tool entrypoint: ' + name)
++    raw = guard.read(path, 192 * 1024**2)
++    additional.append({'name': name, 'selected_path': selected, 'resolved_path': str(path),
++                       'bytes': len(raw), 'sha256': guard.sha(raw)})
++real_bazel = Path(env['GAUSSIAN_REAL_BAZEL']).resolve(strict=True)
++raw = guard.read(real_bazel, 64 * 1024**2)
++guard.require(len(raw) == plan['tools']['bazel_bytes'] and guard.sha(raw) == plan['tools']['bazel_sha256'],
++              'official fixed Bazel artifact')
++additional.append({'name': 'bazel-real', 'selected_path': str(real_bazel),
++                   'resolved_path': str(real_bazel), 'bytes': len(raw), 'sha256': guard.sha(raw)})
++guard.save(evidence / 'ADDITIONAL_TOOL_BINDINGS.json', additional)
+ for key in ('RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH'):
+     guard.require(key in env and Path(env[key]).is_file(), 'complete original verified V8 pair')
+ guard.save(evidence / 'QUALIFICATION_ENVIRONMENT.json', env)
+ argv = ['sudo', '-n', 'systemd-run', '--wait', '--pipe', '--unit=' + unit,
+  '--slice=system.slice',
+  '--uid=' + str(os.getuid()), '--gid=' + str(os.getgid()),
+- '--working-directory=' + os.environ['CURRENT120_BASE'] + '/codex-rs',
++ '--working-directory=' + os.environ['GAUSSIAN_OWNER_BASE'] + '/codex-rs',
+  '--property=MemoryMax=12884901888', '--property=MemorySwapMax=0', '--property=CPUQuota=200%',
+  '--property=TasksMax=4096', '--property=RuntimeMaxSec=7200', '--property=TimeoutStopSec=15',
+  '--property=KillMode=control-group', '--property=OOMPolicy=stop',
+--- a/current120_github_r1/current120_qualify_ci.py
++++ b/gaussian_owner_github_r0/qualify_ci.py
+@@ -1,5 +1,7 @@
+-"""Commit-bound current120 4+1 gate; retained Linux held-leader supervision."""
++"""Fixed 680b Gaussian owner gate; original held-leader supervision retained."""
+ import hashlib
++import difflib
++import zipfile
+ import json
+ import os
+ from pathlib import Path
+@@ -14,12 +16,15 @@
+ import xml.etree.ElementTree as ET
+ import source_guard as guard
+ 
+-WORK = Path(os.environ['CURRENT120_BASE']).resolve(strict=True)
+-ROOT = Path(os.environ['CURRENT120_EVIDENCE']).resolve(strict=True) / 'gate'
++WORK = Path(os.environ['GAUSSIAN_OWNER_BASE']).resolve(strict=True)
++ROOT = Path(os.environ['GAUSSIAN_OWNER_EVIDENCE']).resolve(strict=True) / 'gate'
+ TARGET = Path(os.environ['CARGO_TARGET_DIR']).resolve(strict=True)
+ HOME_CACHE = Path(os.environ['CARGO_HOME']).resolve(strict=True)
+-COMPILER = Path(os.environ['CURRENT120_COMPILER']).resolve(strict=True)
++COMPILER = Path(os.environ['GAUSSIAN_OWNER_COMPILER']).resolve(strict=True)
+ NATIVE = Path(os.environ['CODEX_HIA_NATIVE_LIB_DIR'])
++RESOURCE = Path(os.environ['GAUSSIAN_OWNER_RESOURCE_ROOT']).resolve(strict=True)
++NATIVE_HOME = RESOURCE / 'native-builds'
++BAZEL_CACHE = RESOURCE / 'bazel-cache'
+ PACKAGE = Path(__file__).resolve().parent
+ MIB = 1024**2
+ GIB = 1024**3
+@@ -33,6 +38,10 @@
+ TEST_RESULTS = []
+ LAST_MONITOR = 0.0
+ NATIVE_PINS = None
++FORMAL_REPORTS = []
++MUTABLE_TEXT = {}
++BASE_MUTABLE_TEXT = {}
++FORMATTED_STATES = []
+ ENV = os.environ.copy()
+ PLAN = guard.strict_json(guard.read(PACKAGE / 'PROTOCOL.json', MIB))
+ EXPECTED = guard.strict_json(guard.read(ROOT.parent / 'SOURCE_EXPECTED.json', 64 * MIB))
+@@ -114,7 +123,10 @@
+         require(shutil.disk_usage(path).free >= 8 * GIB, 'remaining filesystem capacity')
+     tree_budget(TARGET, 45 * GIB)
+     tree_budget(HOME_CACHE, 6 * GIB)
+-    tree_budget(NATIVE, 4 * GIB)
++    tree_budget(NATIVE_HOME, 4 * GIB)
++    tree_budget(BAZEL_CACHE, 4 * GIB)
++    tree_budget(RESOURCE / 'tools', 512 * MIB)
++    tree_budget(RESOURCE / 'dotslash-cache', 256 * MIB)
+     tree_budget(ROOT.parent, 512 * MIB)
+     for suffix in ('stdout', 'stderr'):
+         require(all(p.stat().st_size <= 32 * MIB for p in ROOT.glob('*.' + suffix)), 'bounded original stream')
+@@ -363,89 +375,260 @@
+     b = read(path, 16 * MIB)
+     return {'signature': signature(path.lstat()), 'bytes': len(b), 'sha256': sha(b)}
+ 
+-def physical_listing(plan):
+-    raw = read(ROOT / 'list_physical.stdout', 32 * MIB)
+-    data = json.loads(raw)
+-    binary_id = plan['physical_binary_id']
+-    require(set(data['rust-suites']) == {binary_id}, 'only full physical integration target')
+-    suite = data['rust-suites'][binary_id]
+-    require(suite['binary-id'] == binary_id and suite['kind'] == 'test'
+-            and suite['status'] == 'listed', 'actual physical target kind')
+-    path = Path(suite['binary-path'])
+-    require(path.resolve(strict=True).is_relative_to(TARGET.resolve(strict=True)), 'physical product in owned target')
+-    product = pin_file(path, 2 * GIB)
+-    cases = []
+-    ignored = []
+-    for name, row in suite['testcases'].items():
+-        item = {'binary_id': binary_id, 'name': name}
+-        require(type(row['ignored']) is bool and row['filter-match']['status'] == 'matches',
+-                'physical target has no expression filtering')
+-        (ignored if row['ignored'] else cases).append(item)
+-    require(sorted(row['name'] for row in cases) == plan['required_physical_tests']
+-            and len(cases) == 1 and not ignored and data['test-count'] == 1,
+-            'entire original physical integration target exact identity')
+-    value = {'cases': cases, 'ignored_by_nextest': ignored, 'excluded_by_expression': [],
+-             'summary_skipped_count': 0, 'products': [product],
+-             'listing_sha256': sha(raw), 'listing_bytes': len(raw), 'not_test_execution': True}
+-    save('list_physical.inventory.private.json', value)
++def compiler_check(label):
++    expected = guard.strict_json(read(ROOT.parent / 'COMPILER_SOURCE_BASELINE.json', 64 * MIB))
++    require(guard.git(COMPILER, 'rev-parse', 'HEAD').decode().strip() ==
++            PLAN['tools']['compiler_revision'], 'fixed official compiler revision')
++    rows = guard.inventory(COMPILER, {row['path']: row for row in expected})
++    require(rows == expected and not guard.git(COMPILER, 'status', '--porcelain',
++            '--untracked-files=normal'), 'complete clean official compiler bytes')
++    save(label + '.compiler.json', {'files': len(rows),
++         'sha256': sha(json.dumps(rows, sort_keys=True).encode()),
++         'complete_bytes_checked': True})
++
++
++def capture_source_mutation(label):
++    global EXPECTED, MUTABLE_TEXT
++    capsule = guard.strict_json(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB))
++    overlay = {row['path'] for row in capsule['files']}
++    allowed = overlay | {'MODULE.bazel.lock'}
++    prior = {row['path']: row for row in EXPECTED}
++    flexible = {path: ({'mode': row['mode']} if path in allowed else row)
++                for path, row in prior.items()}
++    rows = guard.inventory(WORK, flexible)
++    after = {row['path']: row for row in rows}
++    changed = [path for path in sorted(prior) if prior[path] != after[path]]
++    require(set(changed) <= allowed, 'fmt/fix/lock update escaped the frozen source scope')
++    deltas, patch = [], []
++    next_text = {}
++    for path in sorted(allowed):
++        raw = read(WORK / path, 8 * MIB)
++        require(path in MUTABLE_TEXT and path in BASE_MUTABLE_TEXT, 'original mutation preimage')
++        next_text[path] = raw
++        if path in changed:
++            before = MUTABLE_TEXT[path]
++            deltas.append({'path': path, 'before': prior[path], 'after': after[path]})
++            patch.extend(difflib.unified_diff(before.decode().splitlines(True),
++                raw.decode().splitlines(True), fromfile='a/' + path, tofile='b/' + path))
++    diff = ''.join(patch).encode()
++    require(len(diff) <= 8 * MIB, 'bounded complete original source diff')
++    files = []
++    selected = overlay | ({'MODULE.bazel.lock'} if next_text['MODULE.bazel.lock'] !=
++                          BASE_MUTABLE_TEXT['MODULE.bazel.lock'] else set())
++    for path in sorted(selected):
++        files.append({**after[path], 'content': next_text[path].decode()})
++    state = {'schema': 'hepta.gaussian.owner.formatted-source.v1', 'stage': label,
++             'fixed_source_commit': PLAN['fixed_source_commit'],
++             'input_capsule_sha256': PLAN['source_capsule_sha256'],
++             'files': files, 'original_26_before_files': capsule['before_files'],
++             'module_lock_original': BASE_MUTABLE_TEXT['MODULE.bazel.lock'].decode(),
++             'changed_paths_this_phase': deltas}
++    encoded = (json.dumps(state, sort_keys=True, indent=2) + '\n').encode()
++    require(len(encoded) <= 8 * MIB, 'bounded complete formatted capsule')
++    save(label + '.source.patch', diff)
++    save(label + '.source-capsule.json', encoded)
++    save(label + '.complete-source.json', rows)
++    report = {'label': label, 'changed_paths': deltas,
++              'final_overlay_paths': sorted(selected), 'source_file_count': len(rows),
++              'capsule_sha256': sha(encoded), 'capsule_bytes': len(encoded),
++              'patch_sha256': sha(diff), 'patch_bytes': len(diff)}
++    save(label + '.mutation.json', report)
++    EXPECTED, MUTABLE_TEXT = rows, next_text
++    FORMATTED_STATES.append(report)
++    monitor(force=True)
++    return changed
++
++
++def hia_source_binding():
++    rows = [row for row in EXPECTED if row['path'].startswith('hia/')]
++    require(rows, 'complete tracked HIA source namespace')
++    return {'files': len(rows), 'sha256': sha(json.dumps(rows, sort_keys=True).encode())}
++
++
++def accept_formal_build(label):
++    global NATIVE_PINS
++    report_raw = read(NATIVE / 'build.json', 32 * MIB)
++    report = guard.strict_json(report_raw)
++    lock_raw = read(WORK / 'hia/toolchain.json', MIB)
++    lock = guard.strict_json(lock_raw)
++    require(report['status'] == 'built' and report['build_mode'] == 'native-selfhost'
++            and report['compiler_fixed_point'] is True
++            and report['compiler_sha256'] == PLAN['tools']['HIA_bootstrap_sha256']
++            and len(report['bootstrap_generations']) == 3
++            and all(r['produced_sha256'] == PLAN['tools']['HIA_bootstrap_sha256']
++                    for r in report['bootstrap_generations']), 'actual original B1/B2/B3 fixed point')
++    require(len(lock['modules']) == 193 and len(set(lock['modules'])) == 193
++            and set(report['modules']) == set(lock['modules'])
++            and set(report['platform_components']) == {'fd_transfer', 'fd_sync'}
++            and report['toolchain'] == lock and report['toolchain_lock_sha256'] == sha(lock_raw),
++            'complete original 193 + 2 lock/report binding')
++    require(report['gaussian_pairwise_allocator_profile'] == 'libc-calloc-free-v1',
++            'explicit original owned allocator profile')
++    archives = {}
++    for name in ('gaussian_pairwise_frame', 'gaussian_pairwise_forecast'):
++        row = report['modules'][name]
++        abi = row['codex_link_abi']
++        require(row['allocator_profile'] == 'libc-calloc-free-v1'
++                and row['source_sha256'] == sha(read(WORK / ('hia/' + name + '.hepta'), MIB))
++                and abi['symbol'] == 'codex_hia_' + name
++                and abi['archive'] == 'libcodex_hia_' + name + '.a'
++                and abi['archive_member'] == 'hia.o'
++                and abi['defined_symbols'] == ['codex_hia_' + name]
++                and sorted(abi['undefined_symbols']) == ['calloc', 'free'],
++                'exact original Gaussian module ABI/import closure')
++        path = NATIVE / abi['archive']
++        pinned = pin_file(path, 16 * MIB)
++        require(pinned['bytes'] == abi['archive_bytes'] and
++                pinned['sha256'] == abi['archive_sha256'], 'original admitted archive bytes')
++        archives[name] = pinned
++    save(label + '.build.json', report_raw)
++    NATIVE_PINS = native_inventory()
++    save(label + '.native-inventory.json', NATIVE_PINS)
++    result = {'label': label, 'report_sha256': sha(report_raw),
++              'source_binding': hia_source_binding(), 'native_directory': str(NATIVE),
++              'module_count': 193, 'platform_count': 2, 'archives': archives}
++    save(label + '.formal-binding.json', result)
++    FORMAL_REPORTS.append(result)
++    source_check(label)
++    compiler_check(label)
++    return result
++
++
++def selected_listing():
++    raw = read(ROOT / 'list_selected.stdout', 32 * MIB)
++    data = guard.strict_json(raw)
++    expected = {(row['binary_id'], row['name']) for row in PLAN['required_tests']}
++    require(len(expected) == 28, '28 distinct required package/test identities')
++    packages = {row[0] for row in expected}
++    require(set(data['rust-suites']) == packages, 'exact two library suites')
++    cases, ignored, excluded, products = [], [], [], []
++    for binary_id in sorted(packages):
++        suite = data['rust-suites'][binary_id]
++        require(suite['binary-id'] == binary_id and suite['kind'] == 'lib'
++                and suite['status'] == 'listed', 'actual selected library target')
++        path = Path(suite['binary-path'])
++        require(path.resolve(strict=True).is_relative_to(TARGET), 'test product in own target')
++        products.append(pin_file(path, 2 * GIB))
++        for name, row in suite['testcases'].items():
++            item = {'binary_id': binary_id, 'name': name}
++            require(type(row['ignored']) is bool, 'original ignored flag')
++            match = row['filter-match']['status']
++            require(match in ('matches', 'mismatch'), 'explicit filter outcome')
++            if row['ignored']:
++                ignored.append(item)
++            elif match == 'matches':
++                cases.append(item)
++            else:
++                excluded.append(item)
++    actual = {(row['binary_id'], row['name']) for row in cases}
++    require(actual == expected and len(cases) == 28, 'every exact required test discovered')
++    require(data['test-count'] == len(cases) + len(ignored) + len(excluded),
++            'complete unfiltered library inventory separately accounted')
++    value = {'cases': sorted(cases, key=lambda r: (r['binary_id'], r['name'])),
++             'ignored_by_nextest': ignored, 'excluded_by_expression': excluded,
++             'summary_skipped_count': len(ignored) + len(excluded),
++             'complete_inventory_count': data['test-count'], 'selected_count': 28,
++             'products': products, 'listing_sha256': sha(raw),
++             'listing_bytes': len(raw), 'not_test_execution': True}
++    save('list_selected.inventory.private.json', value)
+     return value
+ 
+-def selected_neuron_listing(plan):
+-    raw = read(ROOT / 'list_neuron.stdout', 32 * MIB)
+-    data = json.loads(raw)
+-    binary_id = 'codex-hepta-neuron'
+-    require(set(data['rust-suites']) == {binary_id}, 'only current Neuron lib selected')
+-    suite = data['rust-suites'][binary_id]
+-    require(suite['binary-id'] == binary_id and suite['kind'] == 'lib'
+-            and suite['status'] == 'listed', 'actual Neuron lib kind')
+-    path = Path(suite['binary-path'])
+-    require(path.resolve(strict=True).is_relative_to(TARGET.resolve(strict=True)), 'own target product')
+-    cases, ignored, excluded = [], [], []
+-    for name, row in suite['testcases'].items():
+-        item = {'binary_id': binary_id, 'name': name}
+-        require(type(row['ignored']) is bool, 'original ignored flag')
+-        if row['ignored']:
+-            ignored.append(item)
+-        elif row['filter-match']['status'] == 'matches':
+-            cases.append(item)
+-        else:
+-            require(row['filter-match']['status'] == 'mismatch', 'known filter status')
+-            excluded.append(item)
+-    require(sorted(row['name'] for row in cases) == sorted(plan['required_neuron_tests'])
+-            and len(cases) == 4, 'exact four planned owner-boundary cases')
+-    require(data['test-count'] == len(cases) + len(ignored) + len(excluded), 'complete actual listing accounted')
+-    value = {'cases': sorted(cases, key=lambda row: row['name']), 'ignored_by_nextest': ignored,
+-             'excluded_by_expression': excluded, 'summary_skipped_count': len(ignored) + len(excluded),
+-             'products': [pin_file(path, 2 * GIB)], 'listing_sha256': sha(raw),
+-             'listing_bytes': len(raw), 'not_test_execution': True}
+-    save('list_neuron.inventory.private.json', value)
+-    return value
+-
+-def build_artifact_bindings():
+-    raw = read(ROOT / 'build_codex.stdout', 32 * MIB)
+-    records = [json.loads(line) for line in raw.decode().splitlines() if line]
++
++def bind_worker_artifacts():
++    raw = read(ROOT / 'build_worker.stdout', 32 * MIB)
++    records = [guard.strict_json(line.encode()) for line in raw.decode().splitlines() if line]
+     require(records and records[-1].get('reason') == 'build-finished'
+-            and records[-1].get('success') is True, 'complete Cargo build success record')
++            and records[-1].get('success') is True, 'original Cargo completion')
+     expected = {
+         'codex_hepta_infer_worker_host': ('hepta-infer-worker-host/src/lib.rs', 'lib', 'gaussian-pairwise-worker'),
+-        'codex_hepta_neuron': ('hepta-neuron/src/lib.rs', 'lib', 'hia-native'),
+-        'codex': ('cli/src/main.rs', 'bin', None),
++        'codex_hepta_neuron': ('hepta-neuron/src/lib.rs', 'lib', 'gaussian-pairwise-native'),
++        'hepta-infer-worker': ('hepta-infer-worker-host/src/bin/hepta-infer-worker.rs', 'bin', 'gaussian-pairwise-worker'),
+     }
+     accepted = []
+     for name, (relative, kind, feature) in expected.items():
+         rows = [r for r in records if r.get('reason') == 'compiler-artifact'
+                 and r['target']['name'] == name and kind in r['target']['kind']
+                 and Path(r['target']['src_path']) == WORK / 'codex-rs' / relative]
+-        require(len(rows) == 1, 'one actual source-bound Cargo artifact for ' + name)
++        require(len(rows) == 1, 'one same-source product for ' + name)
+         row = rows[0]
+-        require(not row['profile']['test'], 'production library or binary build')
+-        if feature is not None:
+-            require(feature in row['features'], 'required feature actually enabled for ' + name)
+-        else:
+-            require(Path(row['executable']) == TARGET / 'debug/codex', 'actual new Codex product path')
++        require(not row['profile']['test'] and feature in row['features'], 'actual production feature')
++        if kind == 'bin':
++            require(Path(row['executable']) == TARGET / 'debug/hepta-infer-worker',
++                    'ordinary final-bin product path')
+         accepted.append(row)
++    worker = pin_file(TARGET / 'debug/hepta-infer-worker', 512 * MIB)
++    require(os.access(worker['path'], os.X_OK), 'executable ordinary compiler output')
+     save('BUILD_FEATURE_ARTIFACT_BINDINGS.private.json', accepted)
+-    return accepted
++    save('WORKER_PRODUCT.json', worker)
++    return worker
++
++
++def verify_tools():
++    rows = guard.strict_json(read(ROOT.parent / 'ADDITIONAL_TOOL_BINDINGS.json', MIB))
++    paths = guard.strict_json(read(ROOT.parent / 'TOOL_PATH_BINDINGS.json', MIB))['tools']
++    for row in [*rows, *paths]:
++        path = Path(row['resolved_path'])
++        require(path.is_file() and path.stat().st_size == row['bytes']
++                and file_digest(path) == row['sha256'], 'frozen actual tool changed')
++
++
++def custody_products(worker, fault):
++    inputs = {}
++    for record in FORMAL_REPORTS:
++        rows = guard.strict_json(read(ROOT / (record['label'] + '.native-inventory.json'), 64 * MIB))
++        for row in rows:
++            path = Path(row['path'])
++            require(path.is_relative_to(NATIVE_HOME), 'formal output namespace')
++            name = 'native/' + path.relative_to(NATIVE_HOME).as_posix()
++            require(name not in inputs, 'unique complete formal product')
++            inputs[name] = row
++    inputs['worker/hepta-infer-worker'] = worker
++    inputs['fault/gaussian_calloc_null.so'] = fault
++    output = ROOT / 'CLOSED_PRODUCTS.zip'
++    require(not output.exists(), 'create-only product custody')
++    with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
++        for name, row in sorted(inputs.items()):
++            monitor()
++            path = Path(row['path'])
++            require(pin_file(path, 2 * GIB) == row, 'original product before custody')
++            digest = hashlib.sha256()
++            total = 0
++            with path.open('rb') as source, archive.open(name, 'w', force_zip64=True) as target:
++                for chunk in iter(lambda: source.read(MIB), b''):
++                    digest.update(chunk)
++                    total += len(chunk)
++                    target.write(chunk)
++                    wall()
++                    require(output.stat().st_size <= 256 * MIB, 'closed product archive cap')
++            require(total == row['bytes'] and digest.hexdigest() == row['sha256']
++                    and pin_file(path, 2 * GIB) == row, 'complete original custody bytes')
++        manifest = (json.dumps({'schema': 'hepta.gaussian.owner.closed-products.v1',
++                    'members': inputs, 'test_binary_full_bytes_included': False},
++                    sort_keys=True, indent=2) + '\n').encode()
++        require(len(manifest) <= 8 * MIB, 'closed product manifest cap')
++        archive.writestr('MANIFEST.json', manifest)
++    require(output.stat().st_size <= 256 * MIB, 'complete product archive cap')
++    with output.open('rb') as stream:
++        os.fsync(stream.fileno())
++    with zipfile.ZipFile(output) as archive:
++        require(len(archive.infolist()) == len(inputs) + 1, 'complete unique member count')
++        for name, row in inputs.items():
++            h, total = hashlib.sha256(), 0
++            with archive.open(name) as stream:
++                for chunk in iter(lambda: stream.read(MIB), b''):
++                    h.update(chunk)
++                    total += len(chunk)
++                    wall()
++            require(total == row['bytes'] and h.hexdigest() == row['sha256'],
++                    'closed product complete readback/CRC')
++        require(archive.read('MANIFEST.json') == manifest, 'manifest exact readback')
++    result = pin_file(output, 256 * MIB)
++    save('CLOSED_PRODUCTS.json', {'archive': result, 'payload_members': len(inputs),
++         'member_count': len(inputs) + 1, 'all_members_readback_and_crc': True,
++         'test_ELF_bytes_retained': False, 'test_ELF_identity_in_listing': True})
++    monitor(force=True)
++    return result
++
+ 
+ def execute(label):
+     row = PLAN['commands'][label]
+@@ -456,77 +639,148 @@
+         for old, new in replacements.items():
+             value = value.replace(old, new)
+         argv.append(value)
+-    return run(label, argv, row['timeout_seconds'])
++    cwd = WORK if label in ('bazel_lock_update', 'bazel_lock_check', 'registration_tests') else WORK / 'codex-rs'
++    try:
++        return run(label, argv, row['timeout_seconds'], cwd=cwd)
++    finally:
++        # A failed official build still leaves its original structured report.
++        # Copy it without claiming that its unfinished outputs were admitted.
++        if label in ('build_hia_initial', 'build_hia_final'):
++            report_path = NATIVE / 'build.json'
++            if report_path.is_file():
++                save(label + '.produced-build-report.original.json', read(report_path, 32 * MIB))
++
++
++def run_mutation(label):
++    code = execute(label)
++    changed = capture_source_mutation(label)
++    require(code == 0, label + ' failed; original partial source delta retained')
++    return changed
+ 
+ 
+ def main():
+-    global NATIVE_PINS
++    global NATIVE, NATIVE_PINS, MUTABLE_TEXT, BASE_MUTABLE_TEXT
+     require(sys.platform == 'linux' and len(os.sched_getaffinity(0)) >= 2, 'Linux two-CPU availability')
+     os.sched_setaffinity(0, set(sorted(os.sched_getaffinity(0))[:2]))
+     require(os.environ.get('GITHUB_RUN_ATTEMPT') == '1', 'one first-attempt CI identity')
+-    require(os.environ['CARGO_NET_OFFLINE'] == 'true', 'offline qualification phase')
+-    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'], 'exact capsule')
+-    require(not ROOT.exists() and not NATIVE.exists(), 'new evidence and native output')
++    require(os.environ['CARGO_NET_OFFLINE'] == 'true', 'offline Cargo qualification phase')
++    require(os.environ.get('EXPECTED_CONTROL_SHA') == os.environ['GITHUB_SHA']
++            and os.environ.get('QUALIFICATION_KEY') == PLAN['qualification_key'],
++            'explicit original control identity')
++    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'],
++            'exact original 43-source capsule')
++    require(not ROOT.exists() and not NATIVE.exists(), 'create-only evidence and native output')
+     ROOT.mkdir(mode=0o700)
+     save('INTENT.json', {'protocol_sha256': sha(read(PACKAGE / 'PROTOCOL.json', MIB)),
+          'runner_sha256': sha(read(Path(__file__), MIB)), 'commit': os.environ['GITHUB_SHA'],
+          'run_id': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+-         'scope': 'new GitHub 4+1; not a remote h retry', 'source': PLAN['fixed_source_commit']})
++         'qualification_key': PLAN['qualification_key'],
++         'scope': 'new fixed-680b Gaussian owner 43-source / required-28 CI; not an h retry',
++         'source': PLAN['fixed_source_commit']})
++    capsule = guard.strict_json(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB))
++    allowed = {row['path'] for row in capsule['files']} | {'MODULE.bazel.lock'}
++    MUTABLE_TEXT = {path: read(WORK / path, 8 * MIB) for path in allowed}
++    BASE_MUTABLE_TEXT = dict(MUTABLE_TEXT)
+     source_check('PRE')
++    compiler_check('PRE')
++    verify_tools()
+     for label, required in (('rustc_version', 'rustc 1.96.0'), ('cargo_version', 'cargo 1.96.0'),
+-                            ('just_version', 'just 1.58.0'), ('nextest_version', 'cargo-nextest 0.9.143')):
++                            ('just_version', 'just 1.58.0'), ('nextest_version', 'cargo-nextest 0.9.143'),
++                            ('bazel_version', 'bazel 9.2.0')):
+         require(execute(label) == 0, 'tool identity command')
+         require(required in read(ROOT / (label + '.stdout'), MIB).decode(), 'pinned release identity')
+-    require(execute('build_hia') == 0, 'complete original HIA native build')
+-    report = guard.strict_json(read(NATIVE / 'build.json', 32 * MIB))
+-    require(report['status'] == 'built' and report['build_mode'] == 'native-selfhost'
+-            and report['compiler_fixed_point'] is True
+-            and report['compiler_sha256'] == PLAN['tools']['HIA_bootstrap_sha256']
+-            and len(report['modules']) == 192
+-            and len(report['bootstrap_generations']) == 3
+-            and all(r['produced_sha256'] == PLAN['tools']['HIA_bootstrap_sha256']
+-                    for r in report['bootstrap_generations']),
+-            'original lock, complete modules and actual B1/B2/B3')
+-    save('HIA_BUILD.json', read(NATIVE / 'build.json', 32 * MIB))
+-    NATIVE_PINS = native_inventory()
+-    save('NATIVE_OUTPUTS.json', NATIVE_PINS)
+-    require(guard.git(COMPILER, 'rev-parse', 'HEAD').decode().strip() == PLAN['tools']['compiler_revision']
+-            and not guard.git(COMPILER, 'status', '--porcelain', '--untracked-files=normal'), 'compiler source unchanged')
+-    for label in ('metadata', 'fmt_check', 'clippy', 'build_codex'):
+-        require(execute(label) == 0, label + ' failed')
+-        source_check(label)
+-    build_artifact_bindings()
+-    codex = pin_file(TARGET / 'debug/codex', 2 * GIB)
+-    require(os.access(codex['path'], os.X_OK), 'same-source executable Codex')
+-    ENV['HEPTA_COGNITIVE_TEST_CODEX_EXE'] = codex['path']
+-    save('CODEX_PRODUCT.json', codex)
+-    listings = {}
+-    for label, parser in (('list_neuron', selected_neuron_listing), ('list_physical', physical_listing)):
+-        require(execute(label) == 0, label + ' failed')
+-        listings[label] = parser(PLAN)
+-        verify_products([codex])
+-        source_check(label)
+-    products = [codex] + listings['list_neuron']['products'] + listings['list_physical']['products']
++    run_mutation('fmt_initial')
++    run_mutation('bazel_lock_update')
++    require(execute('bazel_lock_check') == 0, 'original required Bazel lock check')
++    source_check('LOCK_CHECKED')
++    initial_hia = hia_source_binding()
++    require(execute('build_hia_initial') == 0, 'initial original formal HIA build')
++    formal = accept_formal_build('build_hia_initial')
++    require(execute('metadata') == 0, 'full locked offline metadata')
++    source_check('METADATA')
++    run_mutation('scoped_fix')
++    run_mutation('fmt_final')
++    require(execute('fmt_check') == 0, 'original final format check')
++    source_check('FORMATTED')
++    if hia_source_binding() != initial_hia:
++        NATIVE = NATIVE_HOME / 'final'
++        require(not NATIVE.exists(), 'new final HIA identity')
++        NATIVE_PINS = None
++        ENV['CODEX_HIA_NATIVE_LIB_DIR'] = str(NATIVE)
++        require(execute('build_hia_final') == 0, 'new formatted-source formal HIA build')
++        formal = accept_formal_build('build_hia_final')
++    else:
++        require(formal['source_binding'] == hia_source_binding(), 'unchanged formal HIA binding')
++        save('FINAL_FORMAL_REUSE.json', {'same_current_hia_bytes': True,
++             'formal_report_sha256': formal['report_sha256'],
++             'not_prior_CI_or_remote_qualification': True})
++    require(execute('scoped_clippy') == 0, 'original strict scoped Clippy')
++    source_check('CLIPPY')
++    require(execute('registration_tests') == 0, 'original four registration tests')
++    registration_logs = (read(ROOT / 'registration_tests.stdout', 32 * MIB) +
++                         read(ROOT / 'registration_tests.stderr', 32 * MIB)).decode(errors='replace')
++    require(re.search(r'Ran 4 tests in', registration_logs) is not None
++            and 'OK' in registration_logs.splitlines(), 'all four registration tests actually executed')
++    source_check('REGISTRATION')
++    require(execute('build_worker') == 0, 'ordinary same-source final-bin build')
++    worker = bind_worker_artifacts()
++    source_check('WORKER_BUILD')
++    fixture_source = read(WORK / 'codex-rs/hepta-infer-worker-host/tests/fixtures/gaussian_calloc_null.c', MIB)
++    require(len(fixture_source) == 664 and guard.blob(fixture_source) ==
++            '3c96a908fb13982edf67b75c7c90e7d4a232c84c', 'exact original test-only allocator fixture')
++    require(execute('build_fault_fixture') == 0, 'original private fault fixture compilation')
++    fault = pin_file(ROOT / 'gaussian_calloc_null.so', MIB)
++    frame_archive = formal['archives']['gaussian_pairwise_frame']
++    ENV.update(HEPTA_TEST_GAUSSIAN_WORKER_EXE=worker['path'],
++               HEPTA_TEST_GAUSSIAN_WORKER_SHA256=worker['sha256'],
++               HEPTA_TEST_GAUSSIAN_ARCHIVE_SHA256=frame_archive['sha256'],
++               HEPTA_TEST_GAUSSIAN_FAULT_SO=fault['path'],
++               HEPTA_TEST_GAUSSIAN_FAULT_SHA256=fault['sha256'])
++    save('TEST_PRODUCT_ENVIRONMENT.private.json', {key: value for key, value in ENV.items()
++         if key.startswith('HEPTA_TEST_GAUSSIAN_') or key == 'CODEX_HIA_NATIVE_LIB_DIR'})
++    require(execute('list_selected') == 0, 'original complete selected listing')
++    inventory = selected_listing()
++    products = [worker, fault, frame_archive, *inventory['products']]
++    verify_products(products)
++    source_check('LISTING')
+     save('PRODUCTS_BEFORE_TESTS.json', products)
+-    for label, listing in (('neuron_tests', 'list_neuron'), ('physical_tests', 'list_physical')):
+-        verify_products(products)
+-        previous = previous_junit_identity()
+-        code = execute(label)
+-        result = collect_tests(label, listings[listing], code, previous)
+-        require(result['accepted'], label + ' exact case/JUnit/log failure')
+-        verify_products(products)
+-        source_check(label)
++    # Preserve all completed production/native products before the first Rust
++    # test can fail; a failed test never erases its exact executable evidence.
++    archive = custody_products(worker, fault)
++    verify_products(products)
++    source_check('BEFORE_TEST_CUSTODY')
++    compiler_check('BEFORE_TEST_CUSTODY')
++    verify_tools()
++    previous = previous_junit_identity()
++    code = execute('selected_tests')
++    result = collect_tests('selected_tests', inventory, code, previous)
++    require(result['accepted'], 'exact selected tests/JUnit/log acceptance')
++    verify_products(products)
+     source_check('FINAL')
++    compiler_check('FINAL')
++    verify_tools()
++    require(pin_file(Path(archive['path']), 256 * MIB) == archive,
++            'original pre-test closed product archive unchanged')
+     verify_products(products)
++    source_check('CUSTODY')
++    compiler_check('CUSTODY')
++    verify_tools()
+     monitor(force=True)
+     save('CALLS.json', CALLS)
+-    save('RESULT.json', {'schema': 'hepta.current120.github-result.v1', 'status': 'passed',
+-         'test_cases_passed': 5, 'neuron_passed': 4, 'physical_passed': 1,
+-         'tests': TEST_RESULTS, 'full_source_unchanged': True, 'products_unchanged': True,
+-         'old_2395_reexecuted': False, 'remote_UNKNOWN_changed': False,
++    save('RESULT.json', {'schema': 'hepta.gaussian.owner.github-result.v1', 'status': 'passed',
++         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 43,
++         'required_selected_tests': 28, 'actual_selected_passes': result['passed_case_count'],
++         'actual_complete_library_inventory': inventory['complete_inventory_count'],
++         'registration_tests': 4, 'formal_builds': FORMAL_REPORTS,
++         'formatted_states': FORMATTED_STATES, 'tests': TEST_RESULTS,
++         'products_archive': archive, 'final_source_and_products_unchanged': True,
++         'test_binary_full_bytes_archived': False,
++         'product_limits': PLAN['unchanged_product_limits'],
++         'all_native_call_counts_not_inferred_from_test_count': True,
++         'old_CI_or_remote_result_reused': False, 'main_modified': False,
+          'elapsed_before_publication_seconds': time.monotonic() - START,
+          'acceptance_requires_outer_upload_success_and_no_FAILURE': True})
+-    wall()
++    monitor(force=True)
+ 
+ 
+ if __name__ == '__main__':
+@@ -539,5 +793,9 @@
+             save('CALLS.json', CALLS)
+         save('FAILURE.json', {'status': 'failed', 'type': type(error).__name__, 'error': str(error),
+              'traceback': traceback.format_exc(), 'cleanup': cleanup,
+-             'tests_observed_before_failure': TEST_RESULTS, 'elapsed_seconds': time.monotonic() - START})
++             'tests_observed_before_failure': TEST_RESULTS, 'formatted_states': FORMATTED_STATES,
++             'formal_builds': FORMAL_REPORTS,
++             'complete_products_archive_available': (ROOT / 'CLOSED_PRODUCTS.json').is_file(),
++             'unfinished_build_bytes_not_claimed_admitted': True,
++             'elapsed_seconds': time.monotonic() - START})
+         raise
+--- a/current120_github_r1/current120_workflow.yml
++++ b/gaussian_owner_github_r0/gaussian-owner-frozen-gate-20270101.yml
+@@ -1,18 +1,18 @@
+-name: Current120 fixed-source 4 plus 1
++name: Gaussian original owner fixed 680b 43-source
+ 
+ "on":
+-  push:
+-    branches: [main, "qualification/current120-*"]
+-    paths:
+-      - ".github/workflows/current120-frozen-gate-20270101.yml"
+-      - "research/cell_system_review_20261231/current120_github_r1/**"
+   workflow_dispatch:
++    inputs:
++      expected_control_sha:
++        description: "Exact root-reviewed control commit"
++        required: true
++        type: string
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: current120-frozen-${{ github.sha }}
++  group: gaussian-owner-frozen-${{ github.sha }}
+   cancel-in-progress: false
+ 
+ jobs:
+@@ -22,19 +22,22 @@
+     timeout-minutes: 240
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
++      EXPECTED_CONTROL_SHA: ${{ inputs.expected_control_sha }}
++      QUALIFICATION_KEY: a77714-gaussian-original-owner-680b43-r0
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/current120_github_r1
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_owner_github_r0
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/current120-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++          evidence="$RUNNER_TEMP/gaussian-owner-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++          test "$GITHUB_SHA" = "$EXPECTED_CONTROL_SHA"
+           mkdir -m 700 "$evidence"
+           printf '{"status":"started","workflow_commit":"%s","run_id":"%s","attempt":"%s","remote_h_retry":false}\n' \
+             "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/START.json"
+@@ -48,13 +51,13 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/current120_github_r1/
+-            /.github/workflows/current120-frozen-gate-20270101.yml
++            /research/cell_system_review_20261231/gaussian_owner_github_r0/
++            /.github/workflows/gaussian-owner-frozen-gate-20270101.yml
+ 
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+-          ref: da321d218b4bb5444322873aa05080b9a8cb50c5
++          ref: 680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf
+           path: source
+           fetch-depth: 1
+           persist-credentials: false
+@@ -73,18 +76,18 @@
+         run: |
+           set -euo pipefail
+           python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+-            --output "$RUNNER_TEMP/current120-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
++            --output "$RUNNER_TEMP/gaussian-owner-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
+ 
+       - name: Admit exact complete source and cold capacity
+         timeout-minutes: 10
+         run: |
+           set -euo pipefail
+           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+-          cmp "control/.github/workflows/current120-frozen-gate-20270101.yml" \
+-            "control/$CAPSULE_REL/current120-frozen-gate-20270101.yml"
++          cmp "control/.github/workflows/gaussian-owner-frozen-gate-20270101.yml" \
++            "control/$CAPSULE_REL/gaussian-owner-frozen-gate-20270101.yml"
+           python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/compiler"
+-          cp "control/.github/workflows/current120-frozen-gate-20270101.yml" \
+-            "$RUNNER_TEMP/current120-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
++          cp "control/.github/workflows/gaussian-owner-frozen-gate-20270101.yml" \
++            "$RUNNER_TEMP/gaussian-owner-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+ 
+       - name: Install exact Rust release and components
+         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+@@ -103,19 +106,13 @@
+           set -euo pipefail
+           sudo apt-get -o Acquire::Retries=0 update
+           sudo apt-get -o Acquire::Retries=0 install -y build-essential binutils pkg-config libssl-dev libcap-dev \
+-            clang libclang-dev cmake protobuf-compiler strace bubblewrap apparmor-profiles
+-          if [ -f /proc/sys/kernel/unprivileged_userns_clone ]; then
+-            sudo sysctl -w kernel.unprivileged_userns_clone=1
+-          fi
+-          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+-            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+-          fi
++            clang libclang-dev cmake protobuf-compiler
+ 
+       - name: Install checksum-pinned DotSlash
+         timeout-minutes: 5
+         run: |
+           set -euo pipefail
+-          tool_dir="$CURRENT120_RESOURCE_ROOT/dotslash-install"
++          tool_dir="$GAUSSIAN_OWNER_RESOURCE_ROOT/dotslash-install"
+           mkdir -m 700 "$tool_dir"
+           curl --fail --location --retry 0 --max-time 120 \
+             https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+@@ -123,14 +120,30 @@
+           printf '%s  %s\n' ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+             "$tool_dir/dotslash.tar.gz" | sha256sum --check --strict
+           tar -xzf "$tool_dir/dotslash.tar.gz" -C "$tool_dir"
+-          sudo install -m 0755 "$tool_dir/dotslash" /usr/local/bin/dotslash
++          install -m 0755 "$tool_dir/dotslash" "$GAUSSIAN_OWNER_RESOURCE_ROOT/bin/dotslash"
++          printf '%s\n' "$GAUSSIAN_OWNER_RESOURCE_ROOT/bin" >> "$GITHUB_PATH"
++          export PATH="$GAUSSIAN_OWNER_RESOURCE_ROOT/bin:$PATH"
+           dotslash --version
+           # Use the original dotfile and its built-in content hash in this
+           # network preparation phase; later fmt retains the original command.
+           timeout --signal=TERM --kill-after=5s 120s \
+-            dotslash "$CURRENT120_BASE/tools/buildifier" -version \
+-            > "$CURRENT120_EVIDENCE/BUILDIFIER_VERSION.stdout" \
+-            2> "$CURRENT120_EVIDENCE/BUILDIFIER_VERSION.stderr"
++            dotslash "$GAUSSIAN_OWNER_BASE/tools/buildifier" -version \
++            > "$GAUSSIAN_OWNER_EVIDENCE/BUILDIFIER_VERSION.stdout" \
++            2> "$GAUSSIAN_OWNER_EVIDENCE/BUILDIFIER_VERSION.stderr"
++
++      - name: Install exact isolated Bazel for original lock recipes
++        timeout-minutes: 5
++        run: |
++          set -euo pipefail
++          tool="$GAUSSIAN_OWNER_RESOURCE_ROOT/tools/bazel-real"
++          curl --fail --location --retry 0 --max-time 120 \
++            https://github.com/bazelbuild/bazel/releases/download/9.2.0/bazel-9.2.0-linux-x86_64 \
++            --output "$tool"
++          printf '%s  %s\n' 7668a95db1250f12c40407251e4e203b4ec8bf39bc495d2f485b2d8c99048694 \
++            "$tool" | sha256sum --check --strict
++          test "$(stat -c %s "$tool")" = 65942537
++          chmod 0755 "$tool"
++          install -m 0755 "control/$CAPSULE_REL/bazel_ci.py" "$GAUSSIAN_OWNER_RESOURCE_ROOT/bin/bazel"
+ 
+       - name: Resolve original locked V8 pair with existing checksum helper
+         timeout-minutes: 15
+@@ -145,8 +158,8 @@
+         run: |
+           set -euo pipefail
+           timeout --signal=TERM --kill-after=15s 1800s \
+-            cargo fetch --locked > "$CURRENT120_EVIDENCE/CARGO_FETCH.stdout" \
+-            2> "$CURRENT120_EVIDENCE/CARGO_FETCH.stderr"
++            cargo fetch --locked > "$GAUSSIAN_OWNER_EVIDENCE/CARGO_FETCH.stdout" \
++            2> "$GAUSSIAN_OWNER_EVIDENCE/CARGO_FETCH.stderr"
+           python3 - <<'PY'
+           import hashlib, json, os
+           from pathlib import Path
+@@ -156,12 +169,12 @@
+           if total > 6*1024**3 or len(files) > 500000:
+               raise RuntimeError('cold Cargo cache exceeds frozen capacity')
+           lock = Path('Cargo.lock').read_bytes()
+-          Path(os.environ['CURRENT120_EVIDENCE'],'CARGO_FETCH_RESULT.json').write_text(json.dumps({
++          Path(os.environ['GAUSSIAN_OWNER_EVIDENCE'],'CARGO_FETCH_RESULT.json').write_text(json.dumps({
+               'status':'completed', 'files':len(files), 'installed_bytes':total,
+               'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+           PY
+ 
+-      - name: Execute new bounded HIA build and exact Rust 4 plus 1
++      - name: Execute bounded format, formal 193 modules, worker and required 28 tests
+         timeout-minutes: 122
+         run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+ 
+@@ -173,7 +186,7 @@
+           python3 - <<'PY'
+           import json, os
+           from pathlib import Path
+-          root=Path(os.environ['RUNNER_TEMP'])/('current120-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
++          root=Path(os.environ['RUNNER_TEMP'])/('gaussian-owner-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+           root.mkdir(mode=0o700, exist_ok=True)
+           (root/'JOB_STATUS.json').write_text(json.dumps({'status_before_upload':os.environ['JOB_STATUS'],
+             'workflow_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+@@ -185,10 +198,10 @@
+         timeout-minutes: 10
+         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+         with:
+-          name: current120-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: gaussian-owner-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+-            ${{ runner.temp }}/current120-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
+-            ${{ runner.temp }}/current120-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
++            ${{ runner.temp }}/gaussian-owner-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
++            ${{ runner.temp }}/gaussian-owner-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+           include-hidden-files: true
+           if-no-files-found: error
+           retention-days: 14
+--- a/current120_github_r1/current120_PROTOCOL.json
++++ b/gaussian_owner_github_r0/PROTOCOL.json
+@@ -1,214 +1,43 @@
+ {
+-  "acceptance": [
+-    "GitHub job conclusion success",
+-    "systemd Result=success/ExecMainStatus=0",
+-    "RESULT passed and no FAILURE/CUSTODY_FAILURE",
+-    "exact five JUnit/listing/log identities",
+-    "all original child groups closed/reaped",
+-    "complete source/products unchanged",
+-    "evidence artifact upload success"
+-  ],
+-  "authoring_status": {
+-    "Cargo_commands": 0,
+-    "HIA_builds": 0,
+-    "Rust_tests": 0,
+-    "local_checks": "AST/JSON/YAML/source hashes and saved-input mechanical checks only",
+-    "workflow_dispatches": 0
+-  },
+-  "commands": {
+-    "build_codex": {
+-      "argv": [
+-        "cargo",
+-        "build",
+-        "--locked",
+-        "--offline",
+-        "-p",
+-        "codex-cli",
+-        "-p",
+-        "codex-hepta-infer-worker-host",
+-        "-p",
+-        "codex-hepta-neuron",
+-        "--lib",
+-        "--bin",
+-        "codex",
+-        "--features",
+-        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native",
+-        "--message-format",
+-        "json"
+-      ],
+-      "timeout_seconds": 1800
+-    },
+-    "build_hia": {
+-      "argv": [
+-        "python3",
+-        "@SOURCE@/hia/build.py",
+-        "--hepta-root",
+-        "@COMPILER@",
+-        "--output",
+-        "@NATIVE@"
+-      ],
+-      "timeout_seconds": 1200
+-    },
+-    "cargo_version": {
+-      "argv": [
+-        "cargo",
+-        "--version"
+-      ],
+-      "timeout_seconds": 60
+-    },
+-    "clippy": {
+-      "argv": [
+-        "just",
+-        "clippy",
+-        "-p",
+-        "codex-hepta-agentd",
+-        "-p",
+-        "codex-hepta-neuron",
+-        "--locked",
+-        "--offline",
+-        "--features",
+-        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native"
+-      ],
+-      "timeout_seconds": 2400
+-    },
+-    "fmt_check": {
+-      "argv": [
+-        "just",
+-        "fmt",
+-        "--check"
+-      ],
+-      "timeout_seconds": 600
+-    },
+-    "just_version": {
+-      "argv": [
+-        "just",
+-        "--version"
+-      ],
+-      "timeout_seconds": 60
+-    },
+-    "list_neuron": {
+-      "argv": [
+-        "cargo",
+-        "nextest",
+-        "list",
+-        "--message-format",
+-        "json",
+-        "--cargo-metadata",
+-        "@EVIDENCE@/metadata.stdout",
+-        "-p",
+-        "codex-hepta-neuron",
+-        "--locked",
+-        "--offline",
+-        "--features",
+-        "codex-hepta-neuron/hia-native,codex-hepta-neuron/gaussian-pairwise-native",
+-        "--lib",
+-        "-E",
+-        "test(phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints) | test(phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions) | test(phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes) | test(phase_pair_gate_rejects_stale_config_clock_and_altered_advice)"
+-      ],
+-      "timeout_seconds": 1200
+-    },
+-    "list_physical": {
+-      "argv": [
+-        "cargo",
+-        "nextest",
+-        "list",
+-        "--message-format",
+-        "json",
+-        "--cargo-metadata",
+-        "@EVIDENCE@/metadata.stdout",
+-        "-p",
+-        "codex-hepta-agentd",
+-        "--locked",
+-        "--offline",
+-        "--features",
+-        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native",
+-        "--test",
+-        "native_retrieval_physical_continuation"
+-      ],
+-      "timeout_seconds": 1200
+-    },
+-    "metadata": {
+-      "argv": [
+-        "cargo",
+-        "metadata",
+-        "--format-version",
+-        "1",
+-        "--locked",
+-        "--offline",
+-        "--all-features",
+-        "--filter-platform",
+-        "x86_64-unknown-linux-gnu"
+-      ],
+-      "timeout_seconds": 300
+-    },
+-    "neuron_tests": {
+-      "argv": [
+-        "just",
+-        "test",
+-        "-p",
+-        "codex-hepta-neuron",
+-        "--locked",
+-        "--offline",
+-        "--features",
+-        "codex-hepta-neuron/hia-native,codex-hepta-neuron/gaussian-pairwise-native",
+-        "--lib",
+-        "--retries",
+-        "0",
+-        "--test-threads",
+-        "2",
+-        "--success-output",
+-        "immediate",
+-        "-E",
+-        "test(phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints) | test(phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions) | test(phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes) | test(phase_pair_gate_rejects_stale_config_clock_and_altered_advice)"
+-      ],
+-      "timeout_seconds": 900
+-    },
+-    "nextest_version": {
+-      "argv": [
+-        "cargo",
+-        "nextest",
+-        "--version"
+-      ],
+-      "timeout_seconds": 60
+-    },
+-    "physical_tests": {
+-      "argv": [
+-        "just",
+-        "test",
+-        "-p",
+-        "codex-hepta-agentd",
+-        "--locked",
+-        "--offline",
+-        "--features",
+-        "codex-hepta-infer-worker-host/gaussian-pairwise-worker,codex-hepta-neuron/hia-native",
+-        "--test",
+-        "native_retrieval_physical_continuation",
+-        "--retries",
+-        "0",
+-        "--test-threads",
+-        "2",
+-        "--success-output",
+-        "immediate"
+-      ],
+-      "timeout_seconds": 900
+-    },
+-    "rustc_version": {
+-      "argv": [
+-        "rustc",
+-        "-vV"
+-      ],
+-      "timeout_seconds": 60
+-    }
+-  },
++  "schema": "hepta.gaussian.original-owner.github-qualification.v1",
++  "revision": "r0",
++  "status": "authored_not_dispatched",
++  "repository": "TrillionniumFoundation/hepta-private-ci",
++  "fixed_source_commit": "680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf",
+   "fixed_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+-  "fixed_source_commit": "da321d218b4bb5444322873aa05080b9a8cb50c5",
++  "source_capsule_bytes": 1602863,
++  "source_capsule_sha256": "a3891f7f9e2ae326d7a8bff5d813bfacc9d7dcbbb0f0b3feb3eb4fd7ef26cd6b",
++  "source_capsule_git_blob": "f1892ffdd772c12767f929d7fd6b301fecc4708e",
++  "initial_overlay_count": 43,
++  "full_original_parents": 26,
++  "new_execution_identity": "One root-authorized first-attempt GitHub workflow dispatch and exact control commit; no old CI or h job replay.",
++  "qualification_key": "a77714-gaussian-original-owner-680b43-r0",
++  "tools": {
++    "HIA_bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
++    "HIA_build": "Original complete native-selfhost B1/B2/B3; fixed allocator profile; no alternate producer or seed-only selector.",
++    "HIA_modules": 193,
++    "compiler_repository": "TrillionniumFoundation/Hepta",
++    "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
++    "dotslash": "0.5.9",
++    "just": "1.58.0",
++    "nextest": "0.9.143",
++    "python": "Ubuntu system Python; exact executable/version recorded",
++    "rust": "1.96.0",
++    "HIA_platform_components": [
++      "fd_transfer",
++      "fd_sync"
++    ],
++    "bazel": "9.2.0",
++    "bazel_bytes": 65942537,
++    "bazel_sha256": "7668a95db1250f12c40407251e4e203b4ec8bf39bc495d2f485b2d8c99048694"
++  },
+   "new_CI_cold_profile": {
+     "V8_step_timeout_minutes": 15,
+     "assertions_overflow_checks": "Original dev/test defaults unchanged",
+     "cargo_fetch_trigger_seconds": 1800,
+     "cargo_home_max_bytes": 6442450944,
+     "cold_download_bytes": null,
+-    "cold_network": "One locked online cargo fetch, fixed V8 resolver, pinned official tools and apt; all later Cargo commands offline",
++    "cold_network": "One locked Cargo fetch and pinned tool/V8 setup; later Cargo commands offline. Original Bazel lock-update/check may fetch its fixed external dependencies under the bounded gate. No wrapper/job command retries.",
+     "cpu_affinity_count": 2,
+     "cpu_quota_percent": 200,
+     "debug_info": 0,
+@@ -216,7 +45,6 @@
+     "evidence_max_bytes": 536870912,
+     "gate_internal_trigger_seconds": 7185,
+     "gate_service_runtime_seconds": 7200,
+-    "historical_remote_memory_GiB": 24,
+     "incremental": false,
+     "initial_min_free_bytes": 64424509440,
+     "memory_max_bytes": 12884901888,
+@@ -229,80 +57,464 @@
+     "target_max_bytes": 48318382080,
+     "tasks_max": 4096,
+     "tree_entry_cap": 500000,
+-    "workflow_timeout_minutes": 240
+-  },
+-  "new_execution_identity": "GitHub triggering commit/run_id/run_attempt; not an h continuation",
+-  "physical_binary_id": "codex-hepta-agentd::native_retrieval_physical_continuation",
+-  "prior_h_read_only_prepare": "UNKNOWN retained; not queried, restarted, replaced or counted as CI execution",
++    "workflow_timeout_minutes": 240,
++    "bazel_cache_max_bytes": 4294967296,
++    "products_archive_max_bytes": 268435456,
++    "formatted_capsule_max_bytes": 8388608,
++    "format_patch_max_bytes": 8388608,
++    "capacity_semantics": "Independent finite maxima plus observed 8GiB remaining free-space floor; 60GiB initial floor is not a reservation guaranteeing all maxima can coexist. Exceedance rejects."
++  },
++  "unchanged_product_limits": {
++    "worker_executable_max_bytes": 536870912,
++    "worker_wall_seconds": 5,
++    "worker_cleanup_seconds": 2,
++    "normal_frame_bytes": 17584,
++    "checkpoint_bytes": 19512
++  },
++  "commands": {
++    "rustc_version": {
++      "argv": [
++        "rustc",
++        "-vV"
++      ],
++      "timeout_seconds": 60
++    },
++    "cargo_version": {
++      "argv": [
++        "cargo",
++        "--version"
++      ],
++      "timeout_seconds": 60
++    },
++    "just_version": {
++      "argv": [
++        "just",
++        "--version"
++      ],
++      "timeout_seconds": 60
++    },
++    "nextest_version": {
++      "argv": [
++        "cargo",
++        "nextest",
++        "--version"
++      ],
++      "timeout_seconds": 60
++    },
++    "bazel_version": {
++      "argv": [
++        "bazel",
++        "--version"
++      ],
++      "timeout_seconds": 60
++    },
++    "fmt_initial": {
++      "argv": [
++        "just",
++        "fmt"
++      ],
++      "timeout_seconds": 600
++    },
++    "bazel_lock_update": {
++      "argv": [
++        "just",
++        "bazel-lock-update"
++      ],
++      "timeout_seconds": 900
++    },
++    "bazel_lock_check": {
++      "argv": [
++        "just",
++        "bazel-lock-check"
++      ],
++      "timeout_seconds": 300
++    },
++    "build_hia_initial": {
++      "argv": [
++        "python3",
++        "-B",
++        "@SOURCE@/hia/build.py",
++        "--hepta-root",
++        "@COMPILER@",
++        "--output",
++        "@NATIVE@"
++      ],
++      "timeout_seconds": 1200
++    },
++    "build_hia_final": {
++      "argv": [
++        "python3",
++        "-B",
++        "@SOURCE@/hia/build.py",
++        "--hepta-root",
++        "@COMPILER@",
++        "--output",
++        "@NATIVE@"
++      ],
++      "timeout_seconds": 1200
++    },
++    "metadata": {
++      "argv": [
++        "cargo",
++        "metadata",
++        "--format-version",
++        "1",
++        "--locked",
++        "--offline",
++        "--all-features",
++        "--filter-platform",
++        "x86_64-unknown-linux-gnu"
++      ],
++      "timeout_seconds": 300
++    },
++    "scoped_fix": {
++      "argv": [
++        "just",
++        "fix",
++        "-p",
++        "codex-hepta-neuron",
++        "-p",
++        "codex-hepta-infer-worker-host",
++        "--locked",
++        "--offline",
++        "--features",
++        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker"
++      ],
++      "timeout_seconds": 2400
++    },
++    "fmt_final": {
++      "argv": [
++        "just",
++        "fmt"
++      ],
++      "timeout_seconds": 600
++    },
++    "fmt_check": {
++      "argv": [
++        "just",
++        "fmt",
++        "--check"
++      ],
++      "timeout_seconds": 600
++    },
++    "scoped_clippy": {
++      "argv": [
++        "just",
++        "clippy",
++        "-p",
++        "codex-hepta-neuron",
++        "-p",
++        "codex-hepta-infer-worker-host",
++        "--locked",
++        "--offline",
++        "--features",
++        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker"
++      ],
++      "timeout_seconds": 2400
++    },
++    "registration_tests": {
++      "argv": [
++        "python3",
++        "-B",
++        "-m",
++        "unittest",
++        "discover",
++        "-s",
++        "hia/tests",
++        "-p",
++        "test_gaussian_forecast_registration.py"
++      ],
++      "timeout_seconds": 60
++    },
++    "build_worker": {
++      "argv": [
++        "cargo",
++        "rustc",
++        "--locked",
++        "--offline",
++        "-p",
++        "codex-hepta-infer-worker-host",
++        "--bin",
++        "hepta-infer-worker",
++        "--features",
++        "gaussian-pairwise-worker",
++        "--message-format",
++        "json",
++        "--",
++        "-C",
++        "strip=debuginfo"
++      ],
++      "timeout_seconds": 1800
++    },
++    "build_fault_fixture": {
++      "argv": [
++        "cc",
++        "-shared",
++        "-fPIC",
++        "-O2",
++        "-Wall",
++        "-Wextra",
++        "-Werror",
++        "@SOURCE@/codex-rs/hepta-infer-worker-host/tests/fixtures/gaussian_calloc_null.c",
++        "-o",
++        "@EVIDENCE@/gaussian_calloc_null.so"
++      ],
++      "timeout_seconds": 60
++    },
++    "list_selected": {
++      "argv": [
++        "cargo",
++        "nextest",
++        "list",
++        "--message-format",
++        "json",
++        "--cargo-metadata",
++        "@EVIDENCE@/metadata.stdout",
++        "-p",
++        "codex-hepta-neuron",
++        "-p",
++        "codex-hepta-infer-worker-host",
++        "--locked",
++        "--offline",
++        "--features",
++        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker",
++        "--lib",
++        "-E",
++        "test(=cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen) | test(=cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset) | test(=cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal) | test(=cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle) | test(=cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields) | test(=cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch) | test(=cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state) | test(=cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append) | test(=cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission) | test(=cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit) | test(=cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request) | test(=gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner) | test(=gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives) | test(=gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry) | test(=gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame) | test(=gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery) | test(=gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe) | test(=gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact) | test(=gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests) | test(=gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result) | test(=gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal) | test(=gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment) | test(=gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch) | test(=gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output)"
++      ],
++      "timeout_seconds": 1200
++    },
++    "selected_tests": {
++      "argv": [
++        "just",
++        "test",
++        "-p",
++        "codex-hepta-neuron",
++        "-p",
++        "codex-hepta-infer-worker-host",
++        "--locked",
++        "--offline",
++        "--features",
++        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker",
++        "--lib",
++        "--retries",
++        "0",
++        "--test-threads",
++        "2",
++        "--success-output",
++        "immediate",
++        "-E",
++        "test(=cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen) | test(=cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset) | test(=cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal) | test(=cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle) | test(=cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields) | test(=cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch) | test(=cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state) | test(=cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append) | test(=cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission) | test(=cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit) | test(=cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request) | test(=gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner) | test(=gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives) | test(=gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry) | test(=gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame) | test(=gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery) | test(=gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe) | test(=gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact) | test(=gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests) | test(=gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result) | test(=gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal) | test(=gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment) | test(=gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch) | test(=gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output)"
++      ],
++      "timeout_seconds": 900
++    }
++  },
++  "required_tests": [
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe",
++      "group": "trusted_host_port"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact",
++      "group": "trusted_host_port"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs",
++      "group": "typed_forecast_native"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output",
++      "group": "typed_forecast_native"
++    }
++  ],
++  "required_selected_count": 28,
++  "source_mutations": {
++    "initial_parent_guard": true,
++    "allowed_paths": "Exactly the initial 43 overlay paths plus MODULE.bazel.lock for AGENTS-required update.",
++    "cargo_lock_change_permitted": false,
++    "workflow": "fmt; Bazel lock update/check; freeze; first formal B3; original scoped fix; fmt/check; freeze final bytes; conditional second B3 only if hia source bytes changed; strict Clippy; standard final-bin; exact listing/test.",
++    "formal_build_maximum": 2,
++    "second_build_is_retry": false,
++    "failed_build_never_retried": true,
++    "all_changes_retained": true,
++    "full_final_capsule": "Exact final overlay content, all original parents, actual lock delta and complete final source inventory retained; a lock change is explicitly an additional path."
++  },
+   "qualification": {
+-    "Clippy_includes_tests": true,
+-    "ELF_custody": "Complete SHA256/size/metadata plus Cargo/listing source bindings. Large binary bytes are not uploaded by this first CI profile.",
+-    "both_explicit_worker_and_neuron_features_preserved": true,
+-    "complete_physical_target_cases": 1,
+-    "exact_executed_cases": 5,
+-    "external_gaussian_worker_binary_required_by_these_five_fixtures": false,
++    "rust_test_retry": 0,
++    "selected_test_threads": 2,
+     "full_listing_before_execution": true,
+-    "ignored_and_expression_filtered_cases_recorded_separately": true,
+-    "metadata_full_all_features_platform_filtered_not_no_deps": true,
+-    "neuron_selected_cases": 4,
+-    "new_same_source_codex": true,
+-    "new_worker_process_cases": false,
+-    "old_2395_cases_reexecuted": false,
+-    "test_retry": 0,
+-    "test_threads": 2
+-  },
+-  "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "required_neuron_tests": [
+-    "cell_journal::tests::phase_pair::mixed::phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints",
+-    "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions",
+-    "cell_journal::tests::phase_pair::exact_clone::recovery::phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes",
+-    "phase_pair_gate_value::tests::phase_pair_gate_rejects_stale_config_clock_and_altered_advice"
++    "selected_failures_errors_skips_allowed": 0,
++    "original_Gaussian_worker_ENV_required": true,
++    "formal_native_entrypoints": "Two exact registered allocator-profile modules; 193 total locked modules plus 2 platform components.",
++    "static_abi_calls_in_two_forecast_tests_planned": 6,
++    "new_host_tests_worker_calls_planned": [
++      3,
++      1
++    ],
++    "retention_tests_worker_calls_planned": [
++      1,
++      1
++    ],
++    "all_native_calls_inferred_from_JUnit": false,
++    "normal_return_time": "host observation/publication clock, not child exit time",
++    "failure_scope": "No host-loss recovery or durable crash-cost terminal; SIGILL is explicit test injection."
++  },
++  "evidence": {
++    "full_formal_native_directory": true,
++    "full_production_worker_and_fault_bytes": true,
++    "test_binary_bytes": false,
++    "test_binary_complete_sha_and_source_binding": true,
++    "closed_product_zip_max_bytes": 268435456,
++    "total_evidence_max_bytes": 536870912,
++    "production_custody_phase": "Full completed formal products and standard worker/fault bytes archived and read back before selected Rust tests. Any test failure therefore retains those original products.",
++    "early_build_failure_scope": "Original stdout/stderr and original structured build report retained if produced; unfinished build files are not claimed admitted or completely archived."
++  },
++  "acceptance": [
++    "GitHub job conclusion success and original artifact upload success",
++    "systemd Result=success/ExecMainStatus=0 and original cgroup observed closed/empty",
++    "inner RESULT passed and no FAILURE/CUSTODY_FAILURE",
++    "all 28 exact selected package/test names discovered and executed once; complete listing separately accounted",
++    "zero selected JUnit failure/error/skipped and matching complete PASS logs/summary",
++    "original held leader/group cleanup; no PID/PGID reuse signal after reap",
++    "complete source/compiler/consumed product identities unchanged after final freeze",
++    "same-source ordinary rustc output within original 512MiB product bound; no manual ELF changes"
+   ],
+-  "required_physical_tests": [
+-    "original_retrieval_ack_reaches_one_real_turn_and_cold_history_cannot_send_again"
++  "nonclaims": [
++    "No current-main combination qualification",
++    "No prior 4+1 CI result transfer",
++    "No parameter selection, risk/fee authorization or broad deployment permission",
++    "No business ACK from worker output",
++    "No natural OOM or host-crash recovery qualification"
+   ],
+-  "revision": "r1",
+-  "schema": "hepta.current120.github-qualification.v1",
+-  "source_capsule_bytes": 1763815,
+-  "source_capsule_sha256": "b1864a256d3bbf390c23c4ff63e9a24b9290c88b7b2377d0ef4cece12866bf88",
+-  "source_inputs": {
+-    "Bazel_lock_rewritten": false,
+-    "Cargo_lock_rewritten": false,
+-    "V8_resolver": "scripts/hepta_ci_v8.py",
+-    "compiler_exact_clean_required": true,
+-    "disk_helper": ".github/scripts/hepta_runner_disk.py",
+-    "disk_helper_cleanup_only": [
+-      "/usr/local/lib/android",
+-      "/opt/ghc",
+-      "/usr/local/.ghcup"
+-    ],
+-    "full_fixed_checkout": true,
+-    "research_model_or_provider_workload": false,
+-    "root_docs_MODULES_required": true,
+-    "root_hidden_cargo_config_required": true,
+-    "source_guard_all_tracked_and_overlay": true
+-  },
+-  "source_scope": "Fixed complete da321 checkout plus exact 120 final current140 files; preserve every other tracked path.",
+-  "tools": {
+-    "HIA_bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+-    "HIA_build": "Original default native-selfhost, complete B1/B2/B3, original allocator profile; no seed-only/alternate producer",
+-    "HIA_modules": 192,
+-    "compiler_repository": "TrillionniumFoundation/Hepta",
+-    "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+-    "dotslash": "0.5.9",
+-    "just": "1.58.0",
+-    "nextest": "0.9.143",
+-    "python": "Ubuntu system Python; exact executable/version recorded",
+-    "rust": "1.96.0"
+-  },
+-  "environment_handoff": {
+-    "prior_revision": "r0",
+-    "prior_run_archive_sha256": "b4e0db72211bbb86560dc20f728dbc68f8e6bfa67df0c0116f455e1dbf7e9615",
+-    "prior_observed_failure": "just_version Popen ENOENT; rustc_version and cargo_version succeeded; HIA/Cargo build/Rust tests zero",
+-    "cause": "Pinned install-action fell back to cargo-binstall; just and cargo-nextest were installed into the isolated CARGO_HOME/bin, absent from the original inherited PATH.",
+-    "change": "Prepend the already-installed isolated CARGO_HOME/bin before the original PATH; resolve and SHA256-bind just,cargo-nextest,cargo,rustc before passing that exact environment to the original systemd command.",
+-    "new_evidence": "TOOL_PATH_BINDINGS.json; existing QUALIFICATION_ENVIRONMENT.json and OUTER_INTENT.json retain the exact new PATH",
+-    "unchanged": "120 source bytes; all qualify_ci.py bytes including 14 supervisor/acceptance helpers; commands, five test identities, tools and all resource/acceptance limits",
+-    "mechanical_fixture": "Eight local helper/PATH tests; fixture executables are labelled fixtures and cannot qualify real tool versions, systemd, HIA, Cargo or Rust."
++  "authoring_status": {
++    "Cargo_commands": 0,
++    "formal_B3": 0,
++    "Rust_tests": 0,
++    "new_native_calls": 0,
++    "workflow_dispatches": 0
+   }
+ }
+--- /dev/null
++++ b/gaussian_owner_github_r0/bazel_ci.py
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""Bound the original two Bazel lock recipes to this gate's private cache."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++
++EXPECTED_SHA = "7668a95db1250f12c40407251e4e203b4ec8bf39bc495d2f485b2d8c99048694"
++EXPECTED_BYTES = 65942537
++
++
++def require(value, message):
++    if not value:
++        raise ValueError(message)
++
++
++root = Path(os.environ["GAUSSIAN_OWNER_RESOURCE_ROOT"]).resolve(strict=True)
++real = Path(os.environ["GAUSSIAN_REAL_BAZEL"]).resolve(strict=True)
++require(real == root / "tools/bazel-real", "exact private Bazel executable")
++state = real.stat()
++require(real.is_file() and state.st_size == EXPECTED_BYTES, "pinned Bazel size")
++with real.open("rb") as stream:
++    digest = hashlib.file_digest(stream, "sha256").hexdigest()
++after = real.stat()
++require(digest == EXPECTED_SHA and
++        (after.st_dev, after.st_ino, after.st_mode, after.st_size, after.st_mtime_ns, after.st_ctime_ns) ==
++        (state.st_dev, state.st_ino, state.st_mode, state.st_size, state.st_mtime_ns, state.st_ctime_ns),
++        "pinned Bazel bytes")
++args = sys.argv[1:]
++if args == ["--version"]:
++    os.execv(real, [str(real), "--version"])
++require("mod" in args, "only original mod-deps lock recipes")
++at = args.index("mod")
++start, command = args[:at], args[at:]
++cache = {
++    "--repository_cache": str(root / "bazel-cache/repositories"),
++    "--repo_contents_cache": str(root / "bazel-cache/contents"),
++    "--disk_cache": str(root / "bazel-cache/disk"),
++}
++allowed_start = {
++    "--batch", "--host_jvm_args=-Xmx1g",
++    "--output_user_root=" + str(root / "bazel-cache/output"),
++    "--noexperimental_remote_repo_contents_cache",
++}
++require(all(x in allowed_start for x in start), "original startup options must match finite profile")
++require(command[:2] == ["mod", "deps"], "original lock command")
++rest = command[2:]
++mode = [x for x in rest if x.startswith("--lockfile_mode=")]
++require(len(mode) == 1 and mode[0] in ("--lockfile_mode=update", "--lockfile_mode=error"),
++        "exact update or error lock mode")
++allowed = {mode[0], *(key + "=" + value for key, value in cache.items())}
++require(len(rest) == len(set(rest)) and all(x in allowed for x in rest),
++        "no alternate lock/build/remote invocation")
++argv = [str(real), "--batch", "--host_jvm_args=-Xmx1g",
++        "--output_user_root=" + str(root / "bazel-cache/output"),
++        "--noexperimental_remote_repo_contents_cache", "mod", "deps", mode[0],
++        *(key + "=" + value for key, value in cache.items())]
++print(json.dumps({"schema": "hepta.gaussian.bazel-lock-launch.v1",
++                  "original_argv": args, "bounded_argv": argv,
++                  "tool_sha256": digest, "retry": 0}), flush=True)
++os.execv(real, argv)
+--- /dev/null
++++ b/gaussian_owner_github_r0/REQUIRED_TESTS.json
+@@ -0,0 +1,148 @@
++{
++  "schema": "hepta.gaussian.owner.required-tests.v1",
++  "source_capsule_git_blob": "f1892ffdd772c12767f929d7fd6b301fecc4708e",
++  "required_count": 28,
++  "scope": "Required selected cases only; actual complete two-library inventory is collected separately.",
++  "tests": [
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request",
++      "group": "journal_structural"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery",
++      "group": "worker_original_and_retention"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe",
++      "group": "trusted_host_port"
++    },
++    {
++      "binary_id": "codex-hepta-infer-worker-host",
++      "name": "gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact",
++      "group": "trusted_host_port"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity",
++      "group": "typed_forecast_codec"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs",
++      "group": "typed_forecast_native"
++    },
++    {
++      "binary_id": "codex-hepta-neuron",
++      "name": "gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output",
++      "group": "typed_forecast_native"
++    }
++  ]
++}

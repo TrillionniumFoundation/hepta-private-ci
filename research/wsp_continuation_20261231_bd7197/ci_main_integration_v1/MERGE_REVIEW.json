@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.pr8903.merge-integration-review.v1",
+  "review_pass": true,
+  "head_pin": "a5078eea979cd1de7a67044d495a855c4f8968af",
+  "initial_main_pin": "7815e1724d3a8b27b9bbd3f067a8591394b6291f",
+  "main_pin": "5ff9d72a20db53c7d804d389ab172c98e8522f5e",
+  "merge_base": "8065b452c18e6ae08a15252757164abd695996c0",
+  "github_pr_observation": {
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "reported_base": "8065b452c18e6ae08a15252757164abd695996c0",
+    "scope": "Original Root mergeable=false was not reproduced; current API returned null/unknown. No remote merge performed."
+  },
+  "three_way_scope": {
+    "method": "Exact tree equality pruned unchanged subtrees; named R39 files separately snapshotted; git merge-file on overlapping text.",
+    "compare300_file_list_not_used_as_full_inventory": true,
+    "shared_head_main_leaf": "hia/cargo_owned_object.rs",
+    "cargo_merge_file_exit": 0,
+    "cargo_merged_bytes": 8365,
+    "cargo_merged_sha256": "b7a1826b10b4e2f24261093171571534eebf3b0dc94421a0da04ee35e9c61638",
+    "whole_repository_git_merge_not_executed": true,
+    "main_advance": "One commit added three copy_catalog files only; reviewed paths unchanged."
+  },
+  "candidate_tree": "3ed5c0da6ff7e68eb040b663200a5011a3865c96",
+  "candidate_files": [
+    {
+      "path": "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+      "bytes": 29762,
+      "sha256": "8dcb18916ddb9a75313850a5a9231bc9a54c4eed996e29132f155c7faf571a18",
+      "git_blob": "901fb3e1d0af1224eafcec1684faa5b7ee7b64e5"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_RSI_SOURCE_AUDIT_ZH.md",
+      "bytes": 2805,
+      "sha256": "e6d08f57cd25c37c6480a7ab4e3d432a8d1550606d4cbbcaedb0d8a6f86ca774",
+      "git_blob": "88f0953e11ee0a7332c630177f5aeaf9b27a976a"
+    },
+    {
+      "path": "hia/ndu_bridge_selfhost_custody.py",
+      "bytes": 13839,
+      "sha256": "8fc4a2d212039a02dda32683b20382fd4bb519e924f631af7a96a00a2b63fd15",
+      "git_blob": "1dd918c8f39585a8003c128f00e685658831f671"
+    },
+    {
+      "path": "hia/tests/test_ndu_bridge_selfhost_custody.py",
+      "bytes": 15238,
+      "sha256": "54fd157e1c43cb934a0f30ca76cfbf6bd778e10d145983088e1a6e0fdde187f6",
+      "git_blob": "9fcf550462d2013843681a613f2d0ab67034dad0"
+    }
+  ],
+  "test_freeze_tree": "1456dd1ffd8f018818c717ddb329638d39166e5b",
+  "metadata_tests": {
+    "external_exit": 0,
+    "session_id": 46065,
+    "count": 18,
+    "pass": true,
+    "wall_prefix_s": 0.7409701690048678,
+    "process_cpu_prefix_s": 0.90047466,
+    "source_identity_before_after_same": true,
+    "denied_external_attempts": [],
+    "compiler": 0,
+    "native": 0,
+    "SDK": 0,
+    "H_process": 0,
+    "science": 0,
+    "scope": "Original12 methods plus6 allocator-scope regressions; synthetic metadata only."
+  },
+  "actual_CI_pass": false,
+  "remote_refs_mutated": false,
+  "findings": [
+    {
+      "kind": "text-conflict",
+      "path": "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+      "r39_pending_merge_file_exit": 2,
+      "conflict_regions": 2,
+      "resolution": "Keep exact fixed-main body; replace one old href only.",
+      "main_blob": "43126f2d251b48860a2e014a368fe1b17c17ed36",
+      "main_sha256": "634256ae47ecf2aa8ca664d7bc27515c5eaf5fe8593a693e4693003b9492cc1d",
+      "resolved_blob": "901fb3e1d0af1224eafcec1684faa5b7ee7b64e5",
+      "exact_single_href_change": true
+    },
+    {
+      "kind": "semantic-integration",
+      "path": "hia/ndu_bridge_selfhost_custody.py",
+      "cause": "Main supports frame and forecast owned modules; the earlier custody helper recognized frame only.",
+      "resolution": "Explicit two-module allowlist; check each locked and saved borrowed ABI, profile and canonical owned receipt; reject allocator profile on all other modules.",
+      "original_a507_review_remains_scoped_to_original_tree": true
+    },
+    {
+      "kind": "documentation",
+      "path": "research/cell_system_review_20261231/CELL_RSI_SOURCE_AUDIT_ZH.md",
+      "resolution": "Replace obsolete three-link count with wording describing current links; preserve historical audit identity."
+    },
+    {
+      "kind": "clean-overlap",
+      "path": "hia/cargo_owned_object.rs",
+      "merge_file_exit": 0,
+      "resolution": "Automatic text merge retains head's three formatting changes and main's explicit frame/forecast assertion."
+    }
+  ],
+  "merge_only_codespell_source": {
+    "path": "research/cell_system_review_20261231/temporal_secant_hia_q61_r1/proof/check_finite_edit.py",
+    "main_blob": "d89a3353c6fba4d5eb281cfb5e1aab916a73a1e3",
+    "bytes": 5399,
+    "sha256": "8b32aa79202f2ff8e7f4edb19be7afb64fbab460df2f06d91bee2d63d8025373",
+    "matches_Root_review_entry_exactly": true,
+    "action": "Retain the reviewed entry and bring in the exact source through the normal main merge."
+  },
+  "unchanged_integration_scope": {
+    "scanner_and_tests_main_equal_merge_base": true,
+    "workflow_main_equal_merge_base": true,
+    "new_custody_and_test_absent_from_main": true,
+    "framework_document_main_equal_merge_base": true,
+    "retired_roadmap_main_equal_merge_base": true,
+    "roadmap_deletion_expected_blob": "e093d66d3f93c4b463dbcaa075f3e8022b1f4f71",
+    "all_unrelated_main_paths_to_be_preserved": true,
+    "original_77_220_16_review_ledger_unchanged": true
+  },
+  "required_root_gates": [
+    "Construct the normal merge with fixed head/main ancestry; do not replace the whole repository by this four-file overlay.",
+    "Apply the retained R39 patches plus these four resolved files; retain the clean Rust merge and exact roadmap deletion.",
+    "Re-run current complete Codespell, documentation, format and NDU qualification gates on the actual merged tree.",
+    "If main advances in a reviewed path, recheck the affected delta; the new tests do not establish whole-repository or native execution success."
+  ],
+  "limitations": [
+    "No whole-repository Git merge was executed by this reviewer.",
+    "No full latest-main text-reference scan was performed by this reviewer.",
+    "Metadata tests use synthetic inputs and mocked Git; they are not compiler, native, SDK, H, scientific, production or actual CI qualification.",
+    "Wall and process CPU prefixes have different time origins and are not added."
+  ]
+}

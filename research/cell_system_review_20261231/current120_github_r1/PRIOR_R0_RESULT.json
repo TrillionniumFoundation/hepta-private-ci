@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.current120.github-r0-failure-readback.v1",
+  "status": "failed",
+  "original_archive": {
+    "bytes": 8352838,
+    "sha256": "b4e0db72211bbb86560dc20f728dbc68f8e6bfa67df0c0116f455e1dbf7e9615",
+    "members": 43,
+    "zip_crc_check": "passed"
+  },
+  "fixed_source_commit": "da321d218b4bb5444322873aa05080b9a8cb50c5",
+  "source_capsule_sha256": "b1864a256d3bbf390c23c4ff63e9a24b9290c88b7b2377d0ef4cece12866bf88",
+  "outer_returncode": 1,
+  "unit": {
+    "Result": "exit-code",
+    "ExecMainStatus": "1",
+    "ActiveState": "failed",
+    "SubState": "failed"
+  },
+  "cgroup_closed": true,
+  "cgroup_observed_empty": true,
+  "completed_gate_commands": [
+    {
+      "label": "rustc_version",
+      "returncode": 0,
+      "reaped": true
+    },
+    {
+      "label": "cargo_version",
+      "returncode": 0,
+      "reaped": true
+    }
+  ],
+  "failed_command": {
+    "label": "just_version",
+    "returncode": null,
+    "child": null,
+    "error": "FileNotFoundError ENOENT",
+    "executed": false
+  },
+  "HIA_builds": 0,
+  "Cargo_builds": 0,
+  "Rust_tests": 0,
+  "just_available_in_gate": false,
+  "actual_installation": "Pinned action fallback installed just and cargo-nextest under isolated CARGO_HOME/bin, absent from recorded PATH.",
+  "new_R1_qualification_claim": false
+}

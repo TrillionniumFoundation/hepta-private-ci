@@ -1,0 +1,73 @@
+{
+  "schema": "fee-act.actions-retained-probe-rejection.r1",
+  "source_commit": "a0dfd107ccdd9e5ce439e41afd1d2a0ba27e6ef5",
+  "workflow_revision": "R1",
+  "workflow_attempt": 1,
+  "run_status": "completed",
+  "run_conclusion": "failure",
+  "job_conclusion": "failure",
+  "preparation_step": "failure",
+  "native_step": "skipped",
+  "original_probe": {
+    "exit_code": 1,
+    "pidfd_bound": true,
+    "reaped": true,
+    "elapsed_seconds": 3.437230061000008,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1341,
+      "sha256": "77deb2ff0e6d7c230e3811f080bb05489de068dd05353e913bfc7bb03fb1a54e"
+    }
+  },
+  "location": {
+    "function": "stdlib_inventory",
+    "file": "config-3.12-x86_64-linux-gnu/libpython3.12.a",
+    "preceding_regular_file_check_passed": true,
+    "old_per_file_byte_guard": 33554432,
+    "actual_original_file_byte_size": null,
+    "actual_size_not_captured": true
+  },
+  "scope": {
+    "official_modules_imported_by_probe": true,
+    "official_qualification_functions": 0,
+    "native_calls": 0,
+    "VM_calls": 0,
+    "new_samples": 0,
+    "new_fit": 0,
+    "owner_adoptions": 0
+  },
+  "frozen_environment_created": false,
+  "probe_closed_created": false,
+  "custody": {
+    "original_artifact": {
+      "bytes": 3021424,
+      "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
+    },
+    "zip_members": 75,
+    "hashed_payloads": 72,
+    "all_CRC_and_SHA_verified": true,
+    "complete_private_original_saved_to_Library": true
+  },
+  "followup": {
+    "initial_streaming_revision": "ccaf4c1b54be3a3f7438f2cfd6a021ad89d330e1",
+    "initial_file_regression_cases": 14,
+    "initial_regression_exit": 0,
+    "initial_full_frozen_audit_coverage": false,
+    "subsequent_review_finding": "audit_environment retained the old 32 MiB file_pin loop; the complete repair changes both inventory and frozen-catalog audit.",
+    "new_actions_run_dispatched": false
+  },
+  "stderr_redaction": {
+    "original_preserved_private": true,
+    "substitutions": [
+      "ephemeral source root -> <frozen>/",
+      "hosted stdlib root -> <stdlib>/"
+    ],
+    "sanitized_pin": {
+      "bytes": 887,
+      "sha256": "bc0b6577c242d90abde933c780628d229bec0888b0073f16ca42aa7d456c84b0"
+    }
+  }
+}

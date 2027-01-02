@@ -42,10 +42,11 @@ def native_links(text, platforms):
         r'((?<![\w:#])(?:::)?(?:(?:r#)?[^\W\d]\w*\s*::\s*)*link_owned_native'
         r'|\blink_native(?:_fd)?)'
         r'\s*\(\s*"([a-z0-9_]+)"\s*\)', text)
+    owned = {"gaussian_pairwise_frame": "gaussian_owned::link_owned_native",
+             "gaussian_pairwise_forecast": "gaussian_forecast_owned::link_owned_native"}
     for function, name in pairs:
-        if function.endswith("link_owned_native") or name == "gaussian_pairwise_frame":
-            require(function == "gaussian_owned::link_owned_native"
-                    and name == "gaussian_pairwise_frame" and name not in platforms,
+        if function.endswith("link_owned_native") or name in owned:
+            require(function == owned.get(name) and name not in platforms,
                     "only the explicit Gaussian owned link is admitted")
         else:
             require((function == "link_native_fd") == (name in platforms),

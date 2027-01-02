@@ -1,0 +1,9 @@
+{
+  "id": "continuous_residual_v3_new_helpers_finite_checks",
+  "scope": "Targeted functional checks of newly introduced exact restriction, stage/linear extrema, outward rounding and erfc envelopes. No HCSN PDE solve, no input-policy rerun; finite checks do not replace the analytic proof.",
+  "precision_mpmath": 100,
+  "cpu_limit_seconds": 15,
+  "frozen_auxiliary_formulas": "Four degree-three rational polynomials; three rational subrectangles; nine local evaluation points; value and both physical first derivatives. Four 2x4 internal-join panels. Six exact stage/node extrema cases and four rejected rectangles. Eleven erfc arguments, eight first-hit reflection upper comparisons; outward rounding examples.",
+  "error_rule": "Record every check failure and exception; no changed tolerances or omitted positive probabilities.",
+  "planned_checks": 398
+}

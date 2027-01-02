@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.net-return-independent-readback.public-source-index.r1",
+  "scope": "Read original saved evidence; one new reader, zero new native/compiler/model/owner calls.",
+  "files": {
+    "INDEPENDENT_READBACK_REVIEW_R1_ZH.md": {
+      "bytes": 9449,
+      "sha256": "7056511da6ef875552411792f22e6844ef971c8b6d012470528e3af7e926f735",
+      "git_blob": "1572723d603a12cb80691e88034b75f5e24ca6d7",
+      "full_readback_equal": true
+    },
+    "INDEPENDENT_READBACK_RESULT_R1.json": {
+      "bytes": 7674,
+      "sha256": "a5389519faff3a1fe3ec5691e536cee836fe97a9b17f98bec1810a5c5b0cf416",
+      "git_blob": "7407d2ab2b2dd32d99359ec294f33e3d84287f49",
+      "full_readback_equal": true
+    },
+    "R0_TO_R1_CUSTODY.patch": {
+      "bytes": 4517,
+      "sha256": "4f0b1d7550b6aea94f6613b42abbaacb6ec018397965f0f675ae5614e060d67b",
+      "git_blob": "1b91079195ebfd7d696ab2bb2692823ada319efd",
+      "full_readback_equal": true
+    },
+    "review_saved_net_return_r1.py": {
+      "bytes": 43430,
+      "sha256": "1b485ff0fdcfc5f9e08a7bddb0724bce7cb74668feaa1d432ae42e8afcdbc732",
+      "git_blob": "d262f8fbf1baf3d8b193b445709c46ba8947178e",
+      "full_readback_equal": true
+    },
+    "READER_PROTOCOL_R1.json": {
+      "bytes": 9249,
+      "sha256": "3954a7a606c67ae2dbd010c7d71588c5d2af55fb8d666723e51aa1eee7c47462",
+      "git_blob": "4ac1922fd896ee5c1cfbc6d9e41e4ddc98bf175d",
+      "full_readback_equal": true
+    }
+  },
+  "input_pins": {
+    "archive": {
+      "bytes": 361461,
+      "sha256": "3ed5428df105ff42efc7a830bff8da0a65e62ebbc26bf7d2905c90461e5b4770"
+    },
+    "control": {
+      "bytes": 489967,
+      "sha256": "1f7f52ae70c2bc37c0231937716397073cd5bd788fecc2d68b70982b6696529d"
+    },
+    "reference": {
+      "bytes": 920726,
+      "sha256": "0c67a16b745adcc5eea94c2784626a44683af6260e7e61208bb94359b126c241"
+    }
+  },
+  "original_calls_reviewed": {
+    "native": 4095,
+    "success": 4052,
+    "core_refusal": 31,
+    "abi_refusal": 12,
+    "idempotence": 2025,
+    "adjacency": 2
+  },
+  "reader_outcome": {
+    "outer_exit_code": 0,
+    "result_present": true,
+    "closed_present": true,
+    "failure_absent": true,
+    "all_returned_output_bytes_equal": true,
+    "reader_executions": 1,
+    "original_r0_reader_executions": 0,
+    "new_native_calls": 0
+  },
+  "private_custody": {
+    "library_saved": true,
+    "version": 0,
+    "bytes": 583854,
+    "sha256": "e1f86a27e699da0e4543cf169ffa278c22075a0eb872c6514337e18c94898095",
+    "members": 21,
+    "all_crc_and_member_bytes_verified": true,
+    "private_paths_and_run_control_not_published": true
+  }
+}

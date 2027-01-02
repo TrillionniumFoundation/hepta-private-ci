@@ -1,0 +1,82 @@
+name: HCSN causal belief and local memory qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hcsn-causal-belief.yml'
+      - 'tools/hcsn/causal_belief_readout_20270101/SOURCE_BINDING.json'
+permissions:
+  contents: read
+concurrency:
+  group: hcsn-causal-belief-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/causal_belief_readout_20270101
+            tools/hcsn/quadratic_readout_fp32_20270101
+            tools/hcsn/terminal_projected_readout_20270101
+            tools/hcsn/qualification_io_20270101
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check the frozen candidate and original publisher
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          expected = {
+              "tools/hcsn/causal_belief_readout_20270101/SOURCE_BINDING.json": "cbe8d193c88d1b97a1b2072709034e4206092dfe",
+              "tools/hcsn/qualification_io_20270101/publish_run_blobs.py": "2e15ca9724e8ae48ab05818de72debd0641fdef4",
+          }
+          for name, sha in expected.items():
+              raw = Path(name).read_bytes()
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              if actual != sha:
+                  raise ValueError("frozen CI input differs: " + name)
+          PY
+      - name: Install the original pinned numerical dependencies
+        run: python -m pip install -r tools/hcsn/causal_belief_readout_20270101/requirements.txt
+      - name: Execute the frozen old and isolated new panels
+        working-directory: tools/hcsn/causal_belief_readout_20270101
+        run: |
+          timeout --signal=TERM --kill-after=15s 600s python - <<'PY'
+          import os, resource, runpy, sys
+          resource.setrlimit(resource.RLIMIT_CPU, (550, 560))
+          resource.setrlimit(resource.RLIMIT_FSIZE, (4 * 1024**2, 4 * 1024**2))
+          resource.setrlimit(resource.RLIMIT_AS, (16 * 1024**3, 16 * 1024**3))
+          sys.path.insert(0, os.getcwd())
+          sys.argv = ["run_bounded.py", "--output",
+                      os.path.join(os.environ["RUNNER_TEMP"], "causal-belief-originals"),
+                      "--artifacts", os.path.join(os.environ["RUNNER_TEMP"], "causal-belief-export")]
+          runpy.run_path("run_bounded.py", run_name="__main__")
+          PY
+      - name: Preserve lossless exported originals without moving refs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$RUNNER_TEMP/causal-belief-export"
+      - name: Retain all originals including scientific failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hcsn-causal-belief-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/causal-belief-export
+          if-no-files-found: error
+          retention-days: 30

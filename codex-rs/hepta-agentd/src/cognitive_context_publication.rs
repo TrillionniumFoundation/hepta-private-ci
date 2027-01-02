@@ -283,6 +283,10 @@ impl Default for ContextPlanningHostV1 {
 
 #[cfg(test)]
 impl ContextPlanningHostV1 {
+    pub(crate) fn advance_manual_clock_for_test(&self, duration: Duration) {
+        self.clock.advance(duration);
+    }
+
     pub(crate) fn with_manual_clock_for_test() -> Self {
         let started = Instant::now();
         Self {

@@ -1,74 +1,53 @@
 # HCSN blocker 统一台账
 
-当前机器记录为 [BLOCKER_REGISTRY_20270101.json](BLOCKER_REGISTRY_20270101.json)，能力导航为 [README_ZH.md](README_ZH.md)。本次入口整理固定读取 main `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`，保留原 **28** 个有限闭合工作包和 **12** 个 blocker 的历史身份，另记V5原件审阅、固定反馈资格、并发HIA接受谓词三个有限范围。目录清点、理论、有限数值、原生执行、真实采用分别记账。
+[机器台账](BLOCKER_REGISTRY_20270101.json)保存精确来源、计数和历史对象；[README](README_ZH.md)提供能力导航。本次三入口原文固定在 `9f5d88ae415e5b076537344ec6fe65048e33bfe5`。原 **31 个有限闭合工作包**逐字保留，新增 **4 个有限子范围**；原 12 个 blocker 的身份不变。科学检查、原生调用、实际任务和采用不能相互抵消。
 
-该时点 `tools/hcsn` 顶层为 **207 个目录、6 个文件**。旧 185／199／201 目录表、273 个命名分支和各次跨仓快照仍绑定其原时点。本次核心审阅没有声称重新逐证明审完所有仓库、所有源码或所有非默认分支。
+## 本轮有限闭合与失败
 
-## 当前执行增量
-
-[固定预算反馈](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/README_ZH.md)已经实现并取得本地/Colab有限资格：每后端2129检查，335候选入口含320成功、15预期拒绝，6次起点拟合含3成功、3预期拒绝。最多4个cell、4096个完整联合计数状态，首轮实际最大网格81。源码5b068d19、资格710693ab；原云产物完整回收，自有资源释放已确认。
-
-执行保留根绝对终点、实际存储的固定dual、历史计数和跨cell费用；起点求解与后续执行分开，条件风险可超过起点上限。输出惩罚价值V、原费用J、风险q、导数、动作和Z。
-
-[完整物理核](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/full_state_kernel_20270101/README_ZH.md)的Colab科学结果为44,273检查、14,735候选调用全部成功，覆盖固定三面板的多事件、年龄/reset原子与原目标组合。源码归档b892c654、已回收结果64bea0bc。15件云产物中11件核验取回：9件公开科学产物、2件私有attestation，stdout/stderr另计；三份云源副本及主npz未取回。原runtime核查NOT_FOUND，本任务无release回执；本地历史原件缺口也按结果目录保留。
-
-[动作约束补件](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/ACTUATOR_CONSTRAINT_EXTENSION_ZH.md)已发布a609fb85，给出受限投影、Cole–Hopf剩余项与沿实际策略律的费用差。它是数学增量，未新增设备或科学运行。
-
-## 当前 blocker
-
-| ID | 状态与已闭合范围 | 剩余差距与完成条件 |
+| 工作包 | 实际结果 | 尚未关闭 |
 | --- | --- | --- |
-| B1 多观察通道 | 有界整数赔率策略、H/M 和费用区域已分别取得有限资格 | 接真实观察律、费用与截止合同及原 owner；在同信息、同任务、同物理成本下检验强基线和保持 |
-| B2 完整状态分布 | 原时钟、释放与精确余时资格保留；固定反馈已过，三面板完整物理核科学通过 | 完整核原件回收与资源终态、参数切换、未覆盖参数和层数的误差；每个消费者依赖独立验收 |
-| B3 有限观察 owner | 原控制与持久状态合同存在 | operation／attempt／decoder／head／state 与费用、pending、绝对截止时刻同链；验证收费失败、UNKNOWN、丢 ACK、重开和不补额度 rebase |
-| B4 原生计数消费 | 固定 24 案 VM/native 完整帧和原 HIA 代码 owner 生命周期已过 | 实际 PRED／Agentd owner 消费 Beta 积分与归一化后验，核待定、撤销、费用和恢复 |
-| B5 PRED 任务与保持 | 连续先验长结构流面板已完成 | 原任务确认集、保持及采用门仍未过；冻结候选与未暴露确认集，保留联合相关性、真实成本和原采用条件 |
-| B6 原生组合门 | 冻结 57 源、五库已实际执行：797 测试中 779 通过、18 失败 | 独立修复原 18 失败；完整五库、54 必需项、两个原 capture 目标及 fix/fmt 均需验收。V5 的 hepta-neuron 559 通过不能代替此门 |
-| B7 共同预算／时钟／NDU | 固定dual价值、风险、反馈及起点约束已取得有限资格；完整核科学增量见上节 | joint state/WAIT、真实共同费用、有符号J/V与NDU Q32合同、原owner/pending/receipt及采用 |
-| B8 profile 准入 | 新多通道 profile 三个冷进程已完整读取保存状态 | 其他 profile 的 wire、来源、实际外部观察、物理费用和 owner 恢复逐项验收 |
-| B9 历史云端副作用 | **UNKNOWN 保留**：旧 arbitrary-prior V3 allocate／执行／释放尚未核实 | 恢复原 provisioning journal 与归属绑定，回取同一任务原件并核资源释放；新申请成功不能关闭旧 UNKNOWN |
-| B10 R19 V4 云端 | **固定范围已闭合**：原 Colab 726 项、前后核源、原件回取及原自有资源释放已确认 | 全参数与真实任务分别仍归 B2、B11；与 B9 无资格转移 |
-| B11 实际应用与foundation | 原生/数学头各有范围；33消费者和55补件已逐项审阅 | 11维不可行/77维代数可行的真实消费者、精度和泛化；真实encoder、强基线、完整成本与回滚 |
-| B12 Phase／HIA owner | 四相 belief、Rust／journal、shadow clone、新进程和同滤波器 forecast 已有资格；保存 V5 的 5／559／14 门已独立复核 | 异 rate/emission 后验迁移、正式 daemon／artifact／clock／calibration 接纳、父 cutover 与实际设备任务；格式后或合并 main 另需资格 |
+| 有界单事件 upwind V3 | 独立 CI 163/163，103 次求解入口＝95 完成＋8 预期拒绝；实际 CPU 限额 (240,240)。原 V2 的 (240,245) 配置偏差及 162 项结果保留 | 一般连续域误差、多 cell/多命中、真实 owner、HIA、设备与采用 |
+| 中心中点与根 dual 灵敏度 | 本地与 CI 各 282/282；每运行 144 入口＝131 完成＋13 预期拒绝，含 2 次旧 upwind 基线。CI 53253391173；同粗网格 Newton 每族 6 次，二分 21/22 次 | 同协议重放不是新样本；有限网格同风险 J 改善不含完整外部成本，连续包络 V2 已完整计算，fixed dual=1.2 风险区间约 [.1671,.4751]，尚未通过 .35 门；同风险微小费用增益仍未验证 |
+| 77 维双字实际消费者 | 49,985 次原生产者调用；旧 639 条严格约束通过，637→643 且原正确终点零损失 | 全事件 RMSE 严重失败，原版未采用；双字核不是全模型 FP32、单字 checkpoint 或 HIA/设备资格 |
+| 终端查询投影的旧面板 | 新身份 `b044214f`、CI 53254910938 共 62,465 步，其中旧面板 49,985、新 192 面板 12,480。旧 637→643、零回退，other767 RMSE=.0006092221075543238，COLD/目标非终端均 0 | **同一运行的新 192 面板失败：150→148，static 索引 10/50 回退；总体 RMSE=.0003993189588266476 通过不抵消分类失败。此版本禁止 adopt** |
 
-B1–B12 不是一组可用一个总 pass 数抵消的测试。机器台账记录每项明确的 `closed_subscopes`、冻结源、原件和仍未闭合的范围。
+控制的源码、协议及原件见[有界控制规范入口](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/README_ZH.md)；读出分别见[原双字失败](../../tools/hcsn/quadratic_readout_fp32_20270101/RUN_ZH.md)和[后继终端结果](../../tools/hcsn/terminal_projected_readout_20270101/RUN_ZH.md)。4 个新增闭合项只对应表内明确子范围，不能把整个运行或父 blocker 标为通过。新 192 输入在首次评估前冻结，如今已暴露；后续修复必须另取隔离确认输入。96 个镜像 seed 对不能算 192 个独立随机样本。
 
-## Phase V5 与旧 B6 的身份区分
+固定 dual 下更低的风险可伴随更高原费用；小网格拟合余量不是连续物理风险保证。原单事件合同仍要求 active 初态、D>0、λ>0、0<T≤确定不应期。同样的动作、信息、费用和终点必须保留，不能通过改目标、时钟或价格制造收益。
 
-此前已只读复核的 `RAW_LOGS_JUNIT_BITS_OWNERS_V5.tar.gz`，大小 **1,083,210 字节**，SHA-256 为 `52cbaeda9164c1f038e487c7e7ff0551e8fdb51a1862a96c7ac30343c4a52db1`。原包当前未恢复，审阅记录和成员摘要保留。此前逐一解析三个后继门的 command result、JUnit 和原 stderr：
+## 当前 blocker 与退出条件
 
-| 原始门 | 实际通过 | stderr 的跳过数 | 重试 | 解释 |
-| --- | ---: | ---: | ---: | --- |
-| neuron-targeted | 5 | 555 | 0 | 筛选的定向测试；与完整包相交 |
-| neuron-full | 559 | 1 | 0 | 冻结的 hepta-neuron 包门 |
-| default-phase | 14 | 505 | 0 | 默认配置的 Phase 门 |
+| ID | 已有范围 | 剩余差距与完成条件 |
+| --- | --- | --- |
+| B1 多观察通道 | 有界整数赔率、H/M 与费用区域各有有限资格 | 接真实观察律、费用、绝对截止与原 owner；同信息、同任务、同物理成本比较强基线及保持 |
+| B2 完整状态分布 | 原时钟、释放、精确余时、固定反馈及三面板完整核科学结果保留 | 原件回收/资源终态、参数切换、未覆盖域及层数误差；每个消费者依赖独立验收 |
+| B3 有限观察 owner | 原控制与持久状态合同存在；有限 Workflow 后继不能替代真实观察接纳 | operation/attempt/decoder/head/state 与费用、pending、绝对 D 同链；收费失败、UNKNOWN、丢 ACK、重开和不补额度 rebase |
+| B4 原生计数消费 | 固定 24 案 VM/native 帧及原 HIA owner 生命周期已过 | 实际 PRED/Agentd 消费 Beta 积分和归一化后验，核待定、撤销、费用与恢复 |
+| B5 PRED 任务与保持 | 连续先验长结构流已完成 | 原任务确认/采用门仍未过；冻结候选与未暴露保持集，保留相关性、完整费用和原门 |
+| B6 原生组合门 | 原 57 源、五库实际 797 测试：779 通过、18 失败 | 独立修复原 18 失败；验收完整五库、54 必需项、两个 capture 目标与 fix/fmt，不以另一包门替代 |
+| B7 共同预算／时钟／NDU | 固定反馈及本轮有界单事件数值子问题已有有限资格 | 连续风险/原 J 包络、多 cell 联合状态与 WAIT、真实共同费用、有符号 J/V 与 NDU Q32、持久 owner/pending/receipt 和采用 |
+| B8 profile 准入 | 多通道 profile 的三个冷进程读取已通过 | 各 profile 独立核 wire、来源、外部观察、物理费用和 owner 恢复 |
+| B9 历史云副作用 | **UNKNOWN 原样保留**：旧 arbitrary-prior V3 allocate/执行/释放未核实 | 恢复原 journal 和资源归属，再核同一任务原件与终态；新请求不关闭旧 UNKNOWN |
+| B10 R19 V4 云端 | **固定范围闭合**：原 Colab 726 项、核源、回取和原自有资源释放已确认 | 全参数与真实任务仍属 B2/B11；不继承到 B9 |
+| B11 实际应用／foundation | 77 维实际消费者及终端投影旧面板已验；新 192 分类保持失败 | 原因果观察下的 belief/判别与 continuation 目标、真实 encoder 校准、强基线、全成本、回滚及新的隔离确认；禁止以旧集合增益抵消新失败 |
+| B12 Phase／HIA owner | 已知律、Rust/journal、shadow clone、新进程、同滤波器 forecast 及保存的 V5 5/559/14 门有各自资格 | 异 rate/emission 后验迁移、正式 daemon/artifact/clock/calibration、父 cutover 和真实设备任务；格式后源/main 不自动继承 |
 
-三个门退出码均为 0。跨门合计 578 个执行 testcase 含重复案例，不能说成 578 个独立任务；179 个数值 fixture 的重复执行也不增加独立样本。原 safe3 的 3 个通过与 recorder 失败封套保留在原记录中。
+连续包络 V2 的 374 单元、2,127 接口与原有理区间见[原结果](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/bounded_actuator_20270101/continuous_enclosure_20270102/RUN_ZH.md)。工作流计算成功与风险通过分别记录，0 次新 PDE solve。
 
-原执行是基线 `8ca96bf8775de687119378c6918307008a638b19` 加冻结修改，execution-freeze SHA-256 为 `ddc526298a0c62fda0783a8bb045717d7abec1c9894a0593b3a46d43dd935038`。本次复核没有执行模型或 Rust 测试，没有对格式后源或整合 main 重新授予资格。此原始压缩包的 Git 发布位置未在本次重新核验；机器台账保留此前原件审阅和成员摘要，明确当前原包未恢复。
+B7 当前 Cell/global NDU binder 仍为 advisory/DENY_ALL，身份 digest 不是终值 law 或费用评分；真实消费见[接口审计](../ndu_portfolio_continuation_20261229/cell_global_ndu_interface_20270101/AUDIT_ZH.md)。B11 的扰动控制通过不构成分类保持或通用能力保证。
 
-这项结果更新 B12 的有限 HIA-owner 范围。B6 原五库组合门仍保留 **779 通过／18 失败、必需项 40 通过／14 失败、capture 尚未启动**。两者的测试范围、源集合和执行身份不同。
+## 必须继续保留的历史边界
 
-## 并发HIA接受函数
+- **完整物理核**：原三面板为 44,273 检查、14,735 候选成功；云产物 **11/15** 已核回收（9 件公开科学产物＋2 件私有 attestation），stdout/stderr 两件另计。三份云源副本及主 npz 未取回；原 runtime 为 `FIXED_RUNTIME_NOT_FOUND`，本任务无 release 回执；本地历史 V1/V2 原件也未恢复。[原目录](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/full_state_kernel_20270101/README_ZH.md)保留每个身份，不能将 NOT_FOUND 解释为释放完成。
+- **Phase V5**：此前已解析原 JUnit/stderr，定向 5、完整 hepta-neuron 559、默认 Phase 14 通过；完整包另跳过 1，实际重试 0。跨门 578 个执行 testcase 含重叠，179 个 fixture 重放也不增加独立样本。1,083,210 字节原包目前未恢复，仅审阅与成员摘要保留；原 safe3 recorder 失败继续保留。见[恢复状态](audit_fbsde_20270101_ee51/PHASE_V5_RECOVERY_STATUS.json)及机器台账。
+- **旧 B6**：779/18 与必需项 40/14、capture 未启动属于原五库冻结门；V5 的 559 不关闭它。测试源、格式后发布源与合并 main 的身份分开。
+- **旧 UNKNOWN**：arbitrary-prior V3、PRED512 原终态/原件、entropy 云前置恢复超时及自动恢复暂停均原样保留。新 CI/新申请不填补这些历史事实。
+- **并发 HIA 接受谓词**：fa087980 的 295 条保存比较重放同一 workload，baseline/candidate 为同一 ELF，improvement=0、adopted=false、外部费用 unknown；本次未重取原 measurement/ELF。[限定审阅](audit_fbsde_20270101_ee51/CONCURRENT_HIA_INCREMENT_ZH.md)不关闭 B6/B7/B11/B12。
 
-[fa087980增量](audit_fbsde_20270101_ee51/CONCURRENT_HIA_INCREMENT_ZH.md)审5份文件和295条保存比较记录，四路重放共享同一workload。本次未重取原measurement/ELF或重放。函数仅判断调用方标志和128位无符号gain>cost；baseline/candidate为同一ELF、improvement=0、adopted=false、外部费用unknown。限定lowering结论不关闭B6/B7/B11/B12。
+## 覆盖与去重规则
 
-## 方法论与冗余整合
+[70 提交补审](audit_fbsde_20270101_ee51/continuation_20270101/delta_1ed086/AUDIT_DELTA_ZH.md)的固定 head、完整树差分及全文/选段/元数据范围见 README 和机器台账。LocalAttempt 后继 Rust 执行与有限 Workflow 已有进展，生产 owner/费用仍开放；ROG 语音、R5 包装不是运行结果，组合 store 所引机械 RESULT 在该 head 仍有证据位置缺口。之后的新 main 不继承审阅范围。
 
-规范入口按用途分工：
+原 41 仓索引、207 模块分层补审、57 研究线和旧 185/199/201/273 清点均由 README 链接至各自时点，不相加为“全仓全部证明通过”。不同协议/后端重放、12,000 条已有轨迹和旧检查不重复计为本轮新能力。
 
-| 入口 | 管理内容 |
-| --- | --- |
-| [README_ZH.md](README_ZH.md) | 能力目录、当前推进与 FBSDE 阅读顺序 |
-| [机器台账](BLOCKER_REGISTRY_20270101.json) | 冻结身份、实际结果、闭合子范围、失败与 UNKNOWN |
-| 本文件 | blocker 状态和具体完成条件 |
-| [FBSDE 重构审阅](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md) | 架构结论、结构条件、首达/reset 与部分观察边界 |
-| [FBSDE 方法更新](FBSDE_RECONSTRUCTION_UPDATE_20270101_ZH.md) | H/M、事件时序、物理时钟和同任务比较的后续论证 |
-| 各能力的规范结果目录 | 源码、协议、参考、原始执行、局限和精确身份 |
-
-重构审阅与方法更新相互补充，由 README 统一给出阅读顺序，保留全文证明与原作者/工作归属。可解 FBSDE 适用于已有明确信息、动作与费用合同的控制层；若同一问题已经达到最优值，更换表示本身不会提高最优值。可测改进来自近似误差、计算成本、可用信息和原实现的次优差距。
-
-不删除冻结源码、原始失败、独立参考或不同 wire/schema 以制造“合并”。不把已有 12,000 条轨迹、5 万余共享核检查或同数值面板的后端重放计为本轮新任务。历史长版台账可由[固定版本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/research/hcsn/BLOCKER_REGISTRY_20270101_ZH.md)追溯。
-
-当前 `all_project_blockers_closed`、`all_proofs_semantically_audited`、`twenty_hours_completed_claimed` 均为 `false`。
-
+人读入口只保留当前决定、差距与规范链接；机器台账保留全部历史对象和精确证据。证明、冻结源、原始失败、独立参考、wire/schema 与作者归属不删除。全 HCSN FBSDE 替代和真实采用仍需各自资格；当前 `all_project_blockers_closed`、`all_proofs_semantically_audited`、`twenty_hours_completed_claimed` 均为 `false`。

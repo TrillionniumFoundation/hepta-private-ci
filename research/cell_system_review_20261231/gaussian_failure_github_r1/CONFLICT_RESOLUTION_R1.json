@@ -1,0 +1,101 @@
+[
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "conflicts": 1,
+    "before_sha256": "e8bb32d951458a312597df452a51a656696424eeff5b77c03ee14184fa5ac393",
+    "after_sha256": "13e1cbf4af418888b2b00a7faadbc4135abab76ff53bad88526ef643ca4abaa9",
+    "resolution": "Preserve qualified import/module placement and formatting; add only the already-authored failure branch/types/operation conflict predicates.",
+    "blocks": [
+      {
+        "qualified": "",
+        "original": "#[path = \"cell_journal_gaussian.rs\"]\nmod gaussian;\n#[path = \"cell_gaussian_worker_port.rs\"]\nmod gaussian_worker;\n",
+        "failure": "#[path = \"cell_journal_gaussian.rs\"]\nmod gaussian;\n#[path = \"cell_journal_gaussian_failure.rs\"]\nmod gaussian_failure;\n#[path = \"cell_gaussian_worker_port.rs\"]\nmod gaussian_worker;\n",
+        "resolved": ""
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+    "conflicts": 1,
+    "before_sha256": "302d4957c197bb0ae4c974be99f1f7dc0bea0651bc471934529cdd4e82de9ff9",
+    "after_sha256": "92c2b717652f84aba4176b5b02aad91e984b44d1f3e908e933a40746e18106df",
+    "resolution": "Preserve qualified import/module placement and formatting; add only the already-authored failure branch/types/operation conflict predicates.",
+    "blocks": [
+      {
+        "qualified": "    if matches!(\n        bytes.first(),\n        Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)\n    ) {\n",
+        "original": "    if matches!(bytes.first(), Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)) {\n",
+        "failure": "    if bytes.first() == Some(&gaussian_failure::FAILURE_TAG) {\n        return gaussian_failure::apply(bytes, specs, owner);\n    }\n    if matches!(bytes.first(), Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)) {\n",
+        "resolved": "    if bytes.first() == Some(&gaussian_failure::FAILURE_TAG) {\n        return gaussian_failure::apply(bytes, specs, owner);\n    }\n    if matches!(\n        bytes.first(),\n        Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)\n    ) {\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+    "conflicts": 3,
+    "before_sha256": "084a1a61e555eb0bb2815ca1e09351b6112c388b0301ac25200ddf559f2b5695",
+    "after_sha256": "d0e48ccf1fe41ab9eed1cbebe81f9bfeb6da86ee2e28ab56b85b8670a4324df4",
+    "resolution": "Preserve qualified import/module placement and formatting; add only the already-authored failure branch/types/operation conflict predicates.",
+    "blocks": [
+      {
+        "qualified": "        if partition\n            .gaussian_receipts\n            .iter()\n            .any(|r| r.operation_id == admission.operation_id)\n        {\n",
+        "original": "        if partition.gaussian_receipts.iter().any(|r| r.operation_id == admission.operation_id) {\n",
+        "failure": "        if partition.gaussian_receipts.iter().any(|r| r.operation_id == admission.operation_id)\n            || partition.gaussian_failures.iter().any(|r| r.operation_id == admission.operation_id)\n        {\n",
+        "resolved": "        if partition\n            .gaussian_receipts\n            .iter()\n            .any(|r| r.operation_id == admission.operation_id)\n            || partition\n                .gaussian_failures\n                .iter()\n                .any(|r| r.operation_id == admission.operation_id)\n        {\n"
+      },
+      {
+        "qualified": "            None if partition\n                .gaussian_receipts\n                .iter()\n                .any(|r| &r.operation_id == operation_id) =>\n            {\n",
+        "original": "            None if partition.gaussian_receipts.iter().any(|r| &r.operation_id == operation_id) => {\n",
+        "failure": "            None if partition.gaussian_receipts.iter().any(|r| &r.operation_id == operation_id)\n                || partition.gaussian_failures.iter().any(|r| &r.operation_id == operation_id) => {\n",
+        "resolved": "            None if partition\n                .gaussian_receipts\n                .iter()\n                .any(|r| &r.operation_id == operation_id)\n                || partition\n                    .gaussian_failures\n                    .iter()\n                    .any(|r| &r.operation_id == operation_id) =>\n            {\n"
+      },
+      {
+        "qualified": "            None if partition\n                .gaussian_receipts\n                .iter()\n                .any(|r| &r.operation_id == operation_id) =>\n            {\n",
+        "original": "            None if partition.gaussian_receipts.iter().any(|r| &r.operation_id == operation_id) => {\n",
+        "failure": "            None if partition.gaussian_receipts.iter().any(|r| &r.operation_id == operation_id)\n                || partition.gaussian_failures.iter().any(|r| &r.operation_id == operation_id) => {\n",
+        "resolved": "            None if partition\n                .gaussian_receipts\n                .iter()\n                .any(|r| &r.operation_id == operation_id)\n                || partition\n                    .gaussian_failures\n                    .iter()\n                    .any(|r| &r.operation_id == operation_id) =>\n            {\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_owner_gaussian.rs",
+    "conflicts": 2,
+    "before_sha256": "2a76572c3d9b69b48acf5748a73cc4ff9b6bdcafe9f335b3457fab2150efdf2b",
+    "after_sha256": "17c2218452d85a6da4b4f71d62a5f738dec27b05d8bf203ecabe22ada567afa2",
+    "resolution": "Preserve qualified import/module placement and formatting; add only the already-authored failure branch/types/operation conflict predicates.",
+    "blocks": [
+      {
+        "qualified": "        match p\n            .gaussian_receipts\n            .iter()\n            .find(|r| &r.operation_id == operation)\n        {\n",
+        "original": "        match p.gaussian_receipts.iter().find(|r| &r.operation_id == operation) {\n",
+        "failure": "        if p.gaussian_failures.iter().any(|r| {\n            &r.operation_id == operation && r.semantic_digest != semantic\n        }) {\n            return Err(CellExecutionError::OperationConflict);\n        }\n        match p.gaussian_receipts.iter().find(|r| &r.operation_id == operation) {\n",
+        "resolved": "        if p.gaussian_failures.iter().any(|r| {\n            &r.operation_id == operation && r.semantic_digest != semantic\n        }) {\n            return Err(CellExecutionError::OperationConflict);\n        }\n        match p\n            .gaussian_receipts\n            .iter()\n            .find(|r| &r.operation_id == operation)\n        {\n"
+      },
+      {
+        "qualified": "        if self\n            .gaussian_receipt(&input.scope, &input.operation_id, semantic_digest)?\n            .is_some()\n        {\n",
+        "original": "        if self.gaussian_receipt(&input.scope, &input.operation_id, semantic_digest)?.is_some() {\n",
+        "failure": "        if self.gaussian_receipt(&input.scope, &input.operation_id, semantic_digest)?.is_some()\n            || self.gaussian_failure_receipt(&input.scope, &input.operation_id, semantic_digest)?.is_some()\n        {\n",
+        "resolved": "        if self\n            .gaussian_receipt(&input.scope, &input.operation_id, semantic_digest)?\n            .is_some()\n            || self\n                .gaussian_failure_receipt(&input.scope, &input.operation_id, semantic_digest)?\n                .is_some()\n        {\n"
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/lib.rs",
+    "conflicts": 2,
+    "before_sha256": "180e3391ed74e7994c50a058eada18d4b3d30df4dfee21ae33d1b5ff183194f5",
+    "after_sha256": "7f12bda953163fa36c0e704f78a507ec185b0eb76abaa77d81c8dca615db998e",
+    "resolution": "Preserve qualified import/module placement and formatting; add only the already-authored failure branch/types/operation conflict predicates.",
+    "blocks": [
+      {
+        "qualified": "",
+        "original": "mod cell_gaussian_checkpoint;\nmod cell_gaussian_kernel;\nmod cell_gaussian_journal_types;\n",
+        "failure": "mod cell_gaussian_checkpoint;\nmod cell_gaussian_kernel;\nmod cell_gaussian_journal_types;\nmod cell_gaussian_failure_types;\n",
+        "resolved": ""
+      },
+      {
+        "qualified": "",
+        "original": "pub use cell_gaussian_checkpoint::CellGaussianCheckpointV1;\npub use cell_gaussian_checkpoint::CellGaussianTransitionV1;\npub use cell_gaussian_kernel::CellGaussianKernelV1;\npub use cell_gaussian_journal_types::CellGaussianAdmissionV1;\npub use cell_gaussian_journal_types::CellGaussianInputV1;\npub use cell_gaussian_journal_types::CellGaussianDispatchV1;\npub use cell_gaussian_journal_types::CellGaussianDispositionV1;\npub use cell_gaussian_journal_types::CellGaussianReceiptV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;\npub use cell_journal::CellGaussianHostClockV1;\npub use cell_journal::CellGaussianSettlementV1;\npub use cell_journal::CellGaussianWorkerPortV1;\npub use cell_journal::CellGaussianWorkerReadbackV1;\n",
+        "failure": "pub use cell_gaussian_checkpoint::CellGaussianCheckpointV1;\npub use cell_gaussian_checkpoint::CellGaussianTransitionV1;\npub use cell_gaussian_kernel::CellGaussianKernelV1;\npub use cell_gaussian_journal_types::CellGaussianAdmissionV1;\npub use cell_gaussian_journal_types::CellGaussianInputV1;\npub use cell_gaussian_journal_types::CellGaussianDispatchV1;\npub use cell_gaussian_journal_types::CellGaussianDispositionV1;\npub use cell_gaussian_journal_types::CellGaussianReceiptV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;\npub use cell_gaussian_failure_types::CellGaussianChildTerminationV1;\npub use cell_gaussian_failure_types::CellGaussianFailureReasonV1;\npub use cell_gaussian_failure_types::CellGaussianFailureReceiptV1;\npub use cell_gaussian_failure_types::CellGaussianWorkerFailureReadbackV1;\npub use cell_journal::CellGaussianHostClockV1;\npub use cell_journal::CellGaussianSettlementV1;\npub use cell_journal::CellGaussianFailureSettlementV1;\npub use cell_journal::CellGaussianTerminalSettlementV1;\npub use cell_journal::CellGaussianWorkerPortV1;\npub use cell_journal::CellGaussianWorkerReadbackV1;\n",
+        "resolved": ""
+      }
+    ]
+  }
+]

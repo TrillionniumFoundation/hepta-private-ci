@@ -1,0 +1,103 @@
+{
+  "exact_pairwise_interval_arithmetic_verified": true,
+  "final_jvp_error_upper": {
+    "denominator": "125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "numerator": "2241659189442440539278318208026100362178505379581710507630368355370906214926509"
+  },
+  "final_jvp_interval": {
+    "lower": "0.0347799322679919793060358970833419028143239911528360923255219334112656393245717039078348680024396",
+    "upper": "0.0347799322679920140975537816967447812202948059019181318030430366536840610429468429672497194120720"
+  },
+  "final_value_error_upper": {
+    "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "numerator": "224841341612461472280610163387255324184429912606779878674412957479958378232346331"
+  },
+  "final_value_interval": {
+    "lower": "-0.342622145099972466607636768146401621687967952685011684429912606779878674412957479958378232346331",
+    "upper": "-0.342622145099972016924953543223457060467641178174363315570087393220121325587042520041621767653669"
+  },
+  "linked_child_interval_objects_verified": true,
+  "new_interval_transcendental_evaluations": 0,
+  "new_inverse_solves": 0,
+  "new_model_calls": 0,
+  "node_gates": [
+    {
+      "jvp_error_upper": 5.835598419597171e-18,
+      "stage": 2,
+      "state": 0,
+      "value_error_upper": 1.5598560312556714e-16
+    },
+    {
+      "jvp_error_upper": 2.7509118082027683e-18,
+      "stage": 2,
+      "state": 1,
+      "value_error_upper": 4.519142109355671e-17
+    },
+    {
+      "jvp_error_upper": 8.785305996730457e-18,
+      "stage": 1,
+      "state": 0,
+      "value_error_upper": 1.890608645573834e-16
+    },
+    {
+      "jvp_error_upper": 5.124173331269544e-18,
+      "stage": 1,
+      "state": 1,
+      "value_error_upper": 5.005882578796053e-17
+    },
+    {
+      "jvp_error_upper": 1.7933273515539524e-17,
+      "stage": 0,
+      "state": 0,
+      "value_error_upper": 2.248413416124615e-16
+    },
+    {
+      "jvp_error_upper": 1.2666062817892617e-17,
+      "stage": 0,
+      "state": 1,
+      "value_error_upper": 6.888614830018627e-17
+    }
+  ],
+  "passed": true,
+  "readback_scope": "record identities, linkage, exact rational enclosure algebra and gates; reviewed source supplies transcendental containment",
+  "result_identity": {
+    "bytes": 129365,
+    "sha256": "72c117c800d1f5bd298f0de03f51ca8665eae98c8c44a72bbb0b5e627433d67c"
+  },
+  "schema": "hepta.fixed-policy-chain-interval.independent-readback.v1",
+  "source_freeze_sha256": "62ddb7402d116187cde92337af206cb7d0dd120bf45b39b86fc86a0ff5f63d50",
+  "wide_rejection": {
+    "jvp_guard_called": false,
+    "value_error_upper": 0.4
+  },
+  "work": {
+    "accepted_node_enclosures": 7,
+    "child_interval_checks": 36,
+    "exp_endpoint_evaluations": 30,
+    "exp_tail_enclosures": 0,
+    "guard_h_evaluations": 8,
+    "guard_jvp_evaluations": 7,
+    "interrupted_node_enclosures": 0,
+    "law_admission_rejections": 0,
+    "law_attempts": 10,
+    "law_completed": 10,
+    "law_interruptions": 0,
+    "law_numeric_failures": 0,
+    "law_seconds": 0.004440873977728188,
+    "log_endpoint_evaluations": 46,
+    "node_call_seconds": 0.01729622700077016,
+    "node_enclosure_attempts": 8,
+    "node_seconds": 0.013129242972354405,
+    "pair_terms": 22,
+    "rational_word_conversions": 188,
+    "rejected_node_enclosures": 1,
+    "same_child_cancellations": 8,
+    "sqrt_endpoint_evaluations": 12,
+    "square_enclosures": 22,
+    "zero_probability_pair_visits": 2
+  },
+  "zero_rate_gate": {
+    "jvp_error_upper": 4.996003610813204e-18,
+    "value_error_upper": 0.0
+  }
+}

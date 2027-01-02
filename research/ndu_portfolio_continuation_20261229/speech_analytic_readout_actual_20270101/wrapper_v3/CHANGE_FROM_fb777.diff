@@ -1,0 +1,11 @@
+--- fb777/run_local_once.py
++++ record_locator_fix/run_local_once.py
+@@ -85,7 +85,7 @@
+         d = importlib.metadata.distribution(name)
+         if d.version!=pin["version"]:
+             raise ValueError("exact installed distribution: "+name)
+-        members = [p for p in d.files or [] if str(p).endswith(".dist-info/RECORD")]
++        members = [p for p in d.files or [] if len(p.parts)==2 and str(p).endswith(".dist-info/RECORD")]
+         if len(members)!=1:
+             raise ValueError("one distribution RECORD")
+         got = digest(bare_read(d.locate_file(members[0]),4*1024**2))

@@ -19,6 +19,11 @@ gaussian-pairwise-native = [
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/gaussian-pairwise-frame",
 ]
+# Independent read-only next-observation calculation; no Cell owner admission.
+gaussian-pairwise-forecast-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/gaussian-pairwise-forecast",
+]
 hia-native = [
     "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",

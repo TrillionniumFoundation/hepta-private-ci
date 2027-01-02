@@ -1,0 +1,111 @@
+{
+  "schema": "hcsn.bounded-feedback.figure-data.v1",
+  "source_commit": "7379f5c2084f835679cfbc71f4f07acddce15c8d",
+  "run_id": 53253391173,
+  "result_blob": "54953224cfef634c1e8905de4e7028572faffcc8",
+  "constant_plus_u": [
+    {
+      "scheme": "central_midpoint",
+      "space": 225,
+      "time": 260,
+      "error": 0.00011787327903695077
+    },
+    {
+      "scheme": "central_midpoint",
+      "space": 450,
+      "time": 1040,
+      "error": 0.00002943031115354433
+    },
+    {
+      "scheme": "central_midpoint",
+      "space": 900,
+      "time": 4160,
+      "error": 0.000007355203591741244
+    }
+  ],
+  "baseline": [
+    {
+      "scheme": "upwind_backward_euler",
+      "space": 1200,
+      "time": 1200,
+      "error": 0.0016628202766588718
+    }
+  ],
+  "root_fits": [
+    {
+      "policy": "optimal",
+      "method": "safeguarded_newton",
+      "solve_calls": 6,
+      "cpu_seconds": 0.7578523230000016
+    },
+    {
+      "policy": "clipped_free",
+      "method": "safeguarded_newton",
+      "solve_calls": 6,
+      "cpu_seconds": 0.5179592710000023
+    },
+    {
+      "policy": "optimal",
+      "method": "bisection",
+      "solve_calls": 21,
+      "cpu_seconds": 2.682809216999999
+    },
+    {
+      "policy": "clipped_free",
+      "method": "bisection",
+      "solve_calls": 22,
+      "cpu_seconds": 1.8888879240000023
+    }
+  ],
+  "same_risk": [
+    {
+      "space": 225,
+      "time": 260,
+      "policy": "optimal",
+      "risk": 0.34999990000488895,
+      "J": 0.10058576075845446,
+      "dual": 0.6198560896852433
+    },
+    {
+      "space": 225,
+      "time": 260,
+      "policy": "clipped_free",
+      "risk": 0.34999990007538506,
+      "J": 0.10062439317019864,
+      "dual": 0.6268469463750398
+    },
+    {
+      "space": 450,
+      "time": 1040,
+      "policy": "optimal",
+      "risk": 0.34999990012768056,
+      "J": 0.10054621916228322,
+      "dual": 0.6196619619336673
+    },
+    {
+      "space": 450,
+      "time": 1040,
+      "policy": "clipped_free",
+      "risk": 0.34999990026424144,
+      "J": 0.10057988342724555,
+      "dual": 0.6263350458450115
+    },
+    {
+      "space": 900,
+      "time": 4160,
+      "policy": "optimal",
+      "risk": 0.3499999000718822,
+      "J": 0.10053668070900995,
+      "dual": 0.6196170283592405
+    },
+    {
+      "space": 900,
+      "time": 4160,
+      "policy": "clipped_free",
+      "risk": 0.34999990045239066,
+      "J": 0.10056889661163423,
+      "dual": 0.6262237370952973
+    }
+  ],
+  "scope": "Same frozen one-hit model. Single deterministic qualification run. Error baseline is constant +U only; no uniform continuous error or general runtime claim."
+}

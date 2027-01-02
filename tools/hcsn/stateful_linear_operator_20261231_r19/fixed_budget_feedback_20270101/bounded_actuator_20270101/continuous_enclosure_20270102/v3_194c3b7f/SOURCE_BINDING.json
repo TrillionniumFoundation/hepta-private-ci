@@ -1,0 +1,131 @@
+{
+  "protocol": "continuous_residual_exact_partition_v3",
+  "status": "Frozen for first auxiliary/full-panel execution; no V3 numerical qualification has run.",
+  "files": [
+    {
+      "name": "certify_export.py",
+      "bytes": 17291,
+      "sha256": "21ca8296994bebcc9e9e437d9750ec98cbf811789ed8a5229f4baef303a1c73d",
+      "git_blob": "33f607c1f3098eb8f22a7dbb5c92df1feac7374d"
+    },
+    {
+      "name": "exact_cell_bounds.py",
+      "bytes": 11266,
+      "sha256": "5f48cc31d88905a718a9ef597d9560d2dfc3ea0d60aea304525738c31a7a7d0c",
+      "git_blob": "f70079e1e65fa916349e9e725f671b78d9217a46"
+    },
+    {
+      "name": "continuous_panel_support.py",
+      "bytes": 5633,
+      "sha256": "c3317276e46c64e4ce34eb9a6697ad8164d1470f6b2627cfb7bd4ed0a9168b3d",
+      "git_blob": "99d7034bf3181de1ed6310ab225a2e9ab551fa14"
+    },
+    {
+      "name": "rigorous_weight_bounds.py",
+      "bytes": 12845,
+      "sha256": "dbcfc26bf794510fefe5ed3b7bd2625ea272455e057dba932700b2966b23dbf1",
+      "git_blob": "d6e58d35c216483f86b7f441e28c6a5992249456"
+    },
+    {
+      "name": "PANEL_PROTOCOL.json",
+      "bytes": 6031,
+      "sha256": "b9463cd2b5f7991e278135bbf72ed418680565f149148bc000ce13d402e28b9e",
+      "git_blob": "3b3ad994c9277e4519f408fe47a7279748dbf1a8"
+    },
+    {
+      "name": "qualify_new_bounds.py",
+      "bytes": 6026,
+      "sha256": "8e5494cf7c3ad546bfb13f69c987b684793664cfcf2644fb5a008af6bcb52ca7",
+      "git_blob": "9e16ef9959aff2cd5af05d70904af711554312d7"
+    },
+    {
+      "name": "AUX_NEW_BOUNDS_PROTOCOL.json",
+      "bytes": 859,
+      "sha256": "1daa3b4d6b785d6f08b2fc598ce2004d6303b5226c8eb579b154a16e00a8e44c",
+      "git_blob": "a5d277e05af284ebc33989f8159edbe3b7eecbac"
+    },
+    {
+      "name": "V3_THEORY_EXTENSION_ZH.md",
+      "bytes": 10448,
+      "sha256": "edf60e44261506a88cbb04bfaa99d7bb1fdf47cd0cc26cf52730a0087e1582de",
+      "git_blob": "dae14415fd027745ab66779a0903dd1ecc0c91ff"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "FIELDS.npz",
+      "bytes": 1818750,
+      "sha256": "93617b6480b38ca27c03e20ca89bea24d40817e72c49a27379dcb9a445b3ff60"
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 669,
+      "sha256": "eeecbe8b35ea87454c2eb49360638609fb05929cdbb98c021fd1bf98707797ec",
+      "git_blob": "f3b0b8983a5fbadb101f8ef92338ab39a4a6d8c3"
+    },
+    {
+      "name": "RECONSTRUCTION.npz",
+      "bytes": 38778,
+      "sha256": "ac13e48106ffbe72b9c47c796cb6aebda32d9f4c597e0eccbf78f694c767f688",
+      "git_blob": "e29335df0d327c425cb232be7d662c3c81720e8f"
+    }
+  ],
+  "run": {
+    "steps": [
+      "Fresh child process: python3 qualify_new_bounds.py",
+      "If auxiliary succeeds, a separate fresh child process: python3 certify_export.py \"$HEPTA_PRIVATE_INPUT_ROOT\""
+    ],
+    "dependencies": [
+      "numpy",
+      "mpmath"
+    ],
+    "read_only_inputs": true,
+    "source_must_be_copied_to_writable_work_directory": true,
+    "aux_cpu_seconds": 15,
+    "panel_cpu_seconds": 120
+  },
+  "planned": {
+    "residual_cells": 2584,
+    "time_slabs": 34,
+    "initial_trace_cells": 176,
+    "original_full_interface_checks": 2127,
+    "internal_restriction_interface_checks": 9384,
+    "finite_auxiliary_checks": 398
+  },
+  "artifact_scheme": {
+    "raw_residual_cells": "17 immutable PANEL_CELL_BLOCK_000..016.json.gz, each at most 3.5 MiB; indexed by PANEL_CELLS_MANIFEST.json. No monolithic raw cell file.",
+    "initial_trace_cells": "PANEL_INITIAL_CELLS.json.gz, 176 records; hash/count in result.",
+    "ordinary_outputs": [
+      "PANEL_SOURCE.json",
+      "PANEL_PARTIAL.json",
+      "PANEL_PROGRESS.json",
+      "PANEL_RESULT.json",
+      "PANEL_CELLS_MANIFEST.json",
+      "RECONSTRUCTION.npz"
+    ],
+    "optional_auxiliary_outputs": [
+      "AUX_NEW_BOUNDS_SOURCE.json",
+      "AUX_NEW_BOUNDS_RESULT.json"
+    ],
+    "maximum_count": 26
+  },
+  "static_preflight": {
+    "scope": "Syntax/JSON parsing and content identities only; no module imports or science execution.",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "source_bytes": 70399,
+    "all_exact_git_blob_ids_match_api": true
+  },
+  "scientific_claims": {
+    "no_new_pde_solve": true,
+    "no_new_dual_fit": true,
+    "no_new_trajectory_sampling": true,
+    "continuous_risk_verified": null,
+    "matched_risk_newton_gain_verified": false
+  },
+  "cost_forecast": {
+    "basis": "V2 observed 9.972933 seconds scaled by the residual-cell count ratio; other overhead not benchmarked.",
+    "seconds_approx": 69,
+    "not_an_execution": true
+  },
+  "protected_predecessor_result_git_blob": "71584b1ae286688ee642b87e782bf93d2996bceb"
+}
