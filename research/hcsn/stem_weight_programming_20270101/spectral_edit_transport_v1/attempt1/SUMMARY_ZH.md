@@ -53,3 +53,9 @@ Fraction 计算与解析峰值公式不计为原始模型 forward。
 原 RESULT 38339 字节，SHA-256 `59ebe6e684dc42c94c16fee9dd4ac2233bc7427e204032c2851e1b7fcbb3e67b`。
 原 TRACE 3129444 字节，SHA-256 `6f53d0dbb63b3f4b94bb533ec601492ab902ad8c8743cf73ec193aaac8dff252`。
 `RESULT_VIEW.json` 是完整 RESULT 的紧凑 JSON 语义副本；原始字节仍在归档，MANIFEST 记录每个原件的身份。
+
+## 导出回执
+
+首个大 JSON 导出被工具在 base64 字符串内部截断，造成首个未引用证据提交的归档 blob 与本地原件不符；读回时已发现并拒绝。
+本地原始资格结果及 16 个归档成员均未改变，随后分 11 块读回并按完整 Git blob 身份重新提交；没有重跑模型。
+错误导出提交及 blob 在 EXPORT_RECEIPT 中保留，不作为有效归档引用。
