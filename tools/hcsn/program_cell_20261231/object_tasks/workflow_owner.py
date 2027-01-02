@@ -1,17 +1,23 @@
 """Finite, process-local Workflow over the unchanged object-task Session.
 
-Budgets count published proposals, not physical dispatches or all compute costs.
+The proposal budget counts published proposals. Optional compute admission
+reserves a separate persistent method envelope; physical dispatch is not metered.
 The caller owns observation/feedback truth and supplies the monotonic clock.
 """
+from contextlib import contextmanager, nullcontext
 from copy import copy
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from enum import Enum
 from threading import RLock
+from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from .objects import Frame, Goal, _int
 from .policy import Model
 from .session import Outcome, Proposal, Session
+
+if TYPE_CHECKING:
+    from .workflow_compute import ComputeStatus
 
 
 class Status(Enum):
@@ -110,6 +116,7 @@ class Snapshot:
     pending: WorkflowProposal | None
     pending_deadline_ns: int | None
     session_count: int
+    compute: "ComputeStatus | None" = None
 
 
 @dataclass(frozen=True)
@@ -129,17 +136,18 @@ class _Frontier:
 
 
 class Workflow:
-    """Serialized public API; no reset, replan, persistence or device authority.
+    """Serialized local state; no reset, replan, resume or device authority.
 
 Session candidates are exact shallow copies, including identity and progress.
 Only accepted candidates replace the private frontier. Private-field tampering,
 process crashes and callers bypassing this API are outside this local contract.
 """
     __slots__ = ("_lock", "_identity", "_plan", "_budget", "_deadline",
-                 "_pending_timeout", "_max_age", "_backends", "_frontier")
+                 "_pending_timeout", "_max_age", "_backends", "_frontier", "_compute", "_published")
 
     def __init__(self, stages, *, total_attempts, start_ns, deadline_ns,
-                 pending_timeout_ns, max_age_ns=250_000_000, stage_backends=None):
+                 pending_timeout_ns, max_age_ns=250_000_000, stage_backends=None,
+                 compute_budget=None):
         if type(stages) is not tuple or not 1 <= len(stages) <= 16 or any(type(s) is not Stage for s in stages):
             raise ValueError("immutable plan of 1..16 Stages required")
         self._budget = _int(total_attempts, 1, 128)
@@ -151,12 +159,46 @@ process crashes and callers bypassing this API are outside this local contract.
         self._max_age = _int(max_age_ns, 1, 10_000_000_000)
         self._backends = _checked_backends(stages, stage_backends)
         self._lock, self._identity, self._plan = RLock(), uuid4().hex, stages
-        frontier = _Frontier(last_time=start)
-        if self._budget < len(stages):
-            frontier = replace(frontier, status=Status.BUDGET_INFEASIBLE, reason="remaining_stage_lower_bound")
-        else:
-            frontier = replace(frontier, session=self._open(0, self._budget), session_count=1)
-        self._frontier = frontier
+        self._compute = compute_budget
+        self._published = None
+        if compute_budget is not None:
+            from .workflow_compute import WorkflowComputeBudget
+            if type(compute_budget) is not WorkflowComputeBudget:
+                raise ValueError("concrete WorkflowComputeBudget required")
+            compute_budget.bind({
+                "schema": "hepta.workflow.compute-plan.v1",
+                "workflow_id": self._identity,
+                "stages": [
+                    {"model_id": stage.model.identity, "goal": asdict(stage.goal),
+                     "attempt_cap": stage.attempt_cap,
+                     "native_program": self._backends is not None
+                         and self._backends[i].program_backend is not None,
+                     "native_point": self._backends is not None
+                         and self._backends[i].point_backend is not None}
+                    for i, stage in enumerate(stages)
+                ],
+                "total_attempts": self._budget, "start_ns": start,
+                "deadline_ns": self._deadline, "pending_timeout_ns": self._pending_timeout,
+                "max_age_ns": self._max_age,
+            })
+        with self._charge("construct"):
+            frontier = _Frontier(last_time=start)
+            if self._budget < len(stages):
+                frontier = replace(frontier, status=Status.BUDGET_INFEASIBLE, reason="remaining_stage_lower_bound")
+            else:
+                frontier = replace(frontier, session=self._open(0, self._budget), session_count=1)
+            self._frontier = frontier
+
+    @contextmanager
+    def _charge(self, action):
+        guard = nullcontext() if self._compute is None else self._compute.reserve(action)
+        with guard:
+            yield
+        self._published = self._snapshot()
+
+    def _check_compute(self):
+        if self._compute is not None:
+            self._compute.require_open()
 
     def _open(self, index, remaining):
         stage = self._plan[index]
@@ -219,17 +261,24 @@ process crashes and callers bypassing this API are outside this local contract.
 
     def snapshot(self):
         with self._lock:
-            return self._snapshot()
+            if self._compute is None:
+                return self._snapshot()
+            accounting = self._compute.snapshot()
+            if not accounting.closed:
+                self._published = self._snapshot()
+            return replace(self._published, compute=accounting)
 
     def poll(self, *, now_ns):
         """Observe a supplied time even with no valid Frame; never synthesize feedback."""
         with self._lock:
+            self._check_compute()
             self._clock(self._frontier, now_ns)
             self._frontier = replace(self._expiry(self._frontier, now_ns), last_time=now_ns)
-            return self._snapshot()
+            self._published = self._snapshot()
+            return self._published
 
     def observe(self, frame, *, now_ns):
-        with self._lock:
+        with self._lock, self._charge("observe"):
             f = self._admit(now_ns)
             if type(frame) is not Frame or frame.revision < f.revision_floor:
                 raise ValueError("typed observation at the workflow revision floor required")
@@ -262,16 +311,18 @@ process crashes and callers bypassing this API are outside this local contract.
     def revalidate(self, ticket, frame, *, now_ns):
         """Check the original handle; this return grants no dispatch authority."""
         with self._lock:
+            self._check_compute()
             f = self._admit(now_ns)
             if ticket is not f.pending or ticket is None or type(frame) is not Frame:
                 raise ValueError("exact live Workflow proposal handle required")
             session = copy(f.session)
             session.revalidate(ticket.proposal, frame, now_ns=now_ns)
             self._frontier = replace(f, session=session, last_time=now_ns)
+            self._published = self._snapshot()
             return ticket
 
     def feedback(self, ticket, outcome, *, observed_revision, now_ns):
-        with self._lock:
+        with self._lock, self._charge("feedback"):
             f = self._admit(now_ns)
             if ticket is not f.pending or ticket is None:
                 raise ValueError("exact live Workflow proposal handle required")
