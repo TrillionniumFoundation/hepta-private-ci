@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.independent_source_review.hia_finite_native.v1",
+  "reviewer": "/root/hepta_resume",
+  "reviewed_files": [
+    {
+      "path": "/home/qian/work/hepta-hia-q24-a705-20270102/finite_native.py",
+      "sha256": "1d57d22293c866383b3252a79faff0710b9ab71b1624ae35157ef17d59cb4a3e",
+      "bytes": 10678
+    },
+    {
+      "path": "/home/qian/work/hepta-hia-q24-a705-20270102/checker_snapshot/hepta/hia_agent_runner.py",
+      "sha256": "1d2961b04d8d49d3bacd0cc568710bf9004a52fa8e934c8be6af1f6e95e174e1",
+      "bytes": 23425
+    }
+  ],
+  "method": "Complete read-only review of the harness and existing runner; no native execution or source mutation by this reviewer.",
+  "conclusion": "NO_SOURCE_BLOCKER_FOR_THE_RECORDED_CONTROLLED_INVOCATION; REUSABLE_DRIVER_OPTIMIZE_GUARD_FINDING_ACCEPTED",
+  "invocation_evidence": {
+    "source": "Operator /root/wsp_research message; not independently executed by this reviewer",
+    "argv_shape": "pinned python -B -E -s finite_native.py",
+    "optimization_flag": false,
+    "environment_optimization_ignored": true,
+    "historical_sys_flags_recorded": false
+  },
+  "verified_source_properties": [
+    "Harness pins exact proof RESULT bytes; positive Core/object/ELF digests agree with that proof; workload bytes are separately pinned.",
+    "The original runner derives the artifact hash from held bytes, writes a private image, and the child rechecks the bytes before using its sealed-image and loaded-symbol identity path.",
+    "Parent runner validation binds report schema, artifact hash, planned count, warmup and repetitions. Harness additionally checks 100 result rows, exact values, no mismatch, 100 completed cases and 800 measured valid calls.",
+    "13 invalid inputs are each selected independently for 1 warmup plus 8 measured disposable child invocations; success requires 117 observed SIGABRT child terminations and confirmed process-group ownership termination.",
+    "Remaining milliseconds derive from one monotonic native-phase deadline; no complete success is accepted beyond that phase's 60-second budget.",
+    "For valid inputs, w0+w1<=S/2 and x0,x1<=8S imply product<=4*S*S=2^50; adding b<=4S after Q24 division yields answer<=8S=2^27. This is a bounded unsigned scalar contract."
+  ],
+  "limitations": [
+    "SIGABRT with started=true establishes an owned child terminal observation; it does not independently attest native function entry or the exact trap instruction/guard for each invalid input.",
+    "512 MiB is each child's RLIMIT_AS budget, not total parent/child RSS or complete system memory cost.",
+    "60 seconds is the native-phase successful-completion ceiling. Cleanup may exceed a residual child deadline, causing failure; initial setup and final source verification/report write have distinct accounting.",
+    "total_elapsed_ns is sampled before the final RESULT.json serialization/write and print. Valid total_native_ns measures ctypes call/FFI timing, excludes setup and hashing, and is not a net-benefit metric.",
+    "The runner's called helper modules are trusted research infrastructure observed before/after. This review does not establish hostile-host attestation or qualification of arbitrary native programs.",
+    "Finite cases do not establish universal equivalence independently; the separate pinned SMT result remains a separate proof artifact.",
+    "No installed profile, slot/adopt/evaluate, Cell adoption, training, performance comparison, BP replacement or net-benefit qualification follows from this review."
+  ],
+  "finding": {
+    "id": "OPTIMIZED_PARENT_ASSERTIONS",
+    "description": "The reusable harness uses assert for critical fixed-input and identity checks but originally did not explicitly reject optimized parent interpreters.",
+    "recorded_invocation_boundary": "Given the reported -E invocation without -O, this is not evidence that assertions were disabled in finite001.",
+    "accepted_followup": "After the original run terminates, add a non-assert if sys.flags.optimize refusal before argument/root/output effects; retain original 001 bytes and run; verify the new -O refusal and AST equality after removing the new guard. Do not rewrite old evidence."
+  },
+  "native_runs_by_reviewer": 0
+}

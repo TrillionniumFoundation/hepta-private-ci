@@ -1,0 +1,41 @@
+{
+  "ast_equal_after_removing_only_new_guard": true,
+  "guard_negative_control": {
+    "argv": [
+      "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+      "-B",
+      "-E",
+      "-s",
+      "-O",
+      "/home/qian/work/hepta-hia-q24-a705-20270102/finite_native_guarded.py",
+      "--root",
+      "/home/qian/work/hepta-hia-q24-a705-20270102/not-created-optimized-root"
+    ],
+    "returncode": 1,
+    "root_created": false,
+    "stderr": "E_Q24_ASSERTIONS_REQUIRED: run without -O or -OO\n",
+    "stdout": ""
+  },
+  "new_native_panel_run": false,
+  "ordinary_guard_before_any_root_or_output_effect": true,
+  "original_finite001_argv_uses_ignore_environment_and_no_optimization_option": true,
+  "original_finite001_runtime_flags_separately_recorded": false,
+  "original_finite001_source_and_result_unchanged": true,
+  "original_source_sha256": "1d57d22293c866383b3252a79faff0710b9ab71b1624ae35157ef17d59cb4a3e",
+  "published_source_sha256": "5ff06a896e2d5dd2cfabee9a66eb5fd47aecd8670a3824bf661ecff8f2bbc43d",
+  "recorded_at_utc": "2027-01-02T12:43:21.662731+00:00",
+  "schema": "hepta.q24_cell_row.source_adaptation.v1",
+  "separate_same_interpreter_flags_observation": {
+    "argv": [
+      "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+      "-B",
+      "-E",
+      "-s",
+      "-c",
+      "import json,sys; print(json.dumps({\"optimize\":sys.flags.optimize,\"ignore_environment\":sys.flags.ignore_environment,\"dont_write_bytecode\":sys.flags.dont_write_bytecode}))"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\"optimize\": 0, \"ignore_environment\": 1, \"dont_write_bytecode\": 1}\n"
+  }
+}

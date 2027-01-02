@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.q24_cell_row.root_math_scope_review.v1",
+  "reviewer": "/root",
+  "client_date": "2027-01-02",
+  "read_method": "Complete exact UTF-8 reads of the proof, Core, qualification record and finite driver; independent algebra and scope review, no native workload rerun.",
+  "original_inputs": [
+    {
+      "path": "/home/qian-qi/work/hepta-hia-q24-a705-20270102/publication_hia_001/Q24_HIA_Cell_Row_Proof_20270102_ZH.md",
+      "bytes": 10787,
+      "sha256": "5ccdd557364039432ee72b8eba88ea3e21af5915facd8f3aa5003508ece15b11"
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-hia-q24-a705-20270102/publication_hia_001/cell_row.core.json",
+      "bytes": 3251,
+      "sha256": "17b5c0e480f42f33580952db8ce3cc0fbd2fa957ba4a9205fde8ff338357e912"
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-hia-q24-a705-20270102/publication_hia_001/QUALIFICATION.json",
+      "bytes": 2461,
+      "sha256": "4bb11c0ff96bd7a92f5f1d74483d6b9c3aa08dfb4596d1d87c1ab2d813d113a0"
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-hia-q24-a705-20270102/publication_hia_001/finite_native.py",
+      "bytes": 10782,
+      "sha256": "5ff06a896e2d5dd2cfabee9a66eb5fd47aecd8670a3824bf661ecff8f2bbc43d"
+    }
+  ],
+  "revised_inputs": [
+    {
+      "path": "/home/qian-qi/work/hepta-hia-q24-a705-20270102/publication_hia_001/Q24_HIA_Cell_Row_Proof_20270102_ZH.md",
+      "bytes": 11727,
+      "sha256": "d7eed7a8c95b76e5c068b6dc09448cc78dc5e0e8e1c3c48f43f80d3cc7de1c9d"
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-hia-q24-a705-20270102/publication_hia_001/PROOF_REVIEW_CLOSURE.json",
+      "bytes": 926,
+      "sha256": "172e251999909e437dd1484533742c21839126f61f833f87c779469894f33650"
+    }
+  ],
+  "validated": [
+    "Five u64 parameters are bounded before multiplication; the two guarded products and their sum are at most 4*S^2=2^50, so guarded wrap multiplication equals integer and checked multiplication.",
+    "The guarded weight sum is at most S and the accepted row sum at most S/2; checked shift24 equals unsigned floor division by S; returned word is in [0,8*S].",
+    "For a fixed parameter version the ideal row has unweighted infinity-norm gain at most1/2. The five-argument joint map and arbitrary parameter changes are not asserted to share that bound.",
+    "Writing product=a*S+r gives physical quantization error -r/S^2 with 0<=r<S. The quantized map itself need not be1/2-Lipschitz.",
+    "The wrong shift25 at (0,8*S,0,S/2,4*S) gives6*S rather than8*S.",
+    "The finite driver binds the frozen workload, exact program/object/ELF proof identities, existing runner and installed/candidate source snapshots, and keeps original113 input counts and60s native budget.",
+    "The public driver adds an ordinary if before side effects to reject Python optimization; original unguarded driver and actual113-run identity are kept separate.",
+    "Reported SIGABRT child termination is not conflated with independently proving function entry or distinguishing Core trap codes; FFI timing and full resource cost are separated."
+  ],
+  "findings": [
+    {
+      "id": "HIA-ROOT-MATH-001",
+      "severity": "material units premise",
+      "before": "The original proof reused an absolute per-coordinate error as eta in an arbitrary weighted infinity norm, yielding an unjustified universal less-than2/S normalized floor.",
+      "counterexample": {
+        "S": 16777216,
+        "row_words": {
+          "w0": 8388608,
+          "w1": 0,
+          "b": 1
+        },
+        "actual_fixed_word": 1,
+        "ideal_fixed_point": "2/S",
+        "metric_weight": "1/4",
+        "actual_normalized_fixed_point_error": "4/S",
+        "old_claim": "less than2/S",
+        "method": "Exact algebra; no new native invocation."
+      },
+      "after": "Revisiond7eed7a8 defines eta_v=max_i epsilon_i/v_i, uses eta_v/(1-q), and multiplies by v_i for physical coordinates. The numerical less-than2/S form is restricted to its declared unweighted/normalized metric assumptions.",
+      "status": "closed in read revised proof"
+    },
+    {
+      "id": "HIA-ROOT-FORMAT-001",
+      "severity": "presentation",
+      "before": "Nested dollar delimiters in the Q formula.",
+      "after": "Function parentheses restored in revised proof. Two newly added multiline formulas still use single-dollar delimiter lines; replace these by double-dollar lines and record the formatting-only successor.",
+      "status": "mathematical notation fixed; final display formatting pending"
+    }
+  ],
+  "retained_scope": [
+    "Installed checked-shift validation remains unsupported; isolated ce99.checked-shifts.r1 success does not qualify the connected profile, h_hia_evaluate, slots or Cell owner adoption.",
+    "This review does not prove checker/solver/full-ISA soundness, performance superiority, generalization, full-model training advantage, or BP replacement.",
+    "No new run of the113 inputs, no reward and no production activation were performed by the reviewer."
+  ],
+  "additional_native_runs": 0,
+  "additional_training_runs": 0,
+  "additional_model_calls": 0
+}
