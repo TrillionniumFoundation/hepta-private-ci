@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.fit-risk-cache-extraction.protocol.v1",
+  "declared_before_execution": true,
+  "scientific_scope": "One read-only parent pass for the new fit-risk candidate; no new candidate, optimizer, or diagnostic-panel evaluation",
+  "parent_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "source_first_candidate_commit": "7ea9bbaf70b050a28270035f63519ae699cc7be2",
+  "first_result_sha256": "efc7283fabdb0ab121cf1328c1a4c0c0f7a1f6a7ec790244d3f165b88406cd82",
+  "data_roles": {
+    "fit256": "Previous old_fit now explicitly becomes training/selection",
+    "old_diagnostic128": "No hidden, labels or per-row inputs decoded; never optimizer input",
+    "original_result": "Read only for identity and fit/target expected parent hashes"
+  },
+  "numerics": {
+    "endpoint_dtype": "<f8",
+    "numpy": "Must equal original desktop1.26.4",
+    "normalizers": "All50304-column and inactive direct stable logsumexp using separate shifts and math.fsum; no 1-minus-active subtraction"
+  },
+  "calls": {
+    "fit": 16,
+    "target": 1,
+    "total": 17,
+    "diagnostic": 0
+  },
+  "rows": {
+    "fit": 256,
+    "protected": 32,
+    "edit": 8,
+    "fit_articles": 128,
+    "source_article_id_count": 128
+  },
+  "stopping": {
+    "wall_seconds": 180,
+    "outer_seconds": 240,
+    "cpu_quota_percent": 100,
+    "memory_max_gib": 3,
+    "attempts": 1,
+    "failure": "Preserve first failure; no changed array selection or retry"
+  },
+  "output_files": [
+    "CACHE_ARRAYS.npz",
+    "CACHE_METADATA.json",
+    "STARTED.json",
+    "result.json"
+  ],
+  "bindings": "Exact first saved_f64 parent streams for fit and target; saved candidate manifest/RHS/Gram and original captures pinned",
+  "source_admission": "Hash actual module dependencies plus fit/anchor inputs; original manifest pinned. No diagnostic NPZ access.",
+  "storage": "Fit hidden exact F64 promotion; original128 source article IDs; entire cache read back before success",
+  "fits": 0
+}
