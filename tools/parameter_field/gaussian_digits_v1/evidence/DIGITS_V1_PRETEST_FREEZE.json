@@ -1,0 +1,96 @@
+{
+  "archive": {
+    "bytes": 631446,
+    "filename": "PFT_Digits_V1_Pretest_Frozen_20270102.zip",
+    "sha256": "b1a7199c51d92bbfeaed7b9c839bcdf1fa51191e1ca9e7721f1c78877b06d0b9"
+  },
+  "candidate_manifest": {
+    "bytes": 14974,
+    "sha256": "383f616232cc0a668f7ff9bf8a569d244c1657531e0a56dc12cc2d74bf710089"
+  },
+  "counts": {
+    "logical_model_fits": 118,
+    "model_svd_calls": {
+      "numpy_attempted": 102,
+      "numpy_completed": 102,
+      "scipy_attempted": 0,
+      "scipy_completed": 0
+    },
+    "pca_svd_calls": {
+      "numpy_attempted": 0,
+      "numpy_completed": 0,
+      "scipy_attempted": 1,
+      "scipy_completed": 1
+    },
+    "svc_fits": 16,
+    "temperature_evaluations": 28,
+    "test_evaluations": 0,
+    "test_labels_parsed": 0,
+    "train_labels_parsed": 1000,
+    "train_validation_refits": 0,
+    "validation_labels_parsed": 300
+  },
+  "encoder": {
+    "bytes": 58779,
+    "sha256": "35e0035565c6a4ab77f7588aa1c0772dc2489e230ed38134a81c45a995de9500"
+  },
+  "field_source_commit": "469485c3f54dca0588107ddccf00bd956819f2f1",
+  "protocol": {
+    "bytes": 8885,
+    "sha256": "991d2f5535951f6c6eee5bdd48fcf567c57751b0ebeaa25b7968b93b79e217e4"
+  },
+  "recorded_at_utc": "2027-01-02T05:33:38.261705+00:00",
+  "run_stage": "complete train_validate; final test not started",
+  "schema": "hepta.pft.digits.pretest-freeze.v1",
+  "selected": {
+    "linear_ridge": {
+      "parameters": {
+        "ridge": 0.01
+      },
+      "temperature": 0.05,
+      "validation_correct": 279,
+      "validation_nll": 0.2562077559125712,
+      "validation_rows": 300
+    },
+    "rbf_svc": {
+      "parameters": {
+        "C": 10,
+        "variance_multiplier": 0.25
+      },
+      "temperature": 0.2,
+      "validation_correct": 299,
+      "validation_nll": 0.03837837309139642,
+      "validation_rows": 300
+    },
+    "shared_field": {
+      "parameters": {
+        "centers": 128,
+        "ridge": 1e-08,
+        "variance_multiplier": 0.5
+      },
+      "temperature": 0.1,
+      "validation_correct": 296,
+      "validation_nll": 0.06332675958105408,
+      "validation_rows": 300
+    },
+    "unnormalized_rbf": {
+      "parameters": {
+        "centers": 128,
+        "ridge": 1e-06,
+        "variance_multiplier": 1
+      },
+      "temperature": 0.1,
+      "validation_correct": 296,
+      "validation_nll": 0.05758182451459116,
+      "validation_rows": 300
+    }
+  },
+  "selected_field": {
+    "bytes": 108232,
+    "sha256": "ec1fef79dca1b986313300847f80707a0ea186d686ae1fee793d5628020d07d0"
+  },
+  "source_runner_commit": "a29c5e7b67d569e7227198642e903787cfcc380b",
+  "strongest_validation_baseline": "rbf_svc",
+  "test_labels_used_for_selection": false,
+  "test_started": false
+}
