@@ -1,0 +1,11 @@
+--- review_saved_risk_recovery_r2.py
++++ review_saved_risk_recovery_r3.py
+@@ -843,7 +843,7 @@
+         n, _ = identity(row, "compiler row", 8 * 1024**2)
+         compiler_names.append(name)
+         compiler_bytes += n
+-    need(compiler_names == sorted(set(compiler_names)), "compiler rows ordered and unique")
++    need(compiler_names == sorted(set(compiler_names), key=PurePosixPath), "compiler rows ordered and unique")
+     equal(compiler_manifest["total_bytes"], 97229285, "compiler manifest total bytes")
+     need(compiler_bytes == 97229285, "compiler inventory recomputed byte sum")
+     rebuilt = (json.dumps(compiler_manifest, sort_keys=True, indent=2, allow_nan=False)

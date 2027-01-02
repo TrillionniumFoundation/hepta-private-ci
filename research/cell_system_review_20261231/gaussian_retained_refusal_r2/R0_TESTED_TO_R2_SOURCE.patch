@@ -1,0 +1,20 @@
+--- a/codex-rs/hepta-agentd/src/gaussian_parameter_material_tests.rs
++++ b/codex-rs/hepta-agentd/src/gaussian_parameter_material_tests.rs
+@@ -1,5 +1,7 @@
+ //! Structural codec fixtures only. The synthetic zero masses below deliberately
+ //! have no Gaussian numerical qualification and are never passed to a kernel.
++
++use pretty_assertions::assert_eq;
+ 
+ use super::*;
+ 
+--- a/codex-rs/hepta-agentd/src/gaussian_retained_adoption_tests.rs
++++ b/codex-rs/hepta-agentd/src/gaussian_retained_adoption_tests.rs
+@@ -1,5 +1,7 @@
+ //! Original signed registry + detached selector + immutable coordinator files.
+ //! These tests qualify refusals and retained reads, never a Gaussian adoption.
++
++use pretty_assertions::assert_eq;
+ 
+ use crate::gaussian_parameter_material::GaussianParameterMaterialErrorV1;
+ use crate::gaussian_parameter_material::GaussianParameterMaterialV1;

@@ -1,0 +1,173 @@
+{
+  "R0": {
+    "failure": "Mandatory original worker CLI identities belong to the bin test target; its registration was missing. Rust source was unchanged for R1.",
+    "outer_exit": 1,
+    "same_source_production_builds_completed": 2,
+    "tests_executed": 0
+  },
+  "R1": {
+    "actual_nonignored_cases": 2395,
+    "common_failure": "The original GenerationFixture::load required input-path and SHA256 environment variables; both were missing.",
+    "failed": 12,
+    "failure_history_preserved": true,
+    "ignored_by_nextest": 8,
+    "integration": {
+      "executed": 9,
+      "failed": 0,
+      "ignored": 1,
+      "junit_sha256": "4ce2a42909e0447550372c80ddd0e86aba01988617868bd0c7ca911b02201e38",
+      "passed": 9,
+      "targets": 3
+    },
+    "libraries": {
+      "executed": 2374,
+      "failed": 12,
+      "ignored": 7,
+      "junit_bytes": 537148,
+      "junit_sha256": "7b6250a24cf05b516f3983a1991ecfa90cac5a2aed5efd89c25f9523cae14230",
+      "passed": 2362
+    },
+    "outer_exit": 1,
+    "passed": 2383,
+    "worker_bin": {
+      "executed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "junit_sha256": "e69f56015b6d2191ae6b46a3e4719a092fe974694bd530d10dca6598e6e6c921",
+      "passed": 12
+    }
+  },
+  "R2": {
+    "actual_child_reaped": true,
+    "automatic_retries": 0,
+    "case_identities": [
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_allows_original_non_memory_text_above_the_memory_reservation"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_preserves_original_16384_request_budget_before_http"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_secret_label_blocks_actual_context_issue_and_http_without_reread"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_uses_actual_modelclient_tokenizer_selected_parameters_and_single_issue"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::canonical_production_output_observer_dataset_candidate_obeys_actual_rollout"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::prompt_post_rename_ack_failure_preserves_real_append_and_cold_exact_join"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_committed_outcome_without_prompt_ack_uses_original_ledger_history"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_new_generation_keeps_pending_intent_without_new_authority"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_new_generation_recovers_original_ledger_ack_without_repeating_effects"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_pending_intent_revalidates_now_and_appends_once_without_redispatch"
+      },
+      {
+        "binary_id": "codex-hepta-agentd",
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::completed_output_without_persisted_intent_stays_explicitly_incomplete"
+      }
+    ],
+    "executed_original_failed_cases": 12,
+    "explicitly_filtered_original_successes": 2362,
+    "failed": 0,
+    "fmt_check_exit": 0,
+    "junit_bytes": 4792,
+    "junit_errors": 0,
+    "junit_sha256": "099b76ac1c024a1d1c8f6394456aad4ff9a30808fe404d6d398ccb6bf9ff4c0c",
+    "junit_skipped": 0,
+    "new_Rust_source_changes": 0,
+    "new_production_binary_builds": 0,
+    "nextest_summary_skipped": 2369,
+    "original_command_elapsed_seconds": 36.43182553299994,
+    "original_library_ignored_not_selected": 7,
+    "outer_exit": 0,
+    "outer_observed_seconds": 121.4667800909956,
+    "passed": 12,
+    "same_eleven_test_products_preserved": true,
+    "same_two_production_binaries_reused": true,
+    "successful_original_cases_rerun": 0
+  },
+  "custody": {
+    "R1_failure_preserved": true,
+    "R2_and_fixture_FAILURE_absent": true,
+    "archive_members_including_manifest": 197,
+    "complete_remote_original_bundle_bytes": 29312816,
+    "complete_remote_original_bundle_sha256": "72a86c36bc5744d372af59b3e79e378c27bb7e689b16c585e3ff69f60a867a67",
+    "local_full_bundle_and_Library_status": "transfer_pending; no completed local custody claim in this result revision",
+    "original_bytes": 158454079,
+    "original_regular_files": 196,
+    "remote_full_member_readback": true
+  },
+  "features": [
+    "codex-hepta-infer-worker-host/gaussian-pairwise-worker",
+    "codex-hepta-neuron/hia-native"
+  ],
+  "fixed_source": {
+    "before_files": 57,
+    "candidate_files": 134,
+    "engineering_files": 17421,
+    "engineering_inventory_bytes": 4661274,
+    "engineering_inventory_sha256": "2f7d9811367e240f0177e82553e041b5fb6a7aba040788ffd44d547f52a88ed0",
+    "source_capsule_bytes": 3089264,
+    "source_capsule_sha256": "bd38d938a0413a2f3c59ad9085a5ddf31bd64ade528b23d1c7582fffd2fa0d43",
+    "upstream_codex_tree": "c1054335de35b5f8aa5bb07b7618d45d93591f4c",
+    "upstream_revision": "3c3ad76133539a319d9687719cbee6719d52f203"
+  },
+  "fixture_preparation": {
+    "Rust_source_changed": false,
+    "Rust_tests": 0,
+    "current_inspect_passed": true,
+    "new_model_training_or_hosted_model_calls": 0,
+    "original_archive_bytes": 10141606,
+    "original_archive_sha256": "0d2b6b0c6f35dbed4b293f1e29b44001ef8df7f0b013f63e0b6c67fb877ad211",
+    "original_invalid_payload_cases": 2,
+    "original_tokenizer_engine_cases": 7,
+    "outer_exit": 0,
+    "production_model_binding_qualified": false,
+    "qualification_input_sha256": "1fdb03b7fb158297a45200185b50785ed6ce71b1377e9f6623e05162108af952",
+    "runtime_files": 25,
+    "source_git_blob": "56b4cbbc252fb6f4ca189600e92f8b05f36e3ca5",
+    "source_path": "hia/prepare_agentd_fixture_inputs.py",
+    "source_sha256": "fd7da135c6a6512e01a440c41920be895da896dabe86e36e3597c168d207ae34",
+    "tokenizers_version": "0.22.1",
+    "wheel_bytes": 3250221,
+    "wheel_sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4"
+  },
+  "interpretation": {
+    "current_or_future_main_without_exact_source_match_qualified": false,
+    "default_production_deployment_or_learning_gain_claimed": false,
+    "environment_changed_for_R2_only": "Original qualification input+SHA and protected short temporary root; no assertion or business guard relaxed.",
+    "ignored_child_helpers_not_claimed_unexecuted": true,
+    "new_seven_file_Gaussian_refusal_candidate_included": false,
+    "original_ignored_attributes_preserved": true,
+    "same_frozen_Rust_sources_have_layered_pass_evidence_for_all_2395_original_nonignored_identities": true,
+    "single_2395_all_green_execution_claimed": false
+  },
+  "platform": "Linux x86_64",
+  "rust": "1.96.0",
+  "schema": "hepta.current134.layered-qualification-result.r0",
+  "verification_scope": "This reader checked saved diagnosis, original exact12 JUnit, command/terminal and authoritative tool exit. No Rust or model execution."
+}

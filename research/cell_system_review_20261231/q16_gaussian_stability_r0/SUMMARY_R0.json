@@ -1,0 +1,66 @@
+{
+  "complete_result": {
+    "archive": "Q16_GAUSSIAN_STABILITY_R0.zip",
+    "bytes": 1443434,
+    "member": "RESULT_R0.json",
+    "sha256": "181afa59a63db0041befcc1d00f8a94f28835a63cb9b4866e4c2d9117178468a"
+  },
+  "conditional_consequence": "All 1705 Q16 actions, and therefore the same action-defined 32-path fee-only wealth calculations, are unchanged.",
+  "conditions": {
+    "all_real_policy_payloads_must_match_recipe": true,
+    "binary64_probability_to_Q16_conversion_must_be_exact": true,
+    "complete_compute_storage_communication_execution_costs_included": false,
+    "fixed_model_recipe_and_rule_bounds": true,
+    "host_readout_rounding_included": false,
+    "native_all_54_learned_models_qualification_completed": false,
+    "offset136_at_t_equals_forecast_after_t": false,
+    "prediction_must_be_available_before_action": true,
+    "source_RNE_and_positive_domain": true,
+    "universal_native_compiler_refinement_claimed": false
+  },
+  "conversion_identity": "RNE(2*K*p)-K = RNE(K*(2*p-1)); K=65536 is even, so ties preserve parity",
+  "counts": {
+    "all_prefixes_per_policy": 31,
+    "candidate_imports": 0,
+    "distinct_policy_words": 55,
+    "fits": 0,
+    "native_calls": 0,
+    "new_samples": 0,
+    "owner_adoptions": 0,
+    "saved_actions": 1705
+  },
+  "first_minimum_key": "6986867:3:2",
+  "input_identities": {
+    "original_actions": {
+      "bytes": 1153253,
+      "sha256": "f4fa43ca6d20f9bf9b8ba8740312b26733e28a62f2c092fee14eba5c04361fb8"
+    },
+    "saved_uniform_probability_bound": {
+      "bytes": 6463,
+      "sha256": "dc08dd6d58f9c529a5b586fbf7ef63e7a7c30922370c6ab0cfbb20a17f6641a9"
+    }
+  },
+  "margin_to_global_error_ratio": [
+    "591884846757853289005623301744745250816",
+    "30852461350571275976118504925268035"
+  ],
+  "minimum_half_grid_distance": [
+    "911943",
+    "76047168962560"
+  ],
+  "minimum_strict_slack": [
+    "591853994296502717729647183239819982781",
+    "49357434563095941833647991198737312017777950720"
+  ],
+  "schema": "hepta.d5-gaussian.q16-action-stability.r0",
+  "status": "passed_exact_conditional_implication",
+  "uniform_action_error_bound": [
+    "53176125677117479943179517",
+    "85070591730234615865843651857942052864"
+  ],
+  "uniform_probability_error_bound": [
+    "53176125677117479943179517",
+    "170141183460469231731687303715884105728"
+  ],
+  "wall_seconds": 0.10309285500261467
+}
