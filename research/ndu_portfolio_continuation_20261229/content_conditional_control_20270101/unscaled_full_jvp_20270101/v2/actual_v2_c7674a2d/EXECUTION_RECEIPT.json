@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "RESULT.json": {
+      "bytes": 234308,
+      "sha256": "b0df885406bcf9cc776b3d53283a1c4e3e42a32061d175833e8cc2d34f0f2bfa"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1702,
+      "sha256": "71f86671d8996c573e5a4e227b43a2d29e5367a1ac3af206360d7c0838e7fb2f"
+    }
+  },
+  "automatic_retry": false,
+  "command_logical": [
+    "python",
+    "-B",
+    "qualify_v2.py",
+    "--freeze-sha256",
+    "c7674a2df3d38b1c7001e36d318f40511398f176d7b8d070206dabefc7a2b831",
+    "--historical-reference",
+    "sealed-v1/JVP_QUALIFICATION.json",
+    "--rigorous-reference",
+    "v1-audit/RIGOROUS_BOUNDS.json",
+    "--output",
+    "RESULT.json"
+  ],
+  "cpu_affinity_count": 1,
+  "cpu_affinity_id": 0,
+  "decimal_version": "1.70",
+  "exit_code": 0,
+  "external_deadline_seconds": 70,
+  "external_timeout": false,
+  "freeze_sha256": "c7674a2df3d38b1c7001e36d318f40511398f176d7b8d070206dabefc7a2b831",
+  "hia_calls": 0,
+  "libmpdec_version": "4.0.0",
+  "model_calls": 0,
+  "native_calls": 0,
+  "process_wall_seconds": 0.5244349650020013,
+  "python": "3.12.16",
+  "schema": "hepta.jvp-v2-once-local-execution.v1",
+  "scientific_deadline_seconds": 60
+}
